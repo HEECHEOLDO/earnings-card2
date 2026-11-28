@@ -971,7 +971,21 @@
     .catch(function () { });
   fetch('./data/mcap_us.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-    .then(function (j) { DATA_US = j; if (isUSmk()) { fill(); draw(); } })
+    .then(function (j) {
+      // 공 안 이름은 짧게 — 긴 정식 이름은 잘린다 (Space Exploration Technologies → SpaceX)
+      var SHORT = { 'Space Exploration Technologies': 'SpaceX', 'Taiwan Semiconductor Manufacturing': 'TSMC', 'Amazon.com': 'Amazon',
+        'Meta Platforms': 'Meta', 'JP Morgan Chase': 'JPMorgan', 'Advanced Micro Devices': 'AMD', 'Costco Wholesale': 'Costco',
+        'Micron Technology': 'Micron', 'Berkshire Hathaway': 'Berkshire', 'Johnson & Johnson': 'J&J', 'UnitedHealth Group': 'UnitedHealth',
+        'Bank of America': 'BofA', 'Procter & Gamble': 'P&G', 'Palo Alto Networks': 'Palo Alto', 'Texas Instruments': 'TI', 'Morgan Stanley': 'Morgan Stanley',
+        'International Business Machines': 'IBM', 'Thermo Fisher Scientific': 'Thermo Fisher', 'Goldman Sachs Group': 'Goldman Sachs', 'Royal Bank of Canada': 'RBC', 'Royal Bank Of Canada': 'RBC',
+        'Palantir Technologies': 'Palantir', 'Cisco Systems': 'Cisco', 'Philip Morris International': 'Philip Morris', 'HSBC Holdings plc.': 'HSBC',
+        'Mitsubishi UFJ Financial': 'MUFG', 'Applied Materials': 'Applied Materials' };
+      (j.us || []).forEach(function (r) {
+        var n = SHORT[r.name] || String(r.name || '').replace(/,?\s+(Inc\.?|Corporation|Corp\.?|Holdings|Group|Company|Co\.|plc|N\.V\.|Ltd\.?)$/i, '');
+        if (n.length > 18 && r.code) n = r.code.replace(/-.*$/, '');   // 그래도 길면 티커
+        r.name = n;
+      });
+      DATA_US = j; if (isUSmk()) { fill(); draw(); } })
     .catch(function () { });
   fetch('./data/mcap.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
