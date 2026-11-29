@@ -37,6 +37,9 @@ jobs:
           ONLY: ${{ github.event.inputs.only }}
         run: python3 collect_prices.py $ONLY
 
+      - name: 해외 최근 종가를 주가 추이 일별 종가로 (03:00 수집이 더 옛 값으로 되돌리지 않게)
+        run: python3 sync_nc.py || true
+
       - name: 환율 수집
         run: python3 collect_fx.py || true
 
