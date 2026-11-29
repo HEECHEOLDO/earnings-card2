@@ -418,6 +418,8 @@
           <div class="cur-sw">
             <button type="button" class="ratio-b on" data-r="916">9:16 릴스</button>
             <button type="button" class="ratio-b" data-r="45">4:5 피드</button>
+            <button type="button" class="ratio-b" data-r="75">7:5</button>
+            <button type="button" class="ratio-b" data-r="169">16:9</button>
           </div>
           <input type="hidden" id="v-ratio" value="916">
         </div>
@@ -1150,13 +1152,19 @@
     if (previewing) return;
     previewing = true;
     var tl = timeline();
-    var ctx = canvas.getContext('2d');
+    var ctx = canvas.getContext('2d'), rk = document.getElementById('v-ratio').value, tmp = null, hid = [];
+    if (rk !== '45') {                         // 4:5 가 아니면 그 비율 그대로 카드 자리에서 미리보기
+      var vs0 = videoSize(); tmp = document.createElement('canvas'); tmp.width = vs0.w; tmp.height = vs0.h;
+      tmp.style.cssText = 'width:100%;height:auto;display:block'; ctx = tmp.getContext('2d');
+      [canvas, canvas.nextSibling].forEach(function (el) { if (el && el.nodeType === 1 && (el === canvas || el.alt === '저장될 카드 미리보기') && el.style.display !== 'none') { hid.push([el, el.style.display]); el.style.display = 'none'; } });
+      canvas.parentNode.insertBefore(tmp, canvas);
+    }
     var t0 = performance.now();
     function frame(now) {
       var t = (now - t0) / 1000;
-      drawCard(ctx, animAt(t));
+      if (tmp) drawVideoFrame(ctx, animAt(Math.min(t, tl.total)), rk === '916'); else drawCard(ctx, animAt(t));
       if (t < tl.total) requestAnimationFrame(frame);
-      else { previewing = false; drawPreview(); }
+      else { previewing = false; if (tmp) { tmp.remove(); hid.forEach(function (x) { x[0].style.display = x[1]; }); } drawPreview(); }
     }
     vsay('미리보기 재생 중 (' + tl.total.toFixed(1) + '초)', 'info');
     requestAnimationFrame(frame);
@@ -1187,12 +1195,22 @@
   // 픽셀 수가 절반 이하라 인코딩이 훨씬 가볍다.
   var VSCALE = IS_PHONE ? 2 / 3 : 1;
   function videoSize() {
-    var tall = document.getElementById('v-ratio').value === '916';
-    var w = tall ? TALL_W : CW, h = tall ? TALL_H : CH;
+    var rk = document.getElementById('v-ratio').value, tall = rk === '916';
+    var wr = (rk === '75' || rk === '169') && window.CardRatio ? window.CardRatio.sizes[rk] : null;   // 7:5·16:9 는 PNG 와 같은 규칙으로 옮겨 그린다
+    var w = tall ? TALL_W : wr ? wr[0] : CW, h = tall ? TALL_H : wr ? wr[1] : CH;
     // 짝수로 맞춘다 (H.264 요구)
     return { w: Math.round(w * VSCALE / 2) * 2, h: Math.round(h * VSCALE / 2) * 2, tall: tall };
   }
+  var WIDEF = new WeakMap();                  // 출력 캔버스마다 비율 프레임 하나 (card-ratio.js)
   function drawVideoFrame(ctx, anim, tall) {
+    var rk = document.getElementById('v-ratio').value;
+    if (!tall && (rk === '75' || rk === '169') && window.CardRatio && window.CardRatio.frame) {
+      var fr = WIDEF.get(ctx.canvas); if (!fr || fr.key !== rk) { fr = window.CardRatio.frame(rk); WIDEF.set(ctx.canvas, fr); }
+      var c = fr.begin(); c.save(); drawCard(c, anim); c.restore();
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(fr.canvas, 0, 0, fr.canvas.width, fr.canvas.height, 0, 0, ctx.canvas.width, ctx.canvas.height); ctx.restore();
+      return;
+    }
     ctx.save();
     ctx.setTransform(VSCALE, 0, 0, VSCALE, 0, 0);
     if (tall) drawTall(ctx, anim); else drawCard(ctx, anim);
@@ -1882,7 +1900,7 @@
     if (!state.rows.length) return;
     var vs = videoSize();
     document.getElementById('v-note').textContent =
-      '총 ' + timeline().total.toFixed(1) + '초 · ' + (vs.tall ? '9:16' : '4:5') +
+      '총 ' + timeline().total.toFixed(1) + '초 · ' + ({ '916': '9:16', '45': '4:5', '75': '7:5', '169': '16:9' })[document.getElementById('v-ratio').value] +
       ' (' + vs.w + ' × ' + vs.h + ') · 60fps · 소리 없음';
   }
   Array.prototype.forEach.call(document.querySelectorAll('.ratio-b'), function (b) {
@@ -1903,6 +1921,6 @@
 </script>
 <script src="./health.js" defer></script>
 <script>window.CARD_RATIO_BIGTITLE = false; window.CARD_RATIO_TB = 230;</script>
-<script src="./card-ratio.js?v=1129b"></script>
+<script src="./card-ratio.js?v=1129c"></script>
 </body>
 </html>

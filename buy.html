@@ -364,6 +364,7 @@
   </div>
 </div>
 <script src="./us_ko.js?v=1129a"></script>
+<script src="./card-video.js?v=1129c"></script>
 <script>
 /* ======================================================================
    그때 샀다면 — data/anchor.json 하나로 돌아간다.
@@ -672,8 +673,11 @@ function modeDate(rows){
 function dot(d){ return (d||'').replace(/-/g,'.'); }
 function days(a,b){ return Math.abs(new Date(a) - new Date(b)) / 864e5; }
 
-function drawCard(c){
+function drawCard(c, A){
+  // A: 영상 진행도 { head, foot, items:[0~1…] } — 없으면 사진(다 보임)
+  function PA(k){ return A ? Math.max(0, Math.min(1, A[k])) : 1; }
   c.fillStyle = T.paper; c.fillRect(0,0,CW,CH); grain(c);
+  c.save(); c.globalAlpha = PA('head');
   c.textBaseline = 'alphabetic'; c.textAlign = 'left';
 
   var rows = rowsNow(), n = rows.length;
@@ -719,6 +723,17 @@ function drawCard(c){
   var hr = Math.round(y2 + ns*0.22 + 30);
   c.strokeStyle = T.rule; c.lineWidth = 1;
   c.beginPath(); c.moveTo(CX, hr+0.5); c.lineTo(CW-T.safe.right, hr+0.5); c.stroke();
+  c.restore();
+  // 종목 하나씩 '빡' — 살짝 크게 튀어나왔다가 자리 잡는다 (cx, cy 를 가운데로)
+  function pop(i, cx, cy, fn){
+    var p = A && A.items ? (A.items[i] == null ? 1 : A.items[i]) : 1;
+    if (p <= 0) return;
+    if (p >= 1) { fn(); return; }
+    var c1 = 1.70158, sc = Math.max(0.01, 1 + (c1+1)*Math.pow(p-1,3) + c1*Math.pow(p-1,2));
+    c.save(); c.globalAlpha = Math.min(1, p*2.5);
+    c.translate(cx, cy); c.scale(sc, sc); c.translate(-cx, -cy);
+    fn(); c.restore();
+  }
 
   var fb = CH - T.safe.bottom - 4, ry = fb - T.type.footer*0.85 - 18;
   var top = hr + 38, bot = ry - 32;
@@ -749,19 +764,21 @@ function drawCard(c){
 
     rows.forEach(function(r,i){
       var cy = top + rh*i + rh/2, by = cy + vf*0.34;   // 이름과 금액은 같은 기준선
+      pop(i, CW/2, cy, function(){
       logo(c, r.code, r.name, CX+rad, cy, rad);
       c.textAlign = 'left'; c.fillStyle = T.footer; c.font = F(800,nf); LS(c,'0.01em');
       c.fillText(r.name, tx, by); LS(c,'0px');
       var t = vtxt(state.span, r.amt), u = unit(r.amt);
       val(c, CW - T.safe.right - vp(c,t,vf,u).w/2, by, t, vf,
           r.amt >= SEED ? M().up : M().down, u);
+      });
       if (i < n-1) {
         var ly = Math.round(top + rh*(i+1)) + 0.5;
         c.strokeStyle = T.rule; c.lineWidth = 1;
         c.beginPath(); c.moveTo(CX,ly); c.lineTo(CW-T.safe.right,ly); c.stroke();
       }
     });
-    footer(c, ry, fb, FOOT); return;
+    c.save(); c.globalAlpha = PA('foot'); footer(c, ry, fb, FOOT); c.restore(); return;
   }
 
   /* 4종목 2열 · 5~9종목 3열 */
@@ -786,13 +803,15 @@ function drawCard(c){
     var col = i % cols, rw = Math.floor(i/cols);
     var inRow = Math.min(cols, n - rw*cols);          // 마지막 줄이 덜 차면 가운데로
     var mx = CX + cw*col + (cols-inRow)*cw/2 + cw/2, y0 = top + ch*rw + off;
+    pop(i, mx, y0 + block/2, function(){
     logo(c, r.code, r.name, mx, y0+rad2, rad2);
     c.textAlign = 'center'; c.fillStyle = T.footer; c.font = F(800,nf2); LS(c,'0.01em');
     c.fillText(r.name, mx, y0 + rad2*2 + g1 + nf2*0.80); LS(c,'0px');
     val(c, mx, y0 + rad2*2 + g1 + nf2 + g2 + vf2*0.80,
         vtxt(state.span, r.amt), vf2, r.amt >= SEED ? M().up : M().down, unit(r.amt));
+    });
   });
-  footer(c, ry, fb, FOOT);
+  c.save(); c.globalAlpha = PA('foot'); footer(c, ry, fb, FOOT); c.restore();
 }
 
 function footer(c, ry, fb, txt){
@@ -1291,6 +1310,24 @@ document.getElementById('btn-png').addEventListener('click', function(){
   });
 });
 
+/* ---------- 영상 내려받기 (2026-11): 제목 → 종목 하나씩 '빡' → 끝 정지. 비율 4개 · 간격은 사용자가 ---------- */
+if (window.CardVideo) {
+  var VSTART = 0.9, VPOP = 0.45;
+  window.CardVideo.mount({
+    mount: document.getElementById('btn-png').closest('.card-panel, .panel, section, div').parentNode, display: cv,
+    controls: [{ id:'gap', label:'종목 간격', min:0.15, max:1.5, step:0.05, value:0.5 }, { id:'hold', label:'끝 정지', min:0.5, max:5, step:0.5, value:2 }],
+    note: '제목이 먼저 나오고 종목이 하나씩 튀어나옵니다. 간격이 짧을수록 빨라요',
+    ready: function(){ return state.picked.length < 2 ? '종목을 2개 이상 골라주세요' : ''; },
+    duration: function(v){ var n = rowsNow().length; return VSTART + Math.max(0, n-1)*v.gap + VPOP + v.hold; },
+    draw: function(g, t, v){
+      var n = rowsNow().length, P = window.CardVideo.prog, it = [];
+      for (var i = 0; i < n; i++) it.push(P(t, VSTART + i*v.gap, VPOP));
+      drawCard(g, { head: P(t, 0, 0.6), foot: P(t, 0.3, 0.6), items: it });
+    },
+    name: function(){ return '그때샀다면_' + MK[state.mkt].nm + '_' + state.span + '년'; }
+  });
+}
+
 /* ---------- 시작 ----------
    국내(anchor.json)가 기본이다. 해외 자료 셋은 없어도 국내는 돈다. */
 function getJ(u){
@@ -1341,6 +1378,6 @@ Promise.all([
 });
 </script>
 <script src="./health.js" defer></script>
-<script src="./card-ratio.js?v=1129b"></script>
+<script src="./card-ratio.js?v=1129c"></script>
 </body>
 </html>

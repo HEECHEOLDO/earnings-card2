@@ -1,0 +1,190 @@
+/* 카드 영상 내려받기 — 공통 (2026-11)
+   탭은 '시각 t 에 카드를 그리는 함수'만 주면, 비율(4:5·1:1·7:5·16:9)·미리보기·MP4 만들기는 여기서 한다.
+   비율은 card-ratio.js 의 frame() 으로 PNG 와 똑같이 옮겨 그린다 (글자·여백 규칙이 같다).
+
+   CardVideo.mount({
+     mount: 요소,                     // 이 요소 안 맨 끝에 '영상으로 내려받기' 칸을 붙인다
+     display: 화면 카드 canvas,        // 미리보기를 이 자리에서 보여 준다
+     controls: [{ id, label, min, max, step, value, unit }],   // 속도 같은 조절 막대
+     note: '설명 한 줄',
+     ready: function () { return '' 또는 '먼저 종목을 고르세요' },
+     duration: function (v) { return 초 },        // v: 조절 막대 값 { id: 값 } (끝 정지 hold 포함)
+     draw: function (ctx, t, v) { ... },           // 1080×1350 기준으로 시각 t(초)의 카드를 그린다
+     name: function () { return '파일 이름' }
+   }) */
+(function () {
+  'use strict';
+  var IS_PHONE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+                 (navigator.maxTouchPoints > 1 && Math.min(screen.width, screen.height) < 900);
+  var VFPS = IS_PHONE ? 30 : 60, VBITRATE = IS_PHONE ? 10e6 : 16e6, VSCALE = IS_PHONE ? 2 / 3 : 1;   // 폰은 30fps · 2/3 크기 (인코더가 약하다)
+  var RATIOS = [['45', '4:5'], ['11', '1:1'], ['75', '7:5'], ['169', '16:9']];
+
+  function size(key) {
+    var r = (window.CardRatio && window.CardRatio.sizes[key]) || [1080, 1350];
+    return { w: Math.round(r[0] * VSCALE / 2) * 2, h: Math.round(r[1] * VSCALE / 2) * 2 };   // H.264 는 짝수
+  }
+  // 한 프레임: 비율 캔버스에 그리고 → 출력 크기로 줄여 옮긴다
+  function painter(key, drawFn) {
+    var fr = window.CardRatio && window.CardRatio.frame ? window.CardRatio.frame(key) : null, sz = size(key);
+    var out = document.createElement('canvas'); out.width = sz.w; out.height = sz.h;
+    var octx = out.getContext('2d');
+    if (!fr) {                                        // card-ratio.js 가 없으면 4:5 만
+      return { canvas: out, w: sz.w, h: sz.h, paint: function (t) { octx.setTransform(sz.w / 1080, 0, 0, sz.h / 1350, 0, 0); drawFn(octx, t); } };
+    }
+    return { canvas: out, w: sz.w, h: sz.h, paint: function (t) {
+      var c = fr.begin(); c.save(); drawFn(c, t); c.restore();
+      octx.setTransform(1, 0, 0, 1, 0, 0); octx.drawImage(fr.canvas, 0, 0, fr.canvas.width, fr.canvas.height, 0, 0, sz.w, sz.h);
+    } };
+  }
+
+  function encodeWebCodecs(P, total, onProgress) {
+    return import('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/build/mp4-muxer.mjs').then(function (M) {
+      var codecs = ['avc1.640033', 'avc1.64002A', 'avc1.4D4028', 'avc1.42E028', 'avc1.42E01E'], cfg = null;
+      function tryCodec(k) {
+        if (k >= codecs.length) throw new Error('H.264 인코더 미지원');
+        var c = { codec: codecs[k], width: P.w, height: P.h, bitrate: VBITRATE, framerate: VFPS };
+        return VideoEncoder.isConfigSupported(c).then(function (sup) { if (sup && sup.supported) { cfg = c; return; } return tryCodec(k + 1); });
+      }
+      return tryCodec(0).then(function () {
+        var muxer = new M.Muxer({ target: new M.ArrayBufferTarget(), video: { codec: 'avc', width: P.w, height: P.h }, fastStart: 'in-memory' });
+        var failed = null;
+        var enc = new VideoEncoder({ output: function (ch, meta) { muxer.addVideoChunk(ch, meta); }, error: function (e) { failed = e; } });
+        enc.configure(cfg);
+        var n = Math.ceil(total * VFPS), i = 0;
+        function step() {
+          return new Promise(function (res, rej) {
+            if (failed) return rej(failed);
+            if (enc.encodeQueueSize > 4) return setTimeout(function () { res(step()); }, 10);   // 인코더가 밀리면 잠깐
+            if (i >= n) return res();
+            P.paint(Math.min(i / VFPS, total));
+            var f = new VideoFrame(P.canvas, { timestamp: Math.round(i * 1e6 / VFPS) });
+            enc.encode(f, { keyFrame: i % (VFPS * 2) === 0 }); f.close(); i++;
+            if (i % 3 === 0) onProgress(i / n);
+            setTimeout(function () { res(step()); }, 0);                                     // 화면이 멈춘 것처럼 보이지 않게
+          });
+        }
+        return step().then(function () { return enc.flush(); }).then(function () {
+          enc.close(); muxer.finalize(); return { blob: new Blob([muxer.target.buffer], { type: 'video/mp4' }), mp4: true };
+        });
+      });
+    });
+  }
+  function pickMime() {
+    var c = ['video/mp4;codecs=avc1.42E01E', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+    for (var i = 0; i < c.length; i++) { try { if (MediaRecorder.isTypeSupported(c[i])) return c[i]; } catch (e) { /* 다음 */ } }
+    return '';
+  }
+  // 예비: 프레임을 먼저 그림으로 다 만들어 두고, 일정하게 보여 주며 녹화한다 (폰이 실시간으로 못 따라가 프레임이 빠지지 않게)
+  function recordFallback(P, total, onProgress) {
+    return new Promise(function (resolve, reject) {
+      if (typeof MediaRecorder === 'undefined') return reject(new Error('이 브라우저는 영상 만들기를 지원하지 않아요'));
+      var mime = pickMime(); if (!mime) return reject(new Error('지원하는 영상 형식이 없어요'));
+      var fps = 30, n = Math.ceil(total * fps), frames = new Array(n), i = 0;
+      function renderNext() {
+        if (i >= n) return Promise.resolve();
+        P.paint(Math.min(i / fps, total));
+        return new Promise(function (res) {
+          P.canvas.toBlob(function (b) { frames[i] = b; i++; if (i % 5 === 0) onProgress(0.6 * i / n, '프레임 만드는 중'); setTimeout(function () { res(renderNext()); }, 0); }, 'image/jpeg', 0.92);
+        });
+      }
+      function play() {
+        var out = document.createElement('canvas'); out.width = P.w; out.height = P.h;
+        var o = out.getContext('2d'), stream = out.captureStream(fps), track = stream.getVideoTracks()[0];
+        var rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: VBITRATE }), chunks = [];
+        rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+        rec.onstop = function () { resolve({ blob: new Blob(chunks, { type: mime.split(';')[0] }), mp4: mime.indexOf('mp4') >= 0 }); };
+        var k = 0;
+        function show(idx) { return createImageBitmap(frames[idx]).then(function (bm) { o.drawImage(bm, 0, 0); if (bm.close) bm.close(); if (track && track.requestFrame) track.requestFrame(); }); }
+        show(0).then(function () {
+          rec.start(100); var t0 = performance.now();
+          (function tick() {
+            var nx = Math.min(n - 1, Math.floor((performance.now() - t0) / 1000 * fps)), p = Promise.resolve();
+            if (nx > k) { k = nx; p = show(k); }
+            p.then(function () { if (k % 5 === 0) onProgress(0.6 + 0.4 * k / Math.max(1, n - 1), '녹화 중'); if (k < n - 1) requestAnimationFrame(tick); else setTimeout(function () { rec.stop(); }, 200); });
+          })();
+        });
+      }
+      renderNext().then(play).catch(reject);
+    });
+  }
+
+  function mount(o) {
+    var box = document.createElement('div'); box.className = 'card-video';
+    box.style.cssText = 'margin-top:14px;padding-top:14px;border-top:1px solid var(--border,#e5e5e5);display:flex;flex-direction:column;gap:10px';
+    var key = '45'; try { var sv = localStorage.getItem('cardVideoRatio'); if (/^(45|11|75|169)$/.test(sv)) key = sv; } catch (e) { /* 기본 */ }
+    var bs = 'font:inherit;font-size:13px;font-weight:700;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border-strong,#ccc);background:var(--bg,#fff);color:var(--text,#111);cursor:pointer';
+    var h = '<div style="font-weight:800;font-size:15px">영상으로 내려받기</div>' +
+      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-weight:700;font-size:13px;min-width:64px">비율</span>' +
+      RATIOS.map(function (r) { return '<button type="button" data-r="' + r[0] + '" style="' + bs + '">' + r[1] + '</button>'; }).join('') + '</div>';
+    (o.controls || []).forEach(function (c) {
+      h += '<label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px"><span style="min-width:64px">' + c.label + '</span>' +
+        '<input type="range" data-c="' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + c.value + '" style="flex:1;min-width:0">' +
+        '<span data-v="' + c.id + '" style="min-width:52px;text-align:right;font-variant-numeric:tabular-nums"></span></label>';
+    });
+    h += '<div style="display:flex;gap:8px"><button type="button" class="btn" data-act="pv" style="' + bs + ';flex:0 0 auto">미리보기</button>' +
+      '<button type="button" class="btn btn-primary" data-act="dl" style="flex:1;min-height:40px">영상 내려받기 (MP4)</button></div>' +
+      '<p class="hint" style="margin:0;font-size:12px;opacity:.75">' + (o.note || '') + ' · 소리 없음 · ' + VFPS + 'fps</p><div data-msg style="font-size:13px;min-height:18px"></div>';
+    box.innerHTML = h; o.mount.appendChild(box);
+    var msg = box.querySelector('[data-msg]');
+    function say(t, bad) { msg.textContent = t || ''; msg.style.color = bad ? '#C0392B' : ''; }
+    function vals() { var v = {}; Array.prototype.forEach.call(box.querySelectorAll('input[data-c]'), function (i) { v[i.dataset.c] = +i.value; }); return v; }
+    function sync() {
+      Array.prototype.forEach.call(box.querySelectorAll('[data-r]'), function (b) { var on = b.dataset.r === key; b.style.background = on ? 'var(--accent,#1F4E8C)' : 'var(--bg,#fff)'; b.style.color = on ? '#fff' : 'var(--text,#111)'; });
+      (o.controls || []).forEach(function (c) { var i = box.querySelector('input[data-c="' + c.id + '"]'); box.querySelector('[data-v="' + c.id + '"]').textContent = (+i.value).toFixed(c.step < 1 ? 1 : 0) + (c.unit || '초'); });
+      var sz = size(key); say(''); box.querySelector('[data-act="dl"]').textContent = '영상 내려받기 (MP4 · ' + sz.w + '×' + sz.h + ' · ' + o.duration(vals()).toFixed(1) + '초)';
+    }
+    Array.prototype.forEach.call(box.querySelectorAll('[data-r]'), function (b) { b.addEventListener('click', function () { key = b.dataset.r; try { localStorage.setItem('cardVideoRatio', key); } catch (e) { /* 무시 */ } sync(); }); });
+    Array.prototype.forEach.call(box.querySelectorAll('input[data-c]'), function (i) { i.addEventListener('input', sync); });
+
+    // 미리보기: 화면 카드 자리에 영상 캔버스를 잠깐 띄운다 (비율 미리보기 그림이 떠 있으면 그것도 잠깐 숨긴다)
+    var playing = 0;
+    function preview() {
+      var bad = o.ready(); if (bad) return say(bad, true);
+      if (playing) { playing = 0; return; }
+      var v = vals(), total = o.duration(v), P = painter(key, function (c, t) { o.draw(c, t, v); });
+      var d = o.display, hid = [];
+      [d, d.nextSibling].forEach(function (el) { if (el && el.nodeType === 1 && (el === d || el.alt === '저장될 카드 미리보기') && el.style.display !== 'none') { hid.push([el, el.style.display]); el.style.display = 'none'; } });
+      var cv = P.canvas; cv.style.cssText = 'width:100%;height:auto;display:block;border-radius:' + (getComputedStyle(d).borderRadius || '0');
+      d.parentNode.insertBefore(cv, d);
+      var t0 = performance.now(); playing = 1; say('미리보기 재생 중 (' + total.toFixed(1) + '초) · 다시 누르면 멈춰요');
+      (function f(now) {
+        var t = (now - t0) / 1000;
+        if (playing && t < total) { P.paint(t); requestAnimationFrame(f); return; }
+        playing = 0; cv.remove(); hid.forEach(function (x) { x[0].style.display = x[1]; }); say('');
+      })(t0);
+    }
+    function download() {
+      var bad = o.ready(); if (bad) return say(bad, true);
+      var btn = box.querySelector('[data-act="dl"]'); btn.disabled = true;
+      var v = vals(), total = o.duration(v), P = painter(key, function (c, t) { o.draw(c, t, v); });
+      function save(r) {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(r.blob);
+        a.download = (o.name() || 'card') + '_' + RATIOS.filter(function (x) { return x[0] === key; })[0][1].replace(':', 'x') + (r.mp4 ? '.mp4' : '.webm');
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+        say((r.mp4 ? 'MP4' : 'WebM') + ' 로 저장했어요 (' + (r.blob.size / 1048576).toFixed(1) + 'MB)' + (r.mp4 ? '' : ' · 인스타그램은 MP4 만 받아요'));
+      }
+      var can = typeof VideoEncoder !== 'undefined' && typeof VideoFrame !== 'undefined';
+      var job = (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+        if (can) {
+          say('인코딩 준비 중…');
+          return encodeWebCodecs(P, total, function (p) { say('만드는 중 ' + Math.round(p * 100) + '%'); }).catch(function (e) {
+            say('고화질 인코더를 못 써서 녹화로 바꿔요 (' + e.message + ')');
+            return recordFallback(P, total, function (p, l) { say((l || '녹화 중') + ' ' + Math.round(p * 100) + '%'); });
+          });
+        }
+        return recordFallback(P, total, function (p, l) { say((l || '녹화 중') + ' ' + Math.round(p * 100) + '%'); });
+      });
+      job.then(save).catch(function (e) { say('영상을 만들지 못했어요: ' + (e && e.message || e), true); }).then(function () { btn.disabled = false; });
+    }
+    box.querySelector('[data-act="pv"]').addEventListener('click', preview);
+    box.querySelector('[data-act="dl"]').addEventListener('click', download);
+    sync();
+    window.__cardVideoTest = function (k, t) { var v = vals(), P = painter(k, function (c, tt) { o.draw(c, tt, v); }); P.paint(t); return P.canvas.toDataURL('image/jpeg', 0.85); };   // 확인용
+    return { refresh: sync, box: box };
+  }
+  // 시간 → 0~1 (at 부터 dur 동안)
+  function prog(t, at, dur) { return Math.max(0, Math.min(1, (t - at) / dur)); }
+  function easeOut(p) { return 1 - Math.pow(1 - p, 3); }
+  function backOut(p) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); }   // 살짝 튀어나왔다 자리 잡기
+  window.CardVideo = { mount: mount, painter: painter, size: size, prog: prog, easeOut: easeOut, backOut: backOut, FPS: VFPS, SCALE: VSCALE };
+})();

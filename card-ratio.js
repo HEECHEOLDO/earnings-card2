@@ -284,6 +284,19 @@
     });
     btn.parentNode.insertBefore(box, btn);
   }
-  window.CardRatio = { get: function () { return cur; }, set: function (k) { if (R[k]) cur = k; }, sizes: R };
+  // 영상용: 고른 비율(key)로 프레임을 거듭 그리는 캔버스 — 첫 프레임에 비율을 바꾸고, 다음부터는 같은 변환으로 다시 그린다
+  //   begin() 이 돌려준 ctx 에 1080×1350 기준으로 그리면 된다. canvas 크기는 W·2 × H·2 (4:5 는 2160×2700)
+  function frame(key) {
+    if (!R[key]) key = '45';
+    var cv = document.createElement('canvas'); cv.width = 2160; cv.height = 2700;
+    var ctx = cv.getContext('2d'), first = true;
+    return { canvas: cv, key: key, W: R[key][0], H: R[key][1], begin: function () {
+      if (key === '45') { O.setTransform.call(ctx, 2, 0, 0, 2, 0, 0); return ctx; }
+      if (first) { first = false; O.setTransform.call(ctx, 1, 0, 0, 1, 0, 0); var k0 = cur; cur = key; try { ctx.scale(2, 2); } finally { cur = k0; } }
+      else ctx.setTransform(1, 0, 0, 1, 0, 0);
+      return ctx;
+    } };
+  }
+  window.CardRatio = { get: function () { return cur; }, set: function (k) { if (R[k]) cur = k; }, sizes: R, frame: frame };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

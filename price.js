@@ -249,6 +249,11 @@
     pl = Math.max(pl, L + tw + 14);
     function xA(i) { return n === 1 ? (pl + pr) / 2 : pl + (pr - pl) * i / (n - 1); }
     function yA(v) { return bot - (v - lo) / (hi - lo) * (bot - top); }
+    // 영상: opt.prog(0~1) 만큼만 선을 그린다 — 눈금·자리 잡기는 전체 기준 그대로라 끝 장면이 사진과 똑같다
+    var PG = opt.prog == null ? 1 : Math.max(0, Math.min(1, opt.prog)), ANIM = PG < 1, FI = PG * last, CI = Math.floor(FI);
+    var EA = ANIM ? 0 : (opt.endA == null ? 1 : opt.endA), GA = 1;   // EA: 끝값 상자 투명도 · GA: 지금 그리는 표시점 투명도
+    var HX = xA(FI), HY = CI >= last ? yA(pts[last].v) : yA(pts[CI].v + (pts[CI + 1].v - pts[CI].v) * (FI - CI));
+    function pathTo(f) { for (var i = 0; i <= Math.min(CI, last); i++) X.lineTo(xA(i), yA(pts[i].v)); if (ANIM) X.lineTo(HX, HY); }
 
     X.strokeStyle = T.grid; X.lineWidth = 1.5; X.fillStyle = T.tick; X.textAlign = 'right';
     var tickBoxes = [];
@@ -263,15 +268,15 @@
     // 선과 면
     var grad = X.createLinearGradient(0, top, 0, bot); grad.addColorStop(0, color + '33'); grad.addColorStop(1, color + '00');
     X.beginPath(); X.moveTo(xA(0), bot);
-    pts.forEach(function (p, i) { X.lineTo(xA(i), yA(p.v)); });
-    X.lineTo(xA(last), bot); X.closePath(); X.fillStyle = grad; X.fill();
-    X.beginPath(); pts.forEach(function (p, i) { if (i) X.lineTo(xA(i), yA(p.v)); else X.moveTo(xA(i), yA(p.v)); });
+    pathTo();
+    X.lineTo(ANIM ? HX : xA(last), bot); X.closePath(); X.fillStyle = grad; X.fill();
+    X.beginPath(); X.moveTo(xA(0), yA(pts[0].v)); pathTo();
     X.strokeStyle = color; X.lineWidth = n > 300 ? 4 : 5; X.lineJoin = 'round'; X.lineCap = 'round'; X.stroke();
     X.strokeStyle = T.axis; X.lineWidth = 3; X.beginPath(); X.moveTo(pl, bot); X.lineTo(Math.min(R, pr + 40), bot); X.stroke();
 
     // 표시점: 시작·최고·최저·마지막
     var iHi = vs.indexOf(mx), iLo = vs.lastIndexOf(mn);
-    var placed = tickBoxes.slice(), dates = [];
+    var placed = tickBoxes.slice(), dates = [], VD = [];   // VD: 지금 보이는 날짜 (영상)
     function segHit(x1, y1, x2, y2, b) {
       var L2 = b[0] - 6, R2 = b[0] + b[2] + 6, T2 = b[1] - 6, B2 = b[1] + b[3] + 6;
       if (Math.max(x1, x2) < L2 || Math.min(x1, x2) > R2 || Math.max(y1, y2) < T2 || Math.min(y1, y2) > B2) return false;
@@ -306,7 +311,7 @@
       X.font = font(600, 22); var w = X.measureText(txt).width;
       var lx = Math.max(L, Math.min(R - w, x - w / 2));
       if (dates.some(function (q) { return lx < q[0] + q[1] + 14 && lx + w + 14 > q[0]; })) return;
-      dates.push([lx, w]);
+      dates.push([lx, w]); if (GA > 0.3) VD.push([lx, w]);
       X.fillStyle = T.inkSoft; X.fillText(txt, lx, bot + 36);
     }
     function mark(i, txt, above, sub) {
@@ -340,8 +345,8 @@
         placed.push(b);
         var ny = Math.max(b[1], Math.min(b[1] + b[3], y));
         if (Math.abs(ny - y) > 40) {
-          X.strokeStyle = color; X.globalAlpha = 0.5; X.lineWidth = 1.5; X.beginPath();
-          X.moveTo(x, y + (ny > y ? 12 : -12)); X.lineTo(x, ny > y ? b[1] - 4 : b[1] + b[3] + 2); X.stroke(); X.globalAlpha = 1;
+          X.strokeStyle = color; X.globalAlpha = 0.5 * GA; X.lineWidth = 1.5; X.beginPath();
+          X.moveTo(x, y + (ny > y ? 12 : -12)); X.lineTo(x, ny > y ? b[1] - 4 : b[1] + b[3] + 2); X.stroke(); X.globalAlpha = GA;
         }
         X.font = font(600, 22); X.fillStyle = T.inkSoft; X.fillText(sub + ' ', b[0], b[1] + h - 6);
         X.font = font(800, 30); X.fillStyle = color; X.fillText(txt, b[0] + ws, b[1] + h - 4);
@@ -351,6 +356,7 @@
     }
     // 마지막 점 (가장 최근 종가) — 크게
     var lx = xA(last), ly = yA(pts[last].v);
+    GA = EA; X.globalAlpha = EA;
     X.fillStyle = color; X.beginPath(); X.arc(lx, ly, 13, 0, 7); X.fill(); X.strokeStyle = T.paper; X.lineWidth = 5; X.stroke();
     var endTxt = money(pts[last].v, kr), efs = 36;
     if (ENDTOP) {
@@ -374,7 +380,7 @@
       }
       if (by === null) { bx = R - bw; by = ly - 26 - bh; }
       var cyb = Math.max(by, Math.min(by + bh, ly));
-      if (Math.abs(cyb - ly) > 40 && bx + bw > lx - 10) { X.strokeStyle = color; X.globalAlpha = 0.5; X.lineWidth = 1.5; X.beginPath(); X.moveTo(lx, ly + (cyb > ly ? 14 : -14)); X.lineTo(lx, cyb > ly ? by - 4 : by + bh + 2); X.stroke(); X.globalAlpha = 1; }
+      if (Math.abs(cyb - ly) > 40 && bx + bw > lx - 10) { X.strokeStyle = color; X.globalAlpha = 0.5; X.lineWidth = 1.5; X.beginPath(); X.moveTo(lx, ly + (cyb > ly ? 14 : -14)); X.lineTo(lx, cyb > ly ? by - 4 : by + bh + 2); X.stroke(); X.globalAlpha = EA; }
       X.font = font(900, efs); X.fillStyle = T.ink; X.textAlign = 'right'; X.fillText(endTxt, bx + bw, by + 34);
       X.font = font(700, 23); X.fillStyle = Math.abs(chg0) < 0.05 ? T.inkSoft : chg0 >= 0 ? T.up : T.down;
       X.fillText((Math.abs(chg0) < 0.05 ? '− ' : chg0 >= 0 ? '▲ ' : '▼ ') + pct(chg0), bx + bw, by + 68); X.textAlign = 'left';
@@ -395,12 +401,27 @@
     var llx = Math.min(R - lw, lx - lw / 2); dates.push([llx, lw]);
     X.fillStyle = T.inkSoft; X.fillText(dlab(pts[last]), llx, bot + 36);
 
+    X.globalAlpha = 1; GA = 1;
+    function reach(i) { return ANIM ? Math.max(0, Math.min(1, (FI - i) / Math.max(1, last * 0.04))) : 1; }   // 선이 지나가면 표시점이 나타난다
     var shown = { start: false, hi: false, lo: false };
     shown.start = mark(0, money(pts[0].v, kr), pts[0].v >= (mx + mn) / 2, opt.ytd ? '연초' : s.listed ? '상장' : '시작');
     // 끝점 바로 옆(40px 안)의 최고·최저는 끝값과 겹쳐 보이므로 따로 적지 않는다
     var nearEnd = function (i) { return Math.abs(xA(i) - lx) < 40 && Math.abs(yA(pts[i].v) - ly) < 60; };
+    GA = reach(iHi); X.globalAlpha = GA;
     if (iHi !== last && iHi !== 0 && !nearEnd(iHi)) shown.hi = mark(iHi, money(mx, kr), true, '최고');
+    GA = reach(iLo); X.globalAlpha = GA;
     if (iLo !== last && iLo !== 0 && iLo !== iHi && !nearEnd(iLo)) shown.lo = mark(iLo, money(mn, kr), false, '최저');
+    GA = 1; X.globalAlpha = 1;
+    if (ANIM && FI > 0) {                        // 선 끝(지금 날짜): 점 + 그날 종가 · 아래에 날짜
+      var cv0 = pts[Math.min(CI, last)];
+      X.fillStyle = color; X.beginPath(); X.arc(HX, HY, 12, 0, 7); X.fill(); X.strokeStyle = T.paper; X.lineWidth = 5; X.stroke();
+      var ht = money(cv0.v, kr); X.font = font(900, 32); var hw = X.measureText(ht).width;
+      var hx = Math.max(L, Math.min(R - hw, HX - hw / 2)), hy = HY - 30;
+      if (hy - 30 < top - 40) hy = HY + 56;
+      X.fillStyle = T.ink; X.fillText(ht, hx, hy);
+      X.font = font(600, 22); var dt = dlab(cv0), dw = X.measureText(dt).width, dx = Math.max(L, Math.min(R - dw, HX - dw / 2));
+      if (!VD.some(function (q) { return dx < q[0] + q[1] + 14 && dx + dw + 14 > q[0]; })) { X.fillStyle = T.inkSoft; X.fillText(dt, dx, bot + 36); }
+    }
 
     X.fillStyle = T.rule; X.fillRect(L, 1180, R - L, 2);
     var pz = pts[pts.length - 1];                                        // 왼쪽 아래는 기준일 (다른 탭과 같게)
@@ -656,6 +677,25 @@
   $('btn-mode').addEventListener('click', function () {
     var r = document.documentElement; r.setAttribute('data-mode', r.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'); render();
   });
+
+  // 영상 내려받기 (2026-11): 주가 선이 왼쪽에서 오른쪽으로 그려진다 — 비율 4개 · 그리는 시간은 사용자가
+  if (window.CardVideo && !window.__MOVES) {
+    var VS = null, VK = '';
+    var vser = function () { var k = (state.item && state.item.code) + '|' + state.span + '|' + (state.data ? 1 : 0); if (k !== VK) { VK = k; VS = series(state.data, state.span); } return VS; };
+    window.CardVideo.mount({
+      mount: $('c-dl').parentNode, display: cv,
+      controls: [{ id: 'dur', label: '그리는 시간', min: 2, max: 20, step: 0.5, value: 6 }, { id: 'hold', label: '끝 정지', min: 0.5, max: 5, step: 0.5, value: 2 }],
+      note: '제목·눈금이 먼저 나오고, 선이 첫날부터 마지막 날까지 그려진 뒤 끝값이 나타납니다. 그리는 시간이 짧을수록 빨라요',
+      ready: function () { return state.view !== 'line' ? '영상은 주가 추이 그래프에서만 만들 수 있어요' : !state.item || !vser() ? '먼저 종목을 고르세요' : ''; },
+      duration: function (v) { return 0.6 + v.dur + 0.6 + v.hold; },
+      draw: function (g, t, v) {
+        var s = vser(), CVd = window.CardVideo;
+        draw(g, s, { kr: state.item.ix ? 'ix' : state.item.kr, color: state.color, name: state.name || state.item.name, title: state.title, logo: state.logo, ytd: state.span === 'ytd',
+          prog: CVd.prog(t, 0.6, v.dur), endA: CVd.easeOut(CVd.prog(t, 0.6 + v.dur, 0.6)) });
+      },
+      name: function () { return (state.name || (state.item && state.item.name) || '주가') + '_주가추이_' + state.span; }
+    });
+  }
 
   // 종목 목록: 국내는 data/index.json(실적 회사) + data/returns.json(ETF 포함), 해외는 returns.json 의 미국 종목
   Promise.all([
