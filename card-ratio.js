@@ -80,9 +80,59 @@
     var px = +m[1], nx = boostPx(px); if (nx === px) return null;
     ctx.font = f.replace(m[0], (Math.round(nx * 10) / 10) + 'px'); return f;
   }
+  // ---- 바닥 글 고치기 (2026-11): 모든 탭의 왼쪽 아래(기준)·오른쪽 아래(@돈굴돈굴)를 사용자가 바꾼다
+  //   카드마다 바닥 줄 그리는 코드가 달라서, 글자를 그리는 순간 '바닥 줄 왼쪽 글'·'@돈굴돈굴'을 알아보고 바꿔 그린다.
+  //   왼쪽 글이 여러 조각(기준 + 자료)이면 첫 조각 자리에 고친 글 하나만 그린다. 비우면 원래대로(자동).
+  var FT = { L: '', R: null };
+  try { var hv = localStorage.getItem('cardHandle'); if (hv != null && hv !== '@돈굴돈굴') FT.R = hv; } catch (e) { /* 기본 */ }
+  var FTDONE = new WeakSet(), LIN = null, AUTO = [], CUR = [], ORIG = null;
+  function footLy(ctx, x, y) {                   // 1080×1350 기준 세로 위치와 가로 위치 (카드가 아니면 null)
+    var t = O.getTransform.call(ctx), cv = ctx.canvas, c = M.get(ctx);
+    var dx = t.a * x + t.c * y + t.e, dy = t.b * x + t.d * y + t.f;
+    if (c) return [(dy / c.S - c.ty) / c.sy, (dx / c.S - c.tx) / c.sx];
+    if (!cv || !cv.height || Math.abs(cv.width / cv.height - 0.8) > 0.01) return null;
+    var k = cv.height / 1350; return [dy / k, dx / k];
+  }
+  function footSwap(ctx, t, x, y) {              // 바꿔 그릴 글 · false 면 그리지 않는다 · undefined 면 그대로
+    if (!FT.L && FT.R == null && !LIN) return undefined;
+    var s = String(t);
+    if (/^@돈굴돈굴$/.test(s)) {
+      var cv0 = ctx.canvas;
+      if (FT.L && !FTDONE.has(cv0) && ctx.textAlign === 'right') {     // 왼쪽 아래 글이 없는 카드(그때 샀다면 등)는 @돈굴돈굴과 같은 줄 왼쪽 끝에
+        var q0 = footLy(ctx, x, y), q1 = footLy(ctx, x + 10, y);
+        if (q0 && q1 && q0[0] >= 1195 && q1[1] !== q0[1]) {
+          FTDONE.add(cv0); Promise.resolve().then(function () { FTDONE.delete(cv0); });
+          var al = ctx.textAlign; ctx.textAlign = 'left'; FTIN = 1;
+          try { FTME.call(ctx, FT.L, x - (2 * q0[1] - 1080) * 10 / (q1[1] - q0[1]), y); } finally { FTIN = 0; ctx.textAlign = al; }
+        }
+      }
+      if (FT.R != null) return M.has(ctx) ? false : (FT.R || false);   // 7:5·16:9 는 원래도 오른쪽 아래를 뺀다
+      return undefined;
+    }
+    if (/@돈굴/.test(s) || !(ctx.textAlign === 'left' || ctx.textAlign === 'start')) return undefined;
+    if (!FT.L && !LIN) return undefined;
+    var p = footLy(ctx, x, y); if (!p || p[0] < 1195 || p[0] > 1340 || p[1] > 540) return undefined;
+    if (!FT.L) {                                 // 고치지 않았으면 지금 카드의 글을 입력칸에 그대로 보여 준다 (거기서 고치면 된다)
+      if (!AUTO.length) Promise.resolve().then(function () { var v = AUTO.join('').trim(); AUTO = []; ORIG = v; if (LIN && !FT.L && document.activeElement !== LIN && v) LIN.value = v; });
+      AUTO.push(s); return undefined;
+    }
+    if (!CUR.length) Promise.resolve().then(function () {   // 고친 뒤 회사·기간이 바뀌어 원래 글이 달라지면 고친 글을 버리고 새 글로
+      var v = CUR.join('').trim(); CUR = [];
+      if (ORIG == null) ORIG = v;
+      else if (v !== ORIG && FT.L) { FT.L = ''; ORIG = null; if (LIN) LIN.value = v; redraw(); }
+    });
+    CUR.push(s);
+    var cv = ctx.canvas; if (FTDONE.has(cv)) return false;
+    FTDONE.add(cv); Promise.resolve().then(function () { FTDONE.delete(cv); });   // 이번 그리기에서 첫 조각만
+    return FT.L;
+  }
+  var FTIN = 0;
   function txt(fn) {
-    return function (t, x, y, mw) {
+    var me = function (t, x, y, mw) {
       if (this.canvas === DISP) poke();
+      var sw = FTIN ? undefined : footSwap(this, t, x, y);
+      if (sw === false) return;
+      if (sw !== undefined) { FTIN = 1; try { return me.call(this, sw, x, y); } finally { FTIN = 0; } }   // 고친 글은 최대 폭 없이 (줄이지 않게)
       var c = M.get(this); if (!c) return fn.apply(this, arguments);
       if (/@돈굴/.test(String(t))) return;
       if (band(this, c, x, y, true)) {
@@ -97,8 +147,10 @@
       fn.call(this, t, 0, 0, mw == null ? undefined : mw / c.k); this.restore();
       if (f1) this.font = f1;
     };
+    return me;
   }
-  P.fillText = txt(O.fillText); P.strokeText = txt(O.strokeText);
+  var FTME = null;
+  P.fillText = FTME = txt(O.fillText); P.strokeText = txt(O.strokeText);
   P.measureText = function (t) {
     var c = M.get(this); if (!c || c.edge) return O.measureText.call(this, t);
     var f1 = boosted(this, c), r = O.measureText.call(this, t); if (f1) this.font = f1;   // 키워 그릴 글자는 키운 폭으로 잰다 (자리 맞춤·줄이기가 맞게)
@@ -206,6 +258,31 @@
     }
     label();
     if (cur !== '45') setTimeout(view, 1500);   // 처음 그릴 때까지 기다렸다가
+    footUI(btn);
+  }
+  // 바닥 글 입력칸 — 탭에 이미 있는 칸(돈의 흐름·인포그래픽의 '왼쪽 아래 글', 실적 탭의 '@돈굴돈굴' 칸)은 그대로 두고 없는 것만
+  function redraw() {
+    if (typeof window.__cardRedraw === 'function') return window.__cardRedraw();
+    var b = document.getElementById('btn-mode'), r = document.documentElement; if (!b) return;
+    r.setAttribute('data-mode', r.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'); b.click();   // 모드 단추는 '바꾸고 다시 그리기' — 미리 뒤집어 두면 그대로인 채 다시 그린다
+  }
+  function footUI(btn) {
+    var hasL = document.getElementById('c-src') || document.getElementById('f-basis'), hasR = document.getElementById('handle');
+    if (hasL && hasR) return;
+    var box = document.createElement('div'); box.className = 'card-foot'; box.style.cssText = 'display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin:6px 0;flex:1 1 100%;width:100%;box-sizing:border-box';
+    var css = 'flex:none;width:100%;box-sizing:border-box;height:38px;border-radius:6px;padding:4px 8px;font:inherit;font-size:14px;border:1px solid var(--border-strong,#ccc);background:var(--bg,#fff);color:var(--text,#111)';
+    function field(lab, ph, val, on) {
+      var l = document.createElement('label'); l.style.cssText = 'display:flex;flex-direction:column;align-items:stretch;gap:4px;flex:1 1 200px;min-width:0;font-weight:700;font-size:13px';
+      l.textContent = lab; var i = document.createElement('input'); i.type = 'text'; i.autocomplete = 'off'; i.placeholder = ph; i.value = val; i.style.cssText = css;
+      var tm = 0; i.addEventListener('input', function () { on(i.value); clearTimeout(tm); tm = setTimeout(redraw, 120); });
+      l.appendChild(i); box.appendChild(l); return i;
+    }
+    if (!hasL) { LIN = field('왼쪽 아래 글', '비우면 처음 글(기준 날짜)로', '', function (v) { FT.L = v.trim(); if (FT.L === ORIG) FT.L = ''; }); redraw(); }
+    if (!hasR) field('오른쪽 아래 글', '비우면 안 보임', FT.R == null ? '@돈굴돈굴' : FT.R, function (v) {
+      FT.R = v === '@돈굴돈굴' ? null : v.trim();
+      try { if (FT.R == null) localStorage.removeItem('cardHandle'); else localStorage.setItem('cardHandle', FT.R); } catch (e) { /* 무시 */ }
+    });
+    btn.parentNode.insertBefore(box, btn);
   }
   window.CardRatio = { get: function () { return cur; }, set: function (k) { if (R[k]) cur = k; }, sizes: R };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
