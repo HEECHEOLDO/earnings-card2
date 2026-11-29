@@ -251,27 +251,53 @@
 
   /* 8) 선 하나 — o.pts:[[t(0~1), v, 라벨]], o.ticks:[[t, 라벨]], o.fmt(v), o.marks:[인덱스] (최고·최저 등) */
   function line(X, o) {
+    // 주가 탭과 같은 짜임 (2026-11): 눈금 글자 폭만큼만 왼쪽을 비우고, 선은 오른쪽 끝까지 · 끝값은 점 위·아래 빈 곳에
     head(X, o);
-    var top = TOP + 10, bot = BOT - 40, x0 = L + 70, x1 = R - 150, vs = o.pts.map(function (p) { return p[1]; });
+    var top = TOP + 10, bot = BOT - 40, vs = o.pts.map(function (p) { return p[1]; });
     var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
-    var xp = function (t) { return x0 + (x1 - x0) * t; }, yp = function (v) { return bot - (bot - top) * (v - lo) / (hi - lo); };
     var step = Math.pow(10, Math.floor(Math.log10((hi - lo) / 5))); while ((hi - lo) / step > 7) step *= 2;
-    for (var g = Math.ceil(lo / step) * step; g <= hi; g += step) { var y = yp(g); X.strokeStyle = T.rule; X.lineWidth = 1; X.beginPath(); X.moveTo(x0, y); X.lineTo(x1, y); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 18); X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillText(o.fmt(g), x0 - 10, y); }
+    var gl = []; for (var g0 = Math.ceil(lo / step) * step; g0 <= hi; g0 += step) gl.push(g0);
+    X.font = font(700, 22); var aw = 0; gl.forEach(function (g) { aw = Math.max(aw, X.measureText(o.fmt(g)).width); });
+    var x0 = L + Math.ceil(aw) + 14, x1 = R - 12;
+    var xp = function (t) { return x0 + (x1 - x0) * t; }, yp = function (v) { return bot - (bot - top) * (v - lo) / (hi - lo); };
+    gl.forEach(function (g) { var y = yp(g); X.strokeStyle = T.rule; X.lineWidth = 1; X.beginPath(); X.moveTo(x0, y); X.lineTo(x1, y); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 22); X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillText(o.fmt(g), x0 - 12, y); });
     X.textBaseline = 'alphabetic';
-    o.ticks.forEach(function (t) { X.fillStyle = T.soft; X.font = font(700, 18); X.textAlign = 'center'; X.fillText(t[1], xp(t[0]), bot + 30); });
+    o.ticks.forEach(function (t) { X.fillStyle = T.soft; X.font = font(700, 22); X.textAlign = 'center'; X.fillText(t[1], xp(t[0]), bot + 34); });
     X.beginPath(); o.pts.forEach(function (p, i) { if (i) X.lineTo(xp(p[0]), yp(p[1])); else X.moveTo(xp(p[0]), yp(p[1])); });
     X.lineTo(xp(o.pts[o.pts.length - 1][0]), bot); X.lineTo(xp(o.pts[0][0]), bot); X.closePath(); X.fillStyle = 'rgba(43,108,217,0.10)'; X.fill();
     X.strokeStyle = o.c || T.down; X.lineWidth = 4; X.lineJoin = 'round'; X.beginPath(); o.pts.forEach(function (p, i) { if (i) X.lineTo(xp(p[0]), yp(p[1])); else X.moveTo(xp(p[0]), yp(p[1])); }); X.stroke();
+    // 글 상자가 선·다른 글과 겹치는지 (선은 점들을 이은 선분으로 본다)
+    var placed = [];
+    function hitsLine(b) {
+      for (var i = 1; i < o.pts.length; i++) {
+        var ax = xp(o.pts[i - 1][0]), bx = xp(o.pts[i][0]); if (Math.max(ax, bx) < b[0] - 4 || Math.min(ax, bx) > b[0] + b[2] + 4) continue;
+        var ay = yp(o.pts[i - 1][1]), by = yp(o.pts[i][1]); if (Math.max(ay, by) >= b[1] - 6 && Math.min(ay, by) <= b[1] + b[3] + 6) return true;
+      }
+      return false;
+    }
+    function free(b) { return b[1] >= top - 30 && b[1] + b[3] <= bot - 2 && b[0] >= x0 - 4 && b[0] + b[2] <= R + 1 && !hitsLine(b) && !placed.some(function (q) { return b[0] < q[0] + q[2] + 8 && b[0] + b[2] + 8 > q[0] && b[1] < q[1] + q[3] + 6 && b[1] + b[3] + 6 > q[1]; }); }
+    // 끝값 — 점 위 또는 아래, 오른쪽 끝에 맞춘다 (주가 탭과 같은 크기)
+    var e = o.pts[o.pts.length - 1], ex = xp(e[0]), ey = yp(e[1]), et = o.fmt(e[1]);
+    X.font = font(900, 36); var ew = X.measureText(et).width; X.font = font(700, 22); var nw = X.measureText('지금').width;
+    var bw = Math.max(ew, nw), bh = 68, cand = [[R - bw, ey - 26 - bh], [R - bw, ey + 26], [ex - 24 - bw, ey - bh / 2]], eb = null;
+    for (var c = 0; c < cand.length && !eb; c++) { var bb = [cand[c][0], cand[c][1], bw, bh]; if (free(bb)) eb = bb; }
+    if (!eb) eb = [R - bw, ey - 26 - bh >= top - 30 ? ey - 26 - bh : ey + 26, bw, bh];
+    placed.push(eb);
+    X.fillStyle = o.c || T.down; X.beginPath(); X.arc(ex, ey, 10, 0, 7); X.fill();
+    X.textAlign = 'right'; X.fillStyle = T.soft; X.font = font(700, 22); X.fillText('지금', eb[0] + bw, eb[1] + 20);
+    X.fillStyle = T.ink; X.font = font(900, 36); X.fillText(et, eb[0] + bw, eb[1] + 60);
+    // 최고·최저 표시
     (o.marks || []).forEach(function (k) {
-      var p = o.pts[k], x = xp(p[0]), y = yp(p[1]), hiPt = p[1] > (lo + hi) / 2;
+      if (k === o.pts.length - 1) return;
+      var p = o.pts[k], x = xp(p[0]), y = yp(p[1]), hiPt = p[1] > (lo + hi) / 2, t = o.fmt(p[1]) + ' (' + p[2] + ')';
+      X.font = font(800, 26); var w = X.measureText(t).width, h = 30;
+      var bx = Math.max(x0, Math.min(R - w, x - w / 2)), tries = hiPt ? [y - 16 - h, y + 16] : [y + 16, y - 16 - h], mb = null;
+      [bx, Math.max(x0, x + 14), Math.min(R - w, x - 14 - w)].forEach(function (xx) { tries.forEach(function (yy) { if (!mb && free([xx, yy, w, h])) mb = [xx, yy, w, h]; }); });
+      if (!mb) mb = [bx, tries[0], w, h];
+      placed.push(mb);
       X.fillStyle = T.ink; X.beginPath(); X.arc(x, y, 7, 0, 7); X.fill();
-      X.font = font(800, 20); X.textAlign = x > x1 - 120 ? 'right' : x < x0 + 120 ? 'left' : 'center';
-      X.fillText(o.fmt(p[1]) + ' (' + p[2] + ')', x, hiPt ? y - 16 : y + 32);
+      X.textAlign = 'left'; X.fillText(t, mb[0], mb[1] + h - 5);
     });
-    var e = o.pts[o.pts.length - 1];
-    X.fillStyle = o.c || T.down; X.beginPath(); X.arc(xp(e[0]), yp(e[1]), 9, 0, 7); X.fill();
-    X.textAlign = 'left'; X.textBaseline = 'middle'; X.font = font(700, 19); X.fillText('지금', xp(e[0]) + 18, yp(e[1]) - 16);
-    X.fillStyle = T.ink; X.font = font(900, 26); X.fillText(o.fmt(e[1]), xp(e[0]) + 18, yp(e[1]) + 14); X.textBaseline = 'alphabetic';
     foot(X, o.src);
   }
 
