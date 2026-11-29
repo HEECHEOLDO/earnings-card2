@@ -19,13 +19,14 @@
   var VFPS = IS_PHONE ? 30 : 60, VBITRATE = IS_PHONE ? 10e6 : 16e6, VSCALE = IS_PHONE ? 2 / 3 : 1;   // 폰은 30fps · 2/3 크기 (인코더가 약하다)
   var RATIOS = [['45', '4:5'], ['11', '1:1'], ['75', '7:5'], ['169', '16:9']];
 
-  function size(key) {
-    var r = (window.CardRatio && window.CardRatio.sizes[key]) || [1080, 1350];
-    return { w: Math.round(r[0] * VSCALE / 2) * 2, h: Math.round(r[1] * VSCALE / 2) * 2 };   // H.264 는 짝수
+  var GIF_SCALE = 0.5, GIF_FPS = 20;            // GIF: 절반 크기 · 20fps (용량 때문에)
+  function size(key, sc) {
+    var r = (window.CardRatio && window.CardRatio.sizes[key]) || [1080, 1350], k = sc || VSCALE;
+    return { w: Math.round(r[0] * k / 2) * 2, h: Math.round(r[1] * k / 2) * 2 };   // H.264 는 짝수
   }
   // 한 프레임: 비율 캔버스에 그리고 → 출력 크기로 줄여 옮긴다
-  function painter(key, drawFn) {
-    var fr = window.CardRatio && window.CardRatio.frame ? window.CardRatio.frame(key) : null, sz = size(key);
+  function painter(key, drawFn, sc) {
+    var fr = window.CardRatio && window.CardRatio.frame ? window.CardRatio.frame(key) : null, sz = size(key, sc);
     var out = document.createElement('canvas'); out.width = sz.w; out.height = sz.h;
     var octx = out.getContext('2d');
     if (!fr) {                                        // card-ratio.js 가 없으면 4:5 만
@@ -67,6 +68,73 @@
           enc.close(); muxer.finalize(); return { blob: new Blob([muxer.target.buffer], { type: 'video/mp4' }), mp4: true };
         });
       });
+    });
+  }
+  // GIF: 팔레트 하나(처음·중간·끝 장면에서 뽑은 255색)로 모든 장면을 칠하고, 앞 장면과 같은 점은 투명으로 둬서 용량을 줄인다
+  //   paint(t) 는 그 시각의 장면이 그려진 캔버스를 돌려준다
+  function encodeGif(paint, w, h, total, onProgress) {
+    var fps = GIF_FPS, n = Math.max(1, Math.ceil(total * fps)), delay = Math.round(100 / fps);   // GIF 시간 단위는 1/100초
+    function grab(t) { return paint(t).getContext('2d').getImageData(0, 0, w, h).data; }
+    // 팔레트: 처음·중간·끝 장면에서 많이 쓰인 색 255개 (색을 15비트로 묶어 센다)
+    var cnt = new Uint32Array(32768);
+    [0.15, 0.4, 0.7, 1].forEach(function (f) { var d = grab(Math.max(0, total * f - 0.001)); for (var k = 0; k < d.length; k += 4) cnt[(d[k] >> 3) << 10 | (d[k + 1] >> 3) << 5 | d[k + 2] >> 3]++; });
+    var keys = []; for (var q = 0; q < 32768; q++) if (cnt[q]) keys.push(q);
+    keys.sort(function (x, y) { return cnt[y] - cnt[x]; });
+    var pal = [];
+    for (var j = 0; j < keys.length && pal.length < 255; j++) {            // 너무 비슷한 색은 건너뛰어 고르게
+      var c = [(keys[j] >> 10 & 31) * 8 + 4, (keys[j] >> 5 & 31) * 8 + 4, (keys[j] & 31) * 8 + 4], near = false;
+      for (var m = 0; m < pal.length && !near; m++) { var dr = pal[m][0] - c[0], dg = pal[m][1] - c[1], db = pal[m][2] - c[2]; if (dr * dr + dg * dg + db * db < 48) near = true; }
+      if (!near) pal.push(c);
+    }
+    while (pal.length < 255) pal.push([0, 0, 0]);
+    var TI = 255; pal.push([255, 0, 255]);                                 // 투명 자리
+    var LUT = new Int16Array(32768).fill(-1);
+    function idxOf(key) {
+      var v = LUT[key]; if (v >= 0) return v;
+      var r = (key >> 10 & 31) * 8 + 4, g = (key >> 5 & 31) * 8 + 4, b = (key & 31) * 8 + 4, best = 0, bd = 1e9;
+      for (var i = 0; i < 255; i++) { var p = pal[i], d = (p[0] - r) * (p[0] - r) * 2 + (p[1] - g) * (p[1] - g) * 4 + (p[2] - b) * (p[2] - b) * 3; if (d < bd) { bd = d; best = i; } }
+      LUT[key] = best; return best;
+    }
+    var out = [], prev = null;
+    function bytes(a) { for (var i = 0; i < a.length; i++) out.push(a[i]); }
+    function u16(v) { out.push(v & 255, v >> 8 & 255); }
+    bytes([71, 73, 70, 56, 57, 97]); u16(w); u16(h); bytes([0xF7, 0, 0]);   // GIF89a · 전역 팔레트 256색
+    pal.forEach(function (p) { bytes(p); });
+    bytes([0x21, 0xFF, 11]); bytes('NETSCAPE2.0'.split('').map(function (ch) { return ch.charCodeAt(0); })); bytes([3, 1, 0, 0, 0]);   // 계속 반복
+    function lzw(ix) {                                                     // 8비트 LZW
+      var clear = 256, eoi = 257, size = 9, next = 258, dict = new Map(), buf = 0, bits = 0, blk = [];
+      function emit(code) { buf |= code << bits; bits += size; while (bits >= 8) { blk.push(buf & 255); buf >>>= 8; bits -= 8; } }
+      emit(clear); var cur = ix[0];
+      for (var i = 1; i < ix.length; i++) {
+        var k = ix[i], key = cur * 256 + k, f = dict.get(key);
+        if (f !== undefined) { cur = f; continue; }
+        emit(cur);
+        if (next < 4096) { dict.set(key, next++); if (next > (1 << size) && size < 12) size++; }
+        else { emit(clear); dict.clear(); size = 9; next = 258; }
+        cur = k;
+      }
+      emit(cur); emit(eoi); if (bits > 0) blk.push(buf & 255);
+      out.push(8);
+      for (var s0 = 0; s0 < blk.length; s0 += 255) { var e = Math.min(blk.length, s0 + 255); out.push(e - s0); for (var t = s0; t < e; t++) out.push(blk[t]); }
+      out.push(0);
+    }
+    return new Promise(function (resolve, reject) {
+      var i = 0;
+      (function step() {
+        try {
+          var d = grab(Math.min(i / fps, total)), ix = new Uint8Array(w * h);
+          for (var k = 0, p = 0; k < d.length; k += 4, p++) ix[p] = idxOf((d[k] >> 3) << 10 | (d[k + 1] >> 3) << 5 | d[k + 2] >> 3);
+          var fr = ix;
+          if (prev) { fr = new Uint8Array(ix.length); for (var z = 0; z < ix.length; z++) fr[z] = ix[z] === prev[z] ? TI : ix[z]; }
+          bytes([0x21, 0xF9, 4, prev ? 0x05 : 0x04]); u16(delay); bytes([prev ? TI : 0, 0]);   // 그대로 두기 · 투명
+          bytes([0x2C]); u16(0); u16(0); u16(w); u16(h); out.push(0);
+          lzw(fr); prev = ix; i++;
+          if (i % 2 === 0) onProgress(i / n);
+          if (i < n) return setTimeout(step, 0);
+          out.push(0x3B);
+          resolve({ blob: new Blob([new Uint8Array(out)], { type: 'image/gif' }), gif: true });
+        } catch (e) { reject(e); }
+      })();
     });
   }
   function pickMime() {
@@ -111,11 +179,14 @@
   function mount(o) {
     var box = document.createElement('div'); box.className = 'card-video';
     box.style.cssText = 'margin-top:14px;padding-top:14px;border-top:1px solid var(--border,#e5e5e5);display:flex;flex-direction:column;gap:10px';
-    var key = '45'; try { var sv = localStorage.getItem('cardVideoRatio'); if (/^(45|11|75|169)$/.test(sv)) key = sv; } catch (e) { /* 기본 */ }
+    var key = '45', fmt = 'mp4';
+    try { var sv = localStorage.getItem('cardVideoRatio'); if (/^(45|11|75|169)$/.test(sv)) key = sv; if (localStorage.getItem('cardVideoFmt') === 'gif') fmt = 'gif'; } catch (e) { /* 기본 */ }
     var bs = 'font:inherit;font-size:13px;font-weight:700;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border-strong,#ccc);background:var(--bg,#fff);color:var(--text,#111);cursor:pointer';
     var h = '<div style="font-weight:800;font-size:15px">영상으로 내려받기</div>' +
       '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-weight:700;font-size:13px;min-width:64px">비율</span>' +
-      RATIOS.map(function (r) { return '<button type="button" data-r="' + r[0] + '" style="' + bs + '">' + r[1] + '</button>'; }).join('') + '</div>';
+      RATIOS.map(function (r) { return '<button type="button" data-r="' + r[0] + '" style="' + bs + '">' + r[1] + '</button>'; }).join('') + '</div>' +
+      '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-weight:700;font-size:13px;min-width:64px">형식</span>' +
+      '<button type="button" data-f="mp4" style="' + bs + '">MP4 영상</button><button type="button" data-f="gif" style="' + bs + '">GIF</button></div>';
     (o.controls || []).forEach(function (c) {
       h += '<label style="display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px"><span style="min-width:64px">' + c.label + '</span>' +
         '<input type="range" data-c="' + c.id + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + c.value + '" style="flex:1;min-width:0">' +
@@ -131,10 +202,13 @@
     function sync() {
       Array.prototype.forEach.call(box.querySelectorAll('[data-r]'), function (b) { var on = b.dataset.r === key; b.style.background = on ? 'var(--accent,#1F4E8C)' : 'var(--bg,#fff)'; b.style.color = on ? '#fff' : 'var(--text,#111)'; });
       (o.controls || []).forEach(function (c) { var i = box.querySelector('input[data-c="' + c.id + '"]'); box.querySelector('[data-v="' + c.id + '"]').textContent = (+i.value).toFixed(c.step < 1 ? 1 : 0) + (c.unit || '초'); });
-      var sz = size(key); say(''); box.querySelector('[data-act="dl"]').textContent = '영상 내려받기 (MP4 · ' + sz.w + '×' + sz.h + ' · ' + o.duration(vals()).toFixed(1) + '초)';
+      Array.prototype.forEach.call(box.querySelectorAll('[data-f]'), function (b) { var on = b.dataset.f === fmt; b.style.background = on ? 'var(--accent,#1F4E8C)' : 'var(--bg,#fff)'; b.style.color = on ? '#fff' : 'var(--text,#111)'; });
+      var sz = size(key, fmt === 'gif' ? GIF_SCALE : 0); say('');
+      box.querySelector('[data-act="dl"]').textContent = (fmt === 'gif' ? 'GIF 내려받기 (' : '영상 내려받기 (MP4 · ') + sz.w + '×' + sz.h + ' · ' + o.duration(vals()).toFixed(1) + '초)';
     }
     Array.prototype.forEach.call(box.querySelectorAll('[data-r]'), function (b) { b.addEventListener('click', function () { key = b.dataset.r; try { localStorage.setItem('cardVideoRatio', key); } catch (e) { /* 무시 */ } sync(); }); });
     Array.prototype.forEach.call(box.querySelectorAll('input[data-c]'), function (i) { i.addEventListener('input', sync); });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-f]'), function (b) { b.addEventListener('click', function () { fmt = b.dataset.f; try { localStorage.setItem('cardVideoFmt', fmt); } catch (e) { /* 무시 */ } sync(); }); });
 
     // 미리보기: 화면 카드 자리에 영상 캔버스를 잠깐 띄운다 (비율 미리보기 그림이 떠 있으면 그것도 잠깐 숨긴다)
     var playing = 0;
@@ -156,15 +230,17 @@
     function download() {
       var bad = o.ready(); if (bad) return say(bad, true);
       var btn = box.querySelector('[data-act="dl"]'); btn.disabled = true;
-      var v = vals(), total = o.duration(v), P = painter(key, function (c, t) { o.draw(c, t, v); });
+      var v = vals(), total = o.duration(v), P = painter(key, function (c, t) { o.draw(c, t, v); }, fmt === 'gif' ? GIF_SCALE : 0);
       function save(r) {
         var a = document.createElement('a'); a.href = URL.createObjectURL(r.blob);
-        a.download = (o.name() || 'card') + '_' + RATIOS.filter(function (x) { return x[0] === key; })[0][1].replace(':', 'x') + (r.mp4 ? '.mp4' : '.webm');
+        a.download = (o.name() || 'card') + '_' + RATIOS.filter(function (x) { return x[0] === key; })[0][1].replace(':', 'x') + (r.gif ? '.gif' : r.mp4 ? '.mp4' : '.webm');
+        if (r.gif) { document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000); return say('GIF 로 저장했어요 (' + (r.blob.size / 1048576).toFixed(1) + 'MB)'); }
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
         say((r.mp4 ? 'MP4' : 'WebM') + ' 로 저장했어요 (' + (r.blob.size / 1048576).toFixed(1) + 'MB)' + (r.mp4 ? '' : ' · 인스타그램은 MP4 만 받아요'));
       }
       var can = typeof VideoEncoder !== 'undefined' && typeof VideoFrame !== 'undefined';
       var job = (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+        if (fmt === 'gif') { say('GIF 만드는 중…'); return encodeGif(function (t) { P.paint(t); return P.canvas; }, P.w, P.h, total, function (p) { say('GIF 만드는 중 ' + Math.round(p * 100) + '%'); }); }
         if (can) {
           say('인코딩 준비 중…');
           return encodeWebCodecs(P, total, function (p) { say('만드는 중 ' + Math.round(p * 100) + '%'); }).catch(function (e) {
@@ -186,5 +262,5 @@
   function prog(t, at, dur) { return Math.max(0, Math.min(1, (t - at) / dur)); }
   function easeOut(p) { return 1 - Math.pow(1 - p, 3); }
   function backOut(p) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); }   // 살짝 튀어나왔다 자리 잡기
-  window.CardVideo = { mount: mount, painter: painter, size: size, prog: prog, easeOut: easeOut, backOut: backOut, FPS: VFPS, SCALE: VSCALE };
+  window.CardVideo = { gif: encodeGif, GIF_SCALE: GIF_SCALE, mount: mount, painter: painter, size: size, prog: prog, easeOut: easeOut, backOut: backOut, FPS: VFPS, SCALE: VSCALE };
 })();

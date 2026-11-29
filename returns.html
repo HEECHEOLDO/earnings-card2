@@ -436,6 +436,7 @@
         <div class="ctl-row">
           <button class="btn" id="btn-preview" type="button">미리보기</button>
           <button class="btn btn-primary" id="btn-video" style="flex:1">영상 내려받기</button>
+          <button class="btn" id="btn-gif" type="button">GIF</button>
         </div>
         <p class="hint" style="margin-top:8px" id="v-note">
           제목 → 기간 → 원 하나씩 → 연평균 순서로 나타납니다. 9:16 은 위아래를 종이색으로 늘립니다 · 60fps · 소리 없음.
@@ -1212,7 +1213,8 @@
       return;
     }
     ctx.save();
-    ctx.setTransform(VSCALE, 0, 0, VSCALE, 0, 0);
+    var vk = ctx.canvas.width / (tall ? TALL_W : CW);          // 영상은 VSCALE, GIF 는 절반 — 캔버스 폭에 맞춘다
+    ctx.setTransform(vk, 0, 0, vk, 0, 0);
     if (tall) drawTall(ctx, anim); else drawCard(ctx, anim);
     ctx.restore();
   }
@@ -1419,6 +1421,26 @@
   });
   document.getElementById('btn-preview').addEventListener('click', playPreview);
   document.getElementById('btn-video').addEventListener('click', exportVideo);
+  // GIF (2026-11): 영상과 같은 장면을 절반 크기·20fps 로 (card-video.js 의 GIF 만들기)
+  document.getElementById('btn-gif').addEventListener('click', function () {
+    if (!state.rows.length) return vsay('먼저 종목을 불러오세요.', 'err');
+    if (!window.CardVideo || !window.CardVideo.gif) return vsay('GIF 를 만들 수 없어요.', 'err');
+    var b = this; b.disabled = true;
+    var rk = document.getElementById('v-ratio').value, tall = rk === '916', k = window.CardVideo.GIF_SCALE;
+    var wr = (rk === '75' || rk === '169') && window.CardRatio ? window.CardRatio.sizes[rk] : null;
+    var gw = Math.round((tall ? TALL_W : wr ? wr[0] : CW) * k), gh = Math.round((tall ? TALL_H : wr ? wr[1] : CH) * k);
+    var g = document.createElement('canvas'); g.width = gw; g.height = gh;
+    var gctx = g.getContext('2d'), tl = timeline();
+    vsay('GIF 만드는 중…');
+    window.CardVideo.gif(function (t) { drawVideoFrame(gctx, animAt(t), tall); return g; }, gw, gh, tl.total, function (p) { vsay('GIF 만드는 중 ' + Math.round(p * 100) + '%'); })
+      .then(function (r) {
+        var a = document.createElement('a'); a.href = URL.createObjectURL(r.blob);
+        a.download = (state.name || 'returns') + '_' + gw + 'x' + gh + '.gif';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
+        vsay('GIF 로 저장했습니다 (' + (r.blob.size / 1048576).toFixed(1) + 'MB).', 'ok');
+      }).catch(function (e) { vsay('GIF 를 만들지 못했습니다: ' + (e && e.message || e), 'err'); })
+      .then(function () { b.disabled = false; });
+  });
 
   /* ============================================================
      오버레이 UI
@@ -1922,5 +1944,6 @@
 <script src="./health.js" defer></script>
 <script>window.CARD_RATIO_BIGTITLE = false; window.CARD_RATIO_TB = 230;</script>
 <script src="./card-ratio.js?v=1129c"></script>
+<script src="./card-video.js?v=1129d"></script>
 </body>
 </html>
