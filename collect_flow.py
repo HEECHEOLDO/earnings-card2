@@ -1225,12 +1225,20 @@ def work_kr(job):
     t0, c0 = time.time(), C._call_count
     try:
         ulmeta = (jl(os.path.join("data", "unlisted", code + ".json"), {}) or {}) if mk == "UL" else {}
+        x = None
         if mk == "UL" and ulmeta.get("source") == "audit":
-            import flow_audit as FA
-            x = FA.flow(code)
-            why = FA.WHY
-            if x and old and old.get("src") == x.get("src") and old.get("ver") == VER and old.get("uver") == UL_VER:
-                x = "SAME"
+            # 감사보고서만 받던 비상장도 분기·반기·사업보고서를 내기 시작하면(한수원·빗썸·당근마켓 등) 그쪽이 더 새 기간이다 (2026-11)
+            FX.WHY = ""
+            x = kr_xbrl(corp, old if old and not str(old.get("report", "")).startswith("감사") else None)
+            why = FX.WHY
+            if isinstance(x, dict) and old and str(old.get("end", "")) > str(x.get("end", "")):
+                x = None                                 # 정기보고서가 감사보고서보다 옛 기간이면 감사보고서로
+            if not x:
+                import flow_audit as FA
+                x = FA.flow(code)
+                why = FA.WHY
+                if x and old and old.get("src") == x.get("src") and old.get("ver") == VER and old.get("uver") == UL_VER:
+                    x = "SAME"
         else:
             FX.WHY = ""
             x = kr_xbrl(corp, old)
