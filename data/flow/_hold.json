@@ -44,6 +44,24 @@
 "why": "실적 자료와 다름 (매출 3993.9 vs 3993.9) · DART API 와는 일치하지만 실적 탭과 3배 넘게 달라(통화·단위) 보류",
 "period": "'26년 7~9월"
 },
+"TAP": {
+"name": "Molson Coors Beverage",
+"market": "US",
+"why": "미국 실적 자료와 다름",
+"period": "'26년 7~9월"
+},
+"NTAP": {
+"name": "NetApp",
+"market": "US",
+"why": "미국 실적 자료와 다름",
+"period": "'26년 4~7월"
+},
+"AWK": {
+"name": "American Water Works",
+"market": "US",
+"why": "미국 실적 자료와 다름",
+"period": "'26년 7~9월"
+},
 "00156628": {
 "name": "한국경제신문",
 "market": "UL",
