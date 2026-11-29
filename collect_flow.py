@@ -1423,6 +1423,8 @@ def main():
                 pr, old = 2, dict(old, src=None)             # 누적 비중으로 어림했던 매출 구분 — 앞 보고서 누적을 빼서 실제 값으로 다시
             elif old and "xcheck" not in old and not usable(code):
                 pr, old = (2 if pr is None else pr), None   # 아직 검증 못 한 카드 — DART API 로 맞춰 보려고 다시 (그대로 건너뛰지 않게)
+            if FORCE:
+                pr, old = 0, (dict(old, src=None) if old else None)   # 손으로 고른 곳은 무조건 다시 읽는다
             if pr is not None:
                 jobs.append((pr, i, "KR", code, info["corp_code"], old, mc[code].get("n")))
         for i, c in enumerate(ul):
@@ -1431,6 +1433,8 @@ def main():
             pr, old = retry_held(c["code"], pr, old)
             if old and old.get("uver") != UL_VER:
                 pr, old = -1, None                       # 비상장은 탭 회사 수가 적어 먼저 다시 읽는다
+            if FORCE:
+                pr, old = 0, (dict(old, src=None) if old else None)   # 손으로 고른 곳은 무조건 다시 읽는다 (예전 실패도)
             if pr is not None:
                 jobs.append((pr, i, "UL", c["code"], c["code"], old, c.get("name")))
         jobs.sort(key=lambda j: (j[0], j[1]))
