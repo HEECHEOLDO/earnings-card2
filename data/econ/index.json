@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "items": {
   "gold": {
    "ok": true,
@@ -44,7 +44,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 933
+   "n": 932
   },
   "natgas": {
    "ok": true,
@@ -61,7 +61,7 @@
    "unit": "달러",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261127,
+   "last": 20261128,
    "n": 1147
   },
   "eth": {
@@ -70,7 +70,7 @@
    "unit": "달러",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261127,
+   "last": 20261128,
    "n": 1147
   },
   "dxy": {
@@ -80,7 +80,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 957
+   "n": 956
   },
   "vix": {
    "ok": true,
@@ -89,7 +89,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 934
+   "n": 933
   },
   "us10y": {
    "ok": true,
@@ -98,7 +98,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 923
+   "n": 922
   },
   "us2y": {
    "ok": true,
@@ -107,7 +107,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 925
+   "n": 924
   },
   "kr10y": {
    "ok": true,
@@ -116,7 +116,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 949
+   "n": 948
   },
   "kr3y": {
    "ok": false,
@@ -129,7 +129,7 @@
    "unit": "%",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261127,
+   "last": 20261128,
    "n": 947
   },
   "usdkrw": {
@@ -139,7 +139,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 975
+   "n": 974
   },
   "jpykrw": {
    "ok": true,
@@ -157,7 +157,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 970
+   "n": 1017
   },
   "cnykrw": {
    "ok": true,
@@ -166,7 +166,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 998
+   "n": 997
   },
   "us_rate": {
    "ok": true,
