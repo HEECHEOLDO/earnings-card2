@@ -224,7 +224,7 @@
     if (CAP) { pend = 1; return; }                // 만드는 중이면 끝난 뒤 한 번 더
     var tok = CAP = Date.now(); busy = tok; pend = 0;
     try { BTN.click(); } catch (e) { CAP = 0; }
-    setTimeout(function () { if (CAP === tok) CAP = 0; if (pend) refresh(); }, 4000);
+    setTimeout(function () { if (CAP === tok) CAP = 0; if (pend) refresh(); }, 20000);   // 영상 미리보기 등으로 바쁠 때 늦게 끝나도 진짜 내려받기로 새지 않게 (예전 4초)
   }
   function view() {
     if (!DISP) return;
@@ -251,7 +251,15 @@
     DISP = ['card', 'card-canvas', 'cv'].map(function (id) { return document.getElementById(id); }).filter(function (c) { return c && c.tagName === 'CANVAS'; })[0] || null;
     var note = document.createElement('div'); note.style.cssText = 'font-size:12px;opacity:.7;margin:-2px 0 6px'; note.textContent = '4:5 가 아니면 미리보기도 그 비율로 보여요 · 사진 위치 옮기기는 4:5 에서';
     btn.parentNode.insertBefore(note, btn);
-    w.querySelector('select').addEventListener('change', function () { cur = this.value; try { localStorage.setItem('cardRatio', cur); } catch (e) { /* 무시 */ } label(); view(); });
+    w.querySelector('select').addEventListener('change', function () { choose(this.value); });
+    // 사진 비율과 영상 비율은 하나로 움직인다 — 어느 쪽에서 바꿔도 같이 (2026-11)
+    choose = function (k, quiet) {
+      if (!R[k] || k === cur) return;
+      cur = k; try { localStorage.setItem('cardRatio', cur); } catch (e) { /* 무시 */ }
+      var sel = document.getElementById('card-ratio'); if (sel && sel.value !== k) sel.value = k;
+      label(); view();
+      if (!quiet) try { window.dispatchEvent(new CustomEvent('cardratio', { detail: k })); } catch (e) { /* 무시 */ }
+    };
     function label() {     // 단추 글자의 크기 표시도 고른 비율로
       var r = R[cur], m = btn.textContent.match(/\((\d+)×(\d+)\)/);
       if (m) btn.textContent = btn.textContent.replace(m[0], '(' + r[0] * 3 + '×' + r[1] * 3 + ')');
@@ -297,6 +305,7 @@
       return ctx;
     } };
   }
-  window.CardRatio = { get: function () { return cur; }, set: function (k) { if (R[k]) cur = k; }, sizes: R, frame: frame };
+  var choose = function (k) { if (R[k]) cur = k; };
+  window.CardRatio = { get: function () { return cur; }, set: function (k) { if (R[k]) cur = k; }, choose: function (k, q) { choose(k, q); }, sizes: R, frame: frame };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

@@ -1932,8 +1932,18 @@
         x.classList.toggle('on', x === b);
       });
       videoNote();
+      if (b.dataset.r !== '916' && window.CardRatio && window.CardRatio.choose) window.CardRatio.choose(b.dataset.r);   // 사진 '비율'도 같이
     });
   });
+  function ratioFromPng(k) {                   // 사진 '비율'을 바꾸면 영상 비율도 같이 (9:16 은 영상만 있어서 그대로)
+    var b = document.querySelector('.ratio-b[data-r="' + k + '"]'); if (!b || b.classList.contains('on')) return;
+    document.getElementById('v-ratio').value = k;
+    Array.prototype.forEach.call(document.querySelectorAll('.ratio-b'), function (x) { x.classList.toggle('on', x === b); });
+    videoNote();
+  }
+  window.addEventListener('cardratio', function (e) { ratioFromPng(e.detail); });
+  function ratioInit() { if (window.CardRatio && window.CardRatio.get() !== '45') ratioFromPng(window.CardRatio.get()); }   // 사진을 7:5·16:9 로 골라 뒀으면 영상도 (4:5 면 기본 9:16 그대로)
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(ratioInit, 0); }); else setTimeout(ratioInit, 0);
 
   /* ---------- 시작 ---------- */
   document.getElementById('f-to').value = new Date().getFullYear();
@@ -1943,7 +1953,7 @@
 </script>
 <script src="./health.js" defer></script>
 <script>window.CARD_RATIO_BIGTITLE = false; window.CARD_RATIO_TB = 230;</script>
-<script src="./card-ratio.js?v=1129c"></script>
-<script src="./card-video.js?v=1129d"></script>
+<script src="./card-ratio.js?v=1129e"></script>
+<script src="./card-video.js?v=1129e"></script>
 </body>
 </html>

@@ -180,7 +180,8 @@
     var box = document.createElement('div'); box.className = 'card-video';
     box.style.cssText = 'margin-top:14px;padding-top:14px;border-top:1px solid var(--border,#e5e5e5);display:flex;flex-direction:column;gap:10px';
     var key = '45', fmt = 'mp4';
-    try { var sv = localStorage.getItem('cardVideoRatio'); if (/^(45|11|75|169)$/.test(sv)) key = sv; if (localStorage.getItem('cardVideoFmt') === 'gif') fmt = 'gif'; } catch (e) { /* 기본 */ }
+    try { if (localStorage.getItem('cardVideoFmt') === 'gif') fmt = 'gif'; } catch (e) { /* 기본 */ }
+    if (window.CardRatio && /^(45|11|75|169)$/.test(window.CardRatio.get())) key = window.CardRatio.get();   // 비율은 사진 '비율'과 하나
     var bs = 'font:inherit;font-size:13px;font-weight:700;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--border-strong,#ccc);background:var(--bg,#fff);color:var(--text,#111);cursor:pointer';
     var h = '<div style="font-weight:800;font-size:15px">영상으로 내려받기</div>' +
       '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="font-weight:700;font-size:13px;min-width:64px">비율</span>' +
@@ -206,7 +207,8 @@
       var sz = size(key, fmt === 'gif' ? GIF_SCALE : 0); say('');
       box.querySelector('[data-act="dl"]').textContent = (fmt === 'gif' ? 'GIF 내려받기 (' : '영상 내려받기 (MP4 · ') + sz.w + '×' + sz.h + ' · ' + o.duration(vals()).toFixed(1) + '초)';
     }
-    Array.prototype.forEach.call(box.querySelectorAll('[data-r]'), function (b) { b.addEventListener('click', function () { key = b.dataset.r; try { localStorage.setItem('cardVideoRatio', key); } catch (e) { /* 무시 */ } sync(); }); });
+    Array.prototype.forEach.call(box.querySelectorAll('[data-r]'), function (b) { b.addEventListener('click', function () { key = b.dataset.r; if (window.CardRatio && window.CardRatio.choose) window.CardRatio.choose(key); sync(); }); });
+    window.addEventListener('cardratio', function (e) { if (/^(45|11|75|169)$/.test(e.detail)) { key = e.detail; sync(); } });
     Array.prototype.forEach.call(box.querySelectorAll('input[data-c]'), function (i) { i.addEventListener('input', sync); });
     Array.prototype.forEach.call(box.querySelectorAll('[data-f]'), function (b) { b.addEventListener('click', function () { fmt = b.dataset.f; try { localStorage.setItem('cardVideoFmt', fmt); } catch (e) { /* 무시 */ } sync(); }); });
 
@@ -255,6 +257,8 @@
     box.querySelector('[data-act="pv"]').addEventListener('click', preview);
     box.querySelector('[data-act="dl"]').addEventListener('click', download);
     sync();
+    function fromPng() { if (window.CardRatio && /^(45|11|75|169)$/.test(window.CardRatio.get()) && key !== window.CardRatio.get()) { key = window.CardRatio.get(); sync(); } }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(fromPng, 0); }); else setTimeout(fromPng, 0);   // card-ratio.js 가 뒤에 실리는 탭
     window.__cardVideoTest = function (k, t) { var v = vals(), P = painter(k, function (c, tt) { o.draw(c, tt, v); }); P.paint(t); return P.canvas.toDataURL('image/jpeg', 0.85); };   // 확인용
     return { refresh: sync, box: box };
   }
