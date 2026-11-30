@@ -76,3 +76,18 @@ if __name__ == '__main__':
             print('==', k, m.get('name'), res[k])
             if res[k] == 'none' and V:
                 run(k, True)
+            elif res[k] in ('new_q', 'cum_sub', 'cum_sub_bad', 'cum_noprevmatch'):
+                r, g = run(k)
+                sg = g[0] if g else {}
+                print('   ', round(sum(sg.values()) / 1e8), '억 |', ' · '.join('%s %d' % (n, round(v / 1e8)) for n, v in list(sg.items())[:9]), '| 조정', round((g[1] if g else 0) / 1e8))
+    DUMP = [x for x in os.environ.get('DUMP', '').split(',') if x]
+    for k in DUMP:                       # 표 원본 보기: 종목코드 (부문 표 같아 보이는 것만)
+        doc = load(k, 'cur')
+        if not doc:
+            continue
+        print('#### 표', k)
+        for rows, u, ctx in FA._tables(doc):
+            if len(rows) >= 4 and rows[0] and CF.SEG2_HEADW.search(re.sub(r"\s+", "", rows[0][0])) and any(any(CF.SEG2_TOT.match(re.sub(r"\s+", "", c)) for c in r[:3]) for r in rows):
+                print('--- ctx', repr(ctx[-70:]), 'u', u)
+                for r in rows[:30]:
+                    print('   |', ' | '.join(c.strip()[:18] for c in r))

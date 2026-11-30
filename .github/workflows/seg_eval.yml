@@ -9,6 +9,9 @@ on:
       verbose:
         description: 자세히 볼 결과 (none,cum_sub_bad … 또는 all)
         default: 'none'
+      dump:
+        description: 표 원본 볼 종목코드 (쉼표)
+        default: ''
 permissions:
   contents: read
   actions: read
@@ -29,4 +32,5 @@ jobs:
       - name: 시험
         env:
           VERBOSE: ${{ inputs.verbose }}
+          DUMP: ${{ inputs.dump }}
         run: python3 tools/seg_eval.py
