@@ -493,9 +493,8 @@ def seg_table2(tabs, total, debug=None):
     import probe_audit as P
     def clean(c):
         return re.sub(r"\(\s*-?[\d.,]+\s*%\s*\)$", "", (c or "").strip())
-    def first(t):      # '구분·사업부문'이 맨 앞인 표 먼저 — '주요품목'이 맨 앞인 표는 이름이 설명 글이다 (이마트 '식품,의류등상품,…')
-        return 0 if t[0] and t[0][0] and re.match(r"^(구분|사업부문|부문|사업부|사업구분|부문명)$", re.sub(r"\s+", "", t[0][0][0])) else 1
-    for rows, u, ctx in sorted(tabs, key=first):
+    desc = None        # 이름이 설명 글인 표(이마트 '주요품목' 표: '식품,의류등상품,…')는 뒤에 같은 매출을 부문 이름으로 나눈 표가 있으면 그것을 쓴다
+    for rows, u, ctx in tabs:
         if len(rows) < 4 or not rows[0]:
             continue
         h0 = re.sub(r"\s+", "", rows[0][0])
@@ -568,8 +567,11 @@ def seg_table2(tabs, total, debug=None):
             if debug is not None:
                 debug.append(("합 안 맞음", ctx[-60:], round((sum(segs.values()) + elim) / 1e8), round(total / 1e8), list(segs)[:6]))
             continue
+        if any(seg_desc(n) for n in segs):
+            desc = desc or ({n: segs[n] for n in order}, elim)
+            continue
         return ({n: segs[n] for n in order}, elim)
-    return None
+    return desc
 
 
 def prev_seg_table(r0, rows, names=None):
