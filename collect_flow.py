@@ -387,6 +387,7 @@ def prev_cum_segs(r0, rows, names):
 
 
 SEGT_HEAD = re.compile(r"^(사업부문|부문|사업부|구분|사업구분|부문명|매출유형|품목|제품구분|제품)$")
+SEGT_HEADSEG = re.compile(r"^(사업부문|부문|사업부|사업구분|부문명)$")
 SEGT_NAME = re.compile(r"^(품목|제품명|품목명|주요제품)$")      # '매출유형 | 품목 | … | 매출액' 표는 품목 칸이 이름 (샘씨엔에스 NAND·DRAM STF)
 SEGT_SUB = re.compile(r"^(소계|소합계)$")
 SEGT_PER = re.compile(r"^(제\d+기|당기|당분기|당반기|\d{4}년)")
@@ -411,7 +412,34 @@ def seg_table(tabs, total):
             ai = next((i for i, c in enumerate(h) if i and SEGT_PER.match(c)), None)
         if ai is None:
             continue
-        ni = next((i for i, c in enumerate(h) if SEGT_NAME.match(c)), 0)
+        ni0 = next((i for i, c in enumerate(h) if SEGT_NAME.match(c)), 0)
+        # 맨 앞 칸이 '사업부문'이면 그 칸이 이름 (품목 칸은 설명 — SK스퀘어 '운송주선업및모빌리티사업등'), '매출유형 | 품목'이면 품목 칸 먼저, 설명 같으면 맨 앞 칸
+        #   사업부문 칸으로 부문이 하나뿐이면(JYP '엔터테인먼트') 품목 칸으로
+        order = [0] if not ni0 else [0, ni0] if SEGT_HEADSEG.match(h[0]) else [ni0, 0]
+        for k, ni in enumerate(order):
+            got = _seg_rows(rows, u, ai, ni, total)
+            if not got or "" in got[0] or (ni and any(seg_desc(n) for n in got[0])):
+                continue
+            if k + 1 < len(order) and sum(1 for x in got[0].values() if x >= abs(total) * 0.01) < 2:
+                best = best or got
+                continue
+            best = got
+            break
+        if best:
+            break
+    return best
+
+
+def seg_desc(n):
+    """부문 이름이 아니라 설명 글 같은지 — 쉼표 둘 이상, 너무 긺 ('식품,의류등상품,수수료및임대료수입등')"""
+    n = re.sub(r"\s+", "", n)
+    return n.count(",") + n.count("，") >= 2 or len(n) > 24
+
+
+def _seg_rows(rows, u, ai, ni, total):
+    """seg_table 의 한 표 읽기 — ni 칸을 이름으로"""
+    import probe_audit as P
+    if True:
         segs, elim, tot = {}, 0.0, None
         for r in rows[1:]:
             if not r:
@@ -441,15 +469,13 @@ def seg_table(tabs, total):
                 continue
             segs[n] = segs.get(n, 0.0) + x * u
         if len(segs) < 2 or tot is None:
-            continue
+            return None
         unit_tol = max(u, 1) * (len(segs) + 2)
         if abs(tot - total) > max(unit_tol, abs(total) * 0.0002):
-            continue
+            return None
         if abs(sum(segs.values()) + elim - tot) > unit_tol:
-            continue
-        best = (segs, elim)
-        break
-    return best
+            return None
+        return (segs, elim)
 
 
 SEG2_TOT = re.compile(r"^(합계|계|총계|총합계|매출합계|매출액합계|연결합계|연결매출액|연결매출|연결실적|합\s*계|총\s*계|매출총계|전체|합계\(연결\))$")
@@ -473,6 +499,7 @@ def seg_table2(tabs, total, debug=None):
     import probe_audit as P
     def clean(c):
         return re.sub(r"\(\s*-?[\d.,]+\s*%\s*\)$", "", (c or "").strip())
+    desc = None        # 이름이 설명 글인 표(이마트 '주요품목' 표: '식품,의류등상품,…')는 뒤에 같은 매출을 부문 이름으로 나눈 표가 있으면 그것을 쓴다
     for rows, u, ctx in tabs:
         if len(rows) < 4 or not rows[0]:
             continue
@@ -546,8 +573,11 @@ def seg_table2(tabs, total, debug=None):
             if debug is not None:
                 debug.append(("합 안 맞음", ctx[-60:], round((sum(segs.values()) + elim) / 1e8), round(total / 1e8), list(segs)[:6]))
             continue
+        if any(seg_desc(n) for n in segs):
+            desc = desc or ({n: segs[n] for n in order}, elim)
+            continue
         return ({n: segs[n] for n in order}, elim)
-    return None
+    return desc
 
 
 def prev_seg_table(r0, rows, names=None):
@@ -889,7 +919,7 @@ def _seg_score(g):
     return (0 if geo else 1, len(g))
 
 
-SEG_VER = "4"                                   # 3: 매출유형·품목 칸이 있는 표(행 병합)도 읽는다 · 2: 누적 매출 표 → 앞 보고서 누적을 빼서 3개월 실제 값 · 4: 새 읽기(seg_table2)
+SEG_VER = "5"                                   # 5: 이름 칸 — 사업부문 칸 우선, 품목 칸이 설명 글이면 맨 앞 칸 · 3: 매출유형·품목 칸이 있는 표(행 병합)도 읽는다 · 2: 누적 매출 표 → 앞 보고서 누적을 빼서 3개월 실제 값 · 4: 새 읽기(seg_table2)
 PR_VER = "5"                                    # 실적 발표 표 읽는 방식 — 바꾸면 그 카드를 다시 읽는다
 
 
@@ -1533,6 +1563,8 @@ def main():
                 pr, old = 2, None                       # 매출 구분·판관비 세부가 없던 회사 — 보고서 원문에서 다시
             elif old and "비중" in (old.get("seg_note") or "") and old.get("segv") != SEG_VER and pr is None:
                 pr, old = 2, dict(old, src=None)             # 누적 비중으로 어림했던 매출 구분 — 앞 보고서 누적을 빼서 실제 값으로 다시
+            elif old and old.get("segs") and re.search(r"표|누적", old.get("seg_from") or "") and old.get("segv") != SEG_VER and pr is None:
+                pr, old = 2, dict(old, src=None)             # 원문 표로 읽은 매출 구분 — 이름 칸을 잘못 골랐을 수 있어 다시 (5: 품목 설명 대신 사업부문 이름)
             elif old and "xcheck" not in old and not usable(code):
                 pr, old = (2 if pr is None else pr), None   # 아직 검증 못 한 카드 — DART API 로 맞춰 보려고 다시 (그대로 건너뛰지 않게)
             if FORCE:
