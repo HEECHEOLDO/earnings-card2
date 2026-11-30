@@ -150,7 +150,7 @@ def us_one(t, cik):
 
 
 # ------------------------------------------------------------------ 공시 원본(XBRL): 3개월 손익 + 매출 종류
-DOC_VER = 3                                        # 국내: 보고서 원문 대체(매출 구분·판관비 세부) — 세부가 없던 회사만 다시 · 3: 매출유형·품목 표(행 병합)
+DOC_VER = 4                                        # 국내: 보고서 원문 대체(매출 구분·판관비 세부) — 세부가 없던 회사만 다시 · 3: 매출유형·품목 표(행 병합) · 4: 사업부문 매출 표(기간 칸 병합·단순합계) 새 읽기
 US_VER = 3                                         # 미국 읽는 법이 바뀌면 올림 — 세부·매출 구분이 없던(또는 달력 분기 대체값) 미국 회사만 다시
 UL_VER = 3                                         # 비상장(감사보고서) 읽는 법이 바뀌면 올림 — 비상장만 다시
 VER = 9                                            # 계산 방식이 바뀌면 올려서 다시 계산
@@ -455,8 +455,14 @@ def seg_table(tabs, total):
 SEG2_TOT = re.compile(r"^(합계|계|총계|총합계|매출합계|매출액합계|연결합계|연결매출액|연결매출|연결실적|합\s*계|총\s*계|매출총계|전체|합계\(연결\))$")
 SEG2_HEADW = re.compile(r"구분|부문|사업|품목|제품|매출유형|회사|법인")
 SEG2_SUM = re.compile(r"^(단순합계|단순합|합계\(단순\)|조정전합계|내부거래제거전합계|부문합계)$")     # 연결조정 전 합 — 부문으로 더하지 않는다
-SEG2_JUNK = re.compile(r"고객과의계약|기타원천|한시점|기간에걸쳐|수익인식|이행시기|이전시기|이행의무|재화또는용역의유형|영업이익|자산총계|부채총계")   # 수익 인식 방식 표 · 부문 손익 표는 매출 구조가 아니다
+SEG2_JUNK = re.compile(r"고객과의계약|기타원천|한시점|기간에걸쳐|수익인식|이행시기|이전시기|이행의무|재화또는용역의유형|영업이익|자산총계|부채총계"
+                       r"|^(토지|건물|구축물|기계장치|차량운반구|공기구비품|건설중인자산|매입채무|단기차입금|장기차입금|사채|유동성사채|리스부채|미지급금|소계)$")   # 수익 인식 방식 표 · 부문 손익 표는 매출 구조가 아니다
 SEG2_SKIP = re.compile(r"^(매출액|매출|구성비|비중|비율|금액|수량|단가|%|\(%\)|매출형태|내수|수출|국내|해외|로컬|합계)$")
+
+
+def seg_ok(got):
+    """읽은 부문 표가 매출 구조로 쓸 만한지 — 수익 인식 방식·자산·부채 표나 '소계' 같은 이름이 섞이면 버린다"""
+    return bool(got) and not any(SEG2_JUNK.search(re.sub(r"\s+", "", n)) for n in got[0])
 
 
 def seg_table2(tabs, total, debug=None):
@@ -473,7 +479,7 @@ def seg_table2(tabs, total, debug=None):
         h0 = re.sub(r"\s+", "", rows[0][0])
         if not SEG2_HEADW.search(h0) or len(h0) > 12:
             continue
-        if re.search(r"연구개발|수주|생산|가동|원재료|가격|재고|설비|임원|주주|차입|사채|특허", ctx[-160:]):
+        if re.search(r"연구개발|수주|생산|가동|원재료|가격|재고|설비|임원|주주|차입|사채|특허|유형자산|금융부채|담보|만기", ctx[-160:]):
             continue
         width = max(len(r) for r in rows)
         # 합계 줄: 맨 앞(또는 병합으로 앞쪽) 칸이 합계 · 그 줄 숫자 중 total 과 맞는 것의 오른쪽부터 위치
@@ -544,7 +550,7 @@ def seg_table2(tabs, total, debug=None):
     return None
 
 
-def prev_seg_table(r0, rows):
+def prev_seg_table(r0, rows, names=None):
     """바로 앞 정기보고서(1~6월 누적 또는 1분기)의 같은 사업부문 매출 표 → ({부문: 원}, 연결조정) 또는 None"""
     import flow_audit as FA
     import probe_audit as P
@@ -559,6 +565,15 @@ def prev_seg_table(r0, rows):
     doc = P.fetch_doc(pv["rcept_no"])
     tabs = FA._tables(doc) if doc else []
     for rows_, u, c in tabs:                          # 앞 보고서 표는 자기 합계와만 맞으면 된다 (이번 분기 합 검산으로 다시 확인)
+        if names and len(rows_) >= 4 and rows_[0]:   # 새 읽기(seg_table2): 이번 보고서와 같은 부문 이름이 다 나오는 표
+            for r in rows_[1:]:
+                if r and any(SEG2_TOT.match(re.sub(r"\s+", "", x)) for x in r[:3]):
+                    for x in r[1:]:
+                        t = P.num(re.sub(r"\(\s*-?[\d.,]+\s*%\s*\)$", "", x.strip()))
+                        if t and t > 0:
+                            got = seg_table2([(rows_, u, c)], t * u)
+                            if got and set(got[0]) == set(names):
+                                return got
         if len(rows_) >= 4 and rows_[0] and SEGT_HEAD.match(re.sub(r"\s+", "", rows_[0][0])):
             for r in rows_[1:]:
                 if r and SEGT_TOT.match(re.sub(r"\s+", "", r[0])):
@@ -591,15 +606,18 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
     if want_s and tabs:                           # 사업부문별 매출 표 ('주요 제품 현황' 등) — 이번 분기 그대로이거나, 누적이면 앞 보고서 누적을 뺀다
         tol = lambda a, b: abs(a - b) <= max(abs(b) * 0.0005, 5e6)      # noqa: E731
         got = seg_table(tabs, v["rev"])
+        got = got if seg_ok(got) else seg_table2(tabs, v["rev"])
         if got:
             v["segs"] = [[n, x] for n, x in sorted(got[0].items(), key=lambda t: -t[1]) if x > 0]
             v.pop("seg_note", None); v["seg_from"] = "부문 표"; want_s = False
         elif v.get("cum_rev"):
             got = seg_table(tabs, v["cum_rev"])
-            pv = prev_seg_table(r0, rows or []) if got else None
+            got = got if seg_ok(got) else seg_table2(tabs, v["cum_rev"])
+            pv = prev_seg_table(r0, rows or [], set(got[0])) if got else None
             if got and pv and set(got[0]) == set(pv[0]):
                 q = {n: got[0][n] - pv[0][n] for n in got[0]}
-                if all(x >= 0 for x in q.values()) and tol(sum(q.values()) + (got[1] - pv[1]), v["rev"]):
+                if all(x >= 0 for x in q.values()) and tol(sum(q.values()) + (got[1] - pv[1]), v["rev"]) \
+                        and sum(1 for x in q.values() if x >= abs(v["rev"]) * 0.01) >= 2:
                     v["segs"] = [[n, x] for n, x in sorted(q.items(), key=lambda t: -t[1]) if x > 0]
                     v.pop("seg_note", None); v["seg_from"] = "부문 표 누적 빼기"; want_s = False
                 else:
@@ -871,7 +889,7 @@ def _seg_score(g):
     return (0 if geo else 1, len(g))
 
 
-SEG_VER = "3"                                   # 3: 매출유형·품목 칸이 있는 표(행 병합)도 읽는다 · 2: 누적 매출 표 → 앞 보고서 누적을 빼서 3개월 실제 값
+SEG_VER = "4"                                   # 3: 매출유형·품목 칸이 있는 표(행 병합)도 읽는다 · 2: 누적 매출 표 → 앞 보고서 누적을 빼서 3개월 실제 값 · 4: 새 읽기(seg_table2)
 PR_VER = "5"                                    # 실적 발표 표 읽는 방식 — 바꾸면 그 카드를 다시 읽는다
 
 

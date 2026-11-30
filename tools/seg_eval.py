@@ -25,14 +25,15 @@ def run(code, verbose=False):
     cum = (m.get('cum_rev') or 0) * (1e8 if m.get('cum_rev') and abs(m['cum_rev']) < 1e7 else 1)
     tabs = FA._tables(doc)
     got = CF.seg_table(tabs, rev)
-    if got:
+    if CF.seg_ok(got):
         return 'old_q', got
     dbg = []
     got = CF.seg_table2(tabs, rev, dbg)
     if got:
         return 'new_q', got
     if cum:
-        g2 = CF.seg_table(tabs, cum) or CF.seg_table2(tabs, cum, dbg)
+        g2 = CF.seg_table(tabs, cum)
+        g2 = g2 if CF.seg_ok(g2) else CF.seg_table2(tabs, cum, dbg)
         if g2:
             pdoc = load(code, 'prev')
             if not pdoc:
