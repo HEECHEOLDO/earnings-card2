@@ -414,11 +414,17 @@ def seg_table(tabs, total):
             continue
         ni0 = next((i for i, c in enumerate(h) if SEGT_NAME.match(c)), 0)
         # 맨 앞 칸이 '사업부문'이면 그 칸이 이름 (품목 칸은 설명 — SK스퀘어 '운송주선업및모빌리티사업등'), '매출유형 | 품목'이면 품목 칸 먼저, 설명 같으면 맨 앞 칸
-        for ni in ([0] if not ni0 or SEGT_HEADSEG.match(h[0]) else [ni0, 0]):
+        #   사업부문 칸으로 부문이 하나뿐이면(JYP '엔터테인먼트') 품목 칸으로
+        order = [0] if not ni0 else [0, ni0] if SEGT_HEADSEG.match(h[0]) else [ni0, 0]
+        for k, ni in enumerate(order):
             got = _seg_rows(rows, u, ai, ni, total)
-            if got and (ni == 0 or not any(seg_desc(n) for n in got[0])):
-                best = got
-                break
+            if not got or "" in got[0] or (ni and any(seg_desc(n) for n in got[0])):
+                continue
+            if k + 1 < len(order) and sum(1 for x in got[0].values() if x >= abs(total) * 0.01) < 2:
+                best = best or got
+                continue
+            best = got
+            break
         if best:
             break
     return best
