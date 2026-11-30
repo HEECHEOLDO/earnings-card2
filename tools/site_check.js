@@ -1,0 +1,134 @@
+#!/usr/bin/env node
+// 사이트 점검 (2026-11) — 탭마다 카드를 실제로 그려서 확인한다. 브라우저 서버 없이 Playwright 가로채기로 저장소 파일을 바로 보여 준다.
+//   node tools/site_check.js                 전체 탭
+//   node tools/site_check.js flow buy        고른 탭만 ( 'flow?code=005930' 처럼 주소 뒤도 된다 )
+//   SHOT=dir node tools/site_check.js        카드 그림도 저장
+// 확인하는 것
+//   1) 자바스크립트 오류 · 못 받은 파일(404)
+//   2) 카드가 비었는지 (그림 칸이 거의 한 색)
+//   3) 카드 글자끼리 겹침 (fillText 자리를 모아 네모끼리 겹치는지)
+//   4) 한국어 카드에 영어 낱말이 섞였는지 (회사·제품 이름일 수 있어 '주의'로만)
+//   5) 카드에 적힌 가장 늦은 날짜 (yyyy.mm.dd / mm/dd) — 오래됐으면 '주의'
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '..');
+const T = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.css': 'text/css', '.woff2': 'font/woff2', '.txt': 'text/plain' };
+const ALL = ['index', 'price', 'buy', 'returns', 'flow', 'infographic', 'us', 'moves', 'rank', 'mcap', 'vs', 'guru', 'holders', 'unlisted', 'screen', 'bubble'];
+const SHOT = process.env.SHOT;
+// 알고 있는 빈 파일 — 받기 전이라 없는 게 정상 (사이트는 없으면 그 카드를 숨긴다)
+//   경제 지표: data/econ/index.json 에 ok:false 로 적힌 것 (키·활용신청 없음 등 — 이유가 index 에 있다)
+let ECON_OFF = new Set();
+try { const it = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/econ/index.json'), 'utf8')).items || {}; ECON_OFF = new Set(Object.keys(it).filter(k => it[k] && it[k].ok === false)); } catch (e) { /* 없으면 넘긴다 */ }
+const KNOWN_404 = { test: f => { const m = f.match(/^data\/econ\/(\w+)\.json$/); return !!(m && (ECON_OFF.has(m[1]) || m[1] === 'kr_base' || m[1] === 'kr_cpi_e')); } };
+const ENG_OK = /^(AI|IT|PER|PBR|ROE|EPS|ETF|KOSPI|KOSDAQ|S&P|NASDAQ|USD|KRW|YoY|QoQ|vs|LG|SK|KT|GS|CJ|LS|HD|KB|NH|DB|HL|OCI|HMM|POSCO|NAVER|BNK|DGB|JB|F&F|DL|SPC|BGF|KCC|SBS|MBC|KBS|TV|PC|IP|B2B|B2C|R&D|ESG|M|B|K|Q[1-4]|[1-4]Q|H[12])$/;
+
+function init() {   // 페이지 스크립트보다 먼저: fillText 자리 모으기
+  const L = (window.__texts = []);
+  const P = CanvasRenderingContext2D.prototype, f0 = P.fillText;
+  for (const k of ['clearRect', 'fillRect']) {   // 캔버스 전체를 지우면(다시 그리기) 그 캔버스 글 목록도 비운다
+    const o = P[k];
+    P[k] = function (x, y, w, h) {
+      try { const t = this.getTransform(); if (x <= 1 && y <= 1 && w * t.a >= this.canvas.width * 0.95 && h * t.d >= this.canvas.height * 0.95) { const c = this.canvas; for (let i = L.length - 1; i >= 0; i--) if (L[i].c === c) L.splice(i, 1); } } catch (e) { /* 넘긴다 */ }
+      return o.apply(this, arguments);
+    };
+  }
+  P.fillText = function (s, x, y, mw) {
+    try {
+      const t = this.getTransform(), m = this.measureText(String(s));
+      let w = m.width; if (mw && w > mw) w = mw;
+      const a = this.textAlign, b = this.textBaseline;
+      const asc = m.actualBoundingBoxAscent || 0, dsc = m.actualBoundingBoxDescent || 0;
+      let x0 = a === 'center' ? x - w / 2 : (a === 'right' || a === 'end') ? x - w : x;
+      const sx = Math.hypot(t.a, t.b), sy = Math.hypot(t.c, t.d), rot = Math.abs(t.b) > 1e-6 || Math.abs(t.c) > 1e-6;
+      L.push({ c: this.canvas, s: String(s), x: t.e + x0 * sx, y: t.f + (y - asc) * sy, w: w * sx, h: (asc + dsc) * sy, rot, al: this.globalAlpha });
+    } catch (e) { /* 측정 실패는 넘긴다 */ }
+    return f0.apply(this, arguments);
+  };
+}
+
+async function check(page, tab) {
+  const errs = [], miss = [], ext = [];
+  page.removeAllListeners('pageerror'); page.removeAllListeners('response');
+  page.on('pageerror', e => errs.push(String(e.message || e).slice(0, 140)));
+  page.removeAllListeners('requestfailed');
+  page.on('requestfailed', q => { if (!q.url().startsWith('http://site.local')) ext.push(new URL(q.url()).host); });
+  page.on('response', r => { if (r.status() === 404 && r.url().startsWith('http://site.local')) miss.push(r.url().replace('http://site.local/', '')); });
+  const url = 'http://site.local/' + (tab.includes('.') || tab.includes('?') ? tab.replace(/^([^?]+)(\?|$)/, (m, a, q) => (a.endsWith('.html') ? a : a + '.html') + q) : tab + '.html');
+  await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+  await page.waitForTimeout(6000);
+  const r = await page.evaluate(() => {
+    const out = [];
+    for (const c of document.querySelectorAll('canvas')) {
+      if (c.width < 300 || c.height < 300 || !c.offsetParent) continue;
+      let blank = null;
+      try {   // 비었는지: 64칸 표본에서 서로 다른 색 수
+        const g = c.getContext('2d'), seen = new Set();
+        for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const d = g.getImageData((i + .5) * c.width / 8 | 0, (j + .5) * c.height / 8 | 0, 1, 1).data; seen.add(d.join(',')); }
+        blank = seen.size <= 2;
+      } catch (e) { /* 다른 출처 그림 */ }
+      const T = (window.__texts || []).filter(t => t.c === c && t.s.trim() && t.al > 0.05 && !t.rot);
+      // 같은 자리에 두 번 그린 글(그림자·테두리)은 하나로
+      const key = new Map(); for (const t of T) key.set([t.s, Math.round(t.x), Math.round(t.y)].join('|'), t);
+      const U = [...key.values()].slice(-600);
+      const ov = [];
+      for (let i = 0; i < U.length; i++) for (let j = i + 1; j < U.length; j++) {
+        const a = U[i], b = U[j];
+        const ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+        if (ix > 3 && iy > 3 && ix * iy > 0.25 * Math.min(a.w * a.h, b.w * b.h)) ov.push(a.s.slice(0, 20) + ' ⟷ ' + b.s.slice(0, 20));
+      }
+      const words = U.map(t => t.s).join(' ');
+      const eng = [...new Set((words.match(/[A-Za-z][A-Za-z&.'-]{3,}/g) || []))];
+      const ds = [...words.matchAll(/(20\d\d)[.\-/년 ]\s?(\d{1,2})[.\-/월 ]\s?(\d{1,2})/g)].map(m => m[1] + String(m[2]).padStart(2, '0') + String(m[3]).padStart(2, '0'));
+      out.push({ id: c.id || '(이름 없음)', w: c.width, h: c.height, blank, n: U.length, ov: [...new Set(ov)].slice(0, 8), eng: eng.slice(0, 12), last: ds.sort().pop() || null });
+    }
+    window.__texts = [];
+    return out;
+  });
+  if (SHOT) {
+    fs.mkdirSync(SHOT, { recursive: true });
+    const el = await page.$('canvas#card, canvas#card-canvas, canvas#cv');
+    if (el) await el.screenshot({ path: path.join(SHOT, tab.replace(/[^\w.-]+/g, '_') + '.png') }).catch(() => {});
+  }
+  return { tab, errs, miss: [...new Set(miss)].filter(f => !KNOWN_404.test(f.split('?')[0])), ext: [...new Set(ext)], cards: r };
+}
+
+(async () => {
+  const tabs = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 1200, height: 1500 } });
+  await ctx.addInitScript(init);
+  await ctx.route('http://site.local/**', r => {
+    const u = new URL(r.request().url()); const f = path.join(ROOT, decodeURIComponent(u.pathname));
+    if (f.startsWith(ROOT) && fs.existsSync(f) && fs.statSync(f).isFile()) r.fulfill({ body: fs.readFileSync(f), contentType: T[path.extname(f)] || 'application/octet-stream' });
+    else r.fulfill({ status: 404, body: '' });
+  });
+  const page = await ctx.newPage();
+  let bad = 0, warn = 0;
+  const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
+  for (const tab of tabs) {
+    let res;
+    try { res = await check(page, tab); } catch (e) { console.log('✗', tab, '열기 실패', String(e.message).slice(0, 100)); bad++; continue; }
+    const lines = [];
+    if (res.ext.length && res.errs.some(e => /is not defined/.test(e))) {   // 바깥 라이브러리(차트 등)를 못 받은 환경 — 사이트 문제가 아니다
+      console.log('… ' + tab + '  바깥 라이브러리를 못 받아 확인 못 함 (' + res.ext.join(', ') + ')'); continue;
+    }
+    if (res.errs.length) { lines.push('  ✗ 스크립트 오류: ' + res.errs.slice(0, 3).join(' / ')); bad++; }
+    if (res.miss.length) { lines.push('  ✗ 못 받은 파일: ' + res.miss.slice(0, 5).join(', ')); bad++; }
+    if (!res.cards.length) { lines.push('  ✗ 보이는 카드 그림 없음'); bad++; }
+    for (const c of res.cards) {
+      if (c.blank) { lines.push(`  ✗ ${c.id} 비어 있음`); bad++; }
+      if (c.ov.length) { lines.push(`  ✗ ${c.id} 글자 겹침 ${c.ov.length}곳: ` + c.ov.join(' | ')); bad++; }
+      const eng = c.eng.filter(w => !ENG_OK.test(w));
+      if (eng.length) { lines.push(`  △ ${c.id} 영어 낱말: ` + eng.join(', ')); warn++; }
+      if (c.last) {
+        const age = (Date.parse(today.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3')) - Date.parse(c.last.replace(/(\d{4})(\d\d)(\d\d)/, '$1-$2-$3'))) / 864e5;
+        if (age > 5 && age < 400) { lines.push(`  △ ${c.id} 가장 늦은 날짜 ${c.last} (${Math.round(age)}일 전)`); warn++; }
+      }
+    }
+    console.log((lines.some(l => l.includes('✗')) ? '✗ ' : lines.length ? '△ ' : '✓ ') + tab + '  (카드 ' + res.cards.map(c => `${c.id} ${c.w}×${c.h} 글 ${c.n}`).join(', ') + ')');
+    lines.forEach(l => console.log(l));
+  }
+  console.log(`\n== 끝: 탭 ${tabs.length} · 문제 ${bad} · 주의 ${warn}`);
+  await b.close();
+  process.exit(bad ? 1 : 0);
+})();
