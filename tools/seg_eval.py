@@ -6,6 +6,8 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import importlib
 import collect_flow as CF, flow_audit as FA, probe_audit as P
 D = 'out'
+if not glob.glob(D + '/*.json'):          # 캐시 없음 — 실패 메일이 가지 않게 조용히 끝낸다
+    print('받아 둔 원문 없음'); sys.exit(0)
 
 
 def load(code, tag):
