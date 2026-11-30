@@ -38,6 +38,30 @@
     } };
   }
 
+  // 왼쪽→오른쪽으로 걷히는 장면 (돈의 흐름): 다 그린 카드(full)와 제목·바닥만 있는 카드(blank)를 한 번씩만 그려 두고,
+  //   프레임마다 경계를 부드럽게(전체 폭의 7%) 옮겨 가며 겹친다 — 카드는 움직이지 않으니 매번 다시 그릴 필요가 없다
+  function wipePainter(key, o, v, sc) {
+    var A = painter(key, function (c) { o.draw(c, 0, v, 'full'); }, sc), B = painter(key, function (c) { o.draw(c, 0, v, 'blank'); }, sc);
+    var w = A.w, h = A.h, full = null, blank = null;
+    function mk() { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+    var out = mk(), tmp = mk(), octx = out.getContext('2d'), tctx = tmp.getContext('2d');
+    return { canvas: out, w: w, h: h, paint: function (t) {
+      if (!full) {
+        A.paint(0); full = mk(); full.getContext('2d').drawImage(A.canvas, 0, 0);
+        B.paint(0); blank = mk(); blank.getContext('2d').drawImage(B.canvas, 0, 0);
+      }
+      var p = Math.max(0, Math.min(1, o.wipe(t, v)));
+      octx.globalCompositeOperation = 'source-over'; octx.drawImage(p >= 1 ? full : blank, 0, 0);
+      if (p <= 0 || p >= 1) return;
+      var fe = w * 0.07, x0 = w * (o.wipeFrom || 0.04) - fe, x1 = w * (o.wipeTo || 0.97) + fe, xw = x0 + (x1 - x0) * p;
+      tctx.globalCompositeOperation = 'source-over'; tctx.clearRect(0, 0, w, h); tctx.drawImage(full, 0, 0);
+      var g = tctx.createLinearGradient(xw - fe, 0, xw, 0); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      tctx.globalCompositeOperation = 'destination-in'; tctx.fillStyle = g; tctx.fillRect(0, 0, w, h);
+      octx.drawImage(tmp, 0, 0);
+    } };
+  }
+  function makePainter(key, o, v, sc) { return o.wipe ? wipePainter(key, o, v, sc) : painter(key, function (c, t) { o.draw(c, t, v); }, sc); }
+
   function encodeWebCodecs(P, total, onProgress) {
     return import('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/build/mp4-muxer.mjs').then(function (M) {
       var codecs = ['avc1.640033', 'avc1.64002A', 'avc1.4D4028', 'avc1.42E028', 'avc1.42E01E'], cfg = null;
@@ -217,7 +241,7 @@
     function preview() {
       var bad = o.ready(); if (bad) return say(bad, true);
       if (playing) { playing = 0; return; }
-      var v = vals(), total = o.duration(v), P = painter(key, function (c, t) { o.draw(c, t, v); });
+      var v = vals(), total = o.duration(v), P = makePainter(key, o, v);
       var d = o.display, hid = [];
       [d, d.nextSibling].forEach(function (el) { if (el && el.nodeType === 1 && (el === d || el.alt === '저장될 카드 미리보기') && el.style.display !== 'none') { hid.push([el, el.style.display]); el.style.display = 'none'; } });
       var cv = P.canvas; cv.style.cssText = 'width:100%;height:auto;display:block;border-radius:' + (getComputedStyle(d).borderRadius || '0');
@@ -232,7 +256,7 @@
     function download() {
       var bad = o.ready(); if (bad) return say(bad, true);
       var btn = box.querySelector('[data-act="dl"]'); btn.disabled = true;
-      var v = vals(), total = o.duration(v), P = painter(key, function (c, t) { o.draw(c, t, v); }, fmt === 'gif' ? GIF_SCALE : 0);
+      var v = vals(), total = o.duration(v), P = makePainter(key, o, v, fmt === 'gif' ? GIF_SCALE : 0);
       function save(r) {
         var a = document.createElement('a'); a.href = URL.createObjectURL(r.blob);
         a.download = (o.name() || 'card') + '_' + RATIOS.filter(function (x) { return x[0] === key; })[0][1].replace(':', 'x') + (r.gif ? '.gif' : r.mp4 ? '.mp4' : '.webm');
@@ -259,7 +283,7 @@
     sync();
     function fromPng() { if (window.CardRatio && /^(45|11|75|169)$/.test(window.CardRatio.get()) && key !== window.CardRatio.get()) { key = window.CardRatio.get(); sync(); } }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(fromPng, 0); }); else setTimeout(fromPng, 0);   // card-ratio.js 가 뒤에 실리는 탭
-    window.__cardVideoTest = function (k, t) { var v = vals(), P = painter(k, function (c, tt) { o.draw(c, tt, v); }); P.paint(t); return P.canvas.toDataURL('image/jpeg', 0.85); };   // 확인용
+    window.__cardVideoTest = function (k, t) { var v = vals(), P = makePainter(k, o, v); P.paint(t); return P.canvas.toDataURL('image/jpeg', 0.85); };   // 확인용
     return { refresh: sync, box: box };
   }
   // 시간 → 0~1 (at 부터 dur 동안)

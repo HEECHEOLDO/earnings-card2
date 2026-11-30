@@ -1539,6 +1539,29 @@
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
       }, 'image/png');
     });
+    // 영상·GIF (2026-11, 돈의 흐름): 제목이 먼저 나오고 생키 다이어그램이 왼쪽(매출)에서 오른쪽(순이익)으로 걷히며 나타난다
+    if (ONLY === 'sankey' && window.CardVideo) {
+      var ease = function (p) { return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; };
+      window.CardVideo.mount({
+        mount: $('c-dl').parentNode, display: cv,
+        controls: [{ id: 'dur', label: '펼치는 시간', min: 1.5, max: 10, step: 0.5, value: 3.5 }, { id: 'hold', label: '끝 정지', min: 0.5, max: 5, step: 0.5, value: 2.5 }],
+        note: '제목이 먼저 나오고, 매출에서 순이익까지 왼쪽에서 오른쪽으로 펼쳐집니다. 펼치는 시간이 짧을수록 빨라요',
+        ready: function () { return last ? '' : '먼저 회사를 고르세요'; },
+        duration: function (v) { return 0.6 + v.dur + v.hold; },
+        wipe: function (t, v) { return ease(window.CardVideo.prog(t, 0.6, v.dur)); },
+        draw: function (g, t, v, mode) {
+          window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi)$/.test(last.fn) ? 1 : 0; window.CARD_RATIO_FLEX = false;
+          var T0 = window.__vcTitle, F0 = window.__vcFoot, clipped = 0;
+          if (mode === 'blank') {                      // 제목·바닥 글만: 제목을 그린 뒤부터 바닥 글 전까지 아무것도 안 보이게
+            window.__vcTitle = function (X) { var r = T0.apply(this, arguments); if (X === g && !clipped) { X.save(); X.beginPath(); X.rect(0, 0, 0, 0); X.clip(); clipped = 1; } return r; };
+            window.__vcFoot = function (X) { if (X === g && clipped) { X.restore(); clipped = 0; } return F0.apply(this, arguments); };
+          }
+          try { window.__vc[last.fn](g, last.o); } finally { window.__vcTitle = T0; window.__vcFoot = F0; if (clipped) g.restore(); }
+          if (OV) OV.paintFront(g);
+        },
+        name: function () { return '돈굴돈굴_' + (last ? last.name : '돈의흐름'); }
+      });
+    }
     $('btn-mode').addEventListener('click', function () { var r = document.documentElement; r.setAttribute('data-mode', r.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'); draw(); });
     $('c-hint').textContent = '자료 불러오는 중…';
     loadAll().then(function () { return document.fonts && document.fonts.ready; }).then(function () {
