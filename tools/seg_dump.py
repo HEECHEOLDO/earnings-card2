@@ -10,7 +10,8 @@ import probe_audit as P
 cm = C.load_corp_map()
 codes = (os.environ.get("CODES") or "auto:60").split(",")
 if codes[0].startswith("auto:"):
-    n, off = int(codes[0].split(":")[1]), int(os.environ.get("OFF") or 0)
+    _p = codes[0].split(":")      # auto:N 또는 auto:N:시작
+    n, off = int(_p[1]), int(_p[2] if len(_p) > 2 else os.environ.get("OFF") or 0)
     idx = json.load(open("data/flow/index.json", encoding="utf-8"))["items"]
     pick = []
     for k, v in sorted(idx.items()):
