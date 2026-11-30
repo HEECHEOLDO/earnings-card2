@@ -533,7 +533,7 @@ def seg_table2(tabs, total, debug=None):
     return None
 
 
-def prev_seg_table(r0, rows):
+def prev_seg_table(r0, rows, names=None):
     """바로 앞 정기보고서(1~6월 누적 또는 1분기)의 같은 사업부문 매출 표 → ({부문: 원}, 연결조정) 또는 None"""
     import flow_audit as FA
     import probe_audit as P
@@ -548,6 +548,15 @@ def prev_seg_table(r0, rows):
     doc = P.fetch_doc(pv["rcept_no"])
     tabs = FA._tables(doc) if doc else []
     for rows_, u, c in tabs:                          # 앞 보고서 표는 자기 합계와만 맞으면 된다 (이번 분기 합 검산으로 다시 확인)
+        if names and len(rows_) >= 4 and rows_[0]:   # 새 읽기(seg_table2): 이번 보고서와 같은 부문 이름이 다 나오는 표
+            for r in rows_[1:]:
+                if r and any(SEG2_TOT.match(re.sub(r"\s+", "", x)) for x in r[:3]):
+                    for x in r[1:]:
+                        t = P.num(re.sub(r"\(\s*-?[\d.,]+\s*%\s*\)$", "", x.strip()))
+                        if t and t > 0:
+                            got = seg_table2([(rows_, u, c)], t * u)
+                            if got and set(got[0]) == set(names):
+                                return got
         if len(rows_) >= 4 and rows_[0] and SEGT_HEAD.match(re.sub(r"\s+", "", rows_[0][0])):
             for r in rows_[1:]:
                 if r and SEGT_TOT.match(re.sub(r"\s+", "", r[0])):
@@ -579,13 +588,13 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
     tabs = FA._tables(doc) if doc else []
     if want_s and tabs:                           # 사업부문별 매출 표 ('주요 제품 현황' 등) — 이번 분기 그대로이거나, 누적이면 앞 보고서 누적을 뺀다
         tol = lambda a, b: abs(a - b) <= max(abs(b) * 0.0005, 5e6)      # noqa: E731
-        got = seg_table(tabs, v["rev"])
+        got = seg_table(tabs, v["rev"]) or seg_table2(tabs, v["rev"])
         if got:
             v["segs"] = [[n, x] for n, x in sorted(got[0].items(), key=lambda t: -t[1]) if x > 0]
             v.pop("seg_note", None); v["seg_from"] = "부문 표"; want_s = False
         elif v.get("cum_rev"):
-            got = seg_table(tabs, v["cum_rev"])
-            pv = prev_seg_table(r0, rows or []) if got else None
+            got = seg_table(tabs, v["cum_rev"]) or seg_table2(tabs, v["cum_rev"])
+            pv = prev_seg_table(r0, rows or [], set(got[0])) if got else None
             if got and pv and set(got[0]) == set(pv[0]):
                 q = {n: got[0][n] - pv[0][n] for n in got[0]}
                 if all(x >= 0 for x in q.values()) and tol(sum(q.values()) + (got[1] - pv[1]), v["rev"]):
