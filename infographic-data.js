@@ -135,7 +135,7 @@
     [/general and administrative|administrative|corporate expense|home and regional office|property management/i, '일반관리비'],
     [/selling/i, '판매·관리비'], [/other|significant costs|segment|operating costs|costs and expenses|reimbursed|energy efficiency|transactions, net/i, '기타 영업비용']
   ];
-  function enKo(n) { if (!/[A-Za-z]{3}/.test(n) || /[가-힣]/.test(n)) return n; for (var i = 0; i < EN_KO.length; i++) if (EN_KO[i][0].test(n)) return EN_KO[i][1]; return n; }
+  function enKo(n) { if (!/[A-Za-z]{3}/.test(n) || /[가-힣]/.test(n)) return n; for (var i = 0; i < EN_KO.length; i++) if (EN_KO[i][0].test(n)) return EN_KO[i][1]; return SEG_MAP[n] || n; }   // 규칙에 없으면 _seg_ko.json 표에서
   // 미국 매출 구분(부문·지역) — 나라·지역·흔한 말만 한글로, 고유한 사업 이름은 그대로 (Segment·Member 꼬리는 뗀다)
   var SEG_KO = [
     [/^government( operating)?$/i, '정부 고객'],
@@ -281,7 +281,7 @@
       D.total = D.inds.reduce(function (s, g) { return s + g.sum; }, 0);
       D.sec = {}; D.inds.forEach(function (g) { g.codes.forEach(function (c) { if (!D.sec[c]) D.sec[c] = (g.short || g.name).trim(); }); });
       D.asof = (D.kr && D.kr.asof) || '';
-      return ONLY ? Promise.all([J('./data/flow/index.json'), J('./data/unlisted/index.json').catch(function () { return null; }), J('./data/flow/_seg_ko.json').catch(function () { return null; })]).then(function (r2) {
+      return ONLY ? Promise.all([J('./data/flow/index.json'), J('./data/unlisted/index.json').catch(function () { return null; }), J('./data/flow/_seg_ko.json?v=1130b').catch(function () { return null; })]).then(function (r2) {
         D.flow = (r2[0] && r2[0].items) || {};
         SEG_MAP = r2[2] || {};                                           // 영어 매출 구분 이름 → 한글 (사업 설명은 우리말로, 상표·제품 이름은 그대로)
         D.ulBrand = {}; ((r2[1] && r2[1].companies) || []).forEach(function (c) { if (c.brand) D.ulBrand[c.code] = c.brand; });   // 비상장: 익숙한 서비스·브랜드 이름으로도 찾기 (비상장 실적 탭과 같은 목록)
