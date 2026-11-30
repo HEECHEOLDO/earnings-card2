@@ -5,7 +5,7 @@
  "code": "012210",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-17",
+ "updated": "2026-11-30",
  "annual": [
   {
    "p": 2023,
@@ -91,5 +91,6 @@
    "ni": 15.5
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }
