@@ -1,6 +1,7 @@
 # 시험용 — 매출 구조가 없거나 어림(비중)인 국내 카드의 보고서 원문을 내려받아 artifact 로 (이번 보고서 + 바로 앞 보고서)
 #   CODES 가 'auto:N' 이면 매출 구조가 없거나 비중 어림인 회사 중 N곳을 고른다
-import os, sys, re, json, gzip
+import os, sys, re, json, gzip, time
+T0 = time.time()
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import collect as C
@@ -21,6 +22,8 @@ if codes[0].startswith("auto:"):
     codes = pick[off:off + n]
 os.makedirs("out", exist_ok=True)
 for code in codes:
+    if time.time() - T0 > 95 * 60:      # 시간 한도 — 받은 데까지 저장
+        print("시간 한도로 멈춤"); break
     try:
         j = json.load(open("data/flow/%s.json" % code, encoding="utf-8"))
         corp = cm[code]["corp_code"]

@@ -27,6 +27,7 @@ jobs:
           OFF: ${{ inputs.off }}
         run: python3 tools/seg_dump.py
       - uses: actions/cache/save@v4
+        if: always()
         with:
           path: out/
           key: segdocs-${{ github.run_id }}
