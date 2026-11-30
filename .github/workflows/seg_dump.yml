@@ -1,0 +1,33 @@
+# 시험용 — 매출 구조 못 읽은 회사의 보고서 원문 내려받기 (손으로만)
+name: 매출 구조 원문 내려받기
+on:
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: 종목코드 (쉼표) 또는 auto:N
+        default: 'auto:60'
+      off:
+        description: auto 시작 위치
+        default: '0'
+permissions:
+  contents: read
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 내려받기
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          CODES: ${{ inputs.codes }}
+          OFF: ${{ inputs.off }}
+        run: python3 tools/seg_dump.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segdocs
+          path: out/
+          retention-days: 3
