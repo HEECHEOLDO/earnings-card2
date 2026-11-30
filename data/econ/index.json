@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "items": {
   "gold": {
    "ok": true,
@@ -17,7 +17,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 918
+   "n": 917
   },
   "copper": {
    "ok": true,
@@ -35,7 +35,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 916
+   "n": 915
   },
   "brent": {
    "ok": true,
@@ -44,7 +44,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 932
+   "n": 931
   },
   "natgas": {
    "ok": true,
@@ -53,7 +53,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 917
+   "n": 916
   },
   "btc": {
    "ok": true,
@@ -61,8 +61,8 @@
    "unit": "달러",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261128,
-   "n": 1147
+   "last": 20261129,
+   "n": 1148
   },
   "eth": {
    "ok": true,
@@ -70,7 +70,7 @@
    "unit": "달러",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261128,
+   "last": 20261129,
    "n": 1147
   },
   "dxy": {
@@ -79,8 +79,8 @@
    "unit": "pt",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261127,
-   "n": 956
+   "last": 20261129,
+   "n": 957
   },
   "vix": {
    "ok": true,
@@ -116,7 +116,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261127,
-   "n": 948
+   "n": 950
   },
   "kr3y": {
    "ok": false,
@@ -130,7 +130,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261128,
-   "n": 947
+   "n": 948
   },
   "usdkrw": {
    "ok": true,
@@ -138,8 +138,8 @@
    "unit": "원",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261127,
-   "n": 974
+   "last": 20261129,
+   "n": 1007
   },
   "jpykrw": {
    "ok": true,
@@ -147,8 +147,8 @@
    "unit": "원",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261127,
-   "n": 987
+   "last": 20261129,
+   "n": 988
   },
   "eurkrw": {
    "ok": true,
@@ -156,8 +156,8 @@
    "unit": "원",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261127,
-   "n": 1017
+   "last": 20261129,
+   "n": 971
   },
   "cnykrw": {
    "ok": true,
@@ -165,8 +165,8 @@
    "unit": "원",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261127,
-   "n": 997
+   "last": 20261129,
+   "n": 968
   },
   "us_rate": {
    "ok": true,
