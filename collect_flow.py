@@ -452,6 +452,87 @@ def seg_table(tabs, total):
     return best
 
 
+SEG2_TOT = re.compile(r"^(합계|계|총계|총합계|매출합계|매출액합계|연결합계|연결매출액|연결매출|연결실적|합\s*계|총\s*계|매출총계|전체|합계\(연결\))$")
+SEG2_HEADW = re.compile(r"구분|부문|사업|품목|제품|매출유형|회사|법인")
+SEG2_SKIP = re.compile(r"^(매출액|매출|구성비|비중|비율|금액|수량|단가|%|\(%\)|매출형태|내수|수출|국내|해외|로컬|합계)$")
+
+
+def seg_table2(tabs, total, debug=None):
+    """seg_table 이 못 읽는 '사업부문 매출 표' — 머리줄 칸 수가 데이터와 달라도(기간 칸 병합) 읽는다 (2026-11)
+    · 합계 줄에서 total 과 맞는 숫자의 '오른쪽부터 몇째 칸'을 찾아, 모든 줄을 오른쪽 끝에 맞춰 같은 칸을 읽는다
+    · 소계 줄이 있으면 소계(=부문)만, 없으면 맨 앞 칸(부문)별로 묶어 더한다. 셀 병합으로 짧아진 줄은 위 부문에 붙인다
+    · 부문 합 + 연결조정 = 합계일 때만 (어림하지 않는다) → ({부문: 원}, 연결조정 원) 또는 None"""
+    import probe_audit as P
+    def clean(c):
+        return re.sub(r"\(\s*-?[\d.,]+\s*%\s*\)$", "", (c or "").strip())
+    for rows, u, ctx in tabs:
+        if len(rows) < 4 or not rows[0]:
+            continue
+        h0 = re.sub(r"\s+", "", rows[0][0])
+        if not SEG2_HEADW.search(h0) or len(h0) > 12:
+            continue
+        if re.search(r"연구개발|수주|생산|가동|원재료|가격|재고|설비|임원|주주|차입|사채|특허", ctx[-160:]):
+            continue
+        width = max(len(r) for r in rows)
+        # 합계 줄: 맨 앞(또는 병합으로 앞쪽) 칸이 합계 · 그 줄 숫자 중 total 과 맞는 것의 오른쪽부터 위치
+        kpos = None
+        for r in rows[1:]:
+            if not r or not any(SEG2_TOT.match(re.sub(r"\s+", "", c)) for c in r[:3]):
+                continue
+            for j in range(len(r)):
+                x = P.num(clean(r[j]))
+                if x is not None and abs(x * u - total) <= max(abs(total) * 0.0003, u * 3):
+                    kpos = len(r) - j
+                    break
+            if kpos:
+                break
+        if not kpos:
+            continue
+        has_sub = any(r and any(SEGT_SUB.match(re.sub(r"\s+", "", c)) for c in r[:3]) for r in rows[1:])
+        segs, order, elim, grp = {}, [], 0.0, None
+        for r in rows[1:]:
+            if not r or len(r) < kpos:
+                continue
+            cells = [re.sub(r"\s+", " ", c).strip() for c in r]
+            names = [c for c in cells[:len(r) - kpos] if c and P.num(clean(c)) is None and not re.fullmatch(r"[\d.,%()\s-]+", c)]
+            full = len(r) >= width - 1 and names
+            if full:
+                grp = names[0]
+            first = re.sub(r"\s+", "", names[0]) if names else ""
+            if any(SEG2_TOT.match(re.sub(r"\s+", "", c)) for c in cells[:3]):
+                continue
+            xv = P.num(clean(r[len(r) - kpos])) if clean(r[len(r) - kpos]) not in ("", "-") else 0.0
+            if xv is None:
+                continue
+            x = xv * u
+            if any(SEGT_ELIM.search(re.sub(r"\s+", "", c)) for c in names[:2]):
+                elim += x
+                continue
+            if has_sub:
+                if any(SEGT_SUB.match(re.sub(r"\s+", "", c)) for c in cells[:3]) and grp:
+                    nm = grp
+                else:
+                    continue
+            else:
+                nm = grp if grp else (names[0] if names else None)
+            if not nm or SEG2_SKIP.match(re.sub(r"\s+", "", nm)):
+                continue
+            if nm not in segs:
+                order.append(nm)
+            segs[nm] = segs.get(nm, 0.0) + x
+        if len(segs) < 2:
+            if debug is not None:
+                debug.append(("부문 1개 이하", ctx[-60:], list(segs)))
+            continue
+        tol = max(u * (len(segs) + 3), abs(total) * 0.0005)
+        if abs(sum(segs.values()) + elim - total) > tol:
+            if debug is not None:
+                debug.append(("합 안 맞음", ctx[-60:], round((sum(segs.values()) + elim) / 1e8), round(total / 1e8), list(segs)[:6]))
+            continue
+        return ({n: segs[n] for n in order}, elim)
+    return None
+
+
 def prev_seg_table(r0, rows):
     """바로 앞 정기보고서(1~6월 누적 또는 1분기)의 같은 사업부문 매출 표 → ({부문: 원}, 연결조정) 또는 None"""
     import flow_audit as FA
