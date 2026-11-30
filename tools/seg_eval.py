@@ -52,7 +52,7 @@ def run(code, verbose=False):
                 if pv: break
             if pv:
                 q = {n: g2[0][n] - pv[0][n] for n in g2[0]}
-                ok = all(x >= -abs(rev) * 0.002 for x in q.values()) and abs(sum(q.values()) + g2[1] - pv[1] - rev) <= max(abs(rev) * 0.001, 5e7)
+                ok = all(x >= -abs(rev) * 0.002 for x in q.values()) and abs(sum(q.values()) + g2[1] - pv[1] - rev) <= max(abs(rev) * 0.001, 5e7) and sum(1 for x in q.values() if x >= abs(rev) * 0.01) >= 2
                 return ('cum_sub' if ok else 'cum_sub_bad'), (q, g2[1] - pv[1])
             return 'cum_noprevmatch', g2
     if verbose:

@@ -454,6 +454,8 @@ def seg_table(tabs, total):
 
 SEG2_TOT = re.compile(r"^(합계|계|총계|총합계|매출합계|매출액합계|연결합계|연결매출액|연결매출|연결실적|합\s*계|총\s*계|매출총계|전체|합계\(연결\))$")
 SEG2_HEADW = re.compile(r"구분|부문|사업|품목|제품|매출유형|회사|법인")
+SEG2_SUM = re.compile(r"^(단순합계|단순합|합계\(단순\)|조정전합계|내부거래제거전합계|부문합계)$")     # 연결조정 전 합 — 부문으로 더하지 않는다
+SEG2_JUNK = re.compile(r"고객과의계약|기타원천|한시점|기간에걸쳐|수익인식|이행시기|이전시기|이행의무|재화또는용역의유형|영업이익|자산총계|부채총계")   # 수익 인식 방식 표 · 부문 손익 표는 매출 구조가 아니다
 SEG2_SKIP = re.compile(r"^(매출액|매출|구성비|비중|비율|금액|수량|단가|%|\(%\)|매출형태|내수|수출|국내|해외|로컬|합계)$")
 
 
@@ -499,7 +501,7 @@ def seg_table2(tabs, total, debug=None):
             if full:
                 grp = names[0]
             first = re.sub(r"\s+", "", names[0]) if names else ""
-            if any(SEG2_TOT.match(re.sub(r"\s+", "", c)) for c in cells[:3]):
+            if any(SEG2_TOT.match(re.sub(r"\s+", "", c)) or SEG2_SUM.match(re.sub(r"\s+", "", c)) for c in cells[:3]):
                 continue
             xv = P.num(clean(r[len(r) - kpos])) if clean(r[len(r) - kpos]) not in ("", "-") else 0.0
             if xv is None:
@@ -517,6 +519,7 @@ def seg_table2(tabs, total, debug=None):
                 nm = grp if grp else (names[0] if names else None)
             if not nm or SEG2_SKIP.match(re.sub(r"\s+", "", nm)):
                 continue
+            nm = re.sub(r"\s*\(\*\d*\)\s*|\s*[:：]\s*$", "", nm).strip() or nm    # '제품매출액(*1)' → '제품매출액'
             if nm not in segs:
                 order.append(nm)
             segs[nm] = segs.get(nm, 0.0) + x
@@ -524,7 +527,15 @@ def seg_table2(tabs, total, debug=None):
             if debug is not None:
                 debug.append(("부문 1개 이하", ctx[-60:], list(segs)))
             continue
+        if any(SEG2_JUNK.search(re.sub(r"\s+", "", n)) for n in segs):
+            if debug is not None:
+                debug.append(("매출 구조 아님", ctx[-60:], list(segs)[:6]))
+            continue
         tol = max(u * (len(segs) + 3), abs(total) * 0.0005)
+        if abs(elim) > abs(total) * 0.5 or sum(1 for x in segs.values() if x >= abs(total) * 0.01) < 2:
+            if debug is not None:
+                debug.append(("부문 너무 작음", ctx[-60:], list(segs)[:6]))
+            continue
         if abs(sum(segs.values()) + elim - total) > tol:
             if debug is not None:
                 debug.append(("합 안 맞음", ctx[-60:], round((sum(segs.values()) + elim) / 1e8), round(total / 1e8), list(segs)[:6]))
