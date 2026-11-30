@@ -1366,6 +1366,8 @@ def main():
         """0: 새 보고서 · 1: 아직 없음 · 2: 계산 방식이 바뀜 · None: 그대로"""
         if old and old.get("ver") == VER and recent_hit and latest and old.get("src") == latest:
             return None                             # 최근 보고서를 이미 카드에 담았다 — 매일 다시 읽지 않는다
+        if old and old.get("ver") == VER and recent_hit and TODAY.isoformat() in (old.get("updated"), old.get("chk")):
+            return None                             # 오늘 이미 다시 읽었다 — 최근 공시가 카드에 못 들어가는 회사(정정·다른 기간)가 4시간마다 같은 일을 반복하지 않게 (2026-11)
         if old and old.get("ver") == VER and not recent_hit:
             return 1 if stale(old) else None       # 새 보고서 다음 차례
         if old and old.get("ver") == VER:
