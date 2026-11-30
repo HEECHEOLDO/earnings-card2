@@ -26,8 +26,7 @@ jobs:
           CODES: ${{ inputs.codes }}
           OFF: ${{ inputs.off }}
         run: python3 tools/seg_dump.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/cache/save@v4
         with:
-          name: segdocs
           path: out/
-          retention-days: 3
+          key: segdocs-${{ github.run_id }}

@@ -1,0 +1,32 @@
+# 시험용 — 받아 둔 원문으로 매출 구조 읽기 시험 (DART 호출 없음, 손으로만)
+name: 매출 구조 읽기 시험
+on:
+  workflow_dispatch:
+    inputs:
+      key:
+        description: 캐시 이름 (segdocs-실행번호)
+        required: true
+      verbose:
+        description: 자세히 볼 결과 (none,cum_sub_bad … 또는 all)
+        default: 'none'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/cache/restore@v4
+        with:
+          path: out/
+          key: ${{ inputs.key }}
+          fail-on-cache-miss: true
+      - name: 시험
+        env:
+          VERBOSE: ${{ inputs.verbose }}
+        run: python3 tools/seg_eval.py
