@@ -10,7 +10,7 @@ for code in (os.environ.get("CODES") or "252990").split(","):
     corp = cm[code]["corp_code"]
     res = C.api_get("list.json", {"corp_code": corp, "bgn_de": "20250101", "pblntf_ty": "A", "page_count": 20})
     reps = sorted([r for r in res["list"] if re.search("분기보고서|사업보고서|반기보고서", r["report_nm"])], key=lambda r: r["rcept_dt"], reverse=True)
-    for r0 in reps[:2]:
+    for r0 in reps[:int(os.environ.get("NREP") or 1)]:
         doc = P.fetch_doc(r0["rcept_no"])
         print("==", code, cm[code]["name"], r0["report_nm"], r0["rcept_no"], len(doc or ""))
         for i, m in enumerate(re.finditer(r"<TABLE[^>]*>(.*?)</TABLE>", doc or "", re.S | re.I)):
