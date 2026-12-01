@@ -43,6 +43,7 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           IN_CODES: ${{ github.event.inputs.codes }}
           IN_FORCE: ${{ github.event.inputs.force }}
+          KRCORP_DEBUG: ${{ github.event.inputs.codes }}
         run: python3 collect_krcorp.py $(printf '%s' "$IN_CODES" | tr -cd '0-9 ') $( [ -n "$IN_FORCE" ] && echo --force )
       - name: 커밋
         run: |

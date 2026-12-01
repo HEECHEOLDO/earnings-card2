@@ -81,6 +81,9 @@ def one(code, cm, names, today):
     if not rows:
         return None, "타법인 출자 현황 없음"
     y, rc, rname, asof = rep
+    if os.environ.get("KRCORP_DEBUG"):
+        for r in rows:
+            print("   raw", rep[2], r.get("inv_prm"), r.get("invstmnt_purps"), r.get("trmend_blce_qy"), r.get("trmend_blce_qota_rt"), r.get("trmend_blce_acntbk_amount"))
     day, close = close_on(asof)
     if not close:
         return None, "기준일 종가 없음 (%s)" % asof
