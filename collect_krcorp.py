@@ -95,7 +95,7 @@ def one(code, cm, names, today):
         tcode = names.get(norm(nm))
         sh = H.n(r.get("trmend_blce_qy"))
         if not tcode:
-            fx = foreign(nm)                       # 해외 상장 주식·ETF (Apple · Berkshire · Vanguard S&P 500) — 장부가 = 기말 공정가치
+            fx = foreign(nm, r.get("invstmnt_purps") or "", H.n(r.get("trmend_blce_qota_rt")))   # 해외 주식·ETF (Apple · Berkshire · Vanguard S&P 500) — 장부가 = 기말 공정가치
             bv = H.n(r.get("trmend_blce_acntbk_amount"))
             if fx and bv and bv > 0 and sh and sh > 0:
                 h = hold.setdefault("us:" + nm, {"code": None, "name": fx[0], "logo": fx[1], "raw": nm, "shares": 0, "pct": None, "value": 0})
@@ -145,21 +145,53 @@ def has_rows(rows):
     return any((r.get("inv_prm") or "").strip() not in ("", "-", "합계", "계") for r in rows)
 
 
-def foreign(nm):
-    """영어 이름이고 미국 상장 회사·ETF 로 확인되면 (카드 이름, 로고 티커) — 아니면 None (해외 비상장 법인은 뺀다)"""
+_KO_LOGO = None
+
+
+def ko_by_logo():
+    global _KO_LOGO
+    if _KO_LOGO is None:
+        _KO_LOGO = {}
+        try:
+            for f in (json.load(open(os.path.join("data", "13f.json"), encoding="utf-8")).get("funds") or {}).values():
+                for h in f.get("holdings") or []:
+                    if h.get("logo") and re.search(r"[가-힣]", h.get("name") or ""):
+                        _KO_LOGO.setdefault(h["logo"], h["name"])
+        except Exception:                          # noqa: BLE001
+            pass
+    return _KO_LOGO
+
+
+def foreign(nm, purpose="", pct=None):
+    """해외 주식으로 보이면 (카드 이름, 로고 티커) — 아니면 None
+    · 영어 이름 · 투자 목적이 경영참여·사업목적이 아니고 · 지분율이 없거나 5% 미만 (해외 자회사·현지법인은 뺀다)
+    · 이름이 미국 상장사 목록(SEC)과 정확히 맞으면 그 한글 이름·로고, 아니면 영어 이름 그대로 (일본 등 다른 나라 상장사)"""
     if re.search(r"[가-힣]", nm) or not re.search(r"[A-Za-z]{3,}", nm):
+        return None
+    if re.search(r"경영|사업|지배|종속", purpose) or (pct is not None and pct >= 5):
         return None
     import collect_13f as F
     n = F.norm_name(nm)
-    t = next((tk for name, tk in F.load_tickers() if name == n), None)   # SEC 상장사 이름과 정확히 같을 때만 (Toyota Tsusho ≠ Toyota Motor)
-    if not t and not ETF_W.search(nm):
-        return None
+    tk = F.load_tickers()
+    t = next((x for name, x in tk if name == n), None)              # 정확히 같은 이름 (Toyota Tsusho ≠ Toyota Motor)
+    if not t:                                                         # 줄여 적은 이름 ('Vertiv Holdg' · 'Rocket Lab USA') — 첫 낱말이 같고 하나뿐일 때만
+        w = n.split()
+        if w and len(w[0]) >= 5:
+            def like(name):                         # 낱말마다 앞부분이 같다 (TECHNOLOGY ~ TECHNOLOGIES · HOLDG ~ HOLDINGS)
+                v = name.split()
+                if not v or v[0] != w[0]:
+                    return False
+                return all(b.startswith(a) or a.startswith(b) or b.startswith(a[:-1]) and len(a) >= 5 for a, b in zip(w, v))
+            c = sorted(set(x for name, x in tk if like(name)))
+            t = c[0] if len(c) == 1 else None
     name = F.clean_name(nm)
     up = re.sub(r"\s+", " ", nm.upper().replace(".", " ").replace(",", " ").replace("-", " ")).strip()
     hit = next((k for k in F.KO_KEYS if up == k or up.startswith(k + " ")), None)
     if hit and F.norm_name(hit) != n:            # 한글 이름은 회사 이름 전체가 맞을 때만 (Toyota Tsusho 를 '도요타'로 적지 않게)
-        name = " ".join(w.capitalize() for w in n.split())[:22]
+        name = " ".join(x.capitalize() for x in n.split())[:22]
     lg = t.replace(".", "-").upper() if t else None
+    if lg and not re.search(r"[가-힣]", name) and ko_by_logo().get(lg):
+        name = ko_by_logo()[lg]                    # 미국 13F 탭에서 쓰는 이름과 같게 (마이크론 · 버티브 …)
     return name, lg if lg and os.path.exists(os.path.join("logo", "us", lg + ".png")) else None
 
 
