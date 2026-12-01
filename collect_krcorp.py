@@ -109,7 +109,13 @@ def one(code, cm, names, today):
             if fx and bv and bv > 0 and sh and sh > 0:
                 h = hold.setdefault("us:" + nm, {"code": None, "name": fx[0], "logo": fx[1], "raw": nm, "shares": 0, "pct": None, "value": 0})
                 h["shares"] += int(sh); h["value"] += bv
-            continue                               # 비상장 (또는 이름이 다른 상장사 — 대부분 비상장이라 남기지 않는다)
+            elif bv and bv > 0 and not FUNDLIKE.search(nm.upper()) and not re.search(r"\(\s*nasdaq|nyse", nm, re.I):
+                # 비상장 회사 지분 (SK텔레콤 → Anthropic) — 장부가(공정가치). 조합·펀드·공제조합 출자는 주식이 아니라 뺀다
+                cn = clean_ul(nm)
+                h = hold.setdefault("ul:" + cn, {"code": None, "name": cn, "logo": PRIVATE_LOGO.get(cn.lower()), "raw": nm,
+                                                 "shares": 0, "pct": None, "value": 0, "ul": True})
+                h["shares"] += int(sh or 0); h["value"] += bv
+            continue
         if tcode == code:
             continue                               # 자기 회사 (자기주식을 적은 회사)
         if not sh or sh <= 0:
@@ -145,6 +151,9 @@ def one(code, cm, names, today):
              "logo": ("kr/" + h["code"]) if h.get("code") else (("us/" + h["logo"]) if h.get("logo") else None)}
         if h.get("raw"):
             o["raw"], o["basis"] = h["raw"], "장부가"
+        if h.get("ul"):
+            o["ul"] = True
+            o["logo"] = h.get("logo")
         out.append(o)
     return {"title": cm[code]["name"], "entity": cm[code]["name"], "code": code, "kind": "krcorp",
             "period": asof, "price_day": day, "report": "%s %s" % (y, rname),
@@ -153,6 +162,16 @@ def one(code, cm, names, today):
 
 
 _BACK = {}
+FUNDLIKE = re.compile(r"\b(FUND|PARTNERS?|CAPITAL|VENTURES?|L\.?P\.?|PRIVATE|EQUITY|MEZZANINE|REAL ESTATE|INFRASTRUCTURE|OPPORTUNIT|SPC)\b"
+                      r"|조합|펀드|공제|협회|협동|사모|리츠|신탁|PEF|재단|기금|출자|LLC.*FUND")
+PRIVATE_LOGO = {"anthropic": "unlisted/99000001"}     # 비상장 회사 로고 (find_unlisted_logos.py 의 같은 번호)
+
+
+def clean_ul(nm):
+    """비상장 회사 이름 다듬기 — (주)·주식회사·(*1) 같은 꼬리표를 뗀다"""
+    s = re.sub(r"\(\s*\*\s*\d*\s*\)|\(\s*주\s*\)|㈜|주식회사|\(유\)|유한회사", "", nm)
+    s = re.sub(r",?\s*(Inc|Corp|Corporation|Co|Ltd|Limited|PBC|LLC)\.?$", "", s.strip(), flags=re.I)
+    return re.sub(r"\s+", " ", s).strip()[:22]
 # 보고서에 적힌 ETF 이름 → (카드 이름, 티커) — 운용사 이름만으로는 무슨 ETF 인지 모르니 '무엇에 투자하는 ETF' 로 적는다
 ETF_ALIAS = {"ROUNDHILL MEMORY": ("메모리 ETF(DRAM)", "DRAM"), "ISHARES SEMICONDUCTOR": ("반도체 ETF(SOXX)", "SOXX"),
              "VANGUARD S&P 500": ("S&P500 ETF(VOO)", "VOO"), "VANGUARD S P 500": ("S&P500 ETF(VOO)", "VOO")}
@@ -187,7 +206,7 @@ def foreign(nm, purpose="", pct=None):
     · 이름이 미국 상장사 목록(SEC)과 정확히 맞으면 그 한글 이름·로고, 아니면 영어 이름 그대로 (일본 등 다른 나라 상장사)"""
     if re.search(r"[가-힣]", nm) or not re.search(r"[A-Za-z]{3,}", nm):
         return None
-    if re.search(r"\b(FUND|PARTNERS?|CAPITAL|VENTURES?|L\.?P\.?|PRIVATE|EQUITY|MEZZANINE|REAL ESTATE|INFRASTRUCTURE|OPPORTUNIT)", nm.upper()) and not ETF_W.search(nm):
+    if FUNDLIKE.search(nm.upper()) and not ETF_W.search(nm):
         return None                                # 사모펀드·벤처펀드 출자 (주식이 아니다)
     if CTRL.search(purpose) or (pct is not None and pct >= 5):
         return None
@@ -250,7 +269,7 @@ SCAN = os.path.join("data", "krcorp_scan.json")
 AUTO_MIN_N, AUTO_MIN_V = 3, 1e9       # 저절로 넣는 기준: 투자 목적 상장 주식 3종목 이상 · 합계 10억 원 이상
 
 
-SCAN_VER = 2                          # 2: 해외는 미국 상장사만 · 같은 그룹 지분 뺌 · 주식 수×종가가 장부가와 너무 다르면 뺌
+SCAN_VER = 3                          # 2: 해외는 미국 상장사만 · 같은 그룹 지분 뺌 · 주식 수×종가가 장부가와 너무 다르면 뺌
 _MC = {}
 
 
@@ -302,7 +321,7 @@ def main():
             continue
         sv = seen.get(code) or {}
         # 나올 수 있는 가장 새 보고서를 이미 봤으면(또는 30일 안에 봤는데 그 뒤 새 보고서 철이 아니면) 건너뛴다
-        if not force and not args and (sv.get("ver") == SCAN_VER or sv.get("n") == 0) and sv.get("np") == newest and (sv.get("period") == newest or (today - date.fromisoformat(sv["chk"])).days < 30):
+        if not force and not args and sv.get("ver") == SCAN_VER and sv.get("np") == newest and (sv.get("period") == newest or (today - date.fromisoformat(sv["chk"])).days < 30):
             cnt["그대로"] = cnt.get("그대로", 0) + 1
             continue
         if C._call_count >= budget:

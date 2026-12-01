@@ -548,7 +548,7 @@
         // 투자자 / 유명 기업 두 묶음으로 나눠 보여준다
         var groups = { investor: document.createElement('optgroup'), manager: document.createElement('optgroup'), corp: document.createElement('optgroup'),
                        kr5: document.createElement('optgroup'), krcorp: document.createElement('optgroup') };
-        groups.krcorp.label = '국내 기업 (회사가 직접 투자한 상장 종목)';
+        groups.krcorp.label = '국내 기업 (회사가 직접 투자한 종목)';
         groups.investor.label = '유명 투자자';
         groups.manager.label = '자산운용사·대형 금융사';
         groups.corp.label = '유명 기업 (회사가 직접 투자한 종목)';
@@ -615,7 +615,8 @@
     baseFromLogo(state.fundLogo);
     document.getElementById('f-josa').value = topic(f.title).slice(f.title.length);
     document.getElementById('f-sub').value = '어디에 투자하고 있을까?';
-    document.getElementById('f-basis').value = "'" + (f.kind === 'kr5' ? monthLabel(f.period) : quarterLabel(f.period)) + ' 기준';
+    document.getElementById('f-basis').value = f.kind === 'krcorp' ? "'" + String(f.report || '').replace(/^20(\d\d) /, '$1년 ') + ' 기준'   // 3분기보고서에 이 표를 비워 둔 회사는 반기보고서가 가장 최근
+      : "'" + (f.kind === 'kr5' ? monthLabel(f.period) : quarterLabel(f.period)) + ' 기준';
     // 상위 40개만 저장돼 있다 — 나머지는 '기타'로 넣어야 비중이 전체(100%) 기준이 된다
     // (안 넣으면 시타델 1위 7.8% 가 27.7% 로 부풀려졌다)
     var lines = f.holdings.map(function (h) { return h.name + ' ' + h.weight + '%'; });
@@ -634,9 +635,10 @@
     }
     if (f.kind === 'krcorp') {
       var fx = f.holdings.some(function (h) { return h.basis; });
-      note.innerHTML = '<b>' + f.entity + '</b> ' + f.report + ' · 타법인 출자 현황 · ' + f.period + ' 기준 · 상장 주식 ' +
-        f.count.toLocaleString('ko-KR') + '종목. 비상장 자회사·조합 출자는 뺐습니다. 국내 주식 금액 = 보고서 주식 수 × 기준일 종가' +
-        (fx ? ', 해외 주식은 보고서 장부가(기말 공정가치)' : '') + '이고, 비중은 이 종목들끼리 나눈 값입니다.';
+      note.innerHTML = '<b>' + f.entity + '</b> ' + f.report + ' · 타법인 출자 현황 · ' + f.period + ' 기준 · ' +
+        f.count.toLocaleString('ko-KR') + '종목. 자회사·계열사·조합·펀드 출자는 뺐습니다. 국내 상장 주식 금액 = 보고서 주식 수 × 기준일 종가' +
+        (fx ? ', 해외·비상장 주식은 보고서 장부가(기말 공정가치)' : '') + '이고, 비중은 이 종목들끼리 나눈 값입니다.' +
+        (/3분기/.test(f.report) ? '' : ' 3분기보고서에는 이 표가 비어 있어(분기보고서는 줄여 쓸 수 있다) 가장 최근 표인 ' + String(f.report).replace(/^\d+ /, '') + ' 기준입니다.');
       refresh();
       return;
     }
