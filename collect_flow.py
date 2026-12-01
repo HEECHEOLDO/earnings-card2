@@ -486,6 +486,17 @@ SEG2_JUNK = re.compile(r"고객과의계약|기타원천|한시점|기간에걸�
 SEG2_SKIP = re.compile(r"^(매출액|매출|구성비|비중|비율|금액|수량|단가|%|\(%\)|매출형태|내수|수출|국내|해외|로컬|합계)$")
 
 
+def seg_pick(tabs, total):
+    """옛 읽기 → 안 맞거나 이름이 설명 글이면 새 읽기 (이마트: 앞 표 이름이 '식품,의류등상품,…' — 뒤 '구분' 표가 부문 이름)"""
+    got = seg_table(tabs, total)
+    if seg_ok(got) and not any(seg_desc(n) for n in got[0]):
+        return got
+    g2 = seg_table2(tabs, total)
+    if g2 and (not seg_ok(got) or not any(seg_desc(n) for n in g2[0])):
+        return g2
+    return got if seg_ok(got) else None
+
+
 def seg_ok(got):
     """읽은 부문 표가 매출 구조로 쓸 만한지 — 수익 인식 방식·자산·부채 표나 '소계' 같은 이름이 섞이면 버린다"""
     return bool(got) and not any(SEG2_JUNK.search(re.sub(r"\s+", "", n)) for n in got[0])
@@ -635,14 +646,12 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
     tabs = FA._tables(doc) if doc else []
     if want_s and tabs:                           # 사업부문별 매출 표 ('주요 제품 현황' 등) — 이번 분기 그대로이거나, 누적이면 앞 보고서 누적을 뺀다
         tol = lambda a, b: abs(a - b) <= max(abs(b) * 0.0005, 5e6)      # noqa: E731
-        got = seg_table(tabs, v["rev"])
-        got = got if seg_ok(got) else seg_table2(tabs, v["rev"])
+        got = seg_pick(tabs, v["rev"])
         if got:
             v["segs"] = [[n, x] for n, x in sorted(got[0].items(), key=lambda t: -t[1]) if x > 0]
             v.pop("seg_note", None); v["seg_from"] = "부문 표"; want_s = False
         elif v.get("cum_rev"):
-            got = seg_table(tabs, v["cum_rev"])
-            got = got if seg_ok(got) else seg_table2(tabs, v["cum_rev"])
+            got = seg_pick(tabs, v["cum_rev"])
             pv = prev_seg_table(r0, rows or [], set(got[0])) if got else None
             if got and pv and set(got[0]) == set(pv[0]):
                 q = {n: got[0][n] - pv[0][n] for n in got[0]}

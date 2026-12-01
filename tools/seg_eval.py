@@ -24,16 +24,12 @@ def run(code, verbose=False):
     rev = m['rev'] * (1e8 if abs(m['rev']) < 1e7 else 1)
     cum = (m.get('cum_rev') or 0) * (1e8 if m.get('cum_rev') and abs(m['cum_rev']) < 1e7 else 1)
     tabs = FA._tables(doc)
-    got = CF.seg_table(tabs, rev)
-    if CF.seg_ok(got):
-        return 'old_q', got
     dbg = []
-    got = CF.seg_table2(tabs, rev, dbg)
+    got = CF.seg_pick(tabs, rev)      # collect_flow 과 같은 순서 (옛 읽기 → 설명 글 이름이면 새 읽기)
     if got:
         return 'new_q', got
     if cum:
-        g2 = CF.seg_table(tabs, cum)
-        g2 = g2 if CF.seg_ok(g2) else CF.seg_table2(tabs, cum, dbg)
+        g2 = CF.seg_pick(tabs, cum)
         if g2:
             pdoc = load(code, 'prev')
             if not pdoc:
