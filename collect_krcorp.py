@@ -138,7 +138,7 @@ def one(code, cm, names, today):
                 cn = clean_ul(nm)
                 if same_group(cm[code]["name"], cn):
                     continue                       # 같은 그룹 비상장 계열사 (SK → SK스페셜티)
-                h = hold.setdefault("ul:" + cn, {"code": None, "name": PRIVATE_NAME.get(cn.lower(), cn), "logo": PRIVATE_LOGO.get(cn.lower()), "raw": nm,
+                h = hold.setdefault("ul:" + cn, {"code": None, "name": PRIVATE_NAME.get(cn.lower(), cn), "logo": PRIVATE_LOGO.get(re.sub(r"\s+", " ", PRIVATE_NAME.get(cn.lower(), cn)).lower()) or PRIVATE_LOGO.get(cn.lower()), "raw": nm,
                                                  "shares": 0, "pct": None, "value": 0, "ul": True})
                 h["shares"] += int(sh or 0); h["value"] += bv
             continue
@@ -194,8 +194,23 @@ NOT_STOCK = re.compile(r"부동산투자|위탁관리|리츠|피에프브이|PFV
                        r"VCC|DLI|CREDIT|TOPCO|HOLDCO|SPV", re.I)
 FUNDLIKE = re.compile(r"\b(FUND|PARTNERS?|CAPITAL|VENTURES?|L\.?P\.?|PRIVATE|EQUITY|MEZZANINE|REAL ESTATE|INFRASTRUCTURE|OPPORTUNIT|SPC)\b"
                       r"|조합|펀드|공제|협회|협동|사모|리츠|신탁|PEF|재단|기금|출자|LLC.*FUND")
-PRIVATE_LOGO = {"anthropic": "unlisted/99000001"}
-PRIVATE_NAME = {"anthropic": "앤트로픽"}     # 비상장 회사 로고 (find_unlisted_logos.py 의 같은 번호)
+PRIVATE_NAME = {"anthropic": "앤트로픽"}     # 카드에 한글로 적을 비상장 회사
+
+
+def _private_logo():
+    """비상장·해외 회사 로고 (find_private_logos.py 가 private_logos.json 에 이름 → 번호, 그림은 logo/unlisted/번호.png)"""
+    out = {}
+    try:
+        mp = json.load(open("private_logos.json", encoding="utf-8"))
+    except Exception:                              # noqa: BLE001
+        mp = {"anthropic": "99000001", "앤트로픽": "99000001"}
+    for k, v in mp.items():
+        if not k.startswith("_") and os.path.exists(os.path.join("logo", "unlisted", v + ".png")):
+            out[k] = "unlisted/" + v
+    return out
+
+
+PRIVATE_LOGO = _private_logo()
 
 
 def clean_ul(nm):
@@ -324,9 +339,36 @@ def qualifies(f):
     return not (mc and f["total_value"] > mc * 1e8 * 3)
 
 
+def relogo():
+    """받아 둔 자료(data/krcorp.json)의 로고만 다시 붙인다 — 비상장·해외 로고를 새로 찾은 뒤 (DART 안 부름)
+    · 우선주('삼성전자우' · '유한양행(우)')는 보통주 회사 로고"""
+    names, mc = listed_names()
+    d = json.load(open(OUT, encoding="utf-8"))
+    n = 0
+    for f in d["funds"].values():
+        for h in f["holdings"]:
+            if h.get("logo") and os.path.exists(os.path.join("logo", h["logo"] + ".png")):
+                continue
+            k = re.sub(r"\s+", " ", h["name"].strip()).lower()
+            lg = PRIVATE_LOGO.get(k)
+            if not lg:
+                base = re.sub(r"\(?\s*우\s*\d?\s*\)?$", "", h["name"]).strip()
+                t = names.get(norm(base)) if base != h["name"] else None
+                lg = ("kr/" + t) if t and os.path.exists(os.path.join("logo", "kr", t + ".png")) else None
+            if lg:
+                h["logo"] = lg
+                n += 1
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False, separators=(",", ":"))
+    print("로고 붙임", n)
+
+
 def main():
     """목록(krcorp_list.txt) 회사는 늘 싣는다. --scan 이면 국내 상장사 전부를 조금씩 훑어(하루 KRCORP_BUDGET 회)
     투자 목적 상장 주식을 3종목·10억 원 이상 든 회사를 저절로 싣는다. 훑은 기록은 data/krcorp_scan.json"""
+    if "--relogo" in sys.argv:
+        relogo()
+        return
     args = [a for a in sys.argv[1:] if re.fullmatch(r"\d{6}", a)]
     force = "--force" in sys.argv
     scan = "--scan" in sys.argv and not args

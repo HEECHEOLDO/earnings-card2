@@ -1,0 +1,57 @@
+# 포트폴리오 탭 '국내 기업' 카드의 비상장·해외 회사 로고 찾기 (find_private_logos.py) → logo/unlisted/99xxxxxx.png
+name: 비상장·해외 투자 종목 로고 찾기
+
+on:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "카드 비중과 상관없이 전부 (--all)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "17 23 * * 1"       # 매주 화요일 08:17 KST — 새로 들어온 회사
+
+permissions:
+  contents: write
+
+concurrency:
+  group: krcorp
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: 가장 새 자료로
+        run: git pull --ff-only origin main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q pillow
+      - name: DART 고유번호 캐시
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: dart-corpcode-${{ github.run_id }}
+          restore-keys: dart-corpcode-
+      - name: 로고 찾기
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          IN_ALL: ${{ github.event.inputs.all }}
+        run: |
+          python3 find_private_logos.py $( [ -n "$IN_ALL" ] && echo --all )
+          python3 collect_krcorp.py --relogo
+      - name: 커밋
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add logo/unlisted private_logos.json logos_check_private.html data/krcorp.json
+          git diff --cached --quiet && { echo "변경 없음"; exit 0; }
+          git commit -m "비상장·해외 투자 종목 로고 $(TZ=Asia/Seoul date +%F)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null; sleep 5
+          done
+          exit 1
