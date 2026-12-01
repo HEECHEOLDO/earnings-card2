@@ -119,6 +119,12 @@ def one(code, cm, names, today):
         if not px:
             skipped.append(nm + " (종가 없음)")
             continue
+        if same_group(cm[code]["name"], names_back(tcode)):
+            continue                               # 같은 그룹 회사 (한화시스템→한화오션 · HLB생명과학→HLB) — 투자가 아니라 계열 지분
+        bv = H.n(r.get("trmend_blce_acntbk_amount"))
+        if bv and bv > 0 and not (0.2 <= sh * px / bv <= 5):
+            skipped.append(nm + " (주식 수 × 종가 %.0f억 ≠ 장부가 %.0f억)" % (sh * px / 1e8, bv / 1e8))
+            continue                               # 주식 수 칸에 금액을 적는 등 단위가 다른 보고서 (휴메딕스 3,800조 원) — 어림하지 않고 뺀다
         h = hold.setdefault(tcode, {"code": tcode, "shares": 0, "pct": None})
         h["shares"] += int(sh)
         pct = H.n(r.get("trmend_blce_qota_rt"))
@@ -151,7 +157,7 @@ _BACK = {}
 ETF_ALIAS = {"ROUNDHILL MEMORY": ("메모리 ETF(DRAM)", "DRAM"), "ISHARES SEMICONDUCTOR": ("반도체 ETF(SOXX)", "SOXX"),
              "VANGUARD S&P 500": ("S&P500 ETF(VOO)", "VOO"), "VANGUARD S P 500": ("S&P500 ETF(VOO)", "VOO")}
 CTRL = re.compile(r"경영|사업|지배|종속|계열|관계")
-ETF_W = re.compile(r"\b(ETF|S&P|Vanguard|iShares|SPDR|Invesco|Nasdaq|QQQ|Index)\b", re.I)
+ETF_W = re.compile(r"\b(ETF|S&P|Vanguard|iShares|SPDR|Invesco|QQQ)\b", re.I)
 
 
 def has_rows(rows):
@@ -181,6 +187,8 @@ def foreign(nm, purpose="", pct=None):
     · 이름이 미국 상장사 목록(SEC)과 정확히 맞으면 그 한글 이름·로고, 아니면 영어 이름 그대로 (일본 등 다른 나라 상장사)"""
     if re.search(r"[가-힣]", nm) or not re.search(r"[A-Za-z]{3,}", nm):
         return None
+    if re.search(r"\b(FUND|PARTNERS?|CAPITAL|VENTURES?|L\.?P\.?|PRIVATE|EQUITY|MEZZANINE|REAL ESTATE|INFRASTRUCTURE|OPPORTUNIT)", nm.upper()) and not ETF_W.search(nm):
+        return None                                # 사모펀드·벤처펀드 출자 (주식이 아니다)
     if CTRL.search(purpose) or (pct is not None and pct >= 5):
         return None
     import collect_13f as F
@@ -204,9 +212,14 @@ def foreign(nm, purpose="", pct=None):
                 v = name.split()
                 if not v or v[0] != w[0]:
                     return False
+                extra = w[len(v):]                   # 보고서 이름에만 더 붙은 낱말은 나라 이름 정도만 ('Rocket Lab USA')
+                if any(x not in ("USA", "US", "INC", "CORP", "HOLDG", "HOLDGS", "HLDG", "HLDGS", "HOLDING", "TECH", "GROUP") for x in extra):
+                    return False                     # 'Blackstone Real Estate Partners'(펀드) ≠ 'Blackstone'(BX)
                 return all(b.startswith(a) or a.startswith(b) or b.startswith(a[:-1]) and len(a) >= 5 for a, b in zip(w, v))
             c = sorted(set(x for name, x in tk if like(name)))
             t = c[0] if len(c) == 1 else None
+    if not t and not ETF_W.search(nm):
+        return None                                # 미국 상장사 목록에 없는 해외 회사는 대개 비상장 (Anthropic · 사모펀드 · 현지법인) — 뺀다
     name = F.clean_name(nm)
     up = re.sub(r"\s+", " ", nm.upper().replace(".", " ").replace(",", " ").replace("-", " ")).strip()
     hit = next((k for k in F.KO_KEYS if up == k or up.startswith(k + " ")), None)
@@ -218,6 +231,17 @@ def foreign(nm, purpose="", pct=None):
     return name, lg if lg and os.path.exists(os.path.join("logo", "us", lg + ".png")) else None
 
 
+GROUPS = ("삼성", "현대", "SK", "LG", "한화", "롯데", "GS", "HD", "CJ", "HLB", "KT", "효성", "포스코", "POSCO", "두산", "한진",
+          "DB", "LS", "HL", "동원", "오리온", "이지", "영풍", "코오롱", "하림", "셀트리온", "카카오", "네이버", "NAVER", "신세계", "OCI",
+          "태광", "대림", "DL", "금호", "아모레", "농심", "삼양", "한솔", "세아", "동국", "KCC", "넥센", "한일", "BGF", "SPC", "휴온스", "종근당",
+          "한미", "녹십자", "GC", "유한", "대웅", "보령", "일동", "동아", "에코프로", "포스코퓨처엠", "엘앤에프", "HS", "DN", "SM")
+
+
+def same_group(a, b):
+    a, b = (a or "").upper(), (b or "").upper()
+    return any(a.startswith(g.upper()) and b.startswith(g.upper()) for g in GROUPS)
+
+
 def names_back(code):
     return _BACK.get(code) or code
 
@@ -226,8 +250,19 @@ SCAN = os.path.join("data", "krcorp_scan.json")
 AUTO_MIN_N, AUTO_MIN_V = 3, 1e9       # 저절로 넣는 기준: 투자 목적 상장 주식 3종목 이상 · 합계 10억 원 이상
 
 
+SCAN_VER = 2                          # 2: 해외는 미국 상장사만 · 같은 그룹 지분 뺌 · 주식 수×종가가 장부가와 너무 다르면 뺌
+_MC = {}
+
+
 def qualifies(f):
-    return f and f["count"] >= AUTO_MIN_N and f["total_value"] >= AUTO_MIN_V
+    """투자 목적 상장 주식 3종목 이상 · 합계 10억 원 이상 · 한 종목이 80% 넘지 않음(한 회사 지분이면 투자 포트폴리오가 아니다)
+    · 합계가 그 회사 시가총액의 3배를 넘지 않음 (단위가 틀린 보고서를 거른다)"""
+    if not f or f["count"] < AUTO_MIN_N or f["total_value"] < AUTO_MIN_V:
+        return False
+    if f["holdings"] and f["holdings"][0]["weight"] > 80:
+        return False
+    mc = (_MC.get(f.get("code")) or {}).get("c")             # 억 원
+    return not (mc and f["total_value"] > mc * 1e8 * 3)
 
 
 def main():
@@ -240,6 +275,7 @@ def main():
     names, mc = listed_names()
     for c, v in mc.items():
         _BACK[c] = v.get("n")
+    _MC.update(mc)
     old = {}
     if os.path.exists(OUT):
         old = (json.load(open(OUT, encoding="utf-8")).get("funds") or {})
@@ -266,7 +302,7 @@ def main():
             continue
         sv = seen.get(code) or {}
         # 나올 수 있는 가장 새 보고서를 이미 봤으면(또는 30일 안에 봤는데 그 뒤 새 보고서 철이 아니면) 건너뛴다
-        if not force and not args and sv.get("np") == newest and (sv.get("period") == newest or (today - date.fromisoformat(sv["chk"])).days < 30):
+        if not force and not args and (sv.get("ver") == SCAN_VER or sv.get("n") == 0) and sv.get("np") == newest and (sv.get("period") == newest or (today - date.fromisoformat(sv["chk"])).days < 30):
             cnt["그대로"] = cnt.get("그대로", 0) + 1
             continue
         if C._call_count >= budget:
@@ -274,7 +310,7 @@ def main():
             continue
         got, why = one(code, cm, names, today)
         cnt[why] = cnt.get(why, 0) + 1
-        seen[code] = {"chk": today.isoformat(), "np": newest, "period": got["period"] if got else None,
+        seen[code] = {"chk": today.isoformat(), "np": newest, "ver": SCAN_VER, "period": got["period"] if got else None,
                       "n": got["count"] if got else 0, "v": got["total_value"] if got else 0}
         if got and (code in labels or qualifies(got)):
             if labels.get(code):
