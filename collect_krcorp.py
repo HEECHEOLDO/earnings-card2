@@ -51,9 +51,13 @@ ALIAS = {"신한금융지주": "신한지주", "신한금융지주회사": "신�
 SHARE_TAG = re.compile(r"\(?\s*(상장|보통주|우선주|전환우선주|상환전환우선주|RCPS|CPS|CB|BW|구주|신주|주\s*\d[\d,\s]*\)?|\*\s*\d*)\s*\)?|\(\s*現[^)]*\)|\(\s*구[,\s][^)]*\)", re.I)
 
 
+JUNK_TAG = re.compile(r"\(\s*기타법인\s*\)|\(\s*단순투자\s*\)|\s*투자의\s*건$|\s*의\s*건$|(?<=[가-힣])\s*\d+$")
+
+
 def norm(s):
     s = (s or "").replace("㈜", "").replace("(주)", "").replace("주식회사", "").replace("(株)", "")
     s = SHARE_TAG.sub("", s)
+    s = JUNK_TAG.sub("", s.strip())
     s = re.sub(r"\s+|\*|\(주\d*\)|주\d\)|\(\s*\)", "", s)
     s = ALIAS.get(s, s)
     for a, b in KO_SPELL:
@@ -218,7 +222,7 @@ for _k, _v in {"tsmc": "us/TSM", "verizon communications": "us/VZ", "팔란티�
 
 def clean_ul(nm):
     """비상장 회사 이름 다듬기 — (주)·주식회사·(*1)·보통주·전환우선주 같은 꼬리표를 뗀다"""
-    nm = SHARE_TAG.sub("", nm)
+    nm = JUNK_TAG.sub("", SHARE_TAG.sub("", nm).strip())
     s = re.sub(r"\(\s*\*\s*\d*\s*\)|\(\s*주\s*\)|㈜|주식회사|\(유\)|유한회사", "", nm)
     s = re.sub(r",?\s*(Inc|Corp|Corporation|Co|Ltd|Limited|PBC|LLC)\.?$", "", s.strip(), flags=re.I)
     return re.sub(r"\s+", " ", s).strip()[:22]
