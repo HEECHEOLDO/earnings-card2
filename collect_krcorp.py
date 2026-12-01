@@ -171,10 +171,13 @@ def foreign(nm, purpose="", pct=None):
     if re.search(r"경영|사업|지배|종속", purpose) or (pct is not None and pct >= 5):
         return None
     import collect_13f as F
-    nm = re.sub(r"(?<=[a-z])(?=[A-Z][a-z])", " ", nm)                # 'CredoTechnology' → 'Credo Technology' · 'MetaPlatforms'
-    n = F.norm_name(nm)
     tk = F.load_tickers()
+    n = F.norm_name(nm)
     t = next((x for name, x in tk if name == n), None)              # 정확히 같은 이름 (Toyota Tsusho ≠ Toyota Motor)
+    sp = re.sub(r"(?<=[a-z])(?=[A-Z][a-z])", " ", nm)                # 붙여 쓴 이름 'CredoTechnology' · 'MetaPlatforms' (SanDisk 처럼 그대로 맞는 이름은 그대로)
+    if not t and sp != nm and not any(k == F.norm_name(nm) for k in F.KO_KEYS):
+        nm, n = sp, F.norm_name(sp)
+        t = next((x for name, x in tk if name == n), None)
     if not t and re.fullmatch(r"[A-Z]{2,5}", nm.strip()):            # 'AMD' · 'IONQ' 처럼 티커로 적은 줄
         t = next((x for _, x in tk if x == nm.strip()), None)
     if not t:                                                         # 줄여 적은 이름 ('Vertiv Holdg' · 'Rocket Lab USA') — 첫 낱말이 같고 하나뿐일 때만
