@@ -27,13 +27,12 @@ DIR = os.path.join("logo", "unlisted")
 MAP = "private_logos.json"
 CHECK = "logos_check_private.html"
 FUNDLIKE = re.compile(r"(FUND|PARTNERS|CAPITAL|VENTURE|PRIVATE|EQUITY|INFRA|투융자|투자조합|펀드|조합|인프라|CO-INVEST|OFFSHORE|TOP PICKS|블록버스터)", re.I)
-NO_AUTO = set(['bioworks', 'cnc', 'cstv', 'epitone', 'factorial', 'gardens interactive', 'green e origin', 'line next', 'multitude', 'ola', 'ricoh', 'rimac', 'swift navigation', '경원건설', '소서', '엔투비', '울산방송'])      # 자동으로 찾은 그림이 틀렸던 이름 (다른 회사·위키 공용 그림)
+NO_AUTO = set(['bioworks', 'cnc', 'cstv', 'epitone', 'factorial', 'gardens interactive', 'green e origin', 'line next', 'multitude', 'ola', 'ricoh', 'rimac', 'swift navigation', 'tsmc', 'vast data', 'verizon communications', '경원건설', '소서', '엔투비', '울산방송'])      # 자동으로 찾은 그림이 틀렸던 이름 (다른 회사·위키 공용 그림)
 
 
 # 위키 문서 이름이 회사 이름과 다른 곳 (이름 → 영어 위키 문서)
-EN_TITLE = {"ola": "Ola Cabs", "rimac": "Rimac Group", "factorial": "Factorial Energy", "ricoh": "Ricoh",
-            "swift navigation": "Swift Navigation", "line next": "Line Corporation", "general atlantic": "General Atlantic",
-            "tenstorrent": "Tenstorrent", "vast data": "VAST Data", "moloco": "Moloco", "group14 technologies": "Group14 Technologies"}
+EN_TITLE = {"ola": "Ola Cabs", "factorial": "Factorial Energy", "line next": "Line Corporation", "general atlantic": "General Atlantic",
+            "tenstorrent": "Tenstorrent", "moloco": "Moloco", "group14 technologies": "Group14 Technologies"}
 
 
 def load_map():
@@ -120,7 +119,8 @@ def main():
         else:
             if k in EN_TITLE:
                 steps.append(lambda: from_page("en", EN_TITLE[k]))
-            steps += [lambda: from_page("en", name), lambda: from_commons([name + " logo"])]
+            if k not in NO_AUTO:                   # 틀렸던 이름은 따로 적은 문서만 본다
+                steps += [lambda: from_page("en", name), lambda: from_commons([name + " logo"])]
         got = None
         for st in steps:
             try:
