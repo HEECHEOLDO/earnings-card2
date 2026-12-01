@@ -77,7 +77,7 @@ def close_on(asof):
 
 def one(code, cm, names, today):
     corp = cm[code]["corp_code"]
-    rows, rep = H.latest(corp, "otrCprInvstmntSttus.json", today)
+    rows, rep = H.latest(corp, "otrCprInvstmntSttus.json", today, has_rows)   # 3분기 보고서는 '-' 만 적는 회사가 많다 → 그 전 보고서
     if not rows:
         return None, "타법인 출자 현황 없음"
     y, rc, rname, asof = rep
@@ -95,7 +95,12 @@ def one(code, cm, names, today):
         tcode = names.get(norm(nm))
         sh = H.n(r.get("trmend_blce_qy"))
         if not tcode:
-            continue                               # 비상장 (또는 이름이 다른 상장사 — 아래 skipped 로 남기지 않는다: 대부분 비상장)
+            fx = foreign(nm)                       # 해외 상장 주식·ETF (Apple · Berkshire · Vanguard S&P 500) — 장부가 = 기말 공정가치
+            bv = H.n(r.get("trmend_blce_acntbk_amount"))
+            if fx and bv and bv > 0 and sh and sh > 0:
+                h = hold.setdefault("us:" + nm, {"code": None, "name": fx[0], "logo": fx[1], "raw": nm, "shares": 0, "pct": None, "value": 0})
+                h["shares"] += int(sh); h["value"] += bv
+            continue                               # 비상장 (또는 이름이 다른 상장사 — 대부분 비상장이라 남기지 않는다)
         if tcode == code:
             continue                               # 자기 회사 (자기주식을 적은 회사)
         if not sh or sh <= 0:
@@ -115,12 +120,17 @@ def one(code, cm, names, today):
         return None, "상장사 출자 없음"
     tot = 0
     for h in hold.values():
-        h["value"] = h["shares"] * h["price"]
+        if h.get("code"):
+            h["value"] = h["shares"] * h["price"]  # 국내 상장: 기준일 종가 × 주식 수
         tot += h["value"]
     out = []
     for h in sorted(hold.values(), key=lambda x: -x["value"]):
-        out.append({"name": names_back(h["code"]), "code": h["code"], "weight": round(h["value"] / tot * 100, 2),
-                    "value": int(h["value"]), "shares": h["shares"], "pct": h["pct"], "logo": "kr/" + h["code"]})
+        o = {"name": h.get("name") or names_back(h["code"]), "code": h.get("code"), "weight": round(h["value"] / tot * 100, 2),
+             "value": int(h["value"]), "shares": h["shares"], "pct": h["pct"],
+             "logo": ("kr/" + h["code"]) if h.get("code") else (("us/" + h["logo"]) if h.get("logo") else None)}
+        if h.get("raw"):
+            o["raw"], o["basis"] = h["raw"], "장부가"
+        out.append(o)
     return {"title": cm[code]["name"], "entity": cm[code]["name"], "code": code, "kind": "krcorp",
             "period": asof, "price_day": day, "report": "%s %s" % (y, rname),
             "rcept_no": rows[0].get("rcept_no") or "", "count": len(out), "total_value": int(tot),
@@ -128,6 +138,29 @@ def one(code, cm, names, today):
 
 
 _BACK = {}
+ETF_W = re.compile(r"\b(ETF|S&P|Vanguard|iShares|SPDR|Invesco|Nasdaq|QQQ|Index)\b", re.I)
+
+
+def has_rows(rows):
+    return any((r.get("inv_prm") or "").strip() not in ("", "-", "합계", "계") for r in rows)
+
+
+def foreign(nm):
+    """영어 이름이고 미국 상장 회사·ETF 로 확인되면 (카드 이름, 로고 티커) — 아니면 None (해외 비상장 법인은 뺀다)"""
+    if re.search(r"[가-힣]", nm) or not re.search(r"[A-Za-z]{3,}", nm):
+        return None
+    import collect_13f as F
+    n = F.norm_name(nm)
+    t = next((tk for name, tk in F.load_tickers() if name == n), None)   # SEC 상장사 이름과 정확히 같을 때만 (Toyota Tsusho ≠ Toyota Motor)
+    if not t and not ETF_W.search(nm):
+        return None
+    name = F.clean_name(nm)
+    up = re.sub(r"\s+", " ", nm.upper().replace(".", " ").replace(",", " ").replace("-", " ")).strip()
+    hit = next((k for k in F.KO_KEYS if up == k or up.startswith(k + " ")), None)
+    if hit and F.norm_name(hit) != n:            # 한글 이름은 회사 이름 전체가 맞을 때만 (Toyota Tsusho 를 '도요타'로 적지 않게)
+        name = " ".join(w.capitalize() for w in n.split())[:22]
+    lg = t.replace(".", "-").upper() if t else None
+    return name, lg if lg and os.path.exists(os.path.join("logo", "us", lg + ".png")) else None
 
 
 def names_back(code):
