@@ -211,6 +211,9 @@ def _private_logo():
 
 
 PRIVATE_LOGO = _private_logo()
+for _k, _v in {"tsmc": "us/TSM", "verizon communications": "us/VZ", "팔란티어테크놀로지": "us/PLTR"}.items():   # 해외 상장사인데 보고서 이름이 달라 못 맞춘 곳
+    if os.path.exists(os.path.join("logo", _v + ".png")):
+        PRIVATE_LOGO.setdefault(_k, _v)
 
 
 def clean_ul(nm):
