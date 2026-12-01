@@ -147,6 +147,9 @@ def one(code, cm, names, today):
 
 
 _BACK = {}
+# 보고서에 적힌 ETF 이름 → (카드 이름, 티커) — 운용사 이름만으로는 무슨 ETF 인지 모르니 '무엇에 투자하는 ETF' 로 적는다
+ETF_ALIAS = {"ROUNDHILL MEMORY": ("메모리 ETF(DRAM)", "DRAM"), "ISHARES SEMICONDUCTOR": ("반도체 ETF(SOXX)", "SOXX"),
+             "VANGUARD S&P 500": ("S&P500 ETF(VOO)", "VOO"), "VANGUARD S P 500": ("S&P500 ETF(VOO)", "VOO")}
 CTRL = re.compile(r"경영|사업|지배|종속|계열|관계")
 ETF_W = re.compile(r"\b(ETF|S&P|Vanguard|iShares|SPDR|Invesco|Nasdaq|QQQ|Index)\b", re.I)
 
@@ -181,6 +184,10 @@ def foreign(nm, purpose="", pct=None):
     if CTRL.search(purpose) or (pct is not None and pct >= 5):
         return None
     import collect_13f as F
+    up0 = re.sub(r"\s+", " ", re.sub(r"\b(ETF|FUND|TRUST)\b", "", nm.upper())).strip()
+    for k, (kn, kt) in ETF_ALIAS.items():
+        if up0 == k or up0.startswith(k + " "):
+            return kn, kt if os.path.exists(os.path.join("logo", "us", kt + ".png")) else None
     tk = F.load_tickers()
     n = F.norm_name(nm)
     t = next((x for name, x in tk if name == n), None)              # 정확히 같은 이름 (Toyota Tsusho ≠ Toyota Motor)
