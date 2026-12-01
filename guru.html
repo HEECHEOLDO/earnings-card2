@@ -532,9 +532,9 @@
         var j = both[0], k5 = both[1], kc = both[2];
         j.funds = j.funds || {};
         if (kc && kc.funds) {                                    // 국내 상장사가 직접 들고 있는 주식 (정기보고서 타법인 출자 현황)
-          Object.keys(kc.funds).forEach(function (k) {
+          Object.keys(kc.funds).sort(function (a, b) { return (kc.funds[b].total_value || 0) - (kc.funds[a].total_value || 0); }).forEach(function (k) {
             var f = kc.funds[k];
-            if (f.count >= 2) j.funds['krc_' + k] = f;
+            if (f.count >= 2) j.funds['krc_' + k] = f;          // 많이 든 회사부터
           });
         }
         if (k5 && k5.funds) {

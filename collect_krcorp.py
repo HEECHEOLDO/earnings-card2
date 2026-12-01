@@ -77,7 +77,13 @@ def close_on(asof):
 
 def one(code, cm, names, today):
     corp = cm[code]["corp_code"]
-    rows, rep = H.latest(corp, "otrCprInvstmntSttus.json", today, has_rows)   # 3분기 보고서는 '-' 만 적는 회사가 많다 → 그 전 보고서
+    rows, rep = None, None                         # 3분기 보고서는 '-' 만 적는 회사가 많다 → 그 전 보고서 (나왔을 수 있는 최근 3개까지만)
+    newest = H.newest_possible(today)
+    for y, rc, nm_, asof_ in [c for c in H.candidates(today) if c[3] <= newest][:3]:
+        rr = H.rows_of(C.api_get("otrCprInvstmntSttus.json", {"corp_code": corp, "bsns_year": y, "reprt_code": rc}))
+        if rr and has_rows(rr):
+            rows, rep = rr, (y, rc, nm_, asof_)
+            break
     if not rows:
         return None, "타법인 출자 현황 없음"
     y, rc, rname, asof = rep
@@ -94,6 +100,9 @@ def one(code, cm, names, today):
             continue
         tcode = names.get(norm(nm))
         sh = H.n(r.get("trmend_blce_qy"))
+        purp, pct0 = (r.get("invstmnt_purps") or ""), H.n(r.get("trmend_blce_qota_rt"))
+        if CTRL.search(purp) or (pct0 is not None and pct0 >= 20):
+            continue                               # 경영참여·계열사 지분은 '주식 투자'가 아니다 (지주회사가 자회사를 든 것) — 뺀다
         if not tcode:
             fx = foreign(nm, r.get("invstmnt_purps") or "", H.n(r.get("trmend_blce_qota_rt")))   # 해외 주식·ETF (Apple · Berkshire · Vanguard S&P 500) — 장부가 = 기말 공정가치
             bv = H.n(r.get("trmend_blce_acntbk_amount"))
@@ -138,6 +147,7 @@ def one(code, cm, names, today):
 
 
 _BACK = {}
+CTRL = re.compile(r"경영|사업|지배|종속|계열|관계")
 ETF_W = re.compile(r"\b(ETF|S&P|Vanguard|iShares|SPDR|Invesco|Nasdaq|QQQ|Index)\b", re.I)
 
 
@@ -168,7 +178,7 @@ def foreign(nm, purpose="", pct=None):
     · 이름이 미국 상장사 목록(SEC)과 정확히 맞으면 그 한글 이름·로고, 아니면 영어 이름 그대로 (일본 등 다른 나라 상장사)"""
     if re.search(r"[가-힣]", nm) or not re.search(r"[A-Za-z]{3,}", nm):
         return None
-    if re.search(r"경영|사업|지배|종속", purpose) or (pct is not None and pct >= 5):
+    if CTRL.search(purpose) or (pct is not None and pct >= 5):
         return None
     import collect_13f as F
     tk = F.load_tickers()
@@ -205,46 +215,79 @@ def names_back(code):
     return _BACK.get(code) or code
 
 
+SCAN = os.path.join("data", "krcorp_scan.json")
+AUTO_MIN_N, AUTO_MIN_V = 3, 1e9       # 저절로 넣는 기준: 투자 목적 상장 주식 3종목 이상 · 합계 10억 원 이상
+
+
+def qualifies(f):
+    return f and f["count"] >= AUTO_MIN_N and f["total_value"] >= AUTO_MIN_V
+
+
 def main():
+    """목록(krcorp_list.txt) 회사는 늘 싣는다. --scan 이면 국내 상장사 전부를 조금씩 훑어(하루 KRCORP_BUDGET 회)
+    투자 목적 상장 주식을 3종목·10억 원 이상 든 회사를 저절로 싣는다. 훑은 기록은 data/krcorp_scan.json"""
     args = [a for a in sys.argv[1:] if re.fullmatch(r"\d{6}", a)]
     force = "--force" in sys.argv
+    scan = "--scan" in sys.argv and not args
+    budget = int(os.environ.get("KRCORP_BUDGET", "1500"))
     names, mc = listed_names()
     for c, v in mc.items():
         _BACK[c] = v.get("n")
     old = {}
     if os.path.exists(OUT):
         old = (json.load(open(OUT, encoding="utf-8")).get("funds") or {})
-    lst = [(a, None) for a in args] if args else load_list()
+    seen = {}
+    if os.path.exists(SCAN):
+        seen = json.load(open(SCAN, encoding="utf-8")).get("items") or {}
+    listed = load_list()
+    labels = dict(listed)
+    lst = [(a, None) for a in args] if args else list(listed)
     C.API_KEY = C.get_key()
     cm = C.load_corp_map()
     today = date.today()
+    newest = H.newest_possible(today)
+    if scan:                                       # 목록 다음에 국내 상장 보통주 전부 (시총 큰 순서)
+        have = set(c for c, _ in lst)
+        for c in sorted(mc, key=lambda c: -(mc[c].get("c") or 0)):
+            if c.endswith("0") and c not in have and c in cm:
+                lst.append((c, None))
     funds = dict(old)
-    keep = set(c for c, _ in load_list())
     cnt = {}
     for code, label in lst:
         if code not in cm:
             cnt["코드 없음"] = cnt.get("코드 없음", 0) + 1
             continue
-        o = old.get(code)
-        if o and not force and not args and o.get("period") == H.newest_possible(today):
+        sv = seen.get(code) or {}
+        # 나올 수 있는 가장 새 보고서를 이미 봤으면(또는 30일 안에 봤는데 그 뒤 새 보고서 철이 아니면) 건너뛴다
+        if not force and not args and sv.get("np") == newest and (sv.get("period") == newest or (today - date.fromisoformat(sv["chk"])).days < 30):
             cnt["그대로"] = cnt.get("그대로", 0) + 1
+            continue
+        if C._call_count >= budget:
+            cnt["다음에"] = cnt.get("다음에", 0) + 1
             continue
         got, why = one(code, cm, names, today)
         cnt[why] = cnt.get(why, 0) + 1
-        if got:
-            if label:
-                got["title"] = label
+        seen[code] = {"chk": today.isoformat(), "np": newest, "period": got["period"] if got else None,
+                      "n": got["count"] if got else 0, "v": got["total_value"] if got else 0}
+        if got and (code in labels or qualifies(got)):
+            if labels.get(code):
+                got["title"] = labels[code]
+            got["auto"] = code not in labels
             funds[code] = got
+        elif not args:
+            funds.pop(code, None)                  # 기준 아래로 내려간 회사 · 투자 종목이 없어진 회사
         if args:
             print(code, why, json.dumps(got, ensure_ascii=False)[:2500] if got else "")
         if C.ABORT:
             print("!! 중단:", C.ABORT)
             break
-    funds = {k: v for k, v in funds.items() if k in keep}      # 목록에서 뺀 회사는 지운다 (몇 곳만 시험한 것도 목록에 있어야 남는다)
+    funds = {k: v for k, v in funds.items() if k in labels or (v.get("auto") and qualifies(v))}
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"updated": today.isoformat(), "source": "DART 정기보고서 타법인 출자 현황 · 한국거래소 종가",
                    "funds": funds}, f, ensure_ascii=False, separators=(",", ":"))
-    print("끝:", cnt, "· 회사", len(funds), "· DART 호출", C._call_count)
+    with open(SCAN, "w", encoding="utf-8") as f:
+        json.dump({"updated": today.isoformat(), "items": seen}, f, ensure_ascii=False, separators=(",", ":"))
+    print("끝:", cnt, "· 싣는 회사", len(funds), "(저절로", sum(1 for v in funds.values() if v.get("auto")), ") · DART 호출", C._call_count)
 
 
 if __name__ == "__main__":
