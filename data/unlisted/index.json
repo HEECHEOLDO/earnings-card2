@@ -1,8 +1,8 @@
 {
- "updated": "2026-11-30",
- "count": 347,
+ "updated": "2026-12-01",
+ "count": 349,
  "markets": {
-  "비상장": 347
+  "비상장": 349
  },
  "companies": [
   {
@@ -1806,6 +1806,15 @@
    "updated": "2026-11-23"
   },
   {
+   "name": "월급쟁이부자들",
+   "code": "01732133",
+   "market": "비상장",
+   "sector": "교육",
+   "brand": "월부, 월급쟁이부자들, 월부닷컴",
+   "annual_only": true,
+   "updated": "2026-12-01"
+  },
+  {
    "name": "위대한상상",
    "code": "01695300",
    "market": "비상장",
@@ -1876,6 +1885,15 @@
    "brand": "이마트24",
    "annual_only": false,
    "updated": "2026-11-23"
+  },
+  {
+   "name": "이브로드캐스팅",
+   "code": "01590971",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "삼프로TV, 3PROTV, 삼프로",
+   "annual_only": true,
+   "updated": "2026-12-01"
   },
   {
    "name": "이스타항공",
