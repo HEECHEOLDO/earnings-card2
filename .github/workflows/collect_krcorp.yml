@@ -33,6 +33,8 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
+      - name: 가장 새 자료로 (줄 서 있던 실행이 앞 실행 결과를 덮어쓰지 않게)
+        run: git pull --ff-only origin main
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
