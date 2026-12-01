@@ -94,6 +94,8 @@ LIST = {
     "01505760": ("이케아", "IKEA", ["Ikea logo"], "ikea.com"),
     # 배달·커머스
     "01063273": ("배달의민족", "Baemin", ["Baemin logo", "배달의민족 로고"], "baemin.com"),
+    "01732133": ("월급쟁이부자들", None, ["Weolbu logo"], "weolbu.com"),
+    "01590971": ("삼프로TV", None, ["3PROTV logo"], "3protv.com"),
     "01571329": ("쿠팡이츠", None, ["Coupang Eats logo"], "coupangeats.com"),
     "01695300": ("요기요", "Yogiyo", ["Yogiyo logo"], "yogiyo.co.kr"),
     "01019166": ("쿠팡", "Coupang", ["Coupang logo"], "coupang.com"),
