@@ -40,7 +40,7 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           IN_FIND: ${{ github.event.inputs.find }}
-        run: python3 collect_audit.py --find $IN_FIND
+        run: python3 probe_audit.py --dump $IN_FIND && grep -n -A40 -i '손익' audit_dump.txt | head -150
 
       - name: 수집 (새 회사 먼저, 그다음 7일 지난 회사)
         if: (github.event.inputs.audit == '' || github.event.inputs.audit == null) && (github.event.inputs.find == '' || github.event.inputs.find == null)
