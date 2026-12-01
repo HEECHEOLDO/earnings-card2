@@ -150,7 +150,7 @@ def us_one(t, cik):
 
 
 # ------------------------------------------------------------------ 공시 원본(XBRL): 3개월 손익 + 매출 종류
-DOC_VER = 4                                        # 국내: 보고서 원문 대체(매출 구분·판관비 세부) — 세부가 없던 회사만 다시 · 3: 매출유형·품목 표(행 병합) · 4: 사업부문 매출 표(기간 칸 병합·단순합계) 새 읽기
+DOC_VER = 5                                        # 국내: 보고서 원문 대체(매출 구분·판관비 세부) — 세부가 없던 회사만 다시 · 3: 매출유형·품목 표(행 병합) · 4: 사업부문 매출 표(기간 칸 병합·단순합계) 새 읽기 · 5: '매출 및 수주상황' 아래 매출 실적 표
 US_VER = 3                                         # 미국 읽는 법이 바뀌면 올림 — 세부·매출 구분이 없던(또는 달력 분기 대체값) 미국 회사만 다시
 UL_VER = 3                                         # 비상장(감사보고서) 읽는 법이 바뀌면 올림 — 비상장만 다시
 VER = 9                                            # 계산 방식이 바뀌면 올려서 다시 계산
@@ -486,6 +486,17 @@ SEG2_JUNK = re.compile(r"고객과의계약|기타원천|한시점|기간에걸�
 SEG2_SKIP = re.compile(r"^(매출액|매출|구성비|비중|비율|금액|수량|단가|%|\(%\)|매출형태|내수|수출|국내|해외|로컬|합계)$")
 
 
+def seg_pick(tabs, total):
+    """옛 읽기 → 안 맞거나 이름이 설명 글이면 새 읽기 (이마트: 앞 표 이름이 '식품,의류등상품,…' — 뒤 '구분' 표가 부문 이름)"""
+    got = seg_table(tabs, total)
+    if seg_ok(got) and not any(seg_desc(n) for n in got[0]):
+        return got
+    g2 = seg_table2(tabs, total)
+    if g2 and (not seg_ok(got) or not any(seg_desc(n) for n in g2[0])):
+        return g2
+    return got if seg_ok(got) else None
+
+
 def seg_ok(got):
     """읽은 부문 표가 매출 구조로 쓸 만한지 — 수익 인식 방식·자산·부채 표나 '소계' 같은 이름이 섞이면 버린다"""
     return bool(got) and not any(SEG2_JUNK.search(re.sub(r"\s+", "", n)) for n in got[0])
@@ -506,7 +517,7 @@ def seg_table2(tabs, total, debug=None):
         h0 = re.sub(r"\s+", "", rows[0][0])
         if not SEG2_HEADW.search(h0) or len(h0) > 12:
             continue
-        if re.search(r"연구개발|수주|생산|가동|원재료|가격|재고|설비|임원|주주|차입|사채|특허|유형자산|금융부채|담보|만기", ctx[-160:]):
+        if re.search(r"연구개발|수주|생산|가동|원재료|가격|재고|설비|임원|주주|차입|사채|특허|유형자산|금융부채|담보|만기", re.sub(r"매출\s*및\s*수주\s*상황", "", ctx)[-160:]):   # 큰 제목 '매출 및 수주상황'의 수주는 빼고 본다 (이마트 '가. 매출 실적')
             continue
         width = max(len(r) for r in rows)
         # 합계 줄: 맨 앞(또는 병합으로 앞쪽) 칸이 합계 · 그 줄 숫자 중 total 과 맞는 것의 오른쪽부터 위치
@@ -635,14 +646,12 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
     tabs = FA._tables(doc) if doc else []
     if want_s and tabs:                           # 사업부문별 매출 표 ('주요 제품 현황' 등) — 이번 분기 그대로이거나, 누적이면 앞 보고서 누적을 뺀다
         tol = lambda a, b: abs(a - b) <= max(abs(b) * 0.0005, 5e6)      # noqa: E731
-        got = seg_table(tabs, v["rev"])
-        got = got if seg_ok(got) else seg_table2(tabs, v["rev"])
+        got = seg_pick(tabs, v["rev"])
         if got:
             v["segs"] = [[n, x] for n, x in sorted(got[0].items(), key=lambda t: -t[1]) if x > 0]
             v.pop("seg_note", None); v["seg_from"] = "부문 표"; want_s = False
         elif v.get("cum_rev"):
-            got = seg_table(tabs, v["cum_rev"])
-            got = got if seg_ok(got) else seg_table2(tabs, v["cum_rev"])
+            got = seg_pick(tabs, v["cum_rev"])
             pv = prev_seg_table(r0, rows or [], set(got[0])) if got else None
             if got and pv and set(got[0]) == set(pv[0]):
                 q = {n: got[0][n] - pv[0][n] for n in got[0]}
@@ -919,7 +928,7 @@ def _seg_score(g):
     return (0 if geo else 1, len(g))
 
 
-SEG_VER = "5"                                   # 5: 이름 칸 — 사업부문 칸 우선, 품목 칸이 설명 글이면 맨 앞 칸 · 3: 매출유형·품목 칸이 있는 표(행 병합)도 읽는다 · 2: 누적 매출 표 → 앞 보고서 누적을 빼서 3개월 실제 값 · 4: 새 읽기(seg_table2)
+SEG_VER = "6"                                   # 6: 옛 읽기 이름이 설명 글이면 새 읽기, 매출 실적 표 살림 · 5: 이름 칸 — 사업부문 칸 우선, 품목 칸이 설명 글이면 맨 앞 칸 · 3: 매출유형·품목 칸이 있는 표(행 병합)도 읽는다 · 2: 누적 매출 표 → 앞 보고서 누적을 빼서 3개월 실제 값 · 4: 새 읽기(seg_table2)
 PR_VER = "5"                                    # 실적 발표 표 읽는 방식 — 바꾸면 그 카드를 다시 읽는다
 
 
