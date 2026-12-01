@@ -517,7 +517,7 @@ def seg_table2(tabs, total, debug=None):
         h0 = re.sub(r"\s+", "", rows[0][0])
         if not SEG2_HEADW.search(h0) or len(h0) > 12:
             continue
-        if re.search(r"연구개발|수주|생산|가동|원재료|가격|재고|설비|임원|주주|차입|사채|특허|유형자산|금융부채|담보|만기", ctx[-160:]):
+        if re.search(r"연구개발|수주|생산|가동|원재료|가격|재고|설비|임원|주주|차입|사채|특허|유형자산|금융부채|담보|만기", re.sub(r"매출\s*및\s*수주\s*상황", "", ctx)[-160:]):   # 큰 제목 '매출 및 수주상황'의 수주는 빼고 본다 (이마트 '가. 매출 실적')
             continue
         width = max(len(r) for r in rows)
         # 합계 줄: 맨 앞(또는 병합으로 앞쪽) 칸이 합계 · 그 줄 숫자 중 total 과 맞는 것의 오른쪽부터 위치
