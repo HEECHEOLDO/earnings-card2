@@ -5,7 +5,7 @@
  "code": "302550",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-13",
+ "updated": "2026-12-01",
  "annual": [
   {
    "p": 2019,
@@ -171,5 +171,6 @@
    "ni": 4.1
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

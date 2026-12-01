@@ -5,7 +5,7 @@
  "code": "432470",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-18",
+ "updated": "2026-12-01",
  "annual": [
   {
    "p": 2023,
@@ -119,5 +119,6 @@
    "ni": 5.3
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

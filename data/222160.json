@@ -5,7 +5,7 @@
  "code": "222160",
  "market": "기타",
  "sector": "",
- "updated": "2026-11-13",
+ "updated": "2026-12-01",
  "annual": [
   {
    "p": 2022,
@@ -92,8 +92,8 @@
   {
    "y": 2025,
    "q": 2,
-   "rev": 16.3,
-   "op": -39.0,
+   "rev": 15.8,
+   "op": -38.8,
    "ni": null
   },
   {
@@ -132,5 +132,6 @@
    "ni": null
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

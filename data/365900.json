@@ -5,7 +5,7 @@
  "code": "365900",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-12",
+ "updated": "2026-12-01",
  "annual": [
   {
    "p": 2021,
@@ -145,5 +145,6 @@
    "ni": 3.4
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

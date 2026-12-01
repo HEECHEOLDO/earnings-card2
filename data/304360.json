@@ -5,7 +5,7 @@
  "code": "304360",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-13",
+ "updated": "2026-12-01",
  "annual": [
   {
    "p": 2023,
@@ -60,7 +60,7 @@
    "q": 3,
    "rev": 33.8,
    "op": -13.3,
-   "ni": null
+   "ni": -14.2
   },
   {
    "y": 2024,
@@ -119,5 +119,6 @@
    "ni": null
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

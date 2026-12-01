@@ -5,7 +5,7 @@
  "code": "291230",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-18",
+ "updated": "2026-12-01",
  "annual": [
   {
    "p": 2018,
@@ -15,6 +15,32 @@
    "assets": 148.6,
    "liab": 8.9,
    "equity": 139.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 0.0,
+   "op": -0.3,
+   "ni": 1.6,
+   "assets": 150.6,
+   "liab": 9.2,
+   "equity": 141.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 0.0,
+   "op": -0.5,
+   "ni": 0.7,
+   "assets": 151.5,
+   "liab": 9.5,
+   "equity": 142.1,
    "dps": null,
    "payout": null,
    "yield": null,
@@ -125,9 +151,10 @@
   {
    "y": 2025,
    "q": 3,
-   "rev": 58.0,
-   "op": -17.6,
-   "ni": -18.4
+   "rev": 296.2,
+   "op": -16.7,
+   "ni": -36.1,
+   "restated": true
   },
   {
    "y": 2025,
@@ -158,5 +185,6 @@
    "ni": -0.1
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

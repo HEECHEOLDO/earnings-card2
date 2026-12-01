@@ -5,7 +5,7 @@
  "code": "278470",
  "market": "코스피",
  "sector": "",
- "updated": "2026-11-14",
+ "updated": "2026-12-01",
  "annual": [
   {
    "p": 2019,
@@ -171,5 +171,6 @@
    "ni": 1101.9
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

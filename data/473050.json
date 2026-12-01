@@ -5,8 +5,21 @@
  "code": "473050",
  "market": "기타",
  "sector": "",
- "updated": "2026-11-14",
+ "updated": "2026-12-01",
  "annual": [
+  {
+   "p": 2023,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": -0.1,
+   "assets": 22.8,
+   "liab": 15.0,
+   "equity": 7.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
   {
    "p": 2024,
    "rev": 0.0,
@@ -22,6 +35,13 @@
   }
  ],
  "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.7
+  },
   {
    "y": 2024,
    "q": 4,
@@ -58,5 +78,6 @@
    "ni": 0.7
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }
