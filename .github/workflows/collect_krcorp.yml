@@ -1,0 +1,58 @@
+# 포트폴리오 탭 '국내 기업' (data/krcorp.json) — 국내 상장사가 직접 들고 있는 상장 주식
+# DART 정기보고서 '타법인 출자 현황'. 새 보고서가 나올 수 있는 회사만 다시 받는다 (한 곳에 몇 회).
+name: 국내 기업 투자 종목 수집
+
+on:
+  schedule:
+    - cron: "47 21 * * *"       # 매일 06:47 KST — 새 보고서가 없으면 DART 를 안 부른다
+  workflow_dispatch:
+    inputs:
+      codes:
+        description: "종목코드 몇 개만 시험 (비우면 목록 전부 · 결과는 목록에 있는 회사만 남는다)"
+        required: false
+        default: ""
+      force:
+        description: "이미 받은 보고서도 다시 (--force)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: krcorp
+  cancel-in-progress: false
+
+jobs:
+  krcorp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: DART 고유번호 캐시
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: dart-corpcode-${{ github.run_id }}
+          restore-keys: dart-corpcode-
+      - name: 수집
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          IN_CODES: ${{ github.event.inputs.codes }}
+          IN_FORCE: ${{ github.event.inputs.force }}
+        run: python3 collect_krcorp.py $(printf '%s' "$IN_CODES" | tr -cd '0-9 ') $( [ -n "$IN_FORCE" ] && echo --force )
+      - name: 커밋
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/krcorp.json
+          git diff --cached --quiet && { echo "변경 없음"; exit 0; }
+          git commit -m "국내 기업 투자 종목 $(TZ=Asia/Seoul date +%F)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null; sleep 5
+          done
+          exit 1
