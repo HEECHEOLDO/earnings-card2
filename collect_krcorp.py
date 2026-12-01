@@ -349,6 +349,7 @@ def relogo():
         for h in f["holdings"]:
             if h.get("logo") and os.path.exists(os.path.join("logo", h["logo"] + ".png")):
                 continue
+            h["logo"] = None                       # 지운 그림(틀린 로고)을 가리키던 것
             k = re.sub(r"\s+", " ", h["name"].strip()).lower()
             lg = PRIVATE_LOGO.get(k)
             if not lg:
