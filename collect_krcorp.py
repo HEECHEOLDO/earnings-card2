@@ -41,9 +41,26 @@ def load_list():
     return out
 
 
+# 보고서에 한글로 풀어 쓴 영문 회사 이름 (케이티 = KT · 네이버 = NAVER · 엘에스일렉트릭 = LS ELECTRIC)
+KO_SPELL = [("에스케이", "SK"), ("엘지", "LG"), ("케이티앤지", "KT&G"), ("케이티", "KT"), ("지에스", "GS"), ("씨제이", "CJ"), ("엘에스", "LS"),
+            ("케이비", "KB"), ("디비", "DB"), ("에이치디", "HD"), ("에이치엘", "HL"), ("비엔케이", "BNK"), ("제이비", "JB"), ("엔에이치", "NH"),
+            ("에스원", "에스원"), ("네이버", "NAVER"), ("포스코홀딩스", "POSCO홀딩스"), ("케이씨씨", "KCC"), ("오씨아이", "OCI")]
+ALIAS = {"신한금융지주": "신한지주", "신한금융지주회사": "신한지주", "한국전력공사": "한국전력", "한국단자공업": "한국단자", "케이티앤지": "KT&G", "에스케이텔레콤": "SK텔레콤",
+         "삼성화재": "삼성화재해상보험", "기업은행": "기업은행", "중소기업은행": "기업은행", "현대자동차": "현대차", "기아자동차": "기아",
+         "LS일렉트릭": "LSELECTRIC", "엘에스일렉트릭": "LSELECTRIC", "한진칼": "한진칼", "대한항공": "대한항공", "NAVER": "NAVER"}
+SHARE_TAG = re.compile(r"\(?\s*(상장|보통주|우선주|전환우선주|상환전환우선주|RCPS|CPS|CB|BW|구주|신주|주\s*\d[\d,\s]*\)?|\*\s*\d*)\s*\)?|\(\s*現[^)]*\)|\(\s*구[,\s][^)]*\)", re.I)
+
+
 def norm(s):
     s = (s or "").replace("㈜", "").replace("(주)", "").replace("주식회사", "").replace("(株)", "")
-    s = re.sub(r"\s+|\*|\(주\d*\)|주\d\)", "", s)
+    s = SHARE_TAG.sub("", s)
+    s = re.sub(r"\s+|\*|\(주\d*\)|주\d\)|\(\s*\)", "", s)
+    s = ALIAS.get(s, s)
+    for a, b in KO_SPELL:
+        if s.startswith(a):
+            s = b + s[len(a):]
+            break
+    s = ALIAS.get(s, s)
     return s.lower()
 
 
@@ -103,15 +120,24 @@ def one(code, cm, names, today):
         purp, pct0 = (r.get("invstmnt_purps") or ""), H.n(r.get("trmend_blce_qota_rt"))
         if CTRL.search(purp) or (pct0 is not None and pct0 >= 20):
             continue                               # 경영참여·계열사 지분은 '주식 투자'가 아니다 (지주회사가 자회사를 든 것) — 뺀다
+        if not tcode and ko_ticker(nm):          # 해외 상장사를 한글로 적은 줄 ('엔비디아') — 미국 13F 탭의 한글 이름과 맞춘다
+            kt = ko_ticker(nm)
+            bv = H.n(r.get("trmend_blce_acntbk_amount"))
+            if bv and bv > 0 and not CTRL.search(purp):
+                h = hold.setdefault("us:" + kt, {"code": None, "name": nm.strip(), "logo": kt, "raw": nm, "shares": 0, "pct": None, "value": 0})
+                h["shares"] += int(sh or 0); h["value"] += bv
+            continue
         if not tcode:
             fx = foreign(nm, r.get("invstmnt_purps") or "", H.n(r.get("trmend_blce_qota_rt")))   # 해외 주식·ETF (Apple · Berkshire · Vanguard S&P 500) — 장부가 = 기말 공정가치
             bv = H.n(r.get("trmend_blce_acntbk_amount"))
             if fx and bv and bv > 0 and sh and sh > 0:
                 h = hold.setdefault("us:" + nm, {"code": None, "name": fx[0], "logo": fx[1], "raw": nm, "shares": 0, "pct": None, "value": 0})
                 h["shares"] += int(sh); h["value"] += bv
-            elif bv and bv > 0 and not FUNDLIKE.search(nm.upper()) and not re.search(r"\(\s*nasdaq|nyse", nm, re.I):
+            elif bv and bv > 0 and not FUNDLIKE.search(nm.upper()) and not NOT_STOCK.search(nm) and not re.search(r"\(\s*nasdaq|nyse", nm, re.I):
                 # 비상장 회사 지분 (SK텔레콤 → Anthropic) — 장부가(공정가치). 조합·펀드·공제조합 출자는 주식이 아니라 뺀다
                 cn = clean_ul(nm)
+                if same_group(cm[code]["name"], cn):
+                    continue                       # 같은 그룹 비상장 계열사 (SK → SK스페셜티)
                 h = hold.setdefault("ul:" + cn, {"code": None, "name": cn, "logo": PRIVATE_LOGO.get(cn.lower()), "raw": nm,
                                                  "shares": 0, "pct": None, "value": 0, "ul": True})
                 h["shares"] += int(sh or 0); h["value"] += bv
@@ -162,13 +188,18 @@ def one(code, cm, names, today):
 
 
 _BACK = {}
+# 회사 주식이라기보다 사업용 출자 (부동산 리츠 · 도로·철도 민자 · 발전 · 거래소·증권금융 같은 금융 기반 기관)
+NOT_STOCK = re.compile(r"부동산투자|위탁관리|리츠|피에프브이|PFV|프로젝트금융|고속도로|도시철도|철도|터널|환승|풍력|태양광|발전|스마트시티|뉴스테이|"
+                       r"제\s*\d+\s*호|\d+\s*호|한국거래소|힌국거래소|증권금융|예탁결제|코스콤|진흥|공사$|협동|공제|대부|캐피탈|자산운용|에셋$|"
+                       r"VCC|DLI|CREDIT|TOPCO|HOLDCO|SPV", re.I)
 FUNDLIKE = re.compile(r"\b(FUND|PARTNERS?|CAPITAL|VENTURES?|L\.?P\.?|PRIVATE|EQUITY|MEZZANINE|REAL ESTATE|INFRASTRUCTURE|OPPORTUNIT|SPC)\b"
                       r"|조합|펀드|공제|협회|협동|사모|리츠|신탁|PEF|재단|기금|출자|LLC.*FUND")
 PRIVATE_LOGO = {"anthropic": "unlisted/99000001"}     # 비상장 회사 로고 (find_unlisted_logos.py 의 같은 번호)
 
 
 def clean_ul(nm):
-    """비상장 회사 이름 다듬기 — (주)·주식회사·(*1) 같은 꼬리표를 뗀다"""
+    """비상장 회사 이름 다듬기 — (주)·주식회사·(*1)·보통주·전환우선주 같은 꼬리표를 뗀다"""
+    nm = SHARE_TAG.sub("", nm)
     s = re.sub(r"\(\s*\*\s*\d*\s*\)|\(\s*주\s*\)|㈜|주식회사|\(유\)|유한회사", "", nm)
     s = re.sub(r",?\s*(Inc|Corp|Corporation|Co|Ltd|Limited|PBC|LLC)\.?$", "", s.strip(), flags=re.I)
     return re.sub(r"\s+", " ", s).strip()[:22]
@@ -198,6 +229,14 @@ def ko_by_logo():
         except Exception:                          # noqa: BLE001
             pass
     return _KO_LOGO
+
+
+def ko_ticker(nm):
+    k = re.sub(r"\s+|\(.*?\)", "", nm)
+    for lg, ko in ko_by_logo().items():
+        if ko == k and os.path.exists(os.path.join("logo", "us", lg + ".png")):
+            return lg
+    return None
 
 
 def foreign(nm, purpose="", pct=None):
@@ -269,7 +308,7 @@ SCAN = os.path.join("data", "krcorp_scan.json")
 AUTO_MIN_N, AUTO_MIN_V = 3, 1e9       # 저절로 넣는 기준: 투자 목적 상장 주식 3종목 이상 · 합계 10억 원 이상
 
 
-SCAN_VER = 3                          # 2: 해외는 미국 상장사만 · 같은 그룹 지분 뺌 · 주식 수×종가가 장부가와 너무 다르면 뺌
+SCAN_VER = 4                          # 2: 해외는 미국 상장사만 · 같은 그룹 지분 뺌 · 주식 수×종가가 장부가와 너무 다르면 뺌
 _MC = {}
 
 
