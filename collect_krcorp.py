@@ -138,7 +138,7 @@ def one(code, cm, names, today):
                 cn = clean_ul(nm)
                 if same_group(cm[code]["name"], cn):
                     continue                       # 같은 그룹 비상장 계열사 (SK → SK스페셜티)
-                h = hold.setdefault("ul:" + cn, {"code": None, "name": cn, "logo": PRIVATE_LOGO.get(cn.lower()), "raw": nm,
+                h = hold.setdefault("ul:" + cn, {"code": None, "name": PRIVATE_NAME.get(cn.lower(), cn), "logo": PRIVATE_LOGO.get(cn.lower()), "raw": nm,
                                                  "shares": 0, "pct": None, "value": 0, "ul": True})
                 h["shares"] += int(sh or 0); h["value"] += bv
             continue
@@ -194,7 +194,8 @@ NOT_STOCK = re.compile(r"부동산투자|위탁관리|리츠|피에프브이|PFV
                        r"VCC|DLI|CREDIT|TOPCO|HOLDCO|SPV", re.I)
 FUNDLIKE = re.compile(r"\b(FUND|PARTNERS?|CAPITAL|VENTURES?|L\.?P\.?|PRIVATE|EQUITY|MEZZANINE|REAL ESTATE|INFRASTRUCTURE|OPPORTUNIT|SPC)\b"
                       r"|조합|펀드|공제|협회|협동|사모|리츠|신탁|PEF|재단|기금|출자|LLC.*FUND")
-PRIVATE_LOGO = {"anthropic": "unlisted/99000001"}     # 비상장 회사 로고 (find_unlisted_logos.py 의 같은 번호)
+PRIVATE_LOGO = {"anthropic": "unlisted/99000001"}
+PRIVATE_NAME = {"anthropic": "앤트로픽"}     # 비상장 회사 로고 (find_unlisted_logos.py 의 같은 번호)
 
 
 def clean_ul(nm):
