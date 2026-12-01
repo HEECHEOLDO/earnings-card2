@@ -45,7 +45,10 @@ def targets(all_):
     out = {}
     for f in d.values():
         for i, h in enumerate(f["holdings"]):
-            if h.get("code") or (h.get("logo") and os.path.exists(os.path.join("logo", h["logo"] + ".png"))):
+            if h.get("logo") and os.path.exists(os.path.join("logo", h["logo"] + ".png")):
+                continue
+            if h.get("code"):                      # 국내 상장사인데 logo/kr 그림이 없는 회사 (버킷스튜디오 · 블랙야크아이앤씨)
+                out.setdefault("kr:" + h["code"], h["name"])
                 continue
             if not all_ and (i >= 8 or h["weight"] < 2.5):
                 continue
@@ -85,11 +88,14 @@ def main():
         if k in NO_AUTO:
             continue
         code = mp.get(k)
-        if not code:
+        if k.startswith("kr:"):
+            code = None
+        elif not code:
             code = "99%06d" % mp["_next"]
             mp["_next"] += 1
             mp[k] = code
-        dst = os.path.join(DIR, code + ".png")
+        dst = os.path.join("logo", "kr", k[3:] + ".png") if k.startswith("kr:") else os.path.join(DIR, code + ".png")
+        code = code or k
         if os.path.exists(dst):
             continue
         ko = bool(re.search(r"[가-힣]", name))
