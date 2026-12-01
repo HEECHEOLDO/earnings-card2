@@ -12,6 +12,10 @@ on:
         description: '감사보고서 회사만 8자리 회사코드로 바로 다시 받기 — 빈칸으로 띄어'
         required: false
         default: ''
+      find:
+        description: 'DART 법인명으로 회사코드만 찾기 (수집은 안 함) — 빈칸으로 띄어'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -31,13 +35,21 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: 회사코드 찾기
+        if: github.event.inputs.find != '' && github.event.inputs.find != null
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          IN_FIND: ${{ github.event.inputs.find }}
+        run: python3 collect_audit.py --find $IN_FIND
+
       - name: 수집 (새 회사 먼저, 그다음 7일 지난 회사)
-        if: github.event.inputs.audit == '' || github.event.inputs.audit == null
+        if: (github.event.inputs.audit == '' || github.event.inputs.audit == null) && (github.event.inputs.find == '' || github.event.inputs.find == null)
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python3 collect_unlisted.py --budget 1500 --refresh-days 7
 
       - name: 감사보고서 회사 수집 (남은 예산으로)
+        if: github.event.inputs.find == '' || github.event.inputs.find == null
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           IN_AUDIT: ${{ github.event.inputs.audit }}

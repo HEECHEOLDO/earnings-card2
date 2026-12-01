@@ -375,6 +375,18 @@ def main():
         named.update({x["code"]: x for x in lst})
         lst = [named.get(a) or {"code": a, "codes": [a], "name": a, "sector": "", "brand": ""}
                for a in args if a in named or re.fullmatch(r"\d{8}", a)]
+    if "--find" in sys.argv:          # DART 법인명으로 회사코드 찾기 (목록에 새 회사를 넣을 때) — corpCode.xml 1회
+        import xml.etree.ElementTree as ET
+        C.API_KEY = C.get_key()
+        C.load_corp_map()
+        root = ET.parse(os.path.join(C.CACHE_DIR, "corpCode.xml")).getroot()
+        want = [w for w in sys.argv[sys.argv.index("--find") + 1:] if not w.startswith("--")]
+        for node in root.iter("list"):
+            nm = (node.findtext("corp_name") or "").strip()
+            if any(w in nm for w in want):
+                log("찾음 %s | %s | 종목코드 %s | 바뀐 날 %s" % (node.findtext("corp_code"), nm,
+                    (node.findtext("stock_code") or "").strip() or "-", node.findtext("modify_date")))
+        return
     if "--status" in sys.argv:
         status(lst)
         return
