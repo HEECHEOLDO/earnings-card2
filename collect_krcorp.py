@@ -115,7 +115,11 @@ def one(code, cm, names, today):
             nr = note_rows(first[0])
         except Exception:                          # noqa: BLE001
             nr = []
-        if len(nr) >= 3:
+        # 주석 표가 정말 '종목' 표인지: 이름 대부분(60%)이 상장사·반기 보고서의 출자 회사·미국 상장사와 맞아야 쓴다
+        # (현대모비스 '매입채무및기타채무' · 삼성물산 '기말금액' 같은 계정·증감 표를 막는다)
+        known = set(norm(r.get("inv_prm")) for r in rows)
+        hit = [g for g in nr if norm(g["inv_prm"]) in known or names.get(norm(g["inv_prm"])) or foreign(g["inv_prm"], "투자", None) or g["inv_prm"] == "기타"]
+        if len(nr) >= 3 and len(hit) >= max(3, 0.6 * len(nr)):
             rows, rep = nr, first[1]
     if not rows:
         return None, "타법인 출자 현황 없음"
@@ -254,6 +258,9 @@ ETF_W = re.compile(r"\b(ETF|S&P|Vanguard|iShares|SPDR|Invesco|QQQ)\b", re.I)
 
 
 NOTE_CTX = re.compile(r"공정가치\s*측정\s*(금융자산|지분상품)|공정가치측정금융자산|매도가능금융자산|지분상품.{0,20}내역")
+ACCT = re.compile(r"금융자산|금융부채|채무|차입|현금|기초|기말|취득|처분|평가|분기말|반기말|장부|범주|증권|사채|채권|원재료|제품|상품|부채|자산|손익|금액|잔액|측정|"
+                  r"합계|MMF|저축성보험|보험상품|상해보험|대여|유동|법인세|자본|이자|파생|공정가치|접근법|모형|시장성|기타포괄|^CP|DLS|어음|예금|선급|미수|미지급|매입|발행|증가|감소|대체|"
+                  r"^등$|^\(?주\d|^None$|조기상환|상환권|청구권|투자선급")
 NOTE_SKIP = re.compile(r"^(합계|소계|계|총계|상장|비상장|상장주식|비상장주식|시장성|비시장성|지분상품|채무상품|국내|해외|주식|출자금|기타|구분|회사명|종목|종목명|법인명|합 계|소 계)$")
 
 
@@ -292,6 +299,8 @@ def note_rows(rcept_no):
             name = txt[1] if len(txt) > 1 and NOTE_SKIP.match(re.sub(r"\s+", "", txt[0])) and not re.match(r"^기타", txt[0]) else txt[0]
             if re.match(r"^기타(\s*(상장|비상장)?\s*(주식|지분상품|종목)?)?$", re.sub(r"\s+", "", name)):
                 name = "기타"                      # 주석 표의 '기타' 줄 — 빼면 나머지 비중이 부풀어 '기타'로 둔다
+            if ACCT.search(re.sub(r"\s+", "", name)):
+                continue                           # 계정·증감·분류 이름 (기초 · 기말 · 취득 · 매입채무 · 금융자산의범주 …)
             if (name != "기타" and NOTE_SKIP.match(re.sub(r"\s+", "", name))) or re.search(r"합계|소계|채무상품|수익증권|펀드|채권|조합|기금", name):
                 continue
             if idx >= len(vals):
@@ -403,7 +412,7 @@ SCAN = os.path.join("data", "krcorp_scan.json")
 AUTO_MIN_N, AUTO_MIN_V = 3, 1e9       # 저절로 넣는 기준: 투자 목적 상장 주식 3종목 이상 · 합계 10억 원 이상
 
 
-NOTE_VER = 1                          # 3분기보고서 주석(공정가치 금융자산 종목 표) 읽기
+NOTE_VER = 2                          # 3분기보고서 주석(공정가치 금융자산 종목 표) 읽기
 SCAN_VER = 4                          # 2: 해외는 미국 상장사만 · 같은 그룹 지분 뺌 · 주식 수×종가가 장부가와 너무 다르면 뺌
 _MC = {}
 
@@ -484,7 +493,7 @@ def main():
             continue
         sv = seen.get(code) or {}
         # 나올 수 있는 가장 새 보고서를 이미 봤으면(또는 30일 안에 봤는데 그 뒤 새 보고서 철이 아니면) 건너뛴다
-        if sv.get("n") and sv.get("period") and sv["period"] < newest and sv.get("nv") != NOTE_VER:
+        if sv.get("nv") != NOTE_VER and ((sv.get("n") and sv.get("period") and sv["period"] < newest) or (old.get(code) or {}).get("from_note")):
             sv = {}                                # 앞 보고서로 실린 회사 — 3분기 주석 표로 한 번 더 (NOTE_VER)
         if not force and not args and sv.get("ver") == SCAN_VER and sv.get("np") == newest and (sv.get("period") == newest or (today - date.fromisoformat(sv["chk"])).days < 30):
             cnt["그대로"] = cnt.get("그대로", 0) + 1
