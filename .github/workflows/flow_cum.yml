@@ -2,6 +2,8 @@
 name: 돈의 흐름 누적 채우기
 
 on:
+  schedule:
+    - cron: "23 22 * * *"   # 매일 07:23 KST — 새 카드 누적 채우고 다시 맞춰 보기
   workflow_dispatch:
     inputs:
       budget:
@@ -19,7 +21,7 @@ concurrency:
 jobs:
   cum:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
       - name: 가장 새 자료로
@@ -38,6 +40,11 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           FLOW_CUM_BUDGET: ${{ github.event.inputs.budget || '2500' }}
         run: python3 flow_cum.py
+      - name: 다시 맞춰 보기 (주요계정)
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          FLOW_CUM_BUDGET: ${{ github.event.inputs.budget || '2500' }}
+        run: python3 flow_cum.py --verify
       - name: 커밋
         run: |
           git config user.name  "github-actions[bot]"

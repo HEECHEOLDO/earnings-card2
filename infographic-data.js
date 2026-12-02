@@ -576,7 +576,7 @@
         if (D.flow && !D.flow[code]) throw new Error('값 검증 중인 회사예요 — 두 출처 숫자가 맞으면 자동으로 올라와요');   // 검증 통과(목록에 있는) 카드만 그린다
         var cumNote = '';
         if (window.__flowCum && f) {               // '누적' 보기 — 같은 보고서의 누적 칸(1~9월 등). 누적 자료가 없는 카드는 분기 그대로 그리고 그렇다고 적는다
-          if (f.cum && f.cum.rev) {
+          if (f.cum && f.cum.rev && f.cum_ok && f.cum_ok === f.src) {   // 주요계정 API로 다시 맞춰 본 누적만 (flow_cum.py --verify)
             f = Object.assign({}, f, f.cum, { segs: f.cum_segs || f.cum.segs || [], items: [], items_from: null, seg_note: null, rnd: null, sm: null, ga: null });
             cumNote = ' 누적';
           } else cumNote = ' (누적 자료 없음 · 분기)';
