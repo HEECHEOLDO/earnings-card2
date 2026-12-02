@@ -293,6 +293,8 @@ def note_rows(rcept_no):
         if hr:
             labs = [c for c in hr[-1] if re.search(r"취득|장부|공정가치|평가|원가", c)]
             idx = next((i for i, c in enumerate(labs) if re.search(r"장부|공정가치", c)), 0)
+        move = bool(re.search(r"기초", head) and re.search(r"기말", head))   # 변동표(기초→기말) — 마지막 칸(기말)
+        pct = bool(re.search(r"지분율|비율", head))                          # 지분율 칸은 금액이 아니다
         got = []
         for r in rows:
             cells = [c.strip() for c in r]
@@ -309,10 +311,17 @@ def note_rows(rcept_no):
                 continue                           # 계정·증감·분류 이름 (기초 · 기말 · 취득 · 매입채무 · 금융자산의범주 …)
             if (name != "기타" and NOTE_SKIP.match(re.sub(r"\s+", "", name))) or re.search(r"합계|소계|채무상품|수익증권|펀드|채권|조합|기금", name):
                 continue
-            if idx >= len(vals):
+            if pct:
+                vals = [v for c, v in zip(cells, nums) if v is not None and not (abs(v) <= 100)]
+            if move and vals:
+                vals = vals[-1:]
+                idx_ = 0
+            else:
+                idx_ = idx
+            if idx_ >= len(vals):
                 continue
             got.append({"inv_prm": name, "invstmnt_purps": "투자", "trmend_blce_qy": "-", "trmend_blce_qota_rt": "-",
-                        "trmend_blce_acntbk_amount": str(int(vals[idx] * unit)), "rcept_no": rcept_no, "_fv": True})
+                        "trmend_blce_acntbk_amount": str(int(vals[idx_] * unit)), "rcept_no": rcept_no, "_fv": True})
         new = [g for g in got if g["inv_prm"] not in seen]
         if len(new) >= 2:
             out += new
@@ -418,7 +427,7 @@ SCAN = os.path.join("data", "krcorp_scan.json")
 AUTO_MIN_N, AUTO_MIN_V = 3, 1e9       # 저절로 넣는 기준: 투자 목적 상장 주식 3종목 이상 · 합계 10억 원 이상
 
 
-NOTE_VER = 3                          # 3분기보고서 주석(공정가치 금융자산 종목 표) 읽기
+NOTE_VER = 4                          # 3분기보고서 주석(공정가치 금융자산 종목 표) 읽기
 SCAN_VER = 4                          # 2: 해외는 미국 상장사만 · 같은 그룹 지분 뺌 · 주식 수×종가가 장부가와 너무 다르면 뺌
 _MC = {}
 
