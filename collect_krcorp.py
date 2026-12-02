@@ -18,6 +18,7 @@ import glob
 import json
 import os
 import re
+import time
 import sys
 from datetime import date
 
@@ -487,7 +488,12 @@ def main():
                 lst.append((c, None))
     funds = dict(old)
     cnt = {}
+    import faulthandler
+    T0 = time.time()
     for code, label in lst:
+        if time.time() - T0 > 100 * 60:            # 작업 제한(120분) 전에 멈추고 저장
+            cnt["시간"] = cnt.get("시간", 0) + 1
+            continue
         if code not in cm:
             cnt["코드 없음"] = cnt.get("코드 없음", 0) + 1
             continue
@@ -501,7 +507,12 @@ def main():
         if C._call_count >= budget:
             cnt["다음에"] = cnt.get("다음에", 0) + 1
             continue
+        t1 = time.time()
+        faulthandler.dump_traceback_later(300, exit=False)   # 한 회사가 5분 넘게 걸리면 어디서 멈췄는지 찍는다
         got, why = one(code, cm, names, today)
+        faulthandler.cancel_dump_traceback_later()
+        if time.time() - t1 > 30:
+            print("느림", code, round(time.time() - t1), "초", why, "호출", C._call_count, flush=True)
         cnt[why] = cnt.get(why, 0) + 1
         seen[code] = {"chk": today.isoformat(), "np": newest, "ver": SCAN_VER, "nv": NOTE_VER, "period": got["period"] if got else None,
                       "n": got["count"] if got else 0, "v": got["total_value"] if got else 0}
