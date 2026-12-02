@@ -574,6 +574,13 @@
       // 세부 손익(data/flow)이 있으면 매출원가·판관비·연구개발비·법인세까지 나눈 그림으로
       return JJ('./data/flow/' + code + '.json').then(function (f) {
         if (D.flow && !D.flow[code]) throw new Error('값 검증 중인 회사예요 — 두 출처 숫자가 맞으면 자동으로 올라와요');   // 검증 통과(목록에 있는) 카드만 그린다
+        var cumNote = '';
+        if (window.__flowCum && f) {               // '누적' 보기 — 같은 보고서의 누적 칸(1~9월 등). 누적 자료가 없는 카드는 분기 그대로 그리고 그렇다고 적는다
+          if (f.cum && f.cum.rev) {
+            f = Object.assign({}, f, f.cum, { segs: f.cum_segs || f.cum.segs || [], items: [], items_from: null, seg_note: null, rnd: null, sm: null, ga: null });
+            cumNote = ' 누적';
+          } else cumNote = ' (누적 자료 없음 · 분기)';
+        }
         // 이 기간의 실제 숫자가 아닌 것(다른 기간 비중으로 나눈 매출 구분·영업비용 세부)은 그리지 않는다 — 실제 공시 숫자만
         if (f && f.seg_note) f.segs = [];
         if (f && f.items_from && f.items_from !== '본문') {   // '본문' = 이번 보고서 원문 표 (실제 값)
@@ -615,7 +622,7 @@
             else if (sgS > f.rev * 1.002) sgElim = true;                       // 부문끼리 사고판 내부 거래 — 넘치는 만큼 '내부거래 제거'로 보여 준다
             else if (sg.length && f.rev - sgS > f.rev * 0.0005) sg.push({ n: '기타', v: f.rev - sgS });
             return { fn: 'sankey3', o: { h1: nm2, segs: sg, segElim: sgElim, rev: f.rev, cogs: f.rev - gross, op: f.op, items: items, ni: f.ni, tax: f.tax, money: money, logo: r.logo, fxNote: us ? '환율 ' + Math.round(D.fx).toLocaleString() + '원' + (D.fxDay ? ' (' + +D.fxDay.slice(5, 7) + '.' + +D.fxDay.slice(8, 10) + ' 기준)' : ' 기준') : '' },
-              src: flowPeriod(f) + ' 기준' + fq + segNote(f) };
+              src: flowPeriod(f) + cumNote + ' 기준' + fq + segNote(f) };
           });
         }
         return null;
@@ -1418,6 +1425,13 @@
           var b = document.createElement('button'); b.className = 'chip'; b.textContent = m[1] + ' ' + n.toLocaleString(); b.setAttribute('aria-pressed', String(mk === m[0]));
           b.addEventListener('click', function () { sel.__mk = m[0]; var f = list.filter(function (o) { return o[0].slice(0, 3) === m[0]; })[0]; if (f && (sel[c.id] || '').slice(0, 3) !== m[0]) { sel[c.id] = f[0]; pick(c.id); } else drawOpts(c); }); box.appendChild(b);
         });
+        // 기간: 분기(3개월) · 누적(그해 1~9월 등) — 국내 카드는 같은 보고서의 누적 칸으로
+        var sep = document.createElement('span'); sep.className = 'chip-sep'; sep.setAttribute('aria-hidden', 'true'); box.appendChild(sep);
+        [['분기', false], ['누적', true]].forEach(function (m) {
+          var b = document.createElement('button'); b.className = 'chip'; b.textContent = m[0]; b.setAttribute('aria-pressed', String(!!window.__flowCum === m[1]));
+          b.title = m[1] ? '그해 처음부터 이번 분기까지 (예: 1~9월)' : '이번 3개월';
+          b.addEventListener('click', function () { window.__flowCum = m[1]; drawOpts(c); pick(c.id); }); box.appendChild(b);
+        });
         // 회사 찾기 — 국내·해외 실적 탭처럼 입력칸을 누르면 목록이 펼쳐지고, 글자를 치면 바로 좁혀진다
         var MK = { 'kr:': '국내', 'us:': '해외', 'ul:': '비상장', all: '전체' };
         var wrap = document.createElement('div'); wrap.className = 'co-wrap';
@@ -1471,7 +1485,7 @@
       var c = CARDS.filter(function (x) { return x.id === id; })[0], list = optsOf(c);
       if (list && !list.some(function (o) { return o[0] === sel[id]; })) sel[id] = list[0][0];
       drawOpts(c); drawCfg(c);
-      var keyOf = function () { return id + (list ? '|' + sel[id] : '') + (CFG[id] ? '|' + JSON.stringify(CFG[id]) : ''); }, key = keyOf();
+      var keyOf = function () { return id + (list ? '|' + sel[id] : '') + (CFG[id] ? '|' + JSON.stringify(CFG[id]) : '') + (id === 'sankey' && window.__flowCum ? '|cum' : ''); }, key = keyOf();
       try { history.replaceState(null, '', '?k=' + id + (list ? '&o=' + encodeURIComponent(sel[id]) : '')); } catch (e) { /* 미리보기 */ }
       $('c-hint').textContent = '그리는 중…';
       (cache[key] || (cache[key] = c.build(list ? sel[id] : undefined))).then(function (r) {

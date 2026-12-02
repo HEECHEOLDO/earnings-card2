@@ -652,6 +652,8 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
             v.pop("seg_note", None); v["seg_from"] = "부문 표"; want_s = False
         elif v.get("cum_rev"):
             got = seg_pick(tabs, v["cum_rev"])
+            if got and sum(1 for x in got[0].values() if x >= abs(v["cum_rev"]) * 0.01) >= 2:   # 누적 표 그대로 — 돈의 흐름 '누적' 보기 (합이 누적 매출과 맞은 표)
+                v["cum_segs"] = [[n, x] for n, x in sorted(got[0].items(), key=lambda t: -t[1]) if x > 0]
             pv = prev_seg_table(r0, rows or [], set(got[0])) if got else None
             if got and pv and set(got[0]) == set(pv[0]):
                 q = {n: got[0][n] - pv[0][n] for n in got[0]}
@@ -674,6 +676,8 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
     if want_s and tabs and v.get("cum_rev"):      # 분기보고서 '매출 현황' 표는 대개 누적(1~9월) — 누적 매출과 합이 맞는 표의 비중으로 이번 분기를 나눈다
         rv = FA._breakdown(tabs, v["cum_rev"], REV_H, FA.REV_KEEP, FA.REV_DROP)
         sg = FA._segments([x for x in rv if not FA.REV_DROP.search(x[0])], v["cum_rev"]) if rv else []
+        if sg and not v.get("cum_segs"):
+            v["cum_segs"] = [[n, x] for n, x in sg]     # 누적 매출과 합이 맞는 누적 표 — 누적 보기에서는 실제 값
         if sg:
             exact = None
             try:                                    # 앞 보고서 누적을 빼서 이번 3개월 실제 값 (어림하지 않는다)
@@ -1031,6 +1035,56 @@ def us_xbrl(cik, old=None):
     return None
 
 
+def kr_cum(rows, d, rc):
+    """같은 보고서의 누적 칸(thstrm_add_amount — 1~9월 등)으로 누적 카드 숫자. 분기·반기 보고서만.
+    매출·영업이익·순이익이 다 있고, 누적 매출 ≥ 이번 3개월 매출일 때만 (어림하지 않는다)."""
+    if not rows or not d.get("end") or not d.get("start"):
+        return None
+    if (date.fromisoformat(d["end"]) - date.fromisoformat(d["start"])).days > 100:
+        return None                                 # 연간 카드는 누적이 곧 그 카드
+    rows = [r for r in rows if r.get("sj_div") in ("IS", "CIS")]
+
+    def pick(k):
+        for aid in KR_IDS[k]:
+            for r in rows:
+                if r.get("account_id") == aid:
+                    v = num(r.get("thstrm_add_amount"))
+                    if v is not None:
+                        return v
+        for nm in KR_NM[k]:
+            for r in rows:
+                if (r.get("account_nm") or "").replace(" ", "") == nm.replace(" ", ""):
+                    v = num(r.get("thstrm_add_amount"))
+                    if v is not None:
+                        return v
+        return None
+    c = {k: pick(k) for k in KR_IDS}
+    if not c.get("rev") or c.get("op") is None or c.get("ni") is None:
+        return None
+    u = 1e8 if abs(d["rev"]) < 1e9 else 1          # 카드는 억원
+    c = {k: (round(v / 1e8, 1) if u == 1e8 else v) for k, v in c.items() if v is not None}
+    if c["rev"] < d["rev"] * 0.999:
+        return None
+    if c.get("gross") is None and c.get("cogs") is not None:
+        c["gross"] = round(c["rev"] - c["cogs"], 1)
+    if c.get("cogs") is None and c.get("gross") is not None:
+        c["cogs"] = round(c["rev"] - c["gross"], 1)
+    end = date.fromisoformat(d["end"])
+    n = {"11012": 6, "11014": 9}.get(rc)            # 반기보고서 6개월 · 3분기보고서 9개월 (회계연도가 4월에 시작하는 회사도 보고서 종류로)
+    if not n:
+        return None
+    sm = (end.month - n) % 12 + 1
+    sy = end.year if sm <= end.month else end.year - 1
+    c["start"] = date(sy, sm, 1).isoformat()
+    c["end"] = d["end"]
+    c["lab"] = "%d~%d월" % (sm, end.month)
+    if d.get("segs") and d.get("seg_note") and "누적 비중" in d["seg_note"]:
+        pass                                        # 비중으로 나눈 매출 구분은 그리지 않는다 (화면도 같은 규칙)
+    elif d.get("cum_segs"):
+        c["segs"] = d["cum_segs"]
+    return c
+
+
 def xcheck_kr(code, corp, d):
     """DART 재무제표 API(fnlttSinglAcntAll) 로 같은 기간 매출·영업이익 — XBRL 원문과 다른 길이라 서로 검증이 된다"""
     if not d.get("end"):
@@ -1065,6 +1119,13 @@ def xcheck_kr(code, corp, d):
     o = {k: kr_pick(rows, k, q) for k in ("rev", "op", "ni")}
     if not o["rev"] or o["op"] is None:
         return {"err": "API 매출 없음"}
+    try:
+        if q in (2, 3) and d.get("src") and rows[0].get("rcept_no") == d.get("src"):
+            cm = kr_cum(rows, d, rc)                      # 같은 보고서의 누적 칸 — 돈의 흐름 '누적' 보기
+            if cm:
+                d["cum"] = cm
+    except Exception:                                   # noqa: BLE001
+        pass
     return {"src": "DART API", "rev": round(o["rev"] / 1e8, 1), "op": round(o["op"] / 1e8, 1), "ni": None if o["ni"] is None else round(o["ni"] / 1e8, 1)}
 
 
@@ -1259,7 +1320,7 @@ def scaled(v, k):
     for a, b in v.items():
         if isinstance(b, (int, float)):
             out[a] = round(b / k, 1)
-        elif a in ("segs", "items"):
+        elif a in ("segs", "items", "cum_segs"):
             out[a] = [[n, round(x / k, 1)] for n, x in b]
         else:
             out[a] = b

@@ -1,0 +1,52 @@
+# 돈의 흐름 '누적' 보기 — 이미 있는 국내 카드에 누적(1~9월 등) 숫자 채우기 (flow_cum.py)
+name: 돈의 흐름 누적 채우기
+
+on:
+  workflow_dispatch:
+    inputs:
+      budget:
+        description: "쓸 DART 호출 수"
+        required: false
+        default: "2500"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: flow-refs/heads/main
+  cancel-in-progress: false
+
+jobs:
+  cum:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: 가장 새 자료로
+        run: git pull --ff-only origin main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: DART 고유번호 캐시
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: dart-corpcode-${{ github.run_id }}
+          restore-keys: dart-corpcode-
+      - name: 채우기
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          FLOW_CUM_BUDGET: ${{ github.event.inputs.budget || '2500' }}
+        run: python3 flow_cum.py
+      - name: 커밋
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/flow
+          git diff --cached --quiet && { echo "변경 없음"; exit 0; }
+          git commit -m "돈의 흐름 누적 $(TZ=Asia/Seoul date +%F)"
+          for i in 1 2 3; do
+            git pull --rebase -X theirs && git push && exit 0
+            git rebase --abort 2>/dev/null; sleep 5
+          done
+          exit 1
