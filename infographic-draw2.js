@@ -719,7 +719,9 @@
     if (o.op <= 0) { sankeyLoss(X, o); return; }
     var m = o.money, rev = o.rev, cogs = Math.max(0, o.cogs || 0), gross = rev - cogs, op = o.op, opex = gross - op, ni = o.ni, tax = Math.max(0, o.tax || 0);
     var shows = function (v) { return /[1-9]/.test(String(m(Math.abs(v)))); };   // 반올림해서 '0억'으로 찍히는 값은 그리지 않는다 (에프앤가이드 영업외손실 0.3억이 혼자 떨어져 있던 것)
-    var nonop = op - tax - ni, exIn = nonop < -rev * 0.002 && shows(nonop) ? -nonop : 0, exOut = nonop > rev * 0.002 && shows(nonop) ? nonop : 0;   // 영업외 손익은 작아도 그린다 — 안 그리면 막대 높이가 안 맞아 리본이 끊긴다 (0억으로 보일 만큼 작으면 차이가 1px 도 안 된다)
+    var taxIn = (o.tax || 0) < 0 && shows(o.tax) ? -o.tax : 0;          // 법인세 환급(공시의 법인세비용이 마이너스) — 공시대로 따로 들어오는 돈으로
+    var nonop = op - (taxIn ? o.tax : tax) - ni, exIn0 = nonop < -rev * 0.002 && shows(nonop) ? -nonop : 0, exIn = exIn0 + taxIn, exOut = nonop > rev * 0.002 && shows(nonop) ? nonop : 0;
+    var EXN = taxIn ? (exIn0 ? '영업외이익 ' + m(exIn0) + ' · 법인세 환급 ' + m(taxIn) : '법인세 환급') : '영업외이익';   // 둘 다 들어오면 각각 공시 숫자를 이름에   // 영업외 손익은 작아도 그린다 — 안 그리면 막대 높이가 안 맞아 리본이 끊긴다 (0억으로 보일 만큼 작으면 차이가 1px 도 안 된다)
     var segs = (o.segs || []).filter(function (x) { return x.v > rev * 0.002; }), items = (o.items || []).filter(function (x) { return x.v > rev * 0.002; });
     var hasSeg = segs.length >= 2, hasG = cogs > rev * 0.005, hasItems = items.length >= 2;
     // 범례 · 로고
@@ -906,14 +908,14 @@
       if (t.sub) txt(X, t.sub, rx, y0 + 73 * FS, 700, Math.round(16 * FS), SOFT, 'left', mw);
     });
     // 영업외 이익 이름표는 오른쪽 이름표까지 다 놓은 뒤에 — 그래야 그 글자들도 피한다
-    if (exIn) { var wx = Math.max(tw('영업외이익', 800, Math.round(22 * FS)), tw('+' + m(exIn), 900, Math.round(30 * FS))) / 2;   // 순이익 막대에 닿지 않게 왼쪽으로
+    if (exIn) { var wx = Math.max(tw(EXN, 800, Math.round(22 * FS)), tw('+' + m(exIn), 900, Math.round(30 * FS))) / 2;   // 순이익 막대에 닿지 않게 왼쪽으로
       if ((window.__flowDir || 'down') === 'down') {     // 내려가는 배치: 늘 막대 위 (맨 위라 순이익 막대와 안 닿는다) — 글자는 오른쪽 항목들과 같은 크기
-        var wx2 = Math.max(tw('영업외이익', 700, Math.round(19 * FS)), tw('+' + m(exIn), 900, Math.round(26 * FS))) / 2, ex2 = Math.min(xm + nw / 2, x4 + nw - wx2);
+        var wx2 = Math.max(tw(EXN, 700, Math.round(19 * FS)), tw('+' + m(exIn), 900, Math.round(26 * FS))) / 2, ex2 = Math.min(xm + nw / 2, x4 + nw - wx2);
         var eyb = g.yX - 14, eyt = eyb - 28 * FS - 19 * FS;
         var hitE = function (cx) { return boxes.some(function (bx) { return cx - wx2 - 8 < bx[1] && cx + wx2 + 8 > bx[0] && eyt - 6 < bx[3] && eyb + 6 > bx[2]; }); };   // 6~8px 띄움
         if (hitE(ex2)) { if (!hitE(x4 + nw - wx2)) ex2 = x4 + nw - wx2; else if (!hitE(R - wx2) && eyb + 8 < g.yN + Math.min(g.hN, 120) / 2 - (MG ? 80 : 54) * FS / 2) ex2 = R - wx2; else eyb = g.yX + Math.max(2, g.hEx) + 52 * FS; }   // 순이익 막대 끝 → 오른쪽 끝(순이익 글자보다 위)까지 밀어 본다   // 부딪히면 오른쪽(순이익 막대 끝)까지 밀고, 그래도 안 되면 막대 아래로
         if (window.__sankeyDbg) window.__sankeyDbg.ex = { mode: eyb > g.yX ? 'below' : 'above', yX: g.yX, yN: g.yN, h: g.hEx };
-        var lnX = [['+' + m(exIn), 900, Math.round(26 * FS), GN, 0], ['영업외이익', 700, Math.round(19 * FS), GN, -28 * FS]], cX = [];
+        var lnX = [['+' + m(exIn), 900, Math.round(26 * FS), GN, 0], [EXN, 700, Math.round(19 * FS), GN, -28 * FS]], cX = [];
         [0, -12, -26, -42].forEach(function (dy) { [ex2, x4 + nw - wx2, R - wx2, ex2 - wx2 * 0.5].forEach(function (xx) { cX.push([xx, eyb + dy, 'center']); }); });
         [0, 20].forEach(function (dy) { cX.push([ex2, g.yX + Math.max(2, g.hEx) + 52 * FS + dy, 'center']); });
         var EP = window.__exPos != null ? window.__exPos : 'bar', bc = xm + nw / 2;   // 기본: 막대 바로 위 가운데
@@ -930,13 +932,13 @@
         }
         group(X, lnX, cX);
       }
-      else if (x4 - 8 - (x3 + nw + 6) >= 2 * wx) above(Math.max(x3 + nw + 6 + wx, Math.min(xm + nw / 2, x4 - 8 - wx)), g.yX, '영업외이익', '+' + m(exIn), '', GN);
+      else if (x4 - 8 - (x3 + nw + 6) >= 2 * wx) above(Math.max(x3 + nw + 6 + wx, Math.min(xm + nw / 2, x4 - 8 - wx)), g.yX, EXN, '+' + m(exIn), '', GN);
       else if ((window.__flowDir || 'down') === 'down') {   // 내려가는 배치: 자리가 좁으면 막대 바로 아래 (순이익 막대에 닿지 않게 왼쪽으로)
         var bx = Math.min(xm + nw / 2, x4 - 8 - wx), by = g.yX + Math.max(2, g.hEx) + 24 * FS + 4;
-        GID++; txt(X, '영업외이익', bx, by, 800, Math.round(22 * FS), GN, 'center'); txt(X, '+' + m(exIn), bx, by + 32 * FS, 900, Math.round(30 * FS), GN, 'center');
+        GID++; txt(X, EXN, bx, by, 800, Math.round(22 * FS), GN, 'center'); txt(X, '+' + m(exIn), bx, by + 32 * FS, 900, Math.round(30 * FS), GN, 'center');
       } else {   // 자리가 좁으면 막대 왼쪽에 (영업이익 이름표보다 위)
         var vb = g.yX + Math.max(g.hEx, 0) + 2 - 6;
-        GID++; txt(X, '+' + m(exIn), xm - 8, vb, 900, Math.round(30 * FS), GN, 'right'); txt(X, '영업외이익', xm - 8, vb - 32 * FS, 800, Math.round(22 * FS), GN, 'right');
+        GID++; txt(X, '+' + m(exIn), xm - 8, vb, 900, Math.round(30 * FS), GN, 'right'); txt(X, EXN, xm - 8, vb - 32 * FS, 800, Math.round(22 * FS), GN, 'right');
       } }
     if (!o.__dry) window.__vcFoot(X, o.src);
   }
