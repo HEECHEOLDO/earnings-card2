@@ -5,7 +5,7 @@
  "code": "160600",
  "market": "기타",
  "sector": "",
- "updated": "2026-11-18",
+ "updated": "2026-12-03",
  "annual": [
   {
    "p": 2016,
@@ -170,9 +170,10 @@
   {
    "y": 2025,
    "q": 2,
-   "rev": null,
-   "op": null,
-   "ni": null
+   "rev": 317.9,
+   "op": 15.7,
+   "ni": -37.6,
+   "restated": true
   },
   {
    "y": 2025,
@@ -210,5 +211,6 @@
    "ni": -80.8
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

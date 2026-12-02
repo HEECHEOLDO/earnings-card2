@@ -5,7 +5,7 @@
  "code": "129890",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-18",
+ "updated": "2026-12-03",
  "annual": [
   {
    "p": 2020,
@@ -158,5 +158,6 @@
    "ni": 3.2
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }
