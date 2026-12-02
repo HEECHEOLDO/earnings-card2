@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: flow-refs/heads/main
+  group: flow-cum
   cancel-in-progress: false
 
 jobs:
