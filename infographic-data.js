@@ -578,6 +578,7 @@
         if (window.__flowCum && f) {               // '누적' 보기 — 같은 보고서의 누적 칸(1~9월 등). 누적 자료가 없는 카드는 분기 그대로 그리고 그렇다고 적는다
           if (f.cum && f.cum.rev && f.cum_ok && f.cum_ok === f.src) {   // 주요계정 API로 다시 맞춰 본 누적만 (flow_cum.py --verify)
             f = Object.assign({}, f, f.cum, { segs: f.cum_segs || f.cum.segs || [], items: [], items_from: null, seg_note: null, rnd: null, sm: null, ga: null });
+            ['cogs', 'gross', 'sga', 'tax', 'pretax'].forEach(function (k) { if (f.cum[k] == null) f[k] = null; });   // 누적에 없는 칸은 분기 숫자가 섞이지 않게 비운다
             cumNote = ' 누적';
           } else cumNote = ' (누적 자료 없음 · 분기)';
         }

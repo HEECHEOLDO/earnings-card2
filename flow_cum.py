@@ -31,6 +31,12 @@ def tidy(d):
         for k in ("gross", "cogs", "sga"):
             c.pop(k, None)
         c["no_gross"] = 1
+    if c.get("pretax") is not None and c.get("tax") is not None:      # 법인세 부호: 세전 − 법인세 = 순이익 이 되게 (보고서마다 '법인세비용(수익)' 부호가 다르다)
+        t = max(0.6, abs(c["rev"]) * 0.003)
+        if abs(c["pretax"] - c["tax"] - c["ni"]) > t and abs(c["pretax"] + c["tax"] - c["ni"]) <= t:
+            c["tax"] = -c["tax"]
+    if c.get("tax") is None and d.get("tax") is not None:              # 분기 카드엔 법인세가 있는데 누적엔 없으면 그림 짜임이 달라진다
+        return "누적 법인세 없음"
 
 
 def verify(cm):
@@ -93,16 +99,46 @@ def verify(cm):
             d["cum_none"] = d["src"]
             d["cum_bad"] = why.strip()
         else:
-            tidy(d)
-            d["cum_ok"] = d["src"]
-            n["맞음"] += 1
+            why = tidy(d)
+            if why:
+                n["맞춰 볼 수 없어 뺌"] += 1
+                bad.append((d["code"], d.get("name"), why))
+                d.pop("cum", None)
+                d["cum_none"] = d["src"]
+                d["cum_bad"] = why
+            else:
+                d["cum_ok"] = d["src"]
+                n["맞음"] += 1
         json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
     print("검증 끝:", n, "· DART 호출", C._call_count)
     for b in bad[:300]:
         print("  뺌", *b)
 
 
+def retidy():
+    """이미 확인한 누적에 짜임 규칙만 다시 (API 0회)"""
+    n = 0
+    for p in sorted(glob.glob(os.path.join("data", "flow", "[0-9A-Z]*.json"))):
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:                          # noqa: BLE001
+            continue
+        if not isinstance(d, dict) or not d.get("cum"):
+            continue
+        before = json.dumps(d, ensure_ascii=False, sort_keys=True)
+        why = tidy(d)
+        if why:
+            d.pop("cum", None); d.pop("cum_ok", None)
+            d["cum_none"] = d["src"]; d["cum_bad"] = why
+        if json.dumps(d, ensure_ascii=False, sort_keys=True) != before:
+            json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            n += 1
+    print("짜임 다시:", n)
+
+
 def main():
+    if "--retidy" in os.sys.argv:
+        return retidy()
     C.API_KEY = C.get_key()
     cm = C.load_corp_map()
     if "--verify" in os.sys.argv:
