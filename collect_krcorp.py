@@ -261,7 +261,7 @@ ETF_W = re.compile(r"\b(ETF|S&P|Vanguard|iShares|SPDR|Invesco|QQQ)\b", re.I)
 NOTE_CTX = re.compile(r"공정가치\s*측정\s*(금융자산|지분상품)|공정가치측정금융자산|매도가능금융자산|지분상품.{0,20}내역")
 ACCT = re.compile(r"금융자산|금융부채|채무|차입|현금|기초|기말|취득|처분|평가|분기말|반기말|장부|범주|증권|사채|채권|원재료|제품|상품|부채|자산|손익|금액|잔액|측정|"
                   r"합계|MMF|저축성보험|보험상품|상해보험|대여|유동|법인세|자본|이자|파생|공정가치|접근법|모형|시장성|기타포괄|^CP|DLS|어음|예금|선급|미수|미지급|매입|발행|증가|감소|대체|"
-                  r"^등$|^\(?주\d|^None$|조기상환|상환권|청구권|투자선급")
+                  r"^등$|^\(?주\d|^None$|조기상환|상환권|청구권|투자선급|자기주식|비주식|소계")
 NOTE_SKIP = re.compile(r"^(합계|소계|계|총계|상장|비상장|상장주식|비상장주식|시장성|비시장성|지분상품|채무상품|국내|해외|주식|출자금|기타|구분|회사명|종목|종목명|법인명|합 계|소 계)$")
 
 
@@ -278,6 +278,10 @@ def note_rows(rcept_no):
         rows = P.rows_of(m.group(1))
         if len(rows) < 3:
             continue
+        if os.environ.get("KRCORP_DEBUG"):
+            print("주석표", rcept_no, ctx[-120:].strip()[-80:], flush=True)
+            for r in rows[:40]:
+                print("   |", " | ".join(c.strip() for c in r)[:200], flush=True)
         unit = 1000 if re.search(r"단위\s*[:：]?\s*천\s*원", ctx[-200:]) else 1e6 if re.search(r"단위\s*[:：]?\s*백만\s*원", ctx[-200:]) else 1 if re.search(r"단위\s*[:：]?\s*원", ctx[-200:]) else None
         if not unit:
             continue
@@ -300,6 +304,7 @@ def note_rows(rcept_no):
             name = txt[1] if len(txt) > 1 and NOTE_SKIP.match(re.sub(r"\s+", "", txt[0])) and not re.match(r"^기타", txt[0]) else txt[0]
             if re.match(r"^기타(\s*(상장|비상장)?\s*(주식|지분상품|종목)?)?$", re.sub(r"\s+", "", name)):
                 name = "기타"                      # 주석 표의 '기타' 줄 — 빼면 나머지 비중이 부풀어 '기타'로 둔다
+            name = re.sub(r"\([^)]*$", "", name).strip() or name   # 닫히지 않은 괄호 꼬리 (예: 디엑솜(전환상환)
             if ACCT.search(re.sub(r"\s+", "", name)):
                 continue                           # 계정·증감·분류 이름 (기초 · 기말 · 취득 · 매입채무 · 금융자산의범주 …)
             if (name != "기타" and NOTE_SKIP.match(re.sub(r"\s+", "", name))) or re.search(r"합계|소계|채무상품|수익증권|펀드|채권|조합|기금", name):
@@ -413,7 +418,7 @@ SCAN = os.path.join("data", "krcorp_scan.json")
 AUTO_MIN_N, AUTO_MIN_V = 3, 1e9       # 저절로 넣는 기준: 투자 목적 상장 주식 3종목 이상 · 합계 10억 원 이상
 
 
-NOTE_VER = 2                          # 3분기보고서 주석(공정가치 금융자산 종목 표) 읽기
+NOTE_VER = 3                          # 3분기보고서 주석(공정가치 금융자산 종목 표) 읽기
 SCAN_VER = 4                          # 2: 해외는 미국 상장사만 · 같은 그룹 지분 뺌 · 주식 수×종가가 장부가와 너무 다르면 뺌
 _MC = {}
 
