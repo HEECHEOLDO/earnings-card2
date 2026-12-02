@@ -289,8 +289,10 @@ def note_rows(rcept_no):
             vals = [v for v in nums if v is not None]
             if not txt or not vals:
                 continue
-            name = txt[1] if len(txt) > 1 and NOTE_SKIP.match(re.sub(r"\s+", "", txt[0])) else txt[0]
-            if NOTE_SKIP.match(re.sub(r"\s+", "", name)) or re.search(r"합계|소계|채무상품|수익증권|펀드|채권|조합|기금", name):
+            name = txt[1] if len(txt) > 1 and NOTE_SKIP.match(re.sub(r"\s+", "", txt[0])) and not re.match(r"^기타", txt[0]) else txt[0]
+            if re.match(r"^기타(\s*(상장|비상장)?\s*(주식|지분상품|종목)?)?$", re.sub(r"\s+", "", name)):
+                name = "기타"                      # 주석 표의 '기타' 줄 — 빼면 나머지 비중이 부풀어 '기타'로 둔다
+            if (name != "기타" and NOTE_SKIP.match(re.sub(r"\s+", "", name))) or re.search(r"합계|소계|채무상품|수익증권|펀드|채권|조합|기금", name):
                 continue
             if idx >= len(vals):
                 continue
@@ -401,6 +403,7 @@ SCAN = os.path.join("data", "krcorp_scan.json")
 AUTO_MIN_N, AUTO_MIN_V = 3, 1e9       # 저절로 넣는 기준: 투자 목적 상장 주식 3종목 이상 · 합계 10억 원 이상
 
 
+NOTE_VER = 1                          # 3분기보고서 주석(공정가치 금융자산 종목 표) 읽기
 SCAN_VER = 4                          # 2: 해외는 미국 상장사만 · 같은 그룹 지분 뺌 · 주식 수×종가가 장부가와 너무 다르면 뺌
 _MC = {}
 
@@ -481,6 +484,8 @@ def main():
             continue
         sv = seen.get(code) or {}
         # 나올 수 있는 가장 새 보고서를 이미 봤으면(또는 30일 안에 봤는데 그 뒤 새 보고서 철이 아니면) 건너뛴다
+        if sv.get("n") and sv.get("period") and sv["period"] < newest and sv.get("nv") != NOTE_VER:
+            sv = {}                                # 앞 보고서로 실린 회사 — 3분기 주석 표로 한 번 더 (NOTE_VER)
         if not force and not args and sv.get("ver") == SCAN_VER and sv.get("np") == newest and (sv.get("period") == newest or (today - date.fromisoformat(sv["chk"])).days < 30):
             cnt["그대로"] = cnt.get("그대로", 0) + 1
             continue
@@ -489,7 +494,7 @@ def main():
             continue
         got, why = one(code, cm, names, today)
         cnt[why] = cnt.get(why, 0) + 1
-        seen[code] = {"chk": today.isoformat(), "np": newest, "ver": SCAN_VER, "period": got["period"] if got else None,
+        seen[code] = {"chk": today.isoformat(), "np": newest, "ver": SCAN_VER, "nv": NOTE_VER, "period": got["period"] if got else None,
                       "n": got["count"] if got else 0, "v": got["total_value"] if got else 0}
         if got and (code in labels or qualifies(got)):
             if labels.get(code):
