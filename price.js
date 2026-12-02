@@ -91,6 +91,10 @@
     src.forEach(function (p) { if (p[0] <= start) base = p; else out.push(p); });
     if (base) out.unshift(base);
     var listed = !base;                            // 기간 시작 때 아직 상장 전 (처음부터 그린다)
+    if (listed && out.length) {                    // 가진 주가 자료가 기간 시작 바로 뒤(2주 안)부터면 상장이 아니라 자료가 거기서 시작한 것 (예: 버크셔 10년)
+      var f0 = ymd(out[0][0]), s0 = ymd(start);
+      if ((new Date(f0.y, f0.m - 1, f0.d) - new Date(s0.y, s0.m - 1, s0.d)) / 864e5 <= 14) listed = false;
+    }
     var pts = out.map(function (p) { var o = ymd(p[0]); o.v = p[1]; return o; });
     if (pts.length < 2) return null;
     return { pts: pts, listed: listed, coarse: !!data.coarse };
