@@ -218,7 +218,7 @@ def one(code, cm, names, today):
 
 _BACK = {}
 # 회사 주식이라기보다 사업용 출자 (부동산 리츠 · 도로·철도 민자 · 발전 · 거래소·증권금융 같은 금융 기반 기관)
-NOT_STOCK = re.compile(r"부동산투자|위탁관리|리츠|피에프브이|PFV|프로젝트금융|고속도로|도시철도|철도|터널|환승|풍력|태양광|발전|스마트시티|뉴스테이|"
+NOT_STOCK = re.compile(r"회사채|국공채|채권형|부동산투자|위탁관리|리츠|피에프브이|PFV|프로젝트금융|고속도로|도시철도|철도|터널|환승|풍력|태양광|발전|스마트시티|뉴스테이|"
                        r"제\s*\d+\s*호|\d+\s*호|한국거래소|힌국거래소|증권금융|예탁결제|코스콤|진흥|공사$|협동|공제|대부|캐피탈|자산운용|에셋$|"
                        r"VCC|DLI|CREDIT|TOPCO|HOLDCO|SPV", re.I)
 FUNDLIKE = re.compile(r"\b(FUND|PARTNERS?|CAPITAL|VENTURES?|L\.?P\.?|PRIVATE|EQUITY|MEZZANINE|REAL ESTATE|INFRASTRUCTURE|OPPORTUNIT|SPC)\b"
@@ -250,7 +250,9 @@ def clean_ul(nm):
     nm = JUNK_TAG.sub("", SHARE_TAG.sub("", nm).strip())
     s = re.sub(r"\(\s*\*\s*\d*\s*\)|\(\s*주\s*\)|㈜|주식회사|\(유\)|유한회사", "", nm)
     s = re.sub(r",?\s*(Inc|Corp|Corporation|Co|Ltd|Limited|PBC|LLC)\.?$", "", s.strip(), flags=re.I)
-    return re.sub(r"\s+", " ", s).strip()[:22]
+    s = re.sub(r"\([^)]*(우선주|전환|상환|사채|신주인수권|보통주)[^)]*\)?", "", s)   # (전환상환우선주) 같은 증권 종류 꼬리
+    s = re.sub(r"\s+", " ", s).strip()[:22]
+    return re.sub(r"\s*\([^)]*$", "", s).strip() or s                    # 잘려서 닫히지 않은 괄호
 # 보고서에 적힌 ETF 이름 → (카드 이름, 티커) — 운용사 이름만으로는 무슨 ETF 인지 모르니 '무엇에 투자하는 ETF' 로 적는다
 ETF_ALIAS = {"ROUNDHILL MEMORY": ("메모리 ETF(DRAM)", "DRAM"), "ISHARES SEMICONDUCTOR": ("반도체 ETF(SOXX)", "SOXX"),
              "VANGUARD S&P 500": ("S&P500 ETF(VOO)", "VOO"), "VANGUARD S P 500": ("S&P500 ETF(VOO)", "VOO")}
@@ -304,7 +306,7 @@ def note_rows(rcept_no):
             if not txt or not vals:
                 continue
             name = txt[1] if len(txt) > 1 and NOTE_SKIP.match(re.sub(r"\s+", "", txt[0])) and not re.match(r"^기타", txt[0]) else txt[0]
-            if re.match(r"^기타(\s*(상장|비상장)?\s*(주식|지분상품|종목)?)?$", re.sub(r"\s+", "", name)):
+            if re.match(r"^(기타|그외)((상장|비상장)?(주식|지분상품|지분증권|종목))?$", re.sub(r"\s+", "", name)):
                 name = "기타"                      # 주석 표의 '기타' 줄 — 빼면 나머지 비중이 부풀어 '기타'로 둔다
             name = re.sub(r"\([^)]*$", "", name).strip() or name   # 닫히지 않은 괄호 꼬리 (예: 디엑솜(전환상환)
             if ACCT.search(re.sub(r"\s+", "", name)):
@@ -427,7 +429,7 @@ SCAN = os.path.join("data", "krcorp_scan.json")
 AUTO_MIN_N, AUTO_MIN_V = 3, 1e9       # 저절로 넣는 기준: 투자 목적 상장 주식 3종목 이상 · 합계 10억 원 이상
 
 
-NOTE_VER = 4                          # 3분기보고서 주석(공정가치 금융자산 종목 표) 읽기
+NOTE_VER = 5                          # 3분기보고서 주석(공정가치 금융자산 종목 표) 읽기
 SCAN_VER = 4                          # 2: 해외는 미국 상장사만 · 같은 그룹 지분 뺌 · 주식 수×종가가 장부가와 너무 다르면 뺌
 _MC = {}
 
