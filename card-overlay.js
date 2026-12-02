@@ -313,7 +313,7 @@
 
   /* ---------------------------------------------------------------- 카드 위 사진 (인포그래픽·돈의 흐름 탭) */
   var CSS =
-    '.ovx-sec{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border,#e5e3dc);padding-top:12px;margin-top:2px}' +
+    '.ovx-sec{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--border,#e5e3dc);padding-top:12px;margin-top:12px}' +
     '.ovx-sec h4{margin:0;font-size:13px;font-weight:800;color:var(--text,#101216)}' +
     '.ovx-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}' +
     '.ovx-row input[type=file]{font-size:12px;max-width:100%;color:var(--text-soft,#6b7078);flex:1;min-width:0}' +
@@ -349,7 +349,8 @@
       '<button class="ovx-btn" type="button" data-a="bg">배경 지우기</button><button class="ovx-btn" type="button" data-a="undo" style="display:none">원본으로</button>' +
       '<button class="ovx-btn ovx-danger" type="button" data-a="del">삭제</button></div>' +
       '<p class="ovx-hint" data-v="status" style="display:none"></p></div>';
-    (opt.mount || canvas.parentNode).appendChild(sec);
+    canvas.parentNode.insertBefore(sec, canvas.nextSibling);   // 모든 탭 같게: 이미지 넣기는 카드 바로 아래 (opt.mount 는 예전 자리 — 쓰지 않는다)
+    sec.style.textAlign = 'left';
     var q = function (s) { return sec.querySelector(s); }, edit = q('.ovx-edit'), fileIn = q('input[type=file]');
     var sel = q('[data-a=q]');
     applyPolicy(sel);

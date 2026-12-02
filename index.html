@@ -326,7 +326,7 @@
   .divider { height: 1px; background: var(--border); margin: 2px 0; }
 </style>
 <script src="./card-theme.js"></script>
-<script src="./card-overlay.js?v=1125a"></script>
+<script src="./card-overlay.js?v=1202a"></script>
 <style id="nav-wrap">
   .nav { flex-wrap: wrap; border-radius: 18px; gap: 4px; padding: 4px; }
   .nav-i { flex: 1 0 calc(14.28% - 4px); min-width: 0; border-radius: 12px; padding: 0 8px; }
@@ -454,6 +454,14 @@
   <div class="studio">
     <div class="card-frame">
       <canvas id="card-canvas" width="1080" height="1350"></canvas>
+        <div class="ov-under">  <!-- 이미지 넣기는 카드 바로 아래 (모든 탭 같게) -->
+        <h3 class="sec" style="margin-top:14px">이미지 넣기</h3>
+        <div class="ctl-row">
+        <input type="file" id="ov-input" accept="image/*" multiple>
+        <button class="btn btn-sm btn-danger" id="ov-clear" type="button">전체 삭제</button>
+        </div>
+        <p class="hint">여러 장 올릴 수 있습니다. 미리보기에서 <b>끌어서 위치</b>를 잡고, 아래에서 크기·회전·투명도를 조절하세요. 빈 곳을 누르면 선택이 풀립니다.</p>
+        </div>
 
       <div id="overlay-edit">
         <div class="ov-row">
@@ -533,13 +541,6 @@
         </div>
       </div>
 
-      <div class="divider"></div>
-      <h3 class="sec">이미지 넣기</h3>
-      <div class="ctl-row">
-        <input type="file" id="ov-input" accept="image/*" multiple>
-        <button class="btn btn-sm btn-danger" id="ov-clear" type="button">전체 삭제</button>
-      </div>
-      <p class="hint">여러 장 올릴 수 있습니다. 미리보기에서 <b>끌어서 위치</b>를 잡고, 아래에서 크기·회전·투명도를 조절하세요. 빈 곳을 누르면 선택이 풀립니다.</p>
 
 
       <div class="divider"></div>
