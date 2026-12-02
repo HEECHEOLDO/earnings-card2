@@ -50,6 +50,12 @@ jobs:
         run: |
           mkdir -p data/flow
           python3 -u collect_flow.py --${{ matrix.part }}-only 2>&1 | tee "$RUNNER_TEMP/flow_log.txt"
+      - name: 새 누적 다시 맞춰 보기 (검증된 누적만 화면에)
+        if: matrix.part != 'us'
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          FLOW_CUM_BUDGET: '300'
+        run: python3 -u flow_cum.py --verify || true
       - name: 커밋
         if: always()
         run: |
