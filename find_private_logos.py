@@ -20,7 +20,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 import collect as C
-from find_logos import from_page, from_commons, from_site, get
+import urllib.parse
+from find_logos import from_page, from_commons, from_site, get, thumb
 from make_old_logos import round_logo
 
 DIR = os.path.join("logo", "unlisted")
@@ -33,6 +34,47 @@ NO_AUTO = set(['bioworks', 'cnc', 'cstv', 'epitone', 'factorial', 'gardens inter
 # 위키 문서 이름이 회사 이름과 다른 곳 (이름 → 영어 위키 문서)
 EN_TITLE = {"ola": "Ola Cabs", "factorial": "Factorial Energy", "line next": "Line Corporation", "general atlantic": "General Atlantic",
             "tenstorrent": "Tenstorrent", "moloco": "Moloco", "group14 technologies": "Group14 Technologies"}
+
+
+# 홈페이지를 직접 적은 곳 (DART·위키에 없는 스타트업)
+DOMAIN = {"스푼랩스": "spoonlabs.com", "playgig": "playgig.com", "kuku": "kukufm.com", "gardens": "gardensinteractive.com",
+          "하이퍼엑셀": "hyperaccel.ai", "더블랙레이블": "theblacklabel.com", "퓨리오사에이아이": "furiosa.ai", "리벨리온": "rebellions.ai",
+          "네이버파이낸셜": "naverfincorp.com", "뮤직카우": "musicow.com", "digital asset holdings": "digitalasset.com",
+          "한국경제신문사": "hankyung.com", "한국경제신문": "hankyung.com", "mirae asset-naver asia": "miraeasset.com",
+          "envisics": "envisics.com", "elevation microsystems": "elevationmicro.com", "tianqi lithuim": "tianqilithium.com",
+          "elevra lithium": "elevra.com", "mura technology": "muratechnology.com", "엔에이치엔페이코우": "payco.com", "엔에이치엔페이코": "payco.com",
+          "한국신용데이터": "kcd.co.kr", "moloco": "moloco.com", "vast data": "vastdata.com", "르노코리아": "renaultkoream.com",
+          "동경해상": "tokiomarinehd.com", "코리안리재보험": "koreanre.co.kr", "흥국생명보험": "heungkuklife.co.kr", "우리홈쇼핑": "lotteimall.com",
+          "이채널": "echannel.co.kr", "조선방송": "tvchosun.com", "케이뱅크은행": "kbanknow.com", "케이뱅크": "kbanknow.com",
+          "서울보증보험": "sgic.co.kr", "알테오젠": "alteogen.com", "tenstorrent": "tenstorrent.com", "solid power": "solidpowerbattery.com",
+          "ola": "olacabs.com", "rimac": "rimac-automobili.com", "factorial": "factorialenergy.com", "ricoh": "ricoh.com",
+          "swift navigation": "swiftnav.com", "kioxia": "kioxia.com", "kioxia holdings": "kioxia.com", "murata manufacturing": "murata.com"}
+
+
+def from_wikidata(name, lang):
+    """위키데이터에서 같은 이름의 회사 → 로고 그림(P154) 또는 공식 홈페이지(P856)"""
+    q = urllib.parse.urlencode({"action": "wbsearchentities", "search": name, "language": lang, "type": "item", "limit": 3, "format": "json"})
+    j = json.loads(get("https://www.wikidata.org/w/api.php?" + q))
+    for it in j.get("search", []):
+        lab = (it.get("label") or "").lower().replace(" ", "")
+        if lab != name.lower().replace(" ", ""):
+            continue                               # 이름이 정확히 같을 때만
+        desc = (it.get("description") or "").lower()
+        if desc and not re.search(r"compan|corporat|enterprise|business|startup|manufactur|bank|insur|broadcast|기업|회사|은행|보험|방송|제조", desc):
+            continue
+        e = json.loads(get("https://www.wikidata.org/wiki/Special:EntityData/%s.json" % it["id"]))["entities"][it["id"]]["claims"]
+        for c in e.get("P154", []):
+            f = c["mainsnak"].get("datavalue", {}).get("value")
+            if f:
+                u = thumb("commons.wikimedia.org", "File:" + f)
+                if u:
+                    return u, "위키데이터 로고 · %s" % f
+        for c in e.get("P856", []):
+            u = c["mainsnak"].get("datavalue", {}).get("value")
+            if u:
+                d = re.sub(r"^https?://", "", u).split("/")[0]
+                return from_site(d)
+    return None
 
 
 def load_map():
@@ -90,7 +132,7 @@ def main():
     ci = None
     rows = []
     for k, name in sorted(want.items()):
-        if k in NO_AUTO and k not in EN_TITLE:
+        if k in NO_AUTO and k not in EN_TITLE and k not in DOMAIN:
             continue
         code = mp.get(k)
         if k.startswith("kr:"):
@@ -105,6 +147,8 @@ def main():
             continue
         ko = bool(re.search(r"[가-힣]", name))
         steps = []
+        if k in DOMAIN:
+            steps.append(lambda: from_site(DOMAIN[k]))
         if ko:
             if ci is None:
                 try:
@@ -116,11 +160,14 @@ def main():
             if cc:
                 steps.append(lambda cc=cc: from_site(homepage(cc)))
             steps.append(lambda: from_page("ko", name))
+            steps.append(lambda: from_wikidata(name, "ko"))
         else:
             if k in EN_TITLE:
                 steps.append(lambda: from_page("en", EN_TITLE[k]))
             if k not in NO_AUTO:                   # 틀렸던 이름은 따로 적은 문서만 본다
-                steps += [lambda: from_page("en", name), lambda: from_commons([name + " logo"])]
+                steps += [lambda: from_page("en", name), lambda: from_wikidata(name, "en"), lambda: from_commons([name + " logo"])]
+        if k in NO_AUTO:                           # 틀렸던 이름은 직접 적은 홈페이지·문서만
+            steps = ([lambda: from_site(DOMAIN[k])] if k in DOMAIN else []) + ([lambda: from_page("en", EN_TITLE[k])] if k in EN_TITLE else [])
         got = None
         for st in steps:
             try:
