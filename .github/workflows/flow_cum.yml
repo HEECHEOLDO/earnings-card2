@@ -45,6 +45,10 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           FLOW_CUM_BUDGET: ${{ github.event.inputs.budget || '2500' }}
         run: python3 flow_cum.py --verify
+      - name: 미국 누적 (SEC 사실표 · 실적 탭 분기 합과 맞춰 본 것만)
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: python3 -u flow_cum.py --us
       - name: 커밋
         run: |
           git config user.name  "github-actions[bot]"

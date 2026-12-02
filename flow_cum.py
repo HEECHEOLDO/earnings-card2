@@ -2,13 +2,14 @@
 # -*- coding: utf-8 -*-
 """돈의 흐름 '누적' 보기 자료를 이미 있는 카드에 채운다 (2026-12) — data/flow/코드.json 의 cum
   python3 flow_cum.py            누적이 없는 국내 분기·반기 카드 (하루 FLOW_CUM_BUDGET 회까지)
+  python3 flow_cum.py --us       미국 10-Q 카드: SEC 사실표(companyfacts)에서 같은 공시(접수번호)의 연초부터 누적(6·9개월) — 실적 탭 분기 합과 맞을 때만 넣는다
   python3 flow_cum.py --verify   이미 넣은 누적을 DART '주요계정' API(다른 길)로 다시 맞춰 보고, 안 맞거나 맞춰 볼 수 없으면 뺀다
 같은 보고서(접수번호가 카드와 같은 것)의 DART 재무제표 API 누적 칸(1~9월 등)만 쓴다 — collect_flow.xcheck_kr 와 같은 길.
 새로 만드는 카드는 collect_flow 가 처음부터 넣는다."""
 import glob
 import json
 import os
-from datetime import date
+from datetime import date, timedelta
 
 import collect as C
 import collect_flow as F
@@ -115,6 +116,119 @@ def verify(cm):
         print("  뺌", *b)
 
 
+def us_cum():
+    """미국 10-Q 카드의 누적. 출처 1: SEC 사실표에서 접수번호·끝날이 카드와 같고 기간이 5~10개월인 값.
+    출처 2: 실적 탭(data/us/코드.json)의 같은 회계연도 분기 합. 매출·영업이익·순이익이 둘 다 맞아야 cum_ok."""
+    import collect_us as U
+    n = {"넣음": 0, "분기 합과 다름": 0, "누적 없음": 0, "분기 자료 없음": 0, "이미": 0}
+    bad = []
+    near = lambda a, b, tol: abs(a - b) <= max(abs(b) * tol, 0.6)      # noqa: E731
+    for p in sorted(glob.glob(os.path.join("data", "flow", "[A-Z]*.json"))):
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:                          # noqa: BLE001
+            continue
+        if not isinstance(d, dict) or d.get("market") != "US" or not str(d.get("report", "")).startswith("10-Q") or not d.get("end"):
+            continue
+        if d.get("cum_ok") == d.get("src") or d.get("cum_none") == d.get("src"):
+            n["이미"] += 1
+            continue
+        if (date.fromisoformat(d["end"]) - date.fromisoformat(d["start"])).days > 100:
+            continue
+        us = {}
+        try:
+            us = json.load(open(os.path.join("data", "us", d["code"] + ".json"), encoding="utf-8"))
+        except Exception:                          # noqa: BLE001
+            pass
+        cik = us.get("cik")
+        cik = cik[0] if isinstance(cik, list) else cik
+        if not cik:
+            continue
+        f = U.get_json(U.SEC_FACTS % str(int(cik)).zfill(10))
+        g = ((f or {}).get("facts") or {}).get("us-gaap") or {}
+        acc = d["src"]
+
+        def ytd(tags):
+            for t in tags:
+                for u in ((g.get(t) or {}).get("units") or {}).get("USD", []):
+                    if u.get("end") == d["end"] and u.get("accn") == acc and u.get("start"):
+                        days = (date.fromisoformat(u["end"]) - date.fromisoformat(u["start"])).days
+                        if 150 <= days <= 290:
+                            return u["start"], u["val"] / 1e6
+            return None
+        rv = ytd(F.SEC_REV)
+        if not rv:
+            d["cum_none"] = acc; n["누적 없음"] += 1
+            json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            continue
+        st = rv[0]
+        c = {"rev": rv[1]}
+        for k, tags in (("cogs", F.US_TAGS["cogs"]), ("gross", F.US_TAGS["gross"]), ("op", F.US_TAGS["op"]),
+                        ("pretax", F.US_TAGS["pretax"]), ("tax", F.US_TAGS["tax"]), ("ni", F.SEC_NI)):
+            x = ytd(tags)
+            if x and x[0] == st:
+                c[k] = x[1]
+        if c.get("op") is None or c.get("ni") is None or c["rev"] < d["rev"] * 0.999:
+            d["cum_none"] = acc; n["누적 없음"] += 1
+            json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            continue
+        if d.get("gross") is None:                 # 카드 짜임에 맞춘다
+            c.pop("gross", None); c.pop("cogs", None)
+        else:
+            if c.get("gross") is None and c.get("cogs") is not None:
+                c["gross"] = c["rev"] - c["cogs"]
+            if c.get("cogs") is None and c.get("gross") is not None:
+                c["cogs"] = c["rev"] - c["gross"]
+            if c.get("gross") is None:
+                d["cum_none"] = acc; n["누적 없음"] += 1
+                json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+                continue
+        if c.get("tax") is None and d.get("tax") is not None:
+            d["cum_none"] = acc; n["누적 없음"] += 1
+            json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            continue
+        # 출처 2: 실적 탭 분기 합 — 이번 분기가 실적 탭의 어느 (회계연도, 분기)인지 매출로 찾는다
+        qs = us.get("quarterly") or []
+        me = [r for r in qs if r.get("rev") and near(d["rev"], r["rev"], 0.005)]
+        mon = round((date.fromisoformat(d["end"]) - date.fromisoformat(st)).days / 30.4)
+        nq = round(mon / 3)
+        if not me or nq not in (2, 3):
+            n["분기 자료 없음"] += 1
+            continue
+        y, q = me[-1]["y"], me[-1]["q"]
+        part = [r for r in qs if r.get("y") == y and q - nq < r.get("q", 0) <= q]
+        if len(part) != nq:
+            n["분기 자료 없음"] += 1
+            continue
+        why = []
+        for k, tol in (("rev", 0.005), ("op", 0.01), ("ni", 0.01)):
+            sm = sum(r.get(k) or 0 for r in part)
+            if not near(c[k], sm, tol):
+                why.append("%s 누적 %.0f ≠ 분기 합 %.0f" % (k, c[k], sm))
+        if why:
+            n["분기 합과 다름"] += 1
+            bad.append((d["code"], d.get("name"), " · ".join(why)))
+            d["cum_none"] = acc; d["cum_bad"] = " · ".join(why)
+            d.pop("cum", None)
+            json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            continue
+        c = {k: round(v, 1) for k, v in c.items()}
+        sd, ed = date.fromisoformat(st), date.fromisoformat(d["end"])
+        c.update({"start": st, "end": d["end"], "lab": "%d~%d월" % ((sd + timedelta(days=3)).month, ed.month)})
+        if c.get("pretax") is not None and c.get("tax") is not None:
+            t = max(0.6, abs(c["rev"]) * 0.003)
+            if abs(c["pretax"] - c["tax"] - c["ni"]) > t and abs(c["pretax"] + c["tax"] - c["ni"]) <= t:
+                c["tax"] = -c["tax"]
+        d["cum"] = c
+        d["cum_ok"] = acc
+        d.pop("cum_bad", None)
+        n["넣음"] += 1
+        json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+    print("미국 누적 끝:", n)
+    for b in bad:
+        print("  다름", *b)
+
+
 def retidy():
     """이미 확인한 누적에 짜임 규칙만 다시 (API 0회)"""
     n = 0
@@ -139,6 +253,8 @@ def retidy():
 def main():
     if "--retidy" in os.sys.argv:
         return retidy()
+    if "--us" in os.sys.argv:
+        return us_cum()
     C.API_KEY = C.get_key()
     cm = C.load_corp_map()
     if "--verify" in os.sys.argv:
