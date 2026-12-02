@@ -1426,12 +1426,10 @@
           b.addEventListener('click', function () { sel.__mk = m[0]; var f = list.filter(function (o) { return o[0].slice(0, 3) === m[0]; })[0]; if (f && (sel[c.id] || '').slice(0, 3) !== m[0]) { sel[c.id] = f[0]; pick(c.id); } else drawOpts(c); }); box.appendChild(b);
         });
         // 기간: 분기(3개월) · 누적(그해 1~9월 등) — 국내 카드는 같은 보고서의 누적 칸으로
-        var sep = document.createElement('span'); sep.className = 'chip-sep'; sep.setAttribute('aria-hidden', 'true'); box.appendChild(sep);
-        [['분기', false], ['누적', true]].forEach(function (m) {
-          var b = document.createElement('button'); b.className = 'chip'; b.textContent = m[0]; b.setAttribute('aria-pressed', String(!!window.__flowCum === m[1]));
-          b.title = m[1] ? '그해 처음부터 이번 분기까지 (예: 1~9월)' : '이번 3개월';
-          b.addEventListener('click', function () { window.__flowCum = m[1]; drawOpts(c); pick(c.id); }); box.appendChild(b);
-        });
+        var cl = document.createElement('label'); cl.className = 'cum-chk'; cl.title = '그해 처음부터 이번 분기까지 (예: 1~9월)';
+        var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!window.__flowCum;
+        cb.addEventListener('change', function () { window.__flowCum = cb.checked; drawOpts(c); pick(c.id); });
+        cl.appendChild(cb); cl.appendChild(document.createTextNode(' 누적으로 보기 (그해 1월부터)')); box.appendChild(cl);
         // 회사 찾기 — 국내·해외 실적 탭처럼 입력칸을 누르면 목록이 펼쳐지고, 글자를 치면 바로 좁혀진다
         var MK = { 'kr:': '국내', 'us:': '해외', 'ul:': '비상장', all: '전체' };
         var wrap = document.createElement('div'); wrap.className = 'co-wrap';
