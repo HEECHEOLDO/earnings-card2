@@ -40,7 +40,7 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           IN_FIND: ${{ github.event.inputs.find }}
-        run: python3 probe_audit.py --dump $IN_FIND && grep -n -B2 -A60 -i '출자\|법인명\|Micron\|MICRON\|마이크론' audit_dump.txt | head -400
+        run: DUMP_KEYS='법인명,출자,Micron,MICRON,마이크론,종목' python3 probe_audit.py --dump $IN_FIND && grep -n -B2 -A60 -i '출자\|법인명\|Micron\|MICRON\|마이크론' audit_dump.txt | head -600
 
       - name: 수집 (새 회사 먼저, 그다음 7일 지난 회사)
         if: (github.event.inputs.audit == '' || github.event.inputs.audit == null) && (github.event.inputs.find == '' || github.event.inputs.find == null)

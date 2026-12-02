@@ -239,7 +239,7 @@ def eok(v):
 
 def dump(rcepts):
     """못 읽은 문서에서 손익계산서로 보이는 표를 audit_dump.txt 로 저장한다 (문서 1개당 호출 1회)."""
-    keys = ("매출", "영업", "당기순", "수익", "손익")
+    keys = tuple(os.environ["DUMP_KEYS"].split(",")) if os.environ.get("DUMP_KEYS") else ("매출", "영업", "당기순", "수익", "손익")
     out = []
     for rc in rcepts:
         doc = fetch_doc(rc)
