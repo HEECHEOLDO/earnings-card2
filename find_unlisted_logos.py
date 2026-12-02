@@ -96,6 +96,7 @@ LIST = {
     "01063273": ("배달의민족", "Baemin", ["Baemin logo", "배달의민족 로고"], "baemin.com"),
     # 국내 기업이 투자한 해외 비상장 회사 (포트폴리오 탭 · collect_krcorp.py 의 PRIVATE_LOGO) — 회사코드가 없어 99로 시작하는 번호
     "99000001": ("앤트로픽", "Anthropic", ["Anthropic logo"], "anthropic.com"),
+    "01921445": ("뤼튼테크놀로지스", "Wrtn Technologies", ["Wrtn logo"], "wrtn.ai"),
     "01732133": ("월급쟁이부자들", None, ["Weolbu logo"], "weolbu.com"),
     "01590971": ("삼프로TV", None, ["3PROTV logo"], "3protv.com"),
     "01571329": ("쿠팡이츠", None, ["Coupang Eats logo"], "coupangeats.com"),
