@@ -290,10 +290,10 @@ def note_rows(rcept_no):
         head = " ".join(" ".join(r) for r in rows[:3])
         if not re.search(r"당\s*(분|반)?기\s*말?|당기", head) or not re.search(r"장부|공정가치|평가", head):
             continue
-        hr = [r for r in rows[:3] if any(re.search(r"취득|장부|공정가치", c) for c in r)]
+        hr = [r for r in rows[:3] if any(re.search(r"취득(?!목적)|장부|공정가치", c) for c in r)]   # '취득목적' 칸은 금액 머리가 아니다
         idx = 0
         if hr:
-            labs = [c for c in hr[-1] if re.search(r"취득|장부|공정가치|평가|원가", c)]
+            labs = [c for c in hr[-1] if re.search(r"취득(?!목적)|장부|공정가치|평가|원가", c)]
             idx = next((i for i, c in enumerate(labs) if re.search(r"장부|공정가치", c)), 0)
         move = bool(re.search(r"기초", head) and re.search(r"기말", head))   # 변동표(기초→기말) — 마지막 칸(기말)
         pct = bool(re.search(r"지분율|비율", head))                          # 지분율 칸은 금액이 아니다
@@ -429,7 +429,7 @@ SCAN = os.path.join("data", "krcorp_scan.json")
 AUTO_MIN_N, AUTO_MIN_V = 3, 1e9       # 저절로 넣는 기준: 투자 목적 상장 주식 3종목 이상 · 합계 10억 원 이상
 
 
-NOTE_VER = 5                          # 3분기보고서 주석(공정가치 금융자산 종목 표) 읽기
+NOTE_VER = 6                          # 3분기보고서 주석(공정가치 금융자산 종목 표) 읽기
 SCAN_VER = 4                          # 2: 해외는 미국 상장사만 · 같은 그룹 지분 뺌 · 주식 수×종가가 장부가와 너무 다르면 뺌
 _MC = {}
 
