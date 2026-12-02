@@ -28,7 +28,7 @@ DIR = os.path.join("logo", "unlisted")
 MAP = "private_logos.json"
 CHECK = "logos_check_private.html"
 FUNDLIKE = re.compile(r"(FUND|PARTNERS|CAPITAL|VENTURE|PRIVATE|EQUITY|INFRA|투융자|투자조합|펀드|조합|인프라|CO-INVEST|OFFSHORE|TOP PICKS|블록버스터)", re.I)
-NO_AUTO = set(['bioworks', 'cnc', 'cstv', 'epitone', 'factorial', 'gardens interactive', 'green e origin', 'line next', 'multitude', 'ola', 'ricoh', 'rimac', 'swift navigation', 'tsmc', 'vast data', 'verizon communications', '경원건설', '소서', '엔투비', '울산방송'])      # 자동으로 찾은 그림이 틀렸던 이름 (다른 회사·위키 공용 그림)
+NO_AUTO = set(['ace, inc.,', 'apple inc. (aapl)', 'arm', 'bioworks', 'cnc', 'cstv', 'd-id', 'earlybird', 'epitone', 'ex', 'factorial', 'g1', 'gardens interactive', 'glass imaging', 'green e origin', 'intellectual discovery', 'international battery', 'khameleon', 'lightnet', 'line next', 'lvis', 'mango materials', 'multitude', 'mythical', 'need', 'new vessel', 'note', 'nuscale power', 'obsidian', 'ola', 'portone holdings', 'ricoh', 'rimac', 'robinhood', 'sensa', 'sita', 'smr', 'swift navigation', 'tesla', 'titan content', 'tsmc', 'usa r.e', 'vast data', 'verizon communications', '경기도', '경기동서순환도로', '경원건설', '금호익스프레스', '노르마', '르노코리아', '리비콘', '메디튤립', '벡스코', '소서', '시나몬', '씨앗', '씽크프리', '아마존닷컴', '아이브', '에너지', '엔에이치엔', '엔투비', '엠에스바이오', '울산방송', '월트 디즈니', '이매진', '인천로봇랜드', '제주국제컨벤션센터', '젠트리', '차일디', '티웨이항공', '파토스', '포스코플랜텍', '플랜텍', '한국통신사업자연합회', '한그루', '해빛'])      # 자동으로 찾은 그림이 틀렸던 이름 (다른 회사·위키 공용 그림)
 
 
 # 위키 문서 이름이 회사 이름과 다른 곳 (이름 → 영어 위키 문서)
@@ -75,6 +75,16 @@ def from_wikidata(name, lang):
                 d = re.sub(r"^https?://", "", u).split("/")[0]
                 return from_site(d)
     return None
+
+
+def name_in(name, src):
+    """그림 파일 이름에 회사 이름의 한 낱말(3글자 이상, 한글은 2글자 이상)이 들어 있나"""
+    f = re.sub(r"[\s_\-.,()]+", " ", src.split("·", 1)[-1]).lower()
+    ws = [w for w in re.split(r"[\s,.()&-]+", name.lower()) if len(w) >= 3 or re.search(r"[가-힣]{2,}", w)]
+    ws = [w for w in ws if w not in ("inc", "corp", "ltd", "co", "the", "group", "holdings", "company", "technologies", "technology", "주식회사")]
+    if not ws:
+        return False
+    return any(w[:5] in f.replace(" ", "") for w in ws)
 
 
 def load_map():
@@ -172,8 +182,10 @@ def main():
         for st in steps:
             try:
                 r = st()
-                if not r or re.search(r"wiki(media|pedia)|multilingual|commons-logo", r[1], re.I):
-                    continue                       # 위키 자체 로고 (Ola · Rimac 가 이것으로 잡혔다)
+                if not r or re.search(r"wiki(media|pedia|tionary)|multilingual|commons-logo|cc\.logo|symbol .* class|emblem of|symbol of|closed access", r[1], re.I):
+                    continue                       # 위키 자체 그림 · 저작권 표시 · 지자체 상징 (Ola · 시나몬 · 인천로봇랜드가 이것으로 잡혔다)
+                if re.search(r"위키 ·|공용 ·", r[1]) and not name_in(name, r[1]):
+                    continue                       # 위키 문서 속 그림은 파일 이름에 회사 이름이 들어 있을 때만 (르노코리아 → 삼성 로고 같은 것 막기)
                 raw = get(r[0])
                 if len(raw) < 600:                 # 빈 아이콘 · 기본 지구본
                     continue
