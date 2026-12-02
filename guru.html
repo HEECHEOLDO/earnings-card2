@@ -168,6 +168,18 @@
     .ov-lbl { width:42px; font-size:12px; }
     .range-val { width:42px; }
   }
+
+  /* 포트폴리오 찾기 (이름 · 든 종목) */
+  .fsearch{position:relative;margin:0 0 12px}
+  .fsearch input{width:100%;height:42px;box-sizing:border-box;font-family:inherit;font-size:15px;color:var(--text);background:var(--bg);
+    border:1px solid var(--border-strong);border-radius:8px;padding:0 12px}
+  #f-sugg{display:none;position:absolute;z-index:40;left:0;right:0;top:calc(100% + 4px);margin:0;padding:4px;list-style:none;max-height:60vh;overflow:auto;
+    background:var(--surface);border:1px solid var(--border-strong);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  #f-sugg li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 12px;border-radius:8px;cursor:pointer;font-size:14px}
+  #f-sugg li:hover,#f-sugg li[aria-selected="true"]{background:var(--surface-2)}
+  #f-sugg li .sub{font-size:12px;color:var(--text-mute);flex:none;text-align:right}
+  #f-sugg li.empty{color:var(--text-mute);cursor:default;justify-content:center}
+  #f-sugg .head{padding:6px 12px 6px;font-size:12px;color:var(--text-mute)}
 </style>
 <script src="./card-theme.js"></script>
 <script src="./card-overlay.js?v=1125a"></script>
@@ -263,6 +275,12 @@
 
     <div class="panel">
       <h3 class="sec">내용 입력</h3>
+      <div class="fsearch">
+        <label class="fld" for="f-search">포트폴리오 찾기</label>
+        <input id="f-search" type="search" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="f-sugg"
+               placeholder="투자자·회사 이름, 또는 든 종목 (예: 버핏, 국민연금, 엔비디아)">
+        <ul id="f-sugg" role="listbox"></ul>
+      </div>
       <div class="ctl-row" style="margin:0 0 12px">
         <label for="f-fund">유명 포트폴리오</label>
         <select id="f-fund" style="flex:1;height:38px;font-family:inherit;font-size:13.5px;color:var(--text);background:var(--bg);border:1px solid var(--border-strong);border-radius:6px;padding:0 10px">
@@ -652,6 +670,67 @@
   document.getElementById('f-fund').addEventListener('change', function () {
     applyFund(this.value);
   });
+
+  /* 포트폴리오 찾기 — 이름(투자자·회사)으로, 없으면 그 종목을 든 곳으로 */
+  (function () {
+    var inp = document.getElementById('f-search'), ul = document.getElementById('f-sugg'), sel = document.getElementById('f-fund');
+    var items = [], cur = -1;
+    function nz(t) { return String(t || '').toLowerCase().replace(/[\s·.,()㈜]/g, ''); }
+    function group(f) { return f.kind === 'krcorp' ? '국내 기업' : f.kind === 'kr5' ? '국내 기관' : f.kind === 'corp' ? '해외 기업' : f.kind === 'manager' ? '운용사' : '투자자'; }
+    function close() { ul.style.display = 'none'; inp.setAttribute('aria-expanded', 'false'); cur = -1; }
+    function pick(i) {
+      var it = items[i]; if (!it) return;
+      sel.value = it.k; applyFund(it.k);
+      inp.value = ''; close(); inp.blur();
+      sel.scrollIntoView({ block: 'nearest' });
+    }
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function render(q) {
+      var F = (F13 && F13.funds) || {}, n = nz(q);
+      if (!n) { close(); return; }
+      var byName = [], byHold = [];
+      Object.keys(F).forEach(function (k) {
+        var f = F[k], t = nz(f.title) + '|' + nz(f.entity);
+        if (t.indexOf(n) >= 0) { byName.push({ k: k, f: f, pos: t.indexOf(n) }); return; }
+        var h = (f.holdings || []).filter(function (x) { return nz(x.name).indexOf(n) >= 0 || nz(x.raw).indexOf(n) >= 0; })[0];
+        if (h) byHold.push({ k: k, f: f, h: h });
+      });
+      byName.sort(function (a, b) { return a.pos - b.pos || a.f.title.length - b.f.title.length; });
+      byHold.sort(function (a, b) { return b.h.weight - a.h.weight; });
+      items = byName.slice(0, 20).concat(byHold.slice(0, 30));
+      var html = '';
+      if (!items.length) html = '<li class="empty">찾는 포트폴리오가 없습니다</li>';
+      byName.slice(0, 20).forEach(function (it, i) {
+        html += '<li role="option" data-i="' + i + '"><span>' + esc(it.f.title) + '</span><span class="sub">' + group(it.f) + '</span></li>';
+      });
+      if (byHold.length) {
+        html += '<li class="head" aria-hidden="true">\u2018' + esc(byHold[0].h.name) + '\u2019 종목을 든 곳 (비중 큰 순)</li>';
+        byHold.slice(0, 30).forEach(function (it, j) {
+          html += '<li role="option" data-i="' + (Math.min(byName.length, 20) + j) + '"><span>' + esc(it.f.title) + '</span><span class="sub">' +
+            esc(it.h.name) + ' ' + (Math.round(it.h.weight * 10) / 10) + '% · ' + group(it.f) + '</span></li>';
+        });
+      }
+      ul.innerHTML = html; ul.style.display = 'block'; inp.setAttribute('aria-expanded', 'true'); cur = -1;
+    }
+    inp.addEventListener('input', function () { render(inp.value); });
+    inp.addEventListener('focus', function () { if (inp.value) render(inp.value); });
+    inp.addEventListener('keydown', function (e) {
+      var opts = ul.querySelectorAll('li[role=option]');
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); if (!opts.length) return;
+        cur = (cur + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length;
+        opts.forEach(function (o, i) { o.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
+        opts[cur].scrollIntoView({ block: 'nearest' });
+      } else if (e.key === 'Enter') {
+        e.preventDefault(); if (opts.length) pick(+opts[Math.max(cur, 0)].getAttribute('data-i'));
+      } else if (e.key === 'Escape') close();
+    });
+    ul.addEventListener('mousedown', function (e) {
+      var li = e.target.closest('li[role=option]'); if (!li) return;
+      e.preventDefault(); pick(+li.getAttribute('data-i'));
+    });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.fsearch')) close(); });
+  })();
 
   function parseHoldings(text) {
     var out = [];
