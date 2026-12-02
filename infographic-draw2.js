@@ -526,8 +526,13 @@
       txt(X, m(sg.v), x0 - 10, ys[i] + 31 * kk, 900, Math.round(26 * kk), BL, 'right', mw);
     });
   }
+  function LMODE() { return window.__lossMode || 'B'; }   // 적자 모양: 'B' 나안(영업비용 막대 안에 못 채운 부분을 빗금) — 기본 / 'A' 가안(모자란 돈 막대)
   function sankeyLoss(X, o) {
-    var m = o.money, rev = o.rev, cogs = Math.max(0, o.cogs || 0), gross = rev - cogs, op = o.op, L0 = -op, opex = gross - op, ni = o.ni;
+    if (LMODE() && (o.cogs || 0) > o.rev) {                         // 매출원가가 매출보다 크면: 원가+영업비용을 한 기둥(총비용)으로 — 매출이 위를 채우고 나머지가 영업손실
+      var sga0 = o.rev - o.cogs - o.op, it0 = (o.items || []).filter(function (x) { return x.v > 0; });
+      o = Object.assign({}, o, { cogs: 0, __total: 1, items: [{ n: '매출원가', v: o.cogs }].concat(it0.length ? it0 : [{ n: '판매·관리비', v: sga0 }]) });
+    }
+    var m = o.money, rev = o.rev, cogs = Math.max(0, o.cogs || 0), gross = rev - cogs, op = o.op, L0 = -op, opex = gross - op, ni = o.ni, OPXN = o.__total ? '총비용' : '영업비용';
     var segs = (o.segs || []).filter(function (x) { return x.v > rev * 0.002; }), items = (o.items || []).filter(function (x) { return x.v > opex * 0.004; });
     var hasSeg = segs.length >= 2, hasG = cogs > rev * 0.005 && gross > 0, hasItems = items.length >= 2, DK = '#8E2430', DKS = 'rgba(142,36,48,0.30)';
     var lx = L, ly = TOP + 2;
@@ -542,12 +547,14 @@
     // 위 이름표(총 매출 · 영업손실 · 영업비용)가 옆끼리 겹칠 만큼 기둥이 가까우면, 겹치는 수만큼 맨 위 자리를 더 비운다
     var HHl = 13 + 56 * FS + (window.__flowMargin ? 26 * FS : 0), lwl = function (nm, v) { return Math.max(tw(nm, 800, Math.round(22 * FS)), tw(v, 900, Math.round(30 * FS)), window.__flowMargin ? tw('이익률 -00%', 700, Math.round(17 * FS)) : 0) / 2 + 6; };
     var wRl = lwl('총 매출', m(rev)), wLl = lwl('영업손실', m(op)), wEl = lwl('영업비용', m(opex)), lev = 1 + (x2 - x1 < wRl + wLl ? 1 : 0) + (x3 - x2 < wLl + wEl ? 1 : 0);
-    var LDOWN = (window.__flowDir || 'down') === 'down';
+    var LB = LMODE() === 'B';                                        // 나안: 모자란 돈 막대 없이 영업비용 막대 안에 '못 채운 부분'을 빗금으로
+    var LDOWN = LB || (window.__flowDir || 'down') === 'down';
     function place(s) {
       var g = { s: s, hR: rev * s, hG: Math.max(0, gross) * s, hC: cogs * s, hL: L0 * s, hE: opex * s };
       if (LDOWN) {                                                                             // 내려가는 배치: 총 매출 맨 위 → 매출총이익·영업비용 한 칸씩 아래, 영업손실은 매출총이익 밑에서 영업비용 아래쪽을 채운다
         g.yR = Math.max(top + 40, TOP + 30 + HHl * (hasG && x2 - x1 < wRl + lwl('매출총이익', m(gross)) ? 2 : 1)); g.yG = g.yR + (hasG ? 30 : 0); g.yE = g.yG + 40;   // 이름표가 옆으로 겹치면 한 줄 더 비운다
-        g.yL = g.yG + g.hG + HHl + 10; g.yC = g.yL + g.hL + 50;
+        g.yL = hasG && LMODE() === 'A' ? g.yG + g.hG + 14 : g.yG + g.hG + HHl + 10;   // 가안(상장사): 영업손실 막대를 매출총이익 바로 밑에 붙여 둘이 함께 영업비용으로
+        g.yC = LB ? g.yG + g.hG + 50 : g.yL + g.hL + 50;
       } else {
         g.yL = Math.max(top + 40, TOP + 30 + HHl * lev);                                          // 영업손실(모자란 돈) — 맨 위
         g.yG = g.yL + g.hL + 50; g.yR = g.yG; g.yC = g.yG + g.hG + 50; g.yE = g.yL;
@@ -572,7 +579,7 @@
     var gx = hasG ? x2 : x1;
     if (LDOWN) {
       if (g.hG > 0) rib(X, gx + nw, g.yG, g.yG + g.hG, x3, g.yE, g.yE + g.hG, hasG ? GNS : BLS);          // 매출총이익(원가 없으면 매출) → 영업비용 위쪽
-      rib(X, x2 + nw, g.yL, g.yL + g.hL, x3, g.yE + g.hG, g.yE + g.hE, DKS);                               // 영업손실 → 영업비용 아래쪽
+      if (!LB) rib(X, x2 + nw, g.yL, g.yL + g.hL, x3, g.yE + g.hG, g.yE + g.hE, DKS);                    // 영업손실 → 영업비용 아래쪽
     } else {
       rib(X, x2 + nw, g.yL, g.yL + g.hL, x3, g.yE, g.yE + g.hL, DKS);                         // 영업손실 → 영업비용 위쪽
       if (g.hG > 0) rib(X, gx + nw, g.yG, g.yG + g.hG, x3, g.yE + g.hL, g.yE + g.hE, hasG ? GNS : BLS);   // 매출총이익(원가 없으면 매출) → 영업비용 아래쪽
@@ -583,8 +590,15 @@
     bar(X, x1, g.yR, nw, g.hR, BL, rev);
     if (hasSeg) elimDraw(X, EL, x1, nw, m, FS);
     if (hasG) { bar(X, x2, g.yG, nw, Math.max(2, g.hG), GN, gross); bar(X, x2, g.yC, nw, Math.max(2, g.hC), RD, cogs); }
-    bar(X, x2, g.yL, nw, Math.max(2, g.hL), DK, -op);
+    if (!LB) bar(X, x2, g.yL, nw, Math.max(2, g.hL), DK, -op);
     bar(X, x3, g.yE, nw, Math.max(2, g.hE), RD, opex);
+    if (LB && !o.__dry && g.hL > 0) {                                             // 영업비용 중 매출로 못 채운 부분 = 영업손실 (빗금)
+      var hh0 = Math.max(8, g.hL), hy0 = Math.min(g.yE + g.hG, g.yE + Math.max(2, g.hE) - hh0);   // 얇아도 보이게 최소 8px
+      X.save(); X.beginPath(); X.rect(x3, hy0, nw, hh0); X.clip(); X.fillStyle = darkBar(DK); X.fillRect(x3, hy0, nw, hh0);
+      X.strokeStyle = 'rgba(255,255,255,0.55)'; X.lineWidth = 3;
+      for (var hy = hy0 - nw; hy < hy0 + hh0 + nw; hy += 11) { X.beginPath(); X.moveTo(x3, hy + nw); X.lineTo(x3 + nw, hy); X.stroke(); }
+      X.restore();
+    }
     g.right.forEach(function (r) { bar(X, x4, r.y, nw, Math.max(2, r.h), RD, r.v); });
     X.textBaseline = 'alphabetic';
     if (hasSeg) segLabels(X, segs, x0, top, bot, m, FS);
@@ -603,8 +617,27 @@
       lboxes.push([pk[0] - w, pk[0] + w, pk[1] - hh, pk[1]]);
     }
     above(x1 + nw / 2, g.yR, '총 매출', m(rev), BL);
-    above(x2 + nw / 2, g.yL, '영업손실', m(op), DK, MG ? '이익률 ' + pc(op) : '', function (ln, d0) {   // 영업손실 막대 왼쪽·아래 자리도 본다 (막대 위는 리본이 지나가는 일이 많다)
+    if (LB) {                                                               // 나안: 빗금 옆에 영업손실 → 그 밑에 순손실
+      var lnB = [['영업손실', 800, Math.round(22 * FS), DK, -36 * FS], [m(op), 900, Math.round(30 * FS), DK, 0]];
+      if (ni != null) lnB.push([(ni >= 0 ? '순이익 ' : '순손실 ') + m(ni), 800, Math.round(20 * FS), ni >= 0 ? GN : DK, 36 * FS]);
+      var cB = [], yH = g.yE + g.hG, hL1 = Math.max(8, g.hL), sideL = function (k) { return [x3 - 12, yH + hL1 * k + 18 * FS, 'right']; }, sideR = function (k) { return [x3 + nw + 12, yH + hL1 * k + 18 * FS, 'left']; };
+      var ks = [0.5, 0.35, 0.65, 0.2, 0.8, 0, 1];
+      if (!hasItems) ks.forEach(function (k) { cB.push(sideR(k)); });   // 오른쪽(세부 항목 자리)이 비었으면 빗금 오른쪽 먼저 — 왼쪽 매출원가 이름표와 헷갈리지 않게
+      ks.forEach(function (k) { cB.push(sideL(k)); });
+      if (hasItems) ks.forEach(function (k) { cB.push(sideR(k)); });
+      [0, 30, 60, 90].forEach(function (dy) { cB.push([x3 + nw / 2, yH + hL1 + 50 * FS + dy, 'center']); cB.push([x3 - 12, yH + hL1 + 50 * FS + dy, 'right']); cB.push([x3 + nw + 12, yH + hL1 + 40 * FS + dy, 'left']); });
+      group(X, lnB, cB);
+    } else if (LMODE() === 'A') {                                  // 가안: 영업손실 막대 옆에 영업손실 → 그 밑에 순손실 (한 덩어리)
+      var lnA = [['영업손실', 800, Math.round(22 * FS), DK, -36 * FS], [m(op), 900, Math.round(30 * FS), DK, 0], ['매출로 못 채운 비용', 700, Math.round(17 * FS), SOFT, 26 * FS]];
+      if (ni != null) lnA.push([(ni >= 0 ? '순이익 ' : '순손실 ') + m(ni), 800, Math.round(22 * FS), ni >= 0 ? GN : DK, 66 * FS]);
+      var cA = [], hLA = Math.max(2, g.hL);
+      [0.3, 0.15, 0.5, 0, 0.7].forEach(function (k) { cA.push([x2 - 10, g.yL + hLA * k + 36 * FS, 'right']); cA.push([x2 + nw + 10, g.yL + hLA * k + 36 * FS, 'left']); });
+      [0, 30, 60].forEach(function (dy) { cA.push([x2 + nw / 2, g.yL + hLA + 50 * FS + dy, 'center']); cA.push([x2 - 10, g.yL + hLA + 50 * FS + dy, 'right']); });
+      group(X, lnA, cA);
+    } else
+    above(x2 + nw / 2, g.yL, '영업손실', m(op), DK, (LMODE() ? '매출로 못 채운 비용' : '') + (MG ? (LMODE() ? ' · ' : '') + '이익률 ' + pc(op) : ''), function (ln, d0) {   // 영업손실 막대 왼쪽·아래 자리도 본다 (막대 위는 리본이 지나가는 일이 많다)
       var out = [], hL = Math.max(2, g.hL), top0 = 13 + 36 * FS + d0 + 22 * FS;
+      if (LMODE() === 'A') [0.5, 0.3, 0.7].forEach(function (k) { out.unshift([x2 + nw + 10, g.yL + hL * k + top0 / 2 - 8, 'left']); });   // 가안: 막대 오른쪽(영업비용 쪽) 먼저
       [0.5, 0.3, 0.7, 0.15, 0.85].forEach(function (k) { out.push([x2 - 10, g.yL + hL * k + top0 / 2 - 8, 'right']); });
       [0, 20, 40].forEach(function (dy) { out.push([x2 + nw / 2, g.yL + hL + top0 + 10 + dy, 'center']); });
       [0, 16, 32, 52, 76].forEach(function (dy) { out.push([x2 + nw + 10, g.yL + hL + top0 / 2 + dy, 'left']); out.push([x2 - 10, g.yL + hL + top0 / 2 + dy, 'right']); });   // 막대 오른쪽·왼쪽 아래
@@ -625,7 +658,7 @@
       if (!gl) cyl = Math.max(cyl, g.yG + Math.min(g.hG, 120) / 2 + 4 + (MG ? 56 : 32) * FS + 10 + 24 * FS);   // 매출총이익 이름표 밑으로
       GID++; txt(X, '매출원가', x2 + nw + 12, cyl, 700, Math.round(19 * FS), RD, 'left'); txt(X, m(cogs), x2 + nw + 12, cyl + 28 * FS, 900, Math.round(26 * FS), RD, 'left');
     }
-    above(x3 + nw / 2, g.yE, '영업비용', m(opex), RD, '', null, 1);
+    above(x3 + nw / 2, g.yE, OPXN, m(opex), RD, '', null, 1);
     var rx = x4 + nw + 10, mw = R - rx, lastR = -1e9;
     // 오른쪽 이름표 — 위에서부터 쌓고, 바닥(데드존)을 넘으면 아래에서부터 다시 밀어 올린다
     var ys = g.right.map(function (r) { var y0 = Math.max(r.y + r.h / 2 - 27 * FS, lastR + 4); lastR = y0 + 54 * FS; return y0; });
@@ -637,8 +670,9 @@
     // 순이익(손실) 글 — 오른쪽 막대들 아래에 자리가 있으면 거기, 없으면 막대 왼쪽에
     var rb = Math.max.apply(null, g.right.map(function (r) { return r.y + Math.max(2, r.h); }).concat([lastR, g.low])), nx = R, ny = rb + 34 * FS;
     if (ny > BOT + 12) { nx = x4 - 12; ny = Math.max(g.low + 20, bot - 40); ny = Math.min(bot - 4, ny); }
-    if (ni != null) {                                                    // 리본·다른 글자를 피해 자리 고르기
+    if (ni != null && !LMODE()) {                                             // 리본·다른 글자를 피해 자리 고르기
       var lnN = [[m(ni), 900, Math.round(30 * FS), ni >= 0 ? GN : DK, 0], [ni >= 0 ? '순이익' : '순손실', 800, Math.round(22 * FS), ni >= 0 ? GN : DK, -36 * FS]].concat(MG ? [['이익률 ' + pc(ni), 700, Math.round(17 * FS), SOFT, 26 * FS]] : []), cN = [];   // 영업이익과 같은 크기
+      if (LMODE() === 'A') { var hL0 = Math.max(2, g.hL); [0, 16, 32].forEach(function (dy) { cN.push([x2 + nw / 2, g.yL + hL0 + 60 * FS + dy, 'center']); cN.push([x2 - 10, g.yL + hL0 + 56 * FS + dy, 'right']); cN.push([x2 + nw + 10, g.yL + hL0 + 56 * FS + dy, 'left']); }); }   // 가안: 순손실은 영업손실 막대 바로 밑
       [0, 16, 32, -16, -32, 48].forEach(function (dy) { cN.push([nx, ny + dy, 'right']); });
       [0, 20, 40].forEach(function (dy) { cN.push([R, BOT + 4 - dy, 'right']); cN.push([x4 - 12, Math.min(bot - 4, Math.max(g.low + 20, bot - 40)) - dy, 'right']); cN.push([x3 + nw / 2, g.yE + Math.max(2, g.hE) + 40 * FS + dy, 'center']); });
       group(X, lnN, cN);
@@ -760,13 +794,18 @@
     if (g.hO > 0) pools.push({ x: x3 + nw, y: g.yO, h: g.hO });
     g.right.forEach(function (r) { if (r.from === 'op') outs.push({ y: r.y, h: r.h, c: RDS }); });
     var supply = pools.reduce(function (a, p) { return a + p.h; }, 0), demand = outs.reduce(function (a, o) { return a + o.h; }, 0);
-    var kD = demand > 0 && supply > 0 ? supply / demand : 1;            // 반올림·적자로 어긋나면 나가는 쪽을 비율로 맞춘다
+    var NL = LMODE() && ni < 0 && demand > supply + 1 ? demand - supply : 0;   // 영업이익은 냈는데 순손실: 영업이익으로 못 채운 나가는 몫 = 순손실
+    if (NL && LMODE() === 'A') {                                // 가안: 순손실 막대를 따로 세워 모자란 몫을 채운다
+      var lastO = outs[outs.length - 1], yNL = lastO.y + lastO.h - NL;
+      pools.push({ x: xm + nw, y: yNL, h: NL, nl: 1 }); supply += NL;
+    }
+    var kD = NL ? 1 : (demand > 0 && supply > 0 ? supply / demand : 1);   // 반올림·적자로 어긋나면 나가는 쪽을 비율로 맞춘다
     var pi = 0, pu = 0;
     outs.forEach(function (o) {
       var need = o.h * kD, yo = o.y, oh = o.h;
       while (need > 0.2 && pi < pools.length) {
         var p = pools[pi], h = Math.min(need, p.h - pu);
-        if (h > 0.2) rib(X, p.x, p.y + pu, p.y + pu + h, x4, yo, yo + h / kD, o.c);
+        if (h > 0.2) rib(X, p.x, p.y + pu, p.y + pu + h, x4, yo, yo + h / kD, p.nl ? 'rgba(142,36,48,0.30)' : o.c);
         need -= h; pu += h; yo += h / kD;
         if (p.h - pu < 0.2) { pi++; pu = 0; }
       }
@@ -785,6 +824,16 @@
     if (exIn) bar(X, xm, g.yX, nw, Math.max(2, g.hEx), GN, exIn);
     if (g.hN > 0) bar(X, x4, g.yN, nw, g.hN, GN, ni);
     g.right.forEach(function (r) { bar(X, x4, r.y, nw, Math.max(2, r.h), RD, r.v); });
+    if (NL) {
+      var lo = outs[outs.length - 1], NLh = Math.max(8, NL), hy0 = lo.y + Math.max(2, lo.h) - NLh;
+      if (LMODE() === 'B' && !o.__dry) {                          // 나안: 나가는 막대 중 영업이익으로 못 채운 부분 = 순손실 (빗금)
+        X.save(); X.beginPath(); X.rect(x4, hy0, nw, NLh); X.clip(); X.fillStyle = darkBar('#8E2430'); X.fillRect(x4, hy0, nw, NLh);
+        X.strokeStyle = 'rgba(255,255,255,0.55)'; X.lineWidth = 3;
+        for (var hy = hy0 - nw; hy < hy0 + NLh + nw; hy += 11) { X.beginPath(); X.moveTo(x4, hy + nw); X.lineTo(x4 + nw, hy); X.stroke(); }
+        X.restore();
+      }
+      if (LMODE() === 'A') bar(X, xm, hy0, nw, Math.max(2, NL), '#8E2430', -ni);
+    }
     // ---- 이름표
     X.textBaseline = 'alphabetic';
     var pc = function (v) { var p = v / rev * 100; return (Math.abs(p) < 1 && p !== 0 ? p.toFixed(1) : Math.round(p)) + '%'; };
@@ -833,11 +882,18 @@
       group(X, lnC, cC);
     }
     var rx = x4 + nw + 10, mw = R - rx, lastR = -1e9;
-    var rl = [{ n: ni >= 0 ? '순이익' : '순손실', v: m(ni), sub: mg('이익률', ni), y: g.yN + Math.min(g.hN, 120) / 2, c: ni >= 0 ? GN : RD, big: 1 }].concat(g.right.map(function (r) { return { n: r.n, v: m(r.v), y: r.y + r.h / 2, c: RD }; }));
+    var rl = (NL ? [] : [{ n: ni >= 0 ? '순이익' : '순손실', v: m(ni), sub: mg('이익률', ni), y: g.yN + Math.min(g.hN, 120) / 2, c: ni >= 0 ? GN : RD, big: 1 }]).concat(g.right.map(function (r) { return { n: r.n, v: m(r.v), y: r.y + r.h / 2, c: RD }; }));
     // 위에서부터 쌓고, 바닥(데드존)을 넘으면 아래에서부터 밀어 올린다
     var rh = function (t) { return (t.big ? (t.sub ? 88 : 62) : (t.sub ? 80 : 54)) * FS; };   // 순이익 줄은 영업이익 크기라 더 높다
     var ry = rl.map(function (t) { var h = rh(t), y0 = Math.max(t.y - h / 2, lastR + 4); lastR = y0 + h; return y0; });
     for (var k2 = rl.length - 1, lim2 = BOT + 6; k2 >= 0; k2--) { var hh2 = rh(rl[k2]); if (ry[k2] + hh2 > lim2) ry[k2] = lim2 - hh2; lim2 = ry[k2] - 4; }
+    if (NL) {                                                             // 순손실 이름표 — 빗금(나안)·순손실 막대(가안) 왼쪽에
+      GID++;
+      var lnNL = [['순손실', 800, Math.round(22 * FS), '#8E2430', -36 * FS], [m(ni), 900, Math.round(30 * FS), '#8E2430', 0]], cNL = [], xa = LMODE() === 'A' ? xm : x4, yc = outs[outs.length - 1].y + outs[outs.length - 1].h - NL / 2;
+      [0, 20, -20, 40, 60, 90].forEach(function (dy) { cNL.push([xa - 12, yc + 14 * FS + dy, 'right']); });
+      [0, 30, 60].forEach(function (dy) { cNL.push([xa + nw / 2, yc + NL / 2 + 60 * FS + dy, 'center']); });
+      group(X, lnNL, cNL);
+    }
     rl.forEach(function (t, k) {
       GID++;
       var y0 = ry[k];
