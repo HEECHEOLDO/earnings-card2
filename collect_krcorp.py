@@ -100,11 +100,23 @@ def one(code, cm, names, today):
     corp = cm[code]["corp_code"]
     rows, rep = None, None                         # 3분기 보고서는 '-' 만 적는 회사가 많다 → 그 전 보고서 (나왔을 수 있는 최근 3개까지만)
     newest = H.newest_possible(today)
+    first = None                                   # 가장 새 보고서 (표를 '기재하지 않음'으로 비운 것)
     for y, rc, nm_, asof_ in [c for c in H.candidates(today) if c[3] <= newest][:3]:
         rr = H.rows_of(C.api_get("otrCprInvstmntSttus.json", {"corp_code": corp, "bsns_year": y, "reprt_code": rc}))
         if rr and has_rows(rr):
             rows, rep = rr, (y, rc, nm_, asof_)
             break
+        if rr and first is None and rr[0].get("rcept_no"):
+            first = (rr[0]["rcept_no"], (y, rc, nm_, asof_))
+    if first and rows:
+        # 3분기보고서 '타법인출자 현황'은 '분기보고서에 기재하지 않습니다'가 많다 → 같은 보고서 재무제표 주석의
+        # '기타포괄손익-공정가치측정금융자산 · 당기손익-공정가치측정금융자산 내역'(회사명 · 당분기말 장부가액)으로 더 새 값
+        try:
+            nr = note_rows(first[0])
+        except Exception:                          # noqa: BLE001
+            nr = []
+        if len(nr) >= 3:
+            rows, rep = nr, first[1]
     if not rows:
         return None, "타법인 출자 현황 없음"
     y, rc, rname, asof = rep
@@ -134,9 +146,9 @@ def one(code, cm, names, today):
         if not tcode:
             fx = foreign(nm, r.get("invstmnt_purps") or "", H.n(r.get("trmend_blce_qota_rt")))   # 해외 주식·ETF (Apple · Berkshire · Vanguard S&P 500) — 장부가 = 기말 공정가치
             bv = H.n(r.get("trmend_blce_acntbk_amount"))
-            if fx and bv and bv > 0 and sh and sh > 0:
+            if fx and bv and bv > 0 and ((sh and sh > 0) or r.get("_fv")):
                 h = hold.setdefault("us:" + nm, {"code": None, "name": fx[0], "logo": fx[1], "raw": nm, "shares": 0, "pct": None, "value": 0})
-                h["shares"] += int(sh); h["value"] += bv
+                h["shares"] += int(sh or 0); h["value"] += bv
             elif bv and bv > 0 and not FUNDLIKE.search(nm.upper()) and not NOT_STOCK.search(nm) and not re.search(r"\(\s*nasdaq|nyse", nm, re.I):
                 # 비상장 회사 지분 (SK텔레콤 → Anthropic) — 장부가(공정가치). 조합·펀드·공제조합 출자는 주식이 아니라 뺀다
                 cn = clean_ul(nm)
@@ -148,6 +160,14 @@ def one(code, cm, names, today):
             continue
         if tcode == code:
             continue                               # 자기 회사 (자기주식을 적은 회사)
+        if r.get("_fv"):                           # 주석 표: 주식 수 없이 당분기말 장부가(공정가치 = 그날 시가)
+            if same_group(cm[code]["name"], names_back(tcode)):
+                continue
+            bv = H.n(r.get("trmend_blce_acntbk_amount"))
+            if bv and bv > 0:
+                h = hold.setdefault(tcode, {"code": tcode, "shares": 0, "pct": None, "value": 0, "fv": True})
+                h["value"] += bv
+            continue
         if not sh or sh <= 0:
             skipped.append(nm + " (기말 주식 수 없음)")
             continue
@@ -171,7 +191,7 @@ def one(code, cm, names, today):
         return None, "상장사 출자 없음"
     tot = 0
     for h in hold.values():
-        if h.get("code"):
+        if h.get("code") and not h.get("fv"):
             h["value"] = h["shares"] * h["price"]  # 국내 상장: 기준일 종가 × 주식 수
         tot += h["value"]
     out = []
@@ -186,7 +206,7 @@ def one(code, cm, names, today):
             o["logo"] = h.get("logo")
         out.append(o)
     return {"title": cm[code]["name"], "entity": cm[code]["name"], "code": code, "kind": "krcorp",
-            "period": asof, "price_day": day, "report": "%s %s" % (y, rname),
+            "period": asof, "price_day": day, "report": "%s %s" % (y, rname), "from_note": bool(rows and rows[0].get("_fv")),
             "rcept_no": rows[0].get("rcept_no") or "", "count": len(out), "total_value": int(tot),
             "holdings": out, "skipped": skipped[:10]}, "새로"
 
@@ -231,6 +251,56 @@ ETF_ALIAS = {"ROUNDHILL MEMORY": ("메모리 ETF(DRAM)", "DRAM"), "ISHARES SEMIC
              "VANGUARD S&P 500": ("S&P500 ETF(VOO)", "VOO"), "VANGUARD S P 500": ("S&P500 ETF(VOO)", "VOO")}
 CTRL = re.compile(r"경영|사업|지배|종속|계열|관계")
 ETF_W = re.compile(r"\b(ETF|S&P|Vanguard|iShares|SPDR|Invesco|QQQ)\b", re.I)
+
+
+NOTE_CTX = re.compile(r"공정가치\s*측정\s*(금융자산|지분상품)|공정가치측정금융자산|매도가능금융자산|지분상품.{0,20}내역")
+NOTE_SKIP = re.compile(r"^(합계|소계|계|총계|상장|비상장|상장주식|비상장주식|시장성|비시장성|지분상품|채무상품|국내|해외|주식|출자금|기타|구분|회사명|종목|종목명|법인명|합 계|소 계)$")
+
+
+def note_rows(rcept_no):
+    """분기보고서 원문 주석에서 공정가치 금융자산 종목 표 → otrCprInvstmntSttus 와 같은 모양의 줄 (_fv 표시)
+    회사명 | (구분) | 당분기말 취득원가 | 당분기말 장부가액 | 전기말 … 처럼 '당기'가 먼저인 표만. 연결·별도 두 번 나오면 앞(연결)만."""
+    import probe_audit as P
+    doc = P.fetch_doc(rcept_no) or ""
+    out, seen = [], set()
+    for m in re.finditer(r"<TABLE[^>]*>(.*?)</TABLE>", doc, re.S | re.I):
+        ctx = re.sub(r"<[^>]+>", " ", doc[max(0, m.start() - 600):m.start()])
+        if not NOTE_CTX.search(ctx):
+            continue
+        rows = P.rows_of(m.group(1))
+        if len(rows) < 3:
+            continue
+        unit = 1000 if re.search(r"단위\s*[:：]?\s*천\s*원", ctx[-200:]) else 1e6 if re.search(r"단위\s*[:：]?\s*백만\s*원", ctx[-200:]) else 1 if re.search(r"단위\s*[:：]?\s*원", ctx[-200:]) else None
+        if not unit:
+            continue
+        head = " ".join(" ".join(r) for r in rows[:3])
+        if not re.search(r"당\s*(분|반)?기\s*말?|당기", head) or not re.search(r"장부|공정가치|평가", head):
+            continue
+        hr = [r for r in rows[:3] if any(re.search(r"취득|장부|공정가치", c) for c in r)]
+        idx = 0
+        if hr:
+            labs = [c for c in hr[-1] if re.search(r"취득|장부|공정가치|평가|원가", c)]
+            idx = next((i for i, c in enumerate(labs) if re.search(r"장부|공정가치", c)), 0)
+        got = []
+        for r in rows:
+            cells = [c.strip() for c in r]
+            nums = [P.num(c) for c in cells]
+            txt = [c for c, v in zip(cells, nums) if v is None and c and c != "-"]
+            vals = [v for v in nums if v is not None]
+            if not txt or not vals:
+                continue
+            name = txt[1] if len(txt) > 1 and NOTE_SKIP.match(re.sub(r"\s+", "", txt[0])) else txt[0]
+            if NOTE_SKIP.match(re.sub(r"\s+", "", name)) or re.search(r"합계|소계|채무상품|수익증권|펀드|채권|조합|기금", name):
+                continue
+            if idx >= len(vals):
+                continue
+            got.append({"inv_prm": name, "invstmnt_purps": "투자", "trmend_blce_qy": "-", "trmend_blce_qota_rt": "-",
+                        "trmend_blce_acntbk_amount": str(int(vals[idx] * unit)), "rcept_no": rcept_no, "_fv": True})
+        new = [g for g in got if g["inv_prm"] not in seen]
+        if len(new) >= 2:
+            out += new
+            seen.update(g["inv_prm"] for g in new)
+    return out
 
 
 def has_rows(rows):
