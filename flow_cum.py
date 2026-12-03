@@ -471,6 +471,7 @@ def main():
     if "--us" in os.sys.argv:
         return us_cum()
     if "--segs-doc" in os.sys.argv:
+        C.API_KEY = C.get_key()
         return cum_segs_doc()
     if "--segs" in os.sys.argv:
         C.API_KEY = C.get_key()
