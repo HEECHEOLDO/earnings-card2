@@ -8,8 +8,47 @@
  "basis": "별도 · 9월 결산",
  "source": "audit",
  "fy_end": 9,
- "updated": "2026-10-23",
+ "updated": "2026-12-04",
  "annual": [
+  {
+   "p": 2015,
+   "rev": 238.8,
+   "op": -9.9,
+   "ni": -12.8,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2016,
+   "rev": 195.5,
+   "op": -3.7,
+   "ni": -8.9,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2017,
+   "rev": 238.8,
+   "op": 8.6,
+   "ni": -26.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
   {
    "p": 2020,
    "rev": 469.1,
@@ -91,6 +130,9 @@
  ],
  "quarterly": [],
  "reports": {
+  "2015": "20160105000477",
+  "2016": "20161229000234",
+  "2017": "20171229000616",
   "2020": "전기:20220111000422",
   "2021": "20220111000422",
   "2022": "20221226000423",
