@@ -955,9 +955,19 @@
     if (!rec) {
       rec = _logos[t] = { img: new Image(), ok: false };
       rec.img.onload = function () { rec.ok = true; drawPreview(); };
+      rec.img.onerror = function () { rec.fail = true; drawPreview(); };
       rec.img.src = t.indexOf('/') >= 0 ? './logo/' + t + '.png' : './logo/us/' + t + '.png';   // 'kr/005930' = 국내
     }
     return rec.ok ? rec.img : null;
+  }
+  // 로고 그림이 없는 회사 — 이름 첫 글자 동그라미 (불러오는 중일 때는 그리지 않는다)
+  function noLogo(t) { if (!t) return true; var rec = _logos[t]; return !!(rec && rec.fail); }
+  function drawInitial(ctx, name, x, y, d, bg, fg) {
+    var ch = (String(name || '').replace(/^[^가-힣A-Za-z0-9]+/, '')[0] || '?').toUpperCase();
+    ctx.save(); ctx.beginPath(); ctx.arc(x, y, d / 2, 0, 7); ctx.fillStyle = bg || '#FFFFFF'; ctx.fill();
+    ctx.fillStyle = fg || '#3A3E46'; ctx.font = font(900, Math.round(d * 0.5)); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.fillText(ch, x, y + d * 0.03); ctx.restore();
   }
   /* 제목 왼쪽 기업 로고 — us.html 과 같은 비율
      d: 지름(글자 크기 대비) · gap: 로고와 글자 사이 · mid: 글자 중심 높이 */
@@ -1002,11 +1012,12 @@
       ang += sweep;
       if (r.etc) return;
       var im = logoImg(r.logo);
-      if (!im) return;
+      if (!im && !noLogo(r.logo)) return;
       var chord = 2 * rm * Math.sin(Math.min(sweep, Math.PI) / 2) - TOKENS.card.donut.sepWidth;
       var d = Math.min(ring * L.ringFrac, chord * L.chordFrac);
       if (d < L.minSize) return;
       var x = cx + Math.cos(mid) * rm, y = cy + Math.sin(mid) * rm;
+      if (!im) { drawInitial(ctx, r.name, x, y, d, 'rgba(255,255,255,0.92)', '#3A3E46'); return; }
       ctx.save();
       if (L.border > 0) {
         ctx.beginPath(); ctx.arc(x, y, d/2 + L.border, 0, Math.PI*2);
@@ -1040,15 +1051,16 @@
       ctx.beginPath(); var rr = Math.min(12, bw / 4);
       ctx.moveTo(x, base); ctx.lineTo(x, y + rr); ctx.arcTo(x, y, x + rr, y, rr); ctx.lineTo(x + bw - rr, y); ctx.arcTo(x + bw, y, x + bw, y + rr, rr); ctx.lineTo(x + bw, base); ctx.closePath(); ctx.fill();
       // 로고 — 막대 안 위쪽 (낮은 막대면 막대 위)
-      var im = state.logos ? logoImg(r.logo) : null, d = Math.min(bw * 0.62, 84);
+      var im = state.logos ? logoImg(r.logo) : null, d = Math.min(bw * 0.62, 84), ini = state.logos && !im && noLogo(r.logo);
       var ly = h >= d + 26 ? y + 14 + d / 2 : null;
       // 위 라벨
       var cxm = x + bw / 2, ty = y - 14;
       var val = '';   // 금액은 적지 않는다 — 비중(%)만   // 비중 × 전체 금액 — 같은 이름(옵션 등)이 겹쳐도 비중과 금액이 어긋나지 않는다
-      if (im && ly == null) { ly = y - 14 - d / 2; ty = y - 28 - d; }
+      if ((im || ini) && ly == null) { ly = y - 14 - d / 2; ty = y - 28 - d; }
       ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
       if (val) { ctx.fillStyle = T.footer; fitText(ctx, val, 700, 24, 15, bw + gap * 0.8); ctx.fillText(val, cxm, ty); ty -= 32; }
       ctx.fillStyle = T.ink; fitText(ctx, r.pct.toFixed(1) + '%', 900, 38, 20, bw + gap * 0.8); ctx.fillText(r.pct.toFixed(1) + '%', cxm, ty);
+      if (ini) drawInitial(ctx, r.name, cxm, ly, d, 'rgba(255,255,255,0.92)', '#3A3E46');
       if (im) {
         var lowC = logoBlends(ctx, im, cxm, ly, d);   // 로고 가장자리가 뒤(배경·막대)와 같은 색이면 안 보여 잘린 것처럼 보인다 (루시드: 검은 원 로고 · 검은 배경)
         ctx.save(); ctx.beginPath(); ctx.arc(cxm, ly, d / 2, 0, 7); ctx.clip(); ctx.drawImage(im, cxm - d / 2, ly - d / 2, d, d); ctx.restore();   // 흰 테두리 없이 로고만
@@ -1085,6 +1097,7 @@
       var cy = y0 + rh * i + rh / 2, x = x0;
       ctx.beginPath(); ctx.arc(x + 12, cy, 12, 0, 7); fillSlice(ctx, colors[i], r.etc); ctx.fill(); x += 40;
       var im = !r.etc && logoImg(r.logo);
+      if (!im && !r.etc && state.logos && noLogo(r.logo)) { drawInitial(ctx, r.name, x + lr, cy, lr * 2, '#E3E0D8', '#3A3E46'); x += lr * 2 + 16; }
       if (im) { var lowL = logoBlends(ctx, im, x + lr, cy, lr * 2); ctx.save(); ctx.beginPath(); ctx.arc(x + lr, cy, lr, 0, 7); ctx.clip(); ctx.drawImage(im, x, cy - lr, lr * 2, lr * 2); ctx.restore();
         if (lowL) { ctx.save(); ctx.beginPath(); ctx.arc(x + lr, cy, lr + 1, 0, 7); ctx.lineWidth = 2; ctx.strokeStyle = lowL; ctx.stroke(); ctx.restore(); }
         x += lr * 2 + 16; }
