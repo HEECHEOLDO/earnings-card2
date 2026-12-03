@@ -234,8 +234,11 @@ def cum_segs():
     import flow_xbrl as FX
     import xbrl_dims as XD
     cm = C.load_corp_map()
-    n = {"넣음": 0, "XBRL 없음": 0, "누적 부문 없음": 0, "이름·합 안 맞음": 0, "이미": 0}
+    import faulthandler, sys, time
+    n = {"넣음": 0, "XBRL 없음": 0, "누적 부문 없음": 0, "이름·합 안 맞음": 0, "이미": 0, "시간": 0}
     bad = []
+    t0 = time.time()
+    LIMIT = float(os.environ.get("FLOW_CUM_SEGS_MIN", "60")) * 60
     for p in sorted(glob.glob(os.path.join("data", "flow", "[0-9]*.json"))):
         try:
             d = json.load(open(p, encoding="utf-8"))
@@ -249,6 +252,14 @@ def cum_segs():
             continue
         if C._call_count >= BUDGET:
             break
+        if time.time() - t0 > LIMIT:
+            n["시간"] = 1
+            break
+        faulthandler.dump_traceback_later(240, exit=False)
+        t1 = time.time()
+        done = sum(n.values()) - n["이미"]
+        if done and done % 50 == 0:
+            print("  …", done, "곳", int(time.time() - t0), "초", n, flush=True)
         mon = int(c["end"][5:7]) - int(c["start"][5:7]) + 1
         rc = {6: "11012", 9: "11014"}.get(mon if mon > 0 else mon + 12)
         d["cum_segs_try"] = d["src"]
@@ -263,12 +274,16 @@ def cum_segs():
             files = XD.unzip(blob)
             inst = [k for k in files if k.endswith(".xbrl")]
             lab = [k for k in files if "lab-ko" in k]
+            if time.time() - t1 > 30:
+                print("  느림(받기)", d["code"], int(time.time() - t1), "초", len(blob), flush=True)
             v = FX.from_instance(files[inst[0]], files[lab[0]] if lab else "", us=False) if inst else None
             if v:
                 v = F.to_won(v, F.inst_ccy(files[inst[0]]), int(v["end"][:4]))
         except Exception as e:                     # noqa: BLE001
             v = None
             print("  !", d["code"], e)
+        if time.time() - t1 > 30:
+            print("  느림", d["code"], int(time.time() - t1), "초", flush=True)
         geo = d.get("seg_kind") == "지역"
         sc = (v or {}).get("cum_segs_geo" if geo else "cum_segs") or []
         if not sc:
@@ -289,7 +304,8 @@ def cum_segs():
         c["segs"] = sc
         n["넣음"] += 1
         json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
-    print("누적 부문 끝:", n, "· DART 호출", C._call_count)
+    faulthandler.cancel_dump_traceback_later()
+    print("누적 부문 끝:", n, "· DART 호출", C._call_count, "·", int(time.time() - t0), "초")
     for b in bad[:60]:
         print("  안 맞음", *b)
 

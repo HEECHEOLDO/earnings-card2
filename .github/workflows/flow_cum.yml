@@ -49,6 +49,7 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           FLOW_CUM_BUDGET: ${{ github.event.inputs.budget || '2500' }}
+          FLOW_CUM_SEGS_MIN: '50'
         run: python3 -u flow_cum.py --segs
       - name: 미국 누적 (SEC 사실표 · 실적 탭 분기 합과 맞춰 본 것만)
         env:
