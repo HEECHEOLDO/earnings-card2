@@ -295,7 +295,9 @@ def cum_segs():
         qn = set(nm for nm, _ in d["segs"])
         rq = sum(x for _, x in d["segs"]) / d["rev"]
         rcm = sum(x for _, x in sc) / c["rev"]
-        if set(nm for nm, _ in sc) != qn or abs(rcm - rq) > 0.03 or not (0.85 <= rcm <= 1.25):
+        qd = dict(d["segs"])
+        low = [nm for nm, x in sc if qd.get(nm, 0) > 0 and x < qd[nm] * 0.99]   # 누적이 한 분기보다 작으면 뺌
+        if low or set(nm for nm, _ in sc) != qn or abs(rcm - rq) > 0.03 or not (0.85 <= rcm <= 1.25):
             n["이름·합 안 맞음"] += 1
             bad.append((d["code"], d.get("name"), "분기 %s · 누적 %s · 합 비율 %.3f/%.3f" % (sorted(qn)[:3], sorted(set(nm for nm, _ in sc))[:3], rq, rcm)))
             json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
