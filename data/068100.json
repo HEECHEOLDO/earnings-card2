@@ -5,7 +5,7 @@
  "code": "068100",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-13",
+ "updated": "2026-12-04",
  "annual": [
   {
    "p": 2023,
@@ -119,5 +119,6 @@
    "ni": -1.7
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

@@ -5,7 +5,7 @@
  "code": "094850",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-13",
+ "updated": "2026-12-04",
  "annual": [
   {
    "p": 2016,
@@ -177,9 +177,10 @@
   {
    "y": 2025,
    "q": 3,
-   "rev": 199.3,
-   "op": 57.1,
-   "ni": 56.4
+   "rev": null,
+   "op": null,
+   "ni": null,
+   "restated": true
   },
   {
    "y": 2025,
@@ -210,5 +211,6 @@
    "ni": null
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

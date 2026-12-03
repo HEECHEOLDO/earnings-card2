@@ -5,7 +5,7 @@
  "code": "084180",
  "market": "기타",
  "sector": "",
- "updated": "2026-11-18",
+ "updated": "2026-12-04",
  "annual": [
   {
    "p": 2016,
@@ -163,23 +163,26 @@
   {
    "y": 2025,
    "q": 1,
-   "rev": 308.8,
-   "op": 28.8,
-   "ni": null
+   "rev": 231.4,
+   "op": 11.6,
+   "ni": null,
+   "restated": true
   },
   {
    "y": 2025,
    "q": 2,
-   "rev": 319.6,
-   "op": 31.2,
-   "ni": null
+   "rev": 236.1,
+   "op": 10.2,
+   "ni": 7.6,
+   "restated": true
   },
   {
    "y": 2025,
    "q": 3,
-   "rev": 301.4,
-   "op": 31.6,
-   "ni": null
+   "rev": 235.5,
+   "op": 22.1,
+   "ni": 28.5,
+   "restated": true
   },
   {
    "y": 2025,
@@ -210,5 +213,6 @@
    "ni": -6.7
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }
