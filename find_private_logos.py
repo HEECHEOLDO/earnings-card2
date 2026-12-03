@@ -141,7 +141,15 @@ def main():
     want = targets("--all" in sys.argv)
     ci = None
     rows = []
+    import time
+    t0, LIMIT = time.time(), float(os.environ.get("LOGO_MIN", "45")) * 60
+    tried = set(mp.get("_tried", []))           # 한 번 찾아보고 못 찾은 이름 — --retry 가 아니면 다시 안 본다 (시간 아끼기)
     for k, name in sorted(want.items()):
+        if time.time() - t0 > LIMIT:
+            print("시간 상한 — 다음 실행에서 이어서")
+            break
+        if k in tried and "--retry" not in sys.argv:
+            continue
         if k in NO_AUTO and k not in EN_TITLE and k not in DOMAIN:
             continue
         code = mp.get(k)
@@ -195,9 +203,12 @@ def main():
             except Exception:                      # noqa: BLE001
                 continue
         rows.append((code, name, got or "못 찾음", dst if got else None))
+        if not got:
+            tried.add(k)
         print("  %s %-20s %s" % (code, name[:20], got or "못 찾음"))
         if C.ABORT:
             break
+    mp["_tried"] = sorted(tried)
     json.dump(mp, open(MAP, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     cells = "".join(
         ('<figure><img src="%s"><figcaption>%s<br><b>%s</b><br>%s</figcaption></figure>' % (p, c, n, s)) if p else
