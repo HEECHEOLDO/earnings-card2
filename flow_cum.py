@@ -314,7 +314,7 @@ def cum_segs():
 
 
 # 원문 누적 매출 표 — 합은 맞아도 매출 구조가 아닌 표(거래처 표, 지역·부문이 섞인 표, 기타가 대부분인 표)는 싣지 않는다
-SEG_GEO = re.compile(r"^(대한민국|국내|국외|해외|내수|수출|한국|중국|미국|일본|유럽|아시아|미주|북미|남미|중남미|동남아|동남아시아|베트남|인도|인도네시아|중동|아프리카|오세아니아|러시아|독일|대만|홍콩|싱가포르|태국|멕시코|브라질|캐나다|호주|기타국가|기타지역|기타 국가|기타 지역)(매출|매출액|지역)?$")
+SEG_GEO = re.compile(r"^(대한민국|국내|국외|해외|내수|수출|한국|중국|미국|일본|유럽|아시아|미주|북미|남미|중남미|동남아|동남아시아|베트남|인도|인도네시아|중동|아프리카|오세아니아|러시아|독일|대만|홍콩|싱가포르|태국|멕시코|브라질|캐나다|호주|기타국가|기타지역|기타 국가|기타 지역)(매출|매출액|지역|판매)?$")
 SEG_CORP = re.compile(r"㈜|\(주\)|주식회사|\bInc\b|Co\.,? ?Ltd|Corp\b|유한회사")
 SEG_ETC = re.compile(r"^(기타|그외|기타매출|기타매출액|기타부문|기타사업부문|기타 부문|기타 제품|기타제품)$")
 def seg_clean(n):
@@ -328,7 +328,7 @@ def seg_why_bad(sc, total):
     typ = re.compile(r"^(제품|상품|용역|서비스|기타)(매출|매출액)?$")
     if any(n.endswith("부문") for n in names) and any(typ.match(n) and not n.startswith("기타") for n in names):
         return "부문·매출종류 섞임"
-    g = [bool(SEG_GEO.match(n)) for n in names]
+    g = [bool(SEG_GEO.match(n)) for n in names if not re.match(r"^(기타|그외)", n)]     # '기타'는 어느 쪽에도 붙는다
     if any(g) and not all(g):
         return "지역·부문 섞임"
     ss = sum(x for _, x in sc)
