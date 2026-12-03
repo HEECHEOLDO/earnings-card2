@@ -34,7 +34,7 @@
     if (neg && pos) { var mp = Math.max.apply(null, rows.map(function (r) { return r.v; })), mn = -Math.min.apply(null, rows.map(function (r) { return r.v; })); var f = mp / (mp + mn); var lw0 = Math.max(huge ? 140 : 90, nlw); zero = x0 + lw0 + (bw - lw0) * (1 - f) * 0.85; span = RP - zero; nspan = zero - x0 - lw0; mx = Math.max(mp, 1e-9); var mxn = Math.max(mn, 1e-9); }
     rows.forEach(function (r, i) {
       var y = top + i * rowH, cy = y + rowH / 2, big = rowH >= 66;
-      X.fillStyle = T.soft; X.font = font(800, 22); X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillText(i + 1, L + 26, cy);
+      X.fillStyle = T.soft; X.font = font(800, 22); X.textAlign = 'right'; X.textBaseline = 'middle'; if (!o.noRank) X.fillText(i + 1, L + 26, cy);   // 순위가 아닌 목록은 번호 없이
       logoAt(X, r.logo, L + 62, cy, huge ? 28 : big ? 24 : 21);
       X.textAlign = 'left'; X.fillStyle = T.ink; var nf = huge ? 34 : big ? 29 : 27; X.font = font(800, nf);
       while (nf > 16 && X.measureText(r.n).width > x0 - NX - 10) { nf -= 1; X.font = font(800, nf); }   // 이름은 자르지 않고 줄인다 · 회색 설명 줄은 없음
@@ -121,14 +121,16 @@
       r.parts.forEach(function (v, j) {
         var pw = w * v / 100; if (pw <= 0) return;
         X.fillStyle = o.keys[j][1]; X.fillRect(x, cy - bh / 2, pw, bh);
-        if (pw > 54) { X.fillStyle = o.keys[j][2]; X.font = font(800, 18); X.textAlign = 'center'; X.fillText(Math.round(v) + '%', x + pw / 2, cy + 1); }
+        if (pw > 54) { X.fillStyle = o.keys[j][2]; X.font = font(800, 18); X.textAlign = 'center'; X.fillText(Math.round(v) + (o.unit || '%'), x + pw / 2, cy + 1); }
         x += pw;
       });
     });
     X.textBaseline = 'alphabetic';
+    if (!o.no50) {
     // 50% 선
     X.strokeStyle = 'rgba(16,18,22,0.35)'; X.setLineDash([6, 6]); X.lineWidth = 2; X.beginPath(); X.moveTo(x0 + w / 2, top - 8); X.lineTo(x0 + w / 2, top + rows.length * rowH + 4); X.stroke(); X.setLineDash([]);
     X.fillStyle = T.soft; X.font = font(700, 18); X.textAlign = 'center'; X.fillText('50%', x0 + w / 2, top + rows.length * rowH + 28);
+    }
     foot(X, o.src);
   }
 

@@ -191,7 +191,7 @@
     if (/(ng|[lmnkp]|[^e]c)$/i.test(wd)) return w + '은';                            // ELECTRIC(일렉트릭), Amazon
     return w + '는';
   }
-  var EMOJI = {treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💱', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
+  var EMOJI = {treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💱', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔', intra: '📉', holdloss: '⏳', dca: '💸', pxearn: '🧭', per100: '🪙', debt: '🏦', divhist: '💵', missed: '🎯', totret: '🎁', corr: '🔗'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
   // 카드별 세부 설정 (인포그래픽 탭 '세부 설정') — 항목 수 · 순서. 기본값은 예전 그대로
   var CFG = {};
   function K(id, k, def) { var v = CFG[id] && CFG[id][k]; return v == null ? def : v; }
@@ -273,7 +273,17 @@
     ipo: function () { return '공모주 성적표 / 공모가보다 올랐을까'; },
     qtrend: function (o, r) { return first(r) + ' / 분기마다 얼마나 벌었나'; },
     qtop: function (o, r) { return (o === 'us' ? '미국' : MK(o) || '코스피') + ' 시총 TOP 10 / ' + r.o.qq + '분기 장사는 어땠나'; },
-    closing: function (o, r) { return r.o.day + ' ' + (o === 'KOSDAQ' ? '코스닥' : '코스피') + ' / 오늘 얼마나 움직였나'; }
+    closing: function (o, r) { return r.o.day + ' ' + (o === 'KOSDAQ' ? '코스닥' : '코스피') + ' / 오늘 얼마나 움직였나'; },
+    intra: function (o, r) { return IDXN[o || 'KOSPI'] + ', 해마다 크게 빠졌다 / 그래도 ' + r.o.n + '해 중 ' + r.o.up + '해는 올랐다'; },
+    holdloss: function (o, r) { return IDXN[o || 'KOSPI'] + ' 오래 들고 있으면 / 손해 볼 확률은 얼마나 줄까'; },
+    dca: function (o) { return '매달 10만 원 vs 한 번에 / ' + IDXN[o || 'KOSPI'] + ' 10년 뒤 얼마가 됐나'; },
+    pxearn: function (o, r) { return first(r) + ' 주가는 / 이익을 따라갔을까'; },
+    per100: function (o) { return (o === 'us' ? '미국' : MK(o) || '코스피') + ' 100원어치 팔면 / 손에 얼마 남나'; },
+    debt: function (o) { return (o === 'us' ? '미국' : MK(o) || '코스피') + ' 회사 재산 100 중 / 빚은 얼마일까'; },
+    divhist: function (o, r) { return first(r) + ' 배당 / 10년 동안 어떻게 바뀌었나'; },
+    missed: function (o) { return IDXN[o || 'KOSPI'] + ' 가장 좋은 주를 놓치면 / 10년 수익이 얼마나 줄까'; },
+    totret: function (o, r) { return first(r).split(',')[0] + ' 배당까지 받으면 / 10년 성적은'; },
+    corr: function () { return '같이 오르고 같이 내릴까 / 자산끼리 닮은 정도'; }
   };
   var D = {}, ONLY = window.__IG_ONLY || '';
   function loadAll() {
@@ -300,6 +310,26 @@
       var o = { kr: {}, us: {} }; ((r[0] || {}).companies || []).forEach(function (x) { o.kr[x.code] = 1; }); ((r[1] || {}).companies || []).forEach(function (x) { o.us[x.code] = 1; }); _qv = o; return o;
     }));
   }
+  function coOpts(usOk) {      // 회사 고르기 — 실적 탭 자료가 있는 회사 (시총 순, 국내 40 · 미국 20 먼저)
+    if (!_qv) QIDX();                     // 목록을 받아 두면 다음부터는 자료 있는 회사만 보인다
+    var st = D.st, us = D.us.stocks, okK = function (c) { return !_qv || _qv.kr[c]; }, okU = function (k) { return !_qv || _qv.us[k]; };
+    var kr = Object.keys(st).filter(function (c) { return st[c].c && okK(c); }).sort(function (a, b) { return st[b].c - st[a].c; }).map(function (c) { return ['kr:' + c, st[c].n]; });
+    if (!usOk) return kr;
+    var u = Object.keys(us).filter(function (k) { return us[k].c && okU(k); }).sort(function (a, b) { return us[b].c - us[a].c; }).map(function (k) { return ['us:' + k, ko(k, us[k].n), '', us[k].n]; });
+    return kr.slice(0, 40).concat(u.slice(0, 20), kr.slice(40), u.slice(20));
+  }
+  function coKey(key) { key = key || 'kr:005930'; var us = key.slice(0, 3) === 'us:', code = key.slice(3); return { us: us, code: code, nm: us ? ko(code, enShort((D.us.stocks[code] || {}).n || code)) : (D.st[code] || {}).n || code }; }
+  function coFin(k) { return JJ(k.us ? './data/us/' + k.code + '.json' : './data/' + k.code + '.json').catch(function () { return null; }).then(function (d) { if (!d) throw new Error('이 회사는 실적 자료가 없어요 (금융사 등)'); return d; }); }
+  function coPx(k) {           // 주간 종가 약 10년 + 최근 일별 종가 마지막 하나 (액면분할 반영)
+    return JJ('./data/chart/' + (k.us ? 'us' : 'kr') + '/' + k.code + '.json').then(function (j) {
+      if (!j || !j.w || j.w.length < 60) throw new Error('주가 기록이 짧아요');
+      var w = j.w.slice(), dl = (j.d || [])[j.d.length - 1]; if (dl && dl[0] > w[w.length - 1][0]) w.push(dl); return w;
+    });
+  }
+  function idxW(code) { return JJ('./data/chart/idx/' + code + '.json').then(function (j) { var w = (j.w || []).slice(), dl = (j.d || [])[(j.d || []).length - 1]; if (dl && dl[0] > w[w.length - 1][0]) w.push(dl); return w; }); }
+  function yEnd(w) { var o = {}; w.forEach(function (p) { o[Math.floor(p[0] / 1e4)] = p; }); return o; }    // 해마다 마지막 주
+  var IDX4 = [['KOSPI', '코스피'], ['KOSDAQ', '코스닥'], ['SPX', 'S&P 500'], ['NDX', '나스닥 100']];
+  function fmtD(k) { var s = String(k); return "'" + s.slice(2, 4) + '.' + (+s.slice(4, 6)) + '/' + (+s.slice(6)); }
   var _scr = null;
   function SCREEN() {
     return _scr || (_scr = JJ('./data/screen.json').then(function (s) {
@@ -1358,13 +1388,7 @@
       });
     } },
     /* ---- 2026-12 신문 경제 그래픽식 카드 — 기존 columns·bars 그림을 그대로 쓴다 · 실적 탭 자료(data/CODE.json · data/us/CODE.json)가 있는 회사만 */
-    { id: 'qtrend', name: '분기 실적 추이', icon: '▮', opts: function () {
-      if (!_qv) QIDX();                     // 목록을 받아 두면 다음부터는 자료 있는 회사만 보인다
-      var st = D.st, us = D.us.stocks, okK = function (c) { return !_qv || _qv.kr[c]; }, okU = function (k) { return !_qv || _qv.us[k]; };
-      var kr = Object.keys(st).filter(function (c) { return st[c].c && okK(c); }).sort(function (a, b) { return st[b].c - st[a].c; }).map(function (c) { return ['kr:' + c, st[c].n]; });
-      var u = Object.keys(us).filter(function (k) { return us[k].c && okU(k); }).sort(function (a, b) { return us[b].c - us[a].c; }).map(function (k) { return ['us:' + k, ko(k, us[k].n), '', us[k].n]; });
-      return kr.slice(0, 40).concat(u.slice(0, 20), kr.slice(40), u.slice(20));
-    }, build: function (key) {
+    { id: 'qtrend', name: '분기 실적 추이', icon: '▮', opts: function () { return coOpts(true); }, build: function (key) {
       key = key || 'kr:005930';
       var us = key.slice(0, 3) === 'us:', code = key.slice(3);
       return JJ(us ? './data/us/' + code + '.json' : './data/' + code + '.json').catch(function () { return null; }).then(function (d) {
@@ -1447,6 +1471,180 @@
         return { fn: 'columns', o: { h1: IDXN[ix] + ' ' + f2(last[1]) + ', ' + (c0 >= 0 ? Math.abs(c0).toFixed(2) + '% 올랐다' : Math.abs(c0).toFixed(2) + '% 내렸다'), day: (+String(day).slice(4, 6)) + '월 ' + (+String(day).slice(6)) + '일', bars: bars, stats: stats,
           fmt: function (v) { return (v > 0 ? '+' : '') + (Math.abs(v) < 1 && v !== 0 ? v.toFixed(1) : Math.round(v)) + '%'; }, legend: [['하루 등락률 (최근 20거래일)', '#D6362C']] },
           asof: ds, tail: '장 마감 · 네이버 증권' + (inv ? '·거래소' : '') + (fx ? ' · 원·달러 ' + Math.round(fx).toLocaleString() + '원' : '') };
+      });
+    } },
+    /* ---- 2026-12 투자 상식 · 기업 이해 카드 — 매일 모으는 주가·공시 파일에서 바로 계산 (따로 손으로 넣는 값 없음) */
+    { id: 'intra', name: '해마다 겪은 하락', icon: '↧', opts: IDX4, build: function (ix) {
+      ix = ix || 'KOSPI';
+      return idxW(ix).then(function (w) {
+        var Y = {}; w.forEach(function (p) { var y = Math.floor(p[0] / 1e4); (Y[y] = Y[y] || []).push(p[1]); });
+        var ys = Object.keys(Y).map(Number).sort(), rows = [];
+        ys.forEach(function (y) { if (!Y[y - 1]) return; var prev = Y[y - 1][Y[y - 1].length - 1], pk = prev, dd = 0; Y[y].forEach(function (v) { pk = Math.max(pk, v); dd = Math.min(dd, (v / pk - 1) * 100); }); rows.push({ y: y, r: (Y[y][Y[y].length - 1] / prev - 1) * 100, dd: dd }); });
+        if (rows.length < 5) throw new Error('기록이 짧아요');
+        var up = rows.filter(function (r) { return r.r > 0; }).length, avg = rows.reduce(function (t, r) { return t + r.dd; }, 0) / rows.length, last = rows[rows.length - 1];
+        var lastY = String(w[w.length - 1][0]).slice(4, 8) !== '1231';
+        return { fn: 'columns', o: { h1: IDXN[ix] + ', ' + rows.length + '해 중 ' + up + '해는 올랐다', up: up, n: rows.length,
+          bars: rows.map(function (r, i) { return { v: r.r, c: r.r >= 0 ? '#D6362C' : '#2B6CD9', tick: "'" + String(r.y).slice(2) + (i === rows.length - 1 && lastY ? '*' : ''), hi: true, hiLab: (r.r > 0 ? '+' : '') + r.r.toFixed(0), hiC: r.r >= 0 ? '#D6362C' : '#2B6CD9' }; }),
+          dots: rows.map(function (r) { return r.dd; }), dotFmt: function (v) { return v.toFixed(0); },
+          fmt: function (v) { return (v > 0 ? '+' : '') + Math.round(v) + '%'; },
+          stats: [[up + '/' + rows.length + '해', '오른 해'], [avg.toFixed(1) + '%', '해마다 겪은 최대 하락 (평균)', '#E07B00'], [pct1(last.r), (lastY ? '올해 지금까지' : last.y + '년'), last.r >= 0 ? '#D6362C' : '#2B6CD9']],
+          legend: [['그해 수익률 (%)', '#D6362C'], ['그해 고점 대비 최대 하락 (%)', '#E07B00']] },
+          src: "'" + String(rows[0].y).slice(2) + '~' + fmtD(w[w.length - 1][0]) + ' · 주간 종가 기준' + (lastY ? ' · *올해는 지금까지' : '') + ' · 네이버 증권' };
+      });
+    } },
+    { id: 'holdloss', name: '오래 들고 있으면', icon: '⧗', opts: IDX4, build: function (ix) {
+      ix = ix || 'KOSPI';
+      return idxW(ix).then(function (w) {
+        var rows = [1, 2, 3, 5, 7].map(function (yr) {
+          var n = yr * 52, r = []; for (var i = 0; i + n < w.length; i++) r.push((w[i + n][1] / w[i][1] - 1) * 100);
+          if (r.length < 52) return null;
+          var loss = r.filter(function (x) { return x < 0; }).length / r.length * 100, med = r.slice().sort(function (a, b) { return a - b; })[Math.floor(r.length / 2)];
+          return { n: yr + '년 들고 있으면', v: loss, lab: '손해 확률 ' + loss.toFixed(0) + '%', c: '#2B6CD9', yr: yr, med: med };
+        }).filter(Boolean);
+        if (rows.length < 3) throw new Error('기록이 짧아요');
+        var a = rows[0], b = rows[rows.length - 1];
+        return { fn: 'bars', o: { h1: IDXN[ix] + ' ' + b.yr + '년 들고 있으면 손해 볼 확률 ' + b.v.toFixed(0) + '%', a: a, b: b, noRank: true, rows: rows, legend: [['아무 주에나 사서 그만큼 들고 있었을 때 손해 본 비율', '#2B6CD9']] },
+          src: fmtD(w[0][0]) + '~' + fmtD(w[w.length - 1][0]) + ' · 주간 종가 · 배당 빼고' };
+      });
+    } },
+    { id: 'dca', name: '매달 vs 한 번에', icon: '∑', opts: IDX4, build: function (ix) {
+      ix = ix || 'KOSPI';
+      return idxW(ix).then(function (w) {
+        var y0 = Math.floor(w[w.length - 1][0] / 1e4) - 10, st = w.filter(function (p) { return p[0] >= y0 * 1e4 + Math.floor(w[w.length - 1][0] % 1e4 / 100) * 100; });   // 10년 전 같은 달부터
+        if (st.length < 300) throw new Error('기록이 짧아요');
+        var seen = {}, buys = []; st.forEach(function (p) { var m = Math.floor(p[0] / 100); if (!seen[m]) { seen[m] = 1; buys.push(p); } });
+        buys = buys.slice(0, 120); var M = 100000, tot = M * buys.length, p0 = buys[0][1];
+        var units = 0, bi = 0, S1 = [], S2 = [], S3 = [];
+        st.forEach(function (p) { while (bi < buys.length && buys[bi][0] <= p[0]) { units += M / buys[bi][1]; bi++; } S1.push([p[0], units * p[1]]); S2.push([p[0], tot * p[1] / p0]); S3.push([p[0], M * bi]); });
+        var P = TL([{ n: '매달 10만 원씩', c: '#2E7D6B', d: S1 }, { n: '처음에 ' + manwon(tot) + ' 한 번에', c: '#D6362C', d: S2 }, { n: '넣은 돈', c: '#9AA0A8', d: S3, w: 3 }], st[0][0]);
+        var a = S1[S1.length - 1][1], b = S2[S2.length - 1][1];
+        return { fn: 'lines', o: { h1: '매달 나눠 넣으면 ' + manwon(a) + ', 한 번에 넣으면 ' + manwon(b), series: P, ticks: P.ticks, fmt: function (v) { return v >= 1e8 ? (v / 1e8).toFixed(1) + '억' : Math.round(v / 1e4).toLocaleString() + '만'; }, zero: 0 },
+          src: fmtD(st[0][0]) + '~' + fmtD(st[st.length - 1][0]) + ' · 매달 첫 주 종가 · 배당·세금 빼고' };
+      });
+    } },
+    { id: 'pxearn', name: '주가 vs 이익', icon: '⤯', opts: function () { return coOpts(true); }, build: function (key) {
+      var k = coKey(key);
+      return Promise.all([coFin(k), coPx(k)]).then(function (r) {
+        var d = r[0], w = r[1], E = yEnd(w), an = (d.annual || []).filter(function (a) { return a.ni != null && E[a.p]; }).slice(-10);
+        var q = d.quarterly || [], lq = q[q.length - 1], pts = an.map(function (a) { return { k: E[a.p][0], px: E[a.p][1], ni: a.ni, lab: "'" + String(a.p).slice(2) }; });
+        if (lq && an.length && (lq.y > an[an.length - 1].p) && q.length >= 4 && !k.us) { var t4 = q.slice(-4); if (t4.every(function (x) { return x.ni != null; })) pts.push({ k: w[w.length - 1][0], px: w[w.length - 1][1], ni: t4.reduce(function (t, x) { return t + x.ni; }, 0), ttm: 1 }); }
+        else if (pts.length && w[w.length - 1][0] > pts[pts.length - 1].k) pts.push({ k: w[w.length - 1][0], px: w[w.length - 1][1], ni: pts[pts.length - 1].ni, keep: 1 });
+        var b = 0; while (b < pts.length && pts[b].ni <= 0) b++; pts = pts.slice(b);
+        if (pts.length < 5) throw new Error('흑자였던 해가 5년보다 적어요');
+        var p0 = pts[0], S1 = pts.map(function (p) { return [p.k, p.px / p0.px * 100]; }), S2 = pts.map(function (p) { return [p.k, p.ni / p0.ni * 100]; });
+        var P = TL([{ n: '주가', c: '#D6362C', d: S1 }, { n: '순이익', c: '#2E7D6B', d: S2 }], p0.k);
+        var xp = S1[S1.length - 1][1] / 100, xe = S2[S2.length - 1][1] / 100, f = function (x) { return x >= 1.95 ? x.toFixed(1) + '배' : pct1((x - 1) * 100); };
+        return logo({ code: k.code }, k.us).catch(function () { return {}; }).then(function () {
+          return { fn: 'lines', o: { h1: k.nm + ', 주가 ' + f(xp) + ' · 순이익 ' + f(xe), series: P, ticks: P.ticks, fmt: function (v) { return Math.round(v).toLocaleString(); }, zero: 0, target: 100, targetLabel: "출발점 100 ('" + String(Math.floor(p0.k / 1e4)).slice(2) + '년 말)', targetLeft: true },
+            src: '순이익 연간' + (pts[pts.length - 1].ttm ? '(끝은 최근 4개 분기)' : '') + ' · 연말 종가 · 연결 · ' + (k.us ? 'SEC' : 'DART') };
+        });
+      });
+    } },
+    { id: 'per100', name: '100원 팔면 남는 돈', icon: '₩', opts: [['kospi', '코스피'], ['kosdaq', '코스닥'], ['us', '미국']], build: function (mk) {
+      mk = mk || 'kospi'; var us = mk === 'us';
+      var list = us ? (D.us.us || []).filter(function (x) { return (D.us.stocks[x.code] || {}).s !== 'Finance'; }) : (D.kr[mk] || []);
+      return JJ('./data/flow/index.json').then(function (fi) {
+        var it = (fi && fi.items) || {}; list = list.filter(function (x) { return it[x.code]; });      // 돈의 흐름 카드가 있는 회사만
+        return Promise.all(list.slice(0, 40).map(function (x) { return JJ('./data/flow/' + x.code + '.json').catch(function () { return null; }); }));
+      }).then(function (fs) {
+        var rows = [], skip = 0;
+        fs.forEach(function (f, i) {
+          if (!f || rows.length >= 10) return;
+          if (f.cum && f.cum_ok && f.cum_ok === f.src && f.cum.rev) f = Object.assign({}, f, f.cum);
+          var rev = f.rev, tax = f.tax || 0, oth = f.op - tax - f.ni;
+          if (!(rev > 0) || f.op <= 0 || f.ni <= 0 || tax < 0 || oth < -rev * 0.0005) { skip++; return; }      // 적자·순이익이 영업이익보다 큰 회사(영업외 이익)는 한 막대에 못 그려 뺀다
+          var pc = function (v) { return Math.max(0, v / rev * 100); };
+          rows.push({ code: list[i].code, n: us ? ko(list[i].code, enShort(list[i].name)) : list[i].name, parts: [pc(rev - f.op), pc(tax), pc(oth), pc(f.ni)], ni: f.ni / rev * 100 });
+        });
+        if (rows.length < 5) throw new Error('그릴 회사가 적어요');
+        rows.sort(function (a, b) { return b.ni - a.ni; });
+        return Promise.all(rows.map(function (r) { return logo(r, us).catch(function () { return r; }); })).then(function () {
+          return { fn: 'stack100', o: { h1: '100원 팔면 ' + rows[0].n + ' ' + Math.round(rows[0].ni) + '원 남긴다', top: rows[0], unit: '원', no50: true, rows: rows,
+            keys: [['영업비용', '#D9D4C9', '#3a3d44'], ['법인세', '#9AA0A8', '#fff'], ['영업외 비용', '#E8A39D', '#3a3d44'], ['순이익', '#2E7D6B', '#fff']] },
+            src: '시총 상위 · 최근 공시' + (us ? '' : '(올해 누적)') + ' · 적자·영업외 이익 큰 곳 빼고' };
+        });
+      });
+    } },
+    { id: 'debt', name: '빚은 얼마나', icon: '⚖', opts: [['kospi', '코스피'], ['kosdaq', '코스닥'], ['us', '미국']], build: function (mk) {
+      mk = mk || 'kospi'; var us = mk === 'us';
+      var list = us ? (D.us.us || []).filter(function (x) { return (D.us.stocks[x.code] || {}).s !== 'Finance'; }) : (D.kr[mk] || []);
+      return QIDX().then(function (QI) {
+        list = list.filter(function (x) { return (us ? QI.us : QI.kr)[x.code]; }).slice(0, 10);
+        return Promise.all(list.map(function (x) { return JJ(us ? './data/us/' + x.code + '.json' : './data/' + x.code + '.json').catch(function () { return null; }); }));
+      }).then(function (ds) {
+        var rows = [], yr = 0;
+        ds.forEach(function (d, i) {
+          var a = d && (d.annual || []).filter(function (x) { return x.assets > 0 && x.liab != null && x.equity > 0; }).pop(); if (!a) return;
+          yr = Math.max(yr, a.p);
+          rows.push({ code: list[i].code, n: us ? ko(list[i].code, enShort(list[i].name)) : list[i].name, parts: [a.liab / a.assets * 100, a.equity / a.assets * 100], dr: a.liab / a.equity * 100 });
+        });
+        if (rows.length < 5) throw new Error('자료가 적어요');
+        rows.sort(function (a, b) { return b.dr - a.dr; });
+        rows.forEach(function (r) { r.n = r.n + ' · ' + Math.round(r.dr) + '%'; });
+        return Promise.all(rows.map(function (r) { return logo(r, us).catch(function () { return r; }); })).then(function () {
+          return { fn: 'stack100', o: { h1: '부채비율 ' + rows[0].n.split(' · ')[0] + ' ' + Math.round(rows[0].dr) + '%, ' + rows[rows.length - 1].n.split(' · ')[0] + ' ' + Math.round(rows[rows.length - 1].dr) + '%', rows: rows,
+            keys: [['부채 (빚)', '#2B6CD9', '#fff'], ['자본 (내 돈)', '#2E7D6B', '#fff']] },
+            src: '시총 상위 10곳' + (us ? '(금융사 빼고)' : '') + ' · 최근 연간 · 이름 옆은 부채비율' };
+        });
+      });
+    } },
+    { id: 'divhist', name: '배당 10년 기록', icon: '¤', opts: function () { return coOpts(true); }, build: function (key) {
+      var k = coKey(key || 'kr:005930');
+      return coFin(k).then(function (d) {
+        var an = (d.annual || []).slice(-10), A = an.filter(function (a) { return a.dps_adj != null || a.dps != null; });
+        if (A.length < 3 || !A.some(function (a) { return (a.dps_adj || a.dps) > 0; })) throw new Error('배당 기록이 없어요');
+        var dv = function (a) { return a.dps_adj != null ? a.dps_adj : a.dps || 0; }, last = an[an.length - 1], streak = 0;
+        for (var i = an.length - 1; i > 0; i--) { if (dv(an[i]) > 0 && dv(an[i]) >= dv(an[i - 1]) * 0.999) streak++; else break; }
+        var money = function (v) { return k.us ? '$' + v.toFixed(2) : Math.round(v).toLocaleString() + '원'; };
+        return { fn: 'columns', o: { h1: k.nm + ', 1주당 배당 ' + money(dv(last)), bars: an.map(function (a, i) { return { v: dv(a), c: i === an.length - 1 ? '#2E7D6B' : '#A9C9BF', tick: "'" + String(a.p).slice(2), hi: true, hiLab: k.us ? dv(a).toFixed(2) : Math.round(dv(a)).toLocaleString() }; }),
+          fmt: function (v) { return k.us ? '$' + v.toFixed(v < 1 ? 2 : 1) : Math.round(v).toLocaleString(); },
+          stats: [[money(dv(last)), "'" + String(last.p).slice(2) + '년 1주당 배당'], [last.payout != null ? Math.round(last.payout) + '%' : '-', '배당성향 (순이익 중 배당)'], [streak + '년', '연속 안 줄였다', '#2E7D6B']],
+          legend: [['1주당 배당금' + (k.us ? ' (달러)' : ' (원)'), '#2E7D6B']] },
+          src: '회계연도 배당 · 액면분할 반영 · ' + (k.us ? 'SEC' : 'DART') + ' 사업보고서' };
+      });
+    } },
+    { id: 'missed', name: '가장 좋은 주를 놓치면', icon: '✂', opts: IDX4, build: function (ix) {
+      ix = ix || 'KOSPI';
+      return idxW(ix).then(function (w) {
+        var y0 = w[w.length - 1][0] - 100000, s = w.filter(function (p) { return p[0] >= y0; });
+        var r = []; for (var i = 1; i < s.length; i++) r.push(s[i][1] / s[i - 1][1] - 1);
+        var order = r.map(function (x, i) { return i; }).sort(function (a, b) { return r[b] - r[a]; });
+        var tot = function (n) { var cut = {}; order.slice(0, n).forEach(function (i) { cut[i] = 1; }); return (r.reduce(function (t, x, i) { return cut[i] ? t : t * (1 + x); }, 1) - 1) * 100; };
+        var rows = [[0, '계속 들고 있었다면'], [5, '가장 좋은 5주를 놓치면'], [10, '10주를 놓치면'], [20, '20주를 놓치면']].map(function (q) { var v = tot(q[0]); return { n: q[1], v: v, lab: pct1(v), c: v >= 0 ? '#D6362C' : '#2B6CD9' }; });
+        return { fn: 'bars', o: { h1: '10년 중 좋은 10주만 놓쳐도 ' + pct1(rows[0].v) + ' → ' + pct1(rows[2].v), noRank: true, rows: rows },
+          src: fmtD(s[0][0]) + '~' + fmtD(s[s.length - 1][0]) + ' · 주간 등락 ' + r.length + '주 · 배당 빼고' };
+      });
+    } },
+    { id: 'totret', name: '배당까지 받으면', icon: '⊕', opts: function () { return coOpts(true); }, build: function (key) {
+      var k = coKey(key || 'kr:005930');
+      return Promise.all([coFin(k), coPx(k)]).then(function (r) {
+        var d = r[0], w = r[1], E = yEnd(w), ys = Object.keys(E).map(Number).sort(), y0 = ys[0];
+        if (ys.length < 6) throw new Error('주가 기록이 짧아요');
+        var DV = {}; (d.annual || []).forEach(function (a) { DV[a.p] = a.dps_adj != null ? a.dps_adj : a.dps; });
+        var p0 = E[y0][1], sh = 1e6 / p0, cum = 0, cols = ["'" + String(y0).slice(2)], A = [1e6], B = [1e6];
+        ys.slice(1).forEach(function (y) { cum += (DV[y] || 0) * sh * (k.us ? 1 : 1); cols.push("'" + String(y).slice(2)); A.push(sh * E[y][1] + cum); B.push(sh * E[y][1]); });
+        var won0 = function (v) { return v >= 1e8 ? (v / 1e8).toFixed(1) + '억' : Math.round(v / 1e4).toLocaleString() + '만'; };
+        var gA = (A[A.length - 1] / 1e6 - 1) * 100, gB = (B[B.length - 1] / 1e6 - 1) * 100;
+        return logo({ code: k.code }, k.us).catch(function () { return {}; }).then(function (lg) {
+          return { fn: 'growth', o: { kicker: "'" + String(y0).slice(2) + '년 말 100만 원어치 샀다면', h1: k.nm + ', 배당까지 ' + pct1(gA) + ' (주가만 ' + pct1(gB) + ')', cols: cols,
+            series: [{ n: '배당 포함', c: '#2E7D6B', vals: A, logo: lg && lg.logo }, { n: '주가만', c: '#D6362C', vals: B }], money: function (v) { return won0(v) + ' 원'; } },
+            src: '연말 종가' + (k.us ? '(달러 기준)' : '') + ' · 배당은 그해 말에 받은 것으로 · 재투자·세금 빼고' };
+        });
+      });
+    } },
+    { id: 'corr', name: '같이 움직일까', icon: '⇋', build: function () {
+      var S = [['코스피', IDXS('KOSPI')], ['S&P 500', IDXS('SPX')], ['금', ECO('gold').then(function (j) { return j.d; })], ['원·달러', ECO('usdkrw').then(function (j) { return j.d; })], ['비트코인', ECO('btc').then(function (j) { return j.d; })], ['미 국채 10년', ECO('us10y').then(function (j) { return j.d; })]];
+      return Promise.all(S.map(function (x) { return x[1]; })).then(function (ds) {
+        var cut = ymd(-5), wk = function (k) { var t = dnum(k); var d0 = new Date(t); var day = (d0.getDay() + 6) % 7; return Math.floor((t - day * 864e5) / (7 * 864e5)); };   // 같은 주(월~일)끼리 맞춘다
+        var W = ds.map(function (d) { var o = {}; d.forEach(function (p) { if (p[0] >= cut) o[wk(p[0])] = p[1]; }); return o; });
+        var keys = Object.keys(W[0]).filter(function (k) { return W.every(function (o) { return o[k] != null; }); }).map(Number).sort(function (a, b) { return a - b; });
+        if (keys.length < 100) throw new Error('같은 주 자료가 적어요');
+        var R = W.map(function (o, i) { var r = []; for (var j = 1; j < keys.length; j++) r.push(i === 5 ? o[keys[j]] - o[keys[j - 1]] : o[keys[j]] / o[keys[j - 1]] - 1); return r; });
+        var cor = function (a, b) { var n = a.length, ma = 0, mb = 0; for (var i = 0; i < n; i++) { ma += a[i]; mb += b[i]; } ma /= n; mb /= n; var s = 0, sa = 0, sb = 0; for (i = 0; i < n; i++) { s += (a[i] - ma) * (b[i] - mb); sa += (a[i] - ma) * (a[i] - ma); sb += (b[i] - mb) * (b[i] - mb); } return s / Math.sqrt(sa * sb); };
+        var C = R.map(function (a) { return R.map(function (b) { return cor(a, b); }); });
+        var lo = { v: 2 }; for (var i = 0; i < 6; i++) for (var j = 0; j < i; j++) if (C[i][j] < lo.v) lo = { v: C[i][j], a: S[i][0], b: S[j][0] };
+        return { fn: 'corrgrid', o: { h1: lo.a + '와 ' + lo.b + ', 가장 반대로 움직였다', names: S.map(function (x) { return x[0]; }), C: C },
+          src: '최근 5년 주간 등락 상관계수 (' + keys.length + '주) · 국채는 금리 변화폭' };
       });
     } },
     { id: 'indgrowth', name: '업종별 이익 증가율', icon: '🏭', build: function () {
