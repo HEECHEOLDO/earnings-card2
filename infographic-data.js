@@ -339,6 +339,7 @@
       var sm = a.getMonth() + (a.getDate() > 20 ? 1 : 0), sy = a.getFullYear() + (sm > 11 ? 1 : 0); sm = sm % 12;
       var em = b.getMonth() - (b.getDate() < 10 ? 1 : 0), ey = b.getFullYear() - (em < 0 ? 1 : 0); em = (em + 12) % 12;
       if (sm % 3 === 0 && em === sm + 2 && sy === ey) return "'" + String(ey).slice(2) + '년 ' + (sm / 3 + 1) + '분기';
+      if (sm % 3 === 0 && em % 3 === 2 && em > sm && sy === ey) return "'" + String(ey).slice(2) + '년 ' + (sm / 3 + 1) + '~' + (em + 1) / 3 + '분기';   // 누적 (1~9월 → 1~3분기)
       return sy === ey ? "'" + String(ey).slice(2) + '년 ' + (sm + 1) + '~' + (em + 1) + '월' : "'" + String(sy).slice(2) + '.' + (sm + 1) + "~'" + String(ey).slice(2) + '.' + (em + 1) + '월';
     }
     return f.q ? "'" + String(f.y).slice(2) + '년 ' + f.q + '분기' : "'" + String(f.y).slice(2) + '년';
