@@ -221,5 +221,24 @@ def main():
     print("\n찾음 %d / %d" % (sum(1 for r in rows if r[3]), len(rows)))
 
 
+def diag():
+    """로고를 왜 못 찾는지 (한국어 이름 60곳): DART 이름 맞음 · 홈페이지 있음 · 아이콘 크기"""
+    want = [n for k, n in sorted(targets(True).items()) if re.search(r"[가-힣]", n) and not k.startswith("kr:")][:60]
+    ci = corp_index()
+    st = {"이름 맞음": 0, "홈페이지": 0, "아이콘 600+": 0}
+    for n in want:
+        cc = ci.get(re.sub(r"\s+", "", n))
+        hp = homepage(cc) if cc else None
+        sz = 0
+        if hp:
+            try:
+                sz = len(get(from_site(hp)[0]))
+            except Exception as e:                 # noqa: BLE001
+                sz = -1
+        st["이름 맞음"] += bool(cc); st["홈페이지"] += bool(hp); st["아이콘 600+"] += sz >= 600
+        print("  %-16s %s %s %s" % (n[:16], cc or "-", hp or "-", sz))
+    print("진단", len(want), st)
+
+
 if __name__ == "__main__":
-    main()
+    diag() if "--diag" in sys.argv else main()

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       all:
-        description: "카드 비중과 상관없이 전부 (--all)"
+        description: "옵션: --all (전부) · --all --retry (못 찾은 것도 다시) · --diag (진단만)"
         required: false
         default: ""
   schedule:
@@ -41,7 +41,7 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           IN_ALL: ${{ github.event.inputs.all }}
         run: |
-          python3 find_private_logos.py $( [ -n "$IN_ALL" ] && echo --all )
+          python3 find_private_logos.py $( [ -n "$IN_ALL" ] && echo $IN_ALL )
           python3 collect_krcorp.py --relogo
       - name: 커밋
         run: |
