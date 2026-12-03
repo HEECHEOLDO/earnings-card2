@@ -10,6 +10,7 @@
 import glob
 import json
 import os
+import re
 from datetime import date, timedelta
 
 import collect as C
@@ -312,6 +313,33 @@ def cum_segs():
         print("  안 맞음", *b)
 
 
+# 원문 누적 매출 표 — 합은 맞아도 매출 구조가 아닌 표(거래처 표, 지역·부문이 섞인 표, 기타가 대부분인 표)는 싣지 않는다
+SEG_GEO = re.compile(r"^(대한민국|국내|국외|해외|내수|수출|한국|중국|미국|일본|유럽|아시아|미주|북미|남미|중남미|동남아|동남아시아|베트남|인도|인도네시아|중동|아프리카|오세아니아|러시아|독일|대만|홍콩|싱가포르|태국|멕시코|브라질|캐나다|호주|기타국가|기타지역|기타 국가|기타 지역)(매출|매출액|지역)?$")
+SEG_CORP = re.compile(r"㈜|\(주\)|주식회사|\bInc\b|Co\.,? ?Ltd|Corp\b|유한회사")
+SEG_ETC = re.compile(r"^(기타|그외|기타매출|기타매출액|기타부문|기타사업부문|기타 부문|기타 제품|기타제품)$")
+def seg_clean(n):
+    return re.sub(r"[¹²³⁴⁵⁶⁷⁸⁹⁰]+|\(\*\d*\)|\*\d*$", "", n).strip()
+def seg_why_bad(sc, total):
+    names = [re.sub(r"\s+", "", n) for n, _ in sc]
+    if any(SEG_CORP.search(n) or "고객" in n for n, _ in sc):
+        return "거래처 표"
+    if any(re.fullmatch(r"(지배회사|종속회사|지배기업|종속기업|연결회사|[-–·.]*)", n) for n in names):
+        return "회사별·빈 이름"
+    typ = re.compile(r"^(제품|상품|용역|서비스|기타)(매출|매출액)?$")
+    if any(n.endswith("부문") for n in names) and any(typ.match(n) and not n.startswith("기타") for n in names):
+        return "부문·매출종류 섞임"
+    g = [bool(SEG_GEO.match(n)) for n in names]
+    if any(g) and not all(g):
+        return "지역·부문 섞임"
+    ss = sum(x for _, x in sc)
+    if not (0.85 <= ss / total <= 1.15):
+        return "부문 합이 매출과 15% 넘게 다름 (그림에서 안 나눔)"
+    big = max(sc, key=lambda t: t[1])
+    if SEG_ETC.match(re.sub(r"\s+", "", big[0])) and big[1] >= abs(total) * 0.4:
+        return "기타가 가장 큼"
+    return None
+
+
 def _doc_text(blob):
     import io, zipfile
     out = []
@@ -421,7 +449,13 @@ def cum_segs_doc():
             n["맞는 표 없음"] += 1
             json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
             continue
-        sc = [[k, round(x / u, 1) if u == 1e8 else x] for k, x in sorted(got.items(), key=lambda t: -t[1]) if x > 0]
+        sc = [[seg_clean(k), round(x / u, 1) if u == 1e8 else x] for k, x in sorted(got.items(), key=lambda t: -t[1]) if x > 0]
+        bad = seg_why_bad(sc, c["rev"])
+        if bad:
+            n["맞는 표 없음"] += 1
+            print("  뺌", d["code"], d.get("name"), bad, [k for k, _ in sc][:4], flush=True)
+            json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            continue
         qd = dict(d["segs"]) if not d.get("seg_note") else {}   # 비중으로 나눈 분기 값은 실제 값이 아니라 견주지 않는다
         low = [k for k, x in sc if qd.get(k, 0) > 0 and x < qd[k] * 0.99]
         if low:
