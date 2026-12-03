@@ -1492,7 +1492,7 @@
           src: fmtD(st[0][0]) + '~' + fmtD(st[st.length - 1][0]) + ' · 매달 첫 주 종가 · 배당·세금 빼고' };
       });
     } },
-    { id: 'pxearn', name: '주가 vs 이익', icon: '⤯', opts: function () { return coOpts(true); }, build: function (key) {
+    { id: 'pxearn', co: true, name: '주가 vs 이익', icon: '⤯', opts: function () { return coOpts(true); }, build: function (key) {
       var k = coKey(key);
       return Promise.all([coFin(k), coPx(k)]).then(function (r) {
         var d = r[0], w = r[1], E = yEnd(w), an = (d.annual || []).filter(function (a) { return a.ni != null && E[a.p]; }).slice(-10);
@@ -1558,7 +1558,7 @@
         });
       });
     } },
-    { id: 'divhist', name: '배당 10년 기록', icon: '¤', opts: function () { return coOpts(true); }, build: function (key) {
+    { id: 'divhist', co: true, name: '배당 10년 기록', icon: '¤', opts: function () { return coOpts(true); }, build: function (key) {
       var k = coKey(key || 'kr:005930');
       return coFin(k).then(function (d) {
         var an = (d.annual || []).slice(-10), A = an.filter(function (a) { return a.dps_adj != null || a.dps != null; });
@@ -1585,7 +1585,7 @@
           src: fmtD(s[0][0]) + '~' + fmtD(s[s.length - 1][0]) + ' · 주간 등락 ' + r.length + '주 · 배당 빼고' };
       });
     } },
-    { id: 'totret', name: '배당까지 받으면', icon: '⊕', opts: function () { return coOpts(true); }, build: function (key) {
+    { id: 'totret', co: true, name: '배당까지 받으면', icon: '⊕', opts: function () { return coOpts(true); }, build: function (key) {
       var k = coKey(key || 'kr:005930');
       return Promise.all([coFin(k), coPx(k)]).then(function (r) {
         var d = r[0], w = r[1], E = yEnd(w), ys = Object.keys(E).map(Number).sort(), y0 = ys[0];
@@ -1655,7 +1655,7 @@
           asof: d8(cur[0]), tail: '종가' + (ytd != null ? ' · 올해 ' + pct1(ytd) : '') + (eco ? ' · CNBC' : ' · 네이버 증권') };
       });
     } },
-    { id: 'owners', name: '누가 주인인가 (지분 도넛)', icon: '◔', opts: function () { return coOpts(false); }, build: function (key) {
+    { id: 'owners', co: true, name: '누가 주인인가', icon: '◔', opts: function () { return coOpts(false); }, build: function (key) {
       var k = coKey(key || 'kr:005930');
       return JJ('./data/holders/' + k.code + '.json').then(function (h) {
         if (!h || !h.issued || !(h.major || []).length) throw new Error('지분 자료가 없어요');
@@ -1743,7 +1743,7 @@
       if (typeof c.opts === 'function' && !_qv) QIDX().then(function () { if (cur === c.id) drawOpts(c); });   // 회사 목록은 실적 자료가 있는 회사만 — 목록을 받으면 다시 그린다
       var box = $('opts'), list = optsOf(c); box.innerHTML = ''; box.hidden = !list;
       if (!list) return;
-      if (ONLY && c.id === 'sankey') {             // 회사가 많아서 국내/해외/비상장 + 찾기 + 고르기 상자
+      if ((ONLY && c.id === 'sankey') || c.co) {   // 회사가 많아서 (돈의 흐름 · 회사 고르는 인포그래픽) 국내/해외/비상장 + 찾기 + 고르기 상자
         var mk = sel.__mk || 'all';                // 찾는 범위: 전체(기본) · 국내 · 해외 · 비상장
         var b0 = document.createElement('button'); b0.className = 'chip'; b0.textContent = '전체 ' + list.length.toLocaleString(); b0.setAttribute('aria-pressed', String(mk === 'all'));
         b0.addEventListener('click', function () { sel.__mk = 'all'; drawOpts(c); var qq = box.querySelector('.co-q'); if (qq) qq.focus(); }); box.appendChild(b0);
@@ -1753,10 +1753,12 @@
           b.addEventListener('click', function () { sel.__mk = m[0]; var f = list.filter(function (o) { return o[0].slice(0, 3) === m[0]; })[0]; if (f && (sel[c.id] || '').slice(0, 3) !== m[0]) { sel[c.id] = f[0]; pick(c.id); } else drawOpts(c); }); box.appendChild(b);
         });
         // 기간: 분기(3개월) · 누적(그해 1~9월 등) — 국내 카드는 같은 보고서의 누적 칸으로
+        if (c.id === 'sankey') {
         var cl = document.createElement('label'); cl.className = 'cum-chk'; cl.title = '그해 처음부터 이번 분기까지 (예: 1~9월)';
         var cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!window.__flowCum;
         cb.addEventListener('change', function () { window.__flowCum = cb.checked; drawOpts(c); pick(c.id); });
         cl.appendChild(cb); cl.appendChild(document.createTextNode(' 누적으로 보기 (그해 1월부터)')); box.appendChild(cl);
+        }
         // 회사 찾기 — 국내·해외 실적 탭처럼 입력칸을 누르면 목록이 펼쳐지고, 글자를 치면 바로 좁혀진다
         var MK = { 'kr:': '국내', 'us:': '해외', 'ul:': '비상장', all: '전체' };
         var wrap = document.createElement('div'); wrap.className = 'co-wrap';
