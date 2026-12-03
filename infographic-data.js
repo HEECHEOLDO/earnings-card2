@@ -1740,6 +1740,7 @@
     var sel = {};
     function optsOf(c) { return typeof c.opts === 'function' ? c.opts() : c.opts; }
     function drawOpts(c) {
+      if (typeof c.opts === 'function' && !_qv) QIDX().then(function () { if (cur === c.id) drawOpts(c); });   // 회사 목록은 실적 자료가 있는 회사만 — 목록을 받으면 다시 그린다
       var box = $('opts'), list = optsOf(c); box.innerHTML = ''; box.hidden = !list;
       if (!list) return;
       if (ONLY && c.id === 'sankey') {             // 회사가 많아서 국내/해외/비상장 + 찾기 + 고르기 상자
