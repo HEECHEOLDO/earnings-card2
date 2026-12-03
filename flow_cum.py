@@ -312,6 +312,21 @@ def cum_segs():
         print("  안 맞음", *b)
 
 
+def _doc_text(blob):
+    import io, zipfile
+    out = []
+    with zipfile.ZipFile(io.BytesIO(blob)) as z:
+        for nm in z.namelist():
+            raw = z.read(nm)
+            for enc in ("utf-8", "euc-kr", "cp949"):
+                try:
+                    out.append(raw.decode(enc))
+                    break
+                except UnicodeDecodeError:
+                    continue
+    return "\n".join(out)
+
+
 def cum_segs_doc():
     """XBRL에 누적 부문이 없는 카드 — 같은 보고서 원문의 매출 표(대개 1~9월 누적)에서 읽는다.
     표의 합계 줄이 누적 매출(공시값)과 맞고, 부문 합 + 연결조정 = 합계인 표만 (분기 카드의 부문 표와 같은 기준).
@@ -322,7 +337,7 @@ def cum_segs_doc():
     import probe_audit as P
     REV_H = _re.compile(r"^(매출액|영업수익|수익|매출)(합계|계)?$")
     n = {"넣음": 0, "원문 없음": 0, "맞는 표 없음": 0, "분기보다 작음": 0, "이미": 0, "시간": 0}
-    ex = []
+    ex, miss = [], 0
     t0 = time.time()
     LIMIT = float(os.environ.get("FLOW_CUM_SEGS_MIN", "60")) * 60
     for p in sorted(glob.glob(os.path.join("data", "flow", "[0-9]*.json"))):
@@ -345,10 +360,21 @@ def cum_segs_doc():
         if done and done % 50 == 0:
             print("  …", done, "곳", int(time.time() - t0), "초", n, flush=True)
         faulthandler.dump_traceback_later(240, exit=False)
-        d["cum_segs_doc"] = d["src"]
-        doc = P.fetch_doc(d["src"])
+        blob = C.api_get("document.xml", {"rcept_no": d["src"]}, raw=True)
         if C.ABORT:
             break
+        if not blob or blob[:2] != b"PK":
+            n["원문 없음"] += 1
+            miss += 1
+            if miss <= 3:
+                print("  원문 응답", d["code"], (blob or b"")[:200].decode("utf-8", "replace"), flush=True)
+            if miss >= 8 and n["넣음"] + n["맞는 표 없음"] == 0:
+                print("  원문을 연달아 못 받아 멈춤 (DART 한도·점검일 수 있음)")
+                break
+            continue                                    # 표시 안 함 — 다음에 다시
+        miss = 0
+        d["cum_segs_doc"] = d["src"]
+        doc = P.doc_text(blob) if hasattr(P, "doc_text") else _doc_text(blob)
         tabs = FA._tables(doc) if doc else []
         if not tabs:
             n["원문 없음"] += 1
