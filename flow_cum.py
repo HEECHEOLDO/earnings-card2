@@ -312,6 +312,112 @@ def cum_segs():
         print("  안 맞음", *b)
 
 
+def cum_segs_doc():
+    """XBRL에 누적 부문이 없는 카드 — 같은 보고서 원문의 매출 표(대개 1~9월 누적)에서 읽는다.
+    표의 합계 줄이 누적 매출(공시값)과 맞고, 부문 합 + 연결조정 = 합계인 표만 (분기 카드의 부문 표와 같은 기준).
+    분기 카드와 같은 이름의 부문은 누적 값이 분기 값보다 작으면 뺀다."""
+    import re as _re
+    import faulthandler, time
+    import flow_audit as FA
+    import probe_audit as P
+    REV_H = _re.compile(r"^(매출액|영업수익|수익|매출)(합계|계)?$")
+    n = {"넣음": 0, "원문 없음": 0, "맞는 표 없음": 0, "분기보다 작음": 0, "이미": 0, "시간": 0}
+    ex = []
+    t0 = time.time()
+    LIMIT = float(os.environ.get("FLOW_CUM_SEGS_MIN", "60")) * 60
+    for p in sorted(glob.glob(os.path.join("data", "flow", "[0-9]*.json"))):
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:                          # noqa: BLE001
+            continue
+        c = d.get("cum") if isinstance(d, dict) else None
+        if not c or d.get("market") not in ("KR", "UL") or not d.get("segs") or d.get("cum_ok") != d.get("src"):
+            continue
+        if c.get("segs") or d.get("cum_segs") or d.get("cum_segs_doc") == d["src"]:
+            n["이미"] += 1
+            continue
+        if C._call_count >= BUDGET or C.ABORT:
+            break
+        if time.time() - t0 > LIMIT:
+            n["시간"] = 1
+            break
+        done = sum(n.values()) - n["이미"]
+        if done and done % 50 == 0:
+            print("  …", done, "곳", int(time.time() - t0), "초", n, flush=True)
+        faulthandler.dump_traceback_later(240, exit=False)
+        d["cum_segs_doc"] = d["src"]
+        doc = P.fetch_doc(d["src"])
+        if C.ABORT:
+            break
+        tabs = FA._tables(doc) if doc else []
+        if not tabs:
+            n["원문 없음"] += 1
+            json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            continue
+        u = 1e8 if abs(d["rev"]) < 1e9 else 1
+        tgt = c["rev"] * u
+        tolr = 0.051e8 if u == 1e8 else 1.0             # 누적 매출은 0.1억 단위로 반올림돼 있다 — 표 합계 줄 숫자 그대로를 합계로 쓴다
+        got, how = None, ""
+        for tab in tabs:
+            rows, tu, _ = tab
+            if len(rows) < 4:
+                continue
+            tots = set()
+            for r in rows[1:]:
+                if not r or not any(F.SEG2_TOT.match(_re.sub(r"\s+", "", x)) or F.SEGT_TOT.match(_re.sub(r"\s+", "", x)) for x in r[:3]):
+                    continue
+                for x in r[1:]:
+                    v = P.num(_re.sub(r"\(\s*-?[\d.,]+\s*%\s*\)$", "", (x or "").strip()))
+                    if v and abs(v * tu - tgt) <= tolr + tu:
+                        tots.add(v * tu)
+            for t in tots:
+                g = F.seg_pick([tab], t)
+                if g and sum(1 for x in g[0].values() if x >= abs(t) * 0.01) >= 2:
+                    got, how = g[0], "부문 표"
+                    break
+            if got:
+                break
+        if not got:                                     # '매출액 | 제품 | 상품 | …' 주석 표 (분기 카드의 _breakdown 과 같은 읽기)
+            cand = set()
+            for rows, tu, _ in tabs:
+                for r in rows:
+                    for x in r or []:
+                        v = P.num(x) if x and len(x) < 40 else None
+                        if v and abs(v * tu - tgt) <= tolr + tu:
+                            cand.add(v * tu)
+            for t in sorted(cand)[:4]:
+                rv = FA._breakdown(tabs, t, REV_H, FA.REV_KEEP, FA.REV_DROP)
+                sg = FA._segments([x for x in rv if not FA.REV_DROP.search(x[0])], t) if rv else []
+                if sg and sum(1 for _, x in sg if x >= abs(t) * 0.01) >= 2:
+                    got, how = dict(sg), "매출 표"
+                    break
+        if not got or not F.seg_ok((got, 0)) or any(F.seg_desc(k) for k in got):
+            n["맞는 표 없음"] += 1
+            json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            continue
+        sc = [[k, round(x / u, 1) if u == 1e8 else x] for k, x in sorted(got.items(), key=lambda t: -t[1]) if x > 0]
+        qd = dict(d["segs"]) if not d.get("seg_note") else {}   # 비중으로 나눈 분기 값은 실제 값이 아니라 견주지 않는다
+        low = [k for k, x in sc if qd.get(k, 0) > 0 and x < qd[k] * 0.99]
+        if low:
+            n["분기보다 작음"] += 1
+            print("  분기보다 작음", d["code"], d.get("name"), low[:3], flush=True)
+            json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            continue
+        d["cum_segs"] = sc
+        c["segs"] = sc
+        c["seg_from"] = "원문 " + how
+        if d.get("seg_kind") and set(k for k, _ in sc) != set(qd):
+            c["seg_kind"] = None                          # 분기 카드는 지역별, 누적 표는 사업부문 — 이름표가 섞이지 않게
+        n["넣음"] += 1
+        if len(ex) < 40:
+            ex.append((d["code"], d.get("name"), c["rev"], round(sum(x for _, x in sc), 1), sc[:4]))
+        json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+    faulthandler.cancel_dump_traceback_later()
+    print("원문 누적 부문 끝:", n, "· DART 호출", C._call_count, "·", int(time.time() - t0), "초")
+    for e in ex:
+        print("  넣음", *e)
+
+
 def retidy():
     """이미 확인한 누적에 짜임 규칙만 다시 (API 0회)"""
     n = 0
@@ -338,6 +444,8 @@ def main():
         return retidy()
     if "--us" in os.sys.argv:
         return us_cum()
+    if "--segs-doc" in os.sys.argv:
+        return cum_segs_doc()
     if "--segs" in os.sys.argv:
         C.API_KEY = C.get_key()
         return cum_segs()
