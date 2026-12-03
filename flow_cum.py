@@ -3,6 +3,7 @@
 """돈의 흐름 '누적' 보기 자료를 이미 있는 카드에 채운다 (2026-12) — data/flow/코드.json 의 cum
   python3 flow_cum.py            누적이 없는 국내 분기·반기 카드 (하루 FLOW_CUM_BUDGET 회까지)
   python3 flow_cum.py --us       미국 10-Q 카드: SEC 사실표(companyfacts)에서 같은 공시(접수번호)의 연초부터 누적(6·9개월) — 실적 탭 분기 합과 맞을 때만 넣는다
+  python3 flow_cum.py --segs     국내 누적 카드의 매출 구분(부문) 누적 — 같은 보고서 XBRL 의 누적 기간 부문 매출. 이름이 분기 카드와 같고 합이 누적 매출과 같은 비율일 때만
   python3 flow_cum.py --verify   이미 넣은 누적을 DART '주요계정' API(다른 길)로 다시 맞춰 보고, 안 맞거나 맞춰 볼 수 없으면 뺀다
 같은 보고서(접수번호가 카드와 같은 것)의 DART 재무제표 API 누적 칸(1~9월 등)만 쓴다 — collect_flow.xcheck_kr 와 같은 길.
 새로 만드는 카드는 collect_flow 가 처음부터 넣는다."""
@@ -229,6 +230,70 @@ def us_cum():
         print("  다름", *b)
 
 
+def cum_segs():
+    import flow_xbrl as FX
+    import xbrl_dims as XD
+    cm = C.load_corp_map()
+    n = {"넣음": 0, "XBRL 없음": 0, "누적 부문 없음": 0, "이름·합 안 맞음": 0, "이미": 0}
+    bad = []
+    for p in sorted(glob.glob(os.path.join("data", "flow", "[0-9]*.json"))):
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:                          # noqa: BLE001
+            continue
+        c = d.get("cum") if isinstance(d, dict) else None
+        if not c or d.get("market") not in ("KR", "UL") or not d.get("segs") or d.get("cum_ok") != d.get("src"):
+            continue
+        if c.get("segs") or d.get("cum_segs") or d.get("cum_segs_try") == d["src"]:
+            n["이미"] += 1
+            continue
+        if C._call_count >= BUDGET:
+            break
+        mon = int(c["end"][5:7]) - int(c["start"][5:7]) + 1
+        rc = {6: "11012", 9: "11014"}.get(mon if mon > 0 else mon + 12)
+        d["cum_segs_try"] = d["src"]
+        blob = C.api_get("fnlttXbrl.xml", {"rcept_no": d["src"], "reprt_code": rc}, raw=True) if rc else None
+        if C.ABORT:
+            break
+        if not blob or blob[:2] != b"PK":
+            n["XBRL 없음"] += 1
+            json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            continue
+        try:
+            files = XD.unzip(blob)
+            inst = [k for k in files if k.endswith(".xbrl")]
+            lab = [k for k in files if "lab-ko" in k]
+            v = FX.from_instance(files[inst[0]], files[lab[0]] if lab else "", us=False) if inst else None
+            if v:
+                v = F.to_won(v, F.inst_ccy(files[inst[0]]), int(v["end"][:4]))
+        except Exception as e:                     # noqa: BLE001
+            v = None
+            print("  !", d["code"], e)
+        geo = d.get("seg_kind") == "지역"
+        sc = (v or {}).get("cum_segs_geo" if geo else "cum_segs") or []
+        if not sc:
+            n["누적 부문 없음"] += 1
+            json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            continue
+        u = 1e8 if abs(d["rev"]) < 1e9 else 1
+        sc = [[nm, round(x / 1e8, 1) if u == 1e8 else x] for nm, x in sc]
+        qn = set(nm for nm, _ in d["segs"])
+        rq = sum(x for _, x in d["segs"]) / d["rev"]
+        rcm = sum(x for _, x in sc) / c["rev"]
+        if set(nm for nm, _ in sc) != qn or abs(rcm - rq) > 0.03 or not (0.85 <= rcm <= 1.25):
+            n["이름·합 안 맞음"] += 1
+            bad.append((d["code"], d.get("name"), "분기 %s · 누적 %s · 합 비율 %.3f/%.3f" % (sorted(qn)[:3], sorted(set(nm for nm, _ in sc))[:3], rq, rcm)))
+            json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+            continue
+        d["cum_segs"] = sc
+        c["segs"] = sc
+        n["넣음"] += 1
+        json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
+    print("누적 부문 끝:", n, "· DART 호출", C._call_count)
+    for b in bad[:60]:
+        print("  안 맞음", *b)
+
+
 def retidy():
     """이미 확인한 누적에 짜임 규칙만 다시 (API 0회)"""
     n = 0
@@ -255,6 +320,9 @@ def main():
         return retidy()
     if "--us" in os.sys.argv:
         return us_cum()
+    if "--segs" in os.sys.argv:
+        C.API_KEY = C.get_key()
+        return cum_segs()
     C.API_KEY = C.get_key()
     cm = C.load_corp_map()
     if "--verify" in os.sys.argv:
