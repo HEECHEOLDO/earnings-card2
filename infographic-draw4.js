@@ -8,6 +8,12 @@
   function rr(X, x, y, w, h, r) { r = Math.max(0, Math.min(r, w / 2, Math.abs(h) / 2)); X.beginPath(); X.moveTo(x + r, y); X.arcTo(x + w, y, x + w, y + h, r); X.arcTo(x + w, y + h, x, y + h, r); X.arcTo(x, y + h, x, y, r); X.arcTo(x, y, x + w, y, r); X.closePath(); }
   function head(X, o) { R = X.__cardR || R0; base.grainOnly(X); X.fillStyle = T.ink; window.__vcTitle(X, o.h1); }
   function foot(X, src) { window.__vcFoot(X, src); }
+  function pill(X, txt, cx, cy, c) {                                    // 말풍선 알약 (↑783%) — 연합 그래픽식 증감 표시
+    X.font = font(900, 19); var w = X.measureText(txt).width + 24, h = 32;
+    X.fillStyle = c; rr(X, cx - w / 2, cy - h / 2, w, h, h / 2); X.fill();
+    X.beginPath(); X.moveTo(cx - 7, cy + h / 2 - 1); X.lineTo(cx + 7, cy + h / 2 - 1); X.lineTo(cx, cy + h / 2 + 8); X.closePath(); X.fill();
+    X.fillStyle = '#fff'; X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(txt, cx, cy + 1); X.textBaseline = 'alphabetic';
+  }
   function nice(lo, hi, n) { var st = Math.pow(10, Math.floor(Math.log10((hi - lo) / n || 1))); while ((hi - lo) / st > n + 1) st *= st.toString()[0] === '2' ? 2.5 : 2; return st; }
 
   /* 1) 월별 막대 — o.bars:[{lab, v, c, hi}], o.fmt(v), o.stats:[[큰 글자, 설명, 색]] · o.line: [v|null] (전년 같은 달 등 겹쳐 그리기) */
@@ -18,15 +24,29 @@
       var sw = (R - L) / o.stats.length;
       o.stats.forEach(function (s, i) { var x = L + sw * i, fz = 52; X.textAlign = 'left'; X.fillStyle = s[2] || T.ink; X.font = font(900, fz); while (fz > 30 && X.measureText(s[0]).width > sw - 22) { fz -= 2; X.font = font(900, fz); } X.fillText(s[0], x, TOP + 44); X.fillStyle = T.soft; X.font = font(700, 21); X.fillText(s[1], x, TOP + 80); });   // 큰 숫자가 옆 칸을 넘지 않게 줄인다
     }
-    var vs = o.bars.map(function (b) { return b.v; }).concat((o.line || []).filter(function (v) { return v != null; })).concat((o.dots || []).filter(function (v) { return v != null; }));
+    var vs = o.bars.map(function (b) { return b.v; }).concat(o.bars.map(function (b) { return b.v2 != null ? b.v2 : 0; })).concat((o.line || []).filter(function (v) { return v != null; })).concat((o.dots || []).filter(function (v) { return v != null; }));
     var mx = Math.max.apply(null, vs) * 1.12, mn = Math.min(0, Math.min.apply(null, vs));
     var st = nice(mn, mx, 5), x0 = L + 70, n = o.bars.length, bw = (R - x0) / n;
     var yp = function (v) { return bot - (bot - top) * (v - mn) / (mx - mn); };
     if (mn < 0) mn -= (mx - mn) * 0.06;                                   // 아래로 내려간 막대의 숫자 자리
-    for (var g = Math.ceil(mn / st) * st; g <= mx; g += st) { var y = yp(g); X.strokeStyle = g === 0 ? T.ink : T.rule; X.lineWidth = g === 0 ? 2 : 1; X.beginPath(); X.moveTo(x0, y); X.lineTo(R, y); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 17); X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillText(o.fmt(g), x0 - 8, y); }
+    for (var g = Math.ceil(mn / st) * st; g <= mx && !o.noAxis; g += st) { var y = yp(g); X.strokeStyle = g === 0 ? T.ink : T.rule; X.lineWidth = g === 0 ? 2 : 1; X.beginPath(); X.moveTo(x0, y); X.lineTo(R, y); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 17); X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillText(o.fmt(g), x0 - 8, y); }
     X.textBaseline = 'alphabetic';
+    var tops = [];
     o.bars.forEach(function (b, i) {
       var x = x0 + i * bw, y = yp(b.v), h = yp(0) - y;
+      if (b.v2 != null) {                                                   // 두 막대 (매출·영업이익, 작년·올해)
+        var w2 = bw * 0.36, xa = x + bw * 0.13, xb = xa + w2 + bw * 0.02, y2 = yp(b.v2), h2 = yp(0) - y2;
+        X.fillStyle = b.c || '#9DB6E3'; rr(X, xa, y, w2, h, 4); X.fill();
+        X.fillStyle = b.c2 || '#1F4E9C'; rr(X, xb, y2, w2, h2, 4); X.fill();
+        X.textAlign = 'center'; X.font = font(800, b.hi ? 19 : 16);
+        X.fillStyle = b.labC || T.soft; X.fillText(b.lab1 || '', xa + w2 / 2, b.v < 0 ? y + 22 : y - 8);
+        X.fillStyle = b.c2 || '#1F4E9C'; X.font = font(900, b.hi ? 20 : 17); X.fillText(b.lab2 || '', xb + w2 / 2, b.v2 < 0 ? y2 + 22 : y2 - 8);
+        if (b.pill1) pill(X, b.pill1, xa + w2 / 2, Math.min(y, yp(0)) - 50, b.pill1C || '#9DB6E3');
+        if (b.pill) pill(X, b.pill, xb + w2 / 2, Math.min(y2, yp(0)) - 50 - (b.pill1 && Math.abs(Math.min(y, yp(0)) - Math.min(y2, yp(0))) < 44 ? 42 : 0), b.pillC || T.up);
+        if (b.tick) { X.fillStyle = T.ink; X.font = font(800, 18); X.textAlign = 'center'; X.fillText(b.tick, x + bw / 2, bot + 26); }
+        if (b.tick2) { X.fillStyle = T.soft; X.font = font(700, 15); X.fillText(b.tick2, x + bw / 2, bot + 48); }
+        return;
+      }
       X.fillStyle = b.c || '#7A8794'; rr(X, x + bw * 0.14, y, bw * 0.72, h, Math.min(5, bw * 0.2)); X.fill();
       if (b.hi) { X.fillStyle = b.hiC || T.ink; X.font = font(900, 19); X.textAlign = 'center'; X.fillText(b.hiLab || o.fmt(b.v), x + bw / 2, b.v < 0 ? y + 24 : y - 10); }   // 아래로 내려간 막대는 막대 끝 아래에
       if (b.tick) { X.fillStyle = T.soft; X.font = font(700, 17); X.textAlign = 'center'; X.fillText(b.tick, x + bw / 2, bot + 26); }
@@ -39,7 +59,7 @@
       o.dots.forEach(function (v, i) { if (v == null) return; var x = x0 + i * bw + bw / 2, y = yp(v); X.fillStyle = '#FAF8F4'; X.strokeStyle = o.dotC || '#E07B00'; X.lineWidth = 4; X.beginPath(); X.arc(x, y, 8, 0, 7); X.fill(); X.stroke();
         X.fillStyle = o.dotC || '#E07B00'; X.font = font(800, 16); X.textAlign = 'center'; X.fillText(o.dotFmt ? o.dotFmt(v) : o.fmt(v), x, bot + 52); });
     }
-    if (o.legend) { var lx = L, ly = bot + (o.dots ? 92 : 64); o.legend.forEach(function (g2) { X.fillStyle = g2[1]; if (g2[2]) { X.fillRect(lx, ly - 9, 26, 3); } else { rr(X, lx, ly - 18, 22, 22, 4); X.fill(); } X.fillStyle = T.ink; X.font = font(700, 21); X.textAlign = 'left'; X.fillText(g2[0], lx + 32, ly); lx += X.measureText(g2[0]).width + 66; }); }
+    if (o.legend) { var lx = L, ly = bot + (o.dots || o.bars.some(function (b) { return b.tick2; }) ? 92 : 64); o.legend.forEach(function (g2) { X.fillStyle = g2[1]; if (g2[2]) { X.fillRect(lx, ly - 9, 26, 3); } else { rr(X, lx, ly - 18, 22, 22, 4); X.fill(); } X.fillStyle = T.ink; X.font = font(700, 21); X.textAlign = 'left'; X.fillText(g2[0], lx + 32, ly); lx += X.measureText(g2[0]).width + 66; }); }
     foot(X, o.src);
   }
 
@@ -90,6 +110,14 @@
       s.pts.forEach(function (p, i) { if (i) X.lineTo(xp(p[0]), yp(p[1])); else X.moveTo(xp(p[0]), yp(p[1])); }); X.stroke();
     });
     if (o.target != null && o.targetLeft) tlab();
+    (o.marks || []).forEach(function (m) {                                // 최고·최저 같은 점 — 날짜와 값 (연합 그래픽식) · 그래프 안쪽에, 바탕을 깔고
+      var x = xp(m.t), y = yp(m.v); X.fillStyle = m.c; X.beginPath(); X.arc(x, y, 8, 0, 7); X.fill(); X.strokeStyle = '#FAF8F4'; X.lineWidth = 3; X.stroke();
+      X.font = font(800, 18); var w1 = X.measureText(m.lab).width; X.font = font(900, 24); var w = Math.max(w1, X.measureText(m.val).width);
+      var tx = Math.min(Math.max(x, x0 + w / 2 + 14), x1 - w / 2 - 14), ty = m.up || bot - y < 90 ? y - 46 : y + 34;
+      if (ty - 20 < top) ty = y + 34;
+      X.fillStyle = 'rgba(250,248,244,0.9)'; X.fillRect(tx - w / 2 - 6, ty - 20, w + 12, 54);
+      X.textAlign = 'center'; X.fillStyle = T.soft; X.font = font(800, 18); X.fillText(m.lab, tx, ty); X.fillStyle = m.c; X.font = font(900, 24); X.fillText(m.val, tx, ty + 26);
+    });
     var ends = o.series.map(function (s) { var p = s.pts[s.pts.length - 1]; return { s: s, v: p[1], x: xp(p[0]), y: yp(p[1]) }; }).sort(function (a, b) { return a.y - b.y; });
     for (var k = 1; k < ends.length; k++) if (ends[k].y - ends[k - 1].y < 56) ends[k].y = ends[k - 1].y + 56;
     var over = ends.length ? ends[ends.length - 1].y + 28 - (bot + 8) : 0;      // 아래로 밀려 그래프 밖으로 나가면 다 같이 위로
@@ -122,5 +150,50 @@
     foot(X, o.src);
   }
 
+  /* 5) 화살표 등락 — o.items:[{n, sub, v}] · o.avg (점선) */
+  function arrows(X, o) {
+    head(X, o);
+    var it = o.items, n = it.length, top = TOP + 60, bot = BOT - 120, bw = (R - L) / n;
+    var mx = Math.max.apply(null, it.map(function (x) { return Math.abs(x.v); }).concat([0.5]));
+    var pos = it.some(function (x) { return x.v > 0; }), neg = it.some(function (x) { return x.v < 0; });
+    var hi = pos ? Math.max.apply(null, it.map(function (x) { return Math.max(0, x.v); })) : 0, lo = neg ? Math.max.apply(null, it.map(function (x) { return Math.max(0, -x.v); })) : 0;
+    var span = bot - top - 80, z = top + 40 + span * hi / (hi + lo || 1), k = span / (hi + lo || 1);
+    X.strokeStyle = T.ink; X.lineWidth = 2; X.beginPath(); X.moveTo(L, z); X.lineTo(R, z); X.stroke();
+    if (o.avg != null) { var ay = z - o.avg * k; X.strokeStyle = '#E07B00'; X.setLineDash([8, 7]); X.lineWidth = 2.5; X.beginPath(); X.moveTo(L, ay); X.lineTo(R, ay); X.stroke(); X.setLineDash([]); X.font = font(800, 19); var aw = X.measureText(o.avgLab).width; X.fillStyle = '#FAF8F4'; X.fillRect(R - aw - 14, ay - 34, aw + 14, 28); X.fillStyle = '#E07B00'; X.textAlign = 'right'; X.fillText(o.avgLab, R - 4, ay - 12); }
+    it.forEach(function (x, i) {
+      var cx = L + bw * i + bw / 2, h = Math.max(18, Math.abs(x.v) * k), up = x.v >= 0, c = up ? T.up : T.down, sw = Math.min(30, bw * 0.34), hw = Math.min(50, bw * 0.46), hh = Math.min(30, h * 0.6);
+      X.fillStyle = x.hi ? c : (up ? '#E78B83' : '#7FA3E3'); X.beginPath();
+      if (up) { X.moveTo(cx - sw / 2, z); X.lineTo(cx - sw / 2, z - h + hh); X.lineTo(cx - hw / 2, z - h + hh); X.lineTo(cx, z - h); X.lineTo(cx + hw / 2, z - h + hh); X.lineTo(cx + sw / 2, z - h + hh); X.lineTo(cx + sw / 2, z); }
+      else { X.moveTo(cx - sw / 2, z); X.lineTo(cx - sw / 2, z + h - hh); X.lineTo(cx - hw / 2, z + h - hh); X.lineTo(cx, z + h); X.lineTo(cx + hw / 2, z + h - hh); X.lineTo(cx + sw / 2, z + h - hh); X.lineTo(cx + sw / 2, z); }
+      X.closePath(); X.fill();
+      X.fillStyle = c; X.font = font(900, n > 8 ? 20 : 24); X.textAlign = 'center'; X.fillText((x.v > 0 ? '+' : '') + x.v.toFixed(2), cx, up ? z - h - 12 : z + h + 28);
+      X.fillStyle = T.ink; X.font = font(800, n > 8 ? 17 : 20); var nm = x.n.split('\n'); nm.forEach(function (t, j) { X.fillText(t, cx, bot + 10 + j * 22); });
+      if (x.sub) { X.fillStyle = T.soft; X.font = font(700, 15); X.fillText(x.sub, cx, bot + 12 + nm.length * 22); }
+    });
+    foot(X, o.src);
+  }
+
+  /* 6) 도넛 — o.parts:[{n, v(%), c}] · 가운데 로고·이름 */
+  function donut(X, o) {
+    head(X, o);
+    var cx = L + 215, cy = TOP + 320, r0 = 215, r1 = 112, a = -Math.PI / 2, tot = o.parts.reduce(function (t, p) { return t + p.v; }, 0);
+    o.parts.forEach(function (p) {
+      var da = p.v / tot * Math.PI * 2; X.fillStyle = p.c; X.beginPath(); X.arc(cx, cy, r0, a, a + da); X.arc(cx, cy, r1, a + da, a, true); X.closePath(); X.fill();
+      X.strokeStyle = '#FAF8F4'; X.lineWidth = 4; X.stroke();
+      if (p.v >= 6) { var m = a + da / 2, tx = cx + Math.cos(m) * (r0 + r1) / 2, ty = cy + Math.sin(m) * (r0 + r1) / 2; X.fillStyle = p.ink || '#fff'; X.font = font(900, 24); X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(p.v.toFixed(1), tx, ty); X.textBaseline = 'alphabetic'; }
+      a += da;
+    });
+    if (o.logo) { var ls = 90; X.save(); X.beginPath(); X.arc(cx, cy, ls / 2, 0, 7); X.clip(); X.drawImage(o.logo, cx - ls / 2, cy - ls / 2, ls, ls); X.restore(); }
+    var lx = cx + r0 + 40, ly = TOP + 110, rh = Math.min(64, (BOT - 140 - ly) / o.parts.length);
+    o.parts.forEach(function (p, i) {
+      var y = ly + i * rh; X.fillStyle = p.c; rr(X, lx, y - 20, 24, 24, 5); X.fill();
+      X.fillStyle = T.ink; X.textAlign = 'left'; var nf = 22; X.font = font(800, nf); while (nf > 15 && X.measureText(p.n).width > R - lx - 140) { nf--; X.font = font(800, nf); } X.fillText(p.n, lx + 36, y);   // 이름은 자르지 않고 줄인다
+      X.fillStyle = T.soft; X.font = font(700, 16); if (p.sub) X.fillText(p.sub, lx + 36, y + 22);
+      X.fillStyle = T.ink; X.font = font(900, 26); X.textAlign = 'right'; X.fillText(p.v.toFixed(2) + '%', R, y + 2);
+    });
+    foot(X, o.src);
+  }
+
+  base.arrows = arrows; base.donut = donut;
   base.columns = columns; base.multiples = multiples; base.lines = lines; base.corrgrid = corrgrid;
 })();

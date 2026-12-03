@@ -269,10 +269,30 @@ def trade():
 
 # ------------------------------------------------------------------ 4) 한국은행 ECOS (키가 있을 때만)
 ECOS = [  # id, 통계표, 주기, 항목, 이름, 단위
-    ("kr_base", "722Y001", "M", "0101000", "한국은행 기준금리", "%"),
     ("kr_cpi_e", "901Y009", "M", "0", "한국 소비자물가지수", "지수"),
     ("kr_hhdebt", "151Y002", "M", "1110000", "예금은행 가계대출", "십억 원"),
 ]
+
+
+def bok():
+    """한국은행 기준금리 — 한국은행 누리집 '기준금리 추이' 표 (키 필요 없음). 바뀐 날마다 계단으로 저장"""
+    import datetime as _dt
+    t = get("https://www.bok.or.kr/portal/singl/baseRate/list.do?dataSeCd=01&menuNo=200643")
+    rows = []
+    for y, m, d, r in re.findall(r"<td[^>]*>\s*(\d{4})\s*</td>\s*<td[^>]*>\s*(\d{1,2})\s*월\s*(\d{1,2})\s*일\s*</td>\s*<td[^>]*>\s*([\d.]+)\s*</td>", t or ""):
+        rows.append((int(y) * 10000 + int(m) * 100 + int(d), float(r)))
+    rows = sorted(set(rows))
+    if len(rows) < 10 or not (0 <= rows[-1][1] <= 10):
+        STATUS["kr_base"] = {"ok": False, "name": "한국은행 기준금리", "why": "표를 못 읽음 (%d줄)" % len(rows)}
+        return
+    pts = []
+    for i, (k, v) in enumerate(rows):
+        if pts:                                    # 바뀌기 전날까지 이전 금리 (계단)
+            prev = (_dt.date(k // 10000, k // 100 % 100, k % 100) - _dt.timedelta(days=1)).strftime("%Y%m%d")
+            pts.append([int(prev), pts[-1][1]])
+        pts.append([k, v])
+    pts.append([int(TODAY.strftime("%Y%m%d")), rows[-1][1]])
+    save("kr_base", "한국은행 기준금리", "%", "D", "한국은행 · 기준금리 추이", [p for p in pts if p[0] >= 20050101])
 
 
 def ecos():
@@ -295,7 +315,7 @@ def ecos():
 
 def main():
     sys.stdout.reconfigure(line_buffering=True)
-    parts = sys.argv[1:] or ["market", "fred", "trade", "ecos"]
+    parts = sys.argv[1:] or ["market", "fred", "trade", "bok", "ecos"]
     os.makedirs(OUT, exist_ok=True)
     old = {}
     p = os.path.join(OUT, "index.json")
@@ -304,7 +324,7 @@ def main():
     for part in parts:
         print("==", part)
         try:
-            {"market": market, "fred": fred, "trade": trade, "ecos": ecos}[part]()
+            {"market": market, "fred": fred, "trade": trade, "bok": bok, "ecos": ecos}[part]()
         except Exception as e:                    # noqa: BLE001 — 한 부분이 죽어도 나머지는 남긴다
             print("  !! %s 실패: %s" % (part, e))
     items = dict(old)
