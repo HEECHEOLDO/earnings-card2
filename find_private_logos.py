@@ -28,7 +28,7 @@ DIR = os.path.join("logo", "unlisted")
 MAP = "private_logos.json"
 CHECK = "logos_check_private.html"
 FUNDLIKE = re.compile(r"(FUND|PARTNERS|CAPITAL|VENTURE|PRIVATE|EQUITY|INFRA|투융자|투자조합|펀드|조합|인프라|CO-INVEST|OFFSHORE|TOP PICKS|블록버스터)", re.I)
-NO_AUTO = set(['ace, inc.,', 'apple inc. (aapl)', 'arm', 'bioworks', 'cnc', 'cstv', 'd-id', 'earlybird', 'epitone', 'ex', 'factorial', 'g1', 'gardens interactive', 'glass imaging', 'green e origin', 'intellectual discovery', 'international battery', 'khameleon', 'lightnet', 'line next', 'lvis', 'mango materials', 'multitude', 'mythical', 'need', 'new vessel', 'note', 'nuscale power', 'obsidian', 'ola', 'portone holdings', 'ricoh', 'rimac', 'robinhood', 'sensa', 'sita', 'smr', 'swift navigation', 'tesla', 'titan content', 'tsmc', 'usa r.e', 'vast data', 'verizon communications', '경기도', '경기동서순환도로', '경원건설', '금호익스프레스', '노르마', '르노코리아', '리비콘', '메디튤립', '벡스코', '소서', '시나몬', '씨앗', '씽크프리', '아마존닷컴', '아이브', '에너지', '엔에이치엔', '엔투비', '엠에스바이오', '울산방송', '월트 디즈니', '이매진', '인천로봇랜드', '제주국제컨벤션센터', '젠트리', '차일디', '티웨이항공', '파토스', '포스코플랜텍', '플랜텍', '한국통신사업자연합회', '한그루', '해빛'])      # 자동으로 찾은 그림이 틀렸던 이름 (다른 회사·위키 공용 그림)
+NO_AUTO = set(['gmi', 'ace, inc.,', 'apple inc. (aapl)', 'arm', 'bioworks', 'cnc', 'cstv', 'd-id', 'earlybird', 'epitone', 'ex', 'factorial', 'g1', 'gardens interactive', 'glass imaging', 'green e origin', 'intellectual discovery', 'international battery', 'khameleon', 'lightnet', 'line next', 'lvis', 'mango materials', 'multitude', 'mythical', 'need', 'new vessel', 'note', 'nuscale power', 'obsidian', 'ola', 'portone holdings', 'ricoh', 'rimac', 'robinhood', 'sensa', 'sita', 'smr', 'swift navigation', 'tesla', 'titan content', 'tsmc', 'usa r.e', 'vast data', 'verizon communications', '경기도', '경기동서순환도로', '경원건설', '금호익스프레스', '노르마', '르노코리아', '리비콘', '메디튤립', '벡스코', '소서', '시나몬', '씨앗', '씽크프리', '아마존닷컴', '아이브', '에너지', '엔에이치엔', '엔투비', '엠에스바이오', '울산방송', '월트 디즈니', '이매진', '인천로봇랜드', '제주국제컨벤션센터', '젠트리', '차일디', '티웨이항공', '파토스', '포스코플랜텍', '플랜텍', '한국통신사업자연합회', '한그루', '해빛'])      # 자동으로 찾은 그림이 틀렸던 이름 (다른 회사·위키 공용 그림)
 
 
 # 위키 문서 이름이 회사 이름과 다른 곳 (이름 → 영어 위키 문서)
@@ -97,6 +97,28 @@ def key(name):
     return re.sub(r"\s+", " ", name.strip()).lower()
 
 
+# ETF 는 운용사 상표 로고 (운용사가 상장사가 아니면 같은 금융그룹 상장사 로고)
+ETF_BRAND = [(r"^KODEX", "016360"), (r"^TIGER", "006800"), (r"^ACE\b", "071050"), (r"^(RISE|KBSTAR)", "105560"), (r"^SOL\b", "055550"),
+             (r"^(PLUS|ARIRANG)", "000880"), (r"^HANARO", "005940"), (r"^(KIWOOM|KOSEF)", "039490")]
+
+
+def clean(name):
+    """'(해외투자)' '(우)' '주식' '(구.옛 이름)' 같은 꼬리를 떼고 찾는다"""
+    n = re.sub(r"\((해외투자|해외|우|종류주|주|구\.[^)]*)\)|㈜|\(주\)|주식회사", "", name)
+    n = re.sub(r"(보통주|우선주|주식)$", "", n.strip())
+    n = re.sub(r",?\s*(Inc|Ltd|Limited|Co|Corp|LLC|PLC|Pte)\.?$", "", n.strip(), flags=re.I)
+    return n.strip() or name
+
+
+def listed_code(name):
+    """국내 상장사 이름과 같으면 그 회사 로고 (kt주식 · 한진칼주식 · 삼아제약)"""
+    global _LST
+    if "_LST" not in globals():
+        st = json.load(open(os.path.join("data", "mcap.json"), encoding="utf-8")).get("stocks", {})
+        _LST = {re.sub(r"\s+", "", v["n"]).lower(): c for c, v in st.items()}
+    return _LST.get(re.sub(r"\s+", "", clean(name)).lower())
+
+
 def targets(all_):
     d = json.load(open(os.path.join("data", "krcorp.json"), encoding="utf-8"))["funds"]
     out = {}
@@ -163,6 +185,17 @@ def main():
         code = code or k
         if os.path.exists(dst):
             continue
+        import shutil
+        brand = next((c for rx, c in ETF_BRAND if re.search(rx, name.strip(), re.I)), None) or listed_code(name)
+        if brand and os.path.exists(os.path.join("logo", "kr", brand + ".png")):
+            shutil.copyfile(os.path.join("logo", "kr", brand + ".png"), dst)
+            rows.append((code, name, "상장사·운용사 로고 · kr/" + brand, dst))
+            print("  %s %-20s 상장사·운용사 로고 kr/%s" % (code, name[:20], brand))
+            continue
+        name = clean(name)
+        for tb in (DOMAIN, EN_TITLE):                # 꼬리를 뗀 이름으로 적어 둔 홈페이지·문서
+            if k not in tb and key(name) in tb:
+                tb[k] = tb[key(name)]
         ko = bool(re.search(r"[가-힣]", name))
         steps = []
         if k in DOMAIN:
