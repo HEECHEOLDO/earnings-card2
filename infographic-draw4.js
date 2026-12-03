@@ -16,7 +16,7 @@
     var top = o.stats ? TOP + 150 : TOP + 10, bot = BOT - 100;
     if (o.stats) {
       var sw = (R - L) / o.stats.length;
-      o.stats.forEach(function (s, i) { var x = L + sw * i; X.textAlign = 'left'; X.fillStyle = s[2] || T.ink; X.font = font(900, 52); X.fillText(s[0], x, TOP + 44); X.fillStyle = T.soft; X.font = font(700, 21); X.fillText(s[1], x, TOP + 80); });
+      o.stats.forEach(function (s, i) { var x = L + sw * i, fz = 52; X.textAlign = 'left'; X.fillStyle = s[2] || T.ink; X.font = font(900, fz); while (fz > 30 && X.measureText(s[0]).width > sw - 22) { fz -= 2; X.font = font(900, fz); } X.fillText(s[0], x, TOP + 44); X.fillStyle = T.soft; X.font = font(700, 21); X.fillText(s[1], x, TOP + 80); });   // 큰 숫자가 옆 칸을 넘지 않게 줄인다
     }
     var vs = o.bars.map(function (b) { return b.v; }).concat((o.line || []).filter(function (v) { return v != null; }));
     var mx = Math.max.apply(null, vs) * 1.12, mn = Math.min(0, Math.min.apply(null, vs));
