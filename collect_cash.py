@@ -46,7 +46,7 @@ DEBT_ID = {"ifrs-full_ShorttermBorrowings", "ifrs-full_CurrentPortionOfLongtermB
            "dart_ShortTermBorrowings", "dart_LongTermBorrowingsGross", "dart_CurrentPortionOfBonds", "dart_CurrentPortionOfLongTermBorrowings",
            "ifrs-full_CurrentLoansReceivedAndCurrentPortionOfNoncurrentLoansReceived", "ifrs-full_NoncurrentPortionOfNoncurrentLoansReceived"}
 DEBT_TOTAL = {"차입금", "차입금및사채", "사채및차입금", "차입부채"}
-RULE = 4                                   # 검산 규칙이 바뀌면 올린다 — 옛 규칙 값은 다시 모은다
+RULE = 5                                   # 검산 규칙이 바뀌면 올린다 — 옛 규칙 값은 다시 모은다
 VAGUE = re.compile(r"^(단기|장기|유동|비유동)?금융부채$")
 MIXED = re.compile(r"차입.*리스|리스.*차입")          # 성우하이텍: '리스부채를 포함한 차입금' — 빚과 리스를 나눌 수 없다
 OTHER_FL = re.compile(r"기타.*금융부채")                # 한전·HD현대·LF: 차입금이 '기타 금융부채' 안에 있다
@@ -92,7 +92,7 @@ def parse(rows):
             elif aid in STFI_ID or nm == "단기금융상품":
                 stfi = (stfi or 0) + v
                 stfa += v; fa_names.append(nm)
-            elif STFA_RX.search(nm) and not STFA_NO.search(nm) and (i in cur or nm.startswith("단기") or ("Current" in aid and "Noncurrent" not in aid)):
+            elif STFA_RX.search(nm) and not STFA_NO.search(nm) and "noncurrent" not in aid.lower() and (i in cur or nm.startswith("단기") or ("Current" in aid and "Noncurrent" not in aid)):
                 stfa += v; fa_names.append(nm)
             elif aid == "ifrs-full_Assets" or nm == "자산총계":
                 assets = v
