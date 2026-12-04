@@ -45,6 +45,7 @@ DEBT_ID = {"ifrs-full_ShorttermBorrowings", "ifrs-full_CurrentPortionOfLongtermB
            "ifrs-full_Borrowings", "ifrs-full_CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings", "ifrs-full_NoncurrentPortionOfNoncurrentBorrowings",
            "dart_ShortTermBorrowings", "dart_LongTermBorrowingsGross", "dart_CurrentPortionOfBonds", "dart_CurrentPortionOfLongTermBorrowings"}
 DEBT_TOTAL = {"차입금", "차입금및사채", "사채및차입금", "차입부채"}
+VAGUE = re.compile(r"^(단기|장기|유동|비유동)?금융부채$")
 STFA_RX = re.compile(r"금융상품|금융자산|투자자산|매매증권")
 STFA_NO = re.compile(r"파생|기타|대여|매출|미수|보증|장기|비유동|리스|사용권|관계|종속|공동")
 
@@ -95,9 +96,13 @@ def parse(rows):
                 liab = v
             elif aid in DEBT_ID or (DEBT_RX.search(nm) and not DEBT_NO.search(nm)):
                 names[nm] = names.get(nm, 0) + v
-        if names and any(k in names for k in DEBT_TOTAL) and any(k not in DEBT_TOTAL for k in names):
+        tot = sum(v for k, v in names.items() if k in DEBT_TOTAL)
+        det = sum(v for k, v in names.items() if k not in DEBT_TOTAL)
+        if tot and det and abs(det - tot) <= 0.02 * tot:
             for k in DEBT_TOTAL:
-                names.pop(k, None)              # 합계 줄과 세부 줄이 같이 있으면 합계는 빼고
+                names.pop(k, None)              # 합계 줄 = 세부 줄 합이면 합계는 빼고 (DL처럼 '차입금및사채'가 비유동 한 줄이면 둘 다 센다)
+        if not names and any(VAGUE.match(n) for n in nms):
+            return None if key == "now" else out   # 차입금이 '금융부채' 한 줄에 섞여 있으면 빚을 확인 못 함 — 싣지 않는다
         debt = sum(names.values())
         if cash is None or assets is None or liab is None:
             return None if key == "now" else out
