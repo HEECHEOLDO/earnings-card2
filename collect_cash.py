@@ -1,0 +1,155 @@
+"""
+국내 상장사 현금 보유액 · 순현금 — 인포그래픽 '현금 부자' · '시총 대비 순현금' · '회사 곳간'.
+
+순현금 (정홍식 연구원 스몰캡 스터디 기준)
+  = (현금및현금성자산 + 단기금융자산) - 이자 내는 빚(장·단기 차입금, 장·단기 사채 등)
+  · 단기금융자산 = 유동자산 칸의 단기금융상품 · 단기투자자산 · 단기매매증권 · 유동 당기손익/상각후원가/기타포괄손익 금융자산
+    (파생상품자산 · 기타금융자산(대부분 미수금·보증금) · 대여금은 빼고)
+  · 이자 내는 빚 = 단기차입금 + 유동성장기차입금·유동성사채 + 사채 + 장기차입금 + 전환·교환·신주인수권부사채
+    (리스부채는 넣지 않는다)
+  · stfi 는 그중 '단기금융상품' 한 줄만 따로 (좁은 기준으로도 볼 수 있게)
+
+자료: DART 단일회사 전체 재무제표 (fnlttSinglAcntAll) — 가장 최근 정기보고서, 연결 우선 · 없으면 별도.
+같은 응답의 '전기말' 칸으로 작년 말 값도 같이 담는다.
+
+검산 (하나라도 어긋나면 싣지 않는다):
+  · 현금 보유액 ≤ 자산총계, 차입금 ≤ 부채총계, 모두 0 이상
+  · '차입금' 합계 줄과 단기·장기 세부 줄이 함께 있으면 합계 줄은 뺀다 (두 번 세지 않게)
+
+결과: data/cash.json  {"asof", "items": {종목코드: {n, p, end, fs, cash, stfi, debt, assets, liab, prev: {...}}}}  (단위 억 원)
+실행: python3 -u collect_cash.py            (최근 보고서가 바뀐 회사만, 호출 상한 CASH_BUDGET)
+      python3 -u collect_cash.py --all      (전부 다시)
+"""
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+
+import collect as C
+
+OUT = os.path.join("data", "cash.json")
+BUDGET = int(os.environ.get("CASH_BUDGET", "3000"))
+LIMIT = float(os.environ.get("CASH_MIN", "80")) * 60
+KST = timezone(timedelta(hours=9))
+REP = [("11014", "3Q", "0930"), ("11012", "2Q", "0630"), ("11013", "1Q", "0331"), ("11011", "4Q", "1231")]
+
+N = lambda s: re.sub(r"[\s()·ㆍ,]", "", s or "")
+CASH_ID = {"ifrs-full_CashAndCashEquivalents"}
+STFI_ID = {"dart_ShortTermDepositsNotClassifiedAsCashEquivalents", "ifrs-full_ShorttermDepositsNotClassifiedAsCashEquivalents"}
+DEBT_RX = re.compile(r"^(단기|장기|유동성장기|유동성)?(차입금|사채|장기차입금|장기부채|사채및차입금)$|^(유동성)?(전환|교환|신주인수권부|상환전환)사채$")
+DEBT_TOTAL = {"차입금", "차입금및사채", "사채및차입금"}
+STFA_RX = re.compile(r"금융상품|금융자산|투자자산|매매증권")
+STFA_NO = re.compile(r"파생|기타|대여|매출|미수|보증|장기|비유동|리스|사용권|관계|종속|공동")
+
+
+def amt(v):
+    v = C.to_num(v)
+    return None if v is None else v / 1e8
+
+
+def parse(rows):
+    """재무상태표 줄에서 이번·전기말 값. 못 맞추면 None"""
+    bs = [r for r in rows if (r.get("sj_div") or "") == "BS"]
+    if not bs:
+        return None
+    nms = [N(r.get("account_nm")) for r in bs]
+    i0 = nms.index("유동자산") if "유동자산" in nms else -1
+    i1 = nms.index("비유동자산") if "비유동자산" in nms else -1
+    cur = set(range(i0 + 1, i1)) if 0 <= i0 < i1 else set()      # 유동자산 칸 (순서로 판단)
+    out = {}
+    for col, key in (("thstrm_amount", "now"), ("frmtrm_amount", "prev")):
+        cash = stfi = assets = liab = None
+        stfa, fa_names = 0.0, []
+        debt, names = 0.0, {}
+        for i, r in enumerate(bs):
+            nm, aid, v = N(r.get("account_nm")), r.get("account_id") or "", amt(r.get(col))
+            if v is None:
+                continue
+            if aid in CASH_ID or nm == "현금및현금성자산":
+                cash = v if cash is None else cash
+            elif aid in STFI_ID or nm == "단기금융상품":
+                stfi = (stfi or 0) + v
+                stfa += v; fa_names.append(nm)
+            elif STFA_RX.search(nm) and not STFA_NO.search(nm) and (i in cur or nm.startswith("단기") or ("Current" in aid and "Noncurrent" not in aid)):
+                stfa += v; fa_names.append(nm)
+            elif aid == "ifrs-full_Assets" or nm == "자산총계":
+                assets = v
+            elif aid == "ifrs-full_Liabilities" or nm == "부채총계":
+                liab = v
+            elif DEBT_RX.match(nm):
+                names[nm] = names.get(nm, 0) + v
+        if names and any(k in names for k in DEBT_TOTAL) and any(k not in DEBT_TOTAL for k in names):
+            for k in DEBT_TOTAL:
+                names.pop(k, None)              # 합계 줄과 세부 줄이 같이 있으면 합계는 빼고
+        debt = sum(names.values())
+        if cash is None or assets is None or liab is None:
+            return None if key == "now" else out
+        if cash < 0 or stfa < 0 or debt < 0 or cash + stfa > assets * 1.0001 or debt > liab * 1.0001:
+            return None if key == "now" else out
+        out[key] = {"cash": round(cash, 1), "stfi": round(stfi or 0, 1), "stfa": round(stfa, 1), "fa_items": fa_names, "debt": round(debt, 1), "assets": round(assets, 1), "liab": round(liab, 1),
+                    "debt_items": sorted(names)}
+    return out
+
+
+def latest(corp, year):
+    """가장 최근 정기보고서 하나 (올해 3Q → 2Q → 1Q → 작년 사업보고서)"""
+    for y, (rc, tag, md) in [(year, r) for r in REP[:3]] + [(year - 1, REP[3])]:
+        for fs in ("CFS", "OFS"):
+            if C._call_count >= BUDGET or C.ABORT:
+                return None
+            res = C.api_get("fnlttSinglAcntAll.json", {"corp_code": corp, "bsns_year": str(y), "reprt_code": rc, "fs_div": fs})
+            if res and res.get("status") == "000" and res.get("list"):
+                rows = res["list"]
+                if any((r.get("currency") or "").upper() == "USD" for r in rows):
+                    C.to_krw(rows, y)
+                return y, tag, md, fs, rows
+    return None
+
+
+def main():
+    C.API_KEY = C.get_key()
+    cm = C.load_corp_map()
+    idx = json.load(open(os.path.join("data", "index.json"), encoding="utf-8"))
+    codes = [c["code"] for c in idx.get("companies", []) if c.get("code") in cm]
+    old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {"items": {}}
+    items = old.get("items", {})
+    now = datetime.now(KST)
+    year = now.year
+    t0 = time.time()
+    n = {"넣음": 0, "그대로": 0, "자료 없음": 0, "검산 어긋남": 0}
+    allm = "--all" in sys.argv
+    # 최근 보고서가 바뀌었을 수 있는 회사부터: 저장된 보고서가 오래된 순
+    codes.sort(key=lambda c: (items.get(c, {}).get("end", "0"), c))
+    for code in codes:
+        if C._call_count >= BUDGET or C.ABORT or time.time() - t0 > LIMIT:
+            break
+        it = items.get(code)
+        if it and not allm and it.get("checked", "") >= (now - timedelta(days=6)).strftime("%Y%m%d"):
+            n["그대로"] += 1
+            continue
+        got = latest(cm[code]["corp_code"], year)
+        if not got:
+            n["자료 없음"] += 1
+            if it:
+                it["checked"] = now.strftime("%Y%m%d")
+            continue
+        y, tag, md, fs, rows = got
+        v = parse(rows)
+        if not v or "now" not in v:
+            n["검산 어긋남"] += 1
+            print("  어긋남", code, cm[code]["name"], y, tag, flush=True)
+            continue
+        rec = dict(v["now"], n=cm[code]["name"], p="%d.%s" % (y, tag), end="%d%s" % (y, md), fs=fs, checked=now.strftime("%Y%m%d"))
+        if "prev" in v:
+            rec["prev"] = dict(v["prev"], end="%d1231" % (y - 1))
+        items[code] = rec
+        n["넣음"] += 1
+    json.dump({"asof": now.strftime("%Y%m%d"), "rule": "순현금=(현금및현금성자산+단기금융자산)-이자 내는 빚(장·단기 차입금·사채, 리스부채 빼고) · 정홍식 스몰캡 스터디 기준 · 억 원",
+               "items": items}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("현금 끝:", n, "· 모두", len(items), "곳 · DART 호출", C._call_count, "·", int(time.time() - t0), "초")
+
+
+if __name__ == "__main__":
+    main()
