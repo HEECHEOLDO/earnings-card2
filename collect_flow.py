@@ -1530,6 +1530,10 @@ def build_index():
             d = jl(os.path.join(OUT, fn), {})
             m = d.get("market") or ("UL" if (len(code) == 8 and code.isdigit()) else "KR" if (len(code) == 6 and code[:1].isdigit()) else "US")
             idx[code] = {"n": d.get("name") or code, "m": m, "p": d.get("period")}
+            g = (d.get("cum_segs") or d.get("segs")) if d.get("seg_kind") == "지역" else None
+            if m == "KR" and g:                     # 지역별 매출 — 인포그래픽 '해외에서 버는 회사' (누적이 있으면 누적)
+                idx[code]["g"] = [[x[0], round(x[1], 1)] for x in g if isinstance(x, list) and len(x) == 2 and x[1]]
+                idx[code]["gl"] = d.get("cum_lab") if d.get("cum_segs") else d.get("period")
     json.dump({"updated": TODAY.isoformat(), "items": idx}, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     json.dump({"updated": TODAY.isoformat(), "note": "카드·DART API 는 맞는데 국내 실적 탭 숫자가 다른 회사 — 실적 탭 점검 대상", "items": XTAB},
               open(os.path.join(OUT, "_tabdiff.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
