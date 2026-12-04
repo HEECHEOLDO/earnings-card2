@@ -45,6 +45,7 @@ DEBT_ID = {"ifrs-full_ShorttermBorrowings", "ifrs-full_CurrentPortionOfLongtermB
            "ifrs-full_Borrowings", "ifrs-full_CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings", "ifrs-full_NoncurrentPortionOfNoncurrentBorrowings",
            "dart_ShortTermBorrowings", "dart_LongTermBorrowingsGross", "dart_CurrentPortionOfBonds", "dart_CurrentPortionOfLongTermBorrowings"}
 DEBT_TOTAL = {"차입금", "차입금및사채", "사채및차입금", "차입부채"}
+RULE = 3                                   # 검산 규칙이 바뀌면 올린다 — 옛 규칙 값은 다시 모은다
 VAGUE = re.compile(r"^(단기|장기|유동|비유동)?금융부채$")
 STFA_RX = re.compile(r"금융상품|금융자산|투자자산|매매증권")
 STFA_NO = re.compile(r"파생|기타|대여|매출|미수|보증|장기|비유동|리스|사용권|관계|종속|공동")
@@ -141,14 +142,14 @@ def main():
     n = {"넣음": 0, "그대로": 0, "자료 없음": 0, "검산 어긋남": 0}
     allm = "--all" in sys.argv
     # 최근 보고서가 바뀌었을 수 있는 회사부터: 저장된 보고서가 오래된 순
-    codes.sort(key=lambda c: (items.get(c, {}).get("end", "0"), c))
+    codes.sort(key=lambda c: (items.get(c, {}).get("r") == RULE, items.get(c, {}).get("end", "0"), c))   # 새 기준으로 안 본 회사부터
     if DUMP:
         codes = [c for c in DUMP if c in cm]
     for code in codes:
         if C._call_count >= BUDGET or C.ABORT or time.time() - t0 > LIMIT:
             break
         it = items.get(code)
-        if it and not allm and not DUMP and it.get("checked", "") >= (now - timedelta(days=6)).strftime("%Y%m%d"):
+        if it and it.get("r") == RULE and not allm and not DUMP and it.get("checked", "") >= (now - timedelta(days=6)).strftime("%Y%m%d"):
             n["그대로"] += 1
             continue
         got = latest(cm[code]["corp_code"], year)
@@ -173,13 +174,14 @@ def main():
             n["검산 어긋남"] += 1
             print("  어긋남", code, cm[code]["name"], y, tag, flush=True)
             continue
-        rec = dict(v["now"], n=cm[code]["name"], p="%d.%s" % (y, tag), end="%d%s" % (y, md), fs=fs, checked=now.strftime("%Y%m%d"))
+        rec = dict(v["now"], n=cm[code]["name"], p="%d.%s" % (y, tag), end="%d%s" % (y, md), fs=fs, checked=now.strftime("%Y%m%d"), r=RULE)
         if "prev" in v:
             rec["prev"] = dict(v["prev"], end="%d1231" % (y - 1))
         items[code] = rec
         n["넣음"] += 1
     if DUMP:
         return
+    items = {k: v for k, v in items.items() if v.get("r") == RULE}   # 예전 기준으로 모은 값은 싣지 않는다 (금융 자회사·빚 줄 고친 뒤)
     json.dump({"v": 2, "asof": now.strftime("%Y%m%d"), "rule": "순현금=(현금및현금성자산+단기금융자산)-이자 내는 빚(장·단기 차입금·사채, 리스부채 빼고) · 정홍식 스몰캡 스터디 기준 · 억 원",
                "items": items}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("현금 끝:", n, "· 모두", len(items), "곳 · DART 호출", C._call_count, "·", int(time.time() - t0), "초")
