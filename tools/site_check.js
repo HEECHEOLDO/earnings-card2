@@ -74,8 +74,11 @@ async function check(page, tab) {
       for (let i = 0; i < U.length; i++) for (let j = i + 1; j < U.length; j++) {
         const a = U[i], b = U[j];
         const ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
-        if (ix > 3 && iy > 3 && ix * iy > 0.25 * Math.min(a.w * a.h, b.w * b.h)) ov.push(a.s.slice(0, 20) + ' ⟷ ' + b.s.slice(0, 20));
+        if (ix > 4 && iy > 4 && ix * iy > 0.08 * Math.min(a.w * a.h, b.w * b.h)) ov.push(a.s.slice(0, 20) + ' ⟷ ' + b.s.slice(0, 20));   // 조금만 걸쳐도 잡는다
       }
+      // 제목 자리 침범: 그래프 이름표(작은 글)가 카드 위 제목 칸(높이의 24% 안)으로 올라오면 — 제목은 따로 그려 목록에 없어서 자리로 본다
+      const tb = Math.max(0, ...U.filter(t => t.h >= 38 && t.y < c.height * 0.25).map(t => t.y + t.h));   // 제목(큰 글) 아래 끝
+      if (tb) for (const t of U) if (t.h < 30 && t.y < tb + 2 && t.y + t.h > c.height * 0.08 && t.x < c.width * 0.92) ov.push('제목 ⟷ ' + t.s.slice(0, 20));
       const words = U.map(t => t.s).join(' ');
       const eng = [...new Set((words.match(/[A-Za-z][A-Za-z&.'-]{3,}/g) || []))];
       const ds = [...words.matchAll(/(20\d\d)[.\-/년 ]\s?(\d{1,2})[.\-/월 ]\s?(\d{1,2})/g)].map(m => m[1] + String(m[2]).padStart(2, '0') + String(m[3]).padStart(2, '0'));
