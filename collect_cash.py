@@ -39,14 +39,17 @@ REP = [("11014", "3Q", "0930"), ("11012", "2Q", "0630"), ("11013", "1Q", "0331")
 N = lambda s: re.sub(r"[\s()·ㆍ,]", "", s or "")
 CASH_ID = {"ifrs-full_CashAndCashEquivalents"}
 STFI_ID = {"dart_ShortTermDepositsNotClassifiedAsCashEquivalents", "ifrs-full_ShorttermDepositsNotClassifiedAsCashEquivalents"}
-DEBT_RX = re.compile(r"차입금|사채$|^(유동성)?장기부채$|^사채")
+DEBT_RX = re.compile(r"차입금|차입부채|사채$|^(유동성)?장기부채$|^사채")
 DEBT_NO = re.compile(r"할인|할증|이자|미지급|리스|충당|파생|전환권|상환권|부채성|보증|예수|계약|기타")
 DEBT_ID = {"ifrs-full_ShorttermBorrowings", "ifrs-full_CurrentPortionOfLongtermBorrowings", "ifrs-full_LongtermBorrowings", "dart_BondsIssued",
            "ifrs-full_Borrowings", "ifrs-full_CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings", "ifrs-full_NoncurrentPortionOfNoncurrentBorrowings",
-           "dart_ShortTermBorrowings", "dart_LongTermBorrowingsGross", "dart_CurrentPortionOfBonds", "dart_CurrentPortionOfLongTermBorrowings"}
+           "dart_ShortTermBorrowings", "dart_LongTermBorrowingsGross", "dart_CurrentPortionOfBonds", "dart_CurrentPortionOfLongTermBorrowings",
+           "ifrs-full_CurrentLoansReceivedAndCurrentPortionOfNoncurrentLoansReceived", "ifrs-full_NoncurrentPortionOfNoncurrentLoansReceived"}
 DEBT_TOTAL = {"차입금", "차입금및사채", "사채및차입금", "차입부채"}
-RULE = 3                                   # 검산 규칙이 바뀌면 올린다 — 옛 규칙 값은 다시 모은다
+RULE = 4                                   # 검산 규칙이 바뀌면 올린다 — 옛 규칙 값은 다시 모은다
 VAGUE = re.compile(r"^(단기|장기|유동|비유동)?금융부채$")
+MIXED = re.compile(r"차입.*리스|리스.*차입")          # 성우하이텍: '리스부채를 포함한 차입금' — 빚과 리스를 나눌 수 없다
+OTHER_FL = re.compile(r"기타.*금융부채")                # 한전·HD현대·LF: 차입금이 '기타 금융부채' 안에 있다
 STFA_RX = re.compile(r"금융상품|금융자산|투자자산|매매증권")
 STFA_NO = re.compile(r"파생|기타|대여|매출|미수|보증|장기|비유동|리스|사용권|관계|종속|공동")
 
@@ -104,6 +107,11 @@ def parse(rows):
                 names.pop(k, None)              # 합계 줄 = 세부 줄 합이면 합계는 빼고 (DL처럼 '차입금및사채'가 비유동 한 줄이면 둘 다 센다)
         if not names and any(VAGUE.match(n) for n in nms):
             return None if key == "now" else out   # 차입금이 '금융부채' 한 줄에 섞여 있으면 빚을 확인 못 함 — 싣지 않는다
+        if any(MIXED.search(n) for n in nms):
+            return None if key == "now" else out
+        other = sum(amt(r.get(col)) or 0 for r in bs if OTHER_FL.search(N(r.get("account_nm"))))
+        if not names and liab and other > 0.05 * liab:
+            return None if key == "now" else out   # 빚 줄이 없는데 '기타 금융부채'가 크면 그 안에 차입금이 있을 수 있다 — 싣지 않는다
         debt = sum(names.values())
         if cash is None or assets is None or liab is None:
             return None if key == "now" else out
