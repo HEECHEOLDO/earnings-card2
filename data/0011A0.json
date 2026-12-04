@@ -1,0 +1,49 @@
+{
+ "name": "액스비스",
+ "split_adjusted": false,
+ "legal_name": "액스비스",
+ "code": "0011A0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 565.7,
+   "op": 43.1,
+   "ni": 50.1,
+   "assets": 724.2,
+   "liab": 443.1,
+   "equity": 281.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 110.6,
+   "op": 7.9,
+   "ni": 11.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 120.5,
+   "op": -3.3,
+   "ni": -2.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 223.5,
+   "op": 8.0,
+   "ni": 1.5
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

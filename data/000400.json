@@ -1,0 +1,126 @@
+{
+ "name": "롯데손해보험",
+ "split_adjusted": false,
+ "legal_name": "롯데손해보험",
+ "code": "000400",
+ "market": "코스피",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": null,
+   "op": 3962.9,
+   "ni": 3016.4,
+   "assets": 148429.8,
+   "liab": 135867.5,
+   "equity": 12562.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": null,
+   "op": 310.6,
+   "ni": 242.2,
+   "assets": 155414.8,
+   "liab": 147472.4,
+   "equity": 7942.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": null,
+   "op": 647.4,
+   "ni": 513.3,
+   "assets": 144103.0,
+   "liab": 137968.0,
+   "equity": 6135.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2023,
+   "q": 1,
+   "rev": null,
+   "op": 513.9,
+   "ni": 387.6,
+   "fq": 4
+  },
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": null,
+   "op": -767.6,
+   "ni": -601.9,
+   "fq": 4
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": null,
+   "op": 511.5,
+   "ni": 408.7,
+   "fq": 1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": null,
+   "op": 328.2,
+   "ni": 253.9,
+   "fq": 2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": null,
+   "op": -645.7,
+   "ni": -476.6,
+   "fq": 4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": null,
+   "op": 130.1,
+   "ni": 112.8,
+   "fq": 1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": null,
+   "op": 482.7,
+   "ni": 361.8,
+   "fq": 2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": null,
+   "op": -284.6,
+   "ni": -197.7,
+   "fq": 1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": null,
+   "op": 30.6,
+   "ni": 13.1,
+   "fq": 2
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 3
+}

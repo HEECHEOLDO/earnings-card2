@@ -1,0 +1,28 @@
+{
+ "name": "매드업",
+ "split_adjusted": false,
+ "legal_name": "매드업",
+ "code": "0039P0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 182.6,
+   "op": 37.9,
+   "ni": 42.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 183.1,
+   "op": 23.7,
+   "ni": 20.6
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

@@ -1,0 +1,35 @@
+{
+ "name": "하나35호스팩",
+ "split_adjusted": false,
+ "legal_name": "하나35호스팩",
+ "code": "0041L0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.0,
+   "op": -0.0,
+   "ni": 0.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.6
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

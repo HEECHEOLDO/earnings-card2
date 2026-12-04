@@ -1,0 +1,42 @@
+{
+ "name": "메리츠제1호스팩",
+ "split_adjusted": false,
+ "legal_name": "메리츠제1호스팩",
+ "code": "0088D0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 0.0,
+   "op": -0.3,
+   "ni": -0.3,
+   "assets": 130.8,
+   "liab": 17.4,
+   "equity": 113.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.0,
+   "op": -0.0,
+   "ni": 0.5
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

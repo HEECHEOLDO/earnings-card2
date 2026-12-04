@@ -1,0 +1,49 @@
+{
+ "name": "페스카로",
+ "split_adjusted": false,
+ "legal_name": "페스카로",
+ "code": "0015S0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 166.3,
+   "op": 8.8,
+   "ni": 25.6,
+   "assets": 657.6,
+   "liab": 47.6,
+   "equity": 609.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 65.5,
+   "op": 5.7,
+   "ni": 9.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 105.1,
+   "op": 5.3,
+   "ni": 13.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 128.2,
+   "op": -2.7,
+   "ni": -5.9
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

@@ -1,0 +1,49 @@
+{
+ "name": "덕양에너젠",
+ "split_adjusted": false,
+ "legal_name": "덕양에너젠",
+ "code": "0001A0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 1432.0,
+   "op": 66.8,
+   "ni": 45.2,
+   "assets": 1008.1,
+   "liab": 583.3,
+   "equity": 424.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 369.8,
+   "op": 13.9,
+   "ni": 8.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 353.2,
+   "op": 31.9,
+   "ni": 4.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 420.3,
+   "op": 23.7,
+   "ni": 5.8
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

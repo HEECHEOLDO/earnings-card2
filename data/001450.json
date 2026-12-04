@@ -1,0 +1,124 @@
+{
+ "name": "현대해상",
+ "split_adjusted": false,
+ "legal_name": "현대해상",
+ "code": "001450",
+ "market": "코스피",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": null,
+   "op": 7882.2,
+   "ni": 6078.3,
+   "assets": 440879.9,
+   "liab": 380325.9,
+   "equity": 60553.9,
+   "dps": 2063.0,
+   "payout": 26.6,
+   "yield": 5.8,
+   "dps_adj": 2063.0
+  },
+  {
+   "p": 2024,
+   "rev": null,
+   "op": 12440.7,
+   "ni": 8505.3,
+   "assets": 485237.9,
+   "liab": 437804.1,
+   "equity": 47433.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": null,
+   "op": 12609.9,
+   "ni": 10198.2,
+   "assets": 504296.5,
+   "liab": 452721.3,
+   "equity": 51575.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": null,
+   "op": 4652.5,
+   "ni": 3477.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": null,
+   "op": 2956.4,
+   "ni": 2122.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": null,
+   "op": -749.8,
+   "ni": -827.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": null,
+   "op": 2837.0,
+   "ni": 2038.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": null,
+   "op": 3975.1,
+   "ni": 3006.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": null,
+   "op": 7076.8,
+   "ni": 6298.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": null,
+   "op": -1279.0,
+   "ni": -1145.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": null,
+   "op": 3244.9,
+   "ni": 2364.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": null,
+   "op": 5286.9,
+   "ni": 4183.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": null,
+   "op": 2757.7,
+   "ni": 2102.7
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

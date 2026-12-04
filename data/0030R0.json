@@ -1,0 +1,40 @@
+{
+ "name": "대신밸류리츠",
+ "split_adjusted": false,
+ "legal_name": "대신밸류리츠",
+ "code": "0030R0",
+ "market": "코스피",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 94.5,
+   "op": 66.7,
+   "ni": 20.7,
+   "assets": 7209.9,
+   "liab": 4285.2,
+   "equity": 2924.7,
+   "dps": 98.0,
+   "payout": 235.22,
+   "yield": 1.96,
+   "dps_adj": 98.0
+  },
+  {
+   "p": 2026,
+   "rev": 88.3,
+   "op": 66.6,
+   "ni": 19.4,
+   "assets": 7166.2,
+   "liab": 4312.6,
+   "equity": 2853.5,
+   "dps": 73.0,
+   "payout": 223.58,
+   "yield": 1.74,
+   "dps_adj": 73.0
+  }
+ ],
+ "quarterly": [],
+ "q_method": "strict",
+ "fy_end": 12
+}

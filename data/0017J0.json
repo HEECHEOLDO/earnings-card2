@@ -1,0 +1,35 @@
+{
+ "name": "세미티에스",
+ "split_adjusted": false,
+ "legal_name": "세미티에스",
+ "code": "0017J0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 127.0,
+   "op": 44.6,
+   "ni": 54.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 24.9,
+   "op": -4.1,
+   "ni": -175.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 101.4,
+   "op": 34.2,
+   "ni": 21.2
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

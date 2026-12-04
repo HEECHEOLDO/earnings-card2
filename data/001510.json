@@ -1,0 +1,124 @@
+{
+ "name": "SK증권",
+ "split_adjusted": false,
+ "legal_name": "SK증권",
+ "code": "001510",
+ "market": "코스피",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": null,
+   "op": 131.0,
+   "ni": 31.9,
+   "assets": 64490.9,
+   "liab": 58018.6,
+   "equity": 6472.4,
+   "dps": 2.0,
+   "payout": 26.83,
+   "yield": 0.31,
+   "dps_adj": 2.0
+  },
+  {
+   "p": 2024,
+   "rev": null,
+   "op": -1078.8,
+   "ni": -832.7,
+   "assets": 61093.0,
+   "liab": 55500.2,
+   "equity": 5592.8,
+   "dps": 1.0,
+   "payout": -0.53,
+   "yield": 0.21,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2025,
+   "rev": null,
+   "op": 77.9,
+   "ni": 287.0,
+   "assets": 68595.4,
+   "liab": 62549.2,
+   "equity": 6046.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": null,
+   "op": -612.3,
+   "ni": -476.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": null,
+   "op": -12.7,
+   "ni": 9.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": null,
+   "op": -314.7,
+   "ni": -307.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": null,
+   "op": 5.3,
+   "ni": 26.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": null,
+   "op": 46.8,
+   "ni": 128.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": null,
+   "op": 82.6,
+   "ni": 188.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": null,
+   "op": -56.9,
+   "ni": -56.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": null,
+   "op": 287.0,
+   "ni": 233.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": null,
+   "op": 225.5,
+   "ni": 335.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": null,
+   "op": -38.2,
+   "ni": 17.7
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

@@ -1,0 +1,49 @@
+{
+ "name": "카나프테라퓨틱스",
+ "split_adjusted": false,
+ "legal_name": "카나프테라퓨틱스",
+ "code": "0082N0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 55.6,
+   "op": -42.7,
+   "ni": -355.6,
+   "assets": 154.6,
+   "liab": 30.8,
+   "equity": 123.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.8,
+   "op": -54.2,
+   "ni": -53.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.7,
+   "op": -47.0,
+   "ni": -43.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.2,
+   "op": -35.5,
+   "ni": -32.2
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

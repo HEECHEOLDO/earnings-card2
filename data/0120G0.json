@@ -1,0 +1,49 @@
+{
+ "name": "삼양바이오팜",
+ "split_adjusted": false,
+ "legal_name": "삼양바이오팜",
+ "code": "0120G0",
+ "market": "코스피",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 285.9,
+   "op": 26.9,
+   "ni": 22.4,
+   "assets": 3392.8,
+   "liab": 1045.5,
+   "equity": 2347.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 311.7,
+   "op": 13.9,
+   "ni": 25.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 358.6,
+   "op": 7.5,
+   "ni": 13.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 330.4,
+   "op": 8.8,
+   "ni": -1.7
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

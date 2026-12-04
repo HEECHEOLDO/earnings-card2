@@ -1,0 +1,63 @@
+{
+ "name": "KB제32호스팩",
+ "split_adjusted": false,
+ "legal_name": "KB제32호스팩",
+ "code": "0037T0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 0.0,
+   "op": -0.6,
+   "ni": 0.6,
+   "assets": 145.0,
+   "liab": 20.9,
+   "equity": 124.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.0,
+   "op": -0.2,
+   "ni": 0.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.0,
+   "op": -0.2,
+   "ni": 0.5
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

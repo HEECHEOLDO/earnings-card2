@@ -1,0 +1,49 @@
+{
+ "name": "삼성에피스홀딩스",
+ "split_adjusted": false,
+ "legal_name": "삼성에피스홀딩스",
+ "code": "0126Z0",
+ "market": "코스피",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 2516.9,
+   "op": -636.4,
+   "ni": 853.1,
+   "assets": 77155.8,
+   "liab": 18098.2,
+   "equity": 59057.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 4538.9,
+   "op": 905.5,
+   "ni": 994.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3918.9,
+   "op": 587.4,
+   "ni": 858.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 4419.1,
+   "op": 1050.9,
+   "ni": 962.6
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

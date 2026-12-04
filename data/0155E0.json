@@ -1,0 +1,42 @@
+{
+ "name": "해치텍",
+ "split_adjusted": false,
+ "legal_name": "해치텍",
+ "code": "0155E0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 140.8,
+   "op": -24.0,
+   "ni": -80.3,
+   "assets": 140.3,
+   "liab": 60.6,
+   "equity": 79.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 49.8,
+   "op": -1.1,
+   "ni": 0.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 45.5,
+   "op": -5.0,
+   "ni": -10.0
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

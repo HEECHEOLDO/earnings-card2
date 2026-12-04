@@ -1,0 +1,63 @@
+{
+ "name": "아로마티카",
+ "split_adjusted": false,
+ "legal_name": "아로마티카",
+ "code": "0015N0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 511.9,
+   "op": 51.4,
+   "ni": 45.8,
+   "assets": 516.0,
+   "liab": 90.9,
+   "equity": 425.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 129.8,
+   "op": 19.1,
+   "ni": 15.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 137.5,
+   "op": 9.9,
+   "ni": 12.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 140.0,
+   "op": 13.4,
+   "ni": 12.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 177.4,
+   "op": 22.5,
+   "ni": 17.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 171.3,
+   "op": 20.6,
+   "ni": 16.3
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

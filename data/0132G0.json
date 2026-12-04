@@ -1,0 +1,49 @@
+{
+ "name": "교보20호스팩",
+ "split_adjusted": false,
+ "legal_name": "교보20호스팩",
+ "code": "0132G0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 0.0,
+   "op": -0.2,
+   "ni": -0.3,
+   "assets": 31.8,
+   "liab": 22.8,
+   "equity": 9.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.0,
+   "op": -0.2,
+   "ni": -0.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.0,
+   "op": -0.3,
+   "ni": 0.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.4
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

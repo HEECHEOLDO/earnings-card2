@@ -1,0 +1,49 @@
+{
+ "name": "신영스팩11호",
+ "split_adjusted": false,
+ "legal_name": "신영스팩11호",
+ "code": "0091W0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 0.0,
+   "op": -358.6,
+   "ni": -178.6,
+   "assets": 139452.3,
+   "liab": 19568.4,
+   "equity": 119883.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.4
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

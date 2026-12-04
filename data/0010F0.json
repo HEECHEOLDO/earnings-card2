@@ -1,0 +1,49 @@
+{
+ "name": "보원케미칼",
+ "split_adjusted": false,
+ "legal_name": "보원케미칼",
+ "code": "0010F0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 521.9,
+   "op": 51.2,
+   "ni": 2.2,
+   "assets": 701.6,
+   "liab": 462.0,
+   "equity": 239.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 149.9,
+   "op": 9.7,
+   "ni": -12.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 136.9,
+   "op": 10.2,
+   "ni": 8.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 146.1,
+   "op": 10.7,
+   "ni": 5.0
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

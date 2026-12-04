@@ -1,0 +1,124 @@
+{
+ "name": "흥국화재",
+ "split_adjusted": false,
+ "legal_name": "흥국화재",
+ "code": "000540",
+ "market": "코스피",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": null,
+   "op": 4077.7,
+   "ni": 3161.5,
+   "assets": 120315.5,
+   "liab": 106708.8,
+   "equity": 13606.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": null,
+   "op": 1487.8,
+   "ni": 1067.2,
+   "assets": 128946.9,
+   "liab": 121220.3,
+   "equity": 7726.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": null,
+   "op": 1875.0,
+   "ni": 1516.9,
+   "assets": 125021.4,
+   "liab": 116652.7,
+   "equity": 8368.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": null,
+   "op": 688.4,
+   "ni": 480.1
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": null,
+   "op": 680.6,
+   "ni": 589.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": null,
+   "op": -1129.3,
+   "ni": -911.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": null,
+   "op": 1446.8,
+   "ni": 1195.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": null,
+   "op": 193.1,
+   "ni": 127.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": null,
+   "op": 302.7,
+   "ni": 266.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": null,
+   "op": -67.6,
+   "ni": -73.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": null,
+   "op": -21.4,
+   "ni": -6.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": null,
+   "op": 355.1,
+   "ni": 268.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": null,
+   "op": -899.0,
+   "ni": -688.2
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

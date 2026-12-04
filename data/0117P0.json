@@ -1,0 +1,49 @@
+{
+ "name": "피스피스스튜디오",
+ "split_adjusted": false,
+ "legal_name": "피스피스스튜디오",
+ "code": "0117P0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 1178.8,
+   "op": 167.3,
+   "ni": 109.5,
+   "assets": 1425.3,
+   "liab": 293.1,
+   "equity": 1132.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 234.3,
+   "op": 20.3,
+   "ni": 20.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 190.4,
+   "op": 2.1,
+   "ni": 0.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 199.5,
+   "op": -19.4,
+   "ni": -36.5
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}

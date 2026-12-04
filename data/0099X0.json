@@ -1,0 +1,49 @@
+{
+ "name": "IBKS제25호스팩",
+ "split_adjusted": false,
+ "legal_name": "IBKS제25호스팩",
+ "code": "0099X0",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-04",
+ "annual": [
+  {
+   "p": 2025,
+   "rev": 0.0,
+   "op": -0.3,
+   "ni": -0.2,
+   "assets": 123.2,
+   "liab": 13.2,
+   "equity": 109.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.0,
+   "op": -0.2,
+   "ni": 0.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.0,
+   "op": -0.3,
+   "ni": 0.3
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 12
+}
