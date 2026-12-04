@@ -33,6 +33,7 @@ OUT = os.path.join("data", "cash.json")
 BUDGET = int(os.environ.get("CASH_BUDGET", "3000"))
 LIMIT = float(os.environ.get("CASH_MIN", "80")) * 60
 KST = timezone(timedelta(hours=9))
+DUMP = [c for c in os.environ.get("CASH_DUMP", "").split(",") if c]   # 이 회사들 재무상태표 줄만 찍고 끝 (진단)
 REP = [("11014", "3Q", "0930"), ("11012", "2Q", "0630"), ("11013", "1Q", "0331"), ("11011", "4Q", "1231")]
 
 N = lambda s: re.sub(r"[\s()·ㆍ,]", "", s or "")
@@ -46,6 +47,16 @@ DEBT_ID = {"ifrs-full_ShorttermBorrowings", "ifrs-full_CurrentPortionOfLongtermB
 DEBT_TOTAL = {"차입금", "차입금및사채", "사채및차입금", "차입부채"}
 STFA_RX = re.compile(r"금융상품|금융자산|투자자산|매매증권")
 STFA_NO = re.compile(r"파생|기타|대여|매출|미수|보증|장기|비유동|리스|사용권|관계|종속|공동")
+
+
+FIN_BS = re.compile(r"보험계약부채|보험계약자산|예수부채|고객예탁금|투자계약부채|대출채권|예금부채|책임준비금|재보험계약")
+
+
+def fin_like(rows):
+    """증권·은행·보험 (또는 그런 자회사를 연결한 지주: 한화 → 한화생명, 다우기술 → 키움증권)
+    재무상태표에 고객 돈 계정이 있거나 유동·비유동 구분이 없으면 현금·빚 뜻이 달라 뺀다"""
+    bs = [N(r.get("account_nm")) for r in rows if (r.get("sj_div") or "") == "BS"]
+    return bool(bs) and ("유동자산" not in bs or any(FIN_BS.search(n) for n in bs))
 
 
 def amt(v):
@@ -126,11 +137,13 @@ def main():
     allm = "--all" in sys.argv
     # 최근 보고서가 바뀌었을 수 있는 회사부터: 저장된 보고서가 오래된 순
     codes.sort(key=lambda c: (items.get(c, {}).get("end", "0"), c))
+    if DUMP:
+        codes = [c for c in DUMP if c in cm]
     for code in codes:
         if C._call_count >= BUDGET or C.ABORT or time.time() - t0 > LIMIT:
             break
         it = items.get(code)
-        if it and not allm and it.get("checked", "") >= (now - timedelta(days=6)).strftime("%Y%m%d"):
+        if it and not allm and not DUMP and it.get("checked", "") >= (now - timedelta(days=6)).strftime("%Y%m%d"):
             n["그대로"] += 1
             continue
         got = latest(cm[code]["corp_code"], year)
@@ -140,7 +153,13 @@ def main():
                 it["checked"] = now.strftime("%Y%m%d")
             continue
         y, tag, md, fs, rows = got
-        if C.is_financial(rows):                    # 증권·은행·보험은 고객 돈이 섞여 '현금·빚'이 다른 뜻 — 빼기
+        if DUMP:
+            print("==", code, cm[code]["name"], y, tag, fs)
+            for r in rows:
+                if (r.get("sj_div") or "") == "BS":
+                    print("  ", r.get("account_id"), "|", r.get("account_nm"), "|", r.get("thstrm_amount"))
+            continue
+        if C.is_financial(rows) or fin_like(rows):                    # 증권·은행·보험은 고객 돈이 섞여 '현금·빚'이 다른 뜻 — 빼기
             n["금융사 뺌"] = n.get("금융사 뺌", 0) + 1
             items.pop(code, None)
             continue
@@ -154,6 +173,8 @@ def main():
             rec["prev"] = dict(v["prev"], end="%d1231" % (y - 1))
         items[code] = rec
         n["넣음"] += 1
+    if DUMP:
+        return
     json.dump({"v": 2, "asof": now.strftime("%Y%m%d"), "rule": "순현금=(현금및현금성자산+단기금융자산)-이자 내는 빚(장·단기 차입금·사채, 리스부채 빼고) · 정홍식 스몰캡 스터디 기준 · 억 원",
                "items": items}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("현금 끝:", n, "· 모두", len(items), "곳 · DART 호출", C._call_count, "·", int(time.time() - t0), "초")

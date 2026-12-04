@@ -14,6 +14,10 @@ on:
         description: "전부 다시 (--all)"
         required: false
         default: ""
+      dump:
+        description: "진단: 이 종목코드들 재무상태표 줄만 찍기 (쉼표)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -44,6 +48,7 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           CASH_BUDGET: ${{ github.event.inputs.budget || '3000' }}
           CASH_MIN: '80'
+          CASH_DUMP: ${{ github.event.inputs.dump }}
         run: python3 -u collect_cash.py ${{ github.event.inputs.all }}
       - name: 커밋
         run: |
