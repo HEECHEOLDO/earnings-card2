@@ -81,7 +81,7 @@ def parse(rows):
     out = {}
     for col, key in (("thstrm_amount", "now"), ("frmtrm_amount", "prev")):
         cash = stfi = assets = liab = None
-        stfa, fa_names = 0.0, []
+        fa = []
         debt, names = 0.0, {}
         for i, r in enumerate(bs):
             nm, aid, v = N(r.get("account_nm")), r.get("account_id") or "", amt(r.get(col))
@@ -91,15 +91,21 @@ def parse(rows):
                 cash = v if cash is None else cash
             elif aid in STFI_ID or nm == "단기금융상품":
                 stfi = (stfi or 0) + v
-                stfa += v; fa_names.append(nm)
+                fa.append((nm, v))
             elif STFA_RX.search(nm) and not STFA_NO.search(nm) and "noncurrent" not in aid.lower() and (i in cur or nm.startswith("단기") or ("Current" in aid and "Noncurrent" not in aid)):
-                stfa += v; fa_names.append(nm)
+                fa.append((nm, v))
             elif aid == "ifrs-full_Assets" or nm == "자산총계":
                 assets = v
             elif aid == "ifrs-full_Liabilities" or nm == "부채총계":
                 liab = v
             elif aid in DEBT_ID or (DEBT_RX.search(nm) and not DEBT_NO.search(nm)):
                 names[nm] = names.get(nm, 0) + v
+        for j, (n0, v0) in enumerate(fa):         # 에스제이엠홀딩스: '유동금융자산' = 아래 세부 줄 합 — 합계 줄만 남긴다
+            rest = [x for k, x in enumerate(fa) if k != j]
+            if rest and v0 and abs(sum(x[1] for x in rest) - v0) <= 0.01 * v0:
+                fa = [(n0, v0)]
+                break
+        stfa, fa_names = sum(x[1] for x in fa), [x[0] for x in fa]
         tot = sum(v for k, v in names.items() if k in DEBT_TOTAL)
         det = sum(v for k, v in names.items() if k not in DEBT_TOTAL)
         if tot and det and abs(det - tot) <= 0.02 * tot:
