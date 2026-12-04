@@ -1383,8 +1383,12 @@
       return JJ('./data/rank_monthly.json').then(function (rm) {
         var ks = Object.keys(rm.months).sort(), seg = [];
         ks.forEach(function (k) { var t = (rm.months[k].kospi || [])[0]; if (!t) return; var nm = t[1]; if (seg.length && seg[seg.length - 1].code === t[0]) { seg[seg.length - 1].b = k; seg[seg.length - 1].n++; } else seg.push({ code: t[0], nm: nm, a: k, b: k, n: 1 }); });
-        var rows = seg.map(function (s) { return { n: s.nm, v: s.n / 12, lab: s.a.slice(0, 4) + '.' + (+s.a.slice(5)) + ' ~ ' + s.b.slice(0, 4) + '.' + (+s.b.slice(5)) + ' (' + (s.n >= 12 ? (s.n / 12).toFixed(1) + '년' : s.n + '개월') + ')', c: s.code === '005930' ? '#1428A0' : '#8A94A6' }; });
-        return { fn: 'bars', o: { kicker: '코스피 시가총액 1위', h1: '1위가 바뀐 건 ' + (seg.length - 1) + '번', rows: rows }, asof: rm.updated, tail: '기준 · 월말 시가총액 (거래소)' };
+        var PAL = { '005930': '#1428A0' }, OTH = ['#E08A00', '#D6362C', '#2E7D6B', '#7B4FD0', '#0E9AA7'], k = 0;
+        seg.forEach(function (s) { if (!PAL[s.code]) PAL[s.code] = OTH[k++ % OTH.length]; });
+        var segs = seg.map(function (s) { return { code: s.code, n: s.nm, a: s.a.slice(0, 7), b: s.b.slice(0, 7), m: s.n, c: PAL[s.code] }; }), L0 = segs[segs.length - 1];
+        return Promise.all(segs.map(function (g) { return logo(g).catch(function () { return g; }); })).then(function () {
+          return { fn: 'reign', o: { kicker: '코스피 시가총액 1위', h1: '1위가 바뀐 건 ' + (seg.length - 1) + '번', segs: segs, now: (L0.m >= 12 ? Math.floor(L0.m / 12) + '년째' : L0.m + '개월째') }, asof: rm.updated, tail: '기준 · 월말 시가총액 (거래소)' };
+        });
       });
     } },
     /* ---- 2026-11 증권사 보고서식 카드 (data/market/earn_q.json = build_earn.py, 상장사 분기 실적 합계) */
@@ -1832,10 +1836,11 @@
       return JJ('./data/market/earn_q.json').then(function (j) {
         var rows = j.ind.filter(function (r) { return r[3] >= 5; }).slice(0, K('indgrowth', 'n', 12)).map(function (r) {
           var turn = r[2] <= 0 && r[1] > 0, loss = r[1] <= 0 && r[2] > 0, v = turn ? 300 : loss ? -100 : (r[1] / r[2] - 1) * 100;
-          return { n: r[0], v: Math.max(-100, Math.min(300, v)), lab: turn ? '흑자전환' : loss ? '적자전환' : r[2] < 0 ? '적자 지속' : (v >= 0 ? '+' : '') + Math.round(v).toLocaleString() + '%', c: v >= 0 ? '#D6362C' : '#2B6CD9' };
+          return { n: r[0], v: Math.max(-100, Math.min(300, v)), cut: v > 300 && !turn, raw: v, lab: turn ? '흑자전환' : loss ? '적자전환' : r[2] < 0 ? '적자 지속' : (v >= 0 ? '+' : '') + Math.round(v).toLocaleString() + '%', c: v >= 0 ? '#D6362C' : '#2B6CD9' };
         });
+        rows.sort(function (a, b) { return b.raw - a.raw; });                 // 많이 는 업종부터 — 순서만 봐도 읽히게
         var up = rows.filter(function (r) { return r.v > 0; }).length;
-        return { fn: 'bars', o: { kicker: "'" + j.last.slice(2, 4) + '년 ' + j.last.slice(5) + '분기 · 1년 전 같은 분기 대비', h1: '시총 큰 업종 ' + rows.length + '곳 중 ' + up + '곳 이익 늘었다', rows: rows }, asof: j.updated, tail: '기준 · 업종 영업이익 합 (막대는 +300%에서 자름 · 네이버 업종, DART)' };
+        return { fn: 'bars', o: { kicker: "'" + j.last.slice(2, 4) + '년 ' + j.last.slice(5) + '분기 · 1년 전 같은 분기 대비', h1: '시총 큰 업종 ' + rows.length + '곳 중 ' + up + '곳 이익 늘었다', rows: rows }, asof: j.updated, tail: '기준 · 업종 영업이익 합 (틈 난 막대는 +300%에서 자름 · 네이버 업종, DART)' };
       });
     } },
     { id: 'marginchg', name: '이익률 개선 TOP', icon: '📈', build: function () {

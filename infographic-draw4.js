@@ -265,6 +265,32 @@
     foot(X, o.src);
   }
   base.share = share; base.heatrows = heatrows; base.timeline = timeline;
+
+  /* 8) 왕좌의 시간 — 가로 띠(시간)에 1위 회사를 색으로 · 아래에 재임 목록. o.segs:[{n, a:'YYYY-MM', b, m(개월), c, logo}] */
+  function reign(X, o) {
+    head(X, o);
+    var segs = o.segs, ym = function (k) { return +k.slice(0, 4) + (+k.slice(5, 7) - 1) / 12; };
+    var t0 = ym(segs[0].a), t1 = ym(segs[segs.length - 1].b) + 1 / 12, x0 = L, x1 = R, xp = function (t) { return x0 + (x1 - x0) * (t - t0) / (t1 - t0); };
+    var by = TOP + 40, bh = 96;
+    segs.forEach(function (g) { X.fillStyle = g.c; X.fillRect(xp(ym(g.a)), by, Math.max(2, xp(ym(g.b) + 1 / 12) - xp(ym(g.a))), bh); });
+    X.fillStyle = T.soft; X.font = font(700, 19); X.textAlign = 'center';
+    for (var y = Math.ceil(t0 / 5) * 5; y <= t1; y += 5) { var x = xp(y); X.strokeStyle = 'rgba(16,18,22,0.25)'; X.lineWidth = 1; X.beginPath(); X.moveTo(x, by + bh); X.lineTo(x, by + bh + 10); X.stroke(); X.fillText(y + '', Math.max(L + 22, Math.min(R - 22, x)), by + bh + 34); }
+    var last = segs[segs.length - 1];                                           // 지금 1위 — 띠 위에 크게
+    X.fillStyle = '#fff'; X.font = font(900, 34); X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillText(last.n + ' ' + o.now, xp(ym(last.a)) + 24, by + bh / 2); X.textBaseline = 'alphabetic';
+    var top = by + bh + 90, rh = Math.min(92, (BOT - top) / segs.length);
+    X.fillStyle = T.soft; X.font = font(800, 20); X.textAlign = 'left'; X.fillText('1위가 바뀐 순서', L, top - 22);
+    segs.forEach(function (g, i) {
+      var cy = top + i * rh + rh / 2;
+      X.fillStyle = g.c; rr(X, L, cy - 14, 28, 28, 6); X.fill();
+      logoAt(X, g.logo, L + 64, cy, 20);
+      X.fillStyle = T.ink; X.font = font(800, 28); X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillText(g.n, L + 96, cy);
+      X.fillStyle = T.soft; X.font = font(700, 22); X.fillText(g.a.replace('-', '.') + ' ~ ' + g.b.replace('-', '.'), L + 360, cy);
+      X.fillStyle = T.ink; X.font = font(900, 28); X.textAlign = 'right'; X.fillText(g.m >= 12 ? (g.m / 12).toFixed(1) + '년' : g.m + '개월', R, cy);
+      X.strokeStyle = T.rule; X.lineWidth = 1; X.beginPath(); X.moveTo(L, cy + rh / 2); X.lineTo(R, cy + rh / 2); X.stroke(); X.textBaseline = 'alphabetic';
+    });
+    foot(X, o.src);
+  }
+  base.reign = reign;
   base.arrows = arrows; base.donut = donut;
   base.columns = columns; base.multiples = multiples; base.lines = lines; base.corrgrid = corrgrid;
 })();

@@ -43,6 +43,9 @@
       X.fillStyle = r.c || (r.v >= 0 ? T.up : T.down);
       if (r.v >= 0) rr(X, zero, cy - bh / 2, Math.max(w, 3), bh, 6); else rr(X, zero - w, cy - bh / 2, Math.max(w, 3), bh, 6);
       X.fill();
+      if (r.cut && r.v >= 0) {                                              // 잘린 막대 — 끝에 물결 틈을 내 '실제는 더 길다'를 보여 준다
+        var bx = zero + w - 30; X.strokeStyle = '#fff'; X.lineWidth = 4; [0, 11].forEach(function (d) { X.beginPath(); X.moveTo(bx + d + 5, cy - bh / 2 - 3); X.lineTo(bx + d - 5, cy + bh / 2 + 3); X.stroke(); });
+      }
       X.fillStyle = T.ink; X.font = font(900, huge ? 34 : big ? 27 : 25);
       if (r.v >= 0) { X.textAlign = 'left'; X.fillText(r.lab, zero + w + 10, cy + 1); }
       else { X.textAlign = 'right'; X.fillText(r.lab, zero - w - 10, cy + 1); }
@@ -110,18 +113,22 @@
   /* 3) 100% 쌓은 막대 — 행: {n, logo, parts:[v...]} · o.keys:[[이름, 색, 글자색]] */
   function stack100(X, o) {
     head(X, o);
-    var rows = o.rows, top = TOP + 50, rowH = Math.min(rows.length <= 6 ? 170 : 46, (BOT - top) / rows.length), x0 = L + 230, w = R - x0;
+    var rows = o.rows, top = TOP + 50, rowH = Math.min(rows.length <= 6 ? 170 : 78, (BOT - top - 40) / rows.length), x0 = L + 250, w = R - x0, big = rowH >= 60;   // 줄이 많아도 카드 높이를 채운다 (예전 46px 고정 → 아래 절반이 비었다)
     // 범례
     var lx = L, ly = TOP + 10;
     o.keys.forEach(function (k) { X.fillStyle = k[1]; rr(X, lx, ly - 18, 22, 22, 4); X.fill(); X.fillStyle = T.ink; X.font = font(700, 22); X.textAlign = 'left'; X.fillText(k[0], lx + 30, ly); lx += X.measureText(k[0]).width + 62; });
     rows.forEach(function (r, i) {
-      var cy = top + i * rowH + rowH / 2, x = x0, bh = Math.min(rowH - 10, 100);
-      logoAt(X, r.logo, L + 18, cy, 17);
-      X.fillStyle = T.ink; X.font = font(800, 22); X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillText(fit(X, r.n, x0 - L - 56), L + 46, cy);
+      var cy = top + i * rowH + rowH / 2, x = x0, bh = Math.min(rowH * (big ? 0.62 : 0.78), 100), nm = String(r.n).split(' · ');
+      logoAt(X, r.logo, L + 18, cy, big ? 20 : 17);
+      X.fillStyle = T.ink; X.textAlign = 'left'; X.textBaseline = 'middle';
+      if (big && nm.length === 2) {                                         // '현대차 · 189%' → 이름은 크게, 숫자는 아래 회색으로
+        var nf = 24; X.font = font(800, nf); while (nf > 16 && X.measureText(nm[0]).width > x0 - L - 60) { nf--; X.font = font(800, nf); }
+        X.fillText(nm[0], L + 48, cy - 11); X.fillStyle = T.soft; X.font = font(700, 18); X.fillText(nm[1], L + 48, cy + 15);
+      } else { X.font = font(800, big ? 24 : 22); X.fillText(fit(X, r.n, x0 - L - 56), L + 46, cy); }
       r.parts.forEach(function (v, j) {
         var pw = w * v / 100; if (pw <= 0) return;
         X.fillStyle = o.keys[j][1]; X.fillRect(x, cy - bh / 2, pw, bh);
-        if (pw > 54) { X.fillStyle = o.keys[j][2]; X.font = font(800, 18); X.textAlign = 'center'; X.fillText(Math.round(v) + (o.unit || '%'), x + pw / 2, cy + 1); }
+        if (pw > 54) { X.fillStyle = o.keys[j][2]; X.font = font(800, big ? 21 : 18); X.textAlign = 'center'; X.fillText(Math.round(v) + (o.unit || '%'), x + pw / 2, cy + 1); }
         x += pw;
       });
     });

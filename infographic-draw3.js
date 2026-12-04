@@ -206,14 +206,21 @@
       X.globalAlpha = 0.78; X.fillStyle = p.c; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); X.globalAlpha = 1;
       X.strokeStyle = 'rgba(255,255,255,0.9)'; X.lineWidth = 2; X.stroke();
       if (r > 22) logoAt(X, p.logo, x, y, Math.min(18, r * 0.5));
+      var ox = p.x > xr[1] ? 1 : p.x < xr[0] ? -1 : 0, oy = p.y > yr[1] ? -1 : p.y < yr[0] ? 1 : 0;   // 눈금 밖 값 — 가장자리에 붙이고 바깥쪽 화살표
+      if (ox || oy) { var ax = x + ox * (r + 4), ay = y + oy * (r + 4); X.fillStyle = T.ink; X.beginPath();
+        if (ox) { X.moveTo(ax + ox * 12, ay); X.lineTo(ax, ay - 8); X.lineTo(ax, ay + 8); } else { X.moveTo(ax, ay + oy * 12); X.lineTo(ax - 8, ay); X.lineTo(ax + 8, ay); }
+        X.closePath(); X.fill(); p.__out = true; }
     });
     // 이름표: 큰 것부터, 겹치면 건너뜀
-    pts.forEach(function (p, i) {
-      if (i >= (o.labels || 14)) return;
-      var r = 8 + 42 * Math.sqrt(p.v / mv), x = xp(p.x), y = yp(p.y) - r - 8;
-      X.font = font(800, 18); var w = X.measureText(p.n).width, box = [x - w / 2, y - 16, x + w / 2, y + 4];
+    pts.slice().sort(function (a, b) { return (b.__out ? 1 : 0) - (a.__out ? 1 : 0); }).forEach(function (p, i) {   // 눈금 밖 점은 이름표를 먼저 — 실제 값을 함께
+      if (i >= (o.labels || 14) && !p.__out) return;
+      var r = 8 + 42 * Math.sqrt(p.v / mv), x = xp(p.x), y = yp(p.y) - r - 8, nm = p.n;
+      if (p.__out) { var pv = function (v) { return (v > 0 ? '+' : '') + Math.round(v).toLocaleString() + '%'; }; nm = p.n + ' ' + (p.x > xr[1] || p.x < xr[0] ? pv(p.x) : pv(p.y)); }
+      X.font = font(800, 18); var w = X.measureText(nm).width; if (p.__out && p.x > xr[1]) { x = xp(p.x) - r - 10 - w / 2; y = yp(p.y) + 6; }
+      if (y - 18 < top) y = yp(p.y) + r + 24;                              // 맨 위 점 — 이름표를 아래로 (제목과 겹치지 않게)
+      var box = [x - w / 2, y - 16, x + w / 2, y + 4];
       if (box[0] < x0 || box[2] > x1 || placed.some(function (b) { return !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]); })) return;
-      placed.push(box); X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = 5; X.strokeStyle = 'rgba(250,250,248,0.92)'; X.strokeText(p.n, x, y); X.fillStyle = T.ink; X.fillText(p.n, x, y);   // 바탕색 테두리 — 점·선 위에서도 읽히게
+      placed.push(box); X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = 5; X.strokeStyle = 'rgba(250,250,248,0.92)'; X.strokeText(nm, x, y); X.fillStyle = T.ink; X.fillText(nm, x, y);   // 바탕색 테두리 — 점·선 위에서도 읽히게
     });
     foot(X, o.src);
   }
