@@ -20,6 +20,7 @@
 업종·테마만 실패하면 전날 받은 업종·테마를 그대로 둔다.
 """
 import html
+import glob
 import json
 import os
 import re
@@ -484,6 +485,19 @@ def probe():
     log("mcap_probe.txt 저장 · 호출 %d회" % CALLS[0])
 
 
+def listed_common():
+    """공공데이터포털 주식 시세(data/krx)에 있는 보통주 — ETF·우선주는 빼고 새 상장사까지"""
+    fs = sorted(glob.glob(os.path.join("data", "krx", "2*.json")))
+    for f in reversed(fs[-5:]):
+        try:
+            c = json.load(open(f, encoding="utf-8")).get("c") or {}
+        except Exception:                     # noqa: BLE001
+            continue
+        if len(c) > 2000:
+            return {k for k in c if k.endswith("0")}
+    return set()
+
+
 def main():
     if "--probe" in sys.argv:
         return probe()
@@ -593,7 +607,7 @@ def main():
         for g in gs:
             used.update(g["codes"])
     out["stocks"] = {c: {"n": caps[c]["n"], "c": caps[c]["c"], "y": caps[c].get("y"), "m": caps[c]["m"]}
-                     for c in sorted(set(used) | set(caps)) if c in caps}   # 업종에 아직 안 들어간 새 상장사도 (엘리스 등) — 돈의 흐름·검색 목록이 이걸 쓴다
+                     for c in sorted(set(used) | listed_common()) if c in caps}   # 업종에 아직 안 들어간 새 상장사도 (엘리스 등) — 돈의 흐름·검색 목록이 이걸 쓴다
 
     os.makedirs("data", exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
