@@ -38,8 +38,12 @@ REP = [("11014", "3Q", "0930"), ("11012", "2Q", "0630"), ("11013", "1Q", "0331")
 N = lambda s: re.sub(r"[\s()·ㆍ,]", "", s or "")
 CASH_ID = {"ifrs-full_CashAndCashEquivalents"}
 STFI_ID = {"dart_ShortTermDepositsNotClassifiedAsCashEquivalents", "ifrs-full_ShorttermDepositsNotClassifiedAsCashEquivalents"}
-DEBT_RX = re.compile(r"^(단기|장기|유동성장기|유동성)?(차입금|사채|장기차입금|장기부채|사채및차입금)$|^(유동성)?(전환|교환|신주인수권부|상환전환)사채$")
-DEBT_TOTAL = {"차입금", "차입금및사채", "사채및차입금"}
+DEBT_RX = re.compile(r"차입금|사채$|^(유동성)?장기부채$|^사채")
+DEBT_NO = re.compile(r"할인|할증|이자|미지급|리스|충당|파생|전환권|상환권|부채성|보증|예수|계약|기타")
+DEBT_ID = {"ifrs-full_ShorttermBorrowings", "ifrs-full_CurrentPortionOfLongtermBorrowings", "ifrs-full_LongtermBorrowings", "dart_BondsIssued",
+           "ifrs-full_Borrowings", "ifrs-full_CurrentBorrowingsAndCurrentPortionOfNoncurrentBorrowings", "ifrs-full_NoncurrentPortionOfNoncurrentBorrowings",
+           "dart_ShortTermBorrowings", "dart_LongTermBorrowingsGross", "dart_CurrentPortionOfBonds", "dart_CurrentPortionOfLongTermBorrowings"}
+DEBT_TOTAL = {"차입금", "차입금및사채", "사채및차입금", "차입부채"}
 STFA_RX = re.compile(r"금융상품|금융자산|투자자산|매매증권")
 STFA_NO = re.compile(r"파생|기타|대여|매출|미수|보증|장기|비유동|리스|사용권|관계|종속|공동")
 
@@ -78,7 +82,7 @@ def parse(rows):
                 assets = v
             elif aid == "ifrs-full_Liabilities" or nm == "부채총계":
                 liab = v
-            elif DEBT_RX.match(nm):
+            elif aid in DEBT_ID or (DEBT_RX.search(nm) and not DEBT_NO.search(nm)):
                 names[nm] = names.get(nm, 0) + v
         if names and any(k in names for k in DEBT_TOTAL) and any(k not in DEBT_TOTAL for k in names):
             for k in DEBT_TOTAL:
@@ -136,6 +140,10 @@ def main():
                 it["checked"] = now.strftime("%Y%m%d")
             continue
         y, tag, md, fs, rows = got
+        if C.is_financial(rows):                    # 증권·은행·보험은 고객 돈이 섞여 '현금·빚'이 다른 뜻 — 빼기
+            n["금융사 뺌"] = n.get("금융사 뺌", 0) + 1
+            items.pop(code, None)
+            continue
         v = parse(rows)
         if not v or "now" not in v:
             n["검산 어긋남"] += 1
