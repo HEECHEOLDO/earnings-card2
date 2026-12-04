@@ -22,6 +22,7 @@ import gzip
 import http.cookiejar
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -64,6 +65,14 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
 
 SLEEP = 0.12
 YEARS_KEEP = 30
+
+
+KR_CODE = re.compile(r"\d[0-9A-Z]{5}")
+
+
+def is_kr(code):
+    """국내 종목코드 — 6자리, 새 상장사는 영문이 섞인다 (0158S0)"""
+    return bool(KR_CODE.fullmatch(code or ""))
 
 
 def log(*a):
@@ -598,7 +607,7 @@ def yahoo_symbol(code, desc=""):
     국내는 코스피 .KS, 코스닥 .KQ 로 접미사가 다르다.
     미국은 점을 대시로 바꾼다 (BRK.B -> BRK-B).
     """
-    if code.isdigit():
+    if is_kr(code):
         return code + (".KQ" if "코스닥" in (desc or "") else ".KS")
     return code.replace(".", "-")
 
@@ -659,7 +668,7 @@ def load_universe(args, only):
 
     if args:
         for a in args:
-            mk = "KR" if a.isdigit() else "US"
+            mk = "KR" if is_kr(a) else "US"
             add(a.upper() if mk == "US" else a, a, mk)
         return items
 
@@ -765,12 +774,12 @@ def status():
     except Exception as e:                    # noqa: BLE001
         log("%s 를 못 읽었습니다 (%s)" % (OUT, e)); return
     items = j.get("items", {})
-    us = {c: v for c, v in items.items() if not c.isdigit()}
+    us = {c: v for c, v in items.items() if not is_kr(c)}
     kr = len(items) - len(us)
     log("파일 기록 %s · 전체 %d종목 (국내 %d · 해외 %d)"
         % (j.get("updated", "?"), len(items), kr, len(us)))
 
-    known = [(c, v) for c, v in us.items() if not c.isdigit()]
+    known = [(c, v) for c, v in us.items() if not is_kr(c)]
     todo = [c for c, n, m, d in load_universe([], "US") if c not in items]
     by = {}
     for c, v in known:
@@ -1200,7 +1209,7 @@ def main():
         # 해외를 먼저 돈다. 하루 25회뿐이라 1~2분이면 끝나고, 그 뒤에
         # 한도 없는 국내가 몇 시간 돈다. 예전에는 국내가 앞에 있어서
         # 작업이 중간에 끊기면 해외는 한두 종목 만에 잘렸다.
-        if not code.isdigit():
+        if not is_kr(code):
             # 카드가 쓰는 건 월말 종가(monthly_us.json)다. returns.json 에
             # 있어도 월말 종가가 없으면 아직 못 받은 것으로 친다. 예전에는
             # returns.json 만 보고 '이미 받음' 으로 뒤로 밀어, 월말 종가를
@@ -1216,11 +1225,11 @@ def main():
 
     for i, (code, name, market, desc) in enumerate(universe, 1):
         # 해외만 남았는데 한도가 없으면 더 돌 이유가 없다
-        if av_dry[0] and not code.isdigit():
+        if av_dry[0] and not is_kr(code):
             if code in prev:
                 items[code] = prev[code]
             continue
-        mk = "KR" if code.isdigit() else "US"
+        mk = "KR" if is_kr(code) else "US"
         if mk == "KR":
             years, why = from_naver(code)
         else:
@@ -1310,7 +1319,7 @@ def main():
         % (len(items), size, (time.time()-started)/60, _calls))
     # 이번에 돈 범위 안에서만 센다. 예전에는 --limit 을 걸면 전체 보유
     # 종목수(42)를 좁은 범위(30)와 견줘 '0일 남았다' 고 잘못 말했다.
-    us_all_codes = [x[0] for x in universe if not x[0].isdigit()]
+    us_all_codes = [x[0] for x in universe if not is_kr(x[0])]
     us_have = sum(1 for c in us_all_codes if c in items)
     us_all = len(us_all_codes)
     if us_all:

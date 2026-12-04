@@ -17,6 +17,7 @@ import io
 import json
 import math
 import os
+import re
 import sys
 import time
 import zipfile
@@ -156,23 +157,42 @@ def api_get(endpoint, params, raw=False, tries=3):
 
 # ------------------------------------------------- corp_code 매핑
 
+KR_CODE = re.compile(r"\d[0-9A-Z]{5}")
+
+
+def is_kr(code):
+    """국내 종목코드 — 6자리. 2024년부터 새로 상장한 회사는 영문이 섞인다 (엘리스 0158S0)"""
+    return bool(KR_CODE.fullmatch(code or ""))
+
+
 def load_corp_map():
     """corpCode.xml(ZIP)을 받아 종목코드 -> 고유번호 매핑을 만든다. 한 번 받으면 캐시."""
     os.makedirs(CACHE_DIR, exist_ok=True)
     cached = os.path.join(CACHE_DIR, "corpCode.xml")
 
+    old = os.path.exists(cached) and time.time() - os.path.getmtime(cached) > 3 * 86400
+    if old:                    # 새로 상장한 회사가 들어오게 사흘마다 다시 받는다 (예전엔 한 번 받으면 계속 써서 2025년 말 뒤 상장사가 빠졌다)
+        try:
+            os.rename(cached, cached + ".old")
+        except OSError:
+            pass
     if not os.path.exists(cached):
-        log("corpCode.xml 내려받는 중… (최초 1회, 수십 MB)")
+        log("corpCode.xml 내려받는 중… (수십 MB)")
         blob = api_get("corpCode.xml", {}, raw=True)
-        if blob is None:
+        if (blob is None or blob[:2] != b"PK") and os.path.exists(cached + ".old"):
+            log("  ! 새로 못 받아 예전 것을 씁니다")
+            os.rename(cached + ".old", cached)
+            blob = None
+        elif blob is None:
             sys.exit("corpCode 다운로드 실패")
-        if blob[:2] != b"PK":
+        if blob is not None and blob[:2] != b"PK":
             sys.exit("ZIP이 아닌 응답입니다. API 키를 확인하세요: " + blob[:200].decode("utf-8", "replace"))
-        with zipfile.ZipFile(io.BytesIO(blob)) as z:
-            name = z.namelist()[0]
-            with open(cached, "wb") as f:
-                f.write(z.read(name))
-        log("  저장:", cached)
+        if blob is not None:
+            with zipfile.ZipFile(io.BytesIO(blob)) as z:
+                name = z.namelist()[0]
+                with open(cached, "wb") as f:
+                    f.write(z.read(name))
+            log("  저장:", cached)
 
     root = ET.parse(cached).getroot()
     m = {}
@@ -957,7 +977,7 @@ def load_done(refresh_days=None):
     today = datetime.now(timezone(timedelta(hours=9))).date()
     checked = load_checked()
     for fn in os.listdir(OUT_DIR):
-        if not (fn.endswith(".json") and fn[:-5].isdigit()):
+        if not (fn.endswith(".json") and is_kr(fn[:-5])):
             continue
         code = fn[:-5]
         if refresh_days is None:
@@ -992,7 +1012,7 @@ def load_failed():
     except Exception:      # noqa: BLE001
         return {}
     # 6자리 종목코드가 아닌 항목은 잘못 기록된 것이므로 버린다
-    return {k: v for k, v in d.items() if k.isdigit() and len(k) == 6}
+    return {k: v for k, v in d.items() if is_kr(k)}
 
 
 def save_failed(d):
@@ -1067,7 +1087,7 @@ def build_screen():
     this_year = datetime.now(timezone(timedelta(hours=9))).year
     files = []
     for fn in sorted(os.listdir(OUT_DIR)):
-        if not (fn.endswith(".json") and fn[:-5].isdigit()):
+        if not (fn.endswith(".json") and is_kr(fn[:-5])):
             continue
         try:
             with open(os.path.join(OUT_DIR, fn), encoding="utf-8") as f:
@@ -1111,7 +1131,7 @@ def build_screen():
         pass
     out = []
     for fn, d in files:
-        if not (fn.endswith(".json") and fn[:-5].isdigit()):
+        if not (fn.endswith(".json") and is_kr(fn[:-5])):
             continue
         a = d.get("annual") or []
         q = d.get("quarterly") or []
@@ -1237,7 +1257,7 @@ def rebuild_index():
     이번 실행에서 받은 것만이 아니라 그동안 모은 전부가 들어간다."""
     items = []
     for fn in sorted(os.listdir(OUT_DIR)):
-        if not fn.endswith(".json") or not fn[:-5].isdigit():
+        if not fn.endswith(".json") or not is_kr(fn[:-5]):
             continue
         try:
             with open(os.path.join(OUT_DIR, fn), encoding="utf-8") as f:
@@ -1372,7 +1392,7 @@ def load_tickers(args):
                 parts = line.split(None, 1)
                 code = parts[0].strip()
                 alias = parts[1].strip() if len(parts) > 1 else None
-                if code.isdigit() and len(code) == 6:
+                if is_kr(code):
                     out.append((code, alias or None))
                 else:
                     log("  ? 무시된 줄: %s" % line)

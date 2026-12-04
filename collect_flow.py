@@ -1528,7 +1528,7 @@ def build_index():
         code = fn[:-5]
         if usable(code):
             d = jl(os.path.join(OUT, fn), {})
-            m = d.get("market") or ("US" if not code.isdigit() else "UL" if len(code) == 8 else "KR")
+            m = d.get("market") or ("UL" if (len(code) == 8 and code.isdigit()) else "KR" if (len(code) == 6 and code[:1].isdigit()) else "US")
             idx[code] = {"n": d.get("name") or code, "m": m, "p": d.get("period")}
     json.dump({"updated": TODAY.isoformat(), "items": idx}, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     json.dump({"updated": TODAY.isoformat(), "note": "카드·DART API 는 맞는데 국내 실적 탭 숫자가 다른 회사 — 실적 탭 점검 대상", "items": XTAB},

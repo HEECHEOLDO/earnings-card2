@@ -48,6 +48,7 @@ returns.json 에는 연도별 수익률만 들어 있고, 각 연도의 기준�
 
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -547,7 +548,7 @@ def main():
     halt = False
 
     if not only_us:
-        codes = sorted(c for c in ret if c.isdigit())
+        codes = sorted(c for c in ret if re.fullmatch(r"\d[0-9A-Z]{5}", c))
         items, mism, skip = collect_kr(codes, names, base, limit, "--fresh" in argv)
 
         # 불일치를 '분할 배수' 와 '그 외' 로 나눈다

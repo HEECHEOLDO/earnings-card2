@@ -111,7 +111,7 @@ def market_page(sosok, page):
     i_cap = heads.index("시가총액")
     rows = []
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S):
-        m = re.search(r'code=(\d{6})"[^>]*>([^<]+)</a>', tr)
+        m = re.search(r'code=(\d[0-9A-Z]{5})"[^>]*>([^<]+)</a>', tr)
         if not m:
             continue
         tds = [re.sub(r"<[^>]+>|\s", "", c) for c in re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)]
@@ -187,7 +187,7 @@ def group_list(kind):
 
 def group_members(kind, no):
     t = get(BASE + "/sise/sise_group_detail.naver?type=%s&no=%s" % (kind, no))
-    return list(dict.fromkeys(re.findall(r"/item/main\.naver\?code=(\d{6})", t)))
+    return list(dict.fromkeys(re.findall(r"/item/main\.naver\?code=(\d[0-9A-Z]{5})", t)))
 
 
 # 네이버 업종 이름은 띄어쓰기가 없다 (반도체와반도체장비). 화면·카드에는 띄어 쓴 이름을 쓴다.
@@ -593,7 +593,7 @@ def main():
         for g in gs:
             used.update(g["codes"])
     out["stocks"] = {c: {"n": caps[c]["n"], "c": caps[c]["c"], "y": caps[c].get("y"), "m": caps[c]["m"]}
-                     for c in sorted(used) if c in caps}
+                     for c in sorted(set(used) | set(caps)) if c in caps}   # 업종에 아직 안 들어간 새 상장사도 (엘리스 등) — 돈의 흐름·검색 목록이 이걸 쓴다
 
     os.makedirs("data", exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:

@@ -3211,7 +3211,7 @@
     var n = (Adapter.index || []).length;
     if (Adapter.source === 'dart') {
       pill.textContent = badgeText(idx, n);
-      var qs = (location.search.match(/[?&]code=(\d{6})/) || [])[1];
+      var qs = (location.search.match(/[?&]code=(\d[0-9A-Z]{5})/) || [])[1];
       var first = (qs && Adapter.match(qs)) || Adapter.match('삼성전자') || Adapter.index[0];
       if (first) {
         document.getElementById('q').value = first.name;
