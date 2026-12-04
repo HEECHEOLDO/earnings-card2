@@ -184,9 +184,9 @@ def load_corp_map():
             os.rename(cached + ".old", cached)
             blob = None
         elif blob is None:
-            sys.exit("corpCode 다운로드 실패")
+            raise RuntimeError("corpCode 다운로드 실패 (DART 하루 한도일 수 있음)")
         if blob is not None and blob[:2] != b"PK":
-            sys.exit("ZIP이 아닌 응답입니다. API 키를 확인하세요: " + blob[:200].decode("utf-8", "replace"))
+            raise RuntimeError("ZIP이 아닌 응답입니다. API 키를 확인하세요: " + blob[:200].decode("utf-8", "replace"))
         if blob is not None:
             with zipfile.ZipFile(io.BytesIO(blob)) as z:
                 name = z.namelist()[0]
