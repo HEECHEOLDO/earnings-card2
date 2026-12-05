@@ -122,6 +122,7 @@
       return per + ' ' + (state.view === 'dd' ? '하락폭' : '상승폭') + ' 순위';
     }
     var what = state.item && state.item.ix ? ' 지수 추이' : ' 주가 추이';
+    if (s.listed && state.span !== 'ytd') return '상장 후' + what;          // 고른 기간보다 늦게 상장 — '최근 1년'이 아니다
     if (state.span === 'ytd') return s.pts[s.pts.length - 1].y + '년' + what;
     var sp = SPANS[state.span];
     return '최근 ' + (sp.m ? sp.m + '개월' : sp.y + '년') + what;
@@ -918,7 +919,8 @@
     var kr = res[2] && res[2].kr;
     // 국내는 주가를 모으는 종목(anchor.json)만 남긴다 — 실적만 있고 주가가 없는 종목은 고를 수 없게
     if (kr && kr.items) {
-      LIST = LIST.filter(function (x) { return !x.kr || kr.items[x.code]; });
+      var yg = {}; (kr.young || []).forEach(function (c) { yg[c] = 1; });   // 상장 1년 안 된 회사도 (엘리스 등)
+      LIST = LIST.filter(function (x) { return !x.kr || kr.items[x.code] || yg[x.code]; });
       BY = {}; LIST.forEach(function (x) { BY[x.code.toUpperCase()] = x; });
     }
     $('src-pill').textContent = '국내 ' + ((kr && kr.asof) || '') + ' 종가 기준';

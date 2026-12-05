@@ -566,7 +566,10 @@ def main():
                      
                      "basis": "일별 종가 · 배당 제외 · 수정주가",
                      "items": items,
-                     "excluded": excluded}
+                     "excluded": excluded,
+                     # 상장 1년 안 된 회사 — 기준점(1년 수익률)은 없지만 상장 뒤 차트는 있다 → 주가 탭에서 고를 수 있게
+                     "young": sorted(c for c, w in skip.items() if str(w).startswith("기준점 없음")
+                                     and os.path.exists(os.path.join("data", "chart", "kr", c + ".json")))}
 
         reasons = {}
         for why in skip.values():

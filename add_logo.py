@@ -127,7 +127,7 @@ RET_SRC = r"""
   function logoListFor(state) {
     var code = state.code, it = code && RET.items && RET.items[code];
     if (!it) return null;
-    if (it.market === 'KR') return /^\d{6}$/.test(code) ? ['./logo/kr/' + code + '.png'] : null;
+    if (it.market === 'KR') return /^\d[0-9A-Z]{5}$/.test(code) ? ['./logo/kr/' + code + '.png'] : null;
     var out = ['./logo/us/' + code + '.png'];
     if (ISSUER[code]) out.push('./logo/us/' + ISSUER[code] + '.png');
     return out;

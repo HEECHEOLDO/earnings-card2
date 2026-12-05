@@ -56,7 +56,7 @@ def have_codes():
     try:                                              # 수익률 탭의 ETF 까지
         with open("data/returns.json", encoding="utf-8") as f:
             for code in json.load(f).get("items", {}):
-                (kr if code.isdigit() else us).add(code.upper())
+                (kr if re.fullmatch(r"\d[0-9A-Z]{5}", code) else us).add(code.upper())
     except Exception:                                 # noqa: BLE001
         pass
     return kr, us
