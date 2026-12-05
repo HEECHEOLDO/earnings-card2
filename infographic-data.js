@@ -1883,7 +1883,7 @@
     if (ONLY) bar.style.display = 'none';
     GRP.forEach(function (g) { var d = document.createElement('div'); d.className = 'kgrp'; d.innerHTML = '<span>' + g[0] + '</span>'; bar.appendChild(d); g[1].forEach(function (id) { gbox[id] = d; }); });
     CARDS.forEach(function (c) {
-      if (ONLY ? c.id !== ONLY : c.id === 'sankey') return;   // 돈의 흐름은 따로 탭
+      if (ONLY ? c.id !== ONLY : c.id === 'sankey' || c.id === 'owners') return;   // 돈의 흐름은 따로 탭 · '누가 주인인가'는 주주 탭과 같은 내용이라 뺀다
       var b = document.createElement('button'); b.className = 'preset'; b.dataset.k = c.id; b.setAttribute('aria-pressed', 'false');
       b.innerHTML = '<span aria-hidden="true">' + c.icon + '</span> ' + c.name; (gbox[c.id] || bar.lastChild).appendChild(b);
       b.addEventListener('click', function () { pick(c.id); });
