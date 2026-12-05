@@ -478,6 +478,138 @@ def cum_segs_doc():
         print("  넣음", *e)
 
 
+
+def q_segs():
+    """분기 부문이 없고 누적 부문만 있는 카드 — 이번 누적 − 앞 보고서 누적 = 이번 분기 부문 (3분기 = 1~9월 − 1~6월).
+    검산: 부문 이름이 모두 같고 · 뺀 값이 음수가 아니고 · 분기 부문 합이 분기 매출(공시)과 1% 안. 0억짜리·너무 잘게 나뉜 표는 싣지 않는다."""
+    import re as _re
+    import time
+    import flow_audit as FA
+    import probe_audit as P
+    REV_H = _re.compile(r"^(매출액|영업수익|수익|매출)(합계|계)?$")
+    TYPE = _re.compile(r"^(제품|상품|용역|서비스|전품목|전체|매출)(매출|매출액)?$")
+    cm = C.load_corp_map()
+    n = {"넣음": 0, "앞 보고서 없음": 0, "앞 표 없음": 0, "이름 다름": 0, "검산 안 맞음": 0, "표 모양": 0, "이미": 0, "시간": 0}
+    ex = []
+    t0 = time.time()
+    LIMIT = float(os.environ.get("FLOW_CUM_SEGS_MIN", "60")) * 60
+
+    def segs_in(tabs, tgt):
+        tol = 0.051e8
+        for tab in tabs:
+            rows, tu, _ = tab
+            if len(rows) < 4:
+                continue
+            tots = set()
+            for r in rows[1:]:
+                if not r or not any(F.SEG2_TOT.match(_re.sub(r"\s+", "", x)) or F.SEGT_TOT.match(_re.sub(r"\s+", "", x)) for x in r[:3]):
+                    continue
+                for x in r[1:]:
+                    v = P.num(_re.sub(r"\(\s*-?[\d.,]+\s*%\s*\)$", "", (x or "").strip()))
+                    if v and abs(v * tu - tgt) <= tol + tu:
+                        tots.add(v * tu)
+            for t in tots:
+                g = F.seg_pick([tab], t)
+                if g and sum(1 for x in g[0].values() if x >= abs(t) * 0.01) >= 2:
+                    return g[0]
+        cand = set()
+        for rows, tu, _ in tabs:
+            for r in rows:
+                for x in r or []:
+                    v = P.num(x) if x and len(x) < 40 else None
+                    if v and abs(v * tu - tgt) <= tol + tu:
+                        cand.add(v * tu)
+        for t in sorted(cand)[:4]:
+            rv = FA._breakdown(tabs, t, REV_H, FA.REV_KEEP, FA.REV_DROP)
+            sg = FA._segments([x for x in rv if not FA.REV_DROP.search(x[0])], t) if rv else []
+            if sg and sum(1 for _, x in sg if x >= abs(t) * 0.01) >= 2:
+                return dict(sg)
+        return None
+
+    for p in sorted(glob.glob(os.path.join("data", "flow", "[0-9]*.json"))):
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:                          # noqa: BLE001
+            continue
+        if not isinstance(d, dict) or d.get("market") != "KR" or d.get("segs") or not d.get("src"):
+            continue
+        cs = d.get("cum_segs") or (d.get("cum") or {}).get("segs")
+        if not cs:
+            continue
+        if d.get("qseg_try") == d["src"]:
+            n["이미"] += 1
+            continue
+        if C._call_count >= BUDGET or C.ABORT:
+            break
+        if time.time() - t0 > LIMIT:
+            n["시간"] = 1
+            break
+        info = cm.get(d["code"])
+        if not info:
+            continue
+        d["qseg_try"] = d["src"]
+        save = lambda: json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)   # noqa: E731
+        res = C.api_get("list.json", {"corp_code": info["corp_code"], "bgn_de": "%s0101" % d["start"][:4], "pblntf_ty": "A", "page_count": 40}) or {}
+        rows = res.get("list") or []
+        cur = next((r for r in rows if r["rcept_no"] == d["src"]), None)
+        nm = cur["report_nm"] if cur else ""
+        want = ".06" if ".09" in nm else ".03" if ".06" in nm else None
+        yr = _re.search(r"\((\d{4})\.", nm)
+        pv = next((r for r in rows if cur and want and yr and r["rcept_dt"] < cur["rcept_dt"] and "(%s%s" % (yr.group(1), want) in r["report_nm"]), None)
+        if not pv:
+            n["앞 보고서 없음"] += 1                    # 1분기·사업보고서, 또는 새로 상장해 앞 정기보고서가 없다
+            save()
+            continue
+        rc = "11012" if want == ".06" else "11013"
+        prev = None
+        for fs in ("CFS", "OFS"):
+            r2 = C.api_get("fnlttSinglAcntAll.json", {"corp_code": info["corp_code"], "bsns_year": yr.group(1), "reprt_code": rc, "fs_div": fs}) or {}
+            for r in r2.get("list") or []:
+                if r.get("sj_div") in ("IS", "CIS") and _re.sub(r"\s+", "", r.get("account_nm", "")) in ("매출액", "영업수익", "수익(매출액)", "매출", "수익"):
+                    try:
+                        prev = float(str(r.get("thstrm_add_amount") or r.get("thstrm_amount")).replace(",", ""))
+                    except ValueError:
+                        prev = None
+                    break
+            if prev:
+                break
+        doc = P.fetch_doc(pv["rcept_no"]) if prev else None
+        tabs = FA._tables(doc) if doc else []
+        got = segs_in(tabs, prev) if tabs else None
+        if not got:
+            n["앞 표 없음"] += 1
+            save()
+            continue
+        pc = {seg_clean(k): v / 1e8 for k, v in got.items() if v > 0}
+        now = dict(cs)
+        if set(pc) != set(now):
+            n["이름 다름"] += 1
+            save()
+            continue
+        q = [[k, round(now[k] - pc[k], 1)] for k in now]
+        ssum = sum(v for _, v in q)
+        if any(v < -0.05 for _, v in q) or abs(ssum - d["rev"]) > max(0.01 * d["rev"], 0.2):
+            n["검산 안 맞음"] += 1
+            save()
+            continue
+        q = sorted([x for x in q if x[1] >= 0.05], key=lambda t: -t[1])
+        names = [_re.sub(r"\s+", "", k) for k, _ in q]
+        mixed = any(TYPE.match(k) for k in names) and not all(TYPE.match(k) or _re.match(r"^(기타|그외)", k) for k in names)
+        if len(q) < 2 or len(q) > 10 or mixed or seg_why_bad(q, d["rev"]):
+            n["표 모양"] += 1                          # 한두 줄뿐 · 너무 잘게 · '제품'과 제품 이름이 섞인 표
+            save()
+            continue
+        d["segs"] = q
+        d["seg_from"] = "누적 차감 (%s − %s)" % (nm, pv["report_nm"])
+        n["넣음"] += 1
+        if len(ex) < 40:
+            ex.append((d["code"], d.get("name"), d["rev"], q[:4]))
+        save()
+    print("분기 부문(누적 차감) 끝:", n, "· DART 호출", C._call_count, "·", int(time.time() - t0), "초")
+    for e in ex:
+        print("  넣음", *e)
+
+
 def retidy():
     """이미 확인한 누적에 짜임 규칙만 다시 (API 0회)"""
     n = 0
@@ -507,6 +639,9 @@ def main():
     if "--segs-doc" in os.sys.argv:
         C.API_KEY = C.get_key()
         return cum_segs_doc()
+    if "--qsegs" in os.sys.argv:
+        C.API_KEY = C.get_key()
+        return q_segs()
     if "--segs" in os.sys.argv:
         C.API_KEY = C.get_key()
         return cum_segs()

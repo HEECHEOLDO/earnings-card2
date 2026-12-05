@@ -21,7 +21,7 @@ concurrency:
 jobs:
   cum:
     runs-on: ubuntu-latest
-    timeout-minutes: 110
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - name: 가장 새 자료로
@@ -57,6 +57,12 @@ jobs:
           FLOW_CUM_BUDGET: ${{ github.event.inputs.budget || '2500' }}
           FLOW_CUM_SEGS_MIN: '45'
         run: python3 -u flow_cum.py --segs-doc
+      - name: 국내 분기 부문 (누적 − 앞 보고서 누적 · 분기 매출과 맞는 것만)
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+          FLOW_CUM_BUDGET: ${{ github.event.inputs.budget || '2500' }}
+          FLOW_CUM_SEGS_MIN: '50'
+        run: python3 -u flow_cum.py --qsegs || true
       - name: 미국 누적 (SEC 사실표 · 실적 탭 분기 합과 맞춰 본 것만)
         env:
           SEC_UA: ${{ secrets.SEC_UA }}
