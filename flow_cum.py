@@ -601,6 +601,8 @@ def q_segs():
             continue
         d["segs"] = q
         d["seg_from"] = "누적 차감 (%s − %s)" % (nm, pv["report_nm"])
+        if all(SEG_GEO.match(k) or _re.match(r"^(기타|그외|해외)", k) for k in names):
+            d["seg_kind"] = "지역"                     # 국내·중국·미국… — 해외 매출 카드에도 쓴다
         n["넣음"] += 1
         if len(ex) < 40:
             ex.append((d["code"], d.get("name"), d["rev"], q[:4]))
