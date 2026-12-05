@@ -1,0 +1,30 @@
+{
+ "name": "기도산업",
+ "split_adjusted": false,
+ "legal_name": "기도산업",
+ "code": "282620",
+ "market": "코스닥",
+ "sector": "",
+ "updated": "2026-12-05",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 711.0,
+   "op": 59.1,
+   "ni": 41.8,
+   "fq": 2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1128.4,
+   "op": 113.5,
+   "ni": 141.4,
+   "fq": 3
+  }
+ ],
+ "q_method": "strict",
+ "fy_end": 3
+}
