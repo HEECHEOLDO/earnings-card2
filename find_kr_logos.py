@@ -53,6 +53,25 @@ def targets(only):
     return [(c, names[c]) for c in miss]
 
 
+def full_circle(raw):
+    """네이버 로고는 이미 원형(바깥에 옅은 테두리) — 테두리를 걷어내고 원을 꽉 채운다 (다른 회사 로고와 같은 모양)"""
+    from make_old_logos import SIZE
+    from PIL import ImageDraw
+    im = Image.open(io.BytesIO(raw)).convert("RGBA")
+    bb = im.getbbox()
+    if bb:
+        im = im.crop(bb)
+    k = int(min(im.size) * 0.045)                     # 옅은 회색 테두리 두께만큼 안쪽으로
+    im = im.crop((k, k, im.width - k, im.height - k)).resize((SIZE, SIZE), Image.LANCZOS)
+    mask = Image.new("L", (SIZE, SIZE), 0)
+    ImageDraw.Draw(mask).ellipse((0, 0, SIZE - 1, SIZE - 1), fill=255)
+    out = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
+    out.paste(im, (0, 0), mask)
+    b = io.BytesIO()
+    out.save(b, "PNG")
+    return b.getvalue()
+
+
 def svg_png(raw):
     import cairosvg
     return cairosvg.svg2png(bytestring=raw, output_width=512)
@@ -124,7 +143,7 @@ def main():
             continue
         raw, why = got
         try:
-            png = round_logo(raw)
+            png = full_circle(raw) if why.startswith("네이버") else round_logo(raw)
         except Exception as e:                        # noqa: BLE001
             fail.append((code, name))
             print("  %s %-14s 그림 오류 %s" % (code, name, e), flush=True)
