@@ -297,6 +297,7 @@ def kr_one(code, base, months):
         out[str(n)] = {"d": fmt(hit[0]), "v": hit[1]}
 
     if not out:
+        _last_rows[0] = allrows               # 상장 1년 미만이어도 상장 뒤 차트는 그린다 (엘리스 등 — 주가 탭)
         return None, [], "기준점 없음 (상장 1년 미만 또는 시세 없음)"
 
     # 오늘(휴장이면 직전 거래일) 종가
@@ -354,7 +355,7 @@ def collect_kr(codes, names, base, limit, fresh=False):
                 months[d[:6]] = v
             got, bad, why = kr_one(code, base, months)
             done[code] = {"got": got, "bad": bad, "why": why}
-            if got and not bad and _last_rows[0]:
+            if ((got and not bad) or (why or "").startswith("기준점 없음")) and _last_rows[0]:
                 done[code]["chart"] = write_chart(code, _last_rows[0], base)
             fresh_n += 1
             if fresh_n % 25 == 0:
