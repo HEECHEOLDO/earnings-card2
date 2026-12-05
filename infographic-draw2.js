@@ -1,6 +1,7 @@
 /* 인포그래픽 2차 — 부호 있는 막대 · 돈의 흐름(생키) · 100% 막대 · 수익률 퀼트 · 성장 곡선 · 와플 · 맞수 비교
    window.__vc 에 덧붙인다 (infographic-draw.js 다음에 읽는다). 색은 밝은 모드 기준으로 쓰고, 어두운 모드는 card-theme.js 가 바꾼다. */
 (function () {
+  var darkRib = function (c) { return window.__darkRib ? window.__darkRib(c) : c; };   // 다크 모드 리본 진하기 — 아래 묶음에 있는 걸 빌려 쓴다 (예전엔 여기서 없어서 오류)
   var CW = 1080, CH = 1350, L = 100, R = 980, R0 = 980, TOP = 330, BOT = 1140;
   var T = { ink: '#101216', soft: '#6B7078', rule: '#E6E4DD', up: '#D6362C', down: '#2B6CD9', faint: '#D9D6CE', gray: '#C9C6BC' };
   var FF = "'Noto Sans KR', sans-serif";
@@ -272,6 +273,7 @@
 })();
 /* 돈의 흐름 (세부) — 매출 → 매출총이익·매출원가 → 영업이익·판관비(연구개발·판매관리 등) → 순이익·법인세·영업외 */
 (function () {
+  var darkRib = function (c) { return window.__darkRib ? window.__darkRib(c) : c; };   // 다크 모드 리본 진하기 — 아래 묶음에 있는 걸 빌려 쓴다 (예전엔 여기서 없어서 오류)
   var L = 100, R = 980, TOP = 330, BOT = 1140;
   var T = { ink: '#101216', soft: '#6B7078' };
   var FF = "'Noto Sans KR', sans-serif";
@@ -372,6 +374,7 @@
   var RB = [], BB = [], TB = [], WIDE = false;   // 지금 그리는 카드의 리본·막대·글자 상자 — 이름표 자리를 고를 때 피한다   // 글자 크기 고르기용 시험 그리기 — 글자·막대 상자를 모은다
   var BL = '#3E74D6', BLS = 'rgba(62,116,214,0.26)', GN = '#2E9E6B', GNS = 'rgba(46,158,107,0.30)', RD = '#C8434F', RDS = 'rgba(200,67,79,0.26)', INK = '#101216', SOFT = '#6B7078';
   // 다크 모드: 옅은 리본은 검정 바탕에서 거의 안 보이니 진하기(불투명도)만 올린다 — 색은 그대로
+  window.__darkRib = darkRib;
   function darkRib(col) {
     var k = window.__ribK != null ? window.__ribK : 1.9;
     if (!(window.CardTheme && CardTheme.isDark && CardTheme.isDark()) || k === 1) return col;
