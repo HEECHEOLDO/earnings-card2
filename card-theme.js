@@ -10,7 +10,9 @@
 (function () {
   'use strict';
   var KEY = 'dg.mode', root = document.documentElement;
-  try { var saved = localStorage.getItem(KEY); if (saved === 'dark' || saved === 'light') root.setAttribute('data-mode', saved); } catch (e) { /* 저장 안 됨 */ }
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) { /* 저장 안 됨 */ }
+  root.setAttribute('data-mode', saved === 'light' ? 'light' : 'dark');   // 기본은 다크 — 화이트를 고른 사람만 화이트로 연다
 
   function isDark() { return root.getAttribute('data-mode') === 'dark'; }
 
