@@ -42,8 +42,14 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add data/anchor.json
           git commit -m "anchor: 해외 기준점 자동 갱신 $(TZ=Asia/Seoul date +%F)"
+          cp data/anchor.json /tmp/mine.json
           for i in 1 2 3 4 5 6 7 8; do
-            git pull --rebase origin main && git push origin HEAD:main && exit 0
+            if git pull --rebase origin main; then git push origin HEAD:main && exit 0; fi
+            # 국내 기준점이 같은 파일을 먼저 올렸으면 — 저장소 판에 해외 칸만 얹는다
+            if [ "$(git diff --name-only --diff-filter=U)" = "data/anchor.json" ]; then
+              python3 tools/merge_anchor.py /tmp/mine.json us && git add data/anchor.json && GIT_EDITOR=true git rebase --continue && git push origin HEAD:main && exit 0
+            fi
+            git rebase --abort || true
             sleep $((RANDOM % 20 + 5))
           done
           exit 1
