@@ -2,7 +2,7 @@
  "name": "BF-B",
  "split_adjusted": false,
  "restated_from": null,
- "legal_name": "BROWN FORMAN CORP",
+ "legal_name": "Brown-Forman Corporation",
  "code": "BF-B",
  "cik": "0000014693",
  "market": "미국",
@@ -10,7 +10,7 @@
  "unit": "백만달러",
  "fiscal": true,
  "fye": 4,
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "annual": [
   {
    "p": 2017,
@@ -123,7 +123,7 @@
    "ni": 869.0,
    "assets": 8086.0,
    "liab": 4093.0,
-   "equity": 3988.0,
+   "equity": 4134.0,
    "dps": 0.8886,
    "payout": 48.3,
    "yield": null,
@@ -134,9 +134,9 @@
    "rev": 3928.0,
    "op": 1001.0,
    "ni": 715.0,
-   "assets": 7825.0,
-   "liab": 3856.0,
-   "equity": 3969.0,
+   "assets": 8015.0,
+   "liab": 3875.0,
+   "equity": 4140.0,
    "dps": 0.915,
    "payout": 59.7,
    "yield": null,
@@ -144,13 +144,6 @@
   }
  ],
  "quarterly": [
-  {
-   "y": 2024,
-   "q": 4,
-   "rev": 964.0,
-   "op": 375.0,
-   "ni": 266.0
-  },
   {
    "y": 2025,
    "q": 1,
@@ -213,6 +206,13 @@
    "rev": 911.0,
    "op": 252.0,
    "ni": 176.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 1015.0,
+   "op": 308.0,
+   "ni": 221.0
   }
  ]
 }

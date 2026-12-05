@@ -2,7 +2,7 @@
  "name": "HPQ",
  "split_adjusted": false,
  "restated_from": 2023,
- "legal_name": "HP INC.",
+ "legal_name": "HP Inc.",
  "code": "HPQ",
  "cik": "0000047217",
  "market": "미국",
@@ -10,21 +10,8 @@
  "unit": "백만달러",
  "fiscal": true,
  "fye": 10,
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "annual": [
-  {
-   "p": 2016,
-   "rev": 48238.0,
-   "op": 3549.0,
-   "ni": 2496.0,
-   "assets": 28987.0,
-   "liab": null,
-   "equity": -3889.0,
-   "dps": 0.5,
-   "payout": 34.4,
-   "yield": null,
-   "dps_adj": 0.5
-  },
   {
    "p": 2017,
    "rev": 52056.0,
@@ -141,16 +128,22 @@
    "payout": 43.0,
    "yield": null,
    "dps_adj": 1.16
+  },
+  {
+   "p": 2026,
+   "rev": 60527.0,
+   "op": 3107.0,
+   "ni": 2425.0,
+   "assets": 47553.0,
+   "liab": null,
+   "equity": 527.0,
+   "dps": 1.2,
+   "payout": 45.2,
+   "yield": null,
+   "dps_adj": 1.2
   }
  ],
  "quarterly": [
-  {
-   "y": 2024,
-   "q": 2,
-   "rev": 12800.0,
-   "op": 952.0,
-   "ni": 607.0
-  },
   {
    "y": 2024,
    "q": 3,
@@ -213,6 +206,13 @@
    "rev": 15677.0,
    "op": 892.0,
    "ni": 661.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 16004.0,
+   "op": 844.0,
+   "ni": 769.0
   }
  ]
 }
