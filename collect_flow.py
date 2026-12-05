@@ -1280,11 +1280,16 @@ def usable(code):
         d["start"], d["end"] = "%d-%02d-01" % (d["y"], d["q"] * 3 - 2), "%d-%02d-28" % (d["y"], d["q"] * 3)
     if not d.get("start") or not d.get("end"):
         return False
+    cogs0 = d.get("cogs")
+    if cogs0 is not None and cogs0 > rev and d.get("sga") is None and abs(rev - cogs0 - op) <= rev * 0.01:
+        d = dict(d, cogs=None, gross=None)                         # '영업비용' 한 줄 공시 — 화면도 매출 → 영업비용 + 영업손실로 그린다
+    if (d.get("cogs") or 0) > rev and d.get("gross") is not None and d.get("sga") is not None and abs(d["gross"] - d["sga"] - op) <= rev * 0.01:
+        d = dict(d, __total=True)                                  # 원가가 매출보다 큰 적자 회사(채비) — 화면은 '총비용' 한 기둥으로 그린다
     g1, g2 = d.get("gross"), rev - (d.get("cogs") or 0)      # 카드(화면)와 같은 규칙으로 매출총이익을 고른다
     gross = g1 if g1 is not None else g2
     if g1 is not None and d.get("cogs") is not None and abs(g1 - g2) > rev * 0.01:
         gross = g1 if d.get("sga") is not None and abs(g1 - d["sga"] - op) <= rev * 0.01 else g2
-    if gross - op < 0 or gross < 0 or gross > rev * 1.0001:      # 매출원가가 음수(환입)라 매출총이익이 매출보다 큰 건 그리지 않는다
+    if not d.get("__total") and (gross - op < 0 or gross < 0 or gross > rev * 1.0001):      # 매출원가가 음수(환입)라 매출총이익이 매출보다 큰 건 그리지 않는다
         return False
     days = (date.fromisoformat(d["end"]) - date.fromisoformat(d["start"])).days
     if not (80 <= days <= 100 or 350 <= days <= 380):

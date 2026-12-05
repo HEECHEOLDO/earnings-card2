@@ -642,6 +642,8 @@
           var fyr = String(f.end || '').slice(0, 4), annual = f.start && f.end && (new Date(f.end) - new Date(f.start)) / 864e5 > 300;
           if (!(annual && String(f.items_from) === fyr)) f.items = [];        // 연간 카드에 그해 연간 표면 실제 값이라 둔다
         }
+        if (f && f.rev > 0 && f.cogs > f.rev && f.sga == null && Math.abs(f.rev - f.cogs - f.op) <= f.rev * 0.01)   // '영업비용' 한 줄로 공시(아크릴·한패스): 원가가 아니라 비용 전체 → 매출 → 영업비용 + 영업손실로
+          f = Object.assign({}, f, { cogs: null, gross: null });
         if (f && f.rev > 0 && f.op < f.rev && f.ni != null && (f.rev - (f.cogs || 0) >= 0 || (f.gross != null && f.sga != null && Math.abs(f.gross - f.sga - f.op) <= f.rev * 0.01))) {        // 영업손실이어도 그린다(손실 모양)
           var nm2 = us ? ko(code, enShort((D.us.stocks[code] || {}).n || code)) : f.name;
           return Promise.all([ul ? img('./logo/unlisted/' + code + '.png').then(function (i) { return { logo: i }; }) : logo({ code: code }, us),
