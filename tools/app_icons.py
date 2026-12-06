@@ -57,9 +57,10 @@ def main():
         except Exception as e:                          # noqa: BLE001
             print("  %-10s 검색 실패 %s" % (name, e))
             continue
-        pick = next((r for r in res if a.get("dev") and a["dev"].lower() in (r.get("sellerName", "") + r.get("artistName", "")).lower()), res[0] if res else None)
+        dev = (a.get("dev") or "").lower()
+        pick = next((r for r in res if dev and dev in (r.get("sellerName", "") + r.get("artistName", "")).lower()), None if dev else (res[0] if res else None))   # 개발사를 적었으면 맞는 것만
         if not pick:
-            print("  %-10s 못 찾음" % name)
+            print("  %-10s 못 찾음 (검색 결과: %s)" % (name, " / ".join("%s·%s" % (r.get("trackName"), r.get("sellerName")) for r in res[:5])))
             continue
         url = pick.get("artworkUrl512") or pick.get("artworkUrl100")
         open(dst, "wb").write(circle(get(url)))
