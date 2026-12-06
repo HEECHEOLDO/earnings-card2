@@ -22,7 +22,9 @@ from collect_flow import _us_files
 OUT = os.path.join("data", "seg")
 TARGETS = [
     {"key": "GOOGL-YT", "cik": 1652044, "name": "유튜브 광고", "parent": "GOOGL", "parent_name": "알파벳",
-     "member": re.compile(r"YouTubeAdvertising", re.I)},
+     "member": re.compile(r"YouTubeAdvertising", re.I),
+     # 로고: 위키미디어 공용의 유튜브 아이콘 (PNG 미리보기) — 흰 원 안에 넣는다
+     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/512px-YouTube_full-color_icon_%282017%29.svg.png"},
 ]
 REV = re.compile(r"<(?:us-gaap:)(RevenueFromContractWithCustomerExcludingAssessedTax|Revenues)\b([^>]*)>\s*([-\d.]+)\s*<")
 
@@ -112,8 +114,26 @@ def run(t):
     return True
 
 
+def logo(t):
+    """logo/seg/{키}.png 가 없으면 받아서 원형으로"""
+    path = os.path.join("logo", "seg", t["key"] + ".png")
+    if os.path.exists(path) or not t.get("logo"):
+        return
+    try:
+        from make_old_logos import round_logo
+        raw = U.get(t["logo"])
+        if raw:
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            open(path, "wb").write(round_logo(raw))
+            print("  로고 저장", path)
+    except Exception as e:                                            # noqa: BLE001
+        print("  ! 로고", e)
+
+
 def main():
     ok = []
+    for t in TARGETS:
+        logo(t)
     for t in TARGETS:
         try:
             if run(t):

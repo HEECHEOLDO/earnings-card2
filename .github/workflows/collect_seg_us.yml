@@ -20,12 +20,12 @@ jobs:
       - name: 수집
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
-        run: python3 -u collect_seg_us.py
+        run: pip install pillow -q && python3 -u collect_seg_us.py
       - name: 커밋
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/seg || true
+          git add data/seg logo/seg || true
           if git diff --staged --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "미국 사업 한 줄 매출 $(date -u +'%Y-%m-%d')"
           for i in 1 2 3 4 5 6 7 8; do
