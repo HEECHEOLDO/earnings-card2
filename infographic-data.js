@@ -300,7 +300,7 @@
     scmobileos: function () { return '안드로이드 vs iOS / 한국·미국·세계'; },
     scbrowser: function () { return '브라우저 점유율 / 한국·미국·세계'; },
     scsocial: function (o) { return '소셜 유입 점유율 / ' + ({ ww: '세계', KR: '한국', US: '미국' }[o || 'KR']) + ' 웹사이트로 넘어온 방문'; },
-    cloud3: function () { return '클라우드 3사 / 같은 분기 매출, 1년 전과 지금'; },
+    cloud3: function () { return '클라우드 3사 매출 / 1년 전과 지금'; },
     scsearch3: function () { return '검색 점유율 / 한국·미국·세계'; },
     scai3: function () { return 'AI 챗봇 점유율 / 한국·미국·세계'; },
     scyoy: function (o) { return ({ ai: 'AI 챗봇', search: '검색', browser: '브라우저', social: '소셜 유입' }[o || 'ai']) + ' 점유율 / 1년 전과 지금 (' + ({ ai: '세계', search: '한국', browser: '한국', social: '한국' }[o || 'ai']) + ')'; }
