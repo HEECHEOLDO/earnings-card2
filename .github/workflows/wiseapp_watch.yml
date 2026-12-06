@@ -1,0 +1,50 @@
+# 와이즈앱·리테일 새 글 지켜보기 — 새 글의 본문·그림을 아티팩트(wiseapp-글번호, 30일)로 받아 두고 seen.json 에 'pending'
+# 숫자 옮겨 적기는 예약 작업(Claude)이 아티팩트 그림을 보고 한다 (그림 글자 인식은 틀려서 쓰지 않는다)
+name: 와이즈앱 새 글
+on:
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: "다시 받을 글번호 (seen 에서 지우고 받음)"
+        required: false
+        default: ""
+  schedule:
+    - cron: '23 1 * * 1,4'     # 월·목 KST 10:23
+permissions:
+  contents: write
+concurrency:
+  group: wiseapp-watch
+  cancel-in-progress: false
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 다시 받을 글
+        if: inputs.redo != ''
+        run: python3 -c "import json,sys;p='data/wiseapp/seen.json';d=json.load(open(p));[d.pop(k,None) for k in '${{ inputs.redo }}'.split(',')];json.dump(d,open(p,'w'),ensure_ascii=False,indent=1)"
+      - name: 새 글 받기
+        run: python3 -u tools/wiseapp_watch.py
+      - name: 아티팩트
+        if: hashFiles('wa_out/**') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: wiseapp-${{ github.run_id }}
+          path: wa_out
+          retention-days: 30
+      - name: 커밋
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/wiseapp/seen.json || true
+          if git diff --staged --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "와이즈앱 새 글 $(date -u +'%Y-%m-%d')"
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true; sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
