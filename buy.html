@@ -684,7 +684,7 @@ function drawCard(c, A){
   paintTicks(rows.map(function(r){ return r.code; }));
   var back = modeDate(rows) || '', now = DB.asof || '';
   var L1 = state.title || (state.span + '년 전'), L2 = '1억원 투자했다면?';
-  var CHIP = back && now ? (back.slice(0,4) + ' ~ ' + now.slice(0,4) + '년') : '';
+  var CHIP = '';   // 제목 옆 기간 칩은 뺀다 (기간은 아래 날짜에 있다)
 
   /* 머리글 — 제목 두 줄 + 기간 칩 */
   var ns = fit(c, L2, 900, T.type.nameMax, T.type.nameMin, CWID, T.type.nameTrack);

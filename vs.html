@@ -303,7 +303,7 @@
       </div>
       <label>실적 기준
         <select id="c-basis"><option value="ttm">최근 4분기 합계</option><option value="ytd">올해 누적 (수집된 분기까지)</option><option value="annual">작년 연간</option></select></label>
-      <label>위 칩 <input type="text" id="c-chip"></label>
+      <label style="display:none">위 칩 <input type="text" id="c-chip"></label>
       <label>제목 <input type="text" id="c-title"></label>
       <button class="btn btn-primary" id="c-dl">PNG 내려받기 (3240×4050)</button>
       <p class="hint" id="c-hint"></p>
@@ -793,6 +793,7 @@
     c.fillStyle = T.paper; c.fillRect(0, 0, CW, CH); grain(c);
     c.textBaseline = 'alphabetic'; c.textAlign = 'left';
     var chh = 0;
+    chip = '';                          // 위 칩(분류 꼬리표)은 그리지 않는다 — 사용자: AI가 만든 것 같다
     if (chip && chip.trim()) {          // 칩 칸이 비어 있으면 칩 없이 제목부터
       var cf = fit(c, chip, 700, 38, 26, CWID - 60), cpad = cf * 0.65; chh = Math.round(cf * 1.75);
       c.font = F(700, cf); var cww = c.measureText(chip).width + cpad * 2;
@@ -1046,6 +1047,12 @@
     var zeroY = top + H * (vmax / ((vmax - vmin) || 1));
     var colW = CWID / years.length, bw = Math.min(64, colW * 0.3), gap = 14;
     var fmt = function (v) { if (v == null) return '–'; if (m === 'margin') return v.toFixed(1) + '%'; var w = won(v); return w[0] + w[1].replace('원', ''); };
+    // 막대 위 숫자는 모두 같은 크기 — 가장 긴 숫자에 맞춘다 (예전엔 숫자마다 따로 맞춰 '17조'만 커 보였다)
+    var LF = 21;
+    years.forEach(function (yy, i) {
+      if (dense && i !== 0 && i !== years.length - 1) return;
+      [A.v[yy], Z.v[yy]].forEach(function (v) { if (v != null) LF = Math.min(LF, fit(c, fmt(v), 800, 21, 13, dense ? bw + gap + 8 : colW / 2 + 10)); });
+    });
     years.forEach(function (yy, i) {
       var cx = CX + colW * (i + 0.5);
       // 막대 먼저 그리고, 숫자는 두 막대를 다 본 뒤 겹치지 않는 자리에
@@ -1055,7 +1062,7 @@
         var h = Math.abs(v) / ((vmax - vmin) || 1) * H, y0 = v >= 0 ? zeroY - h : zeroY;
         c.fillStyle = b[1]; c.fillRect(b[2], y0, bw, Math.max(h, 2));
         if (dense && i !== 0 && i !== years.length - 1) return;
-        var lab = fmt(v), lf = fit(c, lab, 800, 21, 13, dense ? bw + gap + 8 : colW / 2 + 10);
+        var lab = fmt(v), lf = LF;
         c.font = F(800, lf); var w = c.measureText(lab).width;
         labs.push({ t:lab, f:lf, w:w, x:b[2] + bw / 2, neg:v < 0, top:y0, bot:y0 + h, bx:b[2] });
       });

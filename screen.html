@@ -704,15 +704,8 @@
         y1 = T.safe.top + kf * 0.86;
         c.fillStyle = T.chipInk; c.font = CF(800, kf); c.fillText(L1, CX, y1);
         y2 = y1 + kf * 0.42 + ns * 0.92;
-      } else {                                         // 금색 칩 — 그때 샀다면 카드의 기간 칩과 같은 부품
-        var cf = fit(c, L1, 700, 38, 26, CWID - 60), cpad = cf * 0.65, chh = Math.round(cf * 1.75);
-        c.font = CF(700, cf);
-        var cww = c.measureText(L1).width + cpad * 2;
-        pill(c, CX, T.safe.top, cww, chh, T.chipBg);
-        c.fillStyle = T.chipInk; c.textBaseline = 'middle'; c.fillText(L1, CX + cpad, T.safe.top + chh / 2 + cf * 0.04);
-        c.textBaseline = 'alphabetic';
-        y1 = T.safe.top + chh;
-        y2 = y1 + 20 + ns * 0.86;
+      } else {                                         // 분류 칩은 그리지 않는다 — 제목만
+        y1 = T.safe.top; y2 = y1 + ns * 0.86;
       }
       c.fillStyle = T.ink; c.font = CF(900, ns); LS(c, T.type.nameTrack); c.fillText(L2, CX, y2); LS(c, '0px');
     }
