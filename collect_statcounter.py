@@ -56,9 +56,10 @@ def parse(text):
     names = rows[0][1:]
     ser = {n: [] for n in names}
     months = []
-    for r in rows[1:]:
-        if not r or len(r) < 2:
-            continue
+    body = sorted((r for r in rows[1:] if r and len(r) >= 2 and r[0][:7]), key=lambda r: r[0][:7])   # 달 순서 (AI 챗봇은 거꾸로 온다)
+    if not body:
+        return None
+    for r in body:
         months.append(r[0][:7])
         for n, v in zip(names, r[1:]):
             try:
@@ -86,6 +87,8 @@ def main():
                 print("  !", key, e)
                 continue
             p = parse(t)
+            if p and not any(v for vs in p[1].values() for v in vs if v):
+                p = None
             if not p:
                 print("  ! %s 표 아님: %s" % (key, t[:120].replace("\n", " ")))
                 continue
