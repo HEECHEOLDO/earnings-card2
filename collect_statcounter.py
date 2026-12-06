@@ -76,8 +76,12 @@ def main():
     to = "%d%02d" % (y, m)                     # 지난달까지 (이번 달은 아직 덜 찼다)
     frm = "%d01" % (y - 10)
     os.makedirs(OUT, exist_ok=True)
+    try:                                       # 이번에 못 받은 항목은 예전 기록을 그대로 둔다
+        old = json.load(open(os.path.join(OUT, "index.json"), encoding="utf-8")).get("items", {})
+    except Exception:                          # noqa: BLE001
+        old = {}
     idx = {"updated": today.isoformat(), "to": to[:4] + "-" + to[4:], "src": "StatCounter Global Stats (CC BY-SA 3.0)",
-           "link": "https://gs.statcounter.com/", "items": {}}
+           "link": "https://gs.statcounter.com/", "items": dict(old)}
     for st in STATS:
         for reg in REG:
             key = "%s_%s" % (st[0], reg)
@@ -102,8 +106,9 @@ def main():
             idx["items"][key] = {"from": months[0], "to": months[-1], "n": len(ser)}
             time.sleep(1.5)
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    print("끝:", len(idx["items"]), "/", len(STATS) * len(REG))
-    return 0
+    got = sum(1 for k, v in idx["items"].items() if v.get("to") == idx["to"])
+    print("끝:", got, "/", len(STATS) * len(REG), "최신")
+    return 0 if got else 1                     # 하나도 못 받으면 실패로 알린다
 
 
 if __name__ == "__main__":

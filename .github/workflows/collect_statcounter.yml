@@ -2,7 +2,8 @@ name: StatCounter 점유율
 on:
   workflow_dispatch:
   schedule:
-    - cron: '41 0 3 * *'      # 매달 3일 KST 09:41 — 지난달 자료
+    - cron: '41 0 1-5 * *'    # 매달 1~5일 KST 09:41 — 지난달 자료가 올라오는 대로 (하루 빠져도 다음 날 받는다)
+    - cron: '17 1 * * 1'      # 매주 월요일 KST 10:17 — 뒤늦게 고쳐진 값까지 다시
 permissions:
   contents: write
 concurrency:
