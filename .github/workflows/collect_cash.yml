@@ -4,6 +4,7 @@ name: 현금·순현금 수집
 on:
   schedule:
     - cron: "41 23 * * *"   # 매일 08:41 KST — 6일 넘게 안 본 회사부터 최근 보고서로
+    - cron: "13 9 * * *"    # 백업 18:13 KST — 아침 예약이 건너뛰어졌거나 실패한 날만 (성공했으면 바로 끝)
   workflow_dispatch:
     inputs:
       budget:
@@ -21,13 +22,30 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: collect-cash
   cancel-in-progress: false
 
 jobs:
+  gate:          # 백업 예약(18:13)일 때: 오늘 아침(08:41) 수집이 성공했으면 건너뛴다 — DART 호출 아끼기
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.g.outputs.skip }}
+    steps:
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "13 9 * * *" ]; then
+            since=$(date -u -d '12 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+            n=$(gh api "repos/${{ github.repository }}/actions/workflows/collect_cash.yml/runs?status=success&created=>=$since" -q '.total_count' || echo 0)
+            if [ "$n" != "0" ]; then echo "아침 수집 성공 — 백업 건너뜀"; echo "skip=1" >> $GITHUB_OUTPUT; fi
+          fi
   cash:
+    needs: gate
+    if: needs.gate.outputs.skip != '1'
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:
