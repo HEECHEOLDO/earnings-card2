@@ -191,7 +191,7 @@
     if (/(ng|[lmnkp]|[^e]c)$/i.test(wd)) return w + '은';                            // ELECTRIC(일렉트릭), Amazon
     return w + '는';
   }
-  var EMOJI = {abroad: '🌏', heatq: '🌡️', ipoline: '🎟️', cashmap: '🧭', treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💱', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔', intra: '📉', holdloss: '⏳', dca: '💸', pxearn: '🧭', per100: '🪙', debt: '🏦', divhist: '💵', missed: '🎯', totret: '🎁', corr: '🔗', movers: '🌏', idxyear: '📈', owners: '🍩', cashtop: '💰', netcash: '🏧', cashco: '🏦'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
+  var EMOJI = {scai: '🤖', scsearch: '🔎', scplatform: '📱', scvendor: '📲', scmobileos: '🤖', scbrowser: '🌐', scsocial: '💬', abroad: '🌏', heatq: '🌡️', ipoline: '🎟️', cashmap: '🧭', treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💱', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔', intra: '📉', holdloss: '⏳', dca: '💸', pxearn: '🧭', per100: '🪙', debt: '🏦', divhist: '💵', missed: '🎯', totret: '🎁', corr: '🔗', movers: '🌏', idxyear: '📈', owners: '🍩', cashtop: '💰', netcash: '🏧', cashco: '🏦'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
   // 카드별 세부 설정 (인포그래픽 탭 '세부 설정') — 항목 수 · 순서. 기본값은 예전 그대로
   var CFG = {};
   function K(id, k, def) { var v = CFG[id] && CFG[id][k]; return v == null ? def : v; }
@@ -292,7 +292,14 @@
     abroad: function (o) { return (MK(o) ? MK(o) + ' ' : '') + '해외에서 버는 회사 / 매출 중 해외 비중 TOP 10'; },
     heatq: function (o) { return '실적 온도계 / ' + (MK(o) || '코스피') + ' 시총 TOP 15 영업이익, 1년 전보다'; },
     ipoline: function () { return '공모주 1년 / 공모가 대비 지금 몇 %'; },
-    cashmap: function () { return '곳간 지도 / 현금 두둑한 회사는 돈도 잘 벌까'; }
+    cashmap: function () { return '곳간 지도 / 현금 두둑한 회사는 돈도 잘 벌까'; },
+    scai: function (o) { return 'AI 챗봇 점유율 / ' + ({ ww: '세계', KR: '한국', US: '미국' }[o] || '세계') + ' 웹 방문 기준'; },
+    scsearch: function (o) { return ({ ww: '세계', KR: '한국', US: '미국' }[o || 'KR']) + ' 검색 점유율 / 10년 추이'; },
+    scplatform: function (o) { return '모바일 vs PC / ' + ({ ww: '세계', KR: '한국', US: '미국' }[o] || '세계') + ' 웹 방문 비중 10년'; },
+    scvendor: function () { return '삼성 vs 애플 / 휴대폰 점유율, 나라마다 다르다'; },
+    scmobileos: function () { return '안드로이드 vs iOS / 한국·미국·세계'; },
+    scbrowser: function () { return '브라우저 점유율 / 한국·미국·세계'; },
+    scsocial: function (o) { return '소셜 유입 점유율 / ' + ({ ww: '세계', KR: '한국', US: '미국' }[o || 'KR']) + ' 웹사이트로 넘어온 방문'; }
   };
   var D = {}, ONLY = window.__IG_ONLY || '';
   function loadAll() {
@@ -443,6 +450,19 @@
   function ymd(years) { var t = new Date(D.asof); t.setFullYear(t.getFullYear() + years); return +(t.getFullYear() + ('0' + (t.getMonth() + 1)).slice(-2) + ('0' + t.getDate()).slice(-2)); }
   function dnum(k) { k = +k; if (k < 1e7) k = k * 100 + 1; var s = String(k); return new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8)).getTime(); }
   // 여러 시리즈를 같은 가로축(0~1)으로 — cut(YYYYMMDD) 이후만
+
+  /* StatCounter 자료 — data/statcounter/{지표}_{지역}.json · 카드 아래에 출처를 꼭 적는다 (CC BY-SA 3.0) */
+  function SC(st, rg) { return JJ('./data/statcounter/' + st + '_' + rg + '.json').then(function (d) { if (!d || !d.months) throw new Error('점유율 자료 준비 중'); return d; }); }
+  function SCL(d, n) { var v = d.series[n]; return v && v[v.length - 1] != null ? v[v.length - 1] : 0; }
+  function SCTOP(d) { var b = null; Object.keys(d.series).forEach(function (n) { if (n === 'Other' || n === 'Unknown') return; var v = SCL(d, n); if (!b || v > b[1]) b = [n, v]; }); return b || ['', 0]; }
+  function SCSRC(d) { var m = d.months[d.months.length - 1]; return "'" + m.slice(2, 4) + '년 ' + (+m.slice(5, 7)) + '월 · StatCounter'; }
+  function SCS(d, keys, C, from) {
+    var S = keys.filter(function (n) { return d.series[n]; }).map(function (n) {
+      return { n: n, c: C[n], d: d.months.map(function (m, i) { return [+m.replace('-', ''), d.series[n][i]]; }).filter(function (x) { return x[1] != null && (!from || x[0] >= +from.replace('-', '')); }) };
+    });
+    S.cut = +((from || d.months[0]).replace('-', '') + '01');   // YYYYMMDD
+    return S;
+  }
   function TL(S, cut) {
     var a = dnum(cut), b = 0;
     S.forEach(function (s) { s.d = s.d.filter(function (x) { return dnum(x[0]) >= a; }); if (s.d.length) b = Math.max(b, dnum(s.d[s.d.length - 1][0])); });
@@ -1744,6 +1764,63 @@
       });
     } },
 
+
+    /* ---- StatCounter 점유율 (CC BY-SA 3.0 · 출처 표시 필수) ---- */
+    { id: 'scai', name: 'AI 챗봇 점유율', icon: '🤖', opts: [['ww', '세계'], ['US', '미국'], ['KR', '한국']], build: function (rg) {
+      return SC('ai', rg || 'ww').then(function (d) {
+        var C = { 'ChatGPT': '#10A37F', 'Google Gemini': '#4285F4', 'Perplexity': '#20808D', 'Claude': '#D97757', 'Microsoft Copilot': '#7B4FD0' };
+        var S = SCS(d, Object.keys(C), C, '2025-04');
+        var P = TL(S, S.cut), top = SCTOP(d);
+        return { fn: 'lines', o: { h1: top[0] + ' ' + top[1].toFixed(0) + '%', series: P, ticks: P.ticks, fmt: function (v) { return v.toFixed(1) + '%'; }, zero: 0 }, src: SCSRC(d) };
+      });
+    } },
+    { id: 'scsearch', name: '검색 점유율', icon: '🔎', opts: [['KR', '한국'], ['US', '미국'], ['ww', '세계']], build: function (rg) {
+      return SC('search', rg || 'KR').then(function (d) {
+        var C = { 'Google': '#4285F4', 'Naver': '#03C75A', 'bing': '#7B4FD0', 'Daum': '#E8A33A', 'Yahoo!': '#6001D2', 'Baidu': '#D6362C' };
+        var keys = Object.keys(C).filter(function (n) { var v = d.series[n]; return v && v[v.length - 1] >= 1; });
+        var S = SCS(d, keys, C, null), P = TL(S, S.cut), top = SCTOP(d);
+        return { fn: 'lines', o: { h1: top[0] + ' ' + top[1].toFixed(0) + '%', series: P, ticks: P.ticks, fmt: function (v) { return v.toFixed(1) + '%'; }, zero: 0 }, src: SCSRC(d) };
+      });
+    } },
+    { id: 'scplatform', name: '모바일 vs PC', icon: '📱', opts: [['ww', '세계'], ['KR', '한국'], ['US', '미국']], build: function (rg) {
+      return SC('platform', rg || 'ww').then(function (d) {
+        var C = { 'Mobile': '#D6362C', 'Desktop': '#2B6CD9', 'Tablet': '#8A94A6' }, NM = { 'Mobile': '모바일', 'Desktop': 'PC', 'Tablet': '태블릿' };
+        var S = SCS(d, Object.keys(C), C, null); S.forEach(function (s) { s.n = NM[s.n] || s.n; });
+        var P = TL(S, S.cut);
+        return { fn: 'lines', o: { h1: '모바일 ' + d.series.Mobile[d.series.Mobile.length - 1].toFixed(0) + '%', series: P, ticks: P.ticks, fmt: function (v) { return v.toFixed(1) + '%'; }, zero: 0 }, src: SCSRC(d) };
+      });
+    } },
+    { id: 'scvendor', name: '삼성 vs 애플 (휴대폰)', icon: '📲', build: function () {
+      return Promise.all(['KR', 'US', 'ww'].map(function (r) { return SC('vendor', r); })).then(function (ds) {
+        var NM = { KR: '한국', US: '미국', ww: '세계' };
+        var rows = ds.map(function (d) { var sa = SCL(d, 'Samsung'), ap = SCL(d, 'Apple'), xi = SCL(d, 'Xiaomi'); return { n: NM[d.region], parts: [sa, ap, xi, Math.max(0, 100 - sa - ap - xi)] }; });
+        return { fn: 'stack100', o: { h1: '삼성 vs 애플', rows: rows, keys: [['삼성', '#1428A0', '#fff'], ['애플', '#A2AAAD', '#111214'], ['샤오미', '#FF6900', '#fff'], ['그 외', '#E3E0D8', '#3A3E46']] }, src: SCSRC(ds[0]) };
+      });
+    } },
+    { id: 'scmobileos', name: '안드로이드 vs iOS', icon: '🤖', build: function () {
+      return Promise.all(['KR', 'US', 'ww'].map(function (r) { return SC('mobileos', r); })).then(function (ds) {
+        var NM = { KR: '한국', US: '미국', ww: '세계' };
+        var rows = ds.map(function (d) { var a = SCL(d, 'Android'), i = SCL(d, 'iOS'); return { n: NM[d.region], parts: [a, i, Math.max(0, 100 - a - i)] }; });
+        return { fn: 'stack100', o: { h1: '안드로이드 vs iOS', rows: rows, keys: [['안드로이드', '#3DDC84', '#111214'], ['iOS', '#A2AAAD', '#111214'], ['그 외', '#E3E0D8', '#3A3E46']] }, src: SCSRC(ds[0]) };
+      });
+    } },
+    { id: 'scbrowser', name: '브라우저 점유율', icon: '🌐', build: function () {
+      return Promise.all(['KR', 'US', 'ww'].map(function (r) { return SC('browser', r); })).then(function (ds) {
+        var NM = { KR: '한국', US: '미국', ww: '세계' };
+        var K = [['Chrome', '크롬', '#4285F4', '#fff'], ['Safari', '사파리', '#A2AAAD', '#111214'], ['Edge', '엣지', '#0E9AA7', '#fff'], ['Samsung Internet', '삼성 인터넷', '#1428A0', '#fff'], ['Whale Browser', '웨일', '#03C75A', '#111214']];
+        var rows = ds.map(function (d) { var ps = K.map(function (k) { return SCL(d, k[0]); }), s = ps.reduce(function (a, b) { return a + b; }, 0); return { n: NM[d.region], parts: ps.concat([Math.max(0, 100 - s)]) }; });
+        return { fn: 'stack100', o: { h1: '브라우저 점유율', rows: rows, keys: K.map(function (k) { return [k[1], k[2], k[3]]; }).concat([['그 외', '#E3E0D8', '#3A3E46']]) }, src: SCSRC(ds[0]) };
+      });
+    } },
+    { id: 'scsocial', name: '소셜 유입 점유율', icon: '💬', opts: [['KR', '한국'], ['US', '미국'], ['ww', '세계']], build: function (rg) {
+      return SC('social', rg || 'KR').then(function (d) {
+        var NM = { 'Facebook': '페이스북', 'YouTube': '유튜브', 'Twitter': 'X (트위터)', 'Instagram': '인스타그램', 'reddit': '레딧', 'Pinterest': '핀터레스트', 'LinkedIn': '링크드인', 'Tumblr': '텀블러' };
+        var C = { 'Facebook': '#1877F2', 'YouTube': '#FF0033', 'Twitter': '#A2AAAD', 'Instagram': '#C13584', 'reddit': '#FF4500', 'Pinterest': '#E60023', 'LinkedIn': '#0A66C2' };
+        var rows = Object.keys(d.series).filter(function (n) { return n !== 'Other'; }).map(function (n) { var v = SCL(d, n); return { n: NM[n] || n, v: v, lab: v.toFixed(1) + '%', c: C[n] || '#8A94A6' }; })
+          .filter(function (r) { return r.v >= 0.5; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 8);
+        return { fn: 'bars', o: { h1: rows[0].n + ' ' + rows[0].lab, rows: rows }, src: SCSRC(d) };
+      });
+    } },
     /* ---- 새 카드 4종 (2026-12) ---- */
     { id: 'abroad', name: '해외에서 버는 회사', icon: '🌏', opts: [['all', '전체'], ['kospi', '코스피'], ['kosdaq', '코스닥']], build: function (mk) {
       mk = mk || 'all';
