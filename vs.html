@@ -1016,6 +1016,7 @@
       items.forEach(function (x, i) {
         logo(c, x[0], xs[i] + lr, ly, lr);
         c.font = F(900, lfz); c.fillStyle = x[1]; c.fillText(x[2], xs[i] + lr * 2 + 14, ly + lfz * 0.35);
+        if (x[0].note) { var nw = c.measureText(x[2]).width; c.font = F(700, 22); c.fillStyle = T.inkSoft; c.fillText(x[0].note, xs[i] + lr * 2 + 14 + nw + 10, ly + lfz * 0.35); }   // 무엇의 매출인지 (유튜브 = 광고 매출)
       });
       lend = ly + lr + 22;
     } else if (TL === 'C') {     // C: 가운데 정렬 — [로고] 이름  vs  이름 [로고], 각 이름 아래 색 막대
@@ -1124,7 +1125,7 @@
     c.fillStyle = T.inkSoft; c.font = F(900, 56); c.textAlign = 'center'; c.fillText('VS', CX + CWID / 2, cy + 20);
     var nf = Math.min(fit(c, p.a.b, 800, 38, 22, CWID * 0.40), fit(c, p.z.b, 800, 38, 22, CWID * 0.40));
     c.fillStyle = T.ink; c.font = F(800, nf); c.fillText(p.a.b, ax, cy + R + 24 + nf * 0.86); c.fillText(p.z.b, zx, cy + R + 24 + nf * 0.86);
-    var sub = function (f, it) { return f && !f.missing ? f.period + (it.u ? ' · 비상장' : '') : ''; };
+    var sub = function (f, it) { return f && !f.missing ? (it.note ? it.note + ' · ' : '') + f.period + (it.u ? ' · 비상장' : '') : ''; };
     c.font = F(600, 22); c.fillStyle = T.inkSoft;
     c.fillText(sub(A, p.a), ax, cy + R + 24 + nf * 0.86 + 34); c.fillText(sub(Z, p.z), zx, cy + R + 24 + nf * 0.86 + 34);
     c.textAlign = 'left';
@@ -1287,7 +1288,7 @@
         b = SHORT[b] || b;
         add(b + (b !== c.name ? ' · ' + c.name : '') + ' (비상장)', { u:c.code, b:b });
       });
-      ((res[3] || {}).items || []).forEach(function (c) { add(c.n + ' · ' + c.pn + ' (미국 사업)', { us:c.parent, s:c.s, b:c.n }); });   // 회사 안의 사업 한 줄 (유튜브 광고 = 알파벳 공시 매출 세부)
+      ((res[3] || {}).items || []).forEach(function (c) { add(c.n + ' · ' + c.pn + ' (미국 사업)', { us:c.parent, s:c.s, b:c.n, note:c.note }); });   // 회사 안의 사업 한 줄 (유튜브 광고 = 알파벳 공시 매출 세부)
       $('clist').innerHTML = opts.map(function (o) { return '<option value="' + o.replace(/"/g, '&quot;') + '">'; }).join('');
     });
   }
