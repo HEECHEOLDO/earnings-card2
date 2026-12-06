@@ -621,8 +621,8 @@
 
   /* ---------------- 자료 ---------------- */
   var FX = null, MCAP = {}, MCAP_US = {}, CACHE = {};
-  function keyOf(it) { return it.u ? 'u:' + it.u : it.k ? 'k:' + it.k : 'us:' + it.us; }
-  function urlOf(it) { return it.u ? './data/unlisted/' + it.u + '.json' : it.k ? './data/' + it.k + '.json' : './data/us/' + it.us + '.json'; }
+  function keyOf(it) { return it.s ? 's:' + it.s : it.u ? 'u:' + it.u : it.k ? 'k:' + it.k : 'us:' + it.us; }
+  function urlOf(it) { return it.s ? './data/seg/' + it.s + '.json' : it.u ? './data/unlisted/' + it.u + '.json' : it.k ? './data/' + it.k + '.json' : './data/us/' + it.us + '.json'; }
   function load(it) {
     var key = keyOf(it);
     if (CACHE[key] !== undefined) return CACHE[key];
@@ -648,18 +648,18 @@
       for (var i = s + 1; i < s + 4; i++) {
         var a0 = q[i - 1], a1 = q[i];
         if (!(a1.y * 4 + a1.q === a0.y * 4 + a0.q + 1)) return null;
-        if (a1.rev == null || a1.op == null) return null;
+        if (a1.rev == null || (a1.op == null && !d.seg)) return null;     // 사업 한 줄(유튜브)은 매출만 있다
       }
-      if (q[s].rev == null || q[s].op == null) return null;
+      if (q[s].rev == null || (q[s].op == null && !d.seg)) return null;
       var r = { rev: 0, op: 0, ni: 0 };
-      for (var j = s; j < s + 4; j++) { r.rev += q[j].rev; r.op += q[j].op; r.ni = r.ni == null || q[j].ni == null ? null : r.ni + q[j].ni; }
+      for (var j = s; j < s + 4; j++) { r.rev += q[j].rev; r.op = r.op == null || q[j].op == null ? null : r.op + q[j].op; r.ni = r.ni == null || q[j].ni == null ? null : r.ni + q[j].ni; }
       return r;
     }
     if (basis === 'ttm' && !it.u && q.length >= 4) {
       var t = run(q.length - 4);
       if (t) {
         var lq = q[q.length - 1], pv = run(q.length - 8);
-        f.rev = t.rev * k; f.op = t.op * k; f.ni = t.ni != null ? t.ni * k : null;
+        f.rev = t.rev * k; f.op = t.op != null ? t.op * k : null; f.ni = t.ni != null ? t.ni * k : null;
         f.growth = pv && pv.rev > 0 ? (t.rev / pv.rev - 1) * 100 : null;
         f.ttm = true; f.tq = lq.y + '.' + lq.q + 'Q';
         f.year = lq.y; f.period = '최근 4분기 · ~' + (it.us && d.fiscal ? '회계 ' : '') + lq.y + '.' + lq.q + 'Q';
@@ -684,7 +684,7 @@
     if (it.us && f.op != null && f.ni > 0 && f.rev > 0 && f.op > f.ni * 3.5 && f.op / f.rev > 0.25) f.op = null;
     f.margin = f.rev && f.op != null ? f.op / f.rev * 100 : null;
     if (it.k && MCAP[it.k]) f.cap = MCAP[it.k].c;
-    if (it.us && MCAP_US[it.us]) f.cap = MCAP_US[it.us].c * (FX || 1400);   // 억 달러 × 환율 = 억 원
+    if (it.us && !it.s && MCAP_US[it.us]) f.cap = MCAP_US[it.us].c * (FX || 1400);   // 억 달러 × 환율 = 억 원
     return f;
   }
 
@@ -733,7 +733,14 @@
   function colorGap(a, b) {
     var p = function (x) { return (x.match(/\d+/g) || []).map(Number); };
     if (!a || !b || a[0] !== 'r' || b[0] !== 'r') return 999;
-    var u = p(a), v = p(b); return Math.sqrt(Math.pow(u[0] - v[0], 2) + Math.pow(u[1] - v[1], 2) + Math.pow(u[2] - v[2], 2));
+    var u = p(a), v = p(b), d = Math.sqrt(Math.pow(u[0] - v[0], 2) + Math.pow(u[1] - v[1], 2) + Math.pow(u[2] - v[2], 2));
+    // 같은 색 계열(빨강끼리 등)은 밝기만 달라도 막대가 구분이 안 된다 — 색상각이 30° 안이고 둘 다 진하면 '가깝다'로 (넷플릭스 vs 유튜브)
+    var hs = function (c) { var r = c[0] / 255, g = c[1] / 255, bb = c[2] / 255, mx = Math.max(r, g, bb), mn = Math.min(r, g, bb), h = 0;
+      if (mx !== mn) h = mx === r ? ((g - bb) / (mx - mn) + 6) % 6 : mx === g ? (bb - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4;
+      return [h * 60, mx ? (mx - mn) / mx : 0]; };
+    var h1 = hs(u), h2 = hs(v), dh = Math.abs(h1[0] - h2[0]); dh = Math.min(dh, 360 - dh);
+    if (h1[1] > 0.45 && h2[1] > 0.45 && dh < 30) return Math.min(d, 60);
+    return d;
   }
   // 로고가 없으면 브랜드 색 원 + 이름 (길면 줄여서)
   function logo(c, it, cx, cy, r) {
@@ -1258,7 +1265,7 @@
   function loadPick() {
     if (PICK) return;
     PICK = {};
-    Promise.all(['./data/index.json', './data/us/index.json', './data/unlisted/index.json'].map(function (u) {
+    Promise.all(['./data/index.json', './data/us/index.json', './data/unlisted/index.json', './data/seg/index.json'].map(function (u) {
       return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     })).then(function (res) {
       var opts = [];
@@ -1272,12 +1279,13 @@
         b = SHORT[b] || b;
         add(b + (b !== c.name ? ' · ' + c.name : '') + ' (비상장)', { u:c.code, b:b });
       });
+      ((res[3] || {}).items || []).forEach(function (c) { add(c.n + ' · ' + c.pn + ' (미국 사업)', { us:c.parent, s:c.s, b:c.n }); });   // 회사 안의 사업 한 줄 (유튜브 광고 = 알파벳 공시 매출 세부)
       $('clist').innerHTML = opts.map(function (o) { return '<option value="' + o.replace(/"/g, '&quot;') + '">'; }).join('');
     });
   }
   function findPick(v) {
     v = (v || '').trim(); if (!v || !PICK) return null;
-    var ALIAS = { '구글':'GOOGL', '알파벳':'GOOGL', '페이스북':'META', '엔씨소프트':'NC', '엔씨':'NC', '네이버':'NAVER', '메가커피':'메가MGC커피', '현대차':'현대자동차', '하이닉스':'SK하이닉스', '엘지전자':'LG전자', '삼전':'삼성전자', '포스코':'POSCO홀딩스', '셀트리온헬스':'셀트리온' };
+    var ALIAS = { '유튜브':'유튜브 광고 · 알파벳 (미국 사업)', 'youtube':'유튜브 광고 · 알파벳 (미국 사업)', '구글':'GOOGL', '알파벳':'GOOGL', '페이스북':'META', '엔씨소프트':'NC', '엔씨':'NC', '네이버':'NAVER', '메가커피':'메가MGC커피', '현대차':'현대자동차', '하이닉스':'SK하이닉스', '엘지전자':'LG전자', '삼전':'삼성전자', '포스코':'POSCO홀딩스', '셀트리온헬스':'셀트리온' };
     if (ALIAS[v]) v = ALIAS[v];
     if (PICK[v]) return PICK[v];
     var lv = v.toLowerCase(), keys = Object.keys(PICK), rank = function (it) { return it.k ? 0 : it.us ? 1 : 2; };
