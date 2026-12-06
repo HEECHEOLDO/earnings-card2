@@ -300,7 +300,7 @@
     scmobileos: function () { return '안드로이드 vs iOS / 한국·미국·세계'; },
     scbrowser: function () { return '브라우저 점유율 / 한국·미국·세계'; },
     scsocial: function (o) { return '소셜 유입 점유율 / ' + ({ ww: '세계', KR: '한국', US: '미국' }[o || 'KR']) + ' 웹사이트로 넘어온 방문'; },
-    appusers: function (o) { return '엔터 앱 사용자 TOP15 / 한 달 동안 쓴 사람'; },
+    appusers: function (o) { return '엔터 앱 사용자 ' + (o && o !== 'all' ? 'TOP' + o : '순위') + ' / 한 달 동안 쓴 사람'; },
     apptime: function (o) { return '엔터 앱 사용시간 순위 / 한 달 동안 머문 시간'; },
     apppercap: function (o) { return '한 사람이 한 달에 / 얼마나 오래 쓸까'; },
     appdonut: function (o) { return '엔터 앱 사용시간 / 누가 가장 많이 가져갔나'; },
@@ -1844,32 +1844,33 @@
           bars: rows.map(function (r) { return { v: r.v, c: r.c, hi: true, hiLab: r.lab, tick: r.n }; }) }, src: SCSRC(d) };
       });
     } },
-    { id: 'appusers', name: '엔터 앱 사용자', icon: '📱', build: function () {
+    { id: 'appusers', name: '엔터 앱 사용자', icon: '📱', opts: [['all', '전체'], ['10', '10개'], ['5', '5개'], ['3', '3개']], build: function (k) {
       return WA('entertain').then(function (w) {
-        return { fn: 'apprank', o: { h1: '엔터 앱 사용자 TOP' + w.it.users.length, colHead: ['월 사용자', '1년 새'], pillCol: true, c: '#2B6CD9',
-          rows: w.it.users.map(function (r) { return { n: r.n, logo: w.logo[r.n], v: r.v, lab: r.v.toLocaleString() + '만', pill: r.g != null ? '+' + r.g + '%' : null, pillUp: true }; }) }, src: w.src };
+        var us = w.it.users.slice(0, k && k !== 'all' ? +k : 99);
+        return { fn: 'apprank', o: { h1: '엔터 앱 사용자 TOP' + us.length, colHead: ['월 사용자', '1년 새'], pillCol: true, c: '#2B6CD9',
+          rows: us.map(function (r) { return { n: r.n, logo: w.logo[r.n], v: r.v, lab: r.v.toLocaleString() + '만', pill: r.g != null ? '+' + r.g + '%' : null, pillUp: true }; }) }, src: w.src };
       });
     } },
-    { id: 'apptime', name: '엔터 앱 사용시간', icon: '⏱️', build: function () {
+    { id: 'apptime', name: '엔터 앱 사용시간', icon: '⏱️', opts: [['all', '전체'], ['10', '10개'], ['5', '5개'], ['3', '3개']], build: function (k) {
       return WA('entertain').then(function (w) {
         var t = function (v) { var e = v / 100; return e >= 1 ? (e >= 100 ? Math.round(e).toLocaleString() : e.toFixed(e >= 10 ? 0 : 1)) + '억 분' : Math.round(v).toLocaleString() + '백만 분'; };   // 백만 분 → 억 분
         return { fn: 'apprank', o: { h1: '엔터 앱 사용시간 순위', colHead: ['한 달 총 사용시간'], c: '#D6362C',
-          rows: w.it.time.map(function (r) { return { n: r.n, logo: w.logo[r.n], v: r.v, lab: t(r.v) }; }) }, src: w.src };
+          rows: w.it.time.slice(0, k && k !== 'all' ? +k : 99).map(function (r) { return { n: r.n, logo: w.logo[r.n], v: r.v, lab: t(r.v) }; }) }, src: w.src };
       });
     } },
-    { id: 'apppercap', name: '1인당 사용시간', icon: '🙋', build: function () {
+    { id: 'apppercap', name: '1인당 사용시간', icon: '🙋', opts: [['all', '전체'], ['10', '10개'], ['5', '5개'], ['3', '3개']], build: function (k) {
       return WA('entertain').then(function (w) {
         var U = {}; w.it.users.forEach(function (r) { U[r.n] = r.v; });
         var rows = w.it.time.filter(function (r) { return U[r.n]; }).map(function (r) { var m = r.v * 1e6 / (U[r.n] * 1e4); return { n: r.n, logo: w.logo[r.n], v: m, lab: (m >= 60 ? Math.floor(m / 60) + '시간 ' : '') + Math.round(m % 60) + '분' }; })
-          .sort(function (a, b) { return b.v - a.v; });
+          .sort(function (a, b) { return b.v - a.v; }).slice(0, k && k !== 'all' ? +k : 99);
         return { fn: 'apprank', o: { h1: '1인당 한 달 사용시간', colHead: ['총 사용시간 ÷ 사용자 수 (두 순위에 다 있는 앱)'], c: '#7B4FD0', rows: rows }, src: w.src };
       });
     } },
-    { id: 'appdonut', name: '사용시간 나눠 갖기', icon: '🍩', build: function () {
+    { id: 'appdonut', name: '사용시간 나눠 갖기', icon: '🍩', opts: [['7', '7개'], ['5', '5개'], ['3', '3개']], build: function (k) {
       return WA('entertain').then(function (w) {
         var C = ['#FF0033', '#C13584', '#7B4FD0', '#25F4EE', '#00DC64', '#69C9D0', '#E50914', '#0099FF'], tot = w.it.time.reduce(function (a, r) { return a + r.v; }, 0);
-        var top = w.it.time.slice(0, 7), rest = w.it.time.slice(7).reduce(function (a, r) { return a + r.v; }, 0);
-        var parts = top.map(function (r, i) { return { n: r.n, v: r.v / tot * 100, c: C[i], ink: i === 3 || i === 4 ? '#111214' : '#fff' }; }).concat([{ n: '그 외 ' + (w.it.time.length - 7) + '개', v: rest / tot * 100, c: 'rgba(140,140,140,0.35)' }]);
+        var K = +(k || 7), top = w.it.time.slice(0, K), rest = w.it.time.slice(K).reduce(function (a, r) { return a + r.v; }, 0);
+        var parts = top.map(function (r, i) { return { n: r.n, v: r.v / tot * 100, c: C[i], ink: i === 3 || i === 4 ? '#111214' : '#fff' }; }).concat([{ n: '그 외 ' + (w.it.time.length - K) + '개', v: rest / tot * 100, c: 'rgba(140,140,140,0.35)' }]);
         return { fn: 'donut', o: { h1: '유튜브가 ' + (top[0].v / tot * 100).toFixed(0) + '%', parts: parts, logo: w.logo[top[0].n], vfmt: function (p) { return p.v.toFixed(1) + '%'; }, inner: function (p) { return p.v.toFixed(0) + '%'; } },
           src: w.src.replace(' · ', ' · 상위 ' + w.it.time.length + '개 앱 합 = 100 · ') };
       });
