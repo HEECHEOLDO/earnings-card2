@@ -30,13 +30,16 @@ REV = re.compile(r"<(?:us-gaap:)(RevenueFromContractWithCustomerExcludingAssesse
 def contexts(text, member):
     """그 사업 한 줄만 고른 문맥 (다른 축이 같이 붙은 문맥은 뺀다) → {id: (시작, 끝)}"""
     out = {}
-    for m in re.finditer(r"<xbrli:context id=\"([^\"]+)\">(.*?)</xbrli:context>", text, re.S):
+    for m in re.finditer(r"<(?:xbrli:)?context id=\"([^\"]+)\">(.*?)</(?:xbrli:)?context>", text, re.S):
         cid, body = m.group(1), m.group(2)
         mem = re.findall(r"<xbrldi:explicitMember dimension=\"([^\"]+)\">([^<]+)<", body)
-        if len(mem) != 1 or not mem[0][0].endswith("ProductOrServiceAxis") or not member.search(mem[0][1]):
+        prod = [v for d, v in mem if d.endswith("ProductOrServiceAxis")]
+        other = [d for d, v in mem if not d.endswith("ProductOrServiceAxis")]
+        # 제품 축 하나(유튜브 광고)만 — 사업부문 축(구글 서비스)이 같이 붙은 건 괜찮다, 그 밖의 축은 다른 표
+        if len(prod) != 1 or not member.search(prod[0]) or any(not d.endswith("StatementBusinessSegmentsAxis") for d in other):
             continue
-        s = re.search(r"<xbrli:startDate>([\d-]+)<", body)
-        e = re.search(r"<xbrli:endDate>([\d-]+)<", body)
+        s = re.search(r"<(?:xbrli:)?startDate>([\d-]+)<", body)
+        e = re.search(r"<(?:xbrli:)?endDate>([\d-]+)<", body)
         if s and e:
             out[cid] = (s.group(1), e.group(1))
     return out
@@ -93,8 +96,8 @@ def run(t):
             if abs(s4 - v) > max(1, v * 0.005):
                 bad.append((y, "합 %.0f ≠ 연간 %.0f" % (s4, v)))
     print("  %s 공시 %d건 · 분기 %d · 연간 %d · 4분기 뺄셈 %d" % (t["name"], n, len(q), len(a), len(q4made)))
-    if bad:
-        print("  ! 검산 안 맞음:", bad)
+    if bad or len(q) < 4:
+        print("  ! 검산 안 맞음:" if bad else "  ! 분기가 너무 적음", bad or len(q))
         return False
     rows = [{"y": y, "q": k, "rev": round(v, 1)} for (y, k), v in sorted(q.items())]
     ann = [{"y": y, "rev": round(v, 1)} for y, v in sorted(a.items())]
