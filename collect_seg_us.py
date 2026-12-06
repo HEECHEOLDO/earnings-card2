@@ -24,7 +24,7 @@ TARGETS = [
     {"key": "GOOGL-YT", "cik": 1652044, "name": "유튜브 광고", "parent": "GOOGL", "parent_name": "알파벳",
      "member": re.compile(r"YouTubeAdvertising", re.I),
      # 로고: 위키미디어 공용의 유튜브 아이콘 (PNG 미리보기) — 흰 원 안에 넣는다
-     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/512px-YouTube_full-color_icon_%282017%29.svg.png"},
+     "logo": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/YouTube_full-color_icon_%282017%29.svg/500px-YouTube_full-color_icon_%282017%29.svg.png"},
 ]
 REV = re.compile(r"<(?:us-gaap:)(RevenueFromContractWithCustomerExcludingAssessedTax|Revenues)\b([^>]*)>\s*([-\d.]+)\s*<")
 
