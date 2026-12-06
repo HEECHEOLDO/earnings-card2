@@ -43,7 +43,7 @@
         X.fillStyle = b.labC || T.soft; X.fillText(b.lab1 || '', xa + w2 / 2, b.v < 0 ? y + 22 : y - 8);
         X.fillStyle = b.c2 || '#1F4E9C'; X.font = font(900, b.hi ? 20 : 17); X.fillText(b.lab2 || '', xb + w2 / 2, b.v2 < 0 ? y2 + 22 : y2 - 8);
         if (b.pill1) pill(X, b.pill1, xa + w2 / 2, Math.min(y, yp(0)) - 50, b.pill1C || '#9DB6E3');
-        if (b.pill) pill(X, b.pill, xb + w2 / 2, Math.min(y2, yp(0)) - 50 - (b.pill1 && Math.abs(Math.min(y, yp(0)) - Math.min(y2, yp(0))) < 44 ? 42 : 0), b.pillC || T.up);
+        if (b.pill) pill(X, b.pill, o.pillTop ? x + bw / 2 : xb + w2 / 2, (o.pillTop ? Math.min(y, y2, yp(0)) - 58 : Math.min(y2, yp(0)) - 50) - (b.pill1 && Math.abs(Math.min(y, yp(0)) - Math.min(y2, yp(0))) < 44 ? 42 : 0), b.pillC || T.up);   // pillTop: 두 막대 중 높은 쪽 위, 가운데
         if (b.tick) { X.fillStyle = T.ink; X.font = font(800, 18); X.textAlign = 'center'; X.fillText(b.tick, x + bw / 2, bot + 26); }
         if (b.tick2) { X.fillStyle = T.soft; X.font = font(700, 15); X.fillText(b.tick2, x + bw / 2, bot + 48); }
         return;

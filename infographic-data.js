@@ -191,7 +191,7 @@
     if (/(ng|[lmnkp]|[^e]c)$/i.test(wd)) return w + '은';                            // ELECTRIC(일렉트릭), Amazon
     return w + '는';
   }
-  var EMOJI = {scai: '🤖', scsearch: '🔎', scplatform: '📱', scvendor: '📲', scmobileos: '🤖', scbrowser: '🌐', scsocial: '💬', abroad: '🌏', heatq: '🌡️', ipoline: '🎟️', cashmap: '🧭', treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💱', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔', intra: '📉', holdloss: '⏳', dca: '💸', pxearn: '🧭', per100: '🪙', debt: '🏦', divhist: '💵', missed: '🎯', totret: '🎁', corr: '🔗', movers: '🌏', idxyear: '📈', owners: '🍩', cashtop: '💰', netcash: '🏧', cashco: '🏦'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
+  var EMOJI = {scai: '🤖', scsearch: '🔎', scplatform: '📱', scvendor: '📲', scmobileos: '🤖', scbrowser: '🌐', scsocial: '💬', cloud3: '☁️', scsearch3: '🔎', scai3: '🤖', scyoy: '🔀', abroad: '🌏', heatq: '🌡️', ipoline: '🎟️', cashmap: '🧭', treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💱', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔', intra: '📉', holdloss: '⏳', dca: '💸', pxearn: '🧭', per100: '🪙', debt: '🏦', divhist: '💵', missed: '🎯', totret: '🎁', corr: '🔗', movers: '🌏', idxyear: '📈', owners: '🍩', cashtop: '💰', netcash: '🏧', cashco: '🏦'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
   // 카드별 세부 설정 (인포그래픽 탭 '세부 설정') — 항목 수 · 순서. 기본값은 예전 그대로
   var CFG = {};
   function K(id, k, def) { var v = CFG[id] && CFG[id][k]; return v == null ? def : v; }
@@ -299,7 +299,11 @@
     scvendor: function () { return '삼성 vs 애플 / 휴대폰 점유율, 나라마다 다르다'; },
     scmobileos: function () { return '안드로이드 vs iOS / 한국·미국·세계'; },
     scbrowser: function () { return '브라우저 점유율 / 한국·미국·세계'; },
-    scsocial: function (o) { return '소셜 유입 점유율 / ' + ({ ww: '세계', KR: '한국', US: '미국' }[o || 'KR']) + ' 웹사이트로 넘어온 방문'; }
+    scsocial: function (o) { return '소셜 유입 점유율 / ' + ({ ww: '세계', KR: '한국', US: '미국' }[o || 'KR']) + ' 웹사이트로 넘어온 방문'; },
+    cloud3: function () { return '클라우드 3사 / 같은 분기 매출, 1년 전과 지금'; },
+    scsearch3: function () { return '검색 점유율 / 한국·미국·세계'; },
+    scai3: function () { return 'AI 챗봇 점유율 / 한국·미국·세계'; },
+    scyoy: function (o) { return ({ ai: 'AI 챗봇', search: '검색', browser: '브라우저', social: '소셜 유입' }[o || 'ai']) + ' 점유율 / 1년 전과 지금 (' + ({ ai: '세계', search: '한국', browser: '한국', social: '한국' }[o || 'ai']) + ')'; }
   };
   var D = {}, ONLY = window.__IG_ONLY || '';
   function loadAll() {
@@ -1825,6 +1829,60 @@
           bars: rows.map(function (r) { return { v: r.v, c: r.c, hi: true, hiLab: r.lab, tick: r.n }; }) }, src: SCSRC(d) };
       });
     } },
+    { id: 'cloud3', name: '클라우드 3사', icon: '☁️', build: function () {
+      // SEC 공시: AWS·구글 클라우드는 사업부문 매출, 애저는 마이크로소프트 매출 세부 표 ('26년 9월 분기부터 따로 공시) — 결산 달이 달라 달력 분기로 맞춘다
+      var K = [['AMZN-AWS', 'AWS', '#FF9900'], ['MSFT-AZURE', '애저', '#0078D4'], ['GOOGL-CLOUD', '구글 클라우드', '#34A853']];
+      return Promise.all(K.map(function (k) { return JJ('./data/seg/' + k[0] + '.json'); })).then(function (ds) {
+        var cal = function (y, q, fye) { var em = (fye + 3 * q - 1) % 12 + 1, ey = y - (fye + 3 * q <= 12 ? 1 : 0); if (em % 3 === 1) { em -= 1; if (em === 0) { em = 12; ey -= 1; } } return ey * 10 + Math.ceil(em / 3); };
+        var M = ds.map(function (d) { var m = {}; if (d && d.quarterly) d.quarterly.forEach(function (r) { m[cal(r.y, r.q, d.fye || 12)] = r.rev; }); return m; });
+        var ago = function (c) { return c - 10; };
+        var both = Object.keys(M[0]).map(Number).filter(function (c) { return M.every(function (m) { return m[c] != null && m[ago(c)] != null; }); }).sort();
+        if (!both.length) throw new Error('세 회사 같은 분기 자료 준비 중');
+        var c = both[both.length - 1], ql = function (c) { return "'" + String(Math.floor(c / 10)).slice(2) + '년 ' + (c % 10) + '분기'; };
+        var amt = function (v) { var e = v / 100; return (e >= 100 ? Math.round(e).toLocaleString() : e.toFixed(0)) + '억$'; };   // 백만 달러 → 억 달러
+        var rows = K.map(function (k, i) { var a = M[i][ago(c)], b = M[i][c]; return { n: k[1], c: k[2], a: a, b: b, g: (b / a - 1) * 100 }; }).sort(function (x, y) { return y.b - x.b; });
+        var fast = rows.slice().sort(function (x, y) { return y.g - x.g; })[0];
+        return { fn: 'columns', o: { h1: '클라우드 3사', noAxis: true, pillTop: true, big: true, fmt: function (v) { return amt(v); },
+          stats: rows.map(function (r) { return [amt(r.b), r.n + ' · 1년 새 ' + (r.g >= 0 ? '+' : '') + r.g.toFixed(0) + '%', r.c]; }),
+          bars: rows.map(function (r) { return { v: r.a, v2: r.b, c: 'rgba(140,140,140,0.35)', c2: r.c, lab1: amt(r.a), lab2: amt(r.b), hi: true, tick: r.n,
+            pill: (r.g >= 0 ? '+' : '') + r.g.toFixed(0) + '%', pillC: r.g >= 0 ? '#D6362C' : '#2B6CD9' }; }),
+          legend: [[ql(ago(c)), 'rgba(140,140,140,0.35)'], [ql(c), '#8A94A6']] }, src: ql(c) + ' 기준 (달력 분기)' };
+      });
+    } },
+    { id: 'scsearch3', name: '검색 한국·미국·세계', icon: '🔎', build: function () {
+      return Promise.all(['KR', 'US', 'ww'].map(function (r) { return SC('search', r); })).then(function (ds) {
+        var NM = { KR: '한국', US: '미국', ww: '세계' };
+        var K = [['Google', '구글', '#4285F4', '#fff'], ['Naver', '네이버', '#03C75A', '#111214'], ['bing', '빙', '#7B4FD0', '#fff'], ['Daum', '다음', '#E8A33A', '#111214']];
+        var rows = ds.map(function (d) { var ps = K.map(function (k) { return SCL(d, k[0]); }), t = ps.reduce(function (a, b) { return a + b; }, 0); return { n: NM[d.region], parts: ps.concat([Math.max(0, 100 - t)]) }; });
+        return { fn: 'stackcols', o: { h1: '검색 점유율', cols: rows, keys: K.map(function (k) { return [k[1], k[2], k[3]]; }).concat([['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']]) }, src: SCSRC(ds[0]) };
+      });
+    } },
+    { id: 'scai3', name: 'AI 챗봇 한국·미국·세계', icon: '🤖', build: function () {
+      return Promise.all(['KR', 'US', 'ww'].map(function (r) { return SC('ai', r); })).then(function (ds) {
+        var NM = { KR: '한국', US: '미국', ww: '세계' };
+        var K = [['ChatGPT', 'ChatGPT', '#10A37F', '#fff'], ['Google Gemini', '제미나이', '#4285F4', '#fff'], ['Perplexity', '퍼플렉시티', '#20808D', '#fff'], ['Claude', 'Claude', '#D97757', '#111214'], ['Microsoft Copilot', '코파일럿', '#7B4FD0', '#fff']];
+        var rows = ds.map(function (d) { var ps = K.map(function (k) { return SCL(d, k[0]); }), t = ps.reduce(function (a, b) { return a + b; }, 0); return { n: NM[d.region], parts: ps.concat([Math.max(0, 100 - t)]) }; });
+        return { fn: 'stackcols', o: { h1: 'AI 챗봇 점유율', cols: rows, keys: K.map(function (k) { return [k[1], k[2], k[3]]; }).concat([['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']]) }, src: SCSRC(ds[0]) };
+      });
+    } },
+    { id: 'scyoy', name: '1년 새 점유율 변화', icon: '🔀', opts: [['ai', 'AI 챗봇'], ['search', '검색'], ['browser', '브라우저'], ['social', '소셜']], build: function (st) {
+      st = st || 'ai';
+      var rg = st === 'ai' ? 'ww' : 'KR';
+      return SC(st, rg).then(function (d) {
+        var NM = { 'Google Gemini': '제미나이', 'Microsoft Copilot': '코파일럿', 'Perplexity': '퍼플렉시티', 'Google': '구글', 'Naver': '네이버', 'bing': '빙', 'Daum': '다음', 'Chrome': '크롬', 'Safari': '사파리', 'Edge': '엣지', 'Samsung Internet': '삼성 인터넷', 'Whale Browser': '웨일', 'Facebook': '페이스북', 'YouTube': '유튜브', 'Twitter': 'X', 'Instagram': '인스타', 'Pinterest': '핀터레스트', 'reddit': '레딧' };
+        var C = { 'ChatGPT': '#10A37F', 'Google Gemini': '#4285F4', 'Perplexity': '#20808D', 'Claude': '#D97757', 'Microsoft Copilot': '#7B4FD0', 'Google': '#4285F4', 'Naver': '#03C75A', 'bing': '#7B4FD0', 'Daum': '#E8A33A', 'Chrome': '#4285F4', 'Safari': '#A2AAAD', 'Edge': '#0E9AA7', 'Samsung Internet': '#5A78F0', 'Whale Browser': '#03C75A', 'Facebook': '#1877F2', 'YouTube': '#FF0033', 'Twitter': '#A2AAAD', 'Instagram': '#C13584', 'Pinterest': '#E60023', 'reddit': '#FF4500' };
+        var L1 = d.months.length - 1, L0 = L1 - 12; if (L0 < 0) throw new Error('1년치 자료가 없어요');
+        var rows = Object.keys(d.series).filter(function (n) { return n !== 'Other' && n !== 'Unknown'; }).map(function (n) {
+          var a = d.series[n][L0], b = d.series[n][L1]; return { k: n, n: NM[n] || n, a: a || 0, b: b || 0 };
+        }).filter(function (r) { return Math.max(r.a, r.b) >= 1; }).sort(function (x, y) { return y.b - x.b; }).slice(0, 6);
+        var m0 = d.months[L0], m1 = d.months[L1], ym = function (m) { return "'" + m.slice(2, 4) + '년 ' + (+m.slice(5, 7)) + '월'; };
+        var big = rows.slice().sort(function (x, y) { return Math.abs(y.b - y.a) - Math.abs(x.b - x.a); })[0];
+        return { fn: 'columns', o: { h1: big.n + ' ' + (big.b >= big.a ? '+' : '') + (big.b - big.a).toFixed(1) + '%p', noAxis: true, pillTop: true, fmt: function (v) { return v.toFixed(0) + '%'; },
+          bars: rows.map(function (r) { var ch = r.b - r.a; return { v: r.a, v2: r.b, c: 'rgba(140,140,140,0.35)', c2: C[r.k] || '#8A94A6', lab1: r.a.toFixed(1) + '%', lab2: r.b.toFixed(1) + '%', hi: true, tick: r.n,
+            pill: (ch >= 0 ? '+' : '') + ch.toFixed(1) + '%p', pillC: ch >= 0 ? '#D6362C' : '#2B6CD9' }; }),
+          legend: [[ym(m0), 'rgba(140,140,140,0.35)'], [ym(m1), '#8A94A6']] }, src: SCSRC(d) };
+      });
+    } },
     /* ---- 새 카드 4종 (2026-12) ---- */
     { id: 'abroad', name: '해외에서 버는 회사', icon: '🌏', opts: [['all', '전체'], ['kospi', '코스피'], ['kosdaq', '코스닥']], build: function (mk) {
       mk = mk || 'all';
@@ -1961,8 +2019,8 @@
     var X = cv.getContext('2d'), cur = null, last = null, cache = {};
     var bar = $('kinds');
     var GRP = [['한국 증시', ['treemap', 'ranked', 'sectors', 'tiers', 'breadth', 'contrib', 'concentration', 'range52', 'rotation', 'dumbbell', 'radial', 'compare', 'kqrel']], ['순위·역사', ['bump', 'slope', 'thennow', 'drawdown', 'monthly', 'calendar', 'king']], ['시장 이벤트', ['closing', 'movers', 'idxyear', 'limits', 'advdec', 'hilo', 'crash', 'vix', 'curve', 'investor', 'buyback', 'insider', 'ipo', 'ipoline']], ['투자 상식', ['intra', 'holdloss', 'dca', 'missed', 'corr']],
-      ['실적·배당', ['sankey', 'season', 'qtop', 'pxearn', 'per100', 'debt', 'cashtop', 'netcash', 'cashco', 'cashmap', 'heatq', 'abroad', 'divhist', 'totret', 'indgrowth', 'marginchg', 'surprise', 'margin', 'profit', 'profitshare', 'scatter', 'dividend', 'revgrowth', 'roe', 'streak', 'unlisted']], ['미국·세계', ['voronoi', 'usmap', 'usranked', 'world', 'rivals', 'fx']],
-      ['투자·주주', ['quilt', 'growth', 'waffle', 'gurucommon', 'holders', 'owners']], ['웹 점유율', ['scai', 'scsearch', 'scvendor', 'scmobileos', 'scbrowser', 'scsocial', 'scplatform']], ['경제·생활', ['krdash', 'usdash', 'exportboard', 'exportitem', 'kconsumer', 'rates', 'fedpath', 'inflation', 'goldkrw', 'commod', 'race1y', 'travel']]], gbox = {};
+      ['실적·배당', ['sankey', 'season', 'qtop', 'pxearn', 'per100', 'debt', 'cashtop', 'netcash', 'cashco', 'cashmap', 'heatq', 'abroad', 'divhist', 'totret', 'indgrowth', 'marginchg', 'surprise', 'margin', 'profit', 'profitshare', 'scatter', 'dividend', 'revgrowth', 'roe', 'streak', 'unlisted']], ['미국·세계', ['voronoi', 'usmap', 'usranked', 'world', 'rivals', 'cloud3', 'fx']],
+      ['투자·주주', ['quilt', 'growth', 'waffle', 'gurucommon', 'holders', 'owners']], ['웹 점유율', ['scai', 'scai3', 'scyoy', 'scsearch', 'scsearch3', 'scvendor', 'scmobileos', 'scbrowser', 'scsocial', 'scplatform']], ['경제·생활', ['krdash', 'usdash', 'exportboard', 'exportitem', 'kconsumer', 'rates', 'fedpath', 'inflation', 'goldkrw', 'commod', 'race1y', 'travel']]], gbox = {};
     if (ONLY) bar.style.display = 'none';
     GRP.forEach(function (g) { var d = document.createElement('div'); d.className = 'kgrp'; d.innerHTML = '<span>' + g[0] + '</span>'; bar.appendChild(d); g[1].forEach(function (id) { gbox[id] = d; }); });
     CARDS.forEach(function (c) {
