@@ -1,0 +1,21 @@
+{"_": "와이즈앱 카드 앱 이름 → 로고 파일(logo/app/{slug}.png) · 앱스토어(한국) 검색어 · 이미 있는 로고(have)",
+ "apps": {
+  "유튜브": {"slug": "youtube", "have": "logo/seg/GOOGL-YT.png"},
+  "인스타그램": {"slug": "instagram", "q": "Instagram", "dev": "Instagram"},
+  "네이버 웹툰": {"slug": "naverwebtoon", "q": "네이버 웹툰", "dev": "NAVER WEBTOON"},
+  "넷플릭스": {"slug": "netflix", "have": "logo/us/NFLX.png"},
+  "틱톡": {"slug": "tiktok", "q": "TikTok", "dev": "TikTok"},
+  "유튜브 뮤직": {"slug": "youtubemusic", "q": "YouTube Music", "dev": "Google"},
+  "로블록스": {"slug": "roblox", "have": "logo/us/RBLX.png"},
+  "쿠팡플레이": {"slug": "coupangplay", "q": "쿠팡플레이", "dev": "Coupang"},
+  "스포티파이": {"slug": "spotify", "have": "logo/us/SPOT.png"},
+  "티빙": {"slug": "tving", "q": "TVING", "dev": "TVING"},
+  "카카오페이지": {"slug": "kakaopage", "q": "카카오페이지", "dev": "Kakao"},
+  "멜론": {"slug": "melon", "q": "멜론", "dev": "Kakao"},
+  "틱톡 라이트": {"slug": "tiktoklite", "q": "TikTok Lite", "dev": "TikTok"},
+  "브롤스타즈": {"slug": "brawlstars", "q": "브롤스타즈", "dev": "Supercell"},
+  "블록 블라스트": {"slug": "blockblast", "q": "Block Blast", "dev": ""},
+  "제타": {"slug": "zeta", "q": "제타 zeta", "dev": "Scatter"},
+  "시리즈": {"slug": "series", "q": "네이버 시리즈", "dev": "NAVER"},
+  "치지직": {"slug": "chzzk", "q": "치지직", "dev": "NAVER"}
+ }}
