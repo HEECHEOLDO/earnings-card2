@@ -1959,7 +1959,7 @@
     var bar = $('kinds');
     var GRP = [['한국 증시', ['treemap', 'ranked', 'sectors', 'tiers', 'breadth', 'contrib', 'concentration', 'range52', 'rotation', 'dumbbell', 'radial', 'compare', 'kqrel']], ['순위·역사', ['bump', 'slope', 'thennow', 'drawdown', 'monthly', 'calendar', 'king']], ['시장 이벤트', ['closing', 'movers', 'idxyear', 'limits', 'advdec', 'hilo', 'crash', 'vix', 'curve', 'investor', 'buyback', 'insider', 'ipo', 'ipoline']], ['투자 상식', ['intra', 'holdloss', 'dca', 'missed', 'corr']],
       ['실적·배당', ['sankey', 'season', 'qtop', 'pxearn', 'per100', 'debt', 'cashtop', 'netcash', 'cashco', 'cashmap', 'heatq', 'abroad', 'divhist', 'totret', 'indgrowth', 'marginchg', 'surprise', 'margin', 'profit', 'profitshare', 'scatter', 'dividend', 'revgrowth', 'roe', 'streak', 'unlisted']], ['미국·세계', ['voronoi', 'usmap', 'usranked', 'world', 'rivals', 'fx']],
-      ['투자·주주', ['quilt', 'growth', 'waffle', 'gurucommon', 'holders', 'owners']], ['경제·생활', ['krdash', 'usdash', 'exportboard', 'exportitem', 'kconsumer', 'rates', 'fedpath', 'inflation', 'goldkrw', 'commod', 'race1y', 'travel']]], gbox = {};
+      ['투자·주주', ['quilt', 'growth', 'waffle', 'gurucommon', 'holders', 'owners']], ['웹 점유율', ['scai', 'scsearch', 'scvendor', 'scmobileos', 'scbrowser', 'scsocial', 'scplatform']], ['경제·생활', ['krdash', 'usdash', 'exportboard', 'exportitem', 'kconsumer', 'rates', 'fedpath', 'inflation', 'goldkrw', 'commod', 'race1y', 'travel']]], gbox = {};
     if (ONLY) bar.style.display = 'none';
     GRP.forEach(function (g) { var d = document.createElement('div'); d.className = 'kgrp'; d.innerHTML = '<span>' + g[0] + '</span>'; bar.appendChild(d); g[1].forEach(function (id) { gbox[id] = d; }); });
     CARDS.forEach(function (c) {
