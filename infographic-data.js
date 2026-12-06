@@ -467,7 +467,7 @@
       var apps = (r[1] && r[1].apps) || {}, names = {}; (it.users || []).concat(it.time || []).forEach(function (x) { names[x.n] = 1; });
       var logo = {};
       return Promise.all(Object.keys(names).map(function (n) { return apps[n] && !apps[n].none ? img('./logo/app/' + apps[n].slug + '.png').then(function (i) { logo[n] = i; }, function () {}) : null; })).then(function () {
-        var m = it.month; return { it: it, logo: logo, src: "'" + m.slice(2, 4) + '년 ' + (+m.slice(5, 7)) + '월 · 와이즈앱·리테일' };
+        var m = it.month; return { it: it, logo: logo, src: "'" + m.slice(2, 4) + '년 ' + (+m.slice(5, 7)) + '월 · 와이즈앱' };
       });
     });
   }
