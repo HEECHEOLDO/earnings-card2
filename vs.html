@@ -562,6 +562,10 @@
     { id:'hd-low', cat:'us', chip:'홈 인테리어', title:'홈디포 vs 로우스', a:{ us:'HD', b:'홈디포' }, z:{ us:'LOW', b:'로우스' } },
     { id:'nflx-dis', cat:'us', chip:'OTT', title:'넷플릭스 vs 디즈니', a:{ us:'NFLX', b:'넷플릭스' }, z:{ us:'DIS', b:'디즈니' } },
     { id:'nflx-yt', cat:'us', chip:'영상', title:'넷플릭스 vs 유튜브 (광고)', a:{ us:'NFLX', b:'넷플릭스' }, z:{ us:'GOOGL', s:'GOOGL-YT', b:'유튜브 (광고)' } },   // 유튜브 = 알파벳 공시의 유튜브 광고 매출 (data/seg)
+    { id:'aws-gcp', cat:'us', chip:'', title:'AWS vs 구글 클라우드', a:{ us:'AMZN', s:'AMZN-AWS', b:'AWS' }, z:{ us:'GOOGL', s:'GOOGL-CLOUD', b:'구글 클라우드' } },   // 두 회사 사업부문 표 (영업이익까지)
+    { id:'amzn-yt', cat:'us', chip:'', title:'아마존 광고 vs 유튜브 (광고)', a:{ us:'AMZN', s:'AMZN-AD', b:'아마존 광고' }, z:{ us:'GOOGL', s:'GOOGL-YT', b:'유튜브 (광고)' } },
+    { id:'iph-svc', cat:'us', chip:'', title:'아이폰 vs 애플 서비스', a:{ us:'AAPL', s:'AAPL-IPHONE', b:'아이폰' }, z:{ us:'AAPL', s:'AAPL-SVC', b:'애플 서비스' } },
+    { id:'nvdc-aws', cat:'us', chip:'', title:'엔비디아 데이터센터 vs AWS', a:{ us:'NVDA', s:'NVDA-DC', b:'엔비디아 데이터센터' }, z:{ us:'AMZN', s:'AMZN-AWS', b:'AWS' } },
     { id:'tsla-f', cat:'us', chip:'자동차', title:'테슬라 vs 포드', a:{ us:'TSLA', b:'테슬라' }, z:{ us:'F', b:'포드' } },
     { id:'lly-pfe', cat:'us', chip:'제약', title:'일라이릴리 vs 화이자', a:{ us:'LLY', b:'일라이릴리' }, z:{ us:'PFE', b:'화이자' } },
     { id:'jpm-gs', cat:'us', chip:'은행', title:'JP모건 vs 골드만삭스', a:{ us:'JPM', b:'JP모건' }, z:{ us:'GS', b:'골드만삭스' } },
@@ -927,15 +931,22 @@
   /* ---------------- ③ 1:1 5년 추이 ----------------
      연도마다 두 회사 막대를 나란히. 위에 숫자, 아래 연도. 끝에 '5년 전보다 몇 배' 한 줄 */
   // 연간이면 {2021: 값}, 분기면 {'2025.3': 값} — 값이 있는 기간만 담는다
-  function series(it, key, quarterly) {
+  function fyeOf(it) { var d = load(it); return (d && d.fye) || 12; }
+  // 회계 분기 → 달력 분기 (결산 달이 다른 두 회사를 같은 시기끼리 맞춘다 — 예: 엔비디아 회계 27년 2분기(5~7월) = 26년 2분기)
+  function calQ(y, q, fye) {
+    var em = (fye + 3 * q - 1) % 12 + 1, ey = y - (fye + 3 * q <= 12 ? 1 : 0);   // 분기가 끝나는 달·해
+    if (em % 3 === 1) { em -= 1; if (em === 0) { em = 12; ey -= 1; } }   // 1·4·7·10월에 끝나면 석 달 중 두 달이 앞 분기
+    return ey + '.' + Math.ceil(em / 3);
+  }
+  function series(it, key, quarterly, cal) {
     var d = load(it); if (!d) return null;
     var rows = quarterly ? d.quarterly : d.annual; if (!rows || !rows.length) return { v:{}, none:true };
-    var k = it.us ? (FX || 1400) / 100 : 1, out = {};
+    var k = it.us ? (FX || 1400) / 100 : 1, out = {}, fye = d.fye || 12;
     rows.forEach(function (r) {
       var v = key === 'margin' ? (r.rev && r.op != null ? r.op / r.rev * 100 : null) : r[key] != null ? r[key] * k : null;
-      if (v != null) out[quarterly ? r.y + '.' + r.q : String(r.p)] = v;
+      if (v != null) out[quarterly ? (cal && fye !== 12 ? calQ(r.y, r.q, fye) : r.y + '.' + r.q) : String(r.p)] = v;
     });
-    return { v:out, fiscal:!!(it.us && d.fiscal) };
+    return { v:out, fiscal:!!(it.us && d.fiscal) && !(quarterly && cal) };
   }
   var TREND_MAX = 12, TREND_UNIT = null;
   // '2021' -> '2021년' / '2025.3' -> '25년 3분기'.  끝쪽 연간은 '2023년', 시작쪽은 '2019' (2019~2023년)
@@ -966,7 +977,8 @@
     if (!titleEdited) $('c-title').value = p.a.b + ' vs ' + p.z.b;      // 첫 줄: 누구와 누구. 둘째 줄(무엇을)은 아래에서 자동
     // 기간: 단위(연간/분기) + 시작~끝을 사용자가 고른다. 고를 수 있는 기간 = 두 회사 모두 숫자가 있는 기간
     var qmode = $('c-tunit').value === 'q';
-    var A = series(p.a, m, qmode), Z = series(p.z, m, qmode), qFallback = false;
+    var CAL = fyeOf(p.a) !== fyeOf(p.z);   // 결산 달이 다르면 분기를 달력 분기로 맞춘다
+    var A = series(p.a, m, qmode, CAL), Z = series(p.z, m, qmode, CAL), qFallback = false;
     if (qmode && A && Z && (A.none || Z.none)) {     // 비상장사는 분기 실적이 없다 → 연간으로
       qFallback = true; qmode = false; A = series(p.a, m, false); Z = series(p.z, m, false);
     }

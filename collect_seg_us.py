@@ -39,6 +39,8 @@ TARGETS = [
      "axis": P, "member": re.compile(r":IPhoneMember$")},
     {"key": "AAPL-SVC", "cik": 320193, "name": "애플 서비스", "parent": "AAPL", "parent_name": "애플", "fye": 9,
      "axis": P, "member": re.compile(r"us-gaap:ServiceMember$")},
+    {"key": "MSFT-AZURE", "cik": 789019, "name": "애저", "parent": "MSFT", "parent_name": "마이크로소프트", "fye": 6,
+     "axis": P, "member": re.compile(r":AzureMember$"), "min_q": 2, "novs": True},   # '26년 9월 분기부터 따로 공시 — 쌓이기 전엔 비교 탭에 안 낸다 (인포그래픽 클라우드 3사 카드만)
     {"key": "NVDA-DC", "cik": 1045810, "name": "엔비디아 데이터센터", "parent": "NVDA", "parent_name": "엔비디아", "fye": 1,
      "axis": P, "member": re.compile(r":DataCenterMember$")},
 ]
@@ -133,7 +135,7 @@ def run(t, dump=False):
                 if abs(s4 - v) > max(1, abs(v) * 0.005):
                     bad.append((k, y, "합 %.0f ≠ 연간 %.0f" % (s4, v)))
     print("  %s 공시 %d건 · 분기 %d · 연간 %d · 영업이익 분기 %d" % (t["name"], n, len(rq), len(ra), len(q.get("op", {}))))
-    if bad or len(rq) < 4:
+    if bad or len(rq) < t.get("min_q", 4):
         print("  ! 검산 안 맞음:" if bad else "  ! 분기가 너무 적음", bad or len(rq))
         return False
     qo, ao = q.get("op", {}), a.get("op", {})
@@ -190,7 +192,7 @@ def main():
             print("  !", t["key"], e)
     idx = {"updated": date.today().isoformat(),
            "items": [{"s": t["key"], "n": t["name"], "parent": t["parent"], "pn": t["parent_name"]} for t in TARGETS
-                     if os.path.exists(os.path.join(OUT, t["key"] + ".json"))]}
+                     if not t.get("novs") and os.path.exists(os.path.join(OUT, t["key"] + ".json"))]}
     json.dump(idx, open(os.path.join(OUT, "index.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print("끝:", len(ok), "/", len(TARGETS))
     return 0 if ok or "--soft" in sys.argv else 1
