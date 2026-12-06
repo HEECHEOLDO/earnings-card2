@@ -300,9 +300,9 @@
     scmobileos: function () { return '안드로이드 vs iOS / 한국·미국·세계'; },
     scbrowser: function () { return '브라우저 점유율 / 한국·미국·세계'; },
     scsocial: function (o) { return '소셜 유입 점유율 / ' + ({ ww: '세계', KR: '한국', US: '미국' }[o || 'KR']) + ' 웹사이트로 넘어온 방문'; },
-    appusers: function (o) { return '엔터 앱 사용자 ' + (o && o !== 'all' ? 'TOP' + o : '순위') + ' / 한 달 동안 쓴 사람'; },
-    apptime: function (o) { return '엔터 앱 사용시간 순위 / 한 달 동안 머문 시간'; },
-    apppercap: function (o) { return '한 사람이 한 달에 / 얼마나 오래 쓸까'; },
+    appusers: function (o, r) { return ((r && r.o.wname) || '앱') + ' 사용자 ' + (o && o !== 'all' ? 'TOP' + o : '순위') + ' / 한 달 동안 쓴 사람'; },
+    apptime: function (o, r) { return ((r && r.o.wname) || '앱') + ' 사용시간 순위 / 한 달 동안 머문 시간'; },
+    apppercap: function (o, r) { return ((r && r.o.wname) || '앱') + ', 한 사람이 / 한 달에 얼마나 오래 쓸까'; },
     cloud3: function () { return '클라우드 3사 매출 / 1년 전과 지금'; },
     scsearch3: function () { return '검색 점유율 / 한국·미국·세계'; },
     scai3: function () { return 'AI 챗봇 점유율 / 한국·미국·세계'; },
@@ -462,7 +462,7 @@
   /* 와이즈앱·리테일 월간 앱 동향 — data/wiseapp/latest.json · 로고 logo/app/{slug}.png (apps.json) */
   function WA(key) {
     return Promise.all([JJ('./data/wiseapp/latest.json'), JJ('./data/wiseapp/apps.json')]).then(function (r) {
-      var it = r[0] && r[0].items && r[0].items[key]; if (!it) throw new Error('앱 자료 준비 중');
+      var it = r[0] && r[0].items && r[0].items[key || r[0].latest]; if (!it || !it.users) throw new Error('앱 자료 준비 중');   // latest: 가장 최근 달 주제 (엔터·패션·SNS … 와이즈앱 주제가 달마다 바뀐다)
       var apps = (r[1] && r[1].apps) || {}, names = {}; (it.users || []).concat(it.time || []).forEach(function (x) { names[x.n] = 1; });
       var logo = {};
       return Promise.all(Object.keys(names).map(function (n) { return apps[n] && !apps[n].none ? img('./logo/app/' + apps[n].slug + '.png').then(function (i) { logo[n] = i; }, function () {}) : null; })).then(function () {
@@ -1843,26 +1843,26 @@
           bars: rows.map(function (r) { return { v: r.v, c: r.c, hi: true, hiLab: r.lab, tick: r.n }; }) }, src: SCSRC(d) };
       });
     } },
-    { id: 'appusers', name: '엔터 앱 사용자', icon: '📱', opts: [['all', '전체'], ['10', '10개'], ['5', '5개'], ['3', '3개']], build: function (k) {
-      return WA('entertain').then(function (w) {
+    { id: 'appusers', name: '앱 사용자 순위', icon: '📱', opts: [['all', '전체'], ['10', '10개'], ['5', '5개'], ['3', '3개']], build: function (k) {
+      return WA().then(function (w) {
         var us = w.it.users.slice(0, k && k !== 'all' ? +k : 99);
-        return { fn: 'apprank', o: { h1: '엔터 앱 사용자 TOP' + us.length, colHead: ['월 사용자', '1년 새'], pillCol: true, c: '#2B6CD9',
-          rows: us.map(function (r) { return { n: r.n, logo: w.logo[r.n], v: r.v, lab: r.v.toLocaleString() + '만', pill: r.g != null ? '+' + r.g + '%' : null, pillUp: true }; }) }, src: w.src };
+        return { fn: 'apprank', o: { h1: w.it.name + ' 사용자 TOP' + us.length, wname: w.it.name, colHead: ['월 사용자'], c: '#2B6CD9',
+          rows: us.map(function (r) { return { n: r.n, logo: w.logo[r.n], v: r.v, lab: r.v.toLocaleString() + '만' }; }) }, src: w.src };
       });
     } },
-    { id: 'apptime', name: '엔터 앱 사용시간', icon: '⏱️', opts: [['all', '전체'], ['10', '10개'], ['5', '5개'], ['3', '3개']], build: function (k) {
-      return WA('entertain').then(function (w) {
+    { id: 'apptime', name: '앱 사용시간 순위', icon: '⏱️', opts: [['all', '전체'], ['10', '10개'], ['5', '5개'], ['3', '3개']], build: function (k) {
+      return WA().then(function (w) {
         var t = function (v) { var e = v / 100; return e >= 1 ? (e >= 100 ? Math.round(e).toLocaleString() : e.toFixed(e >= 10 ? 0 : 1)) + '억 분' : Math.round(v).toLocaleString() + '백만 분'; };   // 백만 분 → 억 분
-        return { fn: 'apprank', o: { h1: '엔터 앱 사용시간 순위', colHead: ['한 달 총 사용시간'], c: '#D6362C',
+        return { fn: 'apprank', o: { h1: w.it.name + ' 사용시간 순위', wname: w.it.name, colHead: ['한 달 총 사용시간'], c: '#D6362C',
           rows: w.it.time.slice(0, k && k !== 'all' ? +k : 99).map(function (r) { return { n: r.n, logo: w.logo[r.n], v: r.v, lab: t(r.v) }; }) }, src: w.src };
       });
     } },
     { id: 'apppercap', name: '1인당 사용시간', icon: '🙋', opts: [['all', '전체'], ['10', '10개'], ['5', '5개'], ['3', '3개']], build: function (k) {
-      return WA('entertain').then(function (w) {
+      return WA().then(function (w) {
         var U = {}; w.it.users.forEach(function (r) { U[r.n] = r.v; });
         var rows = w.it.time.filter(function (r) { return U[r.n]; }).map(function (r) { var m = r.v * 1e6 / (U[r.n] * 1e4); return { n: r.n, logo: w.logo[r.n], v: m, lab: (m >= 60 ? Math.floor(m / 60) + '시간 ' : '') + Math.round(m % 60) + '분' }; })
           .sort(function (a, b) { return b.v - a.v; }).slice(0, k && k !== 'all' ? +k : 99);
-        return { fn: 'apprank', o: { h1: '1인당 한 달 사용시간', colHead: ['총 사용시간 ÷ 사용자 수 (두 순위에 다 있는 앱)'], c: '#7B4FD0', rows: rows }, src: w.src };
+        return { fn: 'apprank', o: { h1: '1인당 한 달 사용시간', wname: w.it.name, colHead: ['총 사용시간 ÷ 사용자 수 (두 순위에 다 있는 앱)'], c: '#7B4FD0', rows: rows }, src: w.src };
       });
     } },
     { id: 'cloud3', name: '클라우드 3사', icon: '☁️', build: function () {

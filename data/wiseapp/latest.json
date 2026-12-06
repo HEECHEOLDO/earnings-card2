@@ -1,10 +1,10 @@
 {
- "_": "와이즈앱·리테일 월간 앱 동향 (오픈애즈 공개 글) — 한국인 Android+iOS 표본 추정. users: 월 사용자(만 명)·g 전년 같은 달 대비 성장률(%, 공개 안 된 앱은 null) · time: 총 사용시간(백만 분)",
+ "_": "와이즈앱·리테일 월간 앱 동향 (오픈애즈 공개 글) — 한국인 Android+iOS 표본 추정. users: 월 사용자(만 명)·g 전년 같은 달 대비 성장률(%, 공개 안 된 앱은 null) · time: 총 사용시간(백만 분) · latest: 카드가 보여 줄 주제 키 · items.{키}.name: 제목 앞말 (엔터 앱·패션 앱 …)",
  "src": "와이즈앱·리테일",
  "items": {
   "entertain": {
    "month": "2026-10",
-   "name": "엔터테인먼트 앱",
+   "name": "엔터 앱",
    "url": "https://www.openads.co.kr/content/contentDetail?contsId=21197",
    "users": [
     {
@@ -142,5 +142,6 @@
     }
    ]
   }
- }
+ },
+ "latest": "entertain"
 }
