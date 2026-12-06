@@ -181,7 +181,7 @@
     o.parts.forEach(function (p) {
       var da = p.v / tot * Math.PI * 2; X.fillStyle = p.c; X.beginPath(); X.arc(cx, cy, r0, a, a + da); X.arc(cx, cy, r1, a + da, a, true); X.closePath(); X.fill();
       X.strokeStyle = '#FAF8F4'; X.lineWidth = 4; X.stroke();
-      if (p.v >= 6) { var m = a + da / 2, tx = cx + Math.cos(m) * (r0 + r1) / 2, ty = cy + Math.sin(m) * (r0 + r1) / 2; X.fillStyle = p.ink || '#fff'; X.font = font(900, 24); X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(p.v.toFixed(1), tx, ty); X.textBaseline = 'alphabetic'; }
+      if (p.v / tot >= 0.06) { var m = a + da / 2, tx = cx + Math.cos(m) * (r0 + r1) / 2, ty = cy + Math.sin(m) * (r0 + r1) / 2; X.fillStyle = p.ink || '#fff'; X.font = font(900, 24); X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(o.inner ? o.inner(p) : p.v.toFixed(1), tx, ty); X.textBaseline = 'alphabetic'; }
       a += da;
     });
     if (o.logo) { var ls = 90; X.save(); X.beginPath(); X.arc(cx, cy, ls / 2, 0, 7); X.clip(); X.drawImage(o.logo, cx - ls / 2, cy - ls / 2, ls, ls); X.restore(); }
@@ -190,7 +190,7 @@
       var y = ly + i * rh; X.fillStyle = p.c; rr(X, lx, y - 20, 24, 24, 5); X.fill();
       X.fillStyle = T.ink; X.textAlign = 'left'; var nf = 22; X.font = font(800, nf); while (nf > 15 && X.measureText(p.n).width > R - lx - 140) { nf--; X.font = font(800, nf); } X.fillText(p.n, lx + 36, y);   // 이름은 자르지 않고 줄인다
       X.fillStyle = T.soft; X.font = font(700, 18); if (p.sub) X.fillText(p.sub, lx + 36, y + 22);
-      X.fillStyle = T.ink; X.font = font(900, 26); X.textAlign = 'right'; X.fillText(p.v.toFixed(2) + '%', R, y + 2);
+      X.fillStyle = T.ink; X.font = font(900, 26); X.textAlign = 'right'; X.fillText(o.vfmt ? o.vfmt(p) : p.v.toFixed(2) + '%', R, y + 2);
     });
     foot(X, o.src);
   }
@@ -310,6 +310,31 @@
     });
     foot(X, o.src);
   }
+  /* 앱 순위 막대 — o.rows:[{n, logo, v, lab, pill, pillUp}] · 순위·로고·이름 | 막대(값 비례) + 값 | 오른쪽 끝 알약(성장률) */
+  function apprank(X, o) {
+    head(X, o);
+    var rows = o.rows, n = rows.length, top = TOP + (o.colHead ? 34 : 0), rowH = Math.min(72, (BOT - 30 - top) / n), NX = L + 96;
+    var lr = Math.min(22, rowH * 0.4), nf0 = rowH >= 60 ? 27 : 24;
+    X.font = font(800, nf0); var nmW = Math.max.apply(null, rows.map(function (r) { return X.measureText(r.n).width; }));
+    var x0 = Math.min(L + 330, NX + nmW + 24), xr = R - (o.pillCol ? 96 : 0), max = Math.max.apply(null, rows.map(function (r) { return r.v; }));
+    X.font = font(900, 23); var labW = Math.max.apply(null, rows.map(function (r) { return X.measureText(r.lab).width; })) + 14, bw = xr - x0 - labW;
+    if (o.colHead) { X.fillStyle = T.soft; X.font = font(700, 19); X.textAlign = 'left'; X.fillText(o.colHead[0], x0, TOP + 14); if (o.pillCol) { X.textAlign = 'center'; X.fillText(o.colHead[1], R - 42, TOP + 14); } }
+    rows.forEach(function (r, i) {
+      var y = top + i * rowH, cy = y + rowH / 2, bh = Math.min(30, rowH * 0.5), w = Math.max(5, bw * r.v / max);
+      X.textBaseline = 'middle';
+      X.fillStyle = i < 3 ? T.ink : T.soft; X.font = font(800, 22); X.textAlign = 'right'; X.fillText(i + 1, L + 24, cy);
+      if (r.logo) logoAt(X, r.logo, L + 60, cy, lr); else { X.fillStyle = T.rule; X.beginPath(); X.arc(L + 60, cy, lr, 0, 7); X.fill(); }
+      X.fillStyle = T.ink; X.textAlign = 'left'; var nf = nf0; X.font = font(800, nf); while (nf > 17 && X.measureText(r.n).width > x0 - NX - 12) { nf--; X.font = font(800, nf); } X.fillText(r.n, NX, cy + 1);
+      X.fillStyle = r.c || o.c || T.down; rr(X, x0, cy - bh / 2, w, bh, Math.min(8, bh / 2)); X.fill();
+      X.fillStyle = r.c || o.c || T.down; X.font = font(900, 23); X.fillText(r.lab, x0 + w + 10, cy + 1);
+      if (r.pill) { X.font = font(900, 19); var pw = X.measureText(r.pill).width + 22; X.fillStyle = r.pillUp === false ? T.down : T.up; rr(X, R - 42 - pw / 2, cy - 15, pw, 30, 15); X.fill(); X.fillStyle = '#fff'; X.textAlign = 'center'; X.fillText(r.pill, R - 42, cy + 1); }
+      else if (o.pillCol) { X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'center'; X.fillText('–', R - 42, cy + 1); }
+      X.strokeStyle = T.rule; X.lineWidth = 1; X.beginPath(); X.moveTo(L, y + rowH); X.lineTo(R, y + rowH); X.stroke();
+      X.textBaseline = 'alphabetic';
+    });
+    foot(X, o.src);
+  }
+  base.apprank = apprank;
   base.stackcols = stackcols;
   base.arrows = arrows; base.donut = donut;
   base.columns = columns; base.multiples = multiples; base.lines = lines; base.corrgrid = corrgrid;

@@ -191,7 +191,7 @@
     if (/(ng|[lmnkp]|[^e]c)$/i.test(wd)) return w + '은';                            // ELECTRIC(일렉트릭), Amazon
     return w + '는';
   }
-  var EMOJI = {scai: '🤖', scsearch: '🔎', scplatform: '📱', scvendor: '📲', scmobileos: '🤖', scbrowser: '🌐', scsocial: '💬', cloud3: '☁️', scsearch3: '🔎', scai3: '🤖', scyoy: '🔀', abroad: '🌏', heatq: '🌡️', ipoline: '🎟️', cashmap: '🧭', treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💱', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔', intra: '📉', holdloss: '⏳', dca: '💸', pxearn: '🧭', per100: '🪙', debt: '🏦', divhist: '💵', missed: '🎯', totret: '🎁', corr: '🔗', movers: '🌏', idxyear: '📈', owners: '🍩', cashtop: '💰', netcash: '🏧', cashco: '🏦'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
+  var EMOJI = {scai: '🤖', scsearch: '🔎', scplatform: '📱', scvendor: '📲', scmobileos: '🤖', scbrowser: '🌐', scsocial: '💬', appusers: '📱', apptime: '⏱️', apppercap: '🙋', appdonut: '🍩', cloud3: '☁️', scsearch3: '🔎', scai3: '🤖', scyoy: '🔀', abroad: '🌏', heatq: '🌡️', ipoline: '🎟️', cashmap: '🧭', treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💱', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔', intra: '📉', holdloss: '⏳', dca: '💸', pxearn: '🧭', per100: '🪙', debt: '🏦', divhist: '💵', missed: '🎯', totret: '🎁', corr: '🔗', movers: '🌏', idxyear: '📈', owners: '🍩', cashtop: '💰', netcash: '🏧', cashco: '🏦'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
   // 카드별 세부 설정 (인포그래픽 탭 '세부 설정') — 항목 수 · 순서. 기본값은 예전 그대로
   var CFG = {};
   function K(id, k, def) { var v = CFG[id] && CFG[id][k]; return v == null ? def : v; }
@@ -300,6 +300,10 @@
     scmobileos: function () { return '안드로이드 vs iOS / 한국·미국·세계'; },
     scbrowser: function () { return '브라우저 점유율 / 한국·미국·세계'; },
     scsocial: function (o) { return '소셜 유입 점유율 / ' + ({ ww: '세계', KR: '한국', US: '미국' }[o || 'KR']) + ' 웹사이트로 넘어온 방문'; },
+    appusers: function (o) { return '엔터 앱 사용자 TOP15 / 한 달 동안 쓴 사람'; },
+    apptime: function (o) { return '엔터 앱 사용시간 순위 / 한 달 동안 머문 시간'; },
+    apppercap: function (o) { return '한 사람이 한 달에 / 얼마나 오래 쓸까'; },
+    appdonut: function (o) { return '엔터 앱 사용시간 / 누가 가장 많이 가져갔나'; },
     cloud3: function () { return '클라우드 3사 매출 / 1년 전과 지금'; },
     scsearch3: function () { return '검색 점유율 / 한국·미국·세계'; },
     scai3: function () { return 'AI 챗봇 점유율 / 한국·미국·세계'; },
@@ -456,6 +460,17 @@
   // 여러 시리즈를 같은 가로축(0~1)으로 — cut(YYYYMMDD) 이후만
 
   /* StatCounter 자료 — data/statcounter/{지표}_{지역}.json · 카드 아래에 출처를 꼭 적는다 (CC BY-SA 3.0) */
+  /* 와이즈앱·리테일 월간 앱 동향 — data/wiseapp/latest.json · 로고 logo/app/{slug}.png (apps.json) */
+  function WA(key) {
+    return Promise.all([JJ('./data/wiseapp/latest.json'), JJ('./data/wiseapp/apps.json')]).then(function (r) {
+      var it = r[0] && r[0].items && r[0].items[key]; if (!it) throw new Error('앱 자료 준비 중');
+      var apps = (r[1] && r[1].apps) || {}, names = {}; (it.users || []).concat(it.time || []).forEach(function (x) { names[x.n] = 1; });
+      var logo = {};
+      return Promise.all(Object.keys(names).map(function (n) { return apps[n] && !apps[n].none ? img('./logo/app/' + apps[n].slug + '.png').then(function (i) { logo[n] = i; }, function () {}) : null; })).then(function () {
+        var m = it.month; return { it: it, logo: logo, src: "'" + m.slice(2, 4) + '년 ' + (+m.slice(5, 7)) + '월 · 와이즈앱·리테일' };
+      });
+    });
+  }
   function SC(st, rg) { return JJ('./data/statcounter/' + st + '_' + rg + '.json').then(function (d) { if (!d || !d.months) throw new Error('점유율 자료 준비 중'); return d; }); }
   function SCL(d, n) { var v = d.series[n]; return v && v[v.length - 1] != null ? v[v.length - 1] : 0; }
   function SCTOP(d) { var b = null; Object.keys(d.series).forEach(function (n) { if (n === 'Other' || n === 'Unknown') return; var v = SCL(d, n); if (!b || v > b[1]) b = [n, v]; }); return b || ['', 0]; }
@@ -1829,6 +1844,36 @@
           bars: rows.map(function (r) { return { v: r.v, c: r.c, hi: true, hiLab: r.lab, tick: r.n }; }) }, src: SCSRC(d) };
       });
     } },
+    { id: 'appusers', name: '엔터 앱 사용자', icon: '📱', build: function () {
+      return WA('entertain').then(function (w) {
+        return { fn: 'apprank', o: { h1: '엔터 앱 사용자 TOP' + w.it.users.length, colHead: ['월 사용자', '1년 새'], pillCol: true, c: '#2B6CD9',
+          rows: w.it.users.map(function (r) { return { n: r.n, logo: w.logo[r.n], v: r.v, lab: r.v.toLocaleString() + '만', pill: r.g != null ? '+' + r.g + '%' : null, pillUp: true }; }) }, src: w.src };
+      });
+    } },
+    { id: 'apptime', name: '엔터 앱 사용시간', icon: '⏱️', build: function () {
+      return WA('entertain').then(function (w) {
+        var t = function (v) { var e = v / 100; return e >= 1 ? (e >= 100 ? Math.round(e).toLocaleString() : e.toFixed(e >= 10 ? 0 : 1)) + '억 분' : Math.round(v).toLocaleString() + '백만 분'; };   // 백만 분 → 억 분
+        return { fn: 'apprank', o: { h1: '엔터 앱 사용시간 순위', colHead: ['한 달 총 사용시간'], c: '#D6362C',
+          rows: w.it.time.map(function (r) { return { n: r.n, logo: w.logo[r.n], v: r.v, lab: t(r.v) }; }) }, src: w.src };
+      });
+    } },
+    { id: 'apppercap', name: '1인당 사용시간', icon: '🙋', build: function () {
+      return WA('entertain').then(function (w) {
+        var U = {}; w.it.users.forEach(function (r) { U[r.n] = r.v; });
+        var rows = w.it.time.filter(function (r) { return U[r.n]; }).map(function (r) { var m = r.v * 1e6 / (U[r.n] * 1e4); return { n: r.n, logo: w.logo[r.n], v: m, lab: (m >= 60 ? Math.floor(m / 60) + '시간 ' : '') + Math.round(m % 60) + '분' }; })
+          .sort(function (a, b) { return b.v - a.v; });
+        return { fn: 'apprank', o: { h1: '1인당 한 달 사용시간', colHead: ['총 사용시간 ÷ 사용자 수 (두 순위에 다 있는 앱)'], c: '#7B4FD0', rows: rows }, src: w.src };
+      });
+    } },
+    { id: 'appdonut', name: '사용시간 나눠 갖기', icon: '🍩', build: function () {
+      return WA('entertain').then(function (w) {
+        var C = ['#FF0033', '#C13584', '#7B4FD0', '#25F4EE', '#00DC64', '#69C9D0', '#E50914', '#0099FF'], tot = w.it.time.reduce(function (a, r) { return a + r.v; }, 0);
+        var top = w.it.time.slice(0, 7), rest = w.it.time.slice(7).reduce(function (a, r) { return a + r.v; }, 0);
+        var parts = top.map(function (r, i) { return { n: r.n, v: r.v / tot * 100, c: C[i], ink: i === 3 || i === 4 ? '#111214' : '#fff' }; }).concat([{ n: '그 외 ' + (w.it.time.length - 7) + '개', v: rest / tot * 100, c: 'rgba(140,140,140,0.35)' }]);
+        return { fn: 'donut', o: { h1: '유튜브가 ' + (top[0].v / tot * 100).toFixed(0) + '%', parts: parts, logo: w.logo[top[0].n], vfmt: function (p) { return p.v.toFixed(1) + '%'; }, inner: function (p) { return p.v.toFixed(0) + '%'; } },
+          src: w.src.replace(' · ', ' · 상위 ' + w.it.time.length + '개 앱 합 = 100 · ') };
+      });
+    } },
     { id: 'cloud3', name: '클라우드 3사', icon: '☁️', build: function () {
       // SEC 공시: AWS·구글 클라우드는 사업부문 매출, 애저는 마이크로소프트 매출 세부 표 ('26년 9월 분기부터 따로 공시) — 결산 달이 달라 달력 분기로 맞춘다
       var K = [['AMZN-AWS', 'AWS', '#FF9900'], ['MSFT-AZURE', '애저', '#0078D4'], ['GOOGL-CLOUD', '구글 클라우드', '#34A853']];
@@ -2020,7 +2065,7 @@
     var bar = $('kinds');
     var GRP = [['한국 증시', ['treemap', 'ranked', 'sectors', 'tiers', 'breadth', 'contrib', 'concentration', 'range52', 'rotation', 'dumbbell', 'radial', 'compare', 'kqrel']], ['순위·역사', ['bump', 'slope', 'thennow', 'drawdown', 'monthly', 'calendar', 'king']], ['시장 이벤트', ['closing', 'movers', 'idxyear', 'limits', 'advdec', 'hilo', 'crash', 'vix', 'curve', 'investor', 'buyback', 'insider', 'ipo', 'ipoline']], ['투자 상식', ['intra', 'holdloss', 'dca', 'missed', 'corr']],
       ['실적·배당', ['sankey', 'season', 'qtop', 'pxearn', 'per100', 'debt', 'cashtop', 'netcash', 'cashco', 'cashmap', 'heatq', 'abroad', 'divhist', 'totret', 'indgrowth', 'marginchg', 'surprise', 'margin', 'profit', 'profitshare', 'scatter', 'dividend', 'revgrowth', 'roe', 'streak', 'unlisted']], ['미국·세계', ['voronoi', 'usmap', 'usranked', 'world', 'rivals', 'cloud3', 'fx']],
-      ['투자·주주', ['quilt', 'growth', 'waffle', 'gurucommon', 'holders', 'owners']], ['웹 점유율', ['scai', 'scai3', 'scyoy', 'scsearch', 'scsearch3', 'scvendor', 'scmobileos', 'scbrowser', 'scsocial', 'scplatform']], ['경제·생활', ['krdash', 'usdash', 'exportboard', 'exportitem', 'kconsumer', 'rates', 'fedpath', 'inflation', 'goldkrw', 'commod', 'race1y', 'travel']]], gbox = {};
+      ['투자·주주', ['quilt', 'growth', 'waffle', 'gurucommon', 'holders', 'owners']], ['앱 사용', ['appusers', 'apptime', 'apppercap', 'appdonut']], ['웹 점유율', ['scai', 'scai3', 'scyoy', 'scsearch', 'scsearch3', 'scvendor', 'scmobileos', 'scbrowser', 'scsocial', 'scplatform']], ['경제·생활', ['krdash', 'usdash', 'exportboard', 'exportitem', 'kconsumer', 'rates', 'fedpath', 'inflation', 'goldkrw', 'commod', 'race1y', 'travel']]], gbox = {};
     if (ONLY) bar.style.display = 'none';
     GRP.forEach(function (g) { var d = document.createElement('div'); d.className = 'kgrp'; d.innerHTML = '<span>' + g[0] + '</span>'; bar.appendChild(d); g[1].forEach(function (id) { gbox[id] = d; }); });
     CARDS.forEach(function (c) {
