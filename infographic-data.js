@@ -817,7 +817,7 @@
         var avg = rows.reduce(function (t, r) { return t + r.parts[0]; }, 0) / rows.length;
         return Promise.all(rows.map(function (r) { return logo(r); })).then(function () {
           return { fn: 'stack100', o: { kicker: '누가 주인인가', h1: '시총 TOP ' + rows.length + ', 최대주주 지분 평균 ' + Math.round(avg) + '%', rows: rows,
-            keys: [['최대주주 측', '#C0392B', '#fff'], ['5% 이상 주주', '#E0A43A', '#111214'], ['자기주식', '#7A8794', '#fff'], ['그 외', '#E3E0D8', '#3A3E46']] }, asof: asof, tail: '정기보고서 기준' };
+            keys: [['최대주주 측', '#C0392B', '#fff'], ['5% 이상 주주', '#E0A43A', '#111214'], ['자기주식', '#7A8794', '#fff'], ['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']] }, asof: asof, tail: '정기보고서 기준' };
         });
       });
     } },
@@ -1794,14 +1794,14 @@
       return Promise.all(['KR', 'US', 'ww'].map(function (r) { return SC('vendor', r); })).then(function (ds) {
         var NM = { KR: '한국', US: '미국', ww: '세계' };
         var rows = ds.map(function (d) { var sa = SCL(d, 'Samsung'), ap = SCL(d, 'Apple'), xi = SCL(d, 'Xiaomi'); return { n: NM[d.region], parts: [sa, ap, xi, Math.max(0, 100 - sa - ap - xi)] }; });
-        return { fn: 'stack100', o: { h1: '삼성 vs 애플', rows: rows, keys: [['삼성', '#1428A0', '#fff'], ['애플', '#A2AAAD', '#111214'], ['샤오미', '#FF6900', '#fff'], ['그 외', '#E3E0D8', '#3A3E46']] }, src: SCSRC(ds[0]) };
+        return { fn: 'stackcols', o: { h1: '삼성 vs 애플', cols: rows, keys: [['삼성', '#1428A0', '#fff'], ['애플', '#A2AAAD', '#111214'], ['샤오미', '#FF6900', '#fff'], ['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']] }, src: SCSRC(ds[0]) };
       });
     } },
     { id: 'scmobileos', name: '안드로이드 vs iOS', icon: '🤖', build: function () {
       return Promise.all(['KR', 'US', 'ww'].map(function (r) { return SC('mobileos', r); })).then(function (ds) {
         var NM = { KR: '한국', US: '미국', ww: '세계' };
         var rows = ds.map(function (d) { var a = SCL(d, 'Android'), i = SCL(d, 'iOS'); return { n: NM[d.region], parts: [a, i, Math.max(0, 100 - a - i)] }; });
-        return { fn: 'stack100', o: { h1: '안드로이드 vs iOS', rows: rows, keys: [['안드로이드', '#3DDC84', '#111214'], ['iOS', '#A2AAAD', '#111214'], ['그 외', '#E3E0D8', '#3A3E46']] }, src: SCSRC(ds[0]) };
+        return { fn: 'stackcols', o: { h1: '안드로이드 vs iOS', cols: rows, keys: [['안드로이드', '#3DDC84', '#111214'], ['iOS', '#A2AAAD', '#111214'], ['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']] }, src: SCSRC(ds[0]) };
       });
     } },
     { id: 'scbrowser', name: '브라우저 점유율', icon: '🌐', build: function () {
@@ -1809,7 +1809,7 @@
         var NM = { KR: '한국', US: '미국', ww: '세계' };
         var K = [['Chrome', '크롬', '#4285F4', '#fff'], ['Safari', '사파리', '#A2AAAD', '#111214'], ['Edge', '엣지', '#0E9AA7', '#fff'], ['Samsung Internet', '삼성 인터넷', '#1428A0', '#fff'], ['Whale Browser', '웨일', '#03C75A', '#111214']];
         var rows = ds.map(function (d) { var ps = K.map(function (k) { return SCL(d, k[0]); }), s = ps.reduce(function (a, b) { return a + b; }, 0); return { n: NM[d.region], parts: ps.concat([Math.max(0, 100 - s)]) }; });
-        return { fn: 'stack100', o: { h1: '브라우저 점유율', rows: rows, keys: K.map(function (k) { return [k[1], k[2], k[3]]; }).concat([['그 외', '#E3E0D8', '#3A3E46']]) }, src: SCSRC(ds[0]) };
+        return { fn: 'stackcols', o: { h1: '브라우저 점유율', cols: rows, keys: K.map(function (k) { return [k[1], k[2], k[3]]; }).concat([['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']]) }, src: SCSRC(ds[0]) };
       });
     } },
     { id: 'scsocial', name: '소셜 유입 점유율', icon: '💬', opts: [['KR', '한국'], ['US', '미국'], ['ww', '세계']], build: function (rg) {
@@ -1818,7 +1818,8 @@
         var C = { 'Facebook': '#1877F2', 'YouTube': '#FF0033', 'Twitter': '#A2AAAD', 'Instagram': '#C13584', 'reddit': '#FF4500', 'Pinterest': '#E60023', 'LinkedIn': '#0A66C2' };
         var rows = Object.keys(d.series).filter(function (n) { return n !== 'Other'; }).map(function (n) { var v = SCL(d, n); return { n: NM[n] || n, v: v, lab: v.toFixed(1) + '%', c: C[n] || '#8A94A6' }; })
           .filter(function (r) { return r.v >= 0.5; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 8);
-        return { fn: 'bars', o: { h1: rows[0].n + ' ' + rows[0].lab, rows: rows }, src: SCSRC(d) };
+        return { fn: 'columns', o: { h1: rows[0].n + ' ' + rows[0].lab, noAxis: true, big: true, fmt: function (v) { return v.toFixed(1) + '%'; },
+          bars: rows.map(function (r) { return { v: r.v, c: r.c, hi: true, hiLab: r.lab, tick: r.n }; }) }, src: SCSRC(d) };
       });
     } },
     /* ---- 새 카드 4종 (2026-12) ---- */

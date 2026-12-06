@@ -17,6 +17,7 @@
   function nice(lo, hi, n) { var st = Math.pow(10, Math.floor(Math.log10((hi - lo) / n || 1))); while ((hi - lo) / st > n + 1) st *= st.toString()[0] === '2' ? 2.5 : 2; return st; }
 
   /* 1) 월별 막대 — o.bars:[{lab, v, c, hi}], o.fmt(v), o.stats:[[큰 글자, 설명, 색]] · o.line: [v|null] (전년 같은 달 등 겹쳐 그리기) */
+  function fitW(X, t, w) { var f = 24; X.font = font(800, f); while (f > 14 && X.measureText(t).width > w) { f--; X.font = font(800, f); } return f; }
   function columns(X, o) {
     head(X, o);
     var top = o.stats ? TOP + 150 : TOP + 10, bot = BOT - (o.dots ? 130 : 100);
@@ -48,8 +49,8 @@
         return;
       }
       X.fillStyle = b.c || '#7A8794'; rr(X, x + bw * 0.14, y, bw * 0.72, h, Math.min(5, bw * 0.2)); X.fill();
-      if (b.hi) { X.fillStyle = b.hiC || T.ink; X.font = font(900, 19); X.textAlign = 'center'; X.fillText(b.hiLab || o.fmt(b.v), x + bw / 2, b.v < 0 ? y + 24 : y - 10); }   // 아래로 내려간 막대는 막대 끝 아래에
-      if (b.tick) { X.fillStyle = T.soft; X.font = font(700, 17); X.textAlign = 'center'; X.fillText(b.tick, x + bw / 2, bot + 26); }
+      if (b.hi) { X.fillStyle = b.hiC || T.ink; X.font = font(900, o.big ? 30 : 19); X.textAlign = 'center'; X.fillText(b.hiLab || o.fmt(b.v), x + bw / 2, b.v < 0 ? y + 24 : y - 10); }   // 아래로 내려간 막대는 막대 끝 아래에
+      if (b.tick) { X.fillStyle = o.big ? T.ink : T.soft; X.font = font(o.big ? 800 : 700, o.big ? Math.min(24, fitW(X, b.tick, bw - 6)) : 17); X.textAlign = 'center'; X.fillText(b.tick, x + bw / 2, bot + (o.big ? 36 : 26)); }
     });
     if (o.line) {
       X.strokeStyle = T.ink; X.lineWidth = 3; X.setLineDash([7, 6]); X.beginPath(); var on = false;
@@ -291,6 +292,25 @@
     foot(X, o.src);
   }
   base.reign = reign;
+
+  /* 9) 세로 100% 기둥 — o.cols:[{n, parts:[%…]}], o.keys:[[이름, 칸 색, 글자 색]] · 나라별 점유율 비교 (StatCounter) */
+  function stackcols(X, o) {
+    head(X, o);
+    var lx = L, ly = TOP + 14;                                                  // 범례
+    o.keys.forEach(function (k) { X.fillStyle = k[1]; rr(X, lx, ly - 18, 22, 22, 4); X.fill(); X.fillStyle = T.ink; X.font = font(700, 22); X.textAlign = 'left'; X.fillText(k[0], lx + 30, ly); lx += X.measureText(k[0]).width + 58; });
+    var top = TOP + 60, bot = BOT - 70, n = o.cols.length, cw = (R - L) / n, bw = Math.min(190, cw * 0.62);
+    o.cols.forEach(function (c, i) {
+      var cx = L + cw * (i + 0.5), x = cx - bw / 2, y = bot;
+      c.parts.forEach(function (v, j) {
+        var h = (bot - top) * v / 100; if (h <= 0) return;
+        y -= h; X.fillStyle = o.keys[j][1]; X.fillRect(x, y, bw, h);
+        if (h >= 34) { X.fillStyle = o.keys[j][2]; X.font = font(900, h >= 70 ? 30 : 22); X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(Math.round(v) + '%', cx, y + h / 2); X.textBaseline = 'alphabetic'; }
+      });
+      X.fillStyle = T.ink; X.font = font(900, 30); X.textAlign = 'center'; X.fillText(c.n, cx, bot + 44);
+    });
+    foot(X, o.src);
+  }
+  base.stackcols = stackcols;
   base.arrows = arrows; base.donut = donut;
   base.columns = columns; base.multiples = multiples; base.lines = lines; base.corrgrid = corrgrid;
 })();
