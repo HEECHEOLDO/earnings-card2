@@ -472,7 +472,10 @@
     });
     var ya = new Date(a).getFullYear(), yb = new Date(b).getFullYear(), every = yb - ya > 8 ? 2 : 1, ticks = [];
     if (yb - ya >= 2) { for (var y = ya + 1; y <= yb; y++) if ((y - ya) % every === 0) { var t = (new Date(y, 0, 1).getTime() - a) / (b - a); if (t > 0.03 && t < 0.97) ticks.push([t, "'" + String(y).slice(2)]); } }
-    else { for (var m = 1; m <= 13; m++) { var dd = new Date(new Date(a).getFullYear(), new Date(a).getMonth() + m, 1), t2 = (dd.getTime() - a) / (b - a); if (t2 > 0.03 && t2 < 0.97 && m % 2 === 0) ticks.push([t2, (dd.getMonth() + 1) + '월']); } }
+    else {   // 2년 안쪽 — 달 눈금. 예전엔 13달까지만 그려서 20달짜리(AI 챗봇)는 뒤쪽 눈금이 비었다
+      var da = new Date(a), nm = (new Date(b).getFullYear() - da.getFullYear()) * 12 + new Date(b).getMonth() - da.getMonth() + 1, stp = nm > 14 ? 3 : 2;
+      for (var m = 1; m <= nm; m++) { var dd = new Date(da.getFullYear(), da.getMonth() + m, 1), t2 = (dd.getTime() - a) / (b - a); if (t2 > 0.03 && t2 < 0.97 && m % stp === 0) ticks.push([t2, nm > 14 && dd.getMonth() === 0 ? "'" + String(dd.getFullYear()).slice(2) + '년 1월' : (dd.getMonth() + 1) + '월']); }
+    }
     P.ticks = ticks; var e = new Date(b); P.end = e.getFullYear() + '-' + ('0' + (e.getMonth() + 1)).slice(-2) + '-' + ('0' + e.getDate()).slice(-2);
     return P;
   }
