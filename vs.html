@@ -561,7 +561,7 @@
     { id:'wmt-cost', cat:'us', chip:'유통', title:'월마트 vs 코스트코', a:{ us:'WMT', b:'월마트' }, z:{ us:'COST', b:'코스트코' } },
     { id:'hd-low', cat:'us', chip:'홈 인테리어', title:'홈디포 vs 로우스', a:{ us:'HD', b:'홈디포' }, z:{ us:'LOW', b:'로우스' } },
     { id:'nflx-dis', cat:'us', chip:'OTT', title:'넷플릭스 vs 디즈니', a:{ us:'NFLX', b:'넷플릭스' }, z:{ us:'DIS', b:'디즈니' } },
-    { id:'nflx-yt', cat:'us', chip:'영상', title:'넷플릭스 vs 유튜브 광고', a:{ us:'NFLX', b:'넷플릭스' }, z:{ us:'GOOGL', s:'GOOGL-YT', b:'유튜브 광고' } },   // 유튜브 = 알파벳 공시의 유튜브 광고 매출 (data/seg)
+    { id:'nflx-yt', cat:'us', chip:'영상', title:'넷플릭스 vs 유튜브 (광고)', a:{ us:'NFLX', b:'넷플릭스' }, z:{ us:'GOOGL', s:'GOOGL-YT', b:'유튜브 (광고)' } },   // 유튜브 = 알파벳 공시의 유튜브 광고 매출 (data/seg)
     { id:'tsla-f', cat:'us', chip:'자동차', title:'테슬라 vs 포드', a:{ us:'TSLA', b:'테슬라' }, z:{ us:'F', b:'포드' } },
     { id:'lly-pfe', cat:'us', chip:'제약', title:'일라이릴리 vs 화이자', a:{ us:'LLY', b:'일라이릴리' }, z:{ us:'PFE', b:'화이자' } },
     { id:'jpm-gs', cat:'us', chip:'은행', title:'JP모건 vs 골드만삭스', a:{ us:'JPM', b:'JP모건' }, z:{ us:'GS', b:'골드만삭스' } },
@@ -1293,7 +1293,7 @@
   }
   function findPick(v) {
     v = (v || '').trim(); if (!v || !PICK) return null;
-    var ALIAS = { '유튜브':'유튜브 광고 · 알파벳 (미국 사업)', 'youtube':'유튜브 광고 · 알파벳 (미국 사업)', '구글':'GOOGL', '알파벳':'GOOGL', '페이스북':'META', '엔씨소프트':'NC', '엔씨':'NC', '네이버':'NAVER', '메가커피':'메가MGC커피', '현대차':'현대자동차', '하이닉스':'SK하이닉스', '엘지전자':'LG전자', '삼전':'삼성전자', '포스코':'POSCO홀딩스', '셀트리온헬스':'셀트리온' };
+    var ALIAS = { '유튜브':'유튜브 (광고) · 알파벳 (미국 사업)', 'youtube':'유튜브 (광고) · 알파벳 (미국 사업)', '구글':'GOOGL', '알파벳':'GOOGL', '페이스북':'META', '엔씨소프트':'NC', '엔씨':'NC', '네이버':'NAVER', '메가커피':'메가MGC커피', '현대차':'현대자동차', '하이닉스':'SK하이닉스', '엘지전자':'LG전자', '삼전':'삼성전자', '포스코':'POSCO홀딩스', '셀트리온헬스':'셀트리온' };
     if (ALIAS[v]) v = ALIAS[v];
     if (PICK[v]) return PICK[v];
     var lv = v.toLowerCase(), keys = Object.keys(PICK), rank = function (it) { return it.k ? 0 : it.us ? 1 : 2; };
