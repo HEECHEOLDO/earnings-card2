@@ -100,12 +100,12 @@ def run(t):
         print("  ! 검산 안 맞음:" if bad else "  ! 분기가 너무 적음", bad or len(q))
         return False
     rows = [{"y": y, "q": k, "rev": round(v, 1)} for (y, k), v in sorted(q.items())]
-    ann = [{"y": y, "rev": round(v, 1)} for y, v in sorted(a.items())]
+    ann = [{"y": y, "p": y, "rev": round(v, 1)} for y, v in sorted(a.items())]
     for r in rows[-8:]:
         print("   ", r)
     os.makedirs(OUT, exist_ok=True)
     doc = {"name": t["name"], "code": t["key"], "parent": t["parent"], "parent_name": t["parent_name"], "market": "US",
-           "currency": "USD", "unit": "백만달러", "fiscal": "12월 결산", "seg": True,
+           "currency": "USD", "unit": "백만달러", "seg": True,
            "src": "SEC 10-Q·10-K 매출 세부 표 (4분기 = 연간 − 1~3분기)", "updated": date.today().isoformat(),
            "annual": ann, "quarterly": rows}
     json.dump(doc, open(os.path.join(OUT, t["key"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False)
