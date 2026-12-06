@@ -4,5 +4,6 @@ import os
 import sys
 sys.path.insert(0, os.getcwd())
 import collect_seg_us as C  # noqa: E402
-sys.argv = ["x"] + [k for k in (os.environ.get("CODES") or "").split(",") if k] + ["--dump"]
+keys = {t["key"] for t in C.TARGETS}
+sys.argv = ["x"] + [k for k in (os.environ.get("CODES") or "").split(",") if k in keys] + ["--dump"]
 C.main()
