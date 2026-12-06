@@ -1,11 +1,11 @@
 {
- "name": "케이카",
+ "name": "KG모빌리티플랫폼",
  "split_adjusted": false,
- "legal_name": "케이카",
+ "legal_name": "KG모빌리티플랫폼",
  "code": "381970",
  "market": "코스피",
  "sector": "",
- "updated": "2026-11-19",
+ "updated": "2026-12-06",
  "annual": [
   {
    "p": 2021,
@@ -74,13 +74,6 @@
   }
  ],
  "quarterly": [
-  {
-   "y": 2024,
-   "q": 1,
-   "rev": 6044.3,
-   "op": 176.2,
-   "ni": 117.9
-  },
   {
    "y": 2024,
    "q": 2,
@@ -152,5 +145,6 @@
    "ni": 37.3
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

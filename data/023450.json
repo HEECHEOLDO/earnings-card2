@@ -5,7 +5,7 @@
  "code": "023450",
  "market": "코스피",
  "sector": "",
- "updated": "2026-11-14",
+ "updated": "2026-12-06",
  "annual": [
   {
    "p": 2016,
@@ -210,5 +210,6 @@
    "ni": 14.6
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

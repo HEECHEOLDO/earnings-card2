@@ -1,11 +1,11 @@
 {
- "name": "경인전자",
+ "name": "케이아이이",
  "split_adjusted": false,
- "legal_name": "경인전자",
+ "legal_name": "케이아이이",
  "code": "009140",
  "market": "코스피",
  "sector": "",
- "updated": "2026-11-14",
+ "updated": "2026-12-06",
  "annual": [
   {
    "p": 2016,
@@ -210,5 +210,6 @@
    "ni": -28.6
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }
