@@ -154,7 +154,7 @@
         var cx = L + cw * i, cy = top + j * ch;
         X.fillStyle = x.a.c; rr(X, cx + 2, cy + 2, cw - 4, ch - 4, 8); X.fill();
         X.fillStyle = x.a.ink || '#111214'; X.textAlign = 'center'; X.textBaseline = 'middle';
-        X.font = font(800, 15); X.fillText(fit(X, x.a.s || x.a.n, cw - 10), cx + cw / 2, cy + ch / 2 - 13);
+        X.font = font(800, 18); X.fillText(fit(X, x.a.s || x.a.n, cw - 8), cx + cw / 2, cy + ch / 2 - 13);
         X.font = font(900, 19); X.fillText((x.v > 0 ? '+' : '') + (Math.abs(x.v) >= 100 ? Math.round(x.v) : x.v.toFixed(0)) + '%', cx + cw / 2, cy + ch / 2 + 13);
       });
     });

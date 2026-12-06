@@ -783,9 +783,9 @@
       return JJ('./data/returns.json').then(function (R) {
         var it = R.items, cy = +D.asof.slice(0, 4), yrs = [];
         for (var y = cy - 10; y <= cy; y++) yrs.push(String(y));
-        var A = [['SPY', 'S&P 500', '#2B6CD9', '#fff'], ['QQQ', '나스닥 100', '#8C6BD8', '#fff'], ['069500', '코스피 200', '#D6362C', '#fff'], ['SOXX', '미국 반도체', '#E0A43A', '#111214'],
-          ['IWM', '미국 소형주', '#5BB0C9', '#111214'], ['VEA', '선진국', '#3FAE8C', '#fff'], ['GLD', '금', '#F2C94C', '#111214'], ['TLT', '미국 장기채', '#7A8794', '#fff'], ['VNQ', '리츠', '#D9677B', '#fff']];
-        var assets = A.filter(function (a) { return it[a[0]]; }).map(function (a) { return { n: a[1], c: a[2], ink: a[3], years: yrs.map(function (y) { var v = it[a[0]].years[y]; return v == null ? null : v; }) }; });
+        var A = [['SPY', 'S&P 500', '#2B6CD9', '#fff', 'S&P'], ['QQQ', '나스닥 100', '#8C6BD8', '#fff', '나스닥'], ['069500', '코스피 200', '#D6362C', '#fff', '코스피'], ['SOXX', '미국 반도체', '#E0A43A', '#111214', '반도체'],
+          ['IWM', '미국 소형주', '#5BB0C9', '#111214', '소형주'], ['VEA', '선진국', '#3FAE8C', '#fff', '선진국'], ['GLD', '금', '#F2C94C', '#111214', '금'], ['TLT', '미국 장기채', '#7A8794', '#fff', '장기채'], ['VNQ', '리츠', '#D9677B', '#fff', '리츠']];
+        var assets = A.filter(function (a) { return it[a[0]]; }).map(function (a) { return { n: a[1], s: a[4], c: a[2], ink: a[3], years: yrs.map(function (y) { var v = it[a[0]].years[y]; return v == null ? null : v; }) }; });
         var lead = {}; yrs.forEach(function (y, i) { var b = assets.slice().sort(function (p, q) { return (q.years[i] == null ? -1e9 : q.years[i]) - (p.years[i] == null ? -1e9 : p.years[i]); })[0]; lead[b.n] = 1; });
         var asof = (it.SPY && it.SPY.asof) || D.asof;
         return { fn: 'quilt', o: { kicker: '자산별 연간 수익률', h1: yrs.length + '년 동안 1등은 ' + Object.keys(lead).length + '번 주인이 바뀌었다',

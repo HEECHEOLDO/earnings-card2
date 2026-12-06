@@ -30,7 +30,7 @@
     var st = nice(mn, mx, 5), x0 = L + 70, n = o.bars.length, bw = (R - x0) / n;
     var yp = function (v) { return bot - (bot - top) * (v - mn) / (mx - mn); };
     if (mn < 0) mn -= (mx - mn) * 0.06;                                   // 아래로 내려간 막대의 숫자 자리
-    for (var g = Math.ceil(mn / st) * st; g <= mx && !o.noAxis; g += st) { var y = yp(g); X.strokeStyle = g === 0 ? T.ink : T.rule; X.lineWidth = g === 0 ? 2 : 1; X.beginPath(); X.moveTo(x0, y); X.lineTo(R, y); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 17); X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillText(o.fmt(g), x0 - 8, y); }
+    for (var g = Math.ceil(mn / st) * st; g <= mx && !o.noAxis; g += st) { var y = yp(g); X.strokeStyle = g === 0 ? T.ink : T.rule; X.lineWidth = g === 0 ? 2 : 1; X.beginPath(); X.moveTo(x0, y); X.lineTo(R, y); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 19); X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillText(o.fmt(g), x0 - 8, y); }
     X.textBaseline = 'alphabetic';
     var tops = [];
     o.bars.forEach(function (b, i) {
@@ -39,13 +39,13 @@
         var w2 = bw * 0.36, xa = x + bw * 0.13, xb = xa + w2 + bw * 0.02, y2 = yp(b.v2), h2 = yp(0) - y2;
         X.fillStyle = b.c || '#9DB6E3'; rr(X, xa, y, w2, h, 4); X.fill();
         X.fillStyle = b.c2 || '#1F4E9C'; rr(X, xb, y2, w2, h2, 4); X.fill();
-        X.textAlign = 'center'; X.font = font(800, b.hi ? 19 : 16);
+        X.textAlign = 'center'; X.font = font(800, b.hi ? 21 : 18);
         X.fillStyle = b.labC || T.soft; X.fillText(b.lab1 || '', xa + w2 / 2, b.v < 0 ? y + 22 : y - 8);
-        X.fillStyle = b.c2 || '#1F4E9C'; X.font = font(900, b.hi ? 20 : 17); X.fillText(b.lab2 || '', xb + w2 / 2, b.v2 < 0 ? y2 + 22 : y2 - 8);
+        X.fillStyle = b.c2 || '#1F4E9C'; X.font = font(900, b.hi ? 23 : 19); X.fillText(b.lab2 || '', xb + w2 / 2, b.v2 < 0 ? y2 + 22 : y2 - 8);
         if (b.pill1) pill(X, b.pill1, xa + w2 / 2, Math.min(y, yp(0)) - 50, b.pill1C || '#9DB6E3');
         if (b.pill) pill(X, b.pill, o.pillTop ? x + bw / 2 : xb + w2 / 2, (o.pillTop ? Math.min(y, y2, yp(0)) - 58 : Math.min(y2, yp(0)) - 50) - (b.pill1 && Math.abs(Math.min(y, yp(0)) - Math.min(y2, yp(0))) < 44 ? 42 : 0), b.pillC || T.up);   // pillTop: 두 막대 중 높은 쪽 위, 가운데
-        if (b.tick) { X.fillStyle = T.ink; X.font = font(800, 18); X.textAlign = 'center'; X.fillText(b.tick, x + bw / 2, bot + 26); }
-        if (b.tick2) { X.fillStyle = T.soft; X.font = font(700, 15); X.fillText(b.tick2, x + bw / 2, bot + 48); }
+        if (b.tick) { X.fillStyle = T.ink; X.font = font(800, Math.min(22, fitW(X, b.tick, bw - 6))); X.textAlign = 'center'; X.fillText(b.tick, x + bw / 2, bot + 28); }
+        if (b.tick2) { X.fillStyle = T.soft; X.font = font(700, 17); X.fillText(b.tick2, x + bw / 2, bot + 48); }
         return;
       }
       X.fillStyle = b.c || '#7A8794'; rr(X, x + bw * 0.14, y, bw * 0.72, h, Math.min(5, bw * 0.2)); X.fill();
@@ -58,7 +58,7 @@
     }
     if (o.dots) {                                                         // 막대마다 점 하나 (그해 최대 하락 등) · 값은 아래 한 줄에
       o.dots.forEach(function (v, i) { if (v == null) return; var x = x0 + i * bw + bw / 2, y = yp(v); X.fillStyle = '#FAF8F4'; X.strokeStyle = o.dotC || '#E07B00'; X.lineWidth = 4; X.beginPath(); X.arc(x, y, 8, 0, 7); X.fill(); X.stroke();
-        X.fillStyle = o.dotC || '#E07B00'; X.font = font(800, 16); X.textAlign = 'center'; X.fillText(o.dotFmt ? o.dotFmt(v) : o.fmt(v), x, bot + 52); });
+        X.fillStyle = o.dotC || '#E07B00'; X.font = font(800, 18); X.textAlign = 'center'; X.fillText(o.dotFmt ? o.dotFmt(v) : o.fmt(v), x, bot + 52); });
     }
     if (o.legend) { var lx = L, ly = bot + (o.dots || o.bars.some(function (b) { return b.tick2; }) ? 92 : 64); o.legend.forEach(function (g2) { X.fillStyle = g2[1]; if (g2[2]) { X.fillRect(lx, ly - 9, 26, 3); } else { rr(X, lx, ly - 18, 22, 22, 4); X.fill(); } X.fillStyle = T.ink; X.font = font(700, 21); X.textAlign = 'left'; X.fillText(g2[0], lx + 32, ly); lx += X.measureText(g2[0]).width + 66; }); }
     foot(X, o.src);
@@ -72,7 +72,7 @@
       var x = L + (i % cols) * (cw + gap), y = top + Math.floor(i / cols) * (ch + gap);
       X.fillStyle = 'rgba(16,18,22,0.035)'; rr(X, x, y, cw, ch, 14); X.fill();
       X.fillStyle = T.ink; X.font = font(800, 24); X.textAlign = 'left'; X.fillText(it.n, x + 18, y + 38);
-      X.fillStyle = T.soft; X.font = font(700, 17); X.fillText(it.sub || '', x + 18, y + 64);
+      X.fillStyle = T.soft; X.font = font(700, 19); X.fillText(it.sub || '', x + 18, y + 64);
       X.textAlign = 'right'; X.fillStyle = T.ink; X.font = font(900, 30); X.fillText(it.big, x + cw - 18, y + 40);
       if (it.chg) { X.fillStyle = it.up == null ? T.soft : it.up ? T.up : T.down; X.font = font(800, 19); X.fillText(it.chg, x + cw - 18, y + 66); }
       var p = it.pts.filter(function (v) { return v != null; }); if (p.length < 2) return;
@@ -84,7 +84,7 @@
       X.strokeStyle = it.c || T.down; X.lineWidth = 3.5; X.lineJoin = 'round'; X.stroke();
       X.lineTo(xp(lastK), gy1); X.lineTo(gx0, gy1); X.closePath(); X.globalAlpha = 0.12; X.fillStyle = it.c || T.down; X.fill(); X.globalAlpha = 1;
       X.fillStyle = it.c || T.down; X.beginPath(); X.arc(xp(lastK), yp(it.pts[lastK]), 6, 0, 7); X.fill();
-      if (it.x0) { X.fillStyle = T.soft; X.font = font(700, 15); X.textAlign = 'left'; X.fillText(it.x0, gx0, y + ch - 6); X.textAlign = 'right'; X.fillText(it.x1, gx1, y + ch - 6); }
+      if (it.x0) { X.fillStyle = T.soft; X.font = font(700, 17); X.textAlign = 'left'; X.fillText(it.x0, gx0, y + ch - 6); X.textAlign = 'right'; X.fillText(it.x1, gx1, y + ch - 6); }
     });
     foot(X, o.src);
   }
@@ -105,7 +105,7 @@
     X.textBaseline = 'alphabetic';
     o.ticks.forEach(function (t) { X.fillStyle = T.soft; X.font = font(700, 22); X.textAlign = 'center'; X.fillText(t[1], xp(t[0]), bot + 34); });
     if (o.target != null) { var ty = yp(o.target); X.strokeStyle = T.ink; X.globalAlpha = 0.55; X.setLineDash([10, 8]); X.lineWidth = 2; X.beginPath(); X.moveTo(x0, ty); X.lineTo(x1, ty); X.stroke(); X.setLineDash([]); X.globalAlpha = 1; var tlab = function () { X.font = font(800, 19); var tl = o.targetLabel || '', tw = X.measureText(tl).width, tx = o.targetLeft ? x0 + 8 : x1 - 8 - tw; if (o.targetLeft) { X.fillStyle = 'rgba(250,250,248,0.92)'; X.fillRect(tx - 6, ty - 34, tw + 12, 30); } X.fillStyle = T.ink; X.textAlign = 'left'; X.fillText(tl, tx, ty - 12); }; if (!o.targetLeft) tlab(); }   // 왼쪽에 둘 때는 선을 다 그린 뒤 바탕을 깔고 쓴다
-    (o.bands || []).forEach(function (b) { X.fillStyle = 'rgba(16,18,22,0.05)'; X.fillRect(xp(b[0]), top, xp(b[1]) - xp(b[0]), bot - top); X.fillStyle = T.soft; X.font = font(700, 16); X.textAlign = 'center'; X.fillText(b[2], (xp(b[0]) + xp(b[1])) / 2, top + 20); });
+    (o.bands || []).forEach(function (b) { X.fillStyle = 'rgba(16,18,22,0.05)'; X.fillRect(xp(b[0]), top, xp(b[1]) - xp(b[0]), bot - top); X.fillStyle = T.soft; X.font = font(700, 18); X.textAlign = 'center'; X.fillText(b[2], (xp(b[0]) + xp(b[1])) / 2, top + 20); });
     o.series.slice().reverse().forEach(function (s) {
       X.strokeStyle = s.c; X.lineWidth = s.w || 4; X.lineJoin = 'round'; X.beginPath();
       s.pts.forEach(function (p, i) { if (i) X.lineTo(xp(p[0]), yp(p[1])); else X.moveTo(xp(p[0]), yp(p[1])); }); X.stroke();
@@ -169,7 +169,7 @@
       X.closePath(); X.fill();
       X.fillStyle = c; X.font = font(900, n > 8 ? 20 : 24); X.textAlign = 'center'; X.fillText((x.v > 0 ? '+' : '') + x.v.toFixed(2), cx, up ? z - h - 12 : z + h + 28);
       X.fillStyle = T.ink; X.font = font(800, n > 8 ? 17 : 20); var nm = x.n.split('\n'); nm.forEach(function (t, j) { X.fillText(t, cx, bot + 10 + j * 22); });
-      if (x.sub) { X.fillStyle = T.soft; X.font = font(700, 15); X.fillText(x.sub, cx, bot + 12 + nm.length * 22); }
+      if (x.sub) { X.fillStyle = T.soft; X.font = font(700, 17); X.fillText(x.sub, cx, bot + 12 + nm.length * 22); }
     });
     foot(X, o.src);
   }
@@ -189,7 +189,7 @@
     o.parts.forEach(function (p, i) {
       var y = ly + i * rh; X.fillStyle = p.c; rr(X, lx, y - 20, 24, 24, 5); X.fill();
       X.fillStyle = T.ink; X.textAlign = 'left'; var nf = 22; X.font = font(800, nf); while (nf > 15 && X.measureText(p.n).width > R - lx - 140) { nf--; X.font = font(800, nf); } X.fillText(p.n, lx + 36, y);   // 이름은 자르지 않고 줄인다
-      X.fillStyle = T.soft; X.font = font(700, 16); if (p.sub) X.fillText(p.sub, lx + 36, y + 22);
+      X.fillStyle = T.soft; X.font = font(700, 18); if (p.sub) X.fillText(p.sub, lx + 36, y + 22);
       X.fillStyle = T.ink; X.font = font(900, 26); X.textAlign = 'right'; X.fillText(p.v.toFixed(2) + '%', R, y + 2);
     });
     foot(X, o.src);

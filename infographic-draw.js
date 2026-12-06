@@ -126,21 +126,22 @@ window.__vcFoot = function (X, src) {
           var r = Math.min(m * 0.22, 46), lx = c.x + c.w / 2, ly = c.y + c.h / 2 - (m > 150 ? 26 : 12);
           X.save(); X.beginPath(); X.arc(lx, ly, r, 0, 7); X.clip(); X.fillStyle = '#fff'; X.fillRect(lx - r, ly - r, 2 * r, 2 * r); X.drawImage(it.logo, lx - r, ly - r, 2 * r, 2 * r); X.restore();
           X.fillStyle = '#fff'; X.textAlign = 'center';
-          X.font = font(800, Math.min(28, m * 0.13)); var nm0 = it.n; while (nm0.length > 1 && X.measureText(nm0).width > c.w - 12) nm0 = nm0.slice(0, -1); X.fillText(nm0, lx, ly + r + Math.min(30, m * 0.15));
-          if (!it.nodata) { X.font = font(900, Math.min(30, m * 0.14)); X.fillText(it.lab != null ? it.lab : (it.y >= 0 ? '+' : '') + Math.round(it.y) + '%', lx, ly + r + Math.min(62, m * 0.31)); }
+          var f0 = Math.max(16, Math.min(28, m * 0.15)); X.font = font(800, f0); while (f0 > 15 && X.measureText(it.n).width > c.w - 12) { f0--; X.font = font(800, f0); } if (X.measureText(it.n).width <= c.w - 12) X.fillText(it.n, lx, ly + r + Math.min(30, m * 0.15));
+          if (!it.nodata) { X.font = font(900, Math.max(17, Math.min(30, m * 0.15))); X.fillText(it.lab != null ? it.lab : (it.y >= 0 ? '+' : '') + Math.round(it.y) + '%', lx, ly + r + Math.min(62, m * 0.31)); }
         } else if (m > 54 && c.w > 70) {
           X.fillStyle = it.other || it.nodata ? '#3A3E46' : '#fff'; X.textAlign = 'center'; X.textBaseline = 'middle';
-          X.font = font(800, 18); var nm = it.n; while (nm.length > 1 && X.measureText(nm).width > c.w - 10) nm = nm.slice(0, -1);
-          X.fillText(nm, c.x + c.w / 2, c.y + c.h / 2 - (it.other ? 0 : 10));
-          if (!it.other && !it.nodata) { X.font = font(900, 18); X.fillText(it.lab != null ? it.lab : (it.y >= 0 ? '+' : '') + Math.round(it.y) + '%', c.x + c.w / 2, c.y + c.h / 2 + 12); }
+          var nf = 20; X.font = font(800, nf); while (nf > 15 && X.measureText(it.n).width > c.w - 10) { nf--; X.font = font(800, nf); }
+          var nmOk = X.measureText(it.n).width <= c.w - 10; if (nmOk) X.fillText(it.n, c.x + c.w / 2, c.y + c.h / 2 - (it.other ? 0 : 11));
+          if (!it.other && !it.nodata) { X.font = font(900, 20); X.fillText(it.lab != null ? it.lab : (it.y >= 0 ? '+' : '') + Math.round(it.y) + '%', c.x + c.w / 2, c.y + c.h / 2 + (nmOk ? 13 : 0)); }
           X.textBaseline = 'alphabetic';
         }
       });
       // 업종 이름띠
-      X.fillStyle = '#fff'; X.textAlign = 'left'; X.font = font(800, gc.w > 200 ? 22 : 17);
+      X.fillStyle = '#fff'; X.textAlign = 'left'; var gf = gc.w > 200 ? 22 : 19; X.font = font(800, gf);
       var lab = g.n + (gc.w > 260 ? '  ' + g.capTxt : '');
-      while (lab.length > 1 && X.measureText(lab).width > gc.w - 14) lab = lab.slice(0, -1);
-      X.fillText(lab, gc.x + 8, gc.y + 24);
+      if (X.measureText(lab).width > gc.w - 14) lab = g.n;                                  // 금액부터 뺀다
+      while (gf > 15 && X.measureText(lab).width > gc.w - 14) { gf--; X.font = font(800, gf); }   // 이름은 자르지 않고 줄인다 — 그래도 안 되면 띠 이름 없이
+      if (X.measureText(lab).width <= gc.w - 14) X.fillText(lab, gc.x + 8, gc.y + 24);
     });
     // 색 범례
     var ly0 = BOT - 58, lx0 = L;
@@ -324,9 +325,9 @@ window.__vcFoot = function (X, src) {
         var big = rr > 60, lr = Math.min(rr * 0.42, 40);
         X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = '#fff';
         if (big && k.logo) { logoAt(X, k.logo, c[0], c[1] - lr * 0.7, lr); }
-        var nm = k.ko || k.n; X.font = font(800, big ? Math.min(26, rr * 0.3) : Math.min(18, rr * 0.42));
-        while (nm.length > 2 && X.measureText(nm).width > rr * 1.8) nm = nm.slice(0, -1);
-        X.fillText(nm, c[0], big && k.logo ? c[1] + lr * 0.75 : c[1] - (rr > 34 ? 9 : 0));
+        var nm = k.ko || k.n, nf = big ? Math.min(26, rr * 0.3) : Math.min(19, rr * 0.45); X.font = font(800, nf);
+        while (nf > 14 && X.measureText(nm).width > rr * 1.8) { nf--; X.font = font(800, nf); }   // 이름은 자르지 않고 줄인다 · 14보다 작아질 칸은 이름 없이
+        if (nf >= 14 && X.measureText(nm).width <= rr * 1.8) X.fillText(nm, c[0], big && k.logo ? c[1] + lr * 0.75 : c[1] - (rr > 34 ? 9 : 0));
         if (rr > 34) { X.font = font(900, big ? Math.min(28, rr * 0.32) : 17); X.fillText(k.cap, c[0], big && k.logo ? c[1] + lr * 0.75 + 30 : c[1] + 12); }
       });
     });
@@ -353,7 +354,7 @@ window.__vcFoot = function (X, src) {
     // 0 고리, 눈금 고리
     function rv(v) { return r0 + (r1 - r0) * Math.sqrt(Math.min(Math.max(0, v), mx) / mx); }   // 제곱근 눈금 (큰 값이 너무 길지 않게)
     [0, 50, 100, 200].forEach(function (t) { X.strokeStyle = t ? T.rule : '#B9B6AE'; X.lineWidth = t ? 1 : 2; X.setLineDash(t ? [6, 6] : []); X.beginPath(); X.arc(cx, cy, rv(t), 0, 7); X.stroke(); X.setLineDash([]); });
-    X.fillStyle = T.soft; X.font = font(700, 17); X.textAlign = 'center';
+    X.fillStyle = T.soft; X.font = font(700, 19); X.textAlign = 'center';
     [50, 100].forEach(function (t) { X.fillText('+' + t + '%', cx, cy - rv(t) + 18); });
     o.rows.forEach(function (r, i) {
       var a = -Math.PI / 2 + (i + 1) * step, w = step * 0.62, up = r.v >= 0;
