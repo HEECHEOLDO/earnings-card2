@@ -1103,6 +1103,15 @@
     if (labs.length === 2) {
       var a = labs[0], b = labs[1];
       if (a.neg === b.neg && Math.abs(a.x - b.x) < (a.w + b.w) / 2 + 4 && Math.abs(a.y - b.y) < Math.max(a.f, b.f) + 2) {
+        // 먼저 옆으로 벌려 본다 — 두 숫자가 각자 자기 막대 위(가운데가 막대 안)에 남으면 그걸로 끝 (위로 올리면 막대와 떨어져 보인다)
+        var Lf = a.x <= b.x ? a : b, Rt = Lf === a ? b : a, need = (Lf.w + Rt.w) / 2 + 4 - (Rt.x - Lf.x);
+        var mL = Math.min(need / 2, Lf.x - (Lf.bx + 2)), mR = need - mL;
+        if (mR > Rt.bx + bw - 2 - Rt.x) { mR = Rt.bx + bw - 2 - Rt.x; mL = need - mR; }
+        var mLok = mL <= Lf.x - (Lf.bx + 2) + 0.01 && mR <= Rt.bx + bw - 2 - Rt.x + 0.01 && mL >= 0 && mR >= 0;
+        var nL = Lf.x - mL, nR = Rt.x + mR;
+        if (mLok && nL - Lf.w / 2 >= CX - 2 && nR + Rt.w / 2 <= CX + CWID + 2) { Lf.x = nL; Rt.x = nR; }
+      }
+      if (a.neg === b.neg && Math.abs(a.x - b.x) < (a.w + b.w) / 2 + 4 && Math.abs(a.y - b.y) < Math.max(a.f, b.f) + 2) {
         var lowA = a.neg ? a.bot < b.bot : a.top > b.top, m = lowA ? a : b, o = lowA ? b : a;
         m.y = m.neg ? o.y + o.f + 4 : o.y - o.f - 4;
       }
