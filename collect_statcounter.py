@@ -31,7 +31,7 @@ STATS = [
     ("mobileos", "os", "Operating System", "mobile", "Mobile"),
     ("browser", "browser", "Browser", ) + ALL_DEV,
     ("social", "social_media", "Social Media", ) + ALL_DEV,
-    ("platform", "platform", "Platform", "desktop+mobile+tablet+console", "Desktop & Mobile & Tablet & Console"),
+    ("platform", "comparison", "Desktop vs Mobile vs Tablet vs Console", "desktop+mobile+tablet+console", "Desktop & Mobile & Tablet & Console"),
 ]
 
 
