@@ -561,6 +561,7 @@
     { id:'wmt-cost', cat:'us', chip:'유통', title:'월마트 vs 코스트코', a:{ us:'WMT', b:'월마트' }, z:{ us:'COST', b:'코스트코' } },
     { id:'hd-low', cat:'us', chip:'홈 인테리어', title:'홈디포 vs 로우스', a:{ us:'HD', b:'홈디포' }, z:{ us:'LOW', b:'로우스' } },
     { id:'nflx-dis', cat:'us', chip:'OTT', title:'넷플릭스 vs 디즈니', a:{ us:'NFLX', b:'넷플릭스' }, z:{ us:'DIS', b:'디즈니' } },
+    { id:'nflx-yt', cat:'us', chip:'영상', title:'넷플릭스 vs 유튜브 광고', a:{ us:'NFLX', b:'넷플릭스' }, z:{ us:'GOOGL', s:'GOOGL-YT', b:'유튜브 광고' } },   // 유튜브 = 알파벳 공시의 유튜브 광고 매출 (data/seg)
     { id:'tsla-f', cat:'us', chip:'자동차', title:'테슬라 vs 포드', a:{ us:'TSLA', b:'테슬라' }, z:{ us:'F', b:'포드' } },
     { id:'lly-pfe', cat:'us', chip:'제약', title:'일라이릴리 vs 화이자', a:{ us:'LLY', b:'일라이릴리' }, z:{ us:'PFE', b:'화이자' } },
     { id:'jpm-gs', cat:'us', chip:'은행', title:'JP모건 vs 골드만삭스', a:{ us:'JPM', b:'JP모건' }, z:{ us:'GS', b:'골드만삭스' } },
@@ -692,7 +693,7 @@
   var LOGO = {};
   function logoPath(it) {
     if (it.logo) { var p = it.logo.split(':'); return './logo/' + p[0] + '/' + p[1] + '.png'; }
-    return it.u ? './logo/unlisted/' + it.u + '.png' : it.k ? './logo/kr/' + it.k + '.png' : './logo/us/' + it.us + '.png';
+    return it.s ? './logo/seg/' + it.s + '.png' : it.u ? './logo/unlisted/' + it.u + '.png' : it.k ? './logo/kr/' + it.k + '.png' : './logo/us/' + it.us + '.png';
   }
   function logoImg(it) {
     var src = logoPath(it);
