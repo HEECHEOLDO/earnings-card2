@@ -1074,7 +1074,7 @@
         for (var y = yA + 1; y <= yB; y++) if ((y - yA) % every === 0 || +yrs < 10) { var t = (new Date(y + '-01-01').getTime() - a) / (b - a); if (t > 0.03 && t < 0.97) ticks.push([t, "'" + String(y).slice(2)]); }
         if (+yrs === 1) { ticks = []; for (var m = 1; m <= 12; m++) { var d = new Date(new Date(sel[0]).getFullYear(), new Date(sel[0]).getMonth() + m, 1), t2 = (d.getTime() - a) / (b - a); if (t2 > 0.03 && t2 < 0.97 && m % 2 === 0) ticks.push([t2, (d.getMonth() + 1) + '월']); } }
         var now = F.rates[end], first = pts[0][1];
-        return { fn: 'line', o: { kicker: '원·달러 환율 ' + yrs + '년', h1: '지금 1달러 = ' + Math.round(now).toLocaleString() + '원', pts: pts, ticks: ticks, marks: [imax, imin], fmt: function (v) { return Math.round(v).toLocaleString(); },
+        return { fn: 'line', o: { kicker: '원·달러 환율 ' + yrs + '년', h1: '지금 1달러 = ' + Math.round(now).toLocaleString() + '원', pts: pts, ticks: ticks, marks: [imax, imin], tags: true, vfmt: function (v) { return Math.round(v).toLocaleString() + '원'; }, fmt: function (v) { return Math.round(v).toLocaleString(); },
           note: yrs + '년 전보다 원화 가치 ' + (now > first ? Math.round((1 - first / now) * 100) + '% 떨어짐' : Math.round((first / now - 1) * 100) + '% 오름') + ' · 최고 ' + Math.round(pts[imax][1]).toLocaleString() + '원' }, asof: end, tail: '기준' };
       });
     } },

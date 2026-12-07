@@ -284,24 +284,34 @@
     }
     function free(b) { return b[1] >= top - 30 && b[1] + b[3] <= bot - 2 && b[0] >= x0 - 4 && b[0] + b[2] <= R + 1 && !hitsLine(b) && !placed.some(function (q) { return b[0] < q[0] + q[2] + 8 && b[0] + b[2] + 8 > q[0] && b[1] < q[1] + q[3] + 6 && b[1] + b[3] + 6 > q[1]; }); }
     // 끝값 — '지금 1,311' 한 줄 · 최고·최저 표시와 같은 글자 크기 (2026-12) · 선과 겹치지 않는 자리를 위아래로 넓혀 가며 찾는다
-    var LF = 28, e = o.pts[o.pts.length - 1], ex = xp(e[0]), ey = yp(e[1]), et = '지금 ' + o.fmt(e[1]);
-    X.font = font(900, LF); var bw = X.measureText(et).width, bh = 32, eb = null;
+    var LF = 28, e = o.pts[o.pts.length - 1], ex = xp(e[0]), ey = yp(e[1]), VF = o.vfmt || o.fmt, et = o.tags ? VF(e[1]) : '지금 ' + o.fmt(e[1]);
+    var chg = o.tags ? (e[1] / o.pts[0][1] - 1) * 100 : 0, ct = (chg >= 0 ? '▲ ' : '▼ ') + Math.abs(chg).toFixed(1) + '%';
+    X.font = font(900, LF); var bw = Math.max(X.measureText(et).width, o.tags ? X.measureText(ct).width : 0), bh = o.tags ? 68 : 32, eb = null;
     for (var dy = 20; dy <= 260 && !eb; dy += 12) [[R - bw, ey - dy - bh], [R - bw, ey + dy], [ex - 20 - bw, ey - dy - bh / 2 + 16], [ex - 20 - bw, ey + dy - bh / 2 - 16]].forEach(function (cc) { if (!eb && free([cc[0], cc[1], bw, bh])) eb = [cc[0], cc[1], bw, bh]; });
     if (!eb) eb = [R - bw, ey - 26 - bh >= top - 30 ? ey - 26 - bh : ey + 26, bw, bh];
     placed.push(eb);
     X.fillStyle = o.c || T.down; X.beginPath(); X.arc(ex, ey, 10, 0, 7); X.fill();
-    X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillStyle = T.ink; X.font = font(900, LF); X.fillText(et, eb[0] + bw, eb[1] + bh / 2); X.textBaseline = 'alphabetic';
-    // 최고·최저 표시
-    (o.marks || []).forEach(function (k) {
-      if (k === o.pts.length - 1) return;
-      var p = o.pts[k], x = xp(p[0]), y = yp(p[1]), hiPt = p[1] > (lo + hi) / 2, t = o.fmt(p[1]) + ' (' + p[2] + ')';
-      X.font = font(900, LF); var w = X.measureText(t).width, h = 32;
+    X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillStyle = T.ink; X.font = font(900, LF);
+    if (o.tags) { X.fillText(et, eb[0] + bw, eb[1] + 16); X.fillStyle = chg >= 0 ? T.up : T.down; X.fillText(ct, eb[0] + bw, eb[1] + 52); }   // 주가 탭처럼: 끝값 + 처음 대비
+    else X.fillText(et, eb[0] + bw, eb[1] + bh / 2);
+    X.textBaseline = 'alphabetic';
+    // 최고·최저 표시 (tags: 주가 탭처럼 '시작·최고·최저' 말머리 + 값, 점에서 바닥까지 점선)
+    var MK = o.tags ? [[0, '시작']].concat((o.marks || []).map(function (k) { return [k, o.pts[k][1] >= o.pts[0][1] && k === o.marks[0] ? '최고' : '최저']; })) : (o.marks || []).map(function (k) { return [k, '']; });
+    var seen = {}; MK = MK.filter(function (m) { if (seen[m[0]]) return false; seen[m[0]] = 1; return true; });
+    if (o.tags) MK = MK.filter(function (m) { return m[1] !== '최저' || Math.abs(xp(o.pts[m[0]][0]) - xp(o.pts[0][0])) > 220; });   // 최저가 시작과 붙어 있으면 시작만
+    MK.forEach(function (mk) {
+      var k = mk[0]; if (k === o.pts.length - 1) return;
+      var p = o.pts[k], x = xp(p[0]), y = yp(p[1]), hiPt = p[1] > (lo + hi) / 2, t = o.tags ? VF(p[1]) : o.fmt(p[1]) + ' (' + p[2] + ')', wd = o.tags ? mk[1] + ' ' : '';
+      X.font = font(900, LF); var w = X.measureText(wd + t).width, h = 32;
       var bx = Math.max(x0, Math.min(R - w, x - w / 2)), tries = hiPt ? [y - 16 - h, y + 16] : [y + 16, y - 16 - h], mb = null;
       [bx, Math.max(x0, x + 14), Math.min(R - w, x - 14 - w)].forEach(function (xx) { tries.forEach(function (yy) { if (!mb && free([xx, yy, w, h])) mb = [xx, yy, w, h]; }); });
       if (!mb) mb = [bx, tries[0], w, h];
       placed.push(mb);
-      X.fillStyle = T.ink; X.beginPath(); X.arc(x, y, 7, 0, 7); X.fill();
-      X.textAlign = 'left'; X.fillText(t, mb[0], mb[1] + h - 5);
+      if (o.tags) { X.strokeStyle = T.rule; X.setLineDash([5, 6]); X.lineWidth = 1.5; X.beginPath(); X.moveTo(x, y); X.lineTo(x, bot); X.stroke(); X.setLineDash([]); }
+      X.fillStyle = o.tags ? (o.c || T.down) : T.ink; X.beginPath(); X.arc(x, y, 7, 0, 7); X.fill();
+      X.textAlign = 'left';
+      if (o.tags) { X.fillStyle = T.soft; X.fillText(wd, mb[0], mb[1] + h - 5); var ww = X.measureText(wd).width; X.fillStyle = o.c || '#6E9BEF'; X.fillText(t, mb[0] + ww, mb[1] + h - 5); }
+      else X.fillText(t, mb[0], mb[1] + h - 5);
     });
     foot(X, o.src);
   }
