@@ -116,6 +116,13 @@ def coins(d0, w0):
     for code, (name, cn, gid) in COINS.items():
         daily = cnbc_bars(cn, "1Y")
         time.sleep(0.4)
+        try:                                  # 코인은 쉬지 않고 거래 — 일봉은 하루(세계 표준시)가 끝나야 생기니, 지금 시세를 그날 값으로 붙인다
+            from collect_chart_us import cnbc_quotes
+            q = list(cnbc_quotes([cn]).values())
+            if daily and q and q[0][0] > daily[-1][0]:
+                daily = list(daily) + [(q[0][0], q[0][1])]
+        except Exception as e:                # noqa: BLE001
+            print("  ! 지금 시세", code, e)
         if not daily or len(daily) < 2:
             print("  %-5s %s  실패 — 있던 파일 그대로" % (code, name))
             continue
