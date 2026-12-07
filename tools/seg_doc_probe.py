@@ -14,9 +14,16 @@ rc = os.environ.get("CODES", "20261116001525").split(",")[0]
 doc = P.fetch_doc(rc)
 tabs = FA._tables(doc) if doc else []
 print("표", len(tabs))
+tgt = float(os.environ.get("TGT", "20790000000"))
 for i, (rows, tu, _) in enumerate(tabs):
     txt = " ".join(" ".join(x or "" for x in r) for r in rows)
-    if (re.search(r"클라우드", txt) and re.search(r"3개월|누적", txt)) or re.search(r"(수익|매출).{0,6}(분해|구분)|부문별", txt):
+    hit = False
+    for r in rows:
+        for x in r or []:
+            v = P.num(x) if x and len(x) < 30 else None
+            if v and abs(v * tu - tgt) <= tgt * 0.005:
+                hit = True
+    if hit:
         print("=== 표", i, "단위", tu)
         for r in rows[:14]:
             print("   ", " | ".join((x or "")[:24] for x in r))
