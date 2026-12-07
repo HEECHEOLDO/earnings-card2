@@ -131,17 +131,21 @@
   "bing": {
    "slug": "bing",
    "q": "Microsoft Bing",
-   "dev": "Microsoft"
+   "dev": "Microsoft",
+   "name": "Microsoft Bing"
   },
   "Daum": {
    "slug": "daum",
    "q": "다음 Daum",
-   "dev": "Kakao"
+   "dev": "Daum",
+   "name": "다음 - daum"
   },
   "Yahoo!": {
    "slug": "yahoo",
-   "q": "Yahoo",
-   "dev": "Yahoo"
+   "q": "Yahoo News Mail Sports",
+   "dev": "Yahoo",
+   "country": "us",
+   "name": "yahoo:"
   },
   "Baidu": {
    "slug": "baidu",
