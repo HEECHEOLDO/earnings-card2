@@ -16,7 +16,7 @@ tabs = FA._tables(doc) if doc else []
 print("표", len(tabs))
 for i, (rows, tu, _) in enumerate(tabs):
     txt = " ".join(" ".join(x or "" for x in r) for r in rows)
-    if re.search(r"클라우드", txt) and re.search(r"서비스", txt):
+    if (re.search(r"클라우드", txt) and re.search(r"3개월|누적", txt)) or re.search(r"(수익|매출).{0,6}(분해|구분)|부문별", txt):
         print("=== 표", i, "단위", tu)
         for r in rows[:14]:
             print("   ", " | ".join((x or "")[:24] for x in r))
