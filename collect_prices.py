@@ -683,6 +683,14 @@ def load_universe(args, only):
                     add(c["code"], c.get("name") or c["code"], "KR", c.get("market") or "")
         except Exception:                     # noqa: BLE001
             log("! data/index.json 을 읽지 못했습니다 (국내 건너뜀)")
+        # 새로 상장한 회사 — 아직 실적 보고서가 없어 위 목록에 없는 곳(엠비디)이나 은행(케이뱅크)도 주가 차트는 그린다
+        try:
+            with open("data/market/ipo.json", encoding="utf-8") as f:
+                for x in json.load(f).get("items", []):
+                    if is_kr(x.get("code", "")):
+                        add(x["code"], x.get("name") or x["code"], "KR", "")
+        except Exception:                     # noqa: BLE001
+            pass
 
     if only in (None, "US"):
         try:
