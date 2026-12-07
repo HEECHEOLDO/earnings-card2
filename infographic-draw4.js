@@ -333,7 +333,7 @@
         if (i === n - 1) last.push({ k: o.keys[j], y: y + h / 2, x: x + bw });
         X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = o.keys[j][2];
         if (IN && o.keys[j][3] && h >= 76) { logoAt(X, o.keys[j][3], cx, y + h / 2 - 17, 17); X.font = font(900, h >= 110 ? 28 : 22); X.fillText(Math.round(v) + '%', cx, y + h / 2 + 20); }
-        else if (IN && o.keys[j][3] && h >= 34) { logoAt(X, o.keys[j][3], cx - 26, y + h / 2, Math.min(14, h / 2 - 3)); X.font = font(900, 22); X.fillText(Math.round(v) + '%', cx + 16, y + h / 2); }
+        else if (IN && o.keys[j][3] && h >= 48) { logoAt(X, o.keys[j][3], cx, y + h / 2 - 11, 11); X.font = font(900, 19); X.fillText(Math.round(v) + '%', cx, y + h / 2 + 13); }   // 로고 밑에 숫자
         else if (h >= 34) { X.font = font(900, h >= 70 ? 30 : 22); X.fillText(Math.round(v) + '%', cx, y + h / 2); }
         X.textBaseline = 'alphabetic';
       });
