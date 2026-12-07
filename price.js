@@ -22,6 +22,8 @@
   var INDICES = [['KOSPI', '코스피', 'KR'], ['KOSDAQ', '코스닥', 'KR'], ['KOSPI200', '코스피 200', 'KR'], ['SPX', 'S&P 500', 'US'],
     ['IXIC', '나스닥 종합', 'US'], ['NDX', '나스닥 100', 'US'], ['DJI', '다우존스', 'US'], ['SOX', '필라델피아 반도체', 'US'],
     ['RUT', '러셀 2000', 'US'], ['N225', '닛케이 225', 'JP'], ['HSI', '항셍', 'HK'], ['SSEC', '상하이 종합', 'CN']];
+  // 주요 코인 — 시세 파일은 지수와 같은 곳(data/chart/idx/{코드}.json, 달러 · CNBC), 로고는 logo/coin/{코드}.png
+  var COINS = [['BTC', '비트코인'], ['ETH', '이더리움'], ['XRP', '리플'], ['SOL', '솔라나'], ['BNB', 'BNB'], ['DOGE', '도지코인'], ['ADA', '에이다']];
   var LOGO = {};
 
   /* ------------------------------------------------------------ 자료 */
@@ -103,11 +105,13 @@
   /* ------------------------------------------------------------ 글자 */
   // kr: true(원) · false(달러) · 'ix'(지수 — 단위 없이 포인트)
   function money(v, kr) {
+    if (kr === 'coin') return '$' + (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(4) : v.toFixed(6));   // 코인: 1달러 아래도 읽히게
     if (kr === 'ix') return v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });   // 지수는 소수점 한 자리
     if (kr) return Math.round(v).toLocaleString('ko-KR') + '원';
     return '$' + (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(2) : v.toFixed(3));
   }
   function tickTxt(v, kr, st) {
+    if (kr === 'coin') { var dc = st >= 1 ? 0 : st >= 0.1 ? 1 : st >= 0.01 ? 2 : st >= 0.001 ? 3 : 4; return '$' + (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(dc)); }
     if (kr === 'ix') return v.toLocaleString('en-US', { maximumFractionDigits: st >= 1 ? 0 : 2 });
     if (kr) return Math.round(v).toLocaleString('ko-KR');
     var dec = st >= 1 ? 0 : st >= 0.1 ? 1 : 2;
@@ -121,7 +125,7 @@
       var sq = SPANS[state.span] || {}, per = state.span === 'ytd' ? '올해' : '최근 ' + (sq.m ? sq.m + '개월간' : sq.y + '년간');
       return per + ' ' + (state.view === 'dd' ? '하락폭' : '상승폭') + ' 순위';
     }
-    var what = state.item && state.item.ix ? ' 지수 추이' : ' 주가 추이';
+    var what = state.item && state.item.coin ? ' 시세 추이' : state.item && state.item.ix ? ' 지수 추이' : ' 주가 추이';
     if (s.listed && state.span !== 'ytd') return '상장 후' + what;          // 고른 기간보다 늦게 상장 — '최근 1년'이 아니다
     if (state.span === 'ytd') return s.pts[s.pts.length - 1].y + '년' + what;
     var sp = SPANS[state.span];
@@ -129,7 +133,7 @@
   }
 
   /* ------------------------------------------------------------ 로고·색 */
-  function logoPath(it) { if (it.ix) return './logo/idx/' + it.cc + '.png'; return it.kr ? './logo/kr/' + it.code + '.png' : './logo/us/' + it.code + '.png'; }
+  function logoPath(it) { if (it.coin) return './logo/coin/' + it.code + '.png'; if (it.ix) return './logo/idx/' + it.cc + '.png'; return it.kr ? './logo/kr/' + it.code + '.png' : './logo/us/' + it.code + '.png'; }
   function logoImg(it, cb) {
     var src = logoPath(it);
     if (LOGO[src] !== undefined) { cb(LOGO[src]); return; }
@@ -539,7 +543,7 @@
   function cmpColors(ents) {           // 로고 색 · 서로 비슷하면 다음 사람부터 기본 색으로
     var used = [], near = function (c) { return used.some(function (u) { return cdist(u, c) < 90; }); };
     ents.forEach(function (e) {                        // 1) 로고 색 — 앞 종목과 겹치지 않는 것만
-      var c = e.it.ix ? null : logoColor(e.logo);
+      var c = e.it.ix && !e.it.coin ? null : logoColor(e.logo);
       e.color = c && !near(c) ? c : null; if (e.color) used.push(c);
     });
     ents.forEach(function (e) {                        // 2) 나머지는 남은 기본 색 중 안 겹치는 것
@@ -680,7 +684,7 @@
       $('c-hint').textContent = dlab(a) + ' ~ ' + dlab(b) + ' · 하루 등락률(그날 종가 ÷ 직전 거래일 종가) 큰 순서 ' + eps.length + '일' + (eps.length < state.nEp && !SPANS[state.span].m && state.span !== 'ytd' && SPANS[state.span].y > 1 ? ' (이 기간 순위는 오늘 밤 수집 뒤 ' + state.nEp + '개까지 나와요)' : '');
       return;
     }
-    draw(X, s, { kr: it.ix ? 'ix' : it.kr, color: state.color, name: state.name || it.name, title: state.title, logo: state.logo, ytd: state.span === 'ytd', sel: true });
+    draw(X, s, { kr: it.coin ? 'coin' : it.ix ? 'ix' : it.kr, color: state.color, name: state.name || it.name, title: state.title, logo: state.logo, ytd: state.span === 'ytd', sel: true });
     $('c-hint').textContent = dlab(a) + ' ~ ' + dlab(b) + ' · ' + s.pts.length + '개 점' +
       (s.coarse ? ' · 이 종목은 아직 일별 주가가 없어 월말 종가로 그렸어요' : '') +
       (s.listed ? ' · 기간 중간에 상장해 상장일부터 그렸어요' : '');
@@ -694,7 +698,7 @@
     es.forEach(function (e) { e.s = series(e.data, state.span); });
     return es;
   }
-  function cmpWord() { return [state.item].concat(state.cmp).every(function (it) { return it.ix; }) ? '지수 비교' : '주가 비교'; }
+  function cmpWord() { var all = [state.item].concat(state.cmp); return all.every(function (it) { return it.coin; }) ? '코인 비교' : all.every(function (it) { return it.ix && !it.coin; }) ? '지수 비교' : '주가 비교'; }
   function cmpOpt(es) { return { name: state.nameUser ? state.name : cmpWord(), title: state.title, ents: es }; }
   function renderCmp() {
     var es = cmpEnts(), ok = es.filter(function (e) { return e.s; }), miss = es.filter(function (e) { return !e.s; });
@@ -740,7 +744,7 @@
     if (i === 0) {                                      // 첫 종목을 빼면 다음 종목이 첫 자리로
       var nx = state.cmp.shift(), c = state.cmpData[nx.code] || {};
       state.item = nx; state.data = c.data; state.logo = c.logo; state.name = nx.name; $('c-name').value = nx.name; $('q').value = nx.name;
-      if (!state.colorUser) { state.color = (nx.ix ? null : logoColor(nx.logo)) || '#2B59C3'; $('c-color').value = state.color; }
+      if (!state.colorUser) { state.color = (nx.ix && !nx.coin ? null : logoColor(nx.logo)) || '#2B59C3'; $('c-color').value = state.color; }
     } else state.cmp.splice(i - 1, 1);
     state.titleUser = false; render();
   }
@@ -752,8 +756,8 @@
     var p1 = load(it).then(function (d) { state.data = d; });
     var p2 = new Promise(function (res) { logoImg(it, function (im) { state.logo = im; res(); }); });
     Promise.all([p1, p2]).then(function () {
-      if (!state.colorUser) { state.color = (it.ix ? null : logoColor(state.logo)) || '#2B59C3'; $('c-color').value = state.color; }   // 국기 색은 선 색으로 안 쓴다
-      $('qmsg').textContent = it.name + ' · ' + (it.ix ? '시장 지수' : it.kr ? it.code + ' · 국내' : it.code + ' · 해외');
+      if (!state.colorUser) { state.color = (it.ix && !it.coin ? null : logoColor(state.logo)) || '#2B59C3'; $('c-color').value = state.color; }   // 국기 색은 선 색으로 안 쓴다
+      $('qmsg').textContent = it.name + ' · ' + (it.coin ? it.code + ' · 코인 (달러)' : it.ix ? '시장 지수' : it.kr ? it.code + ' · 국내' : it.code + ' · 해외');
       render();
     });
   }
@@ -770,10 +774,10 @@
 
   /* ------------------------------------------------------------ 검색 (실적 탭과 같은 드롭다운) */
   var MKT = 'all', sugItems = [], sugActive = -1, qIn = $('q'), sugBox = $('suggest');
-  var MKT_NAME = { all: '전체', kr: '국내', us: '해외', ix: '지수' };
+  var MKT_NAME = { all: '전체', kr: '국내', us: '해외', ix: '지수', coin: '코인' };
   var CC_NAME = { KR: '한국', US: '미국', JP: '일본', HK: '홍콩', CN: '중국' };
   function inMkt(x) {
-    return MKT === 'all' || (MKT === 'ix' ? x.ix : MKT === 'kr' ? (x.kr && !x.ix) : (!x.kr && !x.ix));
+    return MKT === 'all' || (MKT === 'coin' ? x.coin : MKT === 'ix' ? (x.ix && !x.coin) : MKT === 'kr' ? (x.kr && !x.ix) : (!x.kr && !x.ix));
   }
   function search(q) {
     q = (q || '').trim().toLowerCase();
@@ -795,10 +799,10 @@
     var r = search(qIn.value);
     sugItems = r.items.slice(0, 300);
     var html = '<div class="head">' + (r.q ? r.items.length.toLocaleString() + '개 일치'
-      : (MKT === 'ix' ? '지수 ' + r.total + '개' : MKT_NAME[MKT] + ' ' + r.total.toLocaleString() + '종목') + ' · 이름이나 코드를 입력해보세요') + '</div>';
+      : (MKT === 'ix' ? '지수 ' + r.total + '개' : MKT === 'coin' ? '코인 ' + r.total + '개' : MKT_NAME[MKT] + ' ' + r.total.toLocaleString() + '종목') + ' · 이름이나 코드를 입력해보세요') + '</div>';
     html += sugItems.length ? sugItems.map(function (x, i) {
       return '<li role="option" data-i="' + i + '"><span>' + esc(x.name) + '</span><span class="code">' +
-        (x.ix ? (CC_NAME[x.cc] || '') + ' 지수' : esc(x.code) + (MKT === 'all' ? ' · ' + (x.kr ? '국내' : '해외') : '')) + '</span></li>';
+        (x.coin ? esc(x.code) + ' · 코인' : x.ix ? (CC_NAME[x.cc] || '') + ' 지수' : esc(x.code) + (MKT === 'all' ? ' · ' + (x.kr ? '국내' : '해외') : '')) + '</span></li>';
     }).join('') : '<li class="empty">일치하는 종목이 없습니다</li>';
     sugBox.innerHTML = html; sugBox.style.display = 'block'; sugBox.scrollTop = 0; sugActive = -1;
   }
@@ -859,7 +863,7 @@
   $('c-title').addEventListener('input', function () { state.title = this.value; state.titleUser = true; render(); });
   if ($('c-n')) $('c-n').addEventListener('change', function () { state.nEp = +this.value; render(); });
   $('c-color').addEventListener('input', function () { state.color = this.value; state.colorUser = true; render(); });
-  $('c-auto').addEventListener('click', function () { state.colorUser = false; state.color = (state.item && state.item.ix ? null : logoColor(state.logo)) || '#2B59C3'; $('c-color').value = state.color; render(); });
+  $('c-auto').addEventListener('click', function () { state.colorUser = false; state.color = (state.item && state.item.ix && !state.item.coin ? null : logoColor(state.logo)) || '#2B59C3'; $('c-color').value = state.color; render(); });
   $('c-dl').addEventListener('click', function () {
     var cmpOn = state.cmp.length > 0, es = cmpOn ? cmpEnts().filter(function (e) { return e.s; }) : null;
     var s = series(state.data, state.span); if (cmpOn ? es.length < 2 : !s) return;
@@ -867,7 +871,7 @@
     var g = big.getContext('2d'); g.scale(3, 3);
     if (cmpOn) { cmpColors(es); drawCmp(g, es, cmpOpt(es)); }
     else if (state.view !== 'line') drawEp(g, s, { view: state.view, span: state.span, data: state.data, n: state.nEp, color: state.color, name: state.name || state.item.name, title: state.title, logo: state.logo });
-    else draw(g, s, { kr: state.item.ix ? 'ix' : state.item.kr, color: state.color, name: state.name || state.item.name, title: state.title, logo: state.logo, ytd: state.span === 'ytd' });
+    else draw(g, s, { kr: state.item.coin ? 'coin' : state.item.ix ? 'ix' : state.item.kr, color: state.color, name: state.name || state.item.name, title: state.title, logo: state.logo, ytd: state.span === 'ytd' });
     big.toBlob(function (blob) {
       if (!blob) { alert('그림을 만들지 못했습니다. 새로고침 후 다시 눌러 주세요.'); return; }
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
@@ -891,7 +895,7 @@
       duration: function (v) { return 0.6 + v.dur + 0.6 + v.hold; },
       draw: function (g, t, v) {
         var s = vser(), CVd = window.CardVideo;
-        draw(g, s, { kr: state.item.ix ? 'ix' : state.item.kr, color: state.color, name: state.name || state.item.name, title: state.title, logo: state.logo, ytd: state.span === 'ytd',
+        draw(g, s, { kr: state.item.coin ? 'coin' : state.item.ix ? 'ix' : state.item.kr, color: state.color, name: state.name || state.item.name, title: state.title, logo: state.logo, ytd: state.span === 'ytd',
           prog: CVd.prog(t, 0.6, v.dur), endA: CVd.easeOut(CVd.prog(t, 0.6 + v.dur, 0.6)) });
       },
       name: function () { return (state.name || (state.item && state.item.name) || '주가') + '_주가추이_' + state.span; }
@@ -913,6 +917,7 @@
       LIST.push(it); BY[code.toUpperCase()] = it;
     }
     INDICES.forEach(function (x) { add(x[0], x[1], false); LIST[LIST.length - 1].ix = true; LIST[LIST.length - 1].cc = x[2]; });   // 지수 먼저
+    COINS.forEach(function (x) { add(x[0], x[1], false); var it = LIST[LIST.length - 1]; it.ix = true; it.coin = true; });   // 그다음 코인
     Object.keys(KO).forEach(function (t) { if (ret[t]) add(t, KO[t], false); });            // 한글 이름 있는 해외 먼저
     idx.forEach(function (c) { add(c.code, c.name, true); });
     Object.keys(ret).forEach(function (c) { var v = ret[c]; add(c, v.market === 'US' ? (KO[c] || v.name) : v.name, v.market !== 'US'); });

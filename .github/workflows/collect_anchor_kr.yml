@@ -64,7 +64,7 @@ jobs:
 
       - name: 주요 지수 (주가 추이 카드 — 국내 장 마감 반영)
         if: steps.done.outputs.skip != '1'
-        run: python3 collect_chart_idx.py || true
+        run: pip install -q pillow || true; python3 collect_chart_idx.py || true
 
       - name: 바뀌었으면 커밋      # 앞 단계가 실패하면 건너뛴다
         if: steps.done.outputs.skip != '1'
@@ -74,7 +74,7 @@ jobs:
           fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/anchor.json data/chart data/krx
+          git add data/anchor.json data/chart data/krx logo/coin 2>/dev/null || git add data/anchor.json data/chart data/krx
           git commit -m "anchor: 국내 기준점 자동 갱신 $(TZ=Asia/Seoul date +%F)"
           cp data/anchor.json /tmp/mine.json
           for i in 1 2 3 4 5 6 7 8; do

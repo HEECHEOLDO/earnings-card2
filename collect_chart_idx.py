@@ -37,6 +37,68 @@ INDICES = {
     "HSI":      ("항셍", None, ".HSI"),
     "SSEC":     ("상하이 종합", None, ".SSEC"),
 }
+# 주요 코인 (달러 · CNBC 일별 2년 + 주별 10년) — 코드·이름은 price.js 의 COINS 와 맞춘다 · 로고는 코인게코 그림을 원형으로
+COINS = {
+    "BTC":  ("비트코인", "BTC.CM=", "bitcoin"),
+    "ETH":  ("이더리움", "ETH.CM=", "ethereum"),
+    "XRP":  ("리플", "XRP.CM=", "ripple"),
+    "SOL":  ("솔라나", "SOL.CM=", "solana"),
+    "BNB":  ("BNB", "BNB.CM=", "binancecoin"),
+    "DOGE": ("도지코인", "DOGE.CM=", "dogecoin"),
+    "ADA":  ("에이다", "ADA.CM=", "cardano"),
+}
+COIN_LOGO = os.path.join("logo", "coin")
+
+
+def sig(v):
+    """코인은 1달러 아래도 있어 소수점을 고정하지 않고 유효숫자 6자리로"""
+    return float("%.6g" % v)
+
+
+def coin_logo(code, gid):
+    path = os.path.join(COIN_LOGO, code + ".png")
+    if os.path.exists(path):
+        return
+    try:
+        import io
+        from PIL import Image, ImageDraw
+        j = json.loads(get("https://api.coingecko.com/api/v3/coins/%s?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false" % gid, tries=2, accept="application/json") or "{}")
+        url = (j.get("image") or {}).get("large")
+        if not url:
+            return
+        import urllib.request
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read()
+        im = Image.open(io.BytesIO(raw)).convert("RGBA").resize((256, 256), Image.LANCZOS)
+        bg = Image.new("RGBA", (256, 256), (255, 255, 255, 255))
+        bg.alpha_composite(im)
+        m = Image.new("L", (256, 256), 0)
+        ImageDraw.Draw(m).ellipse((0, 0, 255, 255), fill=255)
+        out = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
+        out.paste(bg, (0, 0), m)
+        os.makedirs(COIN_LOGO, exist_ok=True)
+        out.save(path, "PNG")
+        print("  로고 저장", path)
+    except Exception as e:                    # noqa: BLE001
+        print("  ! 코인 로고", code, e)
+
+
+def coins(d0, w0):
+    ok = 0
+    for code, (name, cn, gid) in COINS.items():
+        daily = cnbc_bars(cn, "1Y")
+        time.sleep(0.4)
+        if not daily or len(daily) < 2:
+            print("  %-5s %s  실패 — 있던 파일 그대로" % (code, name))
+            continue
+        wk = weekly(sorted(set(x for x in (cnbc_bars(cn, "5Y") or []) if x[0] < daily[0][0]) | set(daily)))
+        j = {"u": "USD", "src": "cnbc", "d": [[a, sig(b)] for a, b in daily if a >= d0], "w": [[a, sig(b)] for a, b in wk if a >= w0]}
+        j = keep_tail(os.path.join(OUT_DIR, code + ".json"), j)
+        with open(os.path.join(OUT_DIR, code + ".json"), "w", encoding="utf-8") as f:
+            json.dump(j, f, separators=(",", ":"))
+        coin_logo(code, gid)
+        ok += 1
+        print("  %-5s %-6s 일별 %d · 주별 %d · 마지막 %s %s" % (code, name, len(j["d"]), len(j["w"]), j["d"][-1][0], j["d"][-1][1]))
+    return ok
 
 
 def naver_rows(sym, today):
@@ -107,6 +169,7 @@ def main():
     except Exception as e:                    # noqa: BLE001
         print("  마지막 거래일 종가 붙이기 실패 %s" % e)
     print("끝: %d / %d" % (ok, len(INDICES)))
+    print("코인: %d / %d" % (coins(d0, w0), len(COINS)))
 
 
 if __name__ == "__main__":
