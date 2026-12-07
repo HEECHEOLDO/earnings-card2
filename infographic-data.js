@@ -470,6 +470,15 @@
       });
     });
   }
+  /* 브랜드 로고 (apps.json 의 영문·한글 이름 → logo/app/{slug}.png) — 없으면 빈 자리 없이 그냥 이름만 */
+  var BLP = null;
+  function BL(names) {
+    BLP = BLP || JJ('./data/wiseapp/apps.json');
+    return BLP.then(function (a) {
+      var apps = (a && a.apps) || {}, out = {};
+      return Promise.all(names.map(function (n) { var x = apps[n]; return x && !x.none ? img('./logo/app/' + x.slug + '.png').then(function (i) { if (i) out[n] = i; }, function () {}) : null; })).then(function () { return out; });
+    }, function () { return {}; });
+  }
   function SC(st, rg) { return JJ('./data/statcounter/' + st + '_' + rg + '.json').then(function (d) { if (!d || !d.months) throw new Error('점유율 자료 준비 중'); return d; }); }
   function SCL(d, n) { var v = d.series[n]; return v && v[v.length - 1] != null ? v[v.length - 1] : 0; }
   function SCTOP(d) { var b = null; Object.keys(d.series).forEach(function (n) { if (n === 'Other' || n === 'Unknown') return; var v = SCL(d, n); if (!b || v > b[1]) b = [n, v]; }); return b || ['', 0]; }
@@ -1791,8 +1800,11 @@
       return SC('ai', rg || 'ww').then(function (d) {
         var C = { 'ChatGPT': '#10A37F', 'Google Gemini': '#4285F4', 'Perplexity': '#20808D', 'Claude': '#D97757', 'Microsoft Copilot': '#7B4FD0' };
         var S = SCS(d, Object.keys(C), C, '2025-04');
-        var P = TL(S, S.cut), top = SCTOP(d);
-        return { fn: 'lines', o: { h1: top[0] + ' ' + top[1].toFixed(0) + '%', series: P, ticks: P.ticks, fmt: function (v) { return v.toFixed(1) + '%'; }, zero: 0 }, src: SCSRC(d) };
+        var P = TL(S, S.cut), top = SCTOP(d), SH = { 'Google Gemini': 'Gemini', 'Microsoft Copilot': 'Copilot' };
+        return BL(Object.keys(C)).then(function (LG) {
+          P.forEach(function (s) { s.logo = LG[s.n]; s.n = SH[s.n] || s.n; });
+          return { fn: 'lines', o: { h1: top[0] + ' ' + top[1].toFixed(0) + '%', series: P, ticks: P.ticks, fmt: function (v) { return v.toFixed(1) + '%'; }, zero: 0 }, src: SCSRC(d) };
+        });
       });
     } },
     { id: 'scsearch', name: '검색 점유율', icon: '🔎', opts: [['KR', '한국'], ['US', '미국'], ['ww', '세계']], build: function (rg) {
@@ -1800,7 +1812,10 @@
         var C = { 'Google': '#4285F4', 'Naver': '#03C75A', 'bing': '#7B4FD0', 'Daum': '#E8A33A', 'Yahoo!': '#6001D2', 'Baidu': '#D6362C' };
         var keys = Object.keys(C).filter(function (n) { var v = d.series[n]; return v && v[v.length - 1] >= 1; });
         var S = SCS(d, keys, C, null), P = TL(S, S.cut), top = SCTOP(d);
-        return { fn: 'lines', o: { h1: top[0] + ' ' + top[1].toFixed(0) + '%', series: P, ticks: P.ticks, fmt: function (v) { return v.toFixed(1) + '%'; }, zero: 0 }, src: SCSRC(d) };
+        return BL(keys).then(function (LG) {
+          P.forEach(function (s) { s.logo = LG[s.n]; if (s.n === 'bing') s.n = 'Bing'; });
+          return { fn: 'lines', o: { h1: top[0] + ' ' + top[1].toFixed(0) + '%', series: P, ticks: P.ticks, fmt: function (v) { return v.toFixed(1) + '%'; }, zero: 0 }, src: SCSRC(d) };
+        });
       });
     } },
     { id: 'scplatform', name: '모바일 vs PC', icon: '📱', opts: [['ww', '세계'], ['KR', '한국'], ['US', '미국']], build: function (rg) {
@@ -1815,7 +1830,9 @@
       return Promise.all(['KR', 'US', 'ww'].map(function (r) { return SC('vendor', r); })).then(function (ds) {
         var NM = { KR: '한국', US: '미국', ww: '세계' };
         var rows = ds.map(function (d) { var sa = SCL(d, 'Samsung'), ap = SCL(d, 'Apple'), xi = SCL(d, 'Xiaomi'); return { n: NM[d.region], parts: [sa, ap, xi, Math.max(0, 100 - sa - ap - xi)] }; });
-        return { fn: 'stackcols', o: { h1: '삼성 vs 애플', cols: rows, keys: [['삼성', '#1428A0', '#fff'], ['애플', '#A2AAAD', '#111214'], ['샤오미', '#FF6900', '#fff'], ['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']] }, src: SCSRC(ds[0]) };
+        return BL(['Samsung', 'Apple', 'Xiaomi']).then(function (LG) {
+          return { fn: 'stackcols', o: { h1: '삼성 vs 애플', cols: rows, keys: [['삼성', '#1428A0', '#fff', LG.Samsung], ['애플', '#A2AAAD', '#111214', LG.Apple], ['샤오미', '#FF6900', '#fff', LG.Xiaomi], ['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']] }, src: SCSRC(ds[0]) };
+        });
       });
     } },
     { id: 'scmobileos', name: '안드로이드 vs iOS', icon: '🤖', build: function () {
@@ -1830,17 +1847,21 @@
         var NM = { KR: '한국', US: '미국', ww: '세계' };
         var K = [['Chrome', '크롬', '#4285F4', '#fff'], ['Safari', '사파리', '#A2AAAD', '#111214'], ['Edge', '엣지', '#0E9AA7', '#fff'], ['Samsung Internet', '삼성 인터넷', '#1428A0', '#fff'], ['Whale Browser', '웨일', '#03C75A', '#111214']];
         var rows = ds.map(function (d) { var ps = K.map(function (k) { return SCL(d, k[0]); }), s = ps.reduce(function (a, b) { return a + b; }, 0); return { n: NM[d.region], parts: ps.concat([Math.max(0, 100 - s)]) }; });
-        return { fn: 'stackcols', o: { h1: '브라우저 점유율', cols: rows, keys: K.map(function (k) { return [k[1], k[2], k[3]]; }).concat([['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']]) }, src: SCSRC(ds[0]) };
+        return BL(K.map(function (k) { return k[0]; })).then(function (LG) {
+          return { fn: 'stackcols', o: { h1: '브라우저 점유율', cols: rows, keys: K.map(function (k) { return [k[1], k[2], k[3], LG[k[0]]]; }).concat([['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']]) }, src: SCSRC(ds[0]) };
+        });
       });
     } },
     { id: 'scsocial', name: '소셜 유입 점유율', icon: '💬', opts: [['KR', '한국'], ['US', '미국'], ['ww', '세계']], build: function (rg) {
       return SC('social', rg || 'KR').then(function (d) {
         var NM = { 'Facebook': '페이스북', 'YouTube': '유튜브', 'Twitter': 'X (트위터)', 'Instagram': '인스타그램', 'reddit': '레딧', 'Pinterest': '핀터레스트', 'LinkedIn': '링크드인', 'Tumblr': '텀블러' };
         var C = { 'Facebook': '#1877F2', 'YouTube': '#FF0033', 'Twitter': '#A2AAAD', 'Instagram': '#C13584', 'reddit': '#FF4500', 'Pinterest': '#E60023', 'LinkedIn': '#0A66C2' };
-        var rows = Object.keys(d.series).filter(function (n) { return n !== 'Other'; }).map(function (n) { var v = SCL(d, n); return { n: NM[n] || n, v: v, lab: v.toFixed(1) + '%', c: C[n] || '#8A94A6' }; })
+        var rows = Object.keys(d.series).filter(function (n) { return n !== 'Other'; }).map(function (n) { var v = SCL(d, n); return { k: n, n: NM[n] || n, v: v, lab: v.toFixed(1) + '%', c: C[n] || '#8A94A6' }; })
           .filter(function (r) { return r.v >= 0.5; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 8);
-        return { fn: 'columns', o: { h1: rows[0].n + ' ' + rows[0].lab, noAxis: true, big: true, fmt: function (v) { return v.toFixed(1) + '%'; },
-          bars: rows.map(function (r) { return { v: r.v, c: r.c, hi: true, hiLab: r.lab, tick: r.n }; }) }, src: SCSRC(d) };
+        return BL(rows.map(function (r) { return r.k; })).then(function (LG) {
+          return { fn: 'columns', o: { h1: rows[0].n + ' ' + rows[0].lab, noAxis: true, big: true, fmt: function (v) { return v.toFixed(1) + '%'; },
+            bars: rows.map(function (r) { return { v: r.v, c: r.c, hi: true, hiLab: r.lab, tick: r.n === 'X (트위터)' ? 'X' : r.n, logo: LG[r.k] }; }) }, src: SCSRC(d) };
+        });
       });
     } },
     { id: 'appusers', name: '앱 사용자 순위', icon: '📱', opts: [['all', '전체'], ['10', '10개'], ['5', '5개'], ['3', '3개']], build: function (k) {
@@ -1876,13 +1897,12 @@
         if (!both.length) throw new Error('세 회사 같은 분기 자료 준비 중');
         var c = both[both.length - 1], ql = function (c) { return "'" + String(Math.floor(c / 10)).slice(2) + '년 ' + (c % 10) + '분기'; };
         var amt = function (v) { var e = v / 100; return (e >= 100 ? Math.round(e).toLocaleString() : e.toFixed(0)) + '억$'; };   // 백만 달러 → 억 달러
-        var rows = K.map(function (k, i) { var a = M[i][ago(c)], b = M[i][c]; return { n: k[1], c: k[2], a: a, b: b, g: (b / a - 1) * 100 }; }).sort(function (x, y) { return y.b - x.b; });
-        var fast = rows.slice().sort(function (x, y) { return y.g - x.g; })[0];
-        return { fn: 'columns', o: { h1: '클라우드 3사', noAxis: true, pillTop: true, big: true, fmt: function (v) { return amt(v); },
+        var rows = K.map(function (k, i) { var a = M[i][ago(c)], b = M[i][c]; return { k: k[0], n: k[1], c: k[2], a: a, b: b, g: (b / a - 1) * 100 }; }).sort(function (x, y) { return y.b - x.b; });
+        var LGC = {}; return Promise.all(K.map(function (k) { return img('./logo/seg/' + k[0] + '.png').then(function (i) { LGC[k[0]] = i; }, function () {}); })).then(function () { return { fn: 'columns', o: { h1: '클라우드 3사', noAxis: true, pillTop: true, big: true, fmt: function (v) { return amt(v); },
           stats: rows.map(function (r) { return [amt(r.b), r.n + ' · 1년 새 ' + (r.g >= 0 ? '+' : '') + r.g.toFixed(0) + '%', r.c]; }),
-          bars: rows.map(function (r) { return { v: r.a, v2: r.b, c: 'rgba(140,140,140,0.35)', c2: r.c, lab1: amt(r.a), lab2: amt(r.b), hi: true, tick: r.n,
+          bars: rows.map(function (r) { return { v: r.a, v2: r.b, c: 'rgba(140,140,140,0.35)', c2: r.c, lab1: amt(r.a), lab2: amt(r.b), hi: true, tick: r.n, logo: LGC[r.k],
             pill: (r.g >= 0 ? '+' : '') + r.g.toFixed(0) + '%', pillC: r.g >= 0 ? '#D6362C' : '#2B6CD9' }; }),
-          legend: [[ql(ago(c)), 'rgba(140,140,140,0.35)'], [ql(c), '#8A94A6']] }, src: ql(c) + ' 기준 (달력 분기)' };
+          legend: [[ql(ago(c)), 'rgba(140,140,140,0.35)'], [ql(c), '#8A94A6']] }, src: ql(c) + ' 기준 (달력 분기)' } });
       });
     } },
     { id: 'scsearch3', name: '검색 한국·미국·세계', icon: '🔎', build: function () {
@@ -1890,7 +1910,9 @@
         var NM = { KR: '한국', US: '미국', ww: '세계' };
         var K = [['Google', '구글', '#4285F4', '#fff'], ['Naver', '네이버', '#03C75A', '#111214'], ['bing', '빙', '#7B4FD0', '#fff'], ['Daum', '다음', '#E8A33A', '#111214']];
         var rows = ds.map(function (d) { var ps = K.map(function (k) { return SCL(d, k[0]); }), t = ps.reduce(function (a, b) { return a + b; }, 0); return { n: NM[d.region], parts: ps.concat([Math.max(0, 100 - t)]) }; });
-        return { fn: 'stackcols', o: { h1: '검색 점유율', cols: rows, keys: K.map(function (k) { return [k[1], k[2], k[3]]; }).concat([['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']]) }, src: SCSRC(ds[0]) };
+        return BL(K.map(function (k) { return k[0]; })).then(function (LG) {
+          return { fn: 'stackcols', o: { h1: '검색 점유율', cols: rows, keys: K.map(function (k) { return [k[1], k[2], k[3], LG[k[0]]]; }).concat([['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']]) }, src: SCSRC(ds[0]) };
+        });
       });
     } },
     { id: 'scai3', name: 'AI 챗봇 한국·미국·세계', icon: '🤖', build: function () {
@@ -1898,7 +1920,9 @@
         var NM = { KR: '한국', US: '미국', ww: '세계' };
         var K = [['ChatGPT', 'ChatGPT', '#10A37F', '#fff'], ['Google Gemini', '제미나이', '#4285F4', '#fff'], ['Perplexity', '퍼플렉시티', '#20808D', '#fff'], ['Claude', 'Claude', '#D97757', '#111214'], ['Microsoft Copilot', '코파일럿', '#7B4FD0', '#fff']];
         var rows = ds.map(function (d) { var ps = K.map(function (k) { return SCL(d, k[0]); }), t = ps.reduce(function (a, b) { return a + b; }, 0); return { n: NM[d.region], parts: ps.concat([Math.max(0, 100 - t)]) }; });
-        return { fn: 'stackcols', o: { h1: 'AI 챗봇 점유율', cols: rows, keys: K.map(function (k) { return [k[1], k[2], k[3]]; }).concat([['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']]) }, src: SCSRC(ds[0]) };
+        return BL(K.map(function (k) { return k[0]; })).then(function (LG) {
+          return { fn: 'stackcols', o: { h1: 'AI 챗봇 점유율', cols: rows, keys: K.map(function (k) { return [k[1], k[2], k[3], LG[k[0]]]; }).concat([['그 외', 'rgba(140,140,140,0.22)', '#8A8F98']]) }, src: SCSRC(ds[0]) };
+        });
       });
     } },
     { id: 'scyoy', name: '1년 새 점유율 변화', icon: '🔀', opts: [['ai', 'AI 챗봇'], ['search', '검색'], ['browser', '브라우저'], ['social', '소셜']], build: function (st) {
@@ -1913,10 +1937,10 @@
         }).filter(function (r) { return Math.max(r.a, r.b) >= 1; }).sort(function (x, y) { return y.b - x.b; }).slice(0, 6);
         var m0 = d.months[L0], m1 = d.months[L1], ym = function (m) { return "'" + m.slice(2, 4) + '년 ' + (+m.slice(5, 7)) + '월'; };
         var big = rows.slice().sort(function (x, y) { return Math.abs(y.b - y.a) - Math.abs(x.b - x.a); })[0];
-        return { fn: 'columns', o: { h1: big.n + ' ' + (big.b >= big.a ? '+' : '') + (big.b - big.a).toFixed(1) + '%p', noAxis: true, pillTop: true, fmt: function (v) { return v.toFixed(0) + '%'; },
+        return BL(rows.map(function (r) { return r.k; })).then(function (LG) { return { fn: 'columns', o: { h1: big.n + ' ' + (big.b >= big.a ? '+' : '') + (big.b - big.a).toFixed(1) + '%p', noAxis: true, pillTop: true, fmt: function (v) { return v.toFixed(0) + '%'; },
           bars: rows.map(function (r) { var ch = r.b - r.a; return { v: r.a, v2: r.b, c: 'rgba(140,140,140,0.35)', c2: C[r.k] || '#8A94A6', lab1: r.a.toFixed(1) + '%', lab2: r.b.toFixed(1) + '%', hi: true, tick: r.n,
-            pill: (ch >= 0 ? '+' : '') + ch.toFixed(1) + '%p', pillC: ch >= 0 ? '#D6362C' : '#2B6CD9' }; }),
-          legend: [[ym(m0), 'rgba(140,140,140,0.35)'], [ym(m1), '#8A94A6']] }, src: SCSRC(d) };
+            pill: (ch >= 0 ? '+' : '') + ch.toFixed(1) + '%p', pillC: ch >= 0 ? '#D6362C' : '#2B6CD9', logo: LG[r.k] }; }),
+          legend: [[ym(m0), 'rgba(140,140,140,0.35)'], [ym(m1), '#8A94A6']] }, src: SCSRC(d) }; });
       });
     } },
     /* ---- 새 카드 4종 (2026-12) ---- */

@@ -145,7 +145,8 @@
    "q": "Yahoo News Mail Sports",
    "dev": "Yahoo",
    "country": "us",
-   "name": "yahoo:"
+   "name": "yahoo:",
+   "none": true
   },
   "Baidu": {
    "slug": "baidu",
@@ -214,7 +215,8 @@
   "Xiaomi": {
    "slug": "xiaomi",
    "q": "Xiaomi Home",
-   "dev": "Xiaomi"
+   "dev": "Xiaomi",
+   "none": true
   }
  }
 }
