@@ -235,7 +235,7 @@
     profit: function () { return '돈 잘 버는 회사 / 한국에서 가장 많이 버는 곳은?'; },
     tiers: function (o) { return (MK(o) ? MK(o) + ' ' : '') + '대형주 vs 중소형주 / 올해 어디가 더 올랐나'; },
     sectors: function (o) { return (o === 'us' ? '미국' : '국내') + ' 업종별 올해 수익률 / 가장 많이 오른 업종은?'; },
-    fx: function (o) { return '원·달러 환율 ' + o + '년 / 지금 환율은 높은 편일까'; },
+    fx: function (o) { return '원·달러 환율 / 최근 ' + o + '년 추이'; },
     concentration: function () { return '한국 증시 시가총액 / 상위 몇 종목이 절반일까'; },
     range52: function (o) { return (o === 'us' ? '미국 ' : '') + '시가총액 TOP ' + K('range52', 'n', 15) + ' / 1년 중 최고가와 최저가 사이 어디쯤'; },
     revgrowth: function () { return '10년 매출 성장 / 가장 빨리 큰 회사는?'; },
