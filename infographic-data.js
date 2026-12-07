@@ -1059,7 +1059,11 @@
       return Promise.resolve({ fn: 'bars', o: { kicker: '시총 상위 18개 업종 · 올해 수익률', h1: '올해 1등 업종은 ' + rows[0].n + ', 꼴찌는 ' + rows[rows.length - 1].n, rows: rows }, tail: '종가 기준 · 시총 가중' });
     } },
     { id: 'fx', name: '원·달러 환율', icon: '$', opts: [['20', '20년'], ['5', '5년'], ['1', '1년']], build: function (yrs) {
-      return JJ('./data/fx_usdkrw.json').then(function (F) {
+      return Promise.all([JJ('./data/fx_usdkrw.json'), JJ('./data/fx_kr.json').catch(function () { return null; })]).then(function (r2) {
+        var F = { rates: {} }; Object.keys(r2[0].rates).forEach(function (k) { F.rates[k] = r2[0].rates[k]; });
+        // 최근 두 달은 한국 고시(하나은행 매매기준율 · 오늘 값까지)로 — 유럽중앙은행 값은 한국 시간으로 하루 늦다
+        var K2 = r2[1] && r2[1].rates ? Object.keys(r2[1].rates).sort() : [];
+        if (K2.length) { Object.keys(F.rates).forEach(function (k) { if (k >= K2[0]) delete F.rates[k]; }); K2.forEach(function (k) { F.rates[k] = r2[1].rates[k]; }); }
         var ks = Object.keys(F.rates).sort(), end = ks[ks.length - 1], y0 = (+end.slice(0, 4) - +yrs) + end.slice(4);
         ks = ks.filter(function (k) { return k >= y0; });
         var stepN = Math.max(1, Math.floor(ks.length / 700)), sel = ks.filter(function (k, i) { return i % stepN === 0 || i === ks.length - 1; });
@@ -1071,7 +1075,7 @@
         if (+yrs === 1) { ticks = []; for (var m = 1; m <= 12; m++) { var d = new Date(new Date(sel[0]).getFullYear(), new Date(sel[0]).getMonth() + m, 1), t2 = (d.getTime() - a) / (b - a); if (t2 > 0.03 && t2 < 0.97 && m % 2 === 0) ticks.push([t2, (d.getMonth() + 1) + '월']); } }
         var now = F.rates[end], first = pts[0][1];
         return { fn: 'line', o: { kicker: '원·달러 환율 ' + yrs + '년', h1: '지금 1달러 = ' + Math.round(now).toLocaleString() + '원', pts: pts, ticks: ticks, marks: [imax, imin], fmt: function (v) { return Math.round(v).toLocaleString(); },
-          note: yrs + '년 전보다 원화 가치 ' + (now > first ? Math.round((1 - first / now) * 100) + '% 떨어짐' : Math.round((first / now - 1) * 100) + '% 오름') + ' · 최고 ' + Math.round(pts[imax][1]).toLocaleString() + '원' }, asof: end, tail: '기준 · 유럽중앙은행 기준환율' };
+          note: yrs + '년 전보다 원화 가치 ' + (now > first ? Math.round((1 - first / now) * 100) + '% 떨어짐' : Math.round((first / now - 1) * 100) + '% 오름') + ' · 최고 ' + Math.round(pts[imax][1]).toLocaleString() + '원' }, asof: end, tail: '기준' };
       });
     } },
     /* ---------------- 4차: 쏠림 · 52주 범위 · 성장 · ROE · 대가 공통 · 업종 로테이션 · 비상장 · 연속 성장 ---------------- */

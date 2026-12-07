@@ -283,21 +283,19 @@
       return false;
     }
     function free(b) { return b[1] >= top - 30 && b[1] + b[3] <= bot - 2 && b[0] >= x0 - 4 && b[0] + b[2] <= R + 1 && !hitsLine(b) && !placed.some(function (q) { return b[0] < q[0] + q[2] + 8 && b[0] + b[2] + 8 > q[0] && b[1] < q[1] + q[3] + 6 && b[1] + b[3] + 6 > q[1]; }); }
-    // 끝값 — 점 위 또는 아래, 오른쪽 끝에 맞춘다 (주가 탭과 같은 크기)
-    var e = o.pts[o.pts.length - 1], ex = xp(e[0]), ey = yp(e[1]), et = o.fmt(e[1]);
-    X.font = font(900, 36); var ew = X.measureText(et).width; X.font = font(700, 22); var nw = X.measureText('지금').width;
-    var bw = Math.max(ew, nw), bh = 68, cand = [[R - bw, ey - 26 - bh], [R - bw, ey + 26], [ex - 24 - bw, ey - bh / 2]], eb = null;
-    for (var c = 0; c < cand.length && !eb; c++) { var bb = [cand[c][0], cand[c][1], bw, bh]; if (free(bb)) eb = bb; }
+    // 끝값 — '지금 1,311' 한 줄 · 최고·최저 표시와 같은 글자 크기 (2026-12) · 선과 겹치지 않는 자리를 위아래로 넓혀 가며 찾는다
+    var LF = 28, e = o.pts[o.pts.length - 1], ex = xp(e[0]), ey = yp(e[1]), et = '지금 ' + o.fmt(e[1]);
+    X.font = font(900, LF); var bw = X.measureText(et).width, bh = 32, eb = null;
+    for (var dy = 20; dy <= 260 && !eb; dy += 12) [[R - bw, ey - dy - bh], [R - bw, ey + dy], [ex - 20 - bw, ey - dy - bh / 2 + 16], [ex - 20 - bw, ey + dy - bh / 2 - 16]].forEach(function (cc) { if (!eb && free([cc[0], cc[1], bw, bh])) eb = [cc[0], cc[1], bw, bh]; });
     if (!eb) eb = [R - bw, ey - 26 - bh >= top - 30 ? ey - 26 - bh : ey + 26, bw, bh];
     placed.push(eb);
     X.fillStyle = o.c || T.down; X.beginPath(); X.arc(ex, ey, 10, 0, 7); X.fill();
-    X.textAlign = 'right'; X.fillStyle = T.soft; X.font = font(700, 22); X.fillText('지금', eb[0] + bw, eb[1] + 20);
-    X.fillStyle = T.ink; X.font = font(900, 36); X.fillText(et, eb[0] + bw, eb[1] + 60);
+    X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillStyle = T.ink; X.font = font(900, LF); X.fillText(et, eb[0] + bw, eb[1] + bh / 2); X.textBaseline = 'alphabetic';
     // 최고·최저 표시
     (o.marks || []).forEach(function (k) {
       if (k === o.pts.length - 1) return;
       var p = o.pts[k], x = xp(p[0]), y = yp(p[1]), hiPt = p[1] > (lo + hi) / 2, t = o.fmt(p[1]) + ' (' + p[2] + ')';
-      X.font = font(800, 26); var w = X.measureText(t).width, h = 30;
+      X.font = font(900, LF); var w = X.measureText(t).width, h = 32;
       var bx = Math.max(x0, Math.min(R - w, x - w / 2)), tries = hiPt ? [y - 16 - h, y + 16] : [y + 16, y - 16 - h], mb = null;
       [bx, Math.max(x0, x + 14), Math.min(R - w, x - 14 - w)].forEach(function (xx) { tries.forEach(function (yy) { if (!mb && free([xx, yy, w, h])) mb = [xx, yy, w, h]; }); });
       if (!mb) mb = [bx, tries[0], w, h];
