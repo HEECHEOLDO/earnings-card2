@@ -300,24 +300,81 @@
 
   /* 9) 세로 100% 기둥 — o.cols:[{n, parts:[%…]}], o.keys:[[이름, 칸 색, 글자 색]] · 나라별 점유율 비교 (StatCounter) */
   function stackcols(X, o) {
+    var M = o.mode || window.__SCMODE || 'legend';
+    if (M === 'rows') return stackrows(X, o);
     head(X, o);
-    var lx = L, ly = TOP + 14;                                                  // 범례 — 색 칸(+로고) · 넘치면 다음 줄
-    o.keys.forEach(function (k) {
-      X.font = font(700, 23); var lg = k[3] ? 40 : 0, w = 30 + lg + X.measureText(k[0]).width + 28;
-      if (lx + w - 28 > R) { lx = L; ly += 40; }
-      X.fillStyle = k[1]; rr(X, lx, ly - 18, 22, 22, 4); X.fill();
-      if (k[3]) logoAt(X, k[3], lx + 30 + 17, ly - 7, 17);
-      X.fillStyle = T.ink; X.textAlign = 'left'; X.fillText(k[0], lx + 30 + lg, ly); lx += w;
-    });
-    var top = ly + 46, bot = BOT - 70, n = o.cols.length, cw = (R - L) / n, bw = Math.min(190, cw * 0.62);
+    var ly = TOP + 14, top;
+    if (M === 'legend') {                                                    // 범례 — 색 칸(+로고) · 넘치면 다음 줄
+      var lx = L;
+      o.keys.forEach(function (k) {
+        X.font = font(700, 23); var lg = k[3] ? 40 : 0, w = 30 + lg + X.measureText(k[0]).width + 28;
+        if (lx + w - 28 > R) { lx = L; ly += 40; }
+        X.fillStyle = k[1]; rr(X, lx, ly - 18, 22, 22, 4); X.fill();
+        if (k[3]) logoAt(X, k[3], lx + 30 + 17, ly - 7, 17);
+        X.fillStyle = T.ink; X.textAlign = 'left'; X.fillText(k[0], lx + 30 + lg, ly); lx += w;
+      });
+      top = ly + 46;
+    } else if (M === 'chips') {                                              // 가벼운 범례 — 색 칸 없이 로고(없으면 색 점) + 이름
+      var cx0 = L;
+      o.keys.forEach(function (k) {
+        X.font = font(700, 23); var w = 34 + X.measureText(k[0]).width + 26;
+        if (cx0 + w - 26 > R) { cx0 = L; ly += 40; }
+        if (k[3]) logoAt(X, k[3], cx0 + 14, ly - 7, 14); else { X.fillStyle = k[1]; X.beginPath(); X.arc(cx0 + 14, ly - 7, 9, 0, 7); X.fill(); }
+        X.fillStyle = T.soft; X.textAlign = 'left'; X.fillText(k[0], cx0 + 34, ly); cx0 += w;
+      });
+      top = ly + 46;
+    } else top = TOP + 20;                                                    // inside · right: 범례 없음
+    var RM = M === 'right' ? 230 : 0, bot = BOT - 70, n = o.cols.length, cw = (R - RM - L) / n, bw = Math.min(190, cw * 0.62), last = [];
     o.cols.forEach(function (c, i) {
       var cx = L + cw * (i + 0.5), x = cx - bw / 2, y = bot;
       c.parts.forEach(function (v, j) {
         var h = (bot - top) * v / 100; if (h <= 0) return;
         y -= h; X.fillStyle = o.keys[j][1]; X.fillRect(x, y, bw, h);
-        if (h >= 34) { X.fillStyle = o.keys[j][2]; X.font = font(900, h >= 70 ? 30 : 22); X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillText(Math.round(v) + '%', cx, y + h / 2); X.textBaseline = 'alphabetic'; }
+        if (i === n - 1) last.push({ k: o.keys[j], y: y + h / 2, x: x + bw });
+        X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = o.keys[j][2];
+        if (M === 'inside' && o.keys[j][3] && h >= 76) { logoAt(X, o.keys[j][3], cx, y + h / 2 - 17, 17); X.font = font(900, h >= 110 ? 28 : 22); X.fillText(Math.round(v) + '%', cx, y + h / 2 + 20); }
+        else if (M === 'inside' && o.keys[j][3] && h >= 34) { logoAt(X, o.keys[j][3], cx - 26, y + h / 2, Math.min(14, h / 2 - 3)); X.font = font(900, 22); X.fillText(Math.round(v) + '%', cx + 16, y + h / 2); }
+        else if (h >= 34) { X.font = font(900, h >= 70 ? 30 : 22); X.fillText(Math.round(v) + '%', cx, y + h / 2); }
+        X.textBaseline = 'alphabetic';
       });
       X.fillStyle = T.ink; X.font = font(900, 30); X.textAlign = 'center'; X.fillText(c.n, cx, bot + 44);
+    });
+    if (M === 'right') {                                                     // 마지막 막대 오른쪽에 이름표 (선 그래프 끝 이름표처럼)
+      last.sort(function (a, b) { return a.y - b.y; });
+      var ys = last.map(function (e) { return e.y; });
+      for (var k = 1; k < ys.length; k++) if (ys[k] - ys[k - 1] < 40) ys[k] = ys[k - 1] + 40;
+      var ov = ys.length ? ys[ys.length - 1] - (bot - 10) : 0; if (ov > 0) ys = ys.map(function (v) { return v - ov; });
+      last.forEach(function (e, k2) {
+        var tx = R - RM + 46, ty = ys[k2];
+        X.strokeStyle = T.rule; X.lineWidth = 1.5; X.beginPath(); X.moveTo(e.x + 4, e.y); X.lineTo(tx - 4, ty); X.stroke();
+        if (e.k[3]) logoAt(X, e.k[3], tx + 15, ty, 15); else { X.fillStyle = e.k[1]; X.beginPath(); X.arc(tx + 15, ty, 9, 0, 7); X.fill(); }
+        X.fillStyle = T.ink; X.font = font(800, 22); X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillText(e.k[0], tx + 38, ty); X.textBaseline = 'alphabetic';
+      });
+    }
+    if (M === 'inside') {                                                    // 작은 칸은 로고가 안 들어가니 아래에 한 줄 범례
+      var fx = L, fy = bot + 86; X.font = font(700, 19);
+      o.keys.forEach(function (k) { var w = 22 + X.measureText(k[0]).width + 18; X.fillStyle = k[1]; rr(X, fx, fy - 14, 14, 14, 3); X.fill(); X.fillStyle = T.soft; X.textAlign = 'left'; X.fillText(k[0], fx + 20, fy); fx += w; });
+    }
+    foot(X, o.src);
+  }
+  /* 서비스별 줄 — 줄마다 로고·이름, 그 아래 지역별 가로 막대 3개 (한국·미국·세계) */
+  function stackrows(X, o) {
+    head(X, o);
+    var keys = o.keys.filter(function (k) { return k[0] !== '그 외'; }), n = keys.length, top = TOP + 10, rowH = (BOT - 20 - top) / n;
+    var bh = Math.min(26, (rowH - 52) / o.cols.length - 6), x0 = L + 90, x1 = R - 90, mx = 0;
+    o.cols.forEach(function (c) { c.parts.forEach(function (v, j) { if (o.keys[j][0] !== '그 외') mx = Math.max(mx, v); }); });
+    keys.forEach(function (k, r) {
+      var j = o.keys.indexOf(k), y = top + r * rowH;
+      if (k[3]) logoAt(X, k[3], L + 18, y + 18, 18); else { X.fillStyle = k[1]; X.beginPath(); X.arc(L + 18, y + 18, 10, 0, 7); X.fill(); }
+      X.fillStyle = T.ink; X.font = font(900, 27); X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillText(k[0], L + 48, y + 19);
+      o.cols.forEach(function (c, i) {
+        var by = y + 46 + i * (bh + 6), v = c.parts[j] || 0, w = Math.max(3, (x1 - x0) * v / mx);
+        X.fillStyle = T.soft; X.font = font(700, 19); X.textAlign = 'left'; X.fillText(c.n, L, by + bh / 2);
+        X.fillStyle = k[1]; X.globalAlpha = i === 0 ? 1 : 0.55; rr(X, x0, by, w, bh, 5); X.fill(); X.globalAlpha = 1;
+        X.fillStyle = T.ink; X.font = font(900, 21); X.fillText((v < 1 ? v.toFixed(1) : Math.round(v)) + '%', x0 + w + 10, by + bh / 2);
+      });
+      X.textBaseline = 'alphabetic';
+      if (r < n - 1) { X.strokeStyle = T.rule; X.lineWidth = 1; X.beginPath(); X.moveTo(L, y + rowH - 6); X.lineTo(R, y + rowH - 6); X.stroke(); }
     });
     foot(X, o.src);
   }
