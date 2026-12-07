@@ -300,7 +300,7 @@
 
   /* 9) 세로 100% 기둥 — o.cols:[{n, parts:[%…]}], o.keys:[[이름, 칸 색, 글자 색]] · 나라별 점유율 비교 (StatCounter) */
   function stackcols(X, o) {
-    var M = o.mode || window.__SCMODE || 'legend';
+    var M = o.mode || window.__SCMODE || 'chips', IN = M === 'inside' || M === 'chips';   // chips: 가벼운 범례 + 막대 안 로고
     if (M === 'rows') return stackrows(X, o);
     head(X, o);
     var ly = TOP + 14, top;
@@ -332,8 +332,8 @@
         y -= h; X.fillStyle = o.keys[j][1]; X.fillRect(x, y, bw, h);
         if (i === n - 1) last.push({ k: o.keys[j], y: y + h / 2, x: x + bw });
         X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = o.keys[j][2];
-        if (M === 'inside' && o.keys[j][3] && h >= 76) { logoAt(X, o.keys[j][3], cx, y + h / 2 - 17, 17); X.font = font(900, h >= 110 ? 28 : 22); X.fillText(Math.round(v) + '%', cx, y + h / 2 + 20); }
-        else if (M === 'inside' && o.keys[j][3] && h >= 34) { logoAt(X, o.keys[j][3], cx - 26, y + h / 2, Math.min(14, h / 2 - 3)); X.font = font(900, 22); X.fillText(Math.round(v) + '%', cx + 16, y + h / 2); }
+        if (IN && o.keys[j][3] && h >= 76) { logoAt(X, o.keys[j][3], cx, y + h / 2 - 17, 17); X.font = font(900, h >= 110 ? 28 : 22); X.fillText(Math.round(v) + '%', cx, y + h / 2 + 20); }
+        else if (IN && o.keys[j][3] && h >= 34) { logoAt(X, o.keys[j][3], cx - 26, y + h / 2, Math.min(14, h / 2 - 3)); X.font = font(900, 22); X.fillText(Math.round(v) + '%', cx + 16, y + h / 2); }
         else if (h >= 34) { X.font = font(900, h >= 70 ? 30 : 22); X.fillText(Math.round(v) + '%', cx, y + h / 2); }
         X.textBaseline = 'alphabetic';
       });
