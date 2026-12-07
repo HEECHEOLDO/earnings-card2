@@ -111,7 +111,7 @@
     return '$' + (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(2) : v.toFixed(3));
   }
   function tickTxt(v, kr, st) {
-    if (kr === 'coin') { var dc = st >= 1 ? 0 : st >= 0.1 ? 1 : st >= 0.01 ? 2 : st >= 0.001 ? 3 : 4; return '$' + (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(dc)); }
+    if (kr === 'coin') { var dc = 0; while (dc < 6 && Math.abs(Math.round(st * Math.pow(10, dc)) - st * Math.pow(10, dc)) > 1e-6) dc++; return '$' + (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(dc)); }
     if (kr === 'ix') return v.toLocaleString('en-US', { maximumFractionDigits: st >= 1 ? 0 : 2 });
     if (kr) return Math.round(v).toLocaleString('ko-KR');
     var dec = st >= 1 ? 0 : st >= 0.1 ? 1 : 2;
