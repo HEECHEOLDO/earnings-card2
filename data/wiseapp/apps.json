@@ -185,6 +185,36 @@
    "slug": "linkedin",
    "q": "LinkedIn",
    "dev": "LinkedIn"
+  },
+  "Chrome": {
+   "slug": "chrome",
+   "q": "Google Chrome",
+   "dev": "Google",
+   "name": "google chrome"
+  },
+  "Edge": {
+   "slug": "edge",
+   "q": "Microsoft Edge",
+   "dev": "Microsoft",
+   "name": "microsoft edge"
+  },
+  "Whale Browser": {
+   "slug": "whale",
+   "q": "네이버 웨일 Whale",
+   "dev": "NAVER"
+  },
+  "Samsung": {
+   "slug": "samsung",
+   "have": "logo/kr/005930.png"
+  },
+  "Apple": {
+   "slug": "apple",
+   "have": "logo/us/AAPL.png"
+  },
+  "Xiaomi": {
+   "slug": "xiaomi",
+   "q": "Xiaomi Home",
+   "dev": "Xiaomi"
   }
  }
 }
