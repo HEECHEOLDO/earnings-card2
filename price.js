@@ -111,7 +111,7 @@
     return '$' + (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(2) : v.toFixed(3));
   }
   function tickTxt(v, kr, st) {
-    if (kr === 'coin') { var dc = 0; while (dc < 6 && Math.abs(Math.round(st * Math.pow(10, dc)) - st * Math.pow(10, dc)) > 1e-6) dc++; return v >= 1000 ? Math.round(v).toLocaleString('ko-KR') : v.toFixed(dc); }
+    if (kr === 'coin') { var dc = 0; while (dc < 6 && Math.abs(Math.round(st * Math.pow(10, dc)) - st * Math.pow(10, dc)) > 1e-6) dc++; if (v >= 1e8 && st >= 1e6) return (v / 1e8).toFixed(st >= 1e7 ? 1 : 2).replace(/\.?0+$/, '') + '억'; if (v >= 1e5 && st >= 1e3) return Math.round(v / 1e4).toLocaleString('ko-KR') + '만'; return v >= 1000 ? Math.round(v).toLocaleString('ko-KR') : v.toFixed(dc); }   // 큰 값 눈금은 억·만으로 짧게
     if (kr === 'ix') return v.toLocaleString('en-US', { maximumFractionDigits: st >= 1 ? 0 : 2 });
     if (kr) return Math.round(v).toLocaleString('ko-KR');
     var dec = st >= 1 ? 0 : st >= 0.1 ? 1 : 2;
