@@ -13,6 +13,9 @@
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { /* 저장 안 됨 */ }
   root.setAttribute('data-mode', saved === 'light' ? 'light' : 'dark');   // 기본은 다크 — 화이트를 고른 사람만 화이트로 연다
+  // 공통 UI 규칙 (ui.css) — 각 탭 <style> 뒤에 붙도록 문서가 다 읽힌 뒤 머리말 끝에 넣는다
+  (function () { function add() { if (document.getElementById('ui-css')) return; var l = document.createElement('link'); l.id = 'ui-css'; l.rel = 'stylesheet'; l.href = 'ui.css?v=1208a'; document.head.appendChild(l); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add(); })();
 
   function isDark() { return root.getAttribute('data-mode') === 'dark'; }
 
