@@ -3,8 +3,7 @@ name: 코인 시세
 on:
   workflow_dispatch:
   schedule:
-    - cron: '17 0 * * *'      # KST 09:17
-    - cron: '17 12 * * *'     # KST 21:17
+    - cron: '17 */3 * * *'    # 3시간마다 (KST 00:17·03:17·…·09:17·…) — 예약이 가끔 건너뛰어져도 하루 안에 여러 번 채운다
 permissions:
   contents: write
 concurrency:
