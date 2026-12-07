@@ -2186,7 +2186,8 @@
         if (!r.auto) r.auto = { k: '', h: (EMOJI[id] ? EMOJI[id] + ' ' : '') + (TITLE[id] ? TITLE[id](list ? sel[id] : undefined, r) : r.o.h1) };   // 빨간 윗줄은 쓰지 않는다 · 앞에 이모지
         r.auto.src = r.o.src;
         // 직접 고친 제목·아래 글은 같은 카드·같은 선택지로 돌아와도 남는다
-        var ed = edits[key]; r.o.kicker = ''; r.o.h1 = ed ? ed.h : r.auto.h; r.o.src = ed ? ed.src : r.auto.src; last.key = key;
+        var ed = edits[key], sv = ed ? null : keptTitle(skey(id, list), r.auto.h);
+        r.o.kicker = ''; r.o.h1 = ed ? ed.h : sv || r.auto.h; r.o.src = ed ? ed.src : r.auto.src; last.key = key; last.skey = skey(id, list);
         fillInputs();
         draw(); $('c-hint').textContent = c.name + ' · 최신 자료로 방금 다시 계산했어요. 제목과 왼쪽 아래 글은 직접 고칠 수 있어요.';
       }).catch(function (e) {
@@ -2218,6 +2219,22 @@
       });
     }
     var edits = {};
+    /* 고친 제목 기억 (2026-12): 제목을 고치고 PNG 를 받으면 이 브라우저에 남겨, 다음에 열어도 그 제목으로.
+       기본 제목 안의 날짜·기간·숫자처럼 저절로 바뀌는 낱말은 고친 제목에서도 같이 바꾼다 (예: 3분기 → 4분기).
+       기본 제목의 모양이 통째로 바뀌어 맞출 수 없으면 기본 제목으로 돌아간다. */
+    var TK = 'igTitles1';
+    function skey(id, list) { return id + (list ? '|' + sel[id] : ''); }
+    function kept() { try { return JSON.parse(localStorage.getItem(TK) || '{}'); } catch (e) { return {}; } }
+    function keep(k, v) { try { var m = kept(); if (v) m[k] = v; else delete m[k]; localStorage.setItem(TK, JSON.stringify(m)); } catch (e) { /* 저장 안 되는 브라우저 */ } }
+    function keptTitle(k, auto) {
+      var v = kept()[k]; if (!v || !v.h) return null;
+      if (v.base === auto) return v.h;
+      var sp = function (t) { return t.split(/(\s+|\s\/\s)/).filter(function (x) { return x.trim() && x.trim() !== '/'; }); };
+      var a = sp(v.base), b = sp(auto); if (a.length !== b.length) { keep(k, null); return null; }
+      var out = v.h;
+      for (var i = 0; i < a.length; i++) if (a[i] !== b[i]) { if (out.indexOf(a[i]) < 0 && v.h.indexOf(a[i]) < 0) continue; out = out.split(a[i]).join(b[i]); }
+      return out;
+    }
     function split2(h) { var i = h.indexOf(' / '), k = 3; if (i < 0) { i = h.indexOf(', '); k = 2; } return i > 0 ? [h.slice(0, i), h.slice(i + k)] : [h, '']; }
     function fillInputs() { var t = split2(last.o.h1 || ''); $('c-title1').value = t[0]; $('c-title2').value = t[1]; $('c-src').value = last.o.src || ''; }
     function onEdit() {
@@ -2228,9 +2245,10 @@
     if ($('c-margin')) { window.__flowMargin = $('c-margin').checked = true;      // 이익률은 기본으로 보인다 (끄면 그 브라우저에서 기억)
       try { if (localStorage.getItem('flowMargin2') === '0') window.__flowMargin = $('c-margin').checked = false; } catch (e) {}
       $('c-margin').addEventListener('change', function () { window.__flowMargin = this.checked; try { localStorage.setItem('flowMargin2', this.checked ? '1' : '0'); } catch (e) {} draw(); }); }
-    $('c-reset').addEventListener('click', function () { if (!last) return; delete edits[last.key]; last.o.h1 = last.auto.h; last.o.src = last.auto.src; fillInputs(); draw(); });
+    $('c-reset').addEventListener('click', function () { if (!last) return; delete edits[last.key]; if (last.skey) keep(last.skey, null); last.o.h1 = last.auto.h; last.o.src = last.auto.src; fillInputs(); draw(); });
     $('c-dl').addEventListener('click', function () {
       if (!last) return;
+      if (last.skey) keep(last.skey, last.o.h1 !== last.auto.h ? { h: last.o.h1, base: last.auto.h } : null);   // 고친 제목으로 받았으면 기억 · 기본 제목이면 지운다
       window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi)$/.test(last.fn) ? 1 : 0;
       window.CARD_RATIO_FLEX = /^(bars|waffle|radial|compare|calendar|growth|line|lines|columns|multiples|hist|butterfly|heatgrid|underwater|scatter|slope|range)$/.test(last.fn);   // 축이 있는 그림(막대·선·열지도 등): 넓은 비율에서 글자는 그대로, 그림만 오른쪽 끝까지 넓힌다 · 원·네모 칸 그림은 펼치지 않는다 (CAP)
       var big = document.createElement('canvas'); big.width = 1080 * 3; big.height = 1350 * 3;
