@@ -303,9 +303,10 @@
       var k = mk[0]; if (k === o.pts.length - 1) return;
       var p = o.pts[k], x = xp(p[0]), y = yp(p[1]), hiPt = p[1] > (lo + hi) / 2, t = o.tags ? VF(p[1]) : o.fmt(p[1]) + ' (' + p[2] + ')', wd = o.tags ? mk[1] + ' ' : '';
       X.font = font(900, LF); var w = X.measureText(wd + t).width, h = 32;
-      var bx = Math.max(x0, Math.min(R - w, x - w / 2)), tries = hiPt ? [y - 16 - h, y + 16] : [y + 16, y - 16 - h], mb = null;
-      [bx, Math.max(x0, x + 14), Math.min(R - w, x - 14 - w)].forEach(function (xx) { tries.forEach(function (yy) { if (!mb && free([xx, yy, w, h])) mb = [xx, yy, w, h]; }); });
-      if (!mb) mb = [bx, tries[0], w, h];
+      var bx = Math.max(x0, Math.min(R - w, x - w / 2)), mb = null, xs = [bx, Math.max(x0, Math.min(R - w, x + 14)), Math.max(x0, Math.min(R - w, x - 14 - w))];
+      for (var d2 = 16; d2 <= 300 && !mb; d2 += 12) (hiPt ? [y - d2 - h, y + d2] : [y + d2, y - d2 - h]).forEach(function (yy) { xs.forEach(function (xx) { if (!mb && free([xx, yy, w, h])) mb = [xx, yy, w, h]; }); });   // 선·다른 글과 안 닿는 곳을 점에서 점점 멀리
+      if (!mb) mb = [bx, hiPt ? y - 16 - h : y + 16, w, h];
+      if (o.tags && Math.abs((mb[1] + h / 2) - y) > 40) { X.strokeStyle = T.soft; X.lineWidth = 1.5; X.beginPath(); X.moveTo(x, y); X.lineTo(Math.max(mb[0], Math.min(mb[0] + w, x)), mb[1] + (mb[1] > y ? 0 : h)); X.stroke(); }   // 멀리 놓이면 점과 잇는 가는 선
       placed.push(mb);
       if (o.tags) { X.strokeStyle = T.rule; X.setLineDash([5, 6]); X.lineWidth = 1.5; X.beginPath(); X.moveTo(x, y); X.lineTo(x, bot); X.stroke(); X.setLineDash([]); }
       X.fillStyle = o.tags ? (o.c || T.down) : T.ink; X.beginPath(); X.arc(x, y, 7, 0, 7); X.fill();
