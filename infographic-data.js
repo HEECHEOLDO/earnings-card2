@@ -633,10 +633,10 @@
     } },
     { id: 'radial', name: '한 바퀴 수익률', icon: '✺', build: function () {
       var st = D.st, rows = Object.keys(st).filter(function (c) { return st[c].c && st[c].y != null; }).sort(function (a, b) { return st[b].c - st[a].c; }).slice(0, K('radial', 'n', 20))
-        .map(function (c) { return { n: st[c].n, v: st[c].y, c: '#D6362C' }; });
+        .map(function (c) { return { code: c, n: st[c].n, v: st[c].y, c: '#D6362C' }; });
       var up = rows.filter(function (r) { return r.v > 0; }).length;
-      return Promise.resolve({ fn: 'radial', o: { kicker: '한 바퀴로 보는 올해', h1: '시총 TOP ' + rows.length + ', 올해 수익률', h2: '막대 길이 = 연초 대비 수익률 (파랑은 마이너스)', rows: rows, max: 120,
-        centerTop: 'TOP ' + rows.length + ' 중', centerBig: up + '곳 상승', src: md(D.asof) + ' 종가 (올해 수익률이 없는 금융주 등은 빠짐)' } });
+      return Promise.all(rows.map(function (r) { return logo(r); })).then(function () { return { fn: 'radial', o: { kicker: '한 바퀴로 보는 올해', h1: '시총 TOP ' + rows.length + ', 올해 수익률', h2: '막대 길이 = 연초 대비 수익률 (파랑은 마이너스)', rows: rows, max: 120,
+        centerTop: 'TOP ' + rows.length + ' 중', centerBig: up + '곳 상승', src: md(D.asof) + ' 종가 (올해 수익률이 없는 금융주 등은 빠짐)' } }; });
     } },
     { id: 'thennow', name: '30년 전과 지금', icon: '⇄', build: function () {
       var cols = D.rank.cols, first = Object.keys(cols).sort()[0];

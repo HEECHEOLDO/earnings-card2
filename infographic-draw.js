@@ -347,7 +347,7 @@ window.__vcFoot = function (X, src) {
   /* F) 원형 막대: TOP 20 올해 수익률 */
   function radial(X, o) {
     base.grainOnly(X); head(X, o.kicker, o.h1);
-    var cx = CW / 2, cy = 735, r0 = 110, r1 = 262, n = o.rows.length, mx = o.max;   // 막대 끝 + 이름표가 카드 안에 들도록
+    var cx = CW / 2, cy = 765, r0 = 105, r1 = 236, n = o.rows.length, mx = o.max;   // 막대 끝 + 이름표가 카드 안에 들도록
     var RW = X.__cardR || 0;             // 넓은 비율(7:5·16:9): 원은 왼쪽, 오른쪽에 수익률 순 목록
     if (RW) cx = L + 440;
     var step = Math.PI * 2 / (n + 1);    // 맨 위 한 칸은 비워 눈금 글자(+50% · +100%) 자리로
@@ -362,7 +362,8 @@ window.__vcFoot = function (X, src) {
       X.fillStyle = up ? r.c : T.down;
       X.beginPath(); X.arc(cx, cy, Math.max(ra, r0), a - w / 2, a + w / 2); X.arc(cx, cy, Math.min(ra, r0), a + w / 2, a - w / 2, true); X.closePath(); X.fill();
       // 바깥 이름표 (막대 끝 바깥, 글자는 바깥 방향으로)
-      var tr = Math.max(ra, r0) + 14;
+      var tr = Math.max(ra, r0) + 14, LR = r.logo ? 15 : 0;              // 막대 끝 바로 밖에 둥근 로고, 그 바깥에 이름·수익률
+      if (r.logo) { var lx2 = cx + Math.cos(a) * (tr + LR), ly2 = cy + Math.sin(a) * (tr + LR); X.save(); X.beginPath(); X.arc(lx2, ly2, LR, 0, 7); X.clip(); X.fillStyle = '#fff'; X.fillRect(lx2 - LR, ly2 - LR, LR * 2, LR * 2); X.drawImage(r.logo, lx2 - LR, ly2 - LR, LR * 2, LR * 2); X.restore(); tr += LR * 2 + 8; }
       X.save(); X.translate(cx + Math.cos(a) * tr, cy + Math.sin(a) * tr);
       var flip = Math.cos(a) < 0; X.rotate(flip ? a + Math.PI : a);
       X.textAlign = flip ? 'right' : 'left'; X.textBaseline = 'middle';
