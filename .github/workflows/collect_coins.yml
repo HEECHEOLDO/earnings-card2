@@ -1,0 +1,36 @@
+# 코인 시세 (원화 = CNBC 달러 시세 × 그날 원·달러 환율) → data/chart/idx/{BTC…}.json · 로고 logo/coin — 코인은 주말에도 거래되어 매일
+name: 코인 시세
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0 * * *'      # KST 09:17
+    - cron: '17 12 * * *'     # KST 21:17
+permissions:
+  contents: write
+concurrency:
+  group: coins
+  cancel-in-progress: false
+jobs:
+  coins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q pillow
+      - name: 받기
+        run: python3 -u collect_chart_idx.py --coins
+      - name: 커밋
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/chart/idx logo/coin || true
+          if git diff --staged --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "코인 시세 $(date -u +'%Y-%m-%d %H:%M')"
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            git rebase --abort || true; sleep $((RANDOM % 20 + 5))
+          done
+          exit 1

@@ -156,6 +156,9 @@ def main():
     d0 = int((today - timedelta(days=DAYS)).strftime("%Y%m%d"))
     w0 = int((today - timedelta(days=int(YEARS * 365.25))).strftime("%Y%m%d"))
     os.makedirs(OUT_DIR, exist_ok=True)
+    if "--coins" in sys.argv:                 # 코인만 (주말에도 도는 '코인 시세' 워크플로)
+        print("코인: %d / %d" % (coins(d0, w0), len(COINS)))
+        return
     ok = 0
     for code, (name, nv, cn) in INDICES.items():
         daily = wk = None
@@ -198,8 +201,7 @@ def main():
         print("  마지막 거래일 종가를 붙인 지수 %d / %d (닛케이·항셍·상하이는 견줄 ETF 가 없어 CNBC 일별만)" % (n, len(etf)))
     except Exception as e:                    # noqa: BLE001
         print("  마지막 거래일 종가 붙이기 실패 %s" % e)
-    print("끝: %d / %d" % (ok, len(INDICES)))
-    print("코인: %d / %d" % (coins(d0, w0), len(COINS)))
+    print("끝: %d / %d" % (ok, len(INDICES)))   # 코인은 따로 (collect_coins.yml · --coins)
 
 
 if __name__ == "__main__":
