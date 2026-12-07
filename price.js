@@ -22,7 +22,7 @@
   var INDICES = [['KOSPI', '코스피', 'KR'], ['KOSDAQ', '코스닥', 'KR'], ['KOSPI200', '코스피 200', 'KR'], ['SPX', 'S&P 500', 'US'],
     ['IXIC', '나스닥 종합', 'US'], ['NDX', '나스닥 100', 'US'], ['DJI', '다우존스', 'US'], ['SOX', '필라델피아 반도체', 'US'],
     ['RUT', '러셀 2000', 'US'], ['N225', '닛케이 225', 'JP'], ['HSI', '항셍', 'HK'], ['SSEC', '상하이 종합', 'CN']];
-  // 주요 코인 — 시세 파일은 지수와 같은 곳(data/chart/idx/{코드}.json, 달러 · CNBC), 로고는 logo/coin/{코드}.png
+  // 주요 코인 — 시세 파일은 지수와 같은 곳(data/chart/idx/{코드}.json, 원화 = CNBC 달러 시세 × 그날 원·달러 환율), 로고는 logo/coin/{코드}.png
   var COINS = [['BTC', '비트코인'], ['ETH', '이더리움'], ['XRP', '리플'], ['SOL', '솔라나'], ['BNB', 'BNB'], ['DOGE', '도지코인'], ['ADA', '에이다']];
   var LOGO = {};
 
@@ -105,13 +105,13 @@
   /* ------------------------------------------------------------ 글자 */
   // kr: true(원) · false(달러) · 'ix'(지수 — 단위 없이 포인트)
   function money(v, kr) {
-    if (kr === 'coin') return '$' + (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(2) : v >= 0.01 ? v.toFixed(4) : v.toFixed(6));   // 코인: 1달러 아래도 읽히게
+    if (kr === 'coin') return (v >= 100 ? Math.round(v).toLocaleString('ko-KR') : v >= 1 ? v.toFixed(1) : v.toFixed(3)) + '원';   // 코인: 원화 (100원 아래 코인도 읽히게)
     if (kr === 'ix') return v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });   // 지수는 소수점 한 자리
     if (kr) return Math.round(v).toLocaleString('ko-KR') + '원';
     return '$' + (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v >= 1 ? v.toFixed(2) : v.toFixed(3));
   }
   function tickTxt(v, kr, st) {
-    if (kr === 'coin') { var dc = 0; while (dc < 6 && Math.abs(Math.round(st * Math.pow(10, dc)) - st * Math.pow(10, dc)) > 1e-6) dc++; return '$' + (v >= 1000 ? Math.round(v).toLocaleString('en-US') : v.toFixed(dc)); }
+    if (kr === 'coin') { var dc = 0; while (dc < 6 && Math.abs(Math.round(st * Math.pow(10, dc)) - st * Math.pow(10, dc)) > 1e-6) dc++; return v >= 1000 ? Math.round(v).toLocaleString('ko-KR') : v.toFixed(dc); }
     if (kr === 'ix') return v.toLocaleString('en-US', { maximumFractionDigits: st >= 1 ? 0 : 2 });
     if (kr) return Math.round(v).toLocaleString('ko-KR');
     var dec = st >= 1 ? 0 : st >= 0.1 ? 1 : 2;
@@ -757,7 +757,7 @@
     var p2 = new Promise(function (res) { logoImg(it, function (im) { state.logo = im; res(); }); });
     Promise.all([p1, p2]).then(function () {
       if (!state.colorUser) { state.color = (it.ix && !it.coin ? null : logoColor(state.logo)) || '#2B59C3'; $('c-color').value = state.color; }   // 국기 색은 선 색으로 안 쓴다
-      $('qmsg').textContent = it.name + ' · ' + (it.coin ? it.code + ' · 코인 (달러)' : it.ix ? '시장 지수' : it.kr ? it.code + ' · 국내' : it.code + ' · 해외');
+      $('qmsg').textContent = it.name + ' · ' + (it.coin ? it.code + ' · 코인 (원화 · 달러 시세 × 그날 환율)' : it.ix ? '시장 지수' : it.kr ? it.code + ' · 국내' : it.code + ' · 해외');
       render();
     });
   }

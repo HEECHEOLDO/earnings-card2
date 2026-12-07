@@ -37,7 +37,7 @@ INDICES = {
     "HSI":      ("항셍", None, ".HSI"),
     "SSEC":     ("상하이 종합", None, ".SSEC"),
 }
-# 주요 코인 (달러 · CNBC 일별 2년 + 주별 10년) — 코드·이름은 price.js 의 COINS 와 맞춘다 · 로고는 코인게코 그림을 원형으로
+# 주요 코인 (원화 · CNBC 달러 시세 × 그날 원·달러 환율 — 일별 2년 + 주별 10년) — 코드·이름은 price.js 의 COINS 와 맞춘다 · 로고는 코인게코 그림을 원형으로
 COINS = {
     "BTC":  ("비트코인", "BTC.CM=", "bitcoin"),
     "ETH":  ("이더리움", "ETH.CM=", "ethereum"),
@@ -85,8 +85,34 @@ def coin_logo(code, gid):
         print("  ! 코인 로고", code, e)
 
 
+def fx_rows():
+    """원·달러 환율 (CNBC KRW=) — 일별 2년 + 주별 10년을 합친 [(YYYYMMDD, 원)]"""
+    d = cnbc_bars("KRW=", "1Y") or []
+    w = cnbc_bars("KRW=", "5Y") or []
+    m = {a: b for a, b in w}
+    m.update({a: b for a, b in d})
+    return sorted(m.items())
+
+
+def to_krw(rows, fx):
+    """그날(없으면 그 앞 가장 가까운 날) 환율을 곱한다 — 주말·휴일엔 금요일 환율. 앞에 환율이 없는 날은 뺀다"""
+    import bisect
+    ks = [a for a, _ in fx]
+    out = []
+    for a, b in rows:
+        i = bisect.bisect_right(ks, a) - 1
+        if i < 0 or a - ks[i] > 15:                  # 15일 넘게 떨어진 환율은 쓰지 않는다
+            continue
+        out.append((a, b * fx[i][1]))
+    return out
+
+
 def coins(d0, w0):
     ok = 0
+    fx = fx_rows()
+    if len(fx) < 300:
+        print("  ! 원·달러 환율을 못 받아 코인은 있던 파일 그대로")
+        return 0
     for code, (name, cn, gid) in COINS.items():
         daily = cnbc_bars(cn, "1Y")
         time.sleep(0.4)
@@ -94,8 +120,8 @@ def coins(d0, w0):
             print("  %-5s %s  실패 — 있던 파일 그대로" % (code, name))
             continue
         wk = weekly(sorted(set(x for x in (cnbc_bars(cn, "5Y") or []) if x[0] < daily[0][0]) | set(daily)))
-        j = {"u": "USD", "src": "cnbc", "d": [[a, sig(b)] for a, b in daily if a >= d0], "w": [[a, sig(b)] for a, b in wk if a >= w0]}
-        j = keep_tail(os.path.join(OUT_DIR, code + ".json"), j)
+        daily, wk = to_krw(daily, fx), to_krw(wk, fx)
+        j = {"u": "KRWC", "src": "cnbc", "d": [[a, sig(b)] for a, b in daily if a >= d0], "w": [[a, sig(b)] for a, b in wk if a >= w0]}
         with open(os.path.join(OUT_DIR, code + ".json"), "w", encoding="utf-8") as f:
             json.dump(j, f, separators=(",", ":"))
         coin_logo(code, gid)
