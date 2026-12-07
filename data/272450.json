@@ -5,7 +5,7 @@
  "code": "272450",
  "market": "코스피",
  "sector": "",
- "updated": "2026-11-16",
+ "updated": "2026-12-07",
  "annual": [
   {
    "p": 2017,
@@ -197,5 +197,6 @@
    "ni": 312.5
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

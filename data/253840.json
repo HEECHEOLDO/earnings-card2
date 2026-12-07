@@ -5,7 +5,7 @@
  "code": "253840",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-15",
+ "updated": "2026-12-07",
  "annual": [
   {
    "p": 2019,
@@ -171,5 +171,6 @@
    "ni": -42.4
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }
