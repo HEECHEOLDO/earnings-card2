@@ -62,8 +62,11 @@ def coin_logo(code, gid):
     try:
         import io
         from PIL import Image, ImageDraw
-        j = json.loads(get("https://api.coingecko.com/api/v3/coins/%s?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false" % gid, tries=2, accept="application/json") or "{}")
-        url = (j.get("image") or {}).get("large")
+        url = {"dogecoin": "https://coin-images.coingecko.com/coins/images/5/large/dogecoin.png",
+               "cardano": "https://coin-images.coingecko.com/coins/images/975/large/cardano.png"}.get(gid)   # 코인게코 API 가 막히는 날(호출 한도) 대비 그림 주소를 바로
+        if not url:
+            j = json.loads(get("https://api.coingecko.com/api/v3/coins/%s?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false" % gid, tries=2, accept="application/json") or "{}")
+            url = (j.get("image") or {}).get("large")
         if not url:
             return
         import urllib.request
@@ -96,6 +99,7 @@ def coins(d0, w0):
         with open(os.path.join(OUT_DIR, code + ".json"), "w", encoding="utf-8") as f:
             json.dump(j, f, separators=(",", ":"))
         coin_logo(code, gid)
+        time.sleep(2)                         # 코인게코 호출 한도
         ok += 1
         print("  %-5s %-6s 일별 %d · 주별 %d · 마지막 %s %s" % (code, name, len(j["d"]), len(j["w"]), j["d"][-1][0], j["d"][-1][1]))
     return ok
