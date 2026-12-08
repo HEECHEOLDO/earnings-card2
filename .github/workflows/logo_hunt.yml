@@ -1,0 +1,34 @@
+# 로고 후보 찾기 — 홈페이지를 브라우저로 열어 로고를 찍어 logo-cand 가지에 올린다 (손으로만 돈다)
+name: 로고 후보 찾기
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 준비
+        run: |
+          pip install -q playwright pillow
+          python3 -m playwright install --with-deps chromium
+      - name: 찾기
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 tools/logo_hunt.py || echo "::warning::일부 실패 — 로그 확인"
+      - name: logo-cand 가지에 올리기
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv logo_cand /tmp/logo_cand
+          git checkout --orphan logo-cand
+          git rm -rfq . >/dev/null
+          mv /tmp/logo_cand ./logo_cand
+          git add logo_cand
+          git commit -qm "로고 후보 $(date -u +'%Y-%m-%d %H:%M')"
+          git push -fq origin logo-cand
