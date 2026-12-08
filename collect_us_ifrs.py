@@ -116,9 +116,11 @@ def run(t, cik):
     elif ann[-1]["p"] < date.today().year - 2:                    # 몇 년째 새 값이 없다 = 다른 태그로 바꿔 공시 — 낡은 숫자를 싣지 않는다
         why = "마지막 %d년 (낡음)" % ann[-1]["p"]
     else:
-        rv = sorted(a["rev"] for a in ann)
-        if min(rv) < rv[len(rv) // 2] * 0.1:                     # 한 해만 매출이 10분의 1 아래 = 단위·태그가 다른 값 (니오 24)
-            why = "매출이 튐 %.0f / 가운데 %.0f" % (min(rv), rv[len(rv) // 2])
+        rv = [a["rev"] for a in ann]
+        for i in range(1, len(rv)):                              # 앞에서 커진 매출이 갑자기 10분의 1 아래 = 단위·태그가 다른 값 (니오 24) · 초기 성장(핀둬둬)은 괜찮다
+            if rv[i] < max(rv[:i]) * 0.1:
+                why = "매출이 튐 %d년 %.0f / 앞선 최대 %.0f" % (ann[i]["p"], rv[i], max(rv[:i]))
+                break
     if why:
         print("  %-5s 싣지 않음 — %s" % (t, why))
         path = os.path.join(OUT, t + ".json")
