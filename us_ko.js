@@ -6,7 +6,7 @@ window.US_KO = {
   LLY:'일라이릴리', JPM:'JP모건', V:'비자', MA:'마스터카드', XOM:'엑슨모빌',
   UNH:'유나이티드헬스', JNJ:'존슨앤존슨', PG:'P&G', HD:'홈디포', COST:'코스트코',
   WMT:'월마트', KO:'코카콜라', PEP:'펩시코', MCD:'맥도날드', NKE:'나이키',
-  SBUX:'스타벅스', DIS:'디즈니', NFLX:'넷플릭스', AMD:'AMD', INTC:'인텔',
+  SBUX:'스타벅스', DIS:'디즈니', NFLX:'넷플릭스', NYT:'뉴욕타임스', AMD:'AMD', INTC:'인텔',
   QCOM:'퀄컴', TXN:'텍사스인스트루먼트', MU:'마이크론', ADBE:'어도비', CRM:'세일즈포스',
   ORCL:'오라클', CSCO:'시스코', IBM:'IBM', NOW:'서비스나우', AMAT:'어플라이드머티',
   LRCX:'램리서치', KLAC:'KLA', ASML:'ASML', ARM:'ARM', PLTR:'팔란티어',
