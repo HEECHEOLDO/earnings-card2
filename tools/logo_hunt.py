@@ -165,6 +165,18 @@ def main():
                     urls.append(h)
             print("==", kind, code, name, urls)
             got = []
+            if urls and urls[0].startswith("itunes:"):        # 앱스토어 공식 아이콘
+                try:
+                    r = ctx.request.get("https://itunes.apple.com/lookup?id=%s&country=kr" % urls[0][7:], timeout=20000)
+                    res = (r.json().get("results") or [{}])[0]
+                    art = res.get("artworkUrl512") or res.get("artworkUrl100")
+                    if art:
+                        b = ctx.request.get(art, timeout=20000).body()
+                        open(os.path.join(d, "o0.png"), "wb").write(b)
+                        got.append({"file": "o0.png", "from": art, "tag": "orig", "s": res.get("trackName", "")})
+                except Exception as e:                    # noqa: BLE001
+                    print("  앱스토어 실패", e)
+                urls = urls[1:]
             page = ctx.new_page()
             for u in urls[:3]:
                 if len([g for g in got if g["tag"] not in ("head",)]) >= 1:
