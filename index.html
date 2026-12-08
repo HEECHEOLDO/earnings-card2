@@ -3008,6 +3008,10 @@
       if (!c.market) { c.market = hit.market || ''; c.sector = hit.sector || ''; }
       state.company = c;
       applyLogoColor();
+      // 분기 실적이 없는 회사(해외 공시 20-F: TSMC·소니 등 — 연간만): 분기 단추를 끄고 연간으로
+      var noQ = !(c.quarterly && c.quarterly.length), qb = document.querySelector('.tab[data-period="quarterly"]');
+      if (qb) { qb.disabled = noQ; qb.title = noQ ? '이 회사는 분기 실적을 숫자 자료로 공시하지 않아요 (연간만)' : ''; qb.style.opacity = noQ ? '0.4' : ''; }
+      if (noQ && state.period === 'quarterly') { setPeriod('annual'); return; }
       refresh();
     });
   }
