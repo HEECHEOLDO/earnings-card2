@@ -383,13 +383,13 @@
     head(X, o);
     var rows = o.rows, n = rows.length, top = TOP + (o.colHead ? 40 : 0), rowH = Math.min(140, (BOT - 30 - top) / n);
     // 글자·로고를 줄 높이에 맞춰 키운다 (15줄에서도 이름·숫자 28px 이상 · 2026-12)
-    var nf0 = Math.max(28, Math.min(36, Math.round(rowH * 0.5))), vf = nf0, rf = nf0 - 2, lr = Math.max(19, Math.min(32, Math.round(rowH * 0.4))), LX = L + 40 + lr, NX = LX + lr + 14;
+    var nf0 = n <= 5 ? 34 : n <= 10 ? 31 : 26, vf = n <= 5 ? 32 : n <= 10 ? 30 : 25, rf = nf0 - 3, lr = Math.max(19, Math.min(n <= 5 ? 32 : 27, Math.round(rowH * 0.36))), LX = L + 40 + lr, NX = LX + lr + 14;   // 예전과 크게 키운 것의 중간 (2026-12-08)
     X.font = font(800, nf0); var nmW = Math.max.apply(null, rows.map(function (r) { return X.measureText(r.n).width; }));
     var x0 = Math.min(L + 380, NX + nmW + 22), xr = R - (o.pillCol ? 96 : 0), max = Math.max.apply(null, rows.map(function (r) { return r.v; }));
     X.font = font(900, vf); var labW = Math.max.apply(null, rows.map(function (r) { return X.measureText(r.lab).width; })) + 14, bw = xr - x0 - labW;
     if (o.colHead) { X.fillStyle = T.soft; X.font = font(700, 22); X.textAlign = 'left'; X.fillText(o.colHead[0], x0, TOP + 14); if (o.pillCol) { X.textAlign = 'center'; X.fillText(o.colHead[1], R - 42, TOP + 14); } }
     rows.forEach(function (r, i) {
-      var y = top + i * rowH, cy = y + rowH / 2, bh = Math.min(44, Math.round(rowH * 0.5)), w = Math.max(5, bw * r.v / max);
+      var y = top + i * rowH, cy = y + rowH / 2, bh = Math.min(37, Math.round(rowH * 0.45)), w = Math.max(5, bw * r.v / max);
       X.textBaseline = 'middle';
       X.fillStyle = i < 3 ? T.ink : T.soft; X.font = font(800, rf); X.textAlign = 'right'; X.fillText(i + 1, L + 30, cy);
       if (r.logo) logoAt(X, r.logo, LX, cy, lr); else { X.fillStyle = T.rule; X.beginPath(); X.arc(LX, cy, lr, 0, 7); X.fill(); }
