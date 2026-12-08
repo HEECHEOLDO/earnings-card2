@@ -1,0 +1,218 @@
+{
+ "name": "NYT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "THE NEW YORK TIMES COMPANY",
+ "code": "NYT",
+ "cik": "0000071691",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1555.3,
+   "op": 112.7,
+   "ni": 29.1,
+   "assets": 2185.4,
+   "liab": null,
+   "equity": 844.2,
+   "dps": 0.16,
+   "payout": 89.1,
+   "yield": null,
+   "dps_adj": 0.16
+  },
+  {
+   "p": 2017,
+   "rev": 1675.6,
+   "op": 176.6,
+   "ni": 4.3,
+   "assets": 2099.8,
+   "liab": null,
+   "equity": 897.4,
+   "dps": 0.16,
+   "payout": 605.3,
+   "yield": null,
+   "dps_adj": 0.16
+  },
+  {
+   "p": 2018,
+   "rev": 1748.6,
+   "op": 190.2,
+   "ni": 125.7,
+   "assets": 2197.1,
+   "liab": null,
+   "equity": 1042.6,
+   "dps": 0.16,
+   "payout": 21.0,
+   "yield": null,
+   "dps_adj": 0.16
+  },
+  {
+   "p": 2019,
+   "rev": 1812.2,
+   "op": 175.6,
+   "ni": 140.0,
+   "assets": 2089.1,
+   "liab": null,
+   "equity": 1173.9,
+   "dps": 0.2,
+   "payout": 22.6,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2020,
+   "rev": 1783.6,
+   "op": 176.3,
+   "ni": 100.1,
+   "assets": 2307.7,
+   "liab": null,
+   "equity": 1328.1,
+   "dps": 0.24,
+   "payout": 38.4,
+   "yield": null,
+   "dps_adj": 0.24
+  },
+  {
+   "p": 2021,
+   "rev": 2074.9,
+   "op": 268.0,
+   "ni": 220.0,
+   "assets": 2564.1,
+   "liab": null,
+   "equity": 1540.7,
+   "dps": 0.28,
+   "payout": 20.6,
+   "yield": null,
+   "dps_adj": 0.28
+  },
+  {
+   "p": 2022,
+   "rev": 2308.3,
+   "op": 202.0,
+   "ni": 173.9,
+   "assets": 2533.8,
+   "liab": null,
+   "equity": 1600.0,
+   "dps": 0.36,
+   "payout": 32.7,
+   "yield": null,
+   "dps_adj": 0.36
+  },
+  {
+   "p": 2023,
+   "rev": 2426.2,
+   "op": 276.3,
+   "ni": 232.4,
+   "assets": 2714.6,
+   "liab": null,
+   "equity": 1763.2,
+   "dps": 0.44,
+   "payout": 29.9,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2024,
+   "rev": 2585.9,
+   "op": 351.1,
+   "ni": 293.8,
+   "assets": 2841.5,
+   "liab": null,
+   "equity": 1927.2,
+   "dps": 0.52,
+   "payout": 28.2,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2025,
+   "rev": 2824.9,
+   "op": 431.6,
+   "ni": 344.0,
+   "assets": 2997.1,
+   "liab": null,
+   "equity": 2041.4,
+   "dps": 0.72,
+   "payout": 32.1,
+   "yield": null,
+   "dps_adj": 0.72
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 625.1,
+   "op": 79.4,
+   "ni": 65.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 640.2,
+   "op": 76.7,
+   "ni": 64.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 726.6,
+   "op": 146.6,
+   "ni": 123.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 635.9,
+   "op": 58.6,
+   "ni": 49.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 685.9,
+   "op": 106.6,
+   "ni": 82.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 700.8,
+   "op": 104.8,
+   "ni": 81.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 802.3,
+   "op": 161.6,
+   "ni": 129.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 712.2,
+   "op": 90.6,
+   "ni": 87.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 762.5,
+   "op": 118.0,
+   "ni": 93.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 768.5,
+   "op": 121.9,
+   "ni": 97.4
+  }
+ ]
+}
