@@ -6,9 +6,11 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, os.getcwd())
 import collect as C  # noqa: E402
 C.API_KEY = C.get_key()
-C.load_corp_map()
-path = next((p for p in ("corpCode.xml", ".cache/CORPCODE.xml", "CORPCODE.xml") if os.path.exists(p)), None)
-if not path:
+names0 = [n for n in (os.environ.get('CODES') or '').split(',') if n and not n.startswith('@')]
+if names0:
+    C.load_corp_map()
+path = None if not names0 else next((p for p in ("corpCode.xml", ".cache/CORPCODE.xml", "CORPCODE.xml") if os.path.exists(p)), None)
+if names0 and not path:
     for root, _, fs in os.walk("."):
         for f in fs:
             if f.lower().startswith("corpcode") and f.endswith(".xml"):
