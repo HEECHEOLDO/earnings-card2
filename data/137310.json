@@ -5,7 +5,7 @@
  "code": "137310",
  "market": "코스피",
  "sector": "",
- "updated": "2026-11-16",
+ "updated": "2026-12-08",
  "annual": [
   {
    "p": 2021,
@@ -145,5 +145,6 @@
    "ni": -1112.9
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

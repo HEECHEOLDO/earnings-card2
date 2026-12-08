@@ -5,7 +5,7 @@
  "code": "154040",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-15",
+ "updated": "2026-12-08",
  "annual": [
   {
    "p": 2016,
@@ -142,9 +142,9 @@
   {
    "y": 2024,
    "q": 2,
-   "rev": null,
-   "op": null,
-   "ni": null
+   "rev": 106.5,
+   "op": 20.2,
+   "ni": 13.7
   },
   {
    "y": 2024,
@@ -210,5 +210,6 @@
    "ni": 49.7
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

@@ -3,9 +3,9 @@
  "split_adjusted": false,
  "legal_name": "에코볼트",
  "code": "097780",
- "market": "코스닥",
+ "market": "기타",
  "sector": "",
- "updated": "2026-11-16",
+ "updated": "2026-12-08",
  "annual": [
   {
    "p": 2016,
@@ -163,23 +163,26 @@
   {
    "y": 2025,
    "q": 1,
-   "rev": 567.9,
-   "op": -37.1,
-   "ni": -4.3
+   "rev": 528.3,
+   "op": -26.6,
+   "ni": -4.3,
+   "restated": true
   },
   {
    "y": 2025,
    "q": 2,
-   "rev": 589.4,
-   "op": -36.2,
-   "ni": -160.3
+   "rev": 562.7,
+   "op": -17.4,
+   "ni": -160.3,
+   "restated": true
   },
   {
    "y": 2025,
    "q": 3,
-   "rev": 542.4,
-   "op": 19.2,
-   "ni": 26.1
+   "rev": 504.3,
+   "op": 21.7,
+   "ni": 26.1,
+   "restated": true
   },
   {
    "y": 2025,
@@ -210,5 +213,6 @@
    "ni": -33.9
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }
