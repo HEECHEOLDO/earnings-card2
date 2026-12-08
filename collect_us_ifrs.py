@@ -24,7 +24,7 @@ TARGETS = {
     "NIO": "니오", "LI": "리오토", "XPEV": "샤오펑", "TCOM": "트립닷컴", "SE": "씨(쇼피)", "GRAB": "그랩", "NU": "누뱅크",
     "AZN": "아스트라제네카", "GSK": "GSK", "NVS": "노바티스", "SNY": "사노피", "UL": "유니레버", "DEO": "디아지오",
     "SHEL": "셸", "BP": "BP", "TTE": "토탈에너지스", "RACE": "페라리", "STLA": "스텔란티스", "UBS": "UBS", "HSBC": "HSBC",
-    "NTES": "넷이즈", "TME": "텐센트뮤직", "BILI": "빌리빌리", "ONON": "온러닝", "BIRK": "버켄스탁", "NBIS": "네비우스",
+    "NTES": "넷이즈", "TME": "텐센트뮤직", "BILI": "빌리빌리", "ONON": "온러닝", "BIRK": "버켄스탁",
     "PHG": "필립스",
 }
 REV = [("ifrs-full", "Revenue"), ("ifrs-full", "RevenueFromContractsWithCustomers"), ("us-gaap", "Revenues"),
@@ -110,8 +110,20 @@ def run(t, cik):
         seen.add(r["p"])
         ann.append(r)
     ann = ann[-10:]
+    why = None
     if len(ann) < 2:
-        print("  %-5s 연간 %d — 싣지 않음" % (t, len(ann)))
+        why = "연간 %d" % len(ann)
+    elif ann[-1]["p"] < date.today().year - 2:                    # 몇 년째 새 값이 없다 = 다른 태그로 바꿔 공시 — 낡은 숫자를 싣지 않는다
+        why = "마지막 %d년 (낡음)" % ann[-1]["p"]
+    else:
+        rv = sorted(a["rev"] for a in ann)
+        if min(rv) < rv[len(rv) // 2] * 0.1:                     # 한 해만 매출이 10분의 1 아래 = 단위·태그가 다른 값 (니오 24)
+            why = "매출이 튐 %.0f / 가운데 %.0f" % (min(rv), rv[len(rv) // 2])
+    if why:
+        print("  %-5s 싣지 않음 — %s" % (t, why))
+        path = os.path.join(OUT, t + ".json")
+        if os.path.exists(path) and json.load(open(path, encoding="utf-8")).get("ifrs"):
+            os.remove(path)                                        # 예전에 이 수집기가 쓴 파일은 지운다
         return False
     fye = date.fromisoformat(ann[-1]["end"]).month
     for a in ann:
