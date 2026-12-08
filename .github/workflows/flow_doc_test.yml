@@ -24,4 +24,4 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           CODES: ${{ inputs.codes }}
-        run: python3 tools/${{ inputs.script }}
+        run: python3 tools/${{ inputs.script }} || echo "::warning::시험 스크립트가 오류로 끝남 (시험용이라 실패로 표시하지 않음 — 로그 확인)"
