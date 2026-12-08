@@ -1,0 +1,218 @@
+{
+ "name": "AMC",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "AMC ENTERTAINMENT HOLDINGS, INC.",
+ "code": "AMC",
+ "cik": "0001411579",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3235.9,
+   "op": 213.6,
+   "ni": 111.7,
+   "assets": 8641.8,
+   "liab": 6631.1,
+   "equity": 2009.6,
+   "dps": 0.8,
+   "payout": 71.3,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2017,
+   "rev": 5079.2,
+   "op": 102.0,
+   "ni": -487.2,
+   "assets": 9805.9,
+   "liab": 7692.7,
+   "equity": 2112.4,
+   "dps": 0.8,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2018,
+   "rev": 5460.8,
+   "op": 265.0,
+   "ni": 110.1,
+   "assets": 9495.8,
+   "liab": 8097.8,
+   "equity": 1397.6,
+   "dps": null,
+   "payout": 234.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 5471.0,
+   "op": 136.0,
+   "ni": -149.1,
+   "assets": 13675.8,
+   "liab": 12461.6,
+   "equity": 1214.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1242.4,
+   "op": -4102.7,
+   "ni": -4589.1,
+   "assets": 10276.4,
+   "liab": 13134.6,
+   "equity": -2858.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2527.9,
+   "op": -930.0,
+   "ni": -1269.1,
+   "assets": 10821.5,
+   "liab": 12611.0,
+   "equity": -1789.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3911.4,
+   "op": -522.3,
+   "ni": -973.6,
+   "assets": 9135.6,
+   "liab": 11760.1,
+   "equity": -2624.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4812.6,
+   "op": -74.3,
+   "ni": -396.6,
+   "assets": 9009.2,
+   "liab": 10857.1,
+   "equity": -1847.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4637.2,
+   "op": -79.3,
+   "ni": -352.6,
+   "assets": 8247.5,
+   "liab": 10008.0,
+   "equity": -1760.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4848.9,
+   "op": -17.4,
+   "ni": -632.4,
+   "assets": 8017.8,
+   "liab": 9912.6,
+   "equity": -1894.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1030.6,
+   "op": -47.4,
+   "ni": -32.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1348.8,
+   "op": 71.8,
+   "ni": -20.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1306.4,
+   "op": 4.7,
+   "ni": -135.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 862.5,
+   "op": -145.9,
+   "ni": -202.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1397.9,
+   "op": 92.6,
+   "ni": -4.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1300.2,
+   "op": 35.8,
+   "ni": -298.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1288.3,
+   "op": 0.1,
+   "ni": -127.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1045.4,
+   "op": -45.7,
+   "ni": -117.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1596.7,
+   "op": 238.1,
+   "ni": -11.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1711.1,
+   "op": 248.7,
+   "ni": 109.3
+  }
+ ]
+}

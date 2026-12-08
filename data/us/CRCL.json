@@ -1,0 +1,128 @@
+{
+ "name": "CRCL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CIRCLE INTERNET GROUP, INC.",
+ "code": "CRCL",
+ "cik": "0001876042",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 1450.5,
+   "op": 269.5,
+   "ni": 267.6,
+   "assets": null,
+   "liab": null,
+   "equity": 339.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1676.3,
+   "op": 167.2,
+   "ni": 155.7,
+   "assets": 45834.4,
+   "liab": 44124.1,
+   "equity": 570.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2746.6,
+   "op": -96.4,
+   "ni": -69.5,
+   "assets": 78713.2,
+   "liab": 75382.4,
+   "equity": 3329.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 430.0,
+   "op": 50.2,
+   "ni": 32.9,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 445.8,
+   "op": 63.8,
+   "ni": 71.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 578.6,
+   "op": 92.9,
+   "ni": 64.8,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 658.1,
+   "op": -325.6,
+   "ni": -482.1,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 739.8,
+   "op": 81.0,
+   "ni": 214.4,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 770.2,
+   "op": 55.2,
+   "ni": 133.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 694.1,
+   "op": 45.0,
+   "ni": 55.3,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 701.3,
+   "op": 34.4,
+   "ni": 48.2,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 864.9,
+   "op": 208.3,
+   "ni": 226.0,
+   "restated": true
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "name": "BROS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "DUTCH BROS INC.",
+ "code": "BROS",
+ "cik": "0001866581",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 238.4,
+   "op": 30.3,
+   "ni": 0.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 327.4,
+   "op": 11.0,
+   "ni": 0.0,
+   "assets": 259.7,
+   "liab": 183.7,
+   "equity": 77.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 497.9,
+   "op": -111.2,
+   "ni": -12.7,
+   "assets": 553.7,
+   "liab": 340.0,
+   "equity": 213.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 739.0,
+   "op": -2.6,
+   "ni": -4.8,
+   "assets": 1186.4,
+   "liab": 934.4,
+   "equity": 252.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 965.8,
+   "op": 46.2,
+   "ni": 1.7,
+   "assets": 1764.0,
+   "liab": 1088.1,
+   "equity": 675.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1281.0,
+   "op": 106.1,
+   "ni": 35.3,
+   "assets": 2501.1,
+   "liab": 1737.2,
+   "equity": 763.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1638.2,
+   "op": 161.2,
+   "ni": 79.8,
+   "assets": 3009.3,
+   "liab": 2111.4,
+   "equity": 897.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 324.9,
+   "op": 32.2,
+   "ni": 11.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 338.2,
+   "op": 32.5,
+   "ni": 12.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 342.8,
+   "op": 15.8,
+   "ni": 3.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 355.2,
+   "op": 31.1,
+   "ni": 15.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 415.8,
+   "op": 54.7,
+   "ni": 25.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 423.6,
+   "op": 41.5,
+   "ni": 17.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 443.6,
+   "op": 34.0,
+   "ni": 21.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 464.4,
+   "op": 34.3,
+   "ni": 16.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 550.9,
+   "op": 70.4,
+   "ni": 37.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 549.8,
+   "op": 52.8,
+   "ni": 27.2
+  }
+ ]
+}

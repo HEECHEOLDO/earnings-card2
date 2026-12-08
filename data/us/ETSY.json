@@ -1,0 +1,218 @@
+{
+ "name": "ETSY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ETSY, INC",
+ "code": "ETSY",
+ "cik": "0001370637",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 365.0,
+   "op": 17.6,
+   "ni": -29.9,
+   "assets": 581.2,
+   "liab": 236.4,
+   "equity": 344.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 441.2,
+   "op": 11.9,
+   "ni": 81.8,
+   "assets": 605.6,
+   "liab": 208.7,
+   "equity": 396.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 603.7,
+   "op": 74.8,
+   "ni": 77.5,
+   "assets": 901.9,
+   "liab": 501.0,
+   "equity": 400.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 818.4,
+   "op": 88.8,
+   "ni": 95.9,
+   "assets": 1542.4,
+   "liab": 1135.7,
+   "equity": 406.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1725.6,
+   "op": 424.0,
+   "ni": 349.2,
+   "assets": 2404.5,
+   "liab": 1662.1,
+   "equity": 742.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2329.1,
+   "op": 465.7,
+   "ni": 493.5,
+   "assets": 3831.8,
+   "liab": 3203.2,
+   "equity": 628.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2566.1,
+   "op": -658.6,
+   "ni": -694.3,
+   "assets": 2635.0,
+   "liab": 3182.2,
+   "equity": -547.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2748.4,
+   "op": 279.8,
+   "ni": 307.6,
+   "assets": 2685.4,
+   "liab": 3229.1,
+   "equity": -543.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2808.3,
+   "op": 380.2,
+   "ni": 303.3,
+   "assets": 2417.8,
+   "liab": 3176.6,
+   "equity": -758.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2883.5,
+   "op": 266.2,
+   "ni": 163.0,
+   "assets": 2827.3,
+   "liab": 3925.3,
+   "equity": -1098.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 647.8,
+   "op": 70.2,
+   "ni": 53.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 662.4,
+   "op": 86.8,
+   "ni": 57.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 852.2,
+   "op": 155.1,
+   "ni": 129.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 612.2,
+   "op": -3.9,
+   "ni": -52.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 629.1,
+   "op": 94.1,
+   "ni": 28.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 624.2,
+   "op": 111.0,
+   "ni": 75.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1018.0,
+   "op": 65.0,
+   "ni": 110.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 631.3,
+   "op": 119.8,
+   "ni": 69.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 668.3,
+   "op": 125.3,
+   "ni": -46.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 692.5,
+   "op": 111.4,
+   "ni": 853.5
+  }
+ ]
+}

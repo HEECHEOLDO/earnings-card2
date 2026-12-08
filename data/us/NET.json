@@ -1,0 +1,205 @@
+{
+ "name": "NET",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Cloudflare, Inc.",
+ "code": "NET",
+ "cik": "0001477333",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 134.9,
+   "op": -9.7,
+   "ni": -10.7,
+   "assets": null,
+   "liab": null,
+   "equity": -59.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 192.7,
+   "op": -84.9,
+   "ni": -87.2,
+   "assets": 298.4,
+   "liab": 80.4,
+   "equity": -113.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 287.0,
+   "op": -107.9,
+   "ni": -105.8,
+   "assets": 830.8,
+   "liab": 105.0,
+   "equity": 725.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 431.1,
+   "op": -106.8,
+   "ni": -119.4,
+   "assets": 1380.7,
+   "liab": 563.7,
+   "equity": 816.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 656.4,
+   "op": -127.7,
+   "ni": -260.3,
+   "assets": 2372.1,
+   "liab": 1556.3,
+   "equity": 811.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 975.2,
+   "op": -201.2,
+   "ni": -193.4,
+   "assets": 2587.9,
+   "liab": 1963.9,
+   "equity": 624.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1296.7,
+   "op": -185.5,
+   "ni": -183.9,
+   "assets": 2759.8,
+   "liab": 1996.7,
+   "equity": 763.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1669.6,
+   "op": -154.8,
+   "ni": -78.8,
+   "assets": 3301.2,
+   "liab": 2255.0,
+   "equity": 1046.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2167.9,
+   "op": -207.2,
+   "ni": -102.3,
+   "assets": 6036.3,
+   "liab": 4577.1,
+   "equity": 1459.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 401.0,
+   "op": -34.7,
+   "ni": -15.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 430.1,
+   "op": -30.8,
+   "ni": -15.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 459.9,
+   "op": -34.7,
+   "ni": -12.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 479.1,
+   "op": -53.2,
+   "ni": -38.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 512.3,
+   "op": -67.3,
+   "ni": -50.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 562.0,
+   "op": -37.5,
+   "ni": -1.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 614.5,
+   "op": -49.2,
+   "ni": -12.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 639.8,
+   "op": -62.0,
+   "ni": -22.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 696.1,
+   "op": -205.7,
+   "ni": -170.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 782.5,
+   "op": -67.9,
+   "ni": -34.1
+  }
+ ]
+}

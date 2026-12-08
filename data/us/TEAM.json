@@ -1,0 +1,166 @@
+{
+ "name": "TEAM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Atlassian Corporation",
+ "code": "TEAM",
+ "cik": "0001650372",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 2089.1,
+   "op": 141.4,
+   "ni": -579.0,
+   "assets": null,
+   "liab": null,
+   "equity": 313.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2802.9,
+   "op": 70.1,
+   "ni": -519.5,
+   "assets": 3326.8,
+   "liab": 2999.5,
+   "equity": 327.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3534.6,
+   "op": -345.2,
+   "ni": -486.8,
+   "assets": 4106.8,
+   "liab": 3452.1,
+   "equity": 654.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4358.6,
+   "op": -117.1,
+   "ni": -300.5,
+   "assets": 5212.1,
+   "liab": 4179.3,
+   "equity": 1032.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 5215.3,
+   "op": -130.4,
+   "ni": -256.7,
+   "assets": 6042.0,
+   "liab": 4696.3,
+   "equity": 1378.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 6572.3,
+   "op": 10.4,
+   "ni": -53.8,
+   "assets": 5510.9,
+   "liab": 4600.3,
+   "equity": 910.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1131.6,
+   "op": -67.0,
+   "ni": -196.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1187.8,
+   "op": -32.0,
+   "ni": -123.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1286.5,
+   "op": -57.5,
+   "ni": -38.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1356.7,
+   "op": -12.5,
+   "ni": -70.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1384.3,
+   "op": -28.5,
+   "ni": -23.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1432.6,
+   "op": -96.3,
+   "ni": -51.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1586.3,
+   "op": -47.7,
+   "ni": -42.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1787.0,
+   "op": -56.3,
+   "ni": -98.4
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1766.5,
+   "op": 210.7,
+   "ni": 139.1
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1772.2,
+   "op": 188.8,
+   "ni": 90.7
+  }
+ ]
+}

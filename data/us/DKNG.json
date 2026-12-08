@@ -1,0 +1,166 @@
+{
+ "name": "DKNG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "DRAFTKINGS INC.",
+ "code": "DKNG",
+ "cik": "0001883685",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 614.5,
+   "op": -843.3,
+   "ni": -1231.8,
+   "assets": null,
+   "liab": null,
+   "equity": 2631.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1296.0,
+   "op": -1561.6,
+   "ni": -1523.2,
+   "assets": 4069.1,
+   "liab": 2390.5,
+   "equity": 1678.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2240.5,
+   "op": -1511.8,
+   "ni": -1378.0,
+   "assets": 4040.2,
+   "liab": 2717.5,
+   "equity": 1322.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3665.4,
+   "op": -789.2,
+   "ni": -802.1,
+   "assets": 3944.9,
+   "liab": 3104.6,
+   "equity": 840.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4767.7,
+   "op": -609.0,
+   "ni": -507.3,
+   "assets": 4283.7,
+   "liab": 3273.1,
+   "equity": 1010.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6054.5,
+   "op": -15.8,
+   "ni": 3.7,
+   "assets": 4530.8,
+   "liab": 3899.3,
+   "equity": 631.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1104.4,
+   "op": -32.4,
+   "ni": 63.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1095.5,
+   "op": -298.6,
+   "ni": -293.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1392.8,
+   "op": -139.2,
+   "ni": -134.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1408.8,
+   "op": -46.3,
+   "ni": -33.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1512.5,
+   "op": 150.6,
+   "ni": 157.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1144.0,
+   "op": -271.9,
+   "ni": -256.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1989.2,
+   "op": 151.8,
+   "ni": 136.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1646.1,
+   "op": 5.8,
+   "ni": 21.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1443.2,
+   "op": -68.2,
+   "ni": -67.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1329.1,
+   "op": -493.1,
+   "ni": -468.7
+  }
+ ]
+}

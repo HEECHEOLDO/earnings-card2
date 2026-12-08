@@ -1,0 +1,120 @@
+{
+ "name": "FIG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "FIGMA, INC.",
+ "code": "FIG",
+ "cik": "0001579878",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 504.9,
+   "op": -73.5,
+   "ni": 737.8,
+   "assets": null,
+   "liab": null,
+   "equity": 1043.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 749.0,
+   "op": -877.4,
+   "ni": -732.1,
+   "assets": 1793.1,
+   "liab": 469.1,
+   "equity": 1324.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1055.8,
+   "op": -1290.5,
+   "ni": -1250.5,
+   "assets": 2348.2,
+   "liab": 837.6,
+   "equity": 1510.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 177.2,
+   "op": -894.3,
+   "ni": -827.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 198.6,
+   "op": -47.3,
+   "ni": -15.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 228.2,
+   "op": 39.7,
+   "ni": 44.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 249.6,
+   "op": 2.1,
+   "ni": 28.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 274.2,
+   "op": -1136.8,
+   "ni": -1097.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 303.8,
+   "op": -195.5,
+   "ni": -226.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 333.4,
+   "op": -137.4,
+   "ni": -142.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 370.1,
+   "op": -117.3,
+   "ni": -112.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 391.4,
+   "op": -119.2,
+   "ni": -81.3
+  }
+ ]
+}

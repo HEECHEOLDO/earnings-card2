@@ -1,0 +1,166 @@
+{
+ "name": "SMR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "NUSCALE POWER CORPORATION",
+ "code": "SMR",
+ "cik": "0001822966",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 0.6,
+   "op": -158.8,
+   "ni": -88.4,
+   "assets": 234.4,
+   "liab": 41.8,
+   "equity": -39.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2.9,
+   "op": -174.3,
+   "ni": -102.5,
+   "assets": 121.2,
+   "liab": 52.8,
+   "equity": 66.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 11.8,
+   "op": -230.0,
+   "ni": -25.9,
+   "assets": 348.6,
+   "liab": 71.5,
+   "equity": 277.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 22.8,
+   "op": -275.6,
+   "ni": -58.4,
+   "assets": 224.9,
+   "liab": 95.5,
+   "equity": 129.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 37.0,
+   "op": -138.7,
+   "ni": -136.6,
+   "assets": 544.7,
+   "liab": 91.6,
+   "equity": 453.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 31.5,
+   "op": -689.6,
+   "ni": -355.8,
+   "assets": 1412.5,
+   "liab": 299.0,
+   "equity": 1113.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1.0,
+   "op": -41.9,
+   "ni": -27.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 0.5,
+   "op": -41.0,
+   "ni": -17.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 34.2,
+   "op": -11.9,
+   "ni": -75.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 13.4,
+   "op": -35.3,
+   "ni": -14.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 8.1,
+   "op": -43.1,
+   "ni": -17.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 8.2,
+   "op": -538.4,
+   "ni": -273.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1.8,
+   "op": -72.7,
+   "ni": -50.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.6,
+   "op": -57.5,
+   "ni": -44.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.1,
+   "op": -64.0,
+   "ni": -47.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.3,
+   "op": -64.8,
+   "ni": -43.7
+  }
+ ]
+}

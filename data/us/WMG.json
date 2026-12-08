@@ -1,0 +1,218 @@
+{
+ "name": "WMG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Warner Music Group Corp.",
+ "code": "WMG",
+ "cik": "0001319161",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 3576.0,
+   "op": 222.0,
+   "ni": 143.0,
+   "assets": 5718.0,
+   "liab": 5410.0,
+   "equity": 308.0,
+   "dps": null,
+   "payout": 58.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 4005.0,
+   "op": 217.0,
+   "ni": 307.0,
+   "assets": 5616.0,
+   "liab": 5786.0,
+   "equity": -320.0,
+   "dps": null,
+   "payout": 301.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 4475.0,
+   "op": 356.0,
+   "ni": 256.0,
+   "assets": 6017.0,
+   "liab": 6286.0,
+   "equity": -269.0,
+   "dps": null,
+   "payout": 36.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 4463.0,
+   "op": -229.0,
+   "ni": -475.0,
+   "assets": 6410.0,
+   "liab": 6455.0,
+   "equity": -45.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 5301.0,
+   "op": 609.0,
+   "ni": 304.0,
+   "assets": 7211.0,
+   "liab": 7165.0,
+   "equity": 46.0,
+   "dps": 0.51,
+   "payout": 87.2,
+   "yield": null,
+   "dps_adj": 0.51
+  },
+  {
+   "p": 2022,
+   "rev": 5919.0,
+   "op": 714.0,
+   "ni": 551.0,
+   "assets": 7828.0,
+   "liab": 7660.0,
+   "equity": 168.0,
+   "dps": 0.61,
+   "payout": 57.7,
+   "yield": null,
+   "dps_adj": 0.61
+  },
+  {
+   "p": 2023,
+   "rev": 6037.0,
+   "op": 790.0,
+   "ni": 430.0,
+   "assets": 8545.0,
+   "liab": 8115.0,
+   "equity": 430.0,
+   "dps": 0.65,
+   "payout": 79.1,
+   "yield": null,
+   "dps_adj": 0.65
+  },
+  {
+   "p": 2024,
+   "rev": 6426.0,
+   "op": 823.0,
+   "ni": 435.0,
+   "assets": 9155.0,
+   "liab": 8480.0,
+   "equity": 675.0,
+   "dps": 0.69,
+   "payout": 83.0,
+   "yield": null,
+   "dps_adj": 0.69
+  },
+  {
+   "p": 2025,
+   "rev": 6707.0,
+   "op": 694.0,
+   "ni": 365.0,
+   "assets": 9829.0,
+   "liab": 9072.0,
+   "equity": 757.0,
+   "dps": 0.73,
+   "payout": 104.9,
+   "yield": null,
+   "dps_adj": 0.73
+  },
+  {
+   "p": 2026,
+   "rev": 7437.0,
+   "op": 1177.0,
+   "ni": 741.0,
+   "assets": 10791.0,
+   "liab": 9623.0,
+   "equity": 1031.0,
+   "dps": 0.77,
+   "payout": 54.9,
+   "yield": null,
+   "dps_adj": 0.77
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1554.0,
+   "op": 207.0,
+   "ni": 139.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1630.0,
+   "op": 143.0,
+   "ni": 41.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1666.0,
+   "op": 214.0,
+   "ni": 236.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1484.0,
+   "op": 168.0,
+   "ni": 36.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1689.0,
+   "op": 169.0,
+   "ni": -16.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1868.0,
+   "op": 143.0,
+   "ni": 109.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1840.0,
+   "op": 288.0,
+   "ni": 176.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1732.0,
+   "op": 264.0,
+   "ni": 183.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1864.0,
+   "op": 305.0,
+   "ni": 204.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 2001.0,
+   "op": 320.0,
+   "ni": 178.0
+  }
+ ]
+}

@@ -1,0 +1,179 @@
+{
+ "name": "RIVN",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Rivian Automotive, Inc. / DE",
+ "code": "RIVN",
+ "cik": "0001874178",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 0.0,
+   "op": -409.0,
+   "ni": -426.0,
+   "assets": null,
+   "liab": null,
+   "equity": -375.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 0.0,
+   "op": -1021.0,
+   "ni": -1018.0,
+   "assets": 4602.0,
+   "liab": 742.0,
+   "equity": -1384.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 55.0,
+   "op": -4220.0,
+   "ni": -4688.0,
+   "assets": 22294.0,
+   "liab": 2780.0,
+   "equity": 19514.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1658.0,
+   "op": -6856.0,
+   "ni": -6752.0,
+   "assets": 17876.0,
+   "liab": 4077.0,
+   "equity": 13799.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4434.0,
+   "op": -5739.0,
+   "ni": -5432.0,
+   "assets": 16778.0,
+   "liab": 7637.0,
+   "equity": 9141.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4970.0,
+   "op": -4689.0,
+   "ni": -4747.0,
+   "assets": 15410.0,
+   "liab": 8848.0,
+   "equity": 5899.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 5387.0,
+   "op": -3585.0,
+   "ni": -3646.0,
+   "assets": 14864.0,
+   "liab": 10270.0,
+   "equity": 4594.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1158.0,
+   "op": -1375.0,
+   "ni": -1457.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 874.0,
+   "op": -1169.0,
+   "ni": -1100.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1734.0,
+   "op": -661.0,
+   "ni": -744.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1240.0,
+   "op": -655.0,
+   "ni": -545.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1303.0,
+   "op": -1114.0,
+   "ni": -1117.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1558.0,
+   "op": -983.0,
+   "ni": -1173.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1286.0,
+   "op": -833.0,
+   "ni": -811.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1381.0,
+   "op": -881.0,
+   "ni": -416.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1658.0,
+   "op": -836.0,
+   "ni": -833.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2155.0,
+   "op": -881.0,
+   "ni": -913.0
+  }
+ ]
+}

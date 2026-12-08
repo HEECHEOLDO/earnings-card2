@@ -1,0 +1,166 @@
+{
+ "name": "IONQ",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "IonQ, Inc.",
+ "code": "IONQ",
+ "cik": "0001824920",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 0.0,
+   "op": -15.7,
+   "ni": -15.4,
+   "assets": 60.5,
+   "liab": 6.8,
+   "equity": 53.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2.1,
+   "op": -38.7,
+   "ni": -106.2,
+   "assets": 642.0,
+   "liab": 50.8,
+   "equity": 591.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1235.0,
+   "op": -85.7,
+   "ni": -48.5,
+   "assets": 598.0,
+   "liab": 29.8,
+   "equity": 568.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 22.0,
+   "op": -157.8,
+   "ni": -157.8,
+   "assets": 553.6,
+   "liab": 68.6,
+   "equity": 485.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 43.1,
+   "op": -232.5,
+   "ni": -331.6,
+   "assets": 508.4,
+   "liab": 124.5,
+   "equity": 383.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 130.0,
+   "op": -633.7,
+   "ni": -510.4,
+   "assets": 6570.4,
+   "liab": 2756.7,
+   "equity": 3799.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 11.4,
+   "op": -48.9,
+   "ni": -37.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 12.4,
+   "op": -53.1,
+   "ni": -52.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 11.7,
+   "op": -77.5,
+   "ni": -202.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 7.6,
+   "op": -75.7,
+   "ni": -32.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 20.7,
+   "op": -160.6,
+   "ni": -176.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 39.9,
+   "op": -168.8,
+   "ni": -1055.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 61.9,
+   "op": -228.6,
+   "ni": 753.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 64.7,
+   "op": -271.5,
+   "ni": 805.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 80.0,
+   "op": -337.2,
+   "ni": -1867.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 173.8,
+   "op": -433.1,
+   "ni": 564.0
+  }
+ ]
+}

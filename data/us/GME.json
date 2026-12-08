@@ -1,0 +1,218 @@
+{
+ "name": "GME",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "GameStop Corp.",
+ "code": "GME",
+ "cik": "0001326380",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 7965.0,
+   "op": 481.7,
+   "ni": 353.2,
+   "assets": 5474.0,
+   "liab": 3160.3,
+   "equity": 2254.1,
+   "dps": 1.48,
+   "payout": 44.0,
+   "yield": null,
+   "dps_adj": 0.4933
+  },
+  {
+   "p": 2018,
+   "rev": 8547.1,
+   "op": 439.2,
+   "ni": 34.7,
+   "assets": 4656.7,
+   "liab": 3091.6,
+   "equity": 2214.5,
+   "dps": 1.48,
+   "payout": 447.3,
+   "yield": null,
+   "dps_adj": 0.4933
+  },
+  {
+   "p": 2019,
+   "rev": 8285.3,
+   "op": -702.0,
+   "ni": -673.0,
+   "assets": 3145.6,
+   "liab": 2528.5,
+   "equity": 1336.2,
+   "dps": 1.52,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.5067
+  },
+  {
+   "p": 2020,
+   "rev": 6466.0,
+   "op": -399.6,
+   "ni": -470.9,
+   "assets": 2601.4,
+   "liab": 2269.2,
+   "equity": 611.5,
+   "dps": 0.38,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.1267
+  },
+  {
+   "p": 2021,
+   "rev": 5089.8,
+   "op": -237.8,
+   "ni": -215.3,
+   "assets": 3762.0,
+   "liab": 2007.1,
+   "equity": 436.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 6010.7,
+   "op": -368.5,
+   "ni": -381.3,
+   "assets": 3322.5,
+   "liab": 2077.5,
+   "equity": 1602.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 5927.2,
+   "op": -311.6,
+   "ni": -313.1,
+   "assets": 3146.9,
+   "liab": 1884.1,
+   "equity": 1322.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 5272.8,
+   "op": -34.5,
+   "ni": 6.7,
+   "assets": 6240.2,
+   "liab": 1435.7,
+   "equity": 4804.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3823.0,
+   "op": -26.2,
+   "ni": 131.3,
+   "assets": 10341.1,
+   "liab": 5164.7,
+   "equity": 5176.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 3629.9,
+   "op": 232.1,
+   "ni": 418.4,
+   "assets": 11144.8,
+   "liab": 5003.4,
+   "equity": 6141.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 881.8,
+   "op": -50.6,
+   "ni": -32.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 798.3,
+   "op": -22.0,
+   "ni": 14.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 860.3,
+   "op": -33.4,
+   "ni": 17.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1282.6,
+   "op": 79.8,
+   "ni": 131.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 732.4,
+   "op": -10.8,
+   "ni": 44.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 972.2,
+   "op": 66.4,
+   "ni": 168.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 821.0,
+   "op": 41.3,
+   "ni": 77.1
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1104.3,
+   "op": 135.2,
+   "ni": 127.9
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 835.3,
+   "op": 143.3,
+   "ni": 389.6
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 790.2,
+   "op": 160.2,
+   "ni": 298.7
+  }
+ ]
+}

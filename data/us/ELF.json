@@ -1,0 +1,218 @@
+{
+ "name": "ELF",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "e.l.f. Beauty, Inc.",
+ "code": "ELF",
+ "cik": "0001600033",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 229.6,
+   "op": 23.1,
+   "ni": 5.3,
+   "assets": 414.7,
+   "liab": 273.9,
+   "equity": 140.9,
+   "dps": 1.79,
+   "payout": 424.7,
+   "yield": null,
+   "dps_adj": 0.4475
+  },
+  {
+   "p": 2017,
+   "rev": 269.9,
+   "op": 33.3,
+   "ni": 33.5,
+   "assets": 417.2,
+   "liab": 223.4,
+   "equity": 193.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 267.4,
+   "op": 26.2,
+   "ni": 15.5,
+   "assets": 435.9,
+   "liab": 206.5,
+   "equity": 229.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 282.9,
+   "op": 29.9,
+   "ni": 17.9,
+   "assets": 480.9,
+   "liab": 216.3,
+   "equity": 242.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 318.1,
+   "op": 9.4,
+   "ni": 6.2,
+   "assets": 490.9,
+   "liab": 185.5,
+   "equity": 269.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 392.2,
+   "op": 29.8,
+   "ni": 21.8,
+   "assets": 555.9,
+   "liab": 170.6,
+   "equity": 312.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 578.8,
+   "op": 68.1,
+   "ni": 61.5,
+   "assets": 1108.3,
+   "liab": 494.1,
+   "equity": 411.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1023.9,
+   "op": 149.7,
+   "ni": 127.7,
+   "assets": 1264.8,
+   "liab": 497.4,
+   "equity": 642.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1313.5,
+   "op": 158.0,
+   "ni": 112.1,
+   "assets": 2318.8,
+   "liab": 1179.8,
+   "equity": 1139.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1636.5,
+   "op": 73.6,
+   "ni": 26.3,
+   "assets": 2567.2,
+   "liab": 1341.7,
+   "equity": 1225.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 324.5,
+   "op": 50.7,
+   "ni": 47.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 301.1,
+   "op": 27.9,
+   "ni": 19.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 355.3,
+   "op": 35.1,
+   "ni": 17.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 332.6,
+   "op": null,
+   "ni": 28.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 353.7,
+   "op": 48.7,
+   "ni": 33.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 343.9,
+   "op": 7.7,
+   "ni": 3.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 489.5,
+   "op": 67.5,
+   "ni": 39.4
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 449.3,
+   "op": null,
+   "ni": -49.4
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 479.4,
+   "op": 102.4,
+   "ni": 66.6
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 520.8,
+   "op": 52.4,
+   "ni": 30.0
+  }
+ ]
+}

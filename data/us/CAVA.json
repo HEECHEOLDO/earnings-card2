@@ -1,0 +1,153 @@
+{
+ "name": "CAVA",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "CAVA Group, Inc.",
+ "code": "CAVA",
+ "cik": "0001639438",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 500.1,
+   "op": -52.8,
+   "ni": -37.4,
+   "assets": null,
+   "liab": null,
+   "equity": -393.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 564.1,
+   "op": -59.8,
+   "ni": -59.0,
+   "assets": 583.9,
+   "liab": 370.1,
+   "equity": -448.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 728.7,
+   "op": 4.7,
+   "ni": 13.3,
+   "assets": 983.8,
+   "liab": 413.0,
+   "equity": 570.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 963.7,
+   "op": 43.1,
+   "ni": 130.3,
+   "assets": 1169.7,
+   "liab": 474.1,
+   "equity": 695.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1179.7,
+   "op": 55.3,
+   "ni": 63.7,
+   "assets": 1360.0,
+   "liab": 580.4,
+   "equity": 779.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2022,
+   "q": 2,
+   "rev": 135.9,
+   "op": -8.3,
+   "ni": -8.2
+  },
+  {
+   "y": 2022,
+   "q": 3,
+   "rev": 139.3,
+   "op": -12.2,
+   "ni": -11.9
+  },
+  {
+   "y": 2023,
+   "q": 2,
+   "rev": 172.9,
+   "op": 5.8,
+   "ni": 6.5
+  },
+  {
+   "y": 2023,
+   "q": 3,
+   "rev": 175.6,
+   "op": 2.8,
+   "ni": 6.8
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 243.8,
+   "op": 13.8,
+   "ni": 18.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 233.5,
+   "op": 16.1,
+   "ni": 19.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 292.2,
+   "op": 17.1,
+   "ni": 14.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 280.6,
+   "op": 19.6,
+   "ni": 18.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 356.4,
+   "op": 15.0,
+   "ni": 13.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 368.4,
+   "op": 26.8,
+   "ni": 23.0
+  }
+ ]
+}

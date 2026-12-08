@@ -1,0 +1,205 @@
+{
+ "name": "LYFT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Lyft, Inc.",
+ "code": "LYFT",
+ "cik": "0001759509",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1059.9,
+   "op": -708.3,
+   "ni": -688.3,
+   "assets": null,
+   "liab": null,
+   "equity": -1979.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2106.0,
+   "op": -977.7,
+   "ni": -911.3,
+   "assets": 3760.0,
+   "liab": 1479.3,
+   "equity": -2871.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3465.5,
+   "op": -2702.5,
+   "ni": -2602.2,
+   "assets": 5691.4,
+   "liab": 2837.3,
+   "equity": 2854.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2208.7,
+   "op": -1808.4,
+   "ni": -1752.9,
+   "assets": 4679.0,
+   "liab": 3002.8,
+   "equity": 1676.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2958.0,
+   "op": -1135.2,
+   "ni": -1062.1,
+   "assets": 4773.9,
+   "liab": 3432.7,
+   "equity": 1341.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3812.0,
+   "op": -1458.9,
+   "ni": -1584.5,
+   "assets": 4556.4,
+   "liab": 4167.8,
+   "equity": 388.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4116.2,
+   "op": -475.6,
+   "ni": -340.3,
+   "assets": 4564.5,
+   "liab": 4022.9,
+   "equity": 541.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 5365.5,
+   "op": -118.9,
+   "ni": 22.8,
+   "assets": 5435.1,
+   "liab": 4668.1,
+   "equity": 767.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 5895.5,
+   "op": -188.4,
+   "ni": 2844.0,
+   "assets": 9030.1,
+   "liab": 5756.5,
+   "equity": 3273.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1321.8,
+   "op": -27.2,
+   "ni": 5.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1387.8,
+   "op": -56.7,
+   "ni": -12.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1446.1,
+   "op": 28.0,
+   "ni": 61.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1374.2,
+   "op": -28.8,
+   "ni": 2.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1477.1,
+   "op": 2.4,
+   "ni": 40.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1546.4,
+   "op": 23.1,
+   "ni": 46.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1497.7,
+   "op": -185.0,
+   "ni": 2755.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1650.5,
+   "op": -5.3,
+   "ni": 14.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1843.5,
+   "op": 47.6,
+   "ni": 50.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1821.8,
+   "op": -19.4,
+   "ni": -9.7
+  }
+ ]
+}

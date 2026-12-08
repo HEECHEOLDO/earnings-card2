@@ -1,0 +1,218 @@
+{
+ "name": "UAA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "UNDER ARMOUR, INC.",
+ "code": "UAA",
+ "cik": "0001336917",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 4646.4,
+   "op": 417.5,
+   "ni": 257.0,
+   "assets": 3644.3,
+   "liab": 1613.4,
+   "equity": 2030.9,
+   "dps": null,
+   "payout": 1.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 4770.8,
+   "op": 27.8,
+   "ni": -48.3,
+   "assets": 4006.4,
+   "liab": 1987.7,
+   "equity": 2018.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 5193.2,
+   "op": -25.0,
+   "ni": -46.3,
+   "assets": 4245.0,
+   "liab": 2228.2,
+   "equity": 2016.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 5267.1,
+   "op": 236.8,
+   "ni": 92.1,
+   "assets": 4843.5,
+   "liab": 2693.4,
+   "equity": 2150.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 4474.7,
+   "op": -613.4,
+   "ni": -549.2,
+   "assets": 5030.6,
+   "liab": 3354.6,
+   "equity": 1668.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 5682.6,
+   "op": 475.2,
+   "ni": 351.0,
+   "assets": 4991.4,
+   "liab": 2902.4,
+   "equity": 2072.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 5903.2,
+   "op": 263.6,
+   "ni": 374.5,
+   "assets": 4827.6,
+   "liab": 2861.4,
+   "equity": 1966.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 5701.9,
+   "op": 229.8,
+   "ni": 232.0,
+   "assets": 4760.7,
+   "liab": 2607.4,
+   "equity": 2153.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 5164.3,
+   "op": -185.2,
+   "ni": -201.3,
+   "assets": 4300.9,
+   "liab": 2410.6,
+   "equity": 1855.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 4966.4,
+   "op": -163.1,
+   "ni": -495.6,
+   "assets": 3941.6,
+   "liab": 2490.2,
+   "equity": 1451.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1183.7,
+   "op": -299.7,
+   "ni": -305.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1399.0,
+   "op": 173.1,
+   "ni": 170.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1401.0,
+   "op": 13.5,
+   "ni": 1.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1180.6,
+   "op": -72.1,
+   "ni": -67.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1134.1,
+   "op": 3.3,
+   "ni": -2.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1333.4,
+   "op": 17.0,
+   "ni": -18.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1327.8,
+   "op": -149.8,
+   "ni": -430.8
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1171.2,
+   "op": -33.7,
+   "ni": -43.4
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1097.9,
+   "op": 46.7,
+   "ni": 0.5
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 1241.7,
+   "op": 14.8,
+   "ni": -0.4
+  }
+ ]
+}

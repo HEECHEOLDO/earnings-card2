@@ -1,0 +1,218 @@
+{
+ "name": "MAT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MATTEL INC /DE/",
+ "code": "MAT",
+ "cik": "0000063276",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 5453.1,
+   "op": 520.0,
+   "ni": 312.9,
+   "assets": 6493.8,
+   "liab": null,
+   "equity": 2408.3,
+   "dps": 1.52,
+   "payout": 165.7,
+   "yield": null,
+   "dps_adj": 1.52
+  },
+  {
+   "p": 2017,
+   "rev": 4881.5,
+   "op": -335.7,
+   "ni": -1054.6,
+   "assets": 6228.1,
+   "liab": null,
+   "equity": 1257.2,
+   "dps": 0.91,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.91
+  },
+  {
+   "p": 2018,
+   "rev": 4514.8,
+   "op": -234.3,
+   "ni": -533.3,
+   "assets": 5238.2,
+   "liab": null,
+   "equity": 689.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2019,
+   "rev": 4504.6,
+   "op": 37.1,
+   "ni": -218.8,
+   "assets": 5325.2,
+   "liab": null,
+   "equity": 508.6,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2020,
+   "rev": 4588.4,
+   "op": 374.7,
+   "ni": 123.6,
+   "assets": 5534.9,
+   "liab": null,
+   "equity": 610.1,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2021,
+   "rev": 5457.7,
+   "op": 729.6,
+   "ni": 903.0,
+   "assets": 6393.9,
+   "liab": null,
+   "equity": 1568.8,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2022,
+   "rev": 5434.7,
+   "op": 675.5,
+   "ni": 393.9,
+   "assets": 6177.7,
+   "liab": null,
+   "equity": 2056.3,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2023,
+   "rev": 5441.2,
+   "op": 561.7,
+   "ni": 214.4,
+   "assets": 6435.8,
+   "liab": null,
+   "equity": 2149.2,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 5379.5,
+   "op": 694.3,
+   "ni": 541.8,
+   "assets": 6544.1,
+   "liab": null,
+   "equity": 2264.1,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2025,
+   "rev": 5347.6,
+   "op": 546.4,
+   "ni": 397.6,
+   "assets": 6640.4,
+   "liab": null,
+   "equity": 2233.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1079.7,
+   "op": 83.2,
+   "ni": 56.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1843.9,
+   "op": 488.3,
+   "ni": 372.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1646.4,
+   "op": 158.3,
+   "ni": 140.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 826.6,
+   "op": -53.0,
+   "ni": -40.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1018.6,
+   "op": 78.5,
+   "ni": 53.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1736.0,
+   "op": 379.8,
+   "ni": 278.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1766.5,
+   "op": 141.1,
+   "ni": 106.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 862.2,
+   "op": -102.7,
+   "ni": 61.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1125.3,
+   "op": 10.9,
+   "ni": -18.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1806.7,
+   "op": 476.3,
+   "ni": 353.6
+  }
+ ]
+}

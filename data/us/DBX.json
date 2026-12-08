@@ -1,0 +1,218 @@
+{
+ "name": "DBX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Dropbox, Inc.",
+ "code": "DBX",
+ "cik": "0001467623",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 844.8,
+   "op": -193.5,
+   "ni": -210.2,
+   "assets": null,
+   "liab": null,
+   "equity": 122.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1106.8,
+   "op": -113.7,
+   "ni": -111.7,
+   "assets": 1019.9,
+   "liab": 917.0,
+   "equity": 102.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1391.7,
+   "op": -494.0,
+   "ni": -484.9,
+   "assets": 1694.1,
+   "liab": 1017.3,
+   "equity": 676.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1661.3,
+   "op": -80.5,
+   "ni": -52.7,
+   "assets": 2699.2,
+   "liab": 1890.8,
+   "equity": 808.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1913.9,
+   "op": -277.0,
+   "ni": -256.3,
+   "assets": 2387.2,
+   "liab": 2053.4,
+   "equity": 333.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2157.9,
+   "op": 274.4,
+   "ni": 335.8,
+   "assets": 3091.3,
+   "liab": 3385.2,
+   "equity": -293.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2324.9,
+   "op": 181.3,
+   "ni": 553.2,
+   "assets": 3110.1,
+   "liab": 3419.5,
+   "equity": -309.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2501.6,
+   "op": 538.7,
+   "ni": 453.6,
+   "assets": 2983.5,
+   "liab": 3149.3,
+   "equity": -165.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2548.2,
+   "op": 486.2,
+   "ni": 452.3,
+   "assets": 3325.2,
+   "liab": 4077.6,
+   "equity": -752.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2521.0,
+   "op": 689.1,
+   "ni": 508.4,
+   "assets": 2844.9,
+   "liab": 4642.1,
+   "equity": -1797.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 634.5,
+   "op": 127.0,
+   "ni": 110.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 638.8,
+   "op": 127.8,
+   "ni": 106.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 643.6,
+   "op": 87.9,
+   "ni": 102.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 624.7,
+   "op": 183.8,
+   "ni": 150.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 625.7,
+   "op": 168.4,
+   "ni": 125.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 634.4,
+   "op": 174.7,
+   "ni": 123.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 636.2,
+   "op": 162.2,
+   "ni": 108.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 629.5,
+   "op": 172.8,
+   "ni": 114.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 631.5,
+   "op": 164.8,
+   "ni": 95.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 637.3,
+   "op": 175.2,
+   "ni": 116.1
+  }
+ ]
+}

@@ -1,0 +1,187 @@
+{
+ "name": "SOFI",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "SoFi Technologies, Inc.",
+ "code": "SOFI",
+ "cik": "0001818874",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 442.7,
+   "op": -239.6,
+   "ni": -239.7,
+   "assets": null,
+   "liab": null,
+   "equity": -339.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 565.5,
+   "op": -328.5,
+   "ni": -224.1,
+   "assets": 8563.5,
+   "liab": 5509.9,
+   "equity": -120.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 984.9,
+   "op": -481.2,
+   "ni": -483.9,
+   "assets": 9176.3,
+   "liab": 4478.6,
+   "equity": 4377.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1573.5,
+   "op": -318.7,
+   "ni": -320.4,
+   "assets": 19007.7,
+   "liab": 13479.2,
+   "equity": 5208.1,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2023,
+   "rev": 2122.8,
+   "op": -301.2,
+   "ni": -300.7,
+   "assets": 30074.9,
+   "liab": 24519.9,
+   "equity": 5234.6,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 2674.9,
+   "op": 233.3,
+   "ni": 498.7,
+   "assets": 36251.0,
+   "liab": 29725.8,
+   "equity": 6525.1,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2025,
+   "rev": 3613.4,
+   "op": 525.9,
+   "ni": 481.3,
+   "assets": 50660.5,
+   "liab": 40171.0,
+   "equity": 10489.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 598.6,
+   "op": 15.3,
+   "ni": 17.4,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 697.1,
+   "op": 63.9,
+   "ni": 60.7,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 734.1,
+   "op": 59.9,
+   "ni": 332.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 771.8,
+   "op": 79.8,
+   "ni": 71.1,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 854.9,
+   "op": 112.2,
+   "ni": 97.3,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 961.6,
+   "op": 148.6,
+   "ni": 139.4,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1025.1,
+   "op": 185.3,
+   "ni": 173.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1100.4,
+   "op": 199.6,
+   "ni": 166.7,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1218.7,
+   "op": 204.3,
+   "ni": 156.6,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1385.1,
+   "op": 317.8,
+   "ni": 241.0,
+   "restated": true
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "updated": "2026-12-08",
- "count": 505,
+ "count": 566,
  "companies": [
   {
    "name": "A",
@@ -178,6 +178,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "AMC",
+   "code": "AMC",
+   "legal_name": "AMC ENTERTAINMENT HOLDINGS, INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "AMCR",
    "code": "AMCR",
    "legal_name": "Amcor plc",
@@ -304,6 +311,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "ASTS",
+   "code": "ASTS",
+   "legal_name": "AST SpaceMobile, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "ATO",
    "code": "ATO",
    "legal_name": "ATMOS ENERGY CORP",
@@ -360,6 +374,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "BABA",
+   "code": "BABA",
+   "legal_name": "Alibaba Group Holding Ltd",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "BAC",
    "code": "BAC",
    "legal_name": "BofA Finance LLC",
@@ -414,6 +435,13 @@
    "legal_name": "BUNGE GLOBAL SA",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "BIDU",
+   "code": "BIDU",
+   "legal_name": "Baidu, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "BIIB",
@@ -486,6 +514,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "BROS",
+   "code": "BROS",
+   "legal_name": "DUTCH BROS INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "BSX",
    "code": "BSX",
    "legal_name": "BOSTON SCIENTIFIC CORP",
@@ -540,6 +575,13 @@
    "legal_name": "CATERPILLAR INC",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "CAVA",
+   "code": "CAVA",
+   "legal_name": "CAVA Group, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "CB",
@@ -598,6 +640,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "CELH",
+   "code": "CELH",
+   "legal_name": "CELSIUS HOLDINGS, INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "CF",
    "code": "CF",
    "legal_name": "CF INDUSTRIES HOLDINGS, INC.",
@@ -631,6 +680,13 @@
    "legal_name": "Charter Communications, Inc.",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "CHWY",
+   "code": "CHWY",
+   "legal_name": "Chewy, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "CI",
@@ -794,6 +850,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "CRCL",
+   "code": "CRCL",
+   "legal_name": "CIRCLE INTERNET GROUP, INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "CRH",
    "code": "CRH",
    "legal_name": "CRH PUBLIC LTD CO",
@@ -815,11 +878,25 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "CROX",
+   "code": "CROX",
+   "legal_name": "CROCS, INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "CRWD",
    "code": "CRWD",
    "legal_name": "CROWDSTRIKE HOLDINGS, INC.",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "CRWV",
+   "code": "CRWV",
+   "legal_name": "CoreWeave, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "CSCO",
@@ -906,6 +983,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "DBX",
+   "code": "DBX",
+   "legal_name": "Dropbox, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "DD",
    "code": "DD",
    "legal_name": "DUPONT DE NEMOURS, INC.",
@@ -976,6 +1060,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "DKNG",
+   "code": "DKNG",
+   "legal_name": "DRAFTKINGS INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "DLR",
    "code": "DLR",
    "legal_name": "DIGITAL REALTY TRUST, INC.",
@@ -990,11 +1081,25 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "DNUT",
+   "code": "DNUT",
+   "legal_name": "Krispy Kreme, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "DOC",
    "code": "DOC",
    "legal_name": "Healthpeak Properties, Inc.",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "DOCU",
+   "code": "DOCU",
+   "legal_name": "DOCUSIGN, INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "DOV",
@@ -1037,6 +1142,13 @@
    "legal_name": "Duke Energy CORP",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "DUOL",
+   "code": "DUOL",
+   "legal_name": "Duolingo, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "DVA",
@@ -1116,6 +1228,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "ELF",
+   "code": "ELF",
+   "legal_name": "e.l.f. Beauty, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "ELV",
    "code": "ELV",
    "legal_name": "Elevance Health, Inc.",
@@ -1191,6 +1310,13 @@
    "legal_name": "ENTERGY CORP /DE/",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "ETSY",
+   "code": "ETSY",
+   "legal_name": "ETSY, INC",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "EVRG",
@@ -1317,6 +1443,13 @@
    "legal_name": "Fair Isaac Corp",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "FIG",
+   "code": "FIG",
+   "legal_name": "FIGMA, INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "FIS",
@@ -1473,6 +1606,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "GME",
+   "code": "GME",
+   "legal_name": "GameStop Corp.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "GNRC",
    "code": "GNRC",
    "legal_name": "GENERAC HOLDINGS INC.",
@@ -1506,6 +1646,13 @@
    "legal_name": "GLOBAL PAYMENTS INC.",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "GRAB",
+   "code": "GRAB",
+   "legal_name": "GRAB HOLDINGS LIMITED",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "GRMN",
@@ -1578,11 +1725,25 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "HIMS",
+   "code": "HIMS",
+   "legal_name": "HIMS & HERS HEALTH, INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "HLT",
    "code": "HLT",
    "legal_name": "Hilton Worldwide Holdings Inc.",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "HOG",
+   "code": "HOG",
+   "legal_name": "HARLEY-DAVIDSON, INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "HON",
@@ -1732,6 +1893,20 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "IONQ",
+   "code": "IONQ",
+   "legal_name": "IonQ, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
+   "name": "IOT",
+   "code": "IOT",
+   "legal_name": "SAMSARA INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "IP",
    "code": "IP",
    "legal_name": "INTERNATIONAL PAPER COMPANY",
@@ -1814,6 +1989,13 @@
    "legal_name": "JOHNSON CONTROLS INTERNATIONAL PLC",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "JD",
+   "code": "JD",
+   "legal_name": "JD.com, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "JKHY",
@@ -1928,6 +2110,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "LCID",
+   "code": "LCID",
+   "legal_name": "Lucid Group, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "LDOS",
    "code": "LDOS",
    "legal_name": "Leidos Holdings, Inc.",
@@ -1942,6 +2131,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "LEVI",
+   "code": "LEVI",
+   "legal_name": "LEVI STRAUSS & CO",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "LH",
    "code": "LH",
    "legal_name": "LABCORP HOLDINGS INC.",
@@ -1954,6 +2150,13 @@
    "legal_name": "L3HARRIS TECHNOLOGIES, INC. /DE/",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "LI",
+   "code": "LI",
+   "legal_name": "Li Auto Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "LII",
@@ -2040,6 +2243,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "LYFT",
+   "code": "LYFT",
+   "legal_name": "Lyft, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "LYV",
    "code": "LYV",
    "legal_name": "LIVE NATION ENTERTAINMENT, INC.",
@@ -2075,6 +2285,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "MAT",
+   "code": "MAT",
+   "legal_name": "MATTEL INC /DE/",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "MCD",
    "code": "MCD",
    "legal_name": "MCDONALDS CORP",
@@ -2103,6 +2320,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "MDB",
+   "code": "MDB",
+   "legal_name": "MONGODB, INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "MDLZ",
    "code": "MDLZ",
    "legal_name": "Mondelez International, Inc.",
@@ -2115,6 +2339,13 @@
    "legal_name": "Medtronic plc",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "MELI",
+   "code": "MELI",
+   "legal_name": "MercadoLibre, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "MET",
@@ -2250,6 +2481,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "MSTR",
+   "code": "MSTR",
+   "legal_name": "STRATEGY INC",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "MTB",
    "code": "MTB",
    "legal_name": "M&T BANK CORPORATION",
@@ -2269,6 +2507,13 @@
    "legal_name": "Micron Technology, Inc.",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "NBIS",
+   "code": "NBIS",
+   "legal_name": "NEBIUS GROUP N.V.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "NCLH",
@@ -2306,6 +2551,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "NET",
+   "code": "NET",
+   "legal_name": "Cloudflare, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "NFLX",
    "code": "NFLX",
    "legal_name": "Netflix, Inc.",
@@ -2318,6 +2570,13 @@
    "legal_name": "NISOURCE INC.",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "NIO",
+   "code": "NIO",
+   "legal_name": "NIO Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "NKE",
@@ -2437,6 +2696,13 @@
    "legal_name": "ONEOK, Inc.",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "OKTA",
+   "code": "OKTA",
+   "legal_name": "Okta, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "OMC",
@@ -2565,6 +2831,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "PINS",
+   "code": "PINS",
+   "legal_name": "Pinterest, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "PKG",
    "code": "PKG",
    "legal_name": "PACKAGING CORP OF AMERICA",
@@ -2670,6 +2943,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "PTON",
+   "code": "PTON",
+   "legal_name": "Peloton Interactive, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "PWR",
    "code": "PWR",
    "legal_name": "Quanta Services, Inc.",
@@ -2696,6 +2976,20 @@
    "legal_name": "QUALCOMM INC/DE",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "RBLX",
+   "code": "RBLX",
+   "legal_name": "Roblox Corporation",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
+   "name": "RBRK",
+   "code": "RBRK",
+   "legal_name": "RUBRIK, INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "RCL",
@@ -2733,11 +3027,25 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "RIVN",
+   "code": "RIVN",
+   "legal_name": "Rivian Automotive, Inc. / DE",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "RJF",
    "code": "RJF",
    "legal_name": "RAYMOND JAMES FINANCIAL, INC.",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "RKLB",
+   "code": "RKLB",
+   "legal_name": "ROCKET LAB CORP",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "RL",
@@ -2824,6 +3132,20 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "SE",
+   "code": "SE",
+   "legal_name": "Sea Limited",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
+   "name": "SHAK",
+   "code": "SHAK",
+   "legal_name": "SHAKE SHACK INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "SHOP",
    "code": "SHOP",
    "legal_name": "Shopify Inc.",
@@ -2859,6 +3181,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "SMR",
+   "code": "SMR",
+   "legal_name": "NUSCALE POWER CORPORATION",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "SNA",
    "code": "SNA",
    "legal_name": "Snap-on Inc",
@@ -2866,11 +3195,25 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "SNAP",
+   "code": "SNAP",
+   "legal_name": "SNAP INC",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "SNDK",
    "code": "SNDK",
    "legal_name": "Sandisk Corporation",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "SNOW",
+   "code": "SNOW",
+   "legal_name": "SNOWFLAKE INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "SNPS",
@@ -2885,6 +3228,13 @@
    "legal_name": "SOUTHERN CO",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "SOFI",
+   "code": "SOFI",
+   "legal_name": "SoFi Technologies, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "SOLV",
@@ -3006,6 +3356,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "TCOM",
+   "code": "TCOM",
+   "legal_name": "Trip.com Group Limited",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "TDG",
    "code": "TDG",
    "legal_name": "TransDigm Group Incorporated",
@@ -3018,6 +3375,13 @@
    "legal_name": "TELEDYNE TECHNOLOGIES INC",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "TEAM",
+   "code": "TEAM",
+   "legal_name": "Atlassian Corporation",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "TECH",
@@ -3067,6 +3431,13 @@
    "legal_name": "TKO GROUP HOLDINGS, INC.",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "TM",
+   "code": "TM",
+   "legal_name": "TOYOTA MOTOR CORP/",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "TMO",
@@ -3167,6 +3538,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "TWLO",
+   "code": "TWLO",
+   "legal_name": "TWILIO INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "TXN",
    "code": "TXN",
    "legal_name": "TEXAS INSTRUMENTS INC",
@@ -3186,6 +3564,20 @@
    "legal_name": "TYLER TECHNOLOGIES, INC.",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "U",
+   "code": "U",
+   "legal_name": "UNITY SOFTWARE INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
+   "name": "UAA",
+   "code": "UAA",
+   "legal_name": "UNDER ARMOUR, INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "UAL",
@@ -3363,6 +3755,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "W",
+   "code": "W",
+   "legal_name": "Wayfair Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "WAB",
    "code": "WAB",
    "legal_name": "WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORPORATION",
@@ -3433,6 +3832,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "WMG",
+   "code": "WMG",
+   "legal_name": "Warner Music Group Corp.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "WMT",
    "code": "WMT",
    "legal_name": "Walmart Inc.",
@@ -3496,6 +3902,13 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "XPEV",
+   "code": "XPEV",
+   "legal_name": "XPENG INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
    "name": "XYL",
    "code": "XYL",
    "legal_name": "Xylem Inc.",
@@ -3529,6 +3942,20 @@
    "legal_name": "Zebra Technologies Corporation",
    "market": "미국",
    "updated": "2026-12-07"
+  },
+  {
+   "name": "ZM",
+   "code": "ZM",
+   "legal_name": "Zoom Communications, Inc.",
+   "market": "미국",
+   "updated": "2026-12-08"
+  },
+  {
+   "name": "ZS",
+   "code": "ZS",
+   "legal_name": "ZSCALER, INC.",
+   "market": "미국",
+   "updated": "2026-12-08"
   },
   {
    "name": "ZTS",

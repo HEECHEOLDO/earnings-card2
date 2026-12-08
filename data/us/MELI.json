@@ -1,0 +1,218 @@
+{
+ "name": "MELI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MercadoLibre, Inc.",
+ "code": "MELI",
+ "cik": "0001099590",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 844.4,
+   "op": 181.1,
+   "ni": 136.4,
+   "assets": 1367.4,
+   "liab": 938.6,
+   "equity": 428.9,
+   "dps": 0.6,
+   "payout": 17.9,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2017,
+   "rev": 1216.5,
+   "op": 56.3,
+   "ni": 13.8,
+   "assets": 1673.2,
+   "liab": 1347.4,
+   "equity": 325.8,
+   "dps": 0.6,
+   "payout": 192.3,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2018,
+   "rev": 1439.7,
+   "op": -69.5,
+   "ni": -36.6,
+   "assets": 2239.5,
+   "liab": 1902.8,
+   "equity": 336.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2296.3,
+   "op": -153.2,
+   "ni": -172.0,
+   "assets": 4781.7,
+   "liab": 2699.7,
+   "equity": 1983.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3974.0,
+   "op": 128.0,
+   "ni": -1.0,
+   "assets": 6526.3,
+   "liab": 4874.8,
+   "equity": 1651.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 5710.0,
+   "op": 441.0,
+   "ni": 83.0,
+   "assets": 10101.0,
+   "liab": 8570.0,
+   "equity": 1531.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 7450.0,
+   "op": 1069.0,
+   "ni": 482.0,
+   "assets": 13736.0,
+   "liab": 11909.0,
+   "equity": 1827.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 10487.0,
+   "op": 2207.0,
+   "ni": 987.0,
+   "assets": 17612.0,
+   "liab": 14541.0,
+   "equity": 3071.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 15137.0,
+   "op": 2631.0,
+   "ni": 1911.0,
+   "assets": 25196.0,
+   "liab": 20845.0,
+   "equity": 4351.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 20335.0,
+   "op": 3201.0,
+   "ni": 1997.0,
+   "assets": 42667.0,
+   "liab": 35919.0,
+   "equity": 6748.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3765.0,
+   "op": 726.0,
+   "ni": 531.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3895.0,
+   "op": 557.0,
+   "ni": 397.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4378.0,
+   "op": 820.0,
+   "ni": 639.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 4191.0,
+   "op": 763.0,
+   "ni": 494.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 4803.0,
+   "op": 825.0,
+   "ni": 523.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 5205.0,
+   "op": 724.0,
+   "ni": 421.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 6136.0,
+   "op": 889.0,
+   "ni": 559.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 6065.0,
+   "op": 611.0,
+   "ni": 417.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 7055.0,
+   "op": 683.0,
+   "ni": 466.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 7506.0,
+   "op": 676.0,
+   "ni": 448.0
+  }
+ ]
+}

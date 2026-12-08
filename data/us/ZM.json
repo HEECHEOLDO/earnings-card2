@@ -1,0 +1,205 @@
+{
+ "name": "ZM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Zoom Communications, Inc.",
+ "code": "ZM",
+ "cik": "0001585521",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 1,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 151.5,
+   "op": -4.8,
+   "ni": -3.8,
+   "assets": null,
+   "liab": null,
+   "equity": -26.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 330.5,
+   "op": 6.2,
+   "ni": 7.6,
+   "assets": 354.6,
+   "liab": 202.5,
+   "equity": -7.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 622.7,
+   "op": 12.7,
+   "ni": 25.3,
+   "assets": 1289.8,
+   "liab": 455.9,
+   "equity": 833.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2651.4,
+   "op": 659.8,
+   "ni": 672.3,
+   "assets": 5298.0,
+   "liab": 1437.2,
+   "equity": 3860.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4099.9,
+   "op": 1063.6,
+   "ni": 1375.6,
+   "assets": 7551.3,
+   "liab": 1771.3,
+   "equity": 5780.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4393.0,
+   "op": 245.4,
+   "ni": 103.7,
+   "assets": 8128.1,
+   "liab": 1921.5,
+   "equity": 6206.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4527.2,
+   "op": 525.3,
+   "ni": 637.5,
+   "assets": 9929.8,
+   "liab": 1910.4,
+   "equity": 8019.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4665.4,
+   "op": 813.3,
+   "ni": 1010.2,
+   "assets": 10988.4,
+   "liab": 2053.3,
+   "equity": 9286.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 4868.8,
+   "op": 1123.6,
+   "ni": 1900.1,
+   "assets": 13556.2,
+   "liab": 2216.2,
+   "equity": 11340.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1162.5,
+   "op": 202.4,
+   "ni": 219.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1177.5,
+   "op": 182.8,
+   "ni": 207.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1184.1,
+   "op": 225.1,
+   "ni": 367.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1174.7,
+   "op": 241.6,
+   "ni": 254.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1217.2,
+   "op": 321.7,
+   "ni": 358.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1229.8,
+   "op": 310.4,
+   "ni": 612.9
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1247.0,
+   "op": 249.9,
+   "ni": 674.1
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1239.0,
+   "op": 310.5,
+   "ni": 425.7
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 1277.2,
+   "op": 314.3,
+   "ni": 1542.4
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 1290.6,
+   "op": 317.7,
+   "ni": 312.4
+  }
+ ]
+}

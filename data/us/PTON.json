@@ -1,0 +1,205 @@
+{
+ "name": "PTON",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Peloton Interactive, Inc.",
+ "code": "PTON",
+ "cik": "0001639825",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 435.0,
+   "op": -47.5,
+   "ni": -47.9,
+   "assets": null,
+   "liab": null,
+   "equity": -315.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 915.0,
+   "op": -202.3,
+   "ni": -195.6,
+   "assets": 864.5,
+   "liab": 462.0,
+   "equity": -538.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1825.9,
+   "op": -80.7,
+   "ni": -71.6,
+   "assets": 2981.8,
+   "liab": 1303.8,
+   "equity": 1678.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 4021.8,
+   "op": -187.8,
+   "ni": -189.0,
+   "assets": 4485.6,
+   "liab": 2731.5,
+   "equity": 1754.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3582.1,
+   "op": -2734.0,
+   "ni": -2827.7,
+   "assets": 4028.5,
+   "liab": 3435.6,
+   "equity": 592.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2800.2,
+   "op": -1197.1,
+   "ni": -1261.7,
+   "assets": 2769.1,
+   "liab": 3064.2,
+   "equity": -295.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2700.5,
+   "op": -529.0,
+   "ni": -551.9,
+   "assets": 2185.2,
+   "liab": 2704.3,
+   "equity": -519.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2490.8,
+   "op": -36.2,
+   "ni": -118.9,
+   "assets": 2125.3,
+   "liab": 2539.1,
+   "equity": -347.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 2446.0,
+   "op": 160.7,
+   "ni": 63.2,
+   "assets": 2189.1,
+   "liab": 2194.4,
+   "equity": -5.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 643.7,
+   "op": -63.4,
+   "ni": -30.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 586.0,
+   "op": 12.5,
+   "ni": -0.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 673.9,
+   "op": -45.9,
+   "ni": -92.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 624.0,
+   "op": -32.4,
+   "ni": -47.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 606.9,
+   "op": 29.6,
+   "ni": 21.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 550.8,
+   "op": 41.3,
+   "ni": 13.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 656.5,
+   "op": -14.3,
+   "ni": -38.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 630.9,
+   "op": 52.5,
+   "ni": 26.4
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 607.8,
+   "op": 81.2,
+   "ni": 61.7
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 559.2,
+   "op": 116.4,
+   "ni": 96.2
+  }
+ ]
+}

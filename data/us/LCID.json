@@ -1,0 +1,179 @@
+{
+ "name": "LCID",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Lucid Group, Inc.",
+ "code": "LCID",
+ "cik": "0001811210",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 4.6,
+   "op": -257.9,
+   "ni": -277.4,
+   "assets": 579.6,
+   "liab": 126.7,
+   "equity": -621.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 4.0,
+   "op": -599.2,
+   "ni": -719.4,
+   "assets": 1402.7,
+   "liab": 227.4,
+   "equity": -1318.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 27.1,
+   "op": -1530.4,
+   "ni": -2579.8,
+   "assets": 7881.7,
+   "liab": 3972.4,
+   "equity": 3909.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 608.2,
+   "op": -2594.0,
+   "ni": -1304.5,
+   "assets": 7879.2,
+   "liab": 3529.5,
+   "equity": 4349.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 595.3,
+   "op": -3099.6,
+   "ni": -2828.4,
+   "assets": 8512.7,
+   "liab": 3661.0,
+   "equity": 4851.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 807.8,
+   "op": -3020.8,
+   "ni": -2713.9,
+   "assets": 9647.9,
+   "liab": 4475.3,
+   "equity": 3872.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1353.8,
+   "op": -3501.8,
+   "ni": -2698.1,
+   "assets": 8387.0,
+   "liab": 5386.2,
+   "equity": 717.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 172.7,
+   "op": -729.9,
+   "ni": -680.9
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 200.6,
+   "op": -787.4,
+   "ni": -643.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 200.0,
+   "op": -770.5,
+   "ni": -992.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 235.0,
+   "op": -691.9,
+   "ni": -366.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 259.4,
+   "op": -803.0,
+   "ni": -539.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 336.6,
+   "op": -942.0,
+   "ni": -978.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 522.7,
+   "op": -1064.8,
+   "ni": -814.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 282.5,
+   "op": -989.5,
+   "ni": -1028.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 405.3,
+   "op": -1082.2,
+   "ni": -1034.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 350.3,
+   "op": -857.6,
+   "ni": -830.9
+  }
+ ]
+}

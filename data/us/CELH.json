@@ -1,0 +1,218 @@
+{
+ "name": "CELH",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "CELSIUS HOLDINGS, INC.",
+ "code": "CELH",
+ "cik": "0001341766",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 22.8,
+   "op": -2.8,
+   "ni": -3.1,
+   "assets": 17.7,
+   "liab": 6.8,
+   "equity": 10.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 36.2,
+   "op": -8.1,
+   "ni": -8.2,
+   "assets": 27.1,
+   "liab": 10.0,
+   "equity": 17.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 52.6,
+   "op": -10.6,
+   "ni": -11.2,
+   "assets": 34.6,
+   "liab": 22.8,
+   "equity": 11.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 75.1,
+   "op": -1.4,
+   "ni": 10.0,
+   "assets": 90.4,
+   "liab": 26.9,
+   "equity": 63.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 130.7,
+   "op": 7.9,
+   "ni": 8.5,
+   "assets": 131.3,
+   "liab": 27.0,
+   "equity": 104.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 314.3,
+   "op": -4.1,
+   "ni": 3.9,
+   "assets": 314.0,
+   "liab": 97.0,
+   "equity": 217.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 653.6,
+   "op": -157.8,
+   "ni": -187.3,
+   "assets": 1222.1,
+   "liab": 357.5,
+   "equity": 40.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1318.0,
+   "op": 266.4,
+   "ni": 226.8,
+   "assets": 1536.4,
+   "liab": 447.9,
+   "equity": 264.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1355.6,
+   "op": 155.7,
+   "ni": 145.1,
+   "assets": 1766.9,
+   "liab": 542.5,
+   "equity": 399.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2515.3,
+   "op": 141.1,
+   "ni": 108.0,
+   "assets": 5119.6,
+   "liab": 2178.2,
+   "equity": 1181.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 402.0,
+   "op": 94.2,
+   "ni": 79.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 265.7,
+   "op": -3.2,
+   "ni": 6.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 332.2,
+   "op": -18.5,
+   "ni": -18.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 329.3,
+   "op": 52.0,
+   "ni": 44.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 739.3,
+   "op": 143.0,
+   "ni": 99.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 725.1,
+   "op": -80.0,
+   "ni": -61.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 721.6,
+   "op": 26.1,
+   "ni": 24.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 782.6,
+   "op": 139.0,
+   "ni": 110.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 817.9,
+   "op": 75.3,
+   "ni": 55.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 847.2,
+   "op": 172.1,
+   "ni": 127.0
+  }
+ ]
+}

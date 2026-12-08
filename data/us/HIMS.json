@@ -1,0 +1,179 @@
+{
+ "name": "HIMS",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "HIMS & HERS HEALTH, INC.",
+ "code": "HIMS",
+ "cik": "0001773751",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 82.6,
+   "op": -74.4,
+   "ni": -72.1,
+   "assets": 72.1,
+   "liab": 20.6,
+   "equity": -139.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 148.8,
+   "op": -15.1,
+   "ni": -18.1,
+   "assets": 118.7,
+   "liab": 15.6,
+   "equity": -146.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 271.9,
+   "op": -115.0,
+   "ni": -107.7,
+   "assets": 420.6,
+   "liab": 86.0,
+   "equity": 334.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 526.9,
+   "op": -68.7,
+   "ni": -65.7,
+   "assets": 366.3,
+   "liab": 54.6,
+   "equity": 311.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 872.0,
+   "op": -29.5,
+   "ni": -23.5,
+   "assets": 441.2,
+   "liab": 97.2,
+   "equity": 344.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1476.5,
+   "op": 61.9,
+   "ni": 126.0,
+   "assets": 707.5,
+   "liab": 230.8,
+   "equity": 476.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2347.6,
+   "op": 105.6,
+   "ni": 128.4,
+   "assets": 2154.7,
+   "liab": 1613.8,
+   "equity": 540.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 315.6,
+   "op": 11.0,
+   "ni": 13.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 401.6,
+   "op": 22.4,
+   "ni": 75.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 481.1,
+   "op": 18.6,
+   "ni": 26.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 586.0,
+   "op": 57.9,
+   "ni": 49.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 544.8,
+   "op": 26.7,
+   "ni": 42.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 599.0,
+   "op": 11.8,
+   "ni": 15.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 617.8,
+   "op": 9.2,
+   "ni": 20.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 608.1,
+   "op": -78.3,
+   "ni": -92.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 753.2,
+   "op": -97.2,
+   "ni": -86.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 890.4,
+   "op": -66.1,
+   "ni": -33.0
+  }
+ ]
+}

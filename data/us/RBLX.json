@@ -1,0 +1,179 @@
+{
+ "name": "RBLX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Roblox Corporation",
+ "code": "RBLX",
+ "cik": "0001315098",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 508.4,
+   "op": -76.4,
+   "ni": -71.0,
+   "assets": null,
+   "liab": null,
+   "equity": -112.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 923.9,
+   "op": -266.1,
+   "ni": -253.3,
+   "assets": 1847.8,
+   "liab": 1735.4,
+   "equity": -232.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1919.2,
+   "op": -495.1,
+   "ni": -491.7,
+   "assets": 4560.6,
+   "liab": 3967.7,
+   "equity": 592.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2225.1,
+   "op": -923.8,
+   "ni": -924.4,
+   "assets": 5375.5,
+   "liab": 5070.5,
+   "equity": 305.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2799.3,
+   "op": -1259.1,
+   "ni": -1151.9,
+   "assets": 6168.1,
+   "liab": 6099.5,
+   "equity": 68.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3602.0,
+   "op": -1063.3,
+   "ni": -935.4,
+   "assets": 7175.0,
+   "liab": 6966.3,
+   "equity": 209.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4890.6,
+   "op": -1232.3,
+   "ni": -1065.1,
+   "assets": 9557.0,
+   "liab": 9182.0,
+   "equity": 375.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 893.5,
+   "op": -237.9,
+   "ni": -205.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 919.0,
+   "op": -278.9,
+   "ni": -239.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 988.2,
+   "op": -244.1,
+   "ni": -219.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1035.0,
+   "op": -255.0,
+   "ni": -215.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1081.0,
+   "op": -322.0,
+   "ni": -278.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1360.0,
+   "op": -296.0,
+   "ni": -256.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1414.6,
+   "op": -359.3,
+   "ni": -316.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1442.0,
+   "op": -294.0,
+   "ni": -246.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1469.0,
+   "op": -229.0,
+   "ni": -183.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1572.0,
+   "op": -283.0,
+   "ni": -227.0
+  }
+ ]
+}

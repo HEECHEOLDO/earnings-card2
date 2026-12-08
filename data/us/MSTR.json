@@ -1,0 +1,218 @@
+{
+ "name": "MSTR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "STRATEGY INC",
+ "code": "MSTR",
+ "cik": "0001050446",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 513.6,
+   "op": 109.5,
+   "ni": 92.2,
+   "assets": 768.3,
+   "liab": 216.1,
+   "equity": 566.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 503.8,
+   "op": 73.2,
+   "ni": 18.2,
+   "assets": 933.2,
+   "liab": 327.5,
+   "equity": 605.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 497.6,
+   "op": 4.0,
+   "ni": 22.5,
+   "assets": 855.8,
+   "liab": 326.0,
+   "equity": 529.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 486.3,
+   "op": -1.0,
+   "ni": 34.4,
+   "assets": 916.6,
+   "liab": 408.0,
+   "equity": 508.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 480.7,
+   "op": -13.6,
+   "ni": -7.5,
+   "assets": 1465.6,
+   "liab": 912.6,
+   "equity": 446.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 510.8,
+   "op": -784.5,
+   "ni": -535.5,
+   "assets": 3557.1,
+   "liab": 2578.2,
+   "equity": 979.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 499.3,
+   "op": -1275.7,
+   "ni": -1469.8,
+   "assets": 2410.3,
+   "liab": 2793.4,
+   "equity": -383.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 496.3,
+   "op": -115.0,
+   "ni": 429.1,
+   "assets": 4762.5,
+   "liab": 2597.6,
+   "equity": 2165.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 463.5,
+   "op": -1853.0,
+   "ni": -1166.7,
+   "assets": 25843.7,
+   "liab": 7613.7,
+   "equity": 30976.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 477.2,
+   "op": -5444.4,
+   "ni": -3848.2,
+   "assets": 61641.1,
+   "liab": 10598.1,
+   "equity": 44123.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 115.2,
+   "op": -203.7,
+   "ni": -53.1
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 111.4,
+   "op": -200.3,
+   "ni": -102.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 116.1,
+   "op": -432.6,
+   "ni": -340.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 120.7,
+   "op": -1016.4,
+   "ni": -670.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 111.1,
+   "op": -5921.4,
+   "ni": -4217.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": null,
+   "op": 14032.0,
+   "ni": 10020.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": null,
+   "op": 3890.8,
+   "ni": 2785.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 124.3,
+   "op": -14470.4,
+   "ni": -12542.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 122.4,
+   "op": -8331.0,
+   "ni": -8219.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": null,
+   "op": 20909.8,
+   "ni": 19533.0
+  }
+ ]
+}

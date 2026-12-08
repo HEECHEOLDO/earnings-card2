@@ -1,0 +1,205 @@
+{
+ "name": "CHWY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Chewy, Inc.",
+ "code": "CHWY",
+ "cik": "0001766502",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 1,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 2104.3,
+   "op": -337.9,
+   "ni": -338.1,
+   "assets": null,
+   "liab": null,
+   "equity": -83.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3532.8,
+   "op": -267.8,
+   "ni": -267.9,
+   "assets": 541.6,
+   "liab": 877.6,
+   "equity": -335.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 4846.7,
+   "op": -252.7,
+   "ni": -252.4,
+   "assets": 932.3,
+   "liab": 1336.3,
+   "equity": -404.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 7146.3,
+   "op": -90.5,
+   "ni": -92.5,
+   "assets": 1740.9,
+   "liab": 1742.9,
+   "equity": -55.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 8967.4,
+   "op": -73.6,
+   "ni": -75.2,
+   "assets": 2086.3,
+   "liab": 2071.5,
+   "equity": -39.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 10119.0,
+   "op": 56.4,
+   "ni": 49.9,
+   "assets": 2519.8,
+   "liab": 2359.6,
+   "equity": 160.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 11147.7,
+   "op": -23.6,
+   "ni": 39.6,
+   "assets": 3186.9,
+   "liab": 2676.6,
+   "equity": 510.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 11861.3,
+   "op": 112.6,
+   "ni": 392.7,
+   "assets": 3014.5,
+   "liab": 2753.0,
+   "equity": 389.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 12601.5,
+   "op": 254.3,
+   "ni": 222.8,
+   "assets": 3740.6,
+   "liab": 3370.1,
+   "equity": 370.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2877.7,
+   "op": 64.6,
+   "ni": 66.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2858.6,
+   "op": 32.1,
+   "ni": 299.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2877.6,
+   "op": 25.6,
+   "ni": 3.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 3247.4,
+   "op": -9.7,
+   "ni": 22.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3116.0,
+   "op": 76.9,
+   "ni": 62.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3104.2,
+   "op": 69.7,
+   "ni": 62.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3116.6,
+   "op": 65.2,
+   "ni": 59.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 3264.7,
+   "op": 42.5,
+   "ni": 39.2
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 3357.2,
+   "op": 128.5,
+   "ni": 94.8
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 3330.2,
+   "op": 92.0,
+   "ni": 80.5
+  }
+ ]
+}

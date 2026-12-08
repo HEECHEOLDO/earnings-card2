@@ -1,0 +1,140 @@
+{
+ "name": "RBRK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "RUBRIK, INC.",
+ "code": "RBRK",
+ "cik": "0001943896",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 1,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 599.8,
+   "op": -261.5,
+   "ni": -277.7,
+   "assets": null,
+   "liab": null,
+   "equity": -1087.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 627.9,
+   "op": -306.5,
+   "ni": -354.2,
+   "assets": 873.6,
+   "liab": 1578.2,
+   "equity": -1419.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 886.5,
+   "op": -1134.0,
+   "ni": -1154.8,
+   "assets": 1423.0,
+   "liab": 1976.7,
+   "equity": -524.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1316.2,
+   "op": -345.4,
+   "ni": -348.8,
+   "assets": 2915.4,
+   "liab": 3422.0,
+   "equity": -506.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 205.0,
+   "op": -168.3,
+   "ni": -176.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 236.2,
+   "op": -124.8,
+   "ni": -130.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 258.1,
+   "op": -116.1,
+   "ni": -114.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 278.5,
+   "op": -93.1,
+   "ni": -102.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 309.9,
+   "op": -94.5,
+   "ni": -95.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 350.2,
+   "op": -75.5,
+   "ni": -63.8
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 377.7,
+   "op": -82.4,
+   "ni": -87.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 387.1,
+   "op": -52.6,
+   "ni": -41.9
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 427.3,
+   "op": -71.9,
+   "ni": -61.8
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 461.5,
+   "op": -58.4,
+   "ni": -48.7
+  }
+ ]
+}

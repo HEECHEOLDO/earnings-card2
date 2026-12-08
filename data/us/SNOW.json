@@ -1,0 +1,192 @@
+{
+ "name": "SNOW",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "SNOWFLAKE INC.",
+ "code": "SNOW",
+ "cik": "0001640147",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 1,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 96.7,
+   "op": -185.5,
+   "ni": -178.0,
+   "assets": null,
+   "liab": null,
+   "equity": -312.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 264.7,
+   "op": -358.1,
+   "ni": -348.5,
+   "assets": 1012.7,
+   "liab": 621.0,
+   "equity": -544.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 592.0,
+   "op": -543.9,
+   "ni": -539.1,
+   "assets": 5921.7,
+   "liab": 985.3,
+   "equity": 4936.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1219.3,
+   "op": -715.0,
+   "ni": -679.9,
+   "assets": 6649.7,
+   "liab": 1600.7,
+   "equity": 5049.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2065.7,
+   "op": -842.3,
+   "ni": -796.7,
+   "assets": 7722.3,
+   "liab": 2253.7,
+   "equity": 5468.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2806.5,
+   "op": -1094.8,
+   "ni": -836.1,
+   "assets": 8223.4,
+   "liab": 3032.8,
+   "equity": 5190.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3626.4,
+   "op": -1456.0,
+   "ni": -1285.6,
+   "assets": 9033.9,
+   "liab": 6027.3,
+   "equity": 2132.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 4683.9,
+   "op": -1435.2,
+   "ni": -1331.6,
+   "assets": 12440.1,
+   "liab": 11050.4,
+   "equity": 1389.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 868.8,
+   "op": -355.3,
+   "ni": -316.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 942.1,
+   "op": -365.5,
+   "ni": -324.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 986.8,
+   "op": -386.7,
+   "ni": -327.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1042.1,
+   "op": -447.3,
+   "ni": -430.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1145.0,
+   "op": -340.3,
+   "ni": -298.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1212.9,
+   "op": -329.5,
+   "ni": -294.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1284.0,
+   "op": -318.2,
+   "ni": -309.6
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1391.0,
+   "op": -326.2,
+   "ni": -295.6
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 1546.8,
+   "op": -263.0,
+   "ni": -191.7
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 1735.4,
+   "op": -224.5,
+   "ni": -228.8
+  }
+ ]
+}
