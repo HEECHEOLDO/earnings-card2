@@ -25,12 +25,24 @@ const ENG_OK = /^(AI|IT|PER|PBR|ROE|EPS|ETF|KOSPI|KOSDAQ|S&P|NASDAQ|USD|KRW|YoY|
 function init() {   // 페이지 스크립트보다 먼저: fillText 자리 모으기
   const L = (window.__texts = []);
   const SG = (window.__segs = []);   // 굵은 선(그래프 선) 조각 — 글자를 가로지르는지 본다
+  const FB = (window.__fills = []);  // 칠한 상자 — 글자 뒤에 바탕을 깔았는지 (선 위에 바탕+글자면 겹침 아님)
+  window.__seq = 0;
   {
     const P0 = CanvasRenderingContext2D.prototype, cur = new WeakMap();
     const dev = (g, x, y) => { const t = g.getTransform(); return [t.a * x + t.c * y + t.e, t.b * x + t.d * y + t.f]; };
     const bp = P0.beginPath, mt = P0.moveTo, lt = P0.lineTo, st = P0.stroke, qc = P0.quadraticCurveTo, bc = P0.bezierCurveTo;
-    P0.beginPath = function () { cur.set(this, { segs: [], last: null }); return bp.apply(this, arguments); };
-    P0.moveTo = function (x, y) { const c = cur.get(this); if (c) c.last = dev(this, x, y); return mt.apply(this, arguments); };
+    P0.beginPath = function () { cur.set(this, { segs: [], last: null, pts: [] }); return bp.apply(this, arguments); };
+    const at = P0.arcTo, fl = P0.fill, fr = P0.fillRect;
+    P0.arcTo = function (a, b, c2, d) { const c = cur.get(this); if (c) { c.pts.push(dev(this, a, b), dev(this, c2, d)); } return at.apply(this, arguments); };
+    P0.fill = function () {
+      try { const c = cur.get(this); if (c) { const P = c.pts.concat(c.segs.flatMap(q => [[q[0], q[1]], [q[2], q[3]]])); if (c.last) P.push(c.last); if (P.length) { const xs = P.map(p => p[0]), ys = P.map(p => p[1]); FB.push({ c: this.canvas, b: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], q: ++window.__seq }); } } } catch (e) { /* 넘긴다 */ }
+      return fl.apply(this, arguments);
+    };
+    P0.fillRect = function (x, y, w, h) {
+      try { const a = dev(this, x, y), b = dev(this, x + w, y + h); FB.push({ c: this.canvas, b: [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])], q: ++window.__seq }); } catch (e) { /* 넘긴다 */ }
+      return fr.apply(this, arguments);
+    };
+    P0.moveTo = function (x, y) { const c = cur.get(this); if (c) { c.last = dev(this, x, y); c.pts.push(c.last); } return mt.apply(this, arguments); };
     const to = function (g, x, y) { const c = cur.get(g); if (!c) return; const p = dev(g, x, y); if (c.last) c.segs.push([c.last[0], c.last[1], p[0], p[1]]); c.last = p; };
     P0.lineTo = function (x, y) { to(this, x, y); return lt.apply(this, arguments); };
     P0.quadraticCurveTo = function (a, b, x, y) { to(this, x, y); return qc.apply(this, arguments); };
@@ -39,7 +51,7 @@ function init() {   // 페이지 스크립트보다 먼저: fillText 자리 모�
       try {
         const c = cur.get(this), t = this.getTransform(), lw = this.lineWidth * Math.hypot(t.a, t.b);
         if (c && c.segs.length && lw >= 3 && !(this.getLineDash() || []).length && this.globalAlpha > 0.3)
-          for (const s of c.segs) SG.push({ c: this.canvas, s, lw });
+          { const q = ++window.__seq; for (const s of c.segs) SG.push({ c: this.canvas, s, lw, q }); }
       } catch (e) { /* 넘긴다 */ }
       return st.apply(this, arguments);
     };
@@ -60,7 +72,7 @@ function init() {   // 페이지 스크립트보다 먼저: fillText 자리 모�
       const asc = m.actualBoundingBoxAscent || 0, dsc = m.actualBoundingBoxDescent || 0;
       let x0 = a === 'center' ? x - w / 2 : (a === 'right' || a === 'end') ? x - w : x;
       const sx = Math.hypot(t.a, t.b), sy = Math.hypot(t.c, t.d), rot = Math.abs(t.b) > 1e-6 || Math.abs(t.c) > 1e-6;
-      L.push({ c: this.canvas, s: String(s), x: t.e + x0 * sx, y: t.f + (y - asc) * sy, w: w * sx, h: (asc + dsc) * sy, rot, al: this.globalAlpha });
+      L.push({ q: ++window.__seq, c: this.canvas, s: String(s), x: t.e + x0 * sx, y: t.f + (y - asc) * sy, w: w * sx, h: (asc + dsc) * sy, rot, al: this.globalAlpha });
     } catch (e) { /* 측정 실패는 넘긴다 */ }
     return f0.apply(this, arguments);
   };
@@ -102,7 +114,9 @@ function analyze() {   // 페이지 안에서: 보이는 카드마다 비었는�
       for (const t of U) {
         if (t.w < 6 || t.h < 6) continue;
         const b = { x: t.x + 1, y: t.y + 1, w: t.w - 2, h: t.h - 2 };
-        const hit = SG.find(q => segHit(q.s, b, q.lw / 2));
+        const FBc = (window.__fills || []).filter(f => f.c === c);
+        const covered = (q) => FBc.some(f => f.q > q.q && f.q < t.q && f.b[0] <= b.x + 1 && f.b[1] <= b.y + 1 && f.b[2] >= b.x + b.w - 1 && f.b[3] >= b.y + b.h - 1 && (f.b[2] - f.b[0]) * (f.b[3] - f.b[1]) < b.w * b.h * 12);   // 선 다음·글자 전에 글자 크기쯤의 바탕
+        const hit = SG.find(q => segHit(q.s, b, q.lw / 2) && !covered(q));
         if (hit) ov.push('선 ⟷ ' + t.s.slice(0, 20));
       }
       const words = U.map(t => t.s).join(' ');
@@ -110,7 +124,7 @@ function analyze() {   // 페이지 안에서: 보이는 카드마다 비었는�
       const ds = [...words.matchAll(/(20\d\d)[.\-/년 ]\s?(\d{1,2})[.\-/월 ]\s?(\d{1,2})/g)].map(m => m[1] + String(m[2]).padStart(2, '0') + String(m[3]).padStart(2, '0'));
       out.push({ id: c.id || '(이름 없음)', w: c.width, h: c.height, blank, n: U.length, ov: [...new Set(ov)].slice(0, 8), eng: eng.slice(0, 12), last: ds.sort().pop() || null });
     }
-    (window.__texts || []).length = 0; (window.__segs || []).length = 0;   // 같은 배열을 비운다 (갈아 끼우면 가로채기가 옛 배열에 쓴다)
+    (window.__texts || []).length = 0; (window.__segs || []).length = 0; (window.__fills || []).length = 0;   // 같은 배열을 비운다 (갈아 끼우면 가로채기가 옛 배열에 쓴다)
     return out;
 }
 
