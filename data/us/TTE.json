@@ -1,0 +1,58 @@
+{
+ "name": "토탈에너지스",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TOTALENERGIES SE",
+ "code": "TTE",
+ "cik": "0000879764",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": false,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "ifrs": true,
+ "ccy_note": "해외 공시(20-F) 연간 실적 · 분기 실적은 숫자 자료로 공시하지 않음",
+ "annual": [
+  {
+   "p": 2015,
+   "rev": 143421.0,
+   "op": 2694.0,
+   "ni": 5087.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2016,
+   "rev": 127925.0,
+   "op": 5459.0,
+   "ni": 6196.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 149099.0,
+   "op": 7755.0,
+   "ni": 8631.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": []
+}

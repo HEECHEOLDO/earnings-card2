@@ -1,0 +1,71 @@
+{
+ "name": "니오",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "NIO INC.",
+ "code": "NIO",
+ "cik": "0001736541",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": false,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "ifrs": true,
+ "ccy_note": "해외 공시(20-F) 연간 실적 · 분기 실적은 숫자 자료로 공시하지 않음 · CNY → 그해 평균 환율로 달러 환산",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 720.1,
+   "op": -1395.6,
+   "ni": -1401.9,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 9.0,
+   "op": -705.6,
+   "ni": -630.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 18.2,
+   "op": -2267.7,
+   "ni": -2093.2,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 23.6,
+   "op": -3190.9,
+   "ni": -2918.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": []
+}

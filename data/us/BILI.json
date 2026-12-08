@@ -1,0 +1,58 @@
+{
+ "name": "빌리빌리",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BILIBILI INC.",
+ "code": "BILI",
+ "cik": "0001723690",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": false,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "ifrs": true,
+ "ccy_note": "해외 공시(20-F) 연간 실적 · 분기 실적은 숫자 자료로 공시하지 않음 · CNY → 그해 평균 환율로 달러 환산",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 3173.0,
+   "op": -713.3,
+   "ni": -680.7,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3675.9,
+   "op": -184.1,
+   "ni": -187.2,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4339.7,
+   "op": 160.8,
+   "ni": 170.7,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": []
+}

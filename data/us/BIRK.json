@@ -1,0 +1,58 @@
+{
+ "name": "버켄스탁",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BIRKENSTOCK HOLDING PLC",
+ "code": "BIRK",
+ "cik": "0001977102",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-08",
+ "ifrs": true,
+ "ccy_note": "해외 공시(20-F) 연간 실적 · 분기 실적은 숫자 자료로 공시하지 않음 · EUR → 그해 평균 환율로 달러 환산",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 1343.8,
+   "op": 392.5,
+   "ni": 202.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1590.4,
+   "op": 277.9,
+   "ni": 80.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1956.0,
+   "op": 456.4,
+   "ni": 207.7,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": []
+}

@@ -1,0 +1,58 @@
+{
+ "name": "리오토",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "LI AUTO INC.",
+ "code": "LI",
+ "cik": "0001791706",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": false,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "ifrs": true,
+ "ccy_note": "해외 공시(20-F) 연간 실적 · 분기 실적은 숫자 자료로 공시하지 않음 · CNY → 그해 평균 환율로 달러 환산",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 41.1,
+   "op": -268.9,
+   "ni": -352.8,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1449.3,
+   "op": -102.6,
+   "ni": -23.2,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 4238.4,
+   "op": -159.6,
+   "ni": -50.4,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": []
+}
