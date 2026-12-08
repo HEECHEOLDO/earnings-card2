@@ -110,7 +110,7 @@ function analyze() {   // 페이지 안에서: 보이는 카드마다 비었는�
       const ds = [...words.matchAll(/(20\d\d)[.\-/년 ]\s?(\d{1,2})[.\-/월 ]\s?(\d{1,2})/g)].map(m => m[1] + String(m[2]).padStart(2, '0') + String(m[3]).padStart(2, '0'));
       out.push({ id: c.id || '(이름 없음)', w: c.width, h: c.height, blank, n: U.length, ov: [...new Set(ov)].slice(0, 8), eng: eng.slice(0, 12), last: ds.sort().pop() || null });
     }
-    window.__texts = []; window.__segs = [];
+    (window.__texts || []).length = 0; (window.__segs || []).length = 0;   // 같은 배열을 비운다 (갈아 끼우면 가로채기가 옛 배열에 쓴다)
     return out;
 }
 

@@ -52,7 +52,7 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
       await page.evaluate(s => { const x = document.querySelector('#spans .preset[data-s="' + s + '"]'); if (x) x.click(); }, sp);
       await page.waitForTimeout(800);
       for (const c of pick) {
-        await page.evaluate(() => { window.__texts = []; window.__segs = []; });
+        await page.evaluate(() => { (window.__texts || []).length = 0; (window.__segs || []).length = 0; });
         const ok = await page.evaluate(c => window.__pc.go(c), c);
         if (!ok) continue;
         await settle(page);
@@ -68,7 +68,7 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
       if (what === 'flow' && k !== 'sankey') continue;
       const list = opts ? (opts.length > 60 ? sample(opts, +a1 || 40, 5) : opts) : [null];
       for (const o of list) {
-        await page.evaluate(() => { window.__texts = []; window.__segs = []; });
+        await page.evaluate(() => { (window.__texts || []).length = 0; (window.__segs || []).length = 0; });
         await page.evaluate(([k, o]) => window.__ig.go(k, o), [k, o]);
         await settle(page);
         report(what + '?k=' + k + (o != null ? '&o=' + encodeURIComponent(o) : ''), await page.evaluate(analyze));
