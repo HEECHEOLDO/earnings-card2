@@ -57,6 +57,7 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
         if (!ok) continue;
         await settle(page);
         report('price?code=' + c + '&span=' + sp, await page.evaluate(analyze));
+        if (n % 50 === 0) console.log('… ' + n + '장');
       }
     }
   } else {
