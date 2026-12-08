@@ -61,6 +61,13 @@ JS_FIND = r"""
     out.push({tag: el.tagName, top: r.top, left: r.left, w: r.width, h: r.height,
               src: el.getAttribute('src') || '', s: s.slice(0, 120)});
   }
+  if (out.length < 2) {
+    for (const el of document.querySelectorAll('header img, header svg, a[href="/"] img, a[href="./"] img, a[href="/"] svg, h1 img, #header img, .header img')) {
+      const r = el.getBoundingClientRect();
+      if (r.width < 24 || r.height < 12 || r.top > 300) continue;
+      out.push({tag: el.tagName, top: r.top, left: r.left, w: r.width, h: r.height, src: el.getAttribute('src') || '', s: 'header'});
+    }
+  }
   out.sort((a, b) => (a.top - b.top) || (a.left - b.left));
   return out.slice(0, 40);
 }
@@ -71,7 +78,7 @@ def hunt(page, url, d):
     found = []
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=40000)
-        page.wait_for_timeout(3500)
+        page.wait_for_timeout(6000)
     except Exception as e:                            # noqa: BLE001
         print("  열기 실패", url, str(e)[:120])
         return found
@@ -159,7 +166,7 @@ def main():
             print("==", kind, code, name, urls)
             got = []
             page = ctx.new_page()
-            for u in urls[:2]:
+            for u in urls[:3]:
                 if len([g for g in got if g["tag"] not in ("head",)]) >= 1:
                     break                             # 첫 주소에서 후보를 찾았으면 다음 주소는 안 본다
                 u = u if u.startswith("http") else "https://" + u
