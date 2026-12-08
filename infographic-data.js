@@ -1868,21 +1868,21 @@
         });
       });
     } },
-    { id: 'appusers', name: '앱 사용자 순위', icon: '📱', opts: [['all', '전체'], ['10', '10개'], ['5', '5개'], ['3', '3개']], build: function (k) {
+    { id: 'appusers', name: '앱 사용자 순위', icon: '📱', opts: [['10', '10개'], ['all', '전체'], ['5', '5개'], ['3', '3개']], build: function (k) {
       return WA().then(function (w) {
         var us = w.it.users.slice(0, k && k !== 'all' ? +k : 99);
         return { fn: 'apprank', o: { h1: w.it.name + ' 사용자 TOP' + us.length, wname: w.it.name, colHead: ['월 사용자'], c: '#2B6CD9',
           rows: us.map(function (r) { return { n: r.n, logo: w.logo[r.n], v: r.v, lab: r.v.toLocaleString() + '만' }; }) }, src: w.src };
       });
     } },
-    { id: 'apptime', name: '앱 사용시간 순위', icon: '⏱️', opts: [['all', '전체'], ['10', '10개'], ['5', '5개'], ['3', '3개']], build: function (k) {
+    { id: 'apptime', name: '앱 사용시간 순위', icon: '⏱️', opts: [['10', '10개'], ['all', '전체'], ['5', '5개'], ['3', '3개']], build: function (k) {
       return WA().then(function (w) {
         var t = function (v) { var e = v / 100; return e >= 1 ? (e >= 100 ? Math.round(e).toLocaleString() : e.toFixed(e >= 10 ? 0 : 1)) + '억 분' : Math.round(v).toLocaleString() + '백만 분'; };   // 백만 분 → 억 분
         return { fn: 'apprank', o: { h1: w.it.name + ' 사용시간 순위', wname: w.it.name, colHead: ['한 달 총 사용시간'], c: '#D6362C',
           rows: w.it.time.slice(0, k && k !== 'all' ? +k : 99).map(function (r) { return { n: r.n, logo: w.logo[r.n], v: r.v, lab: t(r.v) }; }) }, src: w.src };
       });
     } },
-    { id: 'apppercap', name: '1인당 사용시간', icon: '🙋', opts: [['all', '전체'], ['10', '10개'], ['5', '5개'], ['3', '3개']], build: function (k) {
+    { id: 'apppercap', name: '1인당 사용시간', icon: '🙋', opts: [['10', '10개'], ['all', '전체'], ['5', '5개'], ['3', '3개']], build: function (k) {
       return WA().then(function (w) {
         var U = {}; w.it.users.forEach(function (r) { U[r.n] = r.v; });
         var rows = w.it.time.filter(function (r) { return U[r.n]; }).map(function (r) { var m = r.v * 1e6 / (U[r.n] * 1e4); return { n: r.n, logo: w.logo[r.n], v: m, lab: (m >= 60 ? Math.floor(m / 60) + '시간 ' : '') + Math.round(m % 60) + '분' }; })
