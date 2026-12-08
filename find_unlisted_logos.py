@@ -53,6 +53,8 @@ LIST = {
     "00948685": ("버거킹", "Burger King", ["Burger King 2020 logo", "Burger King logo"], "burgerking.co.kr"),
     "01089855": ("맘스터치", "Mom's Touch", ["Mom's Touch logo"], "momstouch.co.kr"),
     "00514105": ("KFC", "KFC", ["KFC logo"], "kfckorea.com"),
+    # 토스트·분식
+    "01450752": ("이삭토스트", None, ["Isaac Toast logo", "이삭토스트 로고"], "isaac-toast.co.kr"),
     # 빵집
     "01995325": ("파리바게뜨", "Paris Baguette", ["Paris Baguette logo"], "paris.co.kr"),
     "01070750": ("성심당", None, ["성심당 로고"], "sungsimdangmall.co.kr"),
