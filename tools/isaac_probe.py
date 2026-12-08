@@ -18,7 +18,14 @@ doc = P.fetch_doc(rc) or ""
 txt = html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"</(TR|tr|P|p)>", "\n", doc)))
 lines = [re.sub(r"\s+", " ", l).strip() for l in txt.split("\n")]
 keys = re.compile(r"^(Ⅰ|Ⅱ|Ⅲ|Ⅳ|Ⅴ|Ⅵ|Ⅶ|Ⅷ|Ⅸ|Ⅹ|I+\.|[0-9]+\.)?\s*(매출|상품매출|제품매출|임대|기타매출|매출원가|매출총이익|판매비|급여|퇴직|복리후생|지급수수료|수수료|광고|판매촉진|감가상각|영업이익|영업외|기타수익|기타비용|금융|법인세|당기순이익|단위)")
-n = 0
+import flow_audit as FA  # noqa: E402
+for rows, tu, _ in FA._tables(doc):
+    t = " ".join(" ".join(x or "" for x in r) for r in rows)
+    if ("매출" in t and "영업이익" in t and "당기순이익" in t) or ("급여" in t and "지급수수료" in t and "광고" in t):
+        print("== 표 단위", tu)
+        for r in rows:
+            print("   ", " | ".join((x or "").strip()[:28] for x in r[:4]))
+n = 999
 for l in lines:
     if l and keys.search(l) and re.search(r"\d", l) and len(l) < 160:
         print("  ", l); n += 1
@@ -37,6 +44,9 @@ for u in (os.environ.get("CODES") or "").split(","):
     if u.startswith("http"):
         try:
             raw = urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read()
+            if u.endswith(".svg"):
+                import cairosvg
+                raw = cairosvg.svg2png(bytestring=raw, output_width=800)
             from PIL import Image
             im = Image.open(io.BytesIO(raw)); print("그림", u, im.size)
             b = io.BytesIO(); im.convert("RGBA").save(b, "PNG"); e = base64.b64encode(b.getvalue()).decode()
