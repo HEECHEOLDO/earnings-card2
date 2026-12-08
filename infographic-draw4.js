@@ -105,22 +105,40 @@
     var LG = o.series.some(function (s) { return s.logo; }) ? 50 : 0;   // 끝 이름표 앞 로고 자리
     var x0 = L + Math.ceil(aw) + 14, x1 = R - Math.ceil(lw) - 24 - LG;
     var xp = function (t) { return x0 + (x1 - x0) * t; }, yp = function (v) { return bot - (bot - top) * (v - lo) / (hi - lo); };
+    var SEGS = [], PL = [];   // 그래프 선 조각 · 놓은 이름표 (겹침 피하기)
+    o.series.forEach(function (s) { for (var i = 1; i < s.pts.length; i++) SEGS.push([xp(s.pts[i - 1][0]), yp(s.pts[i - 1][1]), xp(s.pts[i][0]), yp(s.pts[i][1])]); });
     gl.forEach(function (g) { var y = yp(g); X.strokeStyle = (o.zero != null && Math.abs(g - o.zero) < st / 1e3) ? T.ink : T.rule; X.lineWidth = 1.5; X.beginPath(); X.moveTo(x0, y); X.lineTo(x1, y); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 21); X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillText(o.fmt(g), x0 - 12, y); });
     X.textBaseline = 'alphabetic';
     o.ticks.forEach(function (t) { X.fillStyle = T.soft; X.font = font(700, 22); X.textAlign = 'center'; X.fillText(t[1], xp(t[0]), bot + 34); });
-    if (o.target != null) { var ty = yp(o.target); X.strokeStyle = T.ink; X.globalAlpha = 0.55; X.setLineDash([10, 8]); X.lineWidth = 2; X.beginPath(); X.moveTo(x0, ty); X.lineTo(x1, ty); X.stroke(); X.setLineDash([]); X.globalAlpha = 1; var tlab = function () { X.font = font(800, 19); var tl = o.targetLabel || '', tw = X.measureText(tl).width, tx = o.targetLeft ? x0 + 8 : x1 - 8 - tw; if (o.targetLeft) { X.fillStyle = 'rgba(250,250,248,0.92)'; X.fillRect(tx - 6, ty - 34, tw + 12, 30); } X.fillStyle = T.ink; X.textAlign = 'left'; X.fillText(tl, tx, ty - 12); }; if (!o.targetLeft) tlab(); }   // 왼쪽에 둘 때는 선을 다 그린 뒤 바탕을 깔고 쓴다
+    if (o.target != null) { var ty = yp(o.target); X.strokeStyle = T.ink; X.globalAlpha = 0.55; X.setLineDash([10, 8]); X.lineWidth = 2; X.beginPath(); X.moveTo(x0, ty); X.lineTo(x1, ty); X.stroke(); X.setLineDash([]); X.globalAlpha = 1; var tlab = function () {   // 기준선 이름 — 그래프 선과 안 겹치는 자리를 기준선 위·아래로 따라가며 찾는다 (선을 다 그린 뒤)
+        X.font = font(800, 19); var tl = o.targetLabel || '', tw = X.measureText(tl).width, cs = [], st0 = (x1 - x0 - tw - 16) / 24;
+        for (var d = 0; d <= 24; d++) { var cx = o.targetLeft ? x0 + 8 + d * st0 : x1 - 8 - tw - d * st0; cs.push([cx, ty - 30, tw, 22], [cx, ty + 8, tw, 22]); }
+        var b = window.__lab.freeSpot(cs, SEGS, PL, [x0, top - 4, x1, bot]);
+        if (!b) b = cs[0];
+        PL.push(b);
+        if (o.targetLeft) { X.fillStyle = 'rgba(250,250,248,0.92)'; X.fillRect(b[0] - 6, b[1] - 4, tw + 12, 30); }
+        X.fillStyle = T.ink; X.textAlign = 'left'; X.fillText(tl, b[0], b[1] + 18); }; }
     (o.bands || []).forEach(function (b) { X.fillStyle = 'rgba(16,18,22,0.05)'; X.fillRect(xp(b[0]), top, xp(b[1]) - xp(b[0]), bot - top); X.fillStyle = T.soft; X.font = font(700, 18); X.textAlign = 'center'; X.fillText(b[2], (xp(b[0]) + xp(b[1])) / 2, top + 20); });
     o.series.slice().reverse().forEach(function (s) {
       X.strokeStyle = s.c; X.lineWidth = s.w || 4; X.lineJoin = 'round'; X.beginPath();
       s.pts.forEach(function (p, i) { if (i) X.lineTo(xp(p[0]), yp(p[1])); else X.moveTo(xp(p[0]), yp(p[1])); }); X.stroke();
     });
-    if (o.target != null && o.targetLeft) tlab();
+    if (o.target != null) tlab();
     (o.marks || []).forEach(function (m) {                                // 최고·최저 같은 점 — 날짜와 값 (연합 그래픽식) · 그래프 안쪽에, 바탕을 깔고
       var x = xp(m.t), y = yp(m.v); X.fillStyle = m.c; X.beginPath(); X.arc(x, y, 8, 0, 7); X.fill(); X.strokeStyle = '#FAF8F4'; X.lineWidth = 3; X.stroke();
       X.font = font(800, 18); var w1 = X.measureText(m.lab).width; X.font = font(900, 24); var w = Math.max(w1, X.measureText(m.val).width);
-      var tx = Math.min(Math.max(x, x0 + w / 2 + 14), x1 - w / 2 - 14), ty = m.up || bot - y < 90 ? y - 46 : y + 34;
-      if (ty - 20 < top) ty = y + 34;
-      X.fillStyle = 'rgba(250,248,244,0.9)'; X.fillRect(tx - w / 2 - 6, ty - 20, w + 12, 54);
+      // 상자(날짜+값)를 점 가까이, 그래프 선과 안 겹치는 자리에 — 멀어지면 가는 선으로 잇는다
+      var bw = w + 12, bh = 54, cs = [];
+      for (var d = 0; d < 22; d++) {
+        var ups = [y - 14 - bh - d * 16], dns = [y + 14 + d * 16];
+        (m.up ? ups.concat(dns) : dns.concat(ups)).forEach(function (yy) { [x - bw / 2, x + 14, x - 14 - bw, x + 60, x - 60 - bw, x + 120, x - 120 - bw].forEach(function (xx) { cs.push([xx, yy, bw, bh]); }); });
+      }
+      var bx = window.__lab.freeSpot(cs, SEGS, PL, [x0, top - 6, x1, bot]) || [Math.min(Math.max(x - bw / 2, x0), x1 - bw), m.up ? y - 14 - bh : y + 14, bw, bh];
+      PL.push(bx);
+      var tx = bx[0] + bw / 2, ty = bx[1] + 20;
+      var cy = Math.max(bx[1], Math.min(bx[1] + bh, y)), cx = Math.max(bx[0], Math.min(bx[0] + bw, x));
+      if (Math.hypot(cx - x, cy - y) > 24) { X.strokeStyle = m.c; X.lineWidth = 1.5; X.globalAlpha = 0.7; X.beginPath(); X.moveTo(x, y); X.lineTo(cx, cy); X.stroke(); X.globalAlpha = 1; X.fillStyle = m.c; X.beginPath(); X.arc(x, y, 8, 0, 7); X.fill(); X.strokeStyle = '#FAF8F4'; X.lineWidth = 3; X.stroke(); }
+      X.fillStyle = 'rgba(250,248,244,0.9)'; X.fillRect(bx[0], bx[1], bw, bh);
       X.textAlign = 'center'; X.fillStyle = T.soft; X.font = font(800, 18); X.fillText(m.lab, tx, ty); X.fillStyle = m.c; X.font = font(900, 24); X.fillText(m.val, tx, ty + 26);
     });
     var ends = o.series.map(function (s) { var p = s.pts[s.pts.length - 1]; return { s: s, v: p[1], x: xp(p[0]), y: yp(p[1]) }; }).sort(function (a, b) { return a.y - b.y; });

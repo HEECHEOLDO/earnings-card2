@@ -299,7 +299,7 @@
     }
     var keyPts = [0, iHi, iLo, last];
     function freeBox(b, own) {
-      if (b[0] < L || b[0] + b[2] > R || b[1] < top - 40 || b[1] + b[3] > bot - 4) return false;
+      if (b[0] < L || b[0] + b[2] > R || b[1] < top - 40 || b[1] + b[3] > bot - 10) return false;   // 바닥 축선에 글자 아래가 닿지 않게
       if (placed.some(function (q) { return b[0] < q[0] + q[2] + 6 && b[0] + b[2] + 6 > q[0] && b[1] < q[1] + q[3] + 4 && b[1] + b[3] + 4 > q[1]; })) return false;
       function dist(i) { var px = xA(i), py = yA(pts[i].v); var dx = Math.max(b[0] - px, 0, px - b[0] - b[2]), dy = Math.max(b[1] - py, 0, py - b[1] - b[3]); return Math.sqrt(dx * dx + dy * dy); }
       var dOwn = dist(own), ox = xA(own), oy = yA(pts[own].v);

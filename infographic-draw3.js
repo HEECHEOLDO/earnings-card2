@@ -5,6 +5,28 @@
   var FF = "'Noto Sans KR', sans-serif";
   function font(w, px) { return w + ' ' + px + 'px ' + FF; }
   var base = window.__vc;
+  // 이름표 자리 찾기 — 그래프 선(segs: [x1,y1,x2,y2])·이미 놓은 상자(placed)와 안 겹치는 첫 후보 상자 [x,y,w,h]
+  function segBox(sg, b, m) {
+    var L2 = b[0] - m, R2 = b[0] + b[2] + m, T2 = b[1] - m, B2 = b[1] + b[3] + m, x1 = sg[0], y1 = sg[1], x2 = sg[2], y2 = sg[3];
+    if (Math.max(x1, x2) < L2 || Math.min(x1, x2) > R2 || Math.max(y1, y2) < T2 || Math.min(y1, y2) > B2) return false;
+    var a0 = 0, a1 = 1, dx = x2 - x1, dy = y2 - y1, P = [-dx, dx, -dy, dy], Q = [x1 - L2, R2 - x1, y1 - T2, B2 - y1];
+    for (var k = 0; k < 4; k++) { if (P[k] === 0) { if (Q[k] < 0) return false; continue; } var t = Q[k] / P[k]; if (P[k] < 0) { if (t > a1) return false; if (t > a0) a0 = t; } else { if (t < a0) return false; if (t < a1) a1 = t; } }
+    return true;
+  }
+  function freeSpot(cands, segs, placed, bd, m) {
+    m = m == null ? 7 : m;
+    var best = null, bn = 1e9;
+    for (var i = 0; i < cands.length; i++) {
+      var b = cands[i];
+      if (bd && (b[0] < bd[0] || b[1] < bd[1] || b[0] + b[2] > bd[2] || b[1] + b[3] > bd[3])) continue;
+      if ((placed || []).some(function (q) { return b[0] < q[0] + q[2] + 6 && b[0] + b[2] + 6 > q[0] && b[1] < q[1] + q[3] + 4 && b[1] + b[3] + 4 > q[1]; })) continue;
+      var n = 0; for (var j = 0; j < segs.length && n < bn; j++) if (segBox(segs[j], b, m)) n++;
+      if (!n) return b;
+      if (n < bn) { bn = n; best = b; }
+    }
+    return best;
+  }
+  window.__lab = { freeSpot: freeSpot, segBox: segBox };
   function rr(X, x, y, w, h, r) { r = Math.max(0, Math.min(r, w / 2, h / 2)); X.beginPath(); X.moveTo(x + r, y); X.arcTo(x + w, y, x + w, y + h, r); X.arcTo(x + w, y + h, x, y + h, r); X.arcTo(x, y + h, x, y, r); X.arcTo(x, y, x + w, y, r); X.closePath(); }
   function logoAt(X, im, x, y, r) {
     if (!im) return;
@@ -157,6 +179,9 @@
     for (var g = 0; g >= lo; g -= 10) { var y = yp(g); X.strokeStyle = g === 0 ? T.ink : T.rule; X.lineWidth = g === 0 ? 2 : 1; X.beginPath(); X.moveTo(x0, y); X.lineTo(x1, y); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 18); X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillText(g + '%', x0 - 10, y); }
     X.textBaseline = 'alphabetic';
     o.ticks.forEach(function (t) { X.fillStyle = T.soft; X.font = font(700, 18); X.textAlign = 'center'; X.fillText(t[1], xp(t[0]), bot + 30); });
+    var SEGS = [];
+    o.series.forEach(function (s) { for (var i = 1; i < s.pts.length; i++) SEGS.push([xp(s.pts[i - 1][0]), yp(s.pts[i - 1][1]), xp(s.pts[i][0]), yp(s.pts[i][1])]); });
+    var PL = [];
     o.series.forEach(function (s, k) {
       X.beginPath(); X.moveTo(xp(s.pts[0][0]), yp(0)); s.pts.forEach(function (p) { X.lineTo(xp(p[0]), yp(p[1])); }); X.lineTo(xp(s.pts[s.pts.length - 1][0]), yp(0)); X.closePath();
       X.globalAlpha = k === 0 ? 0.28 : 0.0; X.fillStyle = s.c; X.fill(); X.globalAlpha = 1;
@@ -169,8 +194,15 @@
       var m = s.pts.reduce(function (a, p) { return p[1] < a[1] ? p : a; }, s.pts[0]);
       if (m[0] > 0.95) return;               // 최저점이 지금이면 오른쪽 '지금' 표시로 충분
       X.fillStyle = s.c; X.beginPath(); X.arc(xp(m[0]), yp(m[1]), 7, 0, 7); X.fill();
-      X.font = font(800, 19); X.textAlign = xp(m[0]) > R - 160 ? 'right' : 'left'; var my = yp(m[1]) + 26; if (my > bot - 6) my = yp(m[1]) - 14;   // 바닥 눈금 줄에 닿으면 점 위로
-      X.fillText(s.n + ' ' + m[1].toFixed(0) + '%' + (m[2] ? ' (' + m[2] + ')' : ''), xp(m[0]) + (X.textAlign === 'right' ? -10 : 10), my);
+      // 최저점 이름 — 선과 안 겹치는 가장 가까운 자리 (멀면 가는 선으로 잇는다)
+      var lt = s.n + ' ' + m[1].toFixed(0) + '%' + (m[2] ? ' (' + m[2] + ')' : ''), px = xp(m[0]), py = yp(m[1]);
+      X.font = font(800, 19); var tw = X.measureText(lt).width, th = 22, cs = [];
+      for (var d = 0; d < 16; d++) [[px + 12, py + 8 + d * 14], [px - 12 - tw, py + 8 + d * 14], [px + 12, py - 8 - th - d * 14], [px - 12 - tw, py - 8 - th - d * 14], [px - tw / 2, py + 14 + d * 14], [px - tw / 2, py - 14 - th - d * 14]].forEach(function (c) { cs.push([c[0], c[1], tw, th]); });
+      var b = freeSpot(cs, SEGS, PL, [L, top - 10, R, bot - 4]) || [px + 10, py + 8, tw, th];
+      PL.push(b);
+      var cy = Math.max(b[1], Math.min(b[1] + th, py));
+      if (Math.abs(cy - py) > 26) { X.strokeStyle = s.c; X.lineWidth = 1.5; X.globalAlpha = 0.7; X.beginPath(); X.moveTo(px, py + (cy > py ? 8 : -8)); X.lineTo(px, cy > py ? b[1] - 2 : b[1] + th + 2); X.stroke(); X.globalAlpha = 1; }
+      X.fillStyle = s.c; X.textAlign = 'left'; X.fillText(lt, b[0], b[1] + 17);
     });
     // 오른쪽 끝: 지금 고점 대비 (겹치지 않게 아래로 민다)
     var ends = o.series.map(function (s) { var p = s.pts[s.pts.length - 1]; return { s: s, v: p[1], y: yp(p[1]) }; }).sort(function (a, b) { return a.y - b.y; });
