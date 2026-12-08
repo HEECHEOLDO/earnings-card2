@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+// 넓게 훑기 — 한 페이지 안에서 종목·카드·선택지를 바꿔 가며 그려 보고 글자 겹침(글끼리 · 그래프 선과 글)을 찾는다.
+//   node tools/line_sweep.js price [종목 수=300] [기간=1y,3y,10y]
+//   node tools/line_sweep.js infographic [회사별 카드 표본 수=40]
+//   node tools/line_sweep.js flow [표본 수=0(전부)]          돈의 흐름 카드
+// 결과: 문제 있는 것만 한 줄씩 (주소 · 내용). 끝에 개수.
+const { chromium } = require('playwright');
+const fs = require('fs'), path = require('path');
+const { init, analyze, ROOT, T } = require('./site_check.js');
+
+const [, , what = 'price', a1, a2] = process.argv;
+
+function sample(arr, n, seed) {
+  if (!n || arr.length <= n) return arr.slice();
+  let s = seed || 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const c = arr.slice(); for (let i = c.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [c[i], c[j]] = [c[j], c[i]]; }
+  return c.slice(0, n);
+}
+
+async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가 두 번 연속 같을 때)
+  let prev = -1, same = 0;
+  for (let t = 0; t < 40; t++) {
+    await page.waitForTimeout(150);
+    const n = await page.evaluate(() => (window.__texts || []).length);
+    if (n > 0 && n === prev) { if (++same >= 2) return; } else same = 0;
+    prev = n;
+  }
+}
+
+(async () => {
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 1200, height: 1500 } });
+  await ctx.addInitScript(init);
+  await ctx.route('http://site.local/**', r => {
+    const u = new URL(r.request().url()); const f = path.join(ROOT, decodeURIComponent(u.pathname));
+    if (f.startsWith(ROOT) && fs.existsSync(f) && fs.statSync(f).isFile()) r.fulfill({ body: fs.readFileSync(f), contentType: T[path.extname(f)] || 'application/octet-stream' });
+    else r.fulfill({ status: 404, body: '' });
+  });
+  const page = await ctx.newPage();
+  const errs = []; page.on('pageerror', e => errs.push(String(e.message || e).slice(0, 120)));
+  let bad = 0, n = 0;
+  const report = (id, res) => {
+    n++;
+    for (const c of res) if (c.ov.length || c.blank) { bad++; console.log('✗ ' + id + '  ' + (c.blank ? '비어 있음 ' : '') + c.ov.join(' | ')); }
+  };
+
+  if (what === 'price') {
+    await page.goto('http://site.local/price.html', { waitUntil: 'load' }); await page.waitForTimeout(5000);
+    const codes = await page.evaluate(() => window.__pc.list().map(x => x.code));
+    const pick = sample(codes, +a1 || 300, 11);
+    for (const sp of (a2 || '1y,3y,10y').split(',')) {
+      await page.evaluate(s => { const x = document.querySelector('#spans .preset[data-s="' + s + '"]'); if (x) x.click(); }, sp);
+      await page.waitForTimeout(800);
+      for (const c of pick) {
+        await page.evaluate(() => { window.__texts = []; window.__segs = []; });
+        const ok = await page.evaluate(c => window.__pc.go(c), c);
+        if (!ok) continue;
+        await settle(page);
+        report('price?code=' + c + '&span=' + sp, await page.evaluate(analyze));
+      }
+    }
+  } else {
+    await page.goto('http://site.local/' + what + '.html', { waitUntil: 'load' }); await page.waitForTimeout(6000);
+    const ids = await page.evaluate(() => window.__ig.ids());
+    for (const [k, opts] of ids) {
+      if (what === 'infographic' && k === 'sankey') continue;
+      if (what === 'flow' && k !== 'sankey') continue;
+      const list = opts ? (opts.length > 60 ? sample(opts, +a1 || 40, 5) : opts) : [null];
+      for (const o of list) {
+        await page.evaluate(() => { window.__texts = []; window.__segs = []; });
+        await page.evaluate(([k, o]) => window.__ig.go(k, o), [k, o]);
+        await settle(page);
+        report(what + '?k=' + k + (o != null ? '&o=' + encodeURIComponent(o) : ''), await page.evaluate(analyze));
+      }
+    }
+  }
+  if (errs.length) console.log('스크립트 오류: ' + [...new Set(errs)].slice(0, 5).join(' / '));
+  console.log(`== ${what}: ${n}장 · 문제 ${bad}`);
+  await b.close();
+})();

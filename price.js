@@ -287,7 +287,7 @@
     var iHi = vs.indexOf(mx), iLo = vs.lastIndexOf(mn);
     var placed = tickBoxes.slice(), dates = [], VD = [];   // VD: 지금 보이는 날짜 (영상)
     function segHit(x1, y1, x2, y2, b) {
-      var L2 = b[0] - 6, R2 = b[0] + b[2] + 6, T2 = b[1] - 6, B2 = b[1] + b[3] + 6;
+      var L2 = b[0] - 9, R2 = b[0] + b[2] + 9, T2 = b[1] - 9, B2 = b[1] + b[3] + 9;   // 선 굵기 절반 + 여유
       if (Math.max(x1, x2) < L2 || Math.min(x1, x2) > R2 || Math.max(y1, y2) < T2 || Math.min(y1, y2) > B2) return false;
       var a0 = 0, a1 = 1, dx = x2 - x1, dy = y2 - y1, P = [-dx, dx, -dy, dy], Q = [x1 - L2, R2 - x1, y1 - T2, B2 - y1];
       for (var k = 0; k < 4; k++) {
@@ -374,19 +374,29 @@
       var chg0 = (pts[last].v / pts[0].v - 1) * 100;
       X.font = font(700, 23); var cw = X.measureText('▲ ' + pct(chg0)).width;
       var bw = Math.max(ew, cw), bh = 76, cands = [];
-      // 점 왼쪽 → 점 바로 위·아래 → 조금씩 멀리, 선과 안 겹치는 가장 가까운 자리
-      for (var k = 0; k < 24; k++) {
+      // 점 왼쪽 → 점 바로 위·아래 → 조금씩 멀리(그래프 높이 끝까지·왼쪽으로도), 선과 안 겹치는 가장 가까운 자리
+      var KY = Math.ceil((bot - top + 80) / 18);
+      for (var k = 0; k < KY; k++) {
         cands.push([lx - 24 - bw, ly - bh / 2 - k * 18], [lx - 24 - bw, ly - bh / 2 + k * 18]);
         cands.push([R - bw, ly - 26 - bh - k * 18], [R - bw, ly + 26 + k * 18]);
       }
-      var by = null, bx = R - bw;
+      for (var sx = 1; sx <= 10; sx++) for (var k3 = 0; k3 < KY; k3++) {
+        cands.push([lx - 24 - bw - sx * 40, ly - bh / 2 - k3 * 18], [lx - 24 - bw - sx * 40, ly - bh / 2 + k3 * 18]);
+      }
+      function lineHits(cb) {
+        var cnt = 0, j0 = Math.max(1, Math.floor((cb[0] - 10 - pl) / (pr - pl) * (n - 1))), j1 = Math.min(last, Math.ceil((cb[0] + cb[2] + 10 - pl) / (pr - pl) * (n - 1)) + 1);
+        for (var jj = j0; jj <= j1; jj++) if (segHit(xA(jj - 1), yA(pts[jj - 1].v), xA(jj), yA(pts[jj].v), cb)) cnt++;
+        return cnt;
+      }
+      var by = null, bx = R - bw, best = null;
       for (var c0 = 0; c0 < cands.length; c0++) {
         var cb = [cands[c0][0], cands[c0][1], bw, bh];
         if (cb[0] < L || cb[0] + bw > R || cb[1] < top - 40 || cb[1] + bh > bot - 4) continue;
-        var hitL = false, j0 = Math.max(1, Math.floor((cb[0] - 10 - pl) / (pr - pl) * (n - 1))), j1 = Math.min(last, Math.ceil((cb[0] + bw + 10 - pl) / (pr - pl) * (n - 1)) + 1);
-        for (var jj = j0; jj <= j1 && !hitL; jj++) if (segHit(xA(jj - 1), yA(pts[jj - 1].v), xA(jj), yA(pts[jj].v), cb)) hitL = true;
-        if (!hitL) { bx = cb[0]; by = cb[1]; break; }
+        var nh = lineHits(cb);
+        if (!nh) { bx = cb[0]; by = cb[1]; break; }
+        if (!best || nh < best[2]) best = [cb[0], cb[1], nh];
       }
+      if (by === null && best) { bx = best[0]; by = best[1]; }      // 어디든 걸치면 가장 덜 걸치는 자리
       if (by === null) { bx = R - bw; by = ly - 26 - bh; }
       var cyb = Math.max(by, Math.min(by + bh, ly));
       if (Math.abs(cyb - ly) > 40 && bx + bw > lx - 10) { X.strokeStyle = color; X.globalAlpha = 0.5; X.lineWidth = 1.5; X.beginPath(); X.moveTo(lx, ly + (cyb > ly ? 14 : -14)); X.lineTo(lx, cyb > ly ? by - 4 : by + bh + 2); X.stroke(); X.globalAlpha = EA; }
@@ -943,5 +953,5 @@
     });
   });
 
-  window.__pc = { series: series, draw: draw, episodes: episodes, load: load, list: function () { return LIST; }, state: state };
+  window.__pc = { go: function (c) { var it = BY[String(c).toUpperCase()]; if (it) pick(it); return !!it; }, series: series, draw: draw, episodes: episodes, load: load, list: function () { return LIST; }, state: state };
 })();

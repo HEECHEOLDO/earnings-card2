@@ -2296,6 +2296,7 @@
     $('c-hint').textContent = '자료 불러오는 중…';
     loadAll().then(function () { return document.fonts && document.fonts.ready; }).then(function () {
       $('src-pill').textContent = ONLY ? '돈의 흐름 · 국내·미국 ' + Object.keys(D.flow || {}).length + '곳' : '인포그래픽 ' + (CARDS.length - 1) + '종 · ' + md(D.asof) + ' 기준';
+      window.__ig = { ids: function () { return CARDS.map(function (c) { var l = optsOf(c); return [c.id, l ? l.map(function (o) { return o[0]; }) : null]; }); }, go: function (k, o) { if (o != null) sel[k] = o; pick(k); } };   // 점검 도구용 (카드·선택지 목록)
       var qs = new URLSearchParams(location.search), k0 = qs.get('k'); if (qs.get('o')) sel[k0] = qs.get('o'); if (k0 && (qs.get('n') || qs.get('ord'))) { CFG[k0] = {}; if (qs.get('n')) CFG[k0].n = +qs.get('n'); if (qs.get('ord')) CFG[k0].ord = qs.get('ord'); }   // 세부 설정을 주소로도 (확인용)
       pick(ONLY || (CARDS.some(function (c) { return c.id === k0 && c.id !== 'sankey'; }) ? k0 : CARDS[0].id));
       // 경제·생활 카드는 자료가 아직 안 모인 게 있을 수 있다 → 미리 그려 보고 안 되면 단추를 숨긴다

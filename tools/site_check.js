@@ -24,11 +24,31 @@ const ENG_OK = /^(AI|IT|PER|PBR|ROE|EPS|ETF|KOSPI|KOSDAQ|S&P|NASDAQ|USD|KRW|YoY|
 
 function init() {   // 페이지 스크립트보다 먼저: fillText 자리 모으기
   const L = (window.__texts = []);
+  const SG = (window.__segs = []);   // 굵은 선(그래프 선) 조각 — 글자를 가로지르는지 본다
+  {
+    const P0 = CanvasRenderingContext2D.prototype, cur = new WeakMap();
+    const dev = (g, x, y) => { const t = g.getTransform(); return [t.a * x + t.c * y + t.e, t.b * x + t.d * y + t.f]; };
+    const bp = P0.beginPath, mt = P0.moveTo, lt = P0.lineTo, st = P0.stroke, qc = P0.quadraticCurveTo, bc = P0.bezierCurveTo;
+    P0.beginPath = function () { cur.set(this, { segs: [], last: null }); return bp.apply(this, arguments); };
+    P0.moveTo = function (x, y) { const c = cur.get(this); if (c) c.last = dev(this, x, y); return mt.apply(this, arguments); };
+    const to = function (g, x, y) { const c = cur.get(g); if (!c) return; const p = dev(g, x, y); if (c.last) c.segs.push([c.last[0], c.last[1], p[0], p[1]]); c.last = p; };
+    P0.lineTo = function (x, y) { to(this, x, y); return lt.apply(this, arguments); };
+    P0.quadraticCurveTo = function (a, b, x, y) { to(this, x, y); return qc.apply(this, arguments); };
+    P0.bezierCurveTo = function (a, b, c2, d, x, y) { to(this, x, y); return bc.apply(this, arguments); };
+    P0.stroke = function () {
+      try {
+        const c = cur.get(this), t = this.getTransform(), lw = this.lineWidth * Math.hypot(t.a, t.b);
+        if (c && c.segs.length && lw >= 3 && !(this.getLineDash() || []).length && this.globalAlpha > 0.3)
+          for (const s of c.segs) SG.push({ c: this.canvas, s, lw });
+      } catch (e) { /* 넘긴다 */ }
+      return st.apply(this, arguments);
+    };
+  }
   const P = CanvasRenderingContext2D.prototype, f0 = P.fillText;
   for (const k of ['clearRect', 'fillRect']) {   // 캔버스 전체를 지우면(다시 그리기) 그 캔버스 글 목록도 비운다
     const o = P[k];
     P[k] = function (x, y, w, h) {
-      try { const t = this.getTransform(); if (x <= 1 && y <= 1 && w * t.a >= this.canvas.width * 0.95 && h * t.d >= this.canvas.height * 0.95) { const c = this.canvas; for (let i = L.length - 1; i >= 0; i--) if (L[i].c === c) L.splice(i, 1); } } catch (e) { /* 넘긴다 */ }
+      try { const t = this.getTransform(); if (x <= 1 && y <= 1 && w * t.a >= this.canvas.width * 0.95 && h * t.d >= this.canvas.height * 0.95) { const c = this.canvas; for (let i = L.length - 1; i >= 0; i--) if (L[i].c === c) L.splice(i, 1); const S = window.__segs || []; for (let i = S.length - 1; i >= 0; i--) if (S[i].c === c) S.splice(i, 1); } } catch (e) { /* 넘긴다 */ }
       return o.apply(this, arguments);
     };
   }
@@ -46,17 +66,8 @@ function init() {   // 페이지 스크립트보다 먼저: fillText 자리 모�
   };
 }
 
-async function check(page, tab) {
-  const errs = [], miss = [], ext = [];
-  page.removeAllListeners('pageerror'); page.removeAllListeners('response');
-  page.on('pageerror', e => errs.push(String(e.message || e).slice(0, 140)));
-  page.removeAllListeners('requestfailed');
-  page.on('requestfailed', q => { if (!q.url().startsWith('http://site.local')) ext.push(new URL(q.url()).host); });
-  page.on('response', r => { if (r.status() === 404 && r.url().startsWith('http://site.local')) miss.push(r.url().replace('http://site.local/', '')); });
-  const url = 'http://site.local/' + (tab.includes('.') || tab.includes('?') ? tab.replace(/^([^?]+)(\?|$)/, (m, a, q) => (a.endsWith('.html') ? a : a + '.html') + q) : tab + '.html');
-  await page.goto(url, { waitUntil: 'load', timeout: 60000 });
-  await page.waitForTimeout(6000);
-  const r = await page.evaluate(() => {
+function analyze() {   // 페이지 안에서: 보이는 카드마다 비었는지·글자 겹침·선 겹침·영어·날짜
+
     const out = [];
     for (const c of document.querySelectorAll('canvas')) {
       if (c.width < 300 || c.height < 300 || !c.offsetParent) continue;
@@ -79,14 +90,41 @@ async function check(page, tab) {
       // 제목 자리 침범: 그래프 이름표(작은 글)가 카드 위 제목 칸(높이의 24% 안)으로 올라오면 — 제목은 따로 그려 목록에 없어서 자리로 본다
       const tb = Math.max(0, ...U.filter(t => t.h >= 38 && t.y < c.height * 0.25).map(t => t.y + t.h));   // 제목(큰 글) 아래 끝
       if (tb) for (const t of U) if (t.h < 30 && t.y < tb + 2 && t.y + t.h > c.height * 0.08 && t.x < c.width * 0.92) ov.push('제목 ⟷ ' + t.s.slice(0, 20));
+      // 그래프 선이 글자를 가로지르는지 (선 굵기 절반만큼 넓혀서)
+      const segHit = (s, b, m) => {
+        const L2 = b.x - m, R2 = b.x + b.w + m, T2 = b.y - m, B2 = b.y + b.h + m, [x1, y1, x2, y2] = s;
+        if (Math.max(x1, x2) < L2 || Math.min(x1, x2) > R2 || Math.max(y1, y2) < T2 || Math.min(y1, y2) > B2) return false;
+        let a0 = 0, a1 = 1; const dx = x2 - x1, dy = y2 - y1, P = [-dx, dx, -dy, dy], Q = [x1 - L2, R2 - x1, y1 - T2, B2 - y1];
+        for (let k = 0; k < 4; k++) { if (P[k] === 0) { if (Q[k] < 0) return false; continue; } const tt = Q[k] / P[k]; if (P[k] < 0) { if (tt > a1) return false; if (tt > a0) a0 = tt; } else { if (tt < a0) return false; if (tt < a1) a1 = tt; } }
+        return true;
+      };
+      const SG = (window.__segs || []).filter(q => q.c === c);
+      for (const t of U) {
+        if (t.w < 6 || t.h < 6) continue;
+        const b = { x: t.x + 1, y: t.y + 1, w: t.w - 2, h: t.h - 2 };
+        const hit = SG.find(q => segHit(q.s, b, q.lw / 2));
+        if (hit) ov.push('선 ⟷ ' + t.s.slice(0, 20));
+      }
       const words = U.map(t => t.s).join(' ');
       const eng = [...new Set((words.match(/[A-Za-z][A-Za-z&.'-]{3,}/g) || []))];
       const ds = [...words.matchAll(/(20\d\d)[.\-/년 ]\s?(\d{1,2})[.\-/월 ]\s?(\d{1,2})/g)].map(m => m[1] + String(m[2]).padStart(2, '0') + String(m[3]).padStart(2, '0'));
       out.push({ id: c.id || '(이름 없음)', w: c.width, h: c.height, blank, n: U.length, ov: [...new Set(ov)].slice(0, 8), eng: eng.slice(0, 12), last: ds.sort().pop() || null });
     }
-    window.__texts = [];
+    window.__texts = []; window.__segs = [];
     return out;
-  });
+}
+
+async function check(page, tab) {
+  const errs = [], miss = [], ext = [];
+  page.removeAllListeners('pageerror'); page.removeAllListeners('response');
+  page.on('pageerror', e => errs.push(String(e.message || e).slice(0, 140)));
+  page.removeAllListeners('requestfailed');
+  page.on('requestfailed', q => { if (!q.url().startsWith('http://site.local')) ext.push(new URL(q.url()).host); });
+  page.on('response', r => { if (r.status() === 404 && r.url().startsWith('http://site.local')) miss.push(r.url().replace('http://site.local/', '')); });
+  const url = 'http://site.local/' + (tab.includes('.') || tab.includes('?') ? tab.replace(/^([^?]+)(\?|$)/, (m, a, q) => (a.endsWith('.html') ? a : a + '.html') + q) : tab + '.html');
+  await page.goto(url, { waitUntil: 'load', timeout: 60000 });
+  await page.waitForTimeout(+process.env.WAIT || 6000);
+  const r = await page.evaluate(analyze);
   if (SHOT) {
     fs.mkdirSync(SHOT, { recursive: true });
     const el = await page.$('canvas#card, canvas#card-canvas, canvas#cv');
@@ -95,7 +133,8 @@ async function check(page, tab) {
   return { tab, errs, miss: [...new Set(miss)].filter(f => !KNOWN_404.test(f.split('?')[0])), ext: [...new Set(ext)], cards: r };
 }
 
-(async () => {
+module.exports = { init, analyze, ROOT, T };
+if (require.main === module) (async () => {
   const tabs = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1200, height: 1500 } });
