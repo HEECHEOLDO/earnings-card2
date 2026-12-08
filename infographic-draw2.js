@@ -101,10 +101,10 @@
     }
     logoAt(X, o.logo, xA - 70, yRev + hRev / 2 - 70, 40);
     lab(xA - 16, yRev + hRev / 2 - 6, 'right', '매출', o.money(rev), o.period);
-    lab(xB + nw + 14, yOp + Math.max(hOp, 0) / 2 - 20 - (hOp < 90 ? 30 : 0), 'left', o.op >= 0 ? '영업이익' : '영업손실', o.money(o.op), '100원 중 ' + Math.round(o.op / rev * 100) + '원', GREEN);
+    lab(xB + nw + 14, yOp + Math.max(hOp, 0) / 2 - 20 - (hOp < 90 ? 30 : 0), 'left', o.op >= 0 ? '영업이익' : '영업손실', o.money(Math.abs(o.op)), '100원 중 ' + Math.round(o.op / rev * 100) + '원', GREEN);
     lab(xB + nw + 14, yCost + Math.min(hCost / 2, 150) - 20, 'left', '영업비용', o.money(cost), '원가·판관비', RED);
-    if (nip > 0) lab(xC + nw + 14, yNi + Math.min(hNi / 2, 120) - 20 - (hNi < 90 ? 20 : 0), 'left', '순이익', o.money(ni), '100원 중 ' + Math.round(ni / rev * 100) + '원', GREEN);
-    else lab(xC + nw + 14, yNi + 20, 'left', '순손실', o.money(ni), '', T.down);
+    if (nip > 0) lab(xC + nw + 14, yNi + Math.min(hNi / 2, 120) - 20 - (hNi < 90 ? 20 : 0), 'left', '순이익', o.money(Math.abs(ni)), '100원 중 ' + Math.round(ni / rev * 100) + '원', GREEN);
+    else lab(xC + nw + 14, yNi + 20, 'left', '순손실', o.money(Math.abs(ni)), '', T.down);
     if (hTax > 0.5) lab(xC + nw + 14, yTax + Math.min(hTax / 2, 60) - 10 + (hTax < 60 ? 10 : 0), 'left', '세금·영업외', o.money(-tax), '', T.soft);
     if (extra > 0) { X.textAlign = 'right'; X.fillStyle = GREEN; X.font = font(800, 20); X.fillText('영업외이익 +' + o.money(extra), xB - 10, yEx + hEx / 2 + 7); }
     // 100원으로 다시 말하기
@@ -356,7 +356,7 @@
     nodes3.forEach(function (n) { l3.push({ n: n.n, v: money(n.v), y: n.y + Math.min(n.h, 120) / 2, c: n.c }); });
     if (yEx != null) l3.push({ n: '영업외이익', v: '+' + money(-nonop), y: yEx + (-nonop * s) / 2, c: G1 });
     labels(l3, xC + nw + 10, xD - xC - nw - 20);
-    var l4 = [{ n: ni >= 0 ? '순이익' : '순손실', v: money(ni), sub: p100(ni), y: yNi + Math.min(hNi, 140) / 2, c: G1, big: 1 }];
+    var l4 = [{ n: ni >= 0 ? '순이익' : '순손실', v: money(Math.abs(ni)), sub: p100(ni), y: yNi + Math.min(hNi, 140) / 2, c: G1, big: 1 }];
     n4.forEach(function (n) { l4.push({ n: n.n, v: '-' + money(n.v), y: n.y + n.h / 2, c: T.soft }); });
     labels(l4, xD + nw + 10, R - xD - nw - 10);
     window.__vcFoot(X, o.src);
@@ -558,7 +558,7 @@
     var top = TOP + 100, bot = BOT - 8, LH = Math.max(62, 54 * FS);
     // 위 이름표(총 매출 · 영업손실 · 영업비용)가 옆끼리 겹칠 만큼 기둥이 가까우면, 겹치는 수만큼 맨 위 자리를 더 비운다
     var HHl = 13 + 56 * FS + (window.__flowMargin ? 26 * FS : 0), lwl = function (nm, v) { return Math.max(tw(nm, 800, Math.round(22 * FS)), tw(v, 900, Math.round(30 * FS)), window.__flowMargin ? tw('이익률 -00%', 700, Math.round(17 * FS)) : 0) / 2 + 6; };
-    var wRl = lwl('총 매출', m(rev)), wLl = lwl('영업손실', m(op)), wEl = lwl('영업비용', m(opex)), lev = 1 + (x2 - x1 < wRl + wLl ? 1 : 0) + (x3 - x2 < wLl + wEl ? 1 : 0);
+    var wRl = lwl('총 매출', m(rev)), wLl = lwl('영업손실', m(Math.abs(op))), wEl = lwl('영업비용', m(opex)), lev = 1 + (x2 - x1 < wRl + wLl ? 1 : 0) + (x3 - x2 < wLl + wEl ? 1 : 0);
     var LB = LMODE() === 'B';                                        // 나안: 모자란 돈 막대 없이 영업비용 막대 안에 '못 채운 부분'을 빗금으로
     var LDOWN = LB || (window.__flowDir || 'down') === 'down';
     function place(s) {
@@ -630,8 +630,8 @@
     }
     above(x1 + nw / 2, g.yR, '총 매출', m(rev), BL);
     if (LB) {                                                               // 나안: 빗금 옆에 영업손실 → 그 밑에 순손실
-      var lnB = [['영업손실', 800, Math.round(22 * FS), DK, -36 * FS], [m(op), 900, Math.round(30 * FS), DK, 0]];
-      if (ni != null) lnB.push([(ni >= 0 ? '순이익 ' : '순손실 ') + m(ni), 800, Math.round(20 * FS), ni >= 0 ? GN : DK, 36 * FS]);
+      var lnB = [['영업손실', 800, Math.round(22 * FS), DK, -36 * FS], [m(Math.abs(op)), 900, Math.round(30 * FS), DK, 0]];
+      if (ni != null) lnB.push([(ni >= 0 ? '순이익 ' : '순손실 ') + m(Math.abs(ni)), 800, Math.round(20 * FS), ni >= 0 ? GN : DK, 36 * FS]);
       var cB = [], yH = g.yE + g.hG, hL1 = Math.max(8, g.hL), sideL = function (k) { return [x3 - 12, yH + hL1 * k + 18 * FS, 'right']; }, sideR = function (k) { return [x3 + nw + 12, yH + hL1 * k + 18 * FS, 'left']; };
       var ks = [0.5, 0.35, 0.65, 0.2, 0.8, 0, 1];
       if (!hasItems) ks.forEach(function (k) { cB.push(sideR(k)); });   // 오른쪽(세부 항목 자리)이 비었으면 빗금 오른쪽 먼저 — 왼쪽 매출원가 이름표와 헷갈리지 않게
@@ -640,14 +640,14 @@
       [0, 30, 60, 90].forEach(function (dy) { cB.push([x3 + nw / 2, yH + hL1 + 50 * FS + dy, 'center']); cB.push([x3 - 12, yH + hL1 + 50 * FS + dy, 'right']); cB.push([x3 + nw + 12, yH + hL1 + 40 * FS + dy, 'left']); });
       group(X, lnB, cB);
     } else if (LMODE() === 'A') {                                  // 가안: 영업손실 막대 옆에 영업손실 → 그 밑에 순손실 (한 덩어리)
-      var lnA = [['영업손실', 800, Math.round(22 * FS), DK, -36 * FS], [m(op), 900, Math.round(30 * FS), DK, 0], ['매출로 못 채운 비용', 700, Math.round(17 * FS), SOFT, 26 * FS]];
-      if (ni != null) lnA.push([(ni >= 0 ? '순이익 ' : '순손실 ') + m(ni), 800, Math.round(22 * FS), ni >= 0 ? GN : DK, 66 * FS]);
+      var lnA = [['영업손실', 800, Math.round(22 * FS), DK, -36 * FS], [m(Math.abs(op)), 900, Math.round(30 * FS), DK, 0], ['매출로 못 채운 비용', 700, Math.round(17 * FS), SOFT, 26 * FS]];
+      if (ni != null) lnA.push([(ni >= 0 ? '순이익 ' : '순손실 ') + m(Math.abs(ni)), 800, Math.round(22 * FS), ni >= 0 ? GN : DK, 66 * FS]);
       var cA = [], hLA = Math.max(2, g.hL);
       [0.3, 0.15, 0.5, 0, 0.7].forEach(function (k) { cA.push([x2 - 10, g.yL + hLA * k + 36 * FS, 'right']); cA.push([x2 + nw + 10, g.yL + hLA * k + 36 * FS, 'left']); });
       [0, 30, 60].forEach(function (dy) { cA.push([x2 + nw / 2, g.yL + hLA + 50 * FS + dy, 'center']); cA.push([x2 - 10, g.yL + hLA + 50 * FS + dy, 'right']); });
       group(X, lnA, cA);
     } else
-    above(x2 + nw / 2, g.yL, '영업손실', m(op), DK, (LMODE() ? '매출로 못 채운 비용' : '') + (MG ? (LMODE() ? ' · ' : '') + '이익률 ' + pc(op) : ''), function (ln, d0) {   // 영업손실 막대 왼쪽·아래 자리도 본다 (막대 위는 리본이 지나가는 일이 많다)
+    above(x2 + nw / 2, g.yL, '영업손실', m(Math.abs(op)), DK, (LMODE() ? '매출로 못 채운 비용' : '') + (MG ? (LMODE() ? ' · ' : '') + '이익률 ' + pc(op) : ''), function (ln, d0) {   // 영업손실 막대 왼쪽·아래 자리도 본다 (막대 위는 리본이 지나가는 일이 많다)
       var out = [], hL = Math.max(2, g.hL), top0 = 13 + 36 * FS + d0 + 22 * FS;
       if (LMODE() === 'A') [0.5, 0.3, 0.7].forEach(function (k) { out.unshift([x2 + nw + 10, g.yL + hL * k + top0 / 2 - 8, 'left']); });   // 가안: 막대 오른쪽(영업비용 쪽) 먼저
       [0.5, 0.3, 0.7, 0.15, 0.85].forEach(function (k) { out.push([x2 - 10, g.yL + hL * k + top0 / 2 - 8, 'right']); });
@@ -683,7 +683,7 @@
     var rb = Math.max.apply(null, g.right.map(function (r) { return r.y + Math.max(2, r.h); }).concat([lastR, g.low])), nx = R, ny = rb + 34 * FS;
     if (ny > BOT + 12) { nx = x4 - 12; ny = Math.max(g.low + 20, bot - 40); ny = Math.min(bot - 4, ny); }
     if (ni != null && !LMODE()) {                                             // 리본·다른 글자를 피해 자리 고르기
-      var lnN = [[m(ni), 900, Math.round(30 * FS), ni >= 0 ? GN : DK, 0], [ni >= 0 ? '순이익' : '순손실', 800, Math.round(22 * FS), ni >= 0 ? GN : DK, -36 * FS]].concat(MG ? [['이익률 ' + pc(ni), 700, Math.round(17 * FS), SOFT, 26 * FS]] : []), cN = [];   // 영업이익과 같은 크기
+      var lnN = [[m(Math.abs(ni)), 900, Math.round(30 * FS), ni >= 0 ? GN : DK, 0], [ni >= 0 ? '순이익' : '순손실', 800, Math.round(22 * FS), ni >= 0 ? GN : DK, -36 * FS]].concat(MG ? [['이익률 ' + pc(ni), 700, Math.round(17 * FS), SOFT, 26 * FS]] : []), cN = [];   // 영업이익과 같은 크기
       if (LMODE() === 'A') { var hL0 = Math.max(2, g.hL); [0, 16, 32].forEach(function (dy) { cN.push([x2 + nw / 2, g.yL + hL0 + 60 * FS + dy, 'center']); cN.push([x2 - 10, g.yL + hL0 + 56 * FS + dy, 'right']); cN.push([x2 + nw + 10, g.yL + hL0 + 56 * FS + dy, 'left']); }); }   // 가안: 순손실은 영업손실 막대 바로 밑
       [0, 16, 32, -16, -32, 48].forEach(function (dy) { cN.push([nx, ny + dy, 'right']); });
       [0, 20, 40].forEach(function (dy) { cN.push([R, BOT + 4 - dy, 'right']); cN.push([x4 - 12, Math.min(bot - 4, Math.max(g.low + 20, bot - 40)) - dy, 'right']); cN.push([x3 + nw / 2, g.yE + Math.max(2, g.hE) + 40 * FS + dy, 'center']); });
@@ -896,14 +896,14 @@
       group(X, lnC, cC);
     }
     var rx = x4 + nw + 10, mw = R - rx, lastR = -1e9;
-    var rl = (NL ? [] : [{ n: ni >= 0 ? '순이익' : '순손실', v: m(ni), sub: mg('이익률', ni), y: g.yN + Math.min(g.hN, 120) / 2, c: ni >= 0 ? GN : RD, big: 1 }]).concat(g.right.map(function (r) { return { n: r.n, v: m(r.v), y: r.y + r.h / 2, c: RD }; }));
+    var rl = (NL ? [] : [{ n: ni >= 0 ? '순이익' : '순손실', v: m(Math.abs(ni)), sub: mg('이익률', ni), y: g.yN + Math.min(g.hN, 120) / 2, c: ni >= 0 ? GN : RD, big: 1 }]).concat(g.right.map(function (r) { return { n: r.n, v: m(r.v), y: r.y + r.h / 2, c: RD }; }));
     // 위에서부터 쌓고, 바닥(데드존)을 넘으면 아래에서부터 밀어 올린다
     var rh = function (t) { return (t.big ? (t.sub ? 88 : 62) : (t.sub ? 80 : 54)) * FS; };   // 순이익 줄은 영업이익 크기라 더 높다
     var ry = rl.map(function (t) { var h = rh(t), y0 = Math.max(t.y - h / 2, lastR + 4); lastR = y0 + h; return y0; });
     for (var k2 = rl.length - 1, lim2 = BOT + 6; k2 >= 0; k2--) { var hh2 = rh(rl[k2]); if (ry[k2] + hh2 > lim2) ry[k2] = lim2 - hh2; lim2 = ry[k2] - 4; }
     if (NL) {                                                             // 순손실 이름표 — 빗금(나안)·순손실 막대(가안) 왼쪽에
       GID++;
-      var lnNL = [['순손실', 800, Math.round(22 * FS), '#8E2430', -36 * FS], [m(ni), 900, Math.round(30 * FS), '#8E2430', 0]], cNL = [], xa = LMODE() === 'A' ? xm : x4, yc = outs[outs.length - 1].y + outs[outs.length - 1].h - NL / 2;
+      var lnNL = [['순손실', 800, Math.round(22 * FS), '#8E2430', -36 * FS], [m(Math.abs(ni)), 900, Math.round(30 * FS), '#8E2430', 0]], cNL = [], xa = LMODE() === 'A' ? xm : x4, yc = outs[outs.length - 1].y + outs[outs.length - 1].h - NL / 2;
       [0, 20, -20, 40, 60, 90].forEach(function (dy) { cNL.push([xa - 12, yc + 14 * FS + dy, 'right']); });
       [0, 30, 60].forEach(function (dy) { cNL.push([xa + nw / 2, yc + NL / 2 + 60 * FS + dy, 'center']); });
       group(X, lnNL, cNL);
