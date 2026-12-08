@@ -14,11 +14,15 @@ if not path:
             if f.lower().startswith("corpcode") and f.endswith(".xml"):
                 path = os.path.join(root, f)
 print("파일", path)
-names = (os.environ.get("CODES") or "이삭").split(",")
-for e in ET.parse(path).getroot():
+names = [n for n in (os.environ.get("CODES") or "이삭").split(",") if n and not n.startswith("@")]
+for e in (ET.parse(path).getroot() if names else []):
     nm = e.findtext("corp_name") or ""
     if any(n in nm for n in names):
         cc = e.findtext("corp_code")
         res = C.api_get("list.json", {"corp_code": cc, "bgn_de": "20230101", "pblntf_ty": "F", "page_count": "5"}) or {}
         ls = [(x.get("report_nm"), x.get("rcept_dt")) for x in (res.get("list") or [])][:3]
         print(cc, nm, e.findtext("stock_code"), ls)
+for cc in [x[1:] for x in (os.environ.get("CODES") or "").split(",") if x.startswith("@")]:
+    if cc:
+        r = C.api_get("company.json", {"corp_code": cc}) or {}
+        print("회사", cc, r.get("corp_name"), r.get("ceo_nm"), r.get("adres"), r.get("hm_url"), r.get("induty_code"), r.get("est_dt"))
