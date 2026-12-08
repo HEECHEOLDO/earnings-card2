@@ -1713,7 +1713,7 @@ def main():
         def on_us(r):
             job, d, why, sec = r
             t_us[0] += sec
-            finish(job[2], d, "US", mu[job[2]].get("n"), why, job[4])
+            finish(job[2], d, "US", (mu.get(job[2]) or {}).get("n") or job[2], why, job[4])
         n = run_pool(work_us, jobs, min(W, 4), on_us, time_left)      # SEC 는 초당 10번까지 — 4개면 넉넉
         print("  미국 %d/%d곳 처리 · 한 곳 평균 %.1f초" % (n, len(jobs), t_us[0] / max(1, n)), flush=True)
     json.dump(fail, open(failp, "w", encoding="utf-8"), ensure_ascii=False, indent=0)

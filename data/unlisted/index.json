@@ -6,15 +6,6 @@
  },
  "companies": [
   {
-   "name": "01450752",
-   "code": "01450752",
-   "market": "비상장",
-   "sector": "",
-   "brand": "",
-   "annual_only": true,
-   "updated": "2026-12-08"
-  },
-  {
    "name": "CJ푸드빌",
    "code": "00357120",
    "market": "비상장",
@@ -339,11 +330,11 @@
    "updated": "2026-10-23"
   },
   {
-   "name": "당근마켓",
+   "name": "당근",
    "code": "01547845",
    "market": "비상장",
-   "sector": "플랫폼·앱",
-   "brand": "당근마켓",
+   "sector": "플랫폼",
+   "brand": "당근마켓, 당근페이",
    "annual_only": true,
    "updated": "2026-12-04"
   },
@@ -1008,7 +999,7 @@
    "name": "빗썸",
    "code": "01214044",
    "market": "비상장",
-   "sector": "플랫폼·앱",
+   "sector": "플랫폼",
    "brand": "빗썸",
    "annual_only": true,
    "updated": "2026-12-04"
@@ -1912,6 +1903,15 @@
    "brand": "삼프로TV, 3PROTV, 삼프로",
    "annual_only": true,
    "updated": "2026-12-01"
+  },
+  {
+   "name": "이삭토스트",
+   "code": "01450752",
+   "market": "비상장",
+   "sector": "외식",
+   "brand": "이삭토스트, 이삭",
+   "annual_only": true,
+   "updated": "2026-12-08"
   },
   {
    "name": "이스타항공",
