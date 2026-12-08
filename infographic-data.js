@@ -686,6 +686,9 @@
             cumNote = ' 누적';
           } else cumNote = ' (누적 자료 없음 · 분기)';
         }
+        // 순이익이 DART 재무제표 API 값과 다르면(매출·영업이익은 같은데) API 쪽 — 원문에서 다른 줄(계속영업 등)을 잡은 경우 (태림포장 '26.3Q)
+        var XC = f && !cumNote && !f.ccy_note && f.xcheck, xt = f ? Math.max(0.6, Math.abs(f.rev || 0) * 0.005) : 0;
+        if (XC && XC.ni != null && f.ni != null && Math.abs(XC.rev - f.rev) <= xt && Math.abs(XC.op - f.op) <= xt && Math.abs(XC.ni - f.ni) > xt) f = Object.assign({}, f, { ni: XC.ni });
         // 이 기간의 실제 숫자가 아닌 것(다른 기간 비중으로 나눈 매출 구분·영업비용 세부)은 그리지 않는다 — 실제 공시 숫자만
         if (f && f.seg_note) f.segs = [];
         if (f && f.items_from && f.items_from !== '본문') {   // '본문' = 이번 보고서 원문 표 (실제 값)
@@ -702,6 +705,7 @@
             // 매출총이익과 (매출 - 매출원가)가 다르면 맞는 쪽을 고른다 — 매출총이익 - 판관비 = 영업이익이면 매출총이익, 아니면 매출 - 매출원가 (보험사 등 다른 뜻의 GrossProfit)
             var g1 = f.gross, g2 = f.rev - (f.cogs || 0), gross = g1 != null ? g1 : g2;
             if (g1 != null && f.cogs != null && Math.abs(g1 - g2) > f.rev * 0.01) gross = (f.sga != null && Math.abs(g1 - f.sga - f.op) <= f.rev * 0.01) ? g1 : g2;
+            if (gross - f.op < -Math.max(0.6, f.rev * 0.005)) { gross = f.rev; f = Object.assign({}, f, { items: [], sga: null, rnd: null, sm: null, ga: null }); }   // 영업이익이 매출총이익보다 크면(기타 영업수익) 원가를 나누지 않고 매출 → 영업비용(매출−영업이익) + 영업이익으로 — 값은 그대로 맞게
             var opex = gross - f.op, items = (f.items || []).filter(function (x) { return !/총계$|합계$/.test(Array.isArray(x) ? x[0] : x.n); }).map(function (x) { return Array.isArray(x) ? { n: flowKo(enKo(krTidy(x[0]))), v: x[1] } : x; });
             if (!items.length) {                      // 영업비용 세부가 따로 없으면 손익계산서 항목으로
               if (f.rnd) items.push({ n: '연구개발비', v: f.rnd });
@@ -716,6 +720,7 @@
             if (items.length > 4) { etc += items.slice(4).reduce(function (t, x) { return t + x.v; }, 0); items = items.slice(0, 4); hasEtc['기타 영업비용'] = 1; }
             if (etc > 0) items.push({ n: Object.keys(hasEtc).length === 1 ? Object.keys(hasEtc)[0] : '기타 영업비용', v: etc });
             used = items.reduce(function (t, x) { return t + x.v; }, 0);
+            if (items.some(function (x) { return x.v < 0; })) items = [];   // 세부에 음수(환입 등)가 끼면 막대로 못 그린다 — 세부 없이 영업비용 한 줄로 (값은 그대로 맞게)
             if (opex <= 0 || used > opex * 1.005) items = [];   // 세부 합이 영업비용보다 크면(다른 기준) 숫자를 억지로 줄이지 않고 세부를 뺀다 — 값이 틀리면 안 된다
             var sg = (f.segs || []).map(function (x) { return Array.isArray(x) ? { n: flowShort(flowKo0(segKo(krTidy(x[0]))), true), v: x[1] } : x; }), sgT = sg.reduce(function (t, x) { return t + x.v; }, 0), small = 0;
             if (sgT > f.rev * 1.15 || sgT < f.rev * 0.85) { sg = []; sgT = 0; }   // 매출 구분 합이 총매출과 15% 넘게 다르면(다른 기준) 나누지 않는다 — 값이 틀리면 안 된다
