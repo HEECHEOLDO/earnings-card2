@@ -16,6 +16,8 @@
   // 공통 UI 규칙 (ui.css) — 각 탭 <style> 뒤에 붙도록 문서가 다 읽힌 뒤 머리말 끝에 넣는다
   (function () { function add() { if (document.getElementById('ui-css')) return; var l = document.createElement('link'); l.id = 'ui-css'; l.rel = 'stylesheet'; l.href = 'ui.css?v=1208a'; document.head.appendChild(l); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add(); })();
+  // 휴대폰에서 카드 받기 → 공유 창으로 사진 앱에 저장 (save-photo.js)
+  (function () { var sc = document.createElement('script'); sc.src = 'save-photo.js?v=1209a'; (document.head || root).appendChild(sc); })();
 
   function isDark() { return root.getAttribute('data-mode') === 'dark'; }
 
