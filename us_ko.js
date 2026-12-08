@@ -6,7 +6,7 @@ window.US_KO = {
   LLY:'일라이릴리', JPM:'JP모건', V:'비자', MA:'마스터카드', XOM:'엑슨모빌',
   UNH:'유나이티드헬스', JNJ:'존슨앤존슨', PG:'P&G', HD:'홈디포', COST:'코스트코',
   WMT:'월마트', KO:'코카콜라', PEP:'펩시코', MCD:'맥도날드', NKE:'나이키',
-  SBUX:'스타벅스', DIS:'디즈니', NFLX:'넷플릭스', NYT:'뉴욕타임스', AMD:'AMD', INTC:'인텔',
+  SBUX:'스타벅스', DIS:'디즈니', NFLX:'넷플릭스', NYT:'뉴욕타임스', SNAP:'스냅', PINS:'핀터레스트', RBLX:'로블록스', U:'유니티', SOFI:'소파이', DKNG:'드래프트킹스', ETSY:'엣시', CHWY:'츄이', W:'웨이페어', MAT:'마텔', LEVI:'리바이스', CROX:'크록스', PTON:'펠로톤', GME:'게임스탑', AMC:'AMC', ZM:'줌', DOCU:'도큐사인', DBX:'드롭박스', LYFT:'리프트', IONQ:'아이온큐', RKLB:'로켓랩', ASTS:'AST 스페이스모바일', SMR:'뉴스케일파워', HIMS:'힘스앤허스', DUOL:'듀오링고', CELH:'셀시어스', DNUT:'크리스피크림', BROS:'더치브로스', SHAK:'쉐이크쉑', CAVA:'카바', HOG:'할리데이비슨', UAA:'언더아머', ELF:'엘프 뷰티', CRCL:'서클', FIG:'피그마', CRWV:'코어위브', TWLO:'트윌리오', WMG:'워너뮤직', MELI:'메르카도리브레', TEAM:'아틀라시안', OKTA:'옥타', IOT:'샘사라', RBRK:'루브릭', AMD:'AMD', INTC:'인텔',
   QCOM:'퀄컴', TXN:'텍사스인스트루먼트', MU:'마이크론', ADBE:'어도비', CRM:'세일즈포스',
   ORCL:'오라클', CSCO:'시스코', IBM:'IBM', NOW:'서비스나우', AMAT:'어플라이드머티',
   LRCX:'램리서치', KLAC:'KLA', ASML:'ASML', ARM:'ARM', PLTR:'팔란티어',
