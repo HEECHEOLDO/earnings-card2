@@ -381,18 +381,19 @@
   /* 앱 순위 막대 — o.rows:[{n, logo, v, lab, pill, pillUp}] · 순위·로고·이름 | 막대(값 비례) + 값 | 오른쪽 끝 알약(성장률) */
   function apprank(X, o) {
     head(X, o);
-    var rows = o.rows, n = rows.length, top = TOP + (o.colHead ? 34 : 0), rowH = Math.min(140, (BOT - 30 - top) / n), NX = L + (rowH >= 100 ? 120 : 96);   // 줄이 적으면 줄을 넓히고 글자·로고도 키운다
-    var lr = Math.min(rowH >= 100 ? 34 : 22, rowH * 0.4), nf0 = rowH >= 100 ? 34 : rowH >= 60 ? 27 : 24, vf = rowH >= 100 ? 30 : 23, LX = rowH >= 100 ? L + 72 : L + 60;
+    var rows = o.rows, n = rows.length, top = TOP + (o.colHead ? 40 : 0), rowH = Math.min(140, (BOT - 30 - top) / n);
+    // 글자·로고를 줄 높이에 맞춰 키운다 (15줄에서도 이름·숫자 28px 이상 · 2026-12)
+    var nf0 = Math.max(28, Math.min(36, Math.round(rowH * 0.5))), vf = nf0, rf = nf0 - 2, lr = Math.max(19, Math.min(32, Math.round(rowH * 0.4))), LX = L + 40 + lr, NX = LX + lr + 14;
     X.font = font(800, nf0); var nmW = Math.max.apply(null, rows.map(function (r) { return X.measureText(r.n).width; }));
-    var x0 = Math.min(L + 330, NX + nmW + 24), xr = R - (o.pillCol ? 96 : 0), max = Math.max.apply(null, rows.map(function (r) { return r.v; }));
+    var x0 = Math.min(L + 380, NX + nmW + 22), xr = R - (o.pillCol ? 96 : 0), max = Math.max.apply(null, rows.map(function (r) { return r.v; }));
     X.font = font(900, vf); var labW = Math.max.apply(null, rows.map(function (r) { return X.measureText(r.lab).width; })) + 14, bw = xr - x0 - labW;
-    if (o.colHead) { X.fillStyle = T.soft; X.font = font(700, 19); X.textAlign = 'left'; X.fillText(o.colHead[0], x0, TOP + 14); if (o.pillCol) { X.textAlign = 'center'; X.fillText(o.colHead[1], R - 42, TOP + 14); } }
+    if (o.colHead) { X.fillStyle = T.soft; X.font = font(700, 22); X.textAlign = 'left'; X.fillText(o.colHead[0], x0, TOP + 14); if (o.pillCol) { X.textAlign = 'center'; X.fillText(o.colHead[1], R - 42, TOP + 14); } }
     rows.forEach(function (r, i) {
-      var y = top + i * rowH, cy = y + rowH / 2, bh = Math.min(rowH >= 100 ? 44 : 30, rowH * 0.5), w = Math.max(5, bw * r.v / max);
+      var y = top + i * rowH, cy = y + rowH / 2, bh = Math.min(44, Math.round(rowH * 0.5)), w = Math.max(5, bw * r.v / max);
       X.textBaseline = 'middle';
-      X.fillStyle = i < 3 ? T.ink : T.soft; X.font = font(800, rowH >= 100 ? 28 : 22); X.textAlign = 'right'; X.fillText(i + 1, L + 24, cy);
+      X.fillStyle = i < 3 ? T.ink : T.soft; X.font = font(800, rf); X.textAlign = 'right'; X.fillText(i + 1, L + 30, cy);
       if (r.logo) logoAt(X, r.logo, LX, cy, lr); else { X.fillStyle = T.rule; X.beginPath(); X.arc(LX, cy, lr, 0, 7); X.fill(); }
-      X.fillStyle = T.ink; X.textAlign = 'left'; var nf = nf0; X.font = font(800, nf); while (nf > 17 && X.measureText(r.n).width > x0 - NX - 12) { nf--; X.font = font(800, nf); } X.fillText(r.n, NX, cy + 1);
+      X.fillStyle = T.ink; X.textAlign = 'left'; var nf = nf0; X.font = font(800, nf); while (nf > 22 && X.measureText(r.n).width > x0 - NX - 12) { nf--; X.font = font(800, nf); } X.fillText(r.n, NX, cy + 1);
       X.fillStyle = r.c || o.c || T.down; rr(X, x0, cy - bh / 2, w, bh, Math.min(8, bh / 2)); X.fill();
       X.fillStyle = r.c || o.c || T.down; X.font = font(900, vf); X.fillText(r.lab, x0 + w + 10, cy + 1);
       if (r.pill) { var pf = rowH >= 100 ? 24 : 19, ph = rowH >= 100 ? 38 : 30; X.font = font(900, pf); var pw = X.measureText(r.pill).width + 22; X.fillStyle = r.pillUp === false ? T.down : T.up; rr(X, R - 42 - pw / 2, cy - ph / 2, pw, ph, ph / 2); X.fill(); X.fillStyle = '#fff'; X.textAlign = 'center'; X.fillText(r.pill, R - 42, cy + 1); }
