@@ -1,0 +1,179 @@
+{
+ "name": "TOST",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Toast, Inc.",
+ "code": "TOST",
+ "cik": "0001650164",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 665.0,
+   "op": -213.0,
+   "ni": -209.0,
+   "assets": null,
+   "liab": null,
+   "equity": -330.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 823.0,
+   "op": -220.0,
+   "ni": -248.0,
+   "assets": 776.0,
+   "liab": 398.0,
+   "equity": -471.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1705.0,
+   "op": -228.0,
+   "ni": -487.0,
+   "assets": 1735.0,
+   "liab": 644.0,
+   "equity": 1091.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2731.0,
+   "op": -384.0,
+   "ni": -275.0,
+   "assets": 1761.0,
+   "liab": 663.0,
+   "equity": 1098.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3865.0,
+   "op": -287.0,
+   "ni": -246.0,
+   "assets": 1958.0,
+   "liab": 764.0,
+   "equity": 1194.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4960.0,
+   "op": 16.0,
+   "ni": 19.0,
+   "assets": 2408.0,
+   "liab": 863.0,
+   "equity": 1545.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6153.0,
+   "op": 292.0,
+   "ni": 342.0,
+   "assets": 3145.0,
+   "liab": 1021.0,
+   "equity": 2124.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1242.0,
+   "op": 5.0,
+   "ni": 14.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1305.0,
+   "op": 34.0,
+   "ni": 56.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1338.0,
+   "op": 33.0,
+   "ni": 32.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1337.0,
+   "op": 43.0,
+   "ni": 56.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1550.0,
+   "op": 80.0,
+   "ni": 80.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1633.0,
+   "op": 84.0,
+   "ni": 105.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1633.0,
+   "op": 85.0,
+   "ni": 101.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1630.0,
+   "op": 110.0,
+   "ni": 126.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1908.0,
+   "op": 152.0,
+   "ni": 154.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1981.0,
+   "op": 165.0,
+   "ni": 169.0
+  }
+ ]
+}

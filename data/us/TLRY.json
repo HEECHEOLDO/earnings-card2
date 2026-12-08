@@ -1,0 +1,218 @@
+{
+ "name": "TLRY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Tilray Brands, Inc.",
+ "code": "TLRY",
+ "cik": "0001731348",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 5,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 20.5,
+   "op": -7.5,
+   "ni": -7.8,
+   "assets": 53.9,
+   "liab": 58.8,
+   "equity": -4.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 43.1,
+   "op": -57.8,
+   "ni": -67.7,
+   "assets": 656.7,
+   "liab": 459.0,
+   "equity": 813.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 179.3,
+   "op": -138.9,
+   "ni": -25.0,
+   "assets": 896.3,
+   "liab": 611.1,
+   "equity": 1234.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 405.3,
+   "op": -104.0,
+   "ni": -102.5,
+   "assets": 1737.9,
+   "liab": 463.0,
+   "equity": 1274.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 513.1,
+   "op": -132.2,
+   "ni": -367.4,
+   "assets": 6025.4,
+   "liab": 1560.0,
+   "equity": 4465.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 628.4,
+   "op": -610.4,
+   "ni": -476.8,
+   "assets": 5449.7,
+   "liab": 1008.3,
+   "equity": 4441.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 627.1,
+   "op": -1369.7,
+   "ni": -1452.7,
+   "assets": 4221.7,
+   "liab": 778.5,
+   "equity": 3329.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 788.9,
+   "op": -174.7,
+   "ni": -245.0,
+   "assets": 4221.7,
+   "liab": 778.5,
+   "equity": 3443.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 821.3,
+   "op": -2282.7,
+   "ni": -2186.7,
+   "assets": 2074.3,
+   "liab": 584.8,
+   "equity": 1520.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 915.5,
+   "op": -63.0,
+   "ni": -121.4,
+   "assets": 2328.0,
+   "liab": 721.3,
+   "equity": 1606.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 229.9,
+   "op": -16.5,
+   "ni": -31.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 200.0,
+   "op": -36.6,
+   "ni": -39.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 210.9,
+   "op": -42.2,
+   "ni": -85.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 185.8,
+   "op": -759.9,
+   "ni": -789.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 224.5,
+   "op": -1444.0,
+   "ni": -1272.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 209.5,
+   "op": 2.1,
+   "ni": -0.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 217.5,
+   "op": -22.3,
+   "ni": -44.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 206.7,
+   "op": -26.4,
+   "ni": -26.6
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 281.7,
+   "op": -16.5,
+   "ni": -49.6
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 257.1,
+   "op": -24.1,
+   "ni": -43.1
+  }
+ ]
+}

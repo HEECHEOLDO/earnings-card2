@@ -1,0 +1,218 @@
+{
+ "name": "ZG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ZILLOW GROUP, INC.",
+ "code": "ZG",
+ "cik": "0001617640",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 846.6,
+   "op": -192.9,
+   "ni": -220.4,
+   "assets": 3149.7,
+   "liab": 616.1,
+   "equity": 2533.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1076.8,
+   "op": -161.9,
+   "ni": -94.4,
+   "assets": 3230.5,
+   "liab": 569.7,
+   "equity": 2660.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1333.6,
+   "op": -129.0,
+   "ni": -119.9,
+   "assets": 4291.1,
+   "liab": 1023.9,
+   "equity": 3267.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2742.8,
+   "op": -247.5,
+   "ni": -305.4,
+   "assets": 6132.0,
+   "liab": 2696.6,
+   "equity": 3435.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1624.0,
+   "op": 109.0,
+   "ni": -162.0,
+   "assets": 7486.6,
+   "liab": 2744.7,
+   "equity": 4742.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2132.0,
+   "op": 239.0,
+   "ni": -528.0,
+   "assets": 10695.0,
+   "liab": 5354.0,
+   "equity": 5341.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1958.0,
+   "op": -93.0,
+   "ni": -101.0,
+   "assets": 6563.0,
+   "liab": 2081.0,
+   "equity": 4482.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1945.0,
+   "op": -270.0,
+   "ni": -158.0,
+   "assets": 6652.0,
+   "liab": 2126.0,
+   "equity": 4526.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2236.0,
+   "op": -197.0,
+   "ni": -112.0,
+   "assets": 5829.0,
+   "liab": 981.0,
+   "equity": 4848.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2583.0,
+   "op": -34.0,
+   "ni": 23.0,
+   "assets": 5685.0,
+   "liab": 801.0,
+   "equity": 4884.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 572.0,
+   "op": -38.0,
+   "ni": -17.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 581.0,
+   "op": -45.0,
+   "ni": -20.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 554.0,
+   "op": -69.0,
+   "ni": -52.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 598.0,
+   "op": -9.0,
+   "ni": 8.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 655.0,
+   "op": -11.0,
+   "ni": 2.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 676.0,
+   "op": -3.0,
+   "ni": 10.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 654.0,
+   "op": -11.0,
+   "ni": 3.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 708.0,
+   "op": 36.0,
+   "ni": 46.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 772.0,
+   "op": -10.0,
+   "ni": -4.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 724.0,
+   "op": -161.0,
+   "ni": -158.0
+  }
+ ]
+}

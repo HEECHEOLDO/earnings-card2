@@ -1,0 +1,179 @@
+{
+ "name": "PATH",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "UiPath, Inc.",
+ "code": "PATH",
+ "cik": "0001734722",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 1,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 336.2,
+   "op": -517.3,
+   "ni": -519.9,
+   "assets": null,
+   "liab": null,
+   "equity": -799.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 607.6,
+   "op": -110.3,
+   "ni": -92.4,
+   "assets": 866.5,
+   "liab": 448.2,
+   "equity": -803.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 892.3,
+   "op": -500.9,
+   "ni": -525.6,
+   "assets": 2572.4,
+   "liab": 650.5,
+   "equity": 1921.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1058.6,
+   "op": -348.3,
+   "ni": -328.4,
+   "assets": 2735.2,
+   "liab": 815.0,
+   "equity": 1920.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1308.1,
+   "op": -164.7,
+   "ni": -89.9,
+   "assets": 2954.8,
+   "liab": 938.6,
+   "equity": 2016.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1429.7,
+   "op": -162.6,
+   "ni": -73.7,
+   "assets": 2865.3,
+   "liab": 1019.5,
+   "equity": 1665.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1610.6,
+   "op": 56.8,
+   "ni": 282.3,
+   "assets": 2907.4,
+   "liab": 958.8,
+   "equity": 1948.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 335.1,
+   "op": -49.5,
+   "ni": -28.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 316.3,
+   "op": -103.3,
+   "ni": -86.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 354.7,
+   "op": -43.4,
+   "ni": -10.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 423.6,
+   "op": 33.6,
+   "ni": 51.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 356.6,
+   "op": -16.4,
+   "ni": -22.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 361.7,
+   "op": -20.2,
+   "ni": 1.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 411.1,
+   "op": 13.1,
+   "ni": 198.8
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 481.1,
+   "op": 80.3,
+   "ni": 104.5
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 418.4,
+   "op": 28.0,
+   "ni": 22.5
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 410.3,
+   "op": 31.6,
+   "ni": 36.1
+  }
+ ]
+}

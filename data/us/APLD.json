@@ -1,0 +1,169 @@
+{
+ "name": "APLD",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Applied Digital Corp.",
+ "code": "APLD",
+ "cik": "0001144879",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 5,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 0.0,
+   "op": -0.3,
+   "ni": -0.6,
+   "assets": 15.1,
+   "liab": 2.5,
+   "equity": -0.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 8.5,
+   "op": -20.9,
+   "ni": -23.5,
+   "assets": 120.0,
+   "liab": 40.7,
+   "equity": 79.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 55.4,
+   "op": -42.9,
+   "ni": -45.6,
+   "assets": 264.0,
+   "liab": 194.3,
+   "equity": 69.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 136.6,
+   "op": -98.3,
+   "ni": -149.7,
+   "assets": 762.9,
+   "liab": 638.0,
+   "equity": 124.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 228.6,
+   "op": -72.2,
+   "ni": -231.1,
+   "assets": 1870.1,
+   "liab": 1236.4,
+   "equity": 1044.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 611.3,
+   "op": -236.5,
+   "ni": -184.3,
+   "assets": 11707.2,
+   "liab": 7906.8,
+   "equity": 1608.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 43.3,
+   "op": -55.5,
+   "ni": -62.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 43.7,
+   "op": -28.3,
+   "ni": -64.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 34.8,
+   "op": 25.3,
+   "ni": -4.2,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 36.2,
+   "op": -12.8,
+   "ni": -138.7,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 52.9,
+   "op": -18.9,
+   "ni": -35.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 20.3,
+   "op": -10.4,
+   "ni": -52.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 80.9,
+   "op": -9.8,
+   "ni": -16.9,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 126.6,
+   "op": -31.0,
+   "ni": -14.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 126.6,
+   "op": -85.7,
+   "ni": -70.6
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 262.8,
+   "op": -62.4,
+   "ni": -184.1
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "name": "GPRO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "GOPRO, INC.",
+ "code": "GPRO",
+ "cik": "0001500435",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1185.5,
+   "op": -373.0,
+   "ni": -419.0,
+   "assets": 922.6,
+   "liab": 475.7,
+   "equity": 446.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1179.7,
+   "op": -163.5,
+   "ni": -182.9,
+   "assets": 850.2,
+   "liab": 551.5,
+   "equity": 298.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1148.3,
+   "op": -94.0,
+   "ni": -109.0,
+   "assets": 698.4,
+   "liab": 486.2,
+   "equity": 212.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1194.7,
+   "op": -2.3,
+   "ni": -14.6,
+   "assets": 792.8,
+   "liab": 559.3,
+   "equity": 233.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 891.9,
+   "op": -36.8,
+   "ni": -66.8,
+   "assets": 771.4,
+   "liab": 555.4,
+   "equity": 216.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1161.1,
+   "op": 113.2,
+   "ni": 371.2,
+   "assets": 1259.9,
+   "liab": 644.0,
+   "equity": 615.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1093.5,
+   "op": 39.0,
+   "ni": 28.8,
+   "assets": 1076.9,
+   "liab": 465.4,
+   "equity": 611.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1005.5,
+   "op": -75.5,
+   "ni": -53.2,
+   "assets": 968.0,
+   "liab": 412.1,
+   "equity": 555.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 801.5,
+   "op": -135.0,
+   "ni": -432.3,
+   "assets": 543.7,
+   "liab": 392.0,
+   "equity": 151.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 651.5,
+   "op": -83.3,
+   "ni": -92.6,
+   "assets": 428.0,
+   "liab": 350.6,
+   "equity": 77.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 186.2,
+   "op": -46.5,
+   "ni": -47.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 258.9,
+   "op": -8.0,
+   "ni": -8.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 200.9,
+   "op": -39.1,
+   "ni": -37.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 134.3,
+   "op": -45.2,
+   "ni": -46.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 152.6,
+   "op": -14.0,
+   "ni": -16.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 162.9,
+   "op": -15.9,
+   "ni": -27.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 201.7,
+   "op": -8.2,
+   "ni": -2.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 99.1,
+   "op": -57.2,
+   "ni": -76.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 104.9,
+   "op": -39.0,
+   "ni": -51.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 96.2,
+   "op": -48.0,
+   "ni": -85.8
+  }
+ ]
+}

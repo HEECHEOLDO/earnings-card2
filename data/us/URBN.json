@@ -1,0 +1,218 @@
+{
+ "name": "URBN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Urban Outfitters, Inc.",
+ "code": "URBN",
+ "cik": "0000912615",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 1,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 3545.8,
+   "op": 338.5,
+   "ni": 218.1,
+   "assets": 1953.4,
+   "liab": 668.6,
+   "equity": 1313.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3616.0,
+   "op": 259.9,
+   "ni": 108.3,
+   "assets": 2197.0,
+   "liab": 736.4,
+   "equity": 1300.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3950.6,
+   "op": 381.3,
+   "ni": 298.0,
+   "assets": 3320.6,
+   "liab": 1890.7,
+   "equity": 1489.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3983.8,
+   "op": 231.9,
+   "ni": 168.1,
+   "assets": 3530.7,
+   "liab": 2099.4,
+   "equity": 1455.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3449.7,
+   "op": 4.0,
+   "ni": 1.2,
+   "assets": 3890.6,
+   "liab": 2143.9,
+   "equity": 1477.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4548.8,
+   "op": 408.6,
+   "ni": 310.6,
+   "assets": 3720.1,
+   "liab": 1981.7,
+   "equity": 1745.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4795.2,
+   "op": 226.6,
+   "ni": 159.7,
+   "assets": 4109.7,
+   "liab": 2063.1,
+   "equity": 1792.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 5153.2,
+   "op": 369.8,
+   "ni": 287.7,
+   "assets": 4485.8,
+   "liab": 2132.9,
+   "equity": 2112.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 5550.7,
+   "op": 473.8,
+   "ni": 402.5,
+   "assets": 4710.8,
+   "liab": 2130.4,
+   "equity": 2580.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 6165.4,
+   "op": 605.6,
+   "ni": 464.9,
+   "assets": 5123.0,
+   "liab": 2268.8,
+   "equity": 2854.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1200.7,
+   "op": 74.6,
+   "ni": 61.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1352.0,
+   "op": 145.1,
+   "ni": 117.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1361.9,
+   "op": 128.7,
+   "ni": 102.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1636.1,
+   "op": 125.3,
+   "ni": 120.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1329.5,
+   "op": 128.2,
+   "ni": 108.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1504.8,
+   "op": 174.4,
+   "ni": 143.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1529.3,
+   "op": 144.3,
+   "ni": 116.4
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1801.8,
+   "op": 158.7,
+   "ni": 96.3
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1481.3,
+   "op": 139.7,
+   "ni": 115.7
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 1661.9,
+   "op": 288.7,
+   "ni": 240.7
+  }
+ ]
+}

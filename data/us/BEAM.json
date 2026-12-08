@@ -1,0 +1,179 @@
+{
+ "name": "BEAM",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Beam Therapeutics Inc.",
+ "code": "BEAM",
+ "cik": "0001745999",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 0.0,
+   "op": -75.2,
+   "ni": -78.3,
+   "assets": 156.1,
+   "liab": 55.2,
+   "equity": -201.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 0.0,
+   "op": -132.8,
+   "ni": -194.6,
+   "assets": 451.7,
+   "liab": 206.1,
+   "equity": 245.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 51.8,
+   "op": -392.5,
+   "ni": -370.6,
+   "assets": 1474.5,
+   "liab": 647.7,
+   "equity": 826.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 60.9,
+   "op": -338.5,
+   "ni": -289.1,
+   "assets": 1341.7,
+   "liab": 608.2,
+   "equity": 733.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 377.7,
+   "op": -176.5,
+   "ni": -132.5,
+   "assets": 1459.7,
+   "liab": 478.4,
+   "equity": 981.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 63.5,
+   "op": -415.6,
+   "ni": -376.7,
+   "assets": 1103.8,
+   "liab": 370.3,
+   "equity": 733.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 139.7,
+   "op": -383.7,
+   "ni": -80.0,
+   "assets": 1481.2,
+   "liab": 242.8,
+   "equity": 1238.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 11.8,
+   "op": -104.9,
+   "ni": -91.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 14.3,
+   "op": -106.5,
+   "ni": -96.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 30.1,
+   "op": -100.0,
+   "ni": -90.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 7.5,
+   "op": -119.3,
+   "ni": -108.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 8.5,
+   "op": -120.2,
+   "ni": -102.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 9.7,
+   "op": -126.8,
+   "ni": -112.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 114.1,
+   "op": -17.4,
+   "ni": 243.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 31.7,
+   "op": -107.2,
+   "ni": -94.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.5,
+   "op": -126.6,
+   "ni": -122.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.3,
+   "op": -141.3,
+   "ni": -134.4
+  }
+ ]
+}

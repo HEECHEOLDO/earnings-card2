@@ -1,0 +1,179 @@
+{
+ "name": "CRDO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Credo Technology Group Holding Ltd",
+ "code": "CRDO",
+ "cik": "0001807794",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 4,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 53.8,
+   "op": 2.1,
+   "ni": 1.3,
+   "assets": null,
+   "liab": null,
+   "equity": -9.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 58.7,
+   "op": -25.2,
+   "ni": -27.5,
+   "assets": 155.5,
+   "liab": 13.0,
+   "equity": -55.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 106.5,
+   "op": -22.0,
+   "ni": -22.2,
+   "assets": 375.7,
+   "liab": 41.5,
+   "equity": 334.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 184.2,
+   "op": -21.2,
+   "ni": -16.5,
+   "assets": 397.3,
+   "liab": 49.7,
+   "equity": 347.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 193.0,
+   "op": -37.1,
+   "ni": -28.4,
+   "assets": 601.9,
+   "liab": 61.7,
+   "equity": 540.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 436.8,
+   "op": 37.1,
+   "ni": 52.2,
+   "assets": 809.3,
+   "liab": 127.7,
+   "equity": 1286.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1335.1,
+   "op": 445.0,
+   "ni": 472.3,
+   "assets": 3350.1,
+   "liab": 370.3,
+   "equity": 2979.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 59.7,
+   "op": -14.5,
+   "ni": -9.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 72.0,
+   "op": -8.4,
+   "ni": -4.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 135.0,
+   "op": 26.2,
+   "ni": 29.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 170.0,
+   "op": 33.8,
+   "ni": 36.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 223.1,
+   "op": 60.7,
+   "ni": 63.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 268.0,
+   "op": 78.8,
+   "ni": 82.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 407.0,
+   "op": 149.6,
+   "ni": 157.1
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 437.0,
+   "op": 155.8,
+   "ni": 169.1
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 479.0,
+   "op": 120.7,
+   "ni": 129.4
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 540.2,
+   "op": 144.1,
+   "ni": 157.0
+  }
+ ]
+}

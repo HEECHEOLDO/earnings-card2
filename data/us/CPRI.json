@@ -1,0 +1,218 @@
+{
+ "name": "CPRI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CAPRI HOLDINGS LIMITED",
+ "code": "CPRI",
+ "cik": "0001530721",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 4494.0,
+   "op": 690.0,
+   "ni": 553.0,
+   "assets": 2409.6,
+   "liab": 814.6,
+   "equity": 1595.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 4719.0,
+   "op": 749.0,
+   "ni": 592.0,
+   "assets": 4059.0,
+   "liab": 2037.0,
+   "equity": 2034.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 5238.0,
+   "op": 735.0,
+   "ni": 543.0,
+   "assets": 6650.0,
+   "liab": 4214.0,
+   "equity": 2432.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 5551.0,
+   "op": -192.0,
+   "ni": -223.0,
+   "assets": 7946.0,
+   "liab": 5778.0,
+   "equity": 2168.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 4060.0,
+   "op": 19.0,
+   "ni": -62.0,
+   "assets": 7481.0,
+   "liab": 5324.0,
+   "equity": 2157.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 5654.0,
+   "op": 903.0,
+   "ni": 822.0,
+   "assets": 7480.0,
+   "liab": 4922.0,
+   "equity": 2558.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 5619.0,
+   "op": 679.0,
+   "ni": 616.0,
+   "assets": 7295.0,
+   "liab": 5446.0,
+   "equity": 1849.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4140.0,
+   "op": 59.0,
+   "ni": -229.0,
+   "assets": 6689.0,
+   "liab": 5089.0,
+   "equity": 1600.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3621.0,
+   "op": -26.0,
+   "ni": -1182.0,
+   "assets": 5213.0,
+   "liab": 4841.0,
+   "equity": -70.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 3474.0,
+   "op": 23.0,
+   "ni": 137.0,
+   "assets": 3273.0,
+   "liab": 3203.0,
+   "equity": 70.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 848.0,
+   "op": 11.0,
+   "ni": -14.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 878.0,
+   "op": -6.0,
+   "ni": 24.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1068.0,
+   "op": 26.0,
+   "ni": -547.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 827.0,
+   "op": -57.0,
+   "ni": -645.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 797.0,
+   "op": 16.0,
+   "ni": 53.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 856.0,
+   "op": -12.0,
+   "ni": -28.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1025.0,
+   "op": 46.0,
+   "ni": 116.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 796.0,
+   "op": -27.0,
+   "ni": -4.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 769.0,
+   "op": 17.0,
+   "ni": 69.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 809.0,
+   "op": 10.0,
+   "ni": 27.0
+  }
+ ]
+}

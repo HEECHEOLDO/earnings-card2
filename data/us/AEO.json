@@ -1,0 +1,218 @@
+{
+ "name": "AEO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "American Eagle Outfitters, Inc.",
+ "code": "AEO",
+ "cik": "0000919012",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 3609.9,
+   "op": 331.5,
+   "ni": 212.4,
+   "assets": 1801.8,
+   "liab": null,
+   "equity": 1204.6,
+   "dps": 0.55,
+   "payout": 42.7,
+   "yield": null,
+   "dps_adj": 0.55
+  },
+  {
+   "p": 2018,
+   "rev": 3795.5,
+   "op": 302.8,
+   "ni": 204.2,
+   "assets": 1981.5,
+   "liab": null,
+   "equity": 1246.8,
+   "dps": 0.5,
+   "payout": 43.4,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2019,
+   "rev": 4035.7,
+   "op": 337.1,
+   "ni": 261.9,
+   "assets": 3452.3,
+   "liab": null,
+   "equity": 1287.6,
+   "dps": 0.55,
+   "payout": 37.1,
+   "yield": null,
+   "dps_adj": 0.55
+  },
+  {
+   "p": 2020,
+   "rev": 4308.2,
+   "op": 233.3,
+   "ni": 191.3,
+   "assets": 3498.2,
+   "liab": null,
+   "equity": 1247.9,
+   "dps": 0.55,
+   "payout": 48.5,
+   "yield": null,
+   "dps_adj": 0.55
+  },
+  {
+   "p": 2021,
+   "rev": 3759.1,
+   "op": -271.3,
+   "ni": -209.3,
+   "assets": 3750.0,
+   "liab": null,
+   "equity": 1086.7,
+   "dps": 0.1375,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.1375
+  },
+  {
+   "p": 2022,
+   "rev": 5010.8,
+   "op": 591.1,
+   "ni": 419.6,
+   "assets": 3672.5,
+   "liab": null,
+   "equity": 1423.7,
+   "dps": 0.6775,
+   "payout": 27.2,
+   "yield": null,
+   "dps_adj": 0.6775
+  },
+  {
+   "p": 2023,
+   "rev": 4989.8,
+   "op": 247.0,
+   "ni": 125.1,
+   "assets": 3520.8,
+   "liab": null,
+   "equity": 1599.2,
+   "dps": 0.36,
+   "payout": 51.8,
+   "yield": null,
+   "dps_adj": 0.36
+  },
+  {
+   "p": 2024,
+   "rev": 5261.8,
+   "op": 222.7,
+   "ni": 170.0,
+   "assets": 3736.1,
+   "liab": null,
+   "equity": 1746.6,
+   "dps": 0.425,
+   "payout": 49.3,
+   "yield": null,
+   "dps_adj": 0.425
+  },
+  {
+   "p": 2025,
+   "rev": 5328.7,
+   "op": 427.3,
+   "ni": 329.4,
+   "assets": 4189.9,
+   "liab": null,
+   "equity": 1622.8,
+   "dps": 0.5,
+   "payout": 29.3,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2026,
+   "rev": 5547.2,
+   "op": 226.2,
+   "ni": 192.0,
+   "assets": 4359.4,
+   "liab": null,
+   "equity": 1805.3,
+   "dps": 0.5,
+   "payout": 44.4,
+   "yield": null,
+   "dps_adj": 0.5
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1291.1,
+   "op": 101.1,
+   "ni": 77.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1289.1,
+   "op": 106.1,
+   "ni": 80.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1604.6,
+   "op": 142.3,
+   "ni": 104.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1089.6,
+   "op": -85.2,
+   "ni": -64.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1283.7,
+   "op": 103.1,
+   "ni": 77.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1362.7,
+   "op": 112.6,
+   "ni": 91.3
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1811.3,
+   "op": 95.7,
+   "ni": 87.9
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1195.3,
+   "op": 28.2,
+   "ni": 23.5
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 1380.4,
+   "op": 211.4,
+   "ni": 134.1
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 1431.1,
+   "op": 94.6,
+   "ni": 75.2
+  }
+ ]
+}

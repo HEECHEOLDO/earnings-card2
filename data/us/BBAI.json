@@ -1,0 +1,166 @@
+{
+ "name": "BBAI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BigBear.ai Holdings, Inc.",
+ "code": "BBAI",
+ "cik": "0001836981",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 73.6,
+   "op": 6.4,
+   "ni": 6.2,
+   "assets": null,
+   "liab": null,
+   "equity": 11.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 145.6,
+   "op": -78.5,
+   "ni": -123.6,
+   "assets": 383.3,
+   "liab": 261.0,
+   "equity": 159.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 155.0,
+   "op": -110.5,
+   "ni": -111.4,
+   "assets": 195.3,
+   "liab": 233.2,
+   "equity": 9.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 155.2,
+   "op": -39.0,
+   "ni": -70.7,
+   "assets": 199.9,
+   "liab": 229.9,
+   "equity": -30.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 158.2,
+   "op": -133.4,
+   "ni": -295.5,
+   "assets": 343.8,
+   "liab": 347.5,
+   "equity": -3.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 127.7,
+   "op": -213.9,
+   "ni": -293.9,
+   "assets": 894.5,
+   "liab": 282.7,
+   "equity": 611.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 39.8,
+   "op": -16.7,
+   "ni": -14.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 41.5,
+   "op": -10.5,
+   "ni": -15.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 43.8,
+   "op": -8.1,
+   "ni": -138.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 34.8,
+   "op": -21.2,
+   "ni": -62.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 32.5,
+   "op": -90.3,
+   "ni": -228.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 33.1,
+   "op": -21.9,
+   "ni": 2.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 27.3,
+   "op": -80.5,
+   "ni": -5.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 34.4,
+   "op": -24.3,
+   "ni": -56.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 36.7,
+   "op": -28.6,
+   "ni": -25.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 43.6,
+   "op": -100.0,
+   "ni": -91.9
+  }
+ ]
+}

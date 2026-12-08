@@ -1,0 +1,218 @@
+{
+ "name": "CRSP",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CRISPR THERAPEUTICS AG",
+ "code": "CRSP",
+ "cik": "0001674416",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 5.2,
+   "op": -68.1,
+   "ni": -23.2,
+   "assets": 345.0,
+   "liab": 112.1,
+   "equity": 232.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 41.0,
+   "op": -64.6,
+   "ni": -68.4,
+   "assets": 271.3,
+   "liab": 83.5,
+   "equity": 187.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3.1,
+   "op": -158.9,
+   "ni": -165.0,
+   "assets": 489.0,
+   "liab": 96.8,
+   "equity": 392.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 289.6,
+   "op": 46.7,
+   "ni": 66.9,
+   "assets": 1066.8,
+   "liab": 127.3,
+   "equity": 939.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 0.7,
+   "op": -354.4,
+   "ni": -348.9,
+   "assets": 1828.0,
+   "liab": 163.7,
+   "equity": 1664.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 915.0,
+   "op": 373.5,
+   "ni": 377.7,
+   "assets": 2751.9,
+   "liab": 352.4,
+   "equity": 2399.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1.2,
+   "op": -673.2,
+   "ni": -650.2,
+   "assets": 2243.1,
+   "liab": 367.6,
+   "equity": 1875.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 371.2,
+   "op": -222.5,
+   "ni": -153.6,
+   "assets": 2229.6,
+   "liab": 346.8,
+   "equity": 1882.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 37.3,
+   "op": -466.6,
+   "ni": -366.3,
+   "assets": 2242.0,
+   "liab": 310.0,
+   "equity": 1932.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3.5,
+   "op": -664.6,
+   "ni": -581.6,
+   "assets": 2265.2,
+   "liab": 343.4,
+   "equity": 1921.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 0.5,
+   "op": -151.3,
+   "ni": -126.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 0.6,
+   "op": -110.1,
+   "ni": -85.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 35.7,
+   "op": -64.6,
+   "ni": -37.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 0.9,
+   "op": -148.4,
+   "ni": -136.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 0.9,
+   "op": -229.3,
+   "ni": -208.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.9,
+   "op": -132.1,
+   "ni": -106.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 0.9,
+   "op": -154.8,
+   "ni": -130.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1.5,
+   "op": -130.2,
+   "ni": -122.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 10.2,
+   "op": -117.3,
+   "ni": -91.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 12.7,
+   "op": -130.0,
+   "ni": -111.4
+  }
+ ]
+}

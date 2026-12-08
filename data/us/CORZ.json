@@ -1,0 +1,166 @@
+{
+ "name": "CORZ",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Core Scientific, Inc./tx",
+ "code": "CORZ",
+ "cik": "0001839341",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 60.3,
+   "op": -6.3,
+   "ni": -12.2,
+   "assets": 0.0,
+   "liab": 0.0,
+   "equity": 89.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 544.5,
+   "op": 131.5,
+   "ni": 47.3,
+   "assets": 2438.9,
+   "liab": 1053.2,
+   "equity": 1341.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 640.3,
+   "op": -2109.6,
+   "ni": -2146.3,
+   "assets": 807.7,
+   "liab": 1217.0,
+   "equity": -409.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 502.4,
+   "op": 9.0,
+   "ni": -246.5,
+   "assets": 712.2,
+   "liab": 1309.1,
+   "equity": -596.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 510.7,
+   "op": -142.1,
+   "ni": -1437.9,
+   "assets": 1475.9,
+   "liab": 2419.0,
+   "equity": -943.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 319.0,
+   "op": -245.6,
+   "ni": -288.6,
+   "assets": 2347.6,
+   "liab": 3310.4,
+   "equity": -962.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 141.1,
+   "op": -90.7,
+   "ni": -902.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 95.4,
+   "op": -41.2,
+   "ni": -455.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 94.9,
+   "op": 57.5,
+   "ni": -168.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 79.5,
+   "op": -47.0,
+   "ni": 576.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 78.6,
+   "op": -26.3,
+   "ni": -936.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 81.1,
+   "op": -54.8,
+   "ni": -144.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 79.8,
+   "op": -117.5,
+   "ni": 216.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 115.2,
+   "op": -310.4,
+   "ni": -347.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 164.2,
+   "op": -78.5,
+   "ni": -1155.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 232.9,
+   "op": 72.3,
+   "ni": 1178.1
+  }
+ ]
+}

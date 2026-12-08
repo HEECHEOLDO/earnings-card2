@@ -1,0 +1,153 @@
+{
+ "name": "SOUN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SOUNDHOUND AI, INC.",
+ "code": "SOUN",
+ "cik": "0001840856",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 21.2,
+   "op": -65.3,
+   "ni": -79.5,
+   "assets": 49.2,
+   "liab": 112.9,
+   "equity": -343.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 31.1,
+   "op": -105.7,
+   "ni": -116.7,
+   "assets": 38.0,
+   "liab": 74.6,
+   "equity": -36.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 45.9,
+   "op": -68.6,
+   "ni": -88.9,
+   "assets": 151.1,
+   "liab": 123.0,
+   "equity": 28.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 84.7,
+   "op": -341.4,
+   "ni": -350.7,
+   "assets": 554.0,
+   "liab": 371.3,
+   "equity": 182.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 168.9,
+   "op": -23.3,
+   "ni": -14.0,
+   "assets": 688.2,
+   "liab": 224.4,
+   "equity": 463.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 13.5,
+   "op": -22.0,
+   "ni": -37.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 25.1,
+   "op": -33.8,
+   "ni": -21.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 34.5,
+   "op": -257.1,
+   "ni": -258.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": null,
+   "op": 128.1,
+   "ni": 129.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 42.7,
+   "op": -78.1,
+   "ni": -74.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 42.0,
+   "op": -115.9,
+   "ni": -109.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 55.1,
+   "op": 42.6,
+   "ni": 40.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 44.2,
+   "op": -22.7,
+   "ni": -25.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 61.9,
+   "op": -43.3,
+   "ni": -42.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 62.4,
+   "op": -46.0,
+   "ni": -45.8
+  }
+ ]
+}

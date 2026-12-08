@@ -1,0 +1,218 @@
+{
+ "name": "GAP",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "GAP INC",
+ "code": "GAP",
+ "cik": "0000039911",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 15516.0,
+   "op": 1191.0,
+   "ni": 676.0,
+   "assets": 7895.0,
+   "liab": null,
+   "equity": 2904.0,
+   "dps": 0.92,
+   "payout": 54.3,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2018,
+   "rev": 15855.0,
+   "op": 1479.0,
+   "ni": 848.0,
+   "assets": 8173.0,
+   "liab": null,
+   "equity": 3144.0,
+   "dps": 0.92,
+   "payout": 42.6,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2019,
+   "rev": 16580.0,
+   "op": 1362.0,
+   "ni": 1003.0,
+   "assets": 14118.0,
+   "liab": null,
+   "equity": 3553.0,
+   "dps": 0.97,
+   "payout": 37.2,
+   "yield": null,
+   "dps_adj": 0.97
+  },
+  {
+   "p": 2020,
+   "rev": 16383.0,
+   "op": 574.0,
+   "ni": 351.0,
+   "assets": 14373.0,
+   "liab": null,
+   "equity": 3316.0,
+   "dps": 0.97,
+   "payout": 103.7,
+   "yield": null,
+   "dps_adj": 0.97
+  },
+  {
+   "p": 2021,
+   "rev": 13800.0,
+   "op": -862.0,
+   "ni": -665.0,
+   "assets": 12780.0,
+   "liab": null,
+   "equity": 2614.0,
+   "dps": 0.2425,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.2425
+  },
+  {
+   "p": 2022,
+   "rev": 16670.0,
+   "op": 810.0,
+   "ni": 256.0,
+   "assets": 12000.0,
+   "liab": null,
+   "equity": 2722.0,
+   "dps": 0.36,
+   "payout": 88.3,
+   "yield": null,
+   "dps_adj": 0.36
+  },
+  {
+   "p": 2023,
+   "rev": 15616.0,
+   "op": -69.0,
+   "ni": -202.0,
+   "assets": 11052.0,
+   "liab": null,
+   "equity": 2233.0,
+   "dps": 0.6,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2024,
+   "rev": 14889.0,
+   "op": 560.0,
+   "ni": 502.0,
+   "assets": 11853.0,
+   "liab": null,
+   "equity": 2595.0,
+   "dps": 0.6,
+   "payout": 44.2,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2025,
+   "rev": 15086.0,
+   "op": 1112.0,
+   "ni": 844.0,
+   "assets": 12370.0,
+   "liab": null,
+   "equity": 3647.0,
+   "dps": 0.6,
+   "payout": 26.7,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2026,
+   "rev": 15366.0,
+   "op": 1115.0,
+   "ni": 816.0,
+   "assets": 13135.0,
+   "liab": null,
+   "equity": 4227.0,
+   "dps": 0.66,
+   "payout": 30.3,
+   "yield": null,
+   "dps_adj": 0.66
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3720.0,
+   "op": 293.0,
+   "ni": 206.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3829.0,
+   "op": 355.0,
+   "ni": 274.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 4149.0,
+   "op": 259.0,
+   "ni": 206.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3463.0,
+   "op": 260.0,
+   "ni": 193.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3725.0,
+   "op": 292.0,
+   "ni": 216.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3942.0,
+   "op": 334.0,
+   "ni": 236.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 4236.0,
+   "op": 229.0,
+   "ni": 171.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 3497.0,
+   "op": 445.0,
+   "ni": 339.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 3651.0,
+   "op": 676.0,
+   "ni": 501.0
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 4011.0,
+   "op": 396.0,
+   "ni": 311.0
+  }
+ ]
+}

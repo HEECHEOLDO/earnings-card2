@@ -1,0 +1,218 @@
+{
+ "name": "WOLF",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "WOLFSPEED, INC.",
+ "code": "WOLF",
+ "cik": "0000895419",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1616.6,
+   "op": -10.5,
+   "ni": -21.5,
+   "assets": 2766.1,
+   "liab": null,
+   "equity": 2367.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1473.0,
+   "op": -20.1,
+   "ni": -98.1,
+   "assets": 2649.9,
+   "liab": null,
+   "equity": 2278.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1493.7,
+   "op": -120.5,
+   "ni": -280.0,
+   "assets": 2637.8,
+   "liab": null,
+   "equity": 2067.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1080.0,
+   "op": -93.5,
+   "ni": -375.1,
+   "assets": 2816.9,
+   "liab": null,
+   "equity": 2036.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 903.9,
+   "op": -224.1,
+   "ni": -191.7,
+   "assets": 3231.0,
+   "liab": null,
+   "equity": 2083.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 525.6,
+   "op": -313.9,
+   "ni": -523.9,
+   "assets": 3446.8,
+   "liab": null,
+   "equity": 2378.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 572.1,
+   "op": -203.1,
+   "ni": -200.9,
+   "assets": 3917.5,
+   "liab": null,
+   "equity": 2439.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 758.5,
+   "op": -311.8,
+   "ni": -329.9,
+   "assets": 6586.7,
+   "liab": null,
+   "equity": 1621.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 807.2,
+   "op": -445.3,
+   "ni": -864.2,
+   "assets": 7984.6,
+   "liab": null,
+   "equity": 882.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 757.6,
+   "op": -1329.2,
+   "ni": -1609.2,
+   "assets": 3838.1,
+   "liab": 3081.0,
+   "equity": -1080.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 200.7,
+   "op": -145.9,
+   "ni": -174.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 194.7,
+   "op": -230.1,
+   "ni": -282.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 180.5,
+   "op": -323.0,
+   "ni": -372.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 185.4,
+   "op": -194.5,
+   "ni": -285.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 197.0,
+   "op": -581.6,
+   "ni": -669.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 196.8,
+   "op": -161.4,
+   "ni": -643.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 196.8,
+   "op": -161.4,
+   "ni": 420.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 168.5,
+   "op": -158.4,
+   "ni": -150.6
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 150.2,
+   "op": -114.3,
+   "ni": -119.9
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 155.0,
+   "op": -112.8,
+   "ni": -143.8
+  }
+ ]
+}

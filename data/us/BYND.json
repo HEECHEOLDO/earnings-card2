@@ -1,0 +1,205 @@
+{
+ "name": "BYND",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BEYOND MEAT, INC.",
+ "code": "BYND",
+ "cik": "0001655210",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 32.6,
+   "op": -28.6,
+   "ni": -30.4,
+   "assets": null,
+   "liab": null,
+   "equity": -95.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 87.9,
+   "op": -28.0,
+   "ni": -29.9,
+   "assets": 133.7,
+   "liab": null,
+   "equity": -121.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 297.9,
+   "op": -0.5,
+   "ni": -12.4,
+   "assets": 451.9,
+   "liab": null,
+   "equity": 384.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 406.8,
+   "op": -49.3,
+   "ni": -52.8,
+   "assets": 468.0,
+   "liab": null,
+   "equity": 367.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 464.7,
+   "op": -174.9,
+   "ni": -182.1,
+   "assets": 1379.4,
+   "liab": null,
+   "equity": 132.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 418.9,
+   "op": -342.8,
+   "ni": -366.1,
+   "assets": 1062.2,
+   "liab": null,
+   "equity": -203.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 343.4,
+   "op": -341.9,
+   "ni": -338.1,
+   "assets": 774.5,
+   "liab": null,
+   "equity": -513.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 326.5,
+   "op": -156.1,
+   "ni": -160.3,
+   "assets": 678.1,
+   "liab": null,
+   "equity": -601.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 275.5,
+   "op": -333.6,
+   "ni": 219.0,
+   "assets": 614.7,
+   "liab": null,
+   "equity": -1.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 93.2,
+   "op": -33.9,
+   "ni": -34.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 81.0,
+   "op": -30.9,
+   "ni": -26.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 76.7,
+   "op": -37.8,
+   "ni": -44.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 68.7,
+   "op": -64.4,
+   "ni": -61.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 75.0,
+   "op": -37.5,
+   "ni": -31.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 70.2,
+   "op": -98.1,
+   "ni": -97.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 61.6,
+   "op": -133.6,
+   "ni": 409.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 58.2,
+   "op": -41.1,
+   "ni": -28.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 68.8,
+   "op": -30.8,
+   "ni": 16.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 64.5,
+   "op": -93.0,
+   "ni": -82.8
+  }
+ ]
+}

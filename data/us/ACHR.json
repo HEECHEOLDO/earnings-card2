@@ -1,0 +1,106 @@
+{
+ "name": "ACHR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Archer Aviation Inc.",
+ "code": "ACHR",
+ "cik": "0001824502",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 0.0,
+   "op": -446.9,
+   "ni": -457.9,
+   "assets": 554.3,
+   "liab": 187.2,
+   "equity": 367.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 0.0,
+   "op": -509.7,
+   "ni": -536.8,
+   "assets": 1001.2,
+   "liab": 248.6,
+   "equity": 752.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 0.3,
+   "op": -729.3,
+   "ni": -618.2,
+   "assets": 2465.9,
+   "liab": 263.1,
+   "equity": 2202.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 0.0,
+   "op": -144.0,
+   "ni": -93.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 0.0,
+   "op": -176.1,
+   "ni": -206.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.0,
+   "op": -174.8,
+   "ni": -129.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 0.3,
+   "op": -234.4,
+   "ni": -188.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1.6,
+   "op": -254.6,
+   "ni": -217.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 5.0,
+   "op": -279.2,
+   "ni": -263.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 5.1,
+   "op": -289.2,
+   "ni": -274.5
+  }
+ ]
+}

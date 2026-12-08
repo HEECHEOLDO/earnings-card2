@@ -1,0 +1,218 @@
+{
+ "name": "ENPH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Enphase Energy, Inc.",
+ "code": "ENPH",
+ "cik": "0001463101",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 322.6,
+   "op": -62.7,
+   "ni": -67.5,
+   "assets": 163.6,
+   "liab": 162.3,
+   "equity": 1.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 286.2,
+   "op": -39.4,
+   "ni": -45.2,
+   "assets": 169.1,
+   "liab": 178.3,
+   "equity": -9.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 316.2,
+   "op": 1.6,
+   "ni": -11.6,
+   "assets": 339.9,
+   "liab": 332.2,
+   "equity": 7.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 624.3,
+   "op": 102.7,
+   "ni": 161.1,
+   "assets": 713.2,
+   "liab": 441.0,
+   "equity": 272.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 774.4,
+   "op": 186.4,
+   "ni": 134.0,
+   "assets": 1200.1,
+   "liab": 716.1,
+   "equity": 484.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1382.0,
+   "op": 215.8,
+   "ni": 145.4,
+   "assets": 2079.3,
+   "liab": 1649.1,
+   "equity": 430.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2330.9,
+   "op": 448.3,
+   "ni": 397.4,
+   "assets": 3084.3,
+   "liab": 2258.7,
+   "equity": 825.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2290.8,
+   "op": 445.7,
+   "ni": 438.9,
+   "assets": 3383.0,
+   "liab": 2399.4,
+   "equity": 983.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1330.4,
+   "op": 77.3,
+   "ni": 102.7,
+   "assets": 3249.7,
+   "liab": 2416.7,
+   "equity": 833.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1473.0,
+   "op": 157.5,
+   "ni": 172.1,
+   "assets": 3509.8,
+   "liab": 2422.8,
+   "equity": 1087.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 303.5,
+   "op": 1.8,
+   "ni": 10.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 380.9,
+   "op": 49.8,
+   "ni": 45.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 382.7,
+   "op": 54.8,
+   "ni": 62.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 356.1,
+   "op": 31.9,
+   "ni": 29.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 363.2,
+   "op": 37.0,
+   "ni": 37.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 410.4,
+   "op": 66.2,
+   "ni": 66.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 343.3,
+   "op": 22.4,
+   "ni": 38.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 282.9,
+   "op": -29.6,
+   "ni": -7.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 291.9,
+   "op": 51.5,
+   "ni": 36.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 293.3,
+   "op": 6.5,
+   "ni": 23.4
+  }
+ ]
+}

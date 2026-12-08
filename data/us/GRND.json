@@ -1,0 +1,153 @@
+{
+ "name": "GRND",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Grindr Inc.",
+ "code": "GRND",
+ "cik": "0001820144",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 145.8,
+   "op": 23.7,
+   "ni": 5.1,
+   "assets": 449.7,
+   "liab": 186.5,
+   "equity": 263.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 195.0,
+   "op": 13.0,
+   "ni": 0.9,
+   "assets": 438.8,
+   "liab": 434.8,
+   "equity": 4.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 259.7,
+   "op": 55.4,
+   "ni": -55.8,
+   "assets": 444.6,
+   "liab": 462.9,
+   "equity": -18.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 344.6,
+   "op": 92.6,
+   "ni": -131.0,
+   "assets": 479.1,
+   "liab": 610.7,
+   "equity": -131.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 439.9,
+   "op": 126.3,
+   "ni": 94.8,
+   "assets": 531.0,
+   "liab": 484.0,
+   "equity": 47.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 82.3,
+   "op": 24.6,
+   "ni": -22.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 89.3,
+   "op": 28.4,
+   "ni": 24.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 97.6,
+   "op": 20.4,
+   "ni": -123.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 93.9,
+   "op": 25.4,
+   "ni": 27.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 104.2,
+   "op": 24.3,
+   "ni": 16.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 115.8,
+   "op": 45.2,
+   "ni": 30.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 126.0,
+   "op": 31.3,
+   "ni": 20.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 129.9,
+   "op": 42.7,
+   "ni": 26.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 138.1,
+   "op": 32.5,
+   "ni": 17.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 141.4,
+   "op": 4.1,
+   "ni": -6.6
+  }
+ ]
+}

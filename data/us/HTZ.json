@@ -1,0 +1,218 @@
+{
+ "name": "HTZ",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "HERTZ GLOBAL HOLDINGS, INC.",
+ "code": "HTZ",
+ "cik": "0001657853",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 8803.0,
+   "op": -470.0,
+   "ni": -491.0,
+   "assets": 19155.0,
+   "liab": 18080.0,
+   "equity": 1075.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 8803.0,
+   "op": -575.0,
+   "ni": 327.0,
+   "assets": 20058.0,
+   "liab": 18538.0,
+   "equity": 1520.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 9504.0,
+   "op": -257.0,
+   "ni": -227.0,
+   "assets": 21382.0,
+   "liab": 20262.0,
+   "equity": 1061.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 9779.0,
+   "op": 13.0,
+   "ni": -50.0,
+   "assets": 24627.0,
+   "liab": 22739.0,
+   "equity": 1769.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 5258.0,
+   "op": -2052.0,
+   "ni": -1723.0,
+   "assets": 16908.0,
+   "liab": 16815.0,
+   "equity": 56.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 7336.0,
+   "op": 683.0,
+   "ni": 365.0,
+   "assets": 19783.0,
+   "liab": 16806.0,
+   "equity": 2977.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 8685.0,
+   "op": 2449.0,
+   "ni": 2059.0,
+   "assets": 22497.0,
+   "liab": 19852.0,
+   "equity": 2645.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 9371.0,
+   "op": 286.0,
+   "ni": 616.0,
+   "assets": 24605.0,
+   "liab": 21513.0,
+   "equity": 3092.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 9049.0,
+   "op": -3237.0,
+   "ni": -2862.0,
+   "assets": 21802.0,
+   "liab": 21649.0,
+   "equity": 153.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 8504.0,
+   "op": -830.0,
+   "ni": -747.0,
+   "assets": 22311.0,
+   "liab": 22770.0,
+   "equity": -459.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 2080.0,
+   "op": -581.0,
+   "ni": -186.0
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2353.0,
+   "op": -473.0,
+   "ni": -865.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2576.0,
+   "op": -1620.0,
+   "ni": -1332.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2040.0,
+   "op": -563.0,
+   "ni": null
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1813.0,
+   "op": -525.0,
+   "ni": -443.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2185.0,
+   "op": -316.0,
+   "ni": -294.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2478.0,
+   "op": 234.0,
+   "ni": 184.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2028.0,
+   "op": -223.0,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2004.0,
+   "op": -304.0,
+   "ni": -333.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2617.0,
+   "op": 87.0,
+   "ni": 116.0
+  }
+ ]
+}

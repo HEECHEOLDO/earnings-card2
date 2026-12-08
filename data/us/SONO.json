@@ -1,0 +1,218 @@
+{
+ "name": "SONO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SONOS, INC.",
+ "code": "SONO",
+ "cik": "0001314727",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 992.5,
+   "op": -15.6,
+   "ni": -14.2,
+   "assets": 400.0,
+   "liab": 309.7,
+   "equity": 0.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1137.0,
+   "op": -8.9,
+   "ni": -15.6,
+   "assets": 587.5,
+   "liab": 379.1,
+   "equity": 208.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1260.8,
+   "op": 5.7,
+   "ni": -4.8,
+   "assets": 761.6,
+   "liab": 480.7,
+   "equity": 280.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1326.3,
+   "op": -27.2,
+   "ni": -20.1,
+   "assets": 816.1,
+   "liab": 518.2,
+   "equity": 297.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1716.7,
+   "op": 155.0,
+   "ni": 158.6,
+   "assets": 1138.8,
+   "liab": 569.8,
+   "equity": 569.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1752.3,
+   "op": 89.5,
+   "ni": 67.4,
+   "assets": 1188.4,
+   "liab": 627.9,
+   "equity": 560.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1655.3,
+   "op": -20.5,
+   "ni": -10.3,
+   "assets": 1002.2,
+   "liab": 483.6,
+   "equity": 518.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1518.1,
+   "op": -48.0,
+   "ni": -38.1,
+   "assets": 916.3,
+   "liab": 487.7,
+   "equity": 428.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1443.3,
+   "op": -50.5,
+   "ni": -61.1,
+   "assets": 823.3,
+   "liab": 468.1,
+   "equity": 355.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1546.9,
+   "op": 89.6,
+   "ni": 89.6,
+   "assets": 937.3,
+   "liab": 549.7,
+   "equity": 387.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 397.1,
+   "op": 12.6,
+   "ni": 3.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 255.4,
+   "op": -69.4,
+   "ni": -53.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 550.9,
+   "op": 48.1,
+   "ni": 50.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 259.8,
+   "op": -61.2,
+   "ni": -70.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 344.8,
+   "op": -2.9,
+   "ni": -3.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 287.9,
+   "op": -34.4,
+   "ni": -37.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 545.7,
+   "op": 100.4,
+   "ni": 93.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 281.5,
+   "op": -31.6,
+   "ni": -28.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 375.3,
+   "op": 31.5,
+   "ni": 29.9
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 344.4,
+   "op": -10.7,
+   "ni": -5.2
+  }
+ ]
+}

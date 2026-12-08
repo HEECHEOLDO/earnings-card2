@@ -1,0 +1,153 @@
+{
+ "name": "RGTI",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "RIGETTI COMPUTING, INC.",
+ "code": "RGTI",
+ "cik": "0001838359",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 8.2,
+   "op": -34.1,
+   "ni": -38.2,
+   "assets": 46.4,
+   "liab": 36.4,
+   "equity": -71.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 13.1,
+   "op": -109.1,
+   "ni": -71.5,
+   "assets": 203.4,
+   "liab": 53.2,
+   "equity": 150.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 12.0,
+   "op": -72.3,
+   "ni": -75.1,
+   "assets": 159.9,
+   "liab": 50.3,
+   "equity": 109.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 10.8,
+   "op": -68.5,
+   "ni": -201.0,
+   "assets": 284.8,
+   "liab": 158.2,
+   "equity": 126.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 7.1,
+   "op": -84.7,
+   "ni": -216.2,
+   "assets": 666.6,
+   "liab": 120.4,
+   "equity": 546.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3.1,
+   "op": -16.1,
+   "ni": -12.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2.4,
+   "op": -17.3,
+   "ni": -14.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2.3,
+   "op": -18.5,
+   "ni": -153.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1.5,
+   "op": -21.6,
+   "ni": 42.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1.8,
+   "op": -19.9,
+   "ni": -39.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1.9,
+   "op": -20.5,
+   "ni": -201.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1.9,
+   "op": -22.6,
+   "ni": -18.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 4.4,
+   "op": -26.0,
+   "ni": 33.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 5.1,
+   "op": -28.1,
+   "ni": -52.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1.4,
+   "op": -33.2,
+   "ni": -3.1
+  }
+ ]
+}

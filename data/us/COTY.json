@@ -1,0 +1,218 @@
+{
+ "name": "COTY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "COTY INC.",
+ "code": "COTY",
+ "cik": "0001024305",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 7650.3,
+   "op": -420.9,
+   "ni": -422.2,
+   "assets": 22548.2,
+   "liab": 12679.4,
+   "equity": 9317.7,
+   "dps": 0.65,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.65
+  },
+  {
+   "p": 2018,
+   "rev": 6841.8,
+   "op": -155.5,
+   "ni": -168.8,
+   "assets": 22630.2,
+   "liab": 13113.7,
+   "equity": 8855.2,
+   "dps": 0.5,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2019,
+   "rev": 6287.9,
+   "op": -3688.4,
+   "ni": -3784.2,
+   "assets": 17710.0,
+   "liab": 12664.8,
+   "equity": 4593.4,
+   "dps": 0.5,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2020,
+   "rev": 4717.8,
+   "op": -1236.5,
+   "ni": -1006.7,
+   "assets": 16728.8,
+   "liab": 12705.1,
+   "equity": 3228.8,
+   "dps": 0.375,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.375
+  },
+  {
+   "p": 2021,
+   "rev": 4629.9,
+   "op": -48.6,
+   "ni": -201.3,
+   "assets": 13691.4,
+   "liab": 9508.8,
+   "equity": 3062.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 5304.4,
+   "op": 240.9,
+   "ni": 259.5,
+   "assets": 12116.1,
+   "liab": 8558.1,
+   "equity": 3345.8,
+   "dps": null,
+   "payout": 22.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 5554.1,
+   "op": 543.7,
+   "ni": 508.2,
+   "assets": 12661.6,
+   "liab": 8428.3,
+   "equity": 3997.4,
+   "dps": null,
+   "payout": 2.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 6118.0,
+   "op": 546.7,
+   "ni": 89.4,
+   "assets": 12082.5,
+   "liab": 7834.8,
+   "equity": 4011.7,
+   "dps": null,
+   "payout": 15.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 5892.9,
+   "op": 241.1,
+   "ni": -367.9,
+   "assets": 11907.7,
+   "liab": 7952.1,
+   "equity": 3821.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 5806.6,
+   "op": -81.5,
+   "ni": -604.8,
+   "assets": 10354.2,
+   "liab": 6872.5,
+   "equity": 3277.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1363.4,
+   "op": 34.7,
+   "ni": -96.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1671.5,
+   "op": 237.8,
+   "ni": 82.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1669.9,
+   "op": 268.2,
+   "ni": 23.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1299.1,
+   "op": -280.4,
+   "ni": -405.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1252.4,
+   "op": 15.5,
+   "ni": -68.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1577.2,
+   "op": 185.0,
+   "ni": 67.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1678.6,
+   "op": 148.2,
+   "ni": -123.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1281.6,
+   "op": -372.0,
+   "ni": -408.1
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1269.2,
+   "op": -42.7,
+   "ni": -141.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1555.2,
+   "op": 170.4,
+   "ni": 109.5
+  }
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "name": "PLNT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PLANET FITNESS, INC.",
+ "code": "PLNT",
+ "cik": "0001637207",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 378.2,
+   "op": 115.7,
+   "ni": 21.5,
+   "assets": 1001.4,
+   "liab": null,
+   "equity": -214.8,
+   "dps": null,
+   "payout": 787.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 429.9,
+   "op": 147.5,
+   "ni": 33.1,
+   "assets": 1095.8,
+   "liab": null,
+   "equity": -136.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 572.9,
+   "op": 184.0,
+   "ni": 88.0,
+   "assets": 1353.4,
+   "liab": null,
+   "equity": -382.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 688.8,
+   "op": 233.1,
+   "ni": 117.7,
+   "assets": 1717.2,
+   "liab": null,
+   "equity": -707.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 406.6,
+   "op": 59.8,
+   "ni": -15.0,
+   "assets": 1849.7,
+   "liab": null,
+   "equity": -705.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 587.0,
+   "op": 143.4,
+   "ni": 42.8,
+   "assets": 2016.0,
+   "liab": null,
+   "equity": -642.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 936.8,
+   "op": 230.1,
+   "ni": 99.4,
+   "assets": 2854.6,
+   "liab": null,
+   "equity": -211.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1071.3,
+   "op": 272.9,
+   "ni": 138.3,
+   "assets": 2969.7,
+   "liab": null,
+   "equity": -119.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1181.7,
+   "op": 324.2,
+   "ni": 172.0,
+   "assets": 3069.7,
+   "liab": null,
+   "equity": -215.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1324.1,
+   "op": 394.7,
+   "ni": 219.1,
+   "assets": 3103.4,
+   "liab": null,
+   "equity": -483.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 300.9,
+   "op": 87.4,
+   "ni": 48.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 292.2,
+   "op": 81.3,
+   "ni": 42.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 340.4,
+   "op": 89.7,
+   "ni": 47.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 276.7,
+   "op": 79.2,
+   "ni": 41.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 340.9,
+   "op": 102.4,
+   "ni": 58.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 330.3,
+   "op": 107.1,
+   "ni": 58.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 376.3,
+   "op": 106.0,
+   "ni": 60.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 337.2,
+   "op": 98.7,
+   "ni": 51.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 365.2,
+   "op": 123.8,
+   "ni": 67.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 360.0,
+   "op": 101.5,
+   "ni": 52.0
+  }
+ ]
+}

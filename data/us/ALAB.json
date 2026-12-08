@@ -1,0 +1,140 @@
+{
+ "name": "ALAB",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Astera Labs, Inc.",
+ "code": "ALAB",
+ "cik": "0001736297",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 79.9,
+   "op": -60.2,
+   "ni": -58.3,
+   "assets": null,
+   "liab": null,
+   "equity": -85.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 115.8,
+   "op": -29.5,
+   "ni": -26.3,
+   "assets": 196.3,
+   "liab": 38.9,
+   "equity": -97.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 396.3,
+   "op": -116.1,
+   "ni": -83.4,
+   "assets": 1054.5,
+   "liab": 89.7,
+   "equity": 964.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 852.5,
+   "op": 173.4,
+   "ni": 219.1,
+   "assets": 1531.8,
+   "liab": 168.2,
+   "equity": 1363.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 76.8,
+   "op": -24.3,
+   "ni": -7.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 113.1,
+   "op": -8.9,
+   "ni": -7.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 141.1,
+   "op": 0.1,
+   "ni": 24.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 159.4,
+   "op": 11.3,
+   "ni": 31.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 191.9,
+   "op": 39.8,
+   "ni": 51.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 230.6,
+   "op": 55.4,
+   "ni": 91.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 270.6,
+   "op": 67.0,
+   "ni": 45.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 308.4,
+   "op": 61.8,
+   "ni": 80.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 392.4,
+   "op": 89.2,
+   "ni": 153.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 584.9,
+   "op": 179.1,
+   "ni": 182.9
+  }
+ ]
+}

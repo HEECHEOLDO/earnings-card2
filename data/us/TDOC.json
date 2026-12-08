@@ -1,0 +1,218 @@
+{
+ "name": "TDOC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TELADOC HEALTH, INC.",
+ "code": "TDOC",
+ "cik": "0001477449",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 123.2,
+   "op": -62.7,
+   "ni": -74.2,
+   "assets": 303.7,
+   "liab": null,
+   "equity": 230.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 233.3,
+   "op": -75.4,
+   "ni": -106.8,
+   "assets": 824.4,
+   "liab": null,
+   "equity": 558.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 417.9,
+   "op": -70.9,
+   "ni": -97.1,
+   "assets": 1528.9,
+   "liab": null,
+   "equity": 1013.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 553.3,
+   "op": -80.4,
+   "ni": -98.9,
+   "assets": 1602.8,
+   "liab": null,
+   "equity": 1014.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1094.0,
+   "op": -506.4,
+   "ni": -485.1,
+   "assets": 17755.3,
+   "liab": null,
+   "equity": 15883.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2032.7,
+   "op": -265.6,
+   "ni": -428.8,
+   "assets": 17734.6,
+   "liab": null,
+   "equity": 16045.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2406.8,
+   "op": -13653.2,
+   "ni": -13659.5,
+   "assets": 4345.4,
+   "liab": null,
+   "equity": 2307.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2602.4,
+   "op": -248.6,
+   "ni": -220.4,
+   "assets": 4392.4,
+   "liab": 2066.3,
+   "equity": 2326.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2569.6,
+   "op": -1020.9,
+   "ni": -1001.2,
+   "assets": 3516.5,
+   "liab": 2025.4,
+   "equity": 1491.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2530.0,
+   "op": -263.0,
+   "ni": -200.3,
+   "assets": 2858.3,
+   "liab": 1472.6,
+   "equity": 1385.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 642.4,
+   "op": -841.1,
+   "ni": -837.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 640.5,
+   "op": -44.4,
+   "ni": -33.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 640.5,
+   "op": -48.2,
+   "ni": -48.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 629.4,
+   "op": -120.6,
+   "ni": -93.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 631.9,
+   "op": -54.4,
+   "ni": -32.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 626.4,
+   "op": -52.0,
+   "ni": -49.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 642.3,
+   "op": -36.0,
+   "ni": -25.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 613.8,
+   "op": -61.8,
+   "ni": -63.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 606.9,
+   "op": -37.1,
+   "ni": -38.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 605.1,
+   "op": -28.1,
+   "ni": -26.9
+  }
+ ]
+}

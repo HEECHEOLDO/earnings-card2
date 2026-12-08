@@ -1,0 +1,199 @@
+{
+ "name": "AFRM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Affirm Holdings, Inc.",
+ "code": "AFRM",
+ "cik": "0001820953",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 264.4,
+   "op": -127.4,
+   "ni": -120.5,
+   "assets": null,
+   "liab": null,
+   "equity": -263.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 509.5,
+   "op": -107.8,
+   "ni": -112.6,
+   "assets": 1402.3,
+   "liab": 965.2,
+   "equity": -367.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 870.5,
+   "op": -383.7,
+   "ni": -441.0,
+   "assets": 4867.0,
+   "liab": 2291.4,
+   "equity": 2575.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1349.3,
+   "op": -866.0,
+   "ni": -707.4,
+   "assets": 6973.8,
+   "liab": 4355.5,
+   "equity": 2618.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1588.0,
+   "op": -1200.9,
+   "ni": -985.3,
+   "assets": 8155.6,
+   "liab": 5621.4,
+   "equity": 2534.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2323.0,
+   "op": -615.8,
+   "ni": -517.8,
+   "assets": 9519.6,
+   "liab": 6787.6,
+   "equity": 2732.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3224.4,
+   "op": -87.3,
+   "ni": 52.2,
+   "assets": 11154.9,
+   "liab": 8085.9,
+   "equity": 3298.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 4261.1,
+   "op": 417.0,
+   "ni": 1929.8,
+   "assets": 16481.3,
+   "liab": 10730.1,
+   "equity": 5751.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 659.2,
+   "op": -73.5,
+   "ni": -45.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 698.5,
+   "op": -132.6,
+   "ni": -100.2,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 866.4,
+   "op": -4.3,
+   "ni": 80.4,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 783.1,
+   "op": -8.4,
+   "ni": 2.8,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 876.4,
+   "op": 58.1,
+   "ni": 69.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 933.3,
+   "op": 63.7,
+   "ni": 80.7,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1123.0,
+   "op": 117.6,
+   "ni": 129.6,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1038.8,
+   "op": 88.4,
+   "ni": 102.9,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1166.0,
+   "op": 147.3,
+   "ni": 1616.6
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1262.2,
+   "op": 187.1,
+   "ni": 164.2,
+   "restated": true
+  }
+ ]
+}

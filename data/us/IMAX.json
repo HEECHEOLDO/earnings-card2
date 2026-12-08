@@ -1,0 +1,218 @@
+{
+ "name": "IMAX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "IMAX Corporation",
+ "code": "IMAX",
+ "cik": "0000921582",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 377.3,
+   "op": 58.6,
+   "ni": 28.8,
+   "assets": 857.3,
+   "liab": 230.8,
+   "equity": 621.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 380.8,
+   "op": 31.4,
+   "ni": 2.3,
+   "assets": 866.6,
+   "liab": 263.0,
+   "equity": 602.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 374.4,
+   "op": 45.2,
+   "ni": 22.8,
+   "assets": 873.6,
+   "liab": 274.2,
+   "equity": 592.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 395.7,
+   "op": 77.3,
+   "ni": 46.9,
+   "assets": 889.1,
+   "liab": 246.0,
+   "equity": 637.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 137.0,
+   "op": -121.8,
+   "ni": -143.8,
+   "assets": 997.8,
+   "liab": 533.0,
+   "equity": 464.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 254.9,
+   "op": 11.0,
+   "ni": -22.3,
+   "assets": 883.2,
+   "liab": 452.9,
+   "equity": 429.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 300.8,
+   "op": -4.8,
+   "ni": -22.8,
+   "assets": 821.2,
+   "liab": 491.4,
+   "equity": 329.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 374.8,
+   "op": 50.4,
+   "ni": 25.3,
+   "assets": 814.7,
+   "liab": 469.1,
+   "equity": 344.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 352.2,
+   "op": 43.9,
+   "ni": 26.1,
+   "assets": 830.4,
+   "liab": 452.2,
+   "equity": 377.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 410.2,
+   "op": 84.2,
+   "ni": 34.9,
+   "assets": 894.0,
+   "liab": 466.3,
+   "equity": 427.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 79.1,
+   "op": 12.1,
+   "ni": 3.3
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 89.0,
+   "op": 2.9,
+   "ni": 3.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 91.5,
+   "op": 19.4,
+   "ni": 13.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 86.7,
+   "op": 16.7,
+   "ni": 2.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 91.7,
+   "op": 14.3,
+   "ni": 11.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 106.7,
+   "op": 29.0,
+   "ni": 20.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 125.2,
+   "op": 24.1,
+   "ni": 0.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 81.4,
+   "op": 10.0,
+   "ni": 4.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 102.8,
+   "op": 20.8,
+   "ni": 15.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 174.6,
+   "op": 74.9,
+   "ni": 113.8
+  }
+ ]
+}

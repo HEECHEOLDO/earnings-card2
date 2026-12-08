@@ -1,0 +1,120 @@
+{
+ "name": "CHYM",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Chime Financial, Inc.",
+ "code": "CHYM",
+ "cik": "0001795586",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 1278.5,
+   "op": -235.8,
+   "ni": -203.2,
+   "assets": null,
+   "liab": null,
+   "equity": -1953.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1673.3,
+   "op": -62.2,
+   "ni": -25.3,
+   "assets": 1461.0,
+   "liab": 501.5,
+   "equity": -1930.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2186.8,
+   "op": -1040.0,
+   "ni": -1009.9,
+   "assets": 1964.6,
+   "liab": 562.9,
+   "equity": 1401.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 384.2,
+   "op": -9.4,
+   "ni": 0.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 421.9,
+   "op": -30.6,
+   "ni": -22.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 518.7,
+   "op": 9.1,
+   "ni": 12.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 528.1,
+   "op": -930.6,
+   "ni": -923.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 543.5,
+   "op": -64.7,
+   "ni": -54.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 596.4,
+   "op": -53.8,
+   "ni": -44.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 647.4,
+   "op": 46.2,
+   "ni": 53.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 669.8,
+   "op": 21.3,
+   "ni": 27.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 718.0,
+   "op": 34.3,
+   "ni": 43.7
+  }
+ ]
+}

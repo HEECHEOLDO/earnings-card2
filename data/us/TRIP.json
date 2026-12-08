@@ -1,0 +1,218 @@
+{
+ "name": "TRIP",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TRIPADVISOR, INC.",
+ "code": "TRIP",
+ "cik": "0001526520",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1480.0,
+   "op": 166.0,
+   "ni": 120.0,
+   "assets": 2238.0,
+   "liab": 736.0,
+   "equity": 1502.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2017,
+   "rev": 1556.0,
+   "op": 124.0,
+   "ni": -19.0,
+   "assets": 2272.0,
+   "liab": 909.0,
+   "equity": 1363.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2018,
+   "rev": 1615.0,
+   "op": 183.0,
+   "ni": 113.0,
+   "assets": 2167.0,
+   "liab": 696.0,
+   "equity": 1471.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2019,
+   "rev": 1560.0,
+   "op": 187.0,
+   "ni": 126.0,
+   "assets": 1984.0,
+   "liab": 823.0,
+   "equity": 1161.0,
+   "dps": 3.5,
+   "payout": 387.3,
+   "yield": null,
+   "dps_adj": 3.5
+  },
+  {
+   "p": 2020,
+   "rev": 604.0,
+   "op": -329.0,
+   "ni": -289.0,
+   "assets": 1969.0,
+   "liab": 1083.0,
+   "equity": 886.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2021,
+   "rev": 902.0,
+   "op": -131.0,
+   "ni": -148.0,
+   "assets": 2289.0,
+   "liab": 1500.0,
+   "equity": 789.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2022,
+   "rev": 1492.0,
+   "op": 101.0,
+   "ni": 20.0,
+   "assets": 2569.0,
+   "liab": 1708.0,
+   "equity": 861.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2023,
+   "rev": 1788.0,
+   "op": 126.0,
+   "ni": 10.0,
+   "assets": 2537.0,
+   "liab": 1666.0,
+   "equity": 871.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 1835.0,
+   "op": 92.0,
+   "ni": 5.0,
+   "assets": 2561.0,
+   "liab": 1618.0,
+   "equity": 942.8,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2025,
+   "rev": 1891.0,
+   "op": 80.0,
+   "ni": 40.0,
+   "assets": 2625.4,
+   "liab": 1980.5,
+   "equity": 644.9,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 497.0,
+   "op": 36.0,
+   "ni": 24.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 532.0,
+   "op": 70.0,
+   "ni": 39.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 411.0,
+   "op": 1.0,
+   "ni": 1.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 398.2,
+   "op": -15.5,
+   "ni": -11.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 476.0,
+   "op": 57.9,
+   "ni": 36.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 490.8,
+   "op": 63.1,
+   "ni": 53.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 526.0,
+   "op": -25.5,
+   "ni": -38.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 382.4,
+   "op": -25.2,
+   "ni": -32.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 441.9,
+   "op": 37.8,
+   "ni": 22.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 436.4,
+   "op": -336.7,
+   "ni": -313.1
+  }
+ ]
+}

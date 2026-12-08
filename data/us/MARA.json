@@ -1,0 +1,226 @@
+{
+ "name": "MARA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MARA HOLDINGS, INC.",
+ "code": "MARA",
+ "cik": "0001507605",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 36.6,
+   "op": -15.6,
+   "ni": -28.7,
+   "assets": 18.3,
+   "liab": 27.6,
+   "equity": -9.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 0.5,
+   "op": -14.2,
+   "ni": -31.3,
+   "assets": 15.1,
+   "liab": 7.7,
+   "equity": 7.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1.6,
+   "op": -12.1,
+   "ni": -12.8,
+   "assets": 5.2,
+   "liab": 2.3,
+   "equity": 2.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1.2,
+   "op": -4.2,
+   "ni": -3.5,
+   "assets": 6.6,
+   "liab": 3.0,
+   "equity": 3.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 4.4,
+   "op": -9.8,
+   "ni": -10.4,
+   "assets": 313.3,
+   "liab": 1.5,
+   "equity": 311.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 159.2,
+   "op": -3.0,
+   "ni": -29.8,
+   "assets": 1444.3,
+   "liab": 765.2,
+   "equity": 682.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 117.8,
+   "op": -673.5,
+   "ni": -694.0,
+   "assets": 1195.2,
+   "liab": null,
+   "equity": 385.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 387.5,
+   "op": 220.9,
+   "ni": 261.2,
+   "assets": 1991.0,
+   "liab": null,
+   "equity": 1615.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 656.4,
+   "op": 306.1,
+   "ni": 541.3,
+   "assets": 6801.3,
+   "liab": null,
+   "equity": 4129.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 907.1,
+   "op": -1224.2,
+   "ni": -1311.5,
+   "assets": 7286.9,
+   "liab": null,
+   "equity": 3471.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 145.1,
+   "op": -232.4,
+   "ni": -199.7,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 131.6,
+   "op": -172.2,
+   "ni": -124.8,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": null,
+   "op": 341.0,
+   "ni": 528.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 213.9,
+   "op": -541.1,
+   "ni": -533.4,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": null,
+   "op": 679.8,
+   "ni": 808.2,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 252.4,
+   "op": 47.6,
+   "ni": 123.1,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 202.3,
+   "op": -1410.6,
+   "ni": -1709.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 174.6,
+   "op": -1061.5,
+   "ni": -1262.4,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 174.9,
+   "op": -521.1,
+   "ni": -611.3,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": null,
+   "op": 176.5,
+   "ni": 632.1,
+   "restated": true
+  }
+ ]
+}

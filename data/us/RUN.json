@@ -1,0 +1,218 @@
+{
+ "name": "RUN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Sunrun Inc.",
+ "code": "RUN",
+ "cik": "0001469367",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 477.1,
+   "op": -192.1,
+   "ni": 75.1,
+   "assets": 3572.8,
+   "liab": 2510.7,
+   "equity": 995.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 532.5,
+   "op": -181.1,
+   "ni": 125.5,
+   "assets": 3963.1,
+   "liab": 2598.8,
+   "equity": 1240.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 760.0,
+   "op": -121.9,
+   "ni": 26.7,
+   "assets": 4749.8,
+   "liab": 3340.7,
+   "equity": 1282.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 858.6,
+   "op": -215.7,
+   "ni": 26.3,
+   "assets": 5806.3,
+   "liab": 4168.3,
+   "equity": 1331.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 922.2,
+   "op": -465.1,
+   "ni": -173.4,
+   "assets": 14382.9,
+   "liab": 7093.6,
+   "equity": 6728.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1610.0,
+   "op": -666.2,
+   "ni": -79.4,
+   "assets": 16483.3,
+   "liab": 8910.7,
+   "equity": 6977.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2321.4,
+   "op": -662.2,
+   "ni": 173.4,
+   "assets": 19268.8,
+   "liab": 11089.8,
+   "equity": 7569.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2259.8,
+   "op": -1978.6,
+   "ni": -1604.5,
+   "assets": 20450.2,
+   "liab": 13536.2,
+   "equity": 6237.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2037.7,
+   "op": -3695.2,
+   "ni": -2846.2,
+   "assets": 19897.9,
+   "liab": 15733.7,
+   "equity": 3540.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2957.0,
+   "op": -126.1,
+   "ni": 449.9,
+   "assets": 22610.6,
+   "liab": 17626.6,
+   "equity": 4274.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 523.9,
+   "op": -128.0,
+   "ni": 139.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 537.2,
+   "op": -127.8,
+   "ni": -83.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 518.5,
+   "op": -3256.3,
+   "ni": -2813.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 504.3,
+   "op": -114.9,
+   "ni": 50.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 569.3,
+   "op": -112.2,
+   "ni": 279.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 724.6,
+   "op": 3.7,
+   "ni": 16.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1158.8,
+   "op": 97.4,
+   "ni": 103.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 722.2,
+   "op": -43.5,
+   "ni": 167.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 870.0,
+   "op": 34.8,
+   "ni": 115.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1099.5,
+   "op": 153.5,
+   "ni": 153.2
+  }
+ ]
+}

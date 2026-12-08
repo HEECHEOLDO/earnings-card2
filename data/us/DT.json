@@ -1,0 +1,205 @@
+{
+ "name": "DT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Dynatrace, Inc.",
+ "code": "DT",
+ "cik": "0001773383",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 398.0,
+   "op": -21.8,
+   "ni": 9.2,
+   "assets": null,
+   "liab": null,
+   "equity": -268.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 431.0,
+   "op": -72.7,
+   "ni": -116.2,
+   "assets": 1811.4,
+   "liab": 2201.6,
+   "equity": -390.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 545.8,
+   "op": -171.9,
+   "ni": -413.8,
+   "assets": 2046.9,
+   "liab": 1081.2,
+   "equity": 965.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 703.5,
+   "op": 91.9,
+   "ni": 75.7,
+   "assets": 2256.2,
+   "liab": 1142.6,
+   "equity": 1113.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 929.4,
+   "op": 81.3,
+   "ni": 52.5,
+   "assets": 2541.3,
+   "liab": 1236.9,
+   "equity": 1304.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1158.5,
+   "op": 92.8,
+   "ni": 108.0,
+   "assets": 2765.3,
+   "liab": 1160.5,
+   "equity": 1604.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1430.5,
+   "op": 128.4,
+   "ni": 154.6,
+   "assets": 3409.8,
+   "liab": 1394.3,
+   "equity": 2015.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1698.7,
+   "op": 179.4,
+   "ni": 483.7,
+   "assets": 4139.7,
+   "liab": 1518.5,
+   "equity": 2778.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 2018.4,
+   "op": 245.4,
+   "ni": 162.7,
+   "assets": 5278.9,
+   "liab": 3005.2,
+   "equity": 2273.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 399.2,
+   "op": 42.0,
+   "ni": 38.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 418.1,
+   "op": 47.0,
+   "ni": 44.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 436.2,
+   "op": 47.5,
+   "ni": 361.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 445.2,
+   "op": 42.9,
+   "ni": 39.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 477.3,
+   "op": 62.3,
+   "ni": 48.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 493.8,
+   "op": 73.0,
+   "ni": 57.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 515.5,
+   "op": 72.7,
+   "ni": 40.1
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 531.7,
+   "op": 37.3,
+   "ni": 17.4
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 554.5,
+   "op": 71.5,
+   "ni": 36.7
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 579.9,
+   "op": 95.6,
+   "ni": 67.8
+  }
+ ]
+}

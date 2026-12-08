@@ -1,0 +1,218 @@
+{
+ "name": "CNK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Cinemark Holdings, Inc.",
+ "code": "CNK",
+ "cik": "0001385280",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2918.8,
+   "op": 360.6,
+   "ni": 255.1,
+   "assets": 4306.6,
+   "liab": null,
+   "equity": 1273.0,
+   "dps": 1.08,
+   "payout": 49.2,
+   "yield": null,
+   "dps_adj": 1.08
+  },
+  {
+   "p": 2017,
+   "rev": 2991.5,
+   "op": 345.4,
+   "ni": 264.2,
+   "assets": 4470.9,
+   "liab": null,
+   "equity": 1405.7,
+   "dps": 1.16,
+   "payout": 51.1,
+   "yield": null,
+   "dps_adj": 1.16
+  },
+  {
+   "p": 2018,
+   "rev": 3221.7,
+   "op": 310.7,
+   "ni": 213.8,
+   "assets": 4481.8,
+   "liab": null,
+   "equity": 1408.6,
+   "dps": 1.28,
+   "payout": 69.9,
+   "yield": null,
+   "dps_adj": 1.28
+  },
+  {
+   "p": 2019,
+   "rev": 3283.1,
+   "op": 273.8,
+   "ni": 191.4,
+   "assets": 5828.0,
+   "liab": null,
+   "equity": 1448.3,
+   "dps": 1.36,
+   "payout": 83.2,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2020,
+   "rev": 686.3,
+   "op": -927.3,
+   "ni": -616.8,
+   "assets": 5562.9,
+   "liab": null,
+   "equity": 798.9,
+   "dps": 0.36,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.36
+  },
+  {
+   "p": 2021,
+   "rev": 1510.5,
+   "op": -439.0,
+   "ni": -422.8,
+   "assets": 5230.6,
+   "liab": null,
+   "equity": 334.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2454.7,
+   "op": -265.0,
+   "ni": -271.2,
+   "assets": 4850.5,
+   "liab": null,
+   "equity": 205.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3066.7,
+   "op": 221.4,
+   "ni": 188.2,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3049.5,
+   "op": 252.8,
+   "ni": 309.7,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3115.0,
+   "op": 153.9,
+   "ni": 138.2,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": 0.33,
+   "payout": 32.1,
+   "yield": null,
+   "dps_adj": 0.33
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 734.2,
+   "op": null,
+   "ni": 45.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 921.8,
+   "op": null,
+   "ni": 187.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 814.3,
+   "op": null,
+   "ni": 51.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 540.7,
+   "op": null,
+   "ni": -38.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 940.5,
+   "op": null,
+   "ni": 93.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 857.5,
+   "op": null,
+   "ni": 49.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 776.3,
+   "op": null,
+   "ni": 34.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 643.1,
+   "op": null,
+   "ni": -6.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1086.4,
+   "op": null,
+   "ni": 139.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1059.1,
+   "op": null,
+   "ni": 122.8
+  }
+ ]
+}

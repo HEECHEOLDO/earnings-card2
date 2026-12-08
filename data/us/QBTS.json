@@ -1,0 +1,166 @@
+{
+ "name": "QBTS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "D-WAVE QUANTUM INC.",
+ "code": "QBTS",
+ "cik": "0001907982",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 5.2,
+   "op": -31.5,
+   "ni": -22.0,
+   "assets": 35.8,
+   "liab": 15.0,
+   "equity": 20.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 6.3,
+   "op": -38.9,
+   "ni": -41.0,
+   "assets": 29.5,
+   "liab": 47.8,
+   "equity": -18.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 7.2,
+   "op": -59.5,
+   "ni": -53.7,
+   "assets": 26.9,
+   "liab": 56.4,
+   "equity": -29.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 8.8,
+   "op": -80.5,
+   "ni": -82.7,
+   "assets": 59.4,
+   "liab": 83.8,
+   "equity": -24.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 8.8,
+   "op": -77.2,
+   "ni": -143.9,
+   "assets": 199.9,
+   "liab": 137.2,
+   "equity": 62.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 24.6,
+   "op": -100.4,
+   "ni": -355.1,
+   "assets": 915.8,
+   "liab": 63.6,
+   "equity": 852.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2.2,
+   "op": -18.8,
+   "ni": -17.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1.9,
+   "op": -20.6,
+   "ni": -22.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2.3,
+   "op": -20.2,
+   "ni": -86.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 15.0,
+   "op": -11.3,
+   "ni": -5.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3.1,
+   "op": -26.5,
+   "ni": -167.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3.7,
+   "op": -27.7,
+   "ni": -140.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2.8,
+   "op": -34.8,
+   "ni": -42.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2.9,
+   "op": -54.7,
+   "ni": -18.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3.1,
+   "op": -53.3,
+   "ni": -48.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 4.5,
+   "op": -53.5,
+   "ni": -48.2
+  }
+ ]
+}

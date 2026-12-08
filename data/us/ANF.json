@@ -1,0 +1,218 @@
+{
+ "name": "ANF",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Abercrombie & Fitch Co.",
+ "code": "ANF",
+ "cik": "0001018840",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 3326.7,
+   "op": 15.2,
+   "ni": 7.7,
+   "assets": 2295.8,
+   "liab": null,
+   "equity": 1252.0,
+   "dps": 0.8,
+   "payout": 700.5,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2018,
+   "rev": 3492.7,
+   "op": 72.0,
+   "ni": 10.5,
+   "assets": 2325.7,
+   "liab": null,
+   "equity": 1252.5,
+   "dps": 0.8,
+   "payout": 516.8,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2019,
+   "rev": 3590.1,
+   "op": 127.4,
+   "ni": 78.8,
+   "assets": 3557.7,
+   "liab": null,
+   "equity": 1218.6,
+   "dps": 0.8,
+   "payout": 68.2,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2020,
+   "rev": 3623.1,
+   "op": 70.1,
+   "ni": 45.0,
+   "assets": 3549.7,
+   "liab": null,
+   "equity": 1071.2,
+   "dps": 0.8,
+   "payout": 114.6,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2021,
+   "rev": 3125.4,
+   "op": -20.5,
+   "ni": -109.0,
+   "assets": 3314.9,
+   "liab": null,
+   "equity": 949.3,
+   "dps": 0.28,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.28
+  },
+  {
+   "p": 2022,
+   "rev": 3712.8,
+   "op": 343.1,
+   "ni": 270.1,
+   "assets": 2939.5,
+   "liab": null,
+   "equity": 837.3,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2023,
+   "rev": 3697.8,
+   "op": 92.6,
+   "ni": 10.4,
+   "assets": 2713.1,
+   "liab": null,
+   "equity": 706.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4280.7,
+   "op": 484.7,
+   "ni": 335.4,
+   "assets": 2974.2,
+   "liab": null,
+   "equity": 1050.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4948.6,
+   "op": 740.8,
+   "ni": 574.0,
+   "assets": 3479.9,
+   "liab": null,
+   "equity": 1331.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 5266.3,
+   "op": 699.1,
+   "ni": 515.0,
+   "assets": 3839.9,
+   "liab": null,
+   "equity": 1444.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1134.0,
+   "op": 175.6,
+   "ni": 135.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1209.0,
+   "op": 179.3,
+   "ni": 133.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1584.9,
+   "op": 256.1,
+   "ni": 189.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1097.3,
+   "op": 101.5,
+   "ni": 81.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1208.6,
+   "op": 206.7,
+   "ni": 143.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1290.6,
+   "op": 155.0,
+   "ni": 115.1
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1669.8,
+   "op": 235.9,
+   "ni": 174.8
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1113.8,
+   "op": 88.8,
+   "ni": 68.1
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 1266.7,
+   "op": 252.7,
+   "ni": 185.5
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 1435.4,
+   "op": 223.2,
+   "ni": 164.5
+  }
+ ]
+}

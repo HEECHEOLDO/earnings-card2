@@ -1,0 +1,179 @@
+{
+ "name": "DOCN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "DigitalOcean Holdings, Inc.",
+ "code": "DOCN",
+ "cik": "0001582961",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 254.8,
+   "op": -29.9,
+   "ni": -40.4,
+   "assets": null,
+   "liab": null,
+   "equity": -72.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 318.4,
+   "op": -15.8,
+   "ni": -43.6,
+   "assets": 430.3,
+   "liab": 329.3,
+   "equity": -72.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 428.6,
+   "op": -11.2,
+   "ni": -19.5,
+   "assets": 2101.0,
+   "liab": 1522.8,
+   "equity": 578.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 576.3,
+   "op": -25.7,
+   "ni": -27.8,
+   "assets": 1815.6,
+   "liab": 1768.1,
+   "equity": 47.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 692.9,
+   "op": 11.9,
+   "ni": 19.4,
+   "assets": 1461.0,
+   "liab": 1774.7,
+   "equity": -313.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 780.6,
+   "op": 91.0,
+   "ni": 84.5,
+   "assets": 1639.0,
+   "liab": 1842.0,
+   "equity": -203.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 901.4,
+   "op": 157.0,
+   "ni": 259.3,
+   "assets": 1837.7,
+   "liab": 1866.4,
+   "equity": -28.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 192.5,
+   "op": 22.3,
+   "ni": 19.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 198.5,
+   "op": 24.6,
+   "ni": 32.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 204.9,
+   "op": 32.5,
+   "ni": 18.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 210.7,
+   "op": 37.6,
+   "ni": 38.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 218.7,
+   "op": 35.6,
+   "ni": 37.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 229.6,
+   "op": 44.9,
+   "ni": 158.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 242.4,
+   "op": 38.8,
+   "ni": 25.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 257.9,
+   "op": 36.6,
+   "ni": 15.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 281.2,
+   "op": 29.4,
+   "ni": 35.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 321.2,
+   "op": 33.0,
+   "ni": -42.6
+  }
+ ]
+}

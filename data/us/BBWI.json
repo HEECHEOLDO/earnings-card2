@@ -1,0 +1,218 @@
+{
+ "name": "BBWI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BATH & BODY WORKS, INC.",
+ "code": "BBWI",
+ "cik": "0000701985",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-08",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 12574.0,
+   "op": 2003.0,
+   "ni": 1158.0,
+   "assets": 8170.0,
+   "liab": null,
+   "equity": -727.0,
+   "dps": 2.4,
+   "payout": 109.5,
+   "yield": null,
+   "dps_adj": 2.4
+  },
+  {
+   "p": 2018,
+   "rev": 12632.0,
+   "op": 1728.0,
+   "ni": 983.0,
+   "assets": 8149.0,
+   "liab": null,
+   "equity": -751.0,
+   "dps": 2.4,
+   "payout": 69.8,
+   "yield": null,
+   "dps_adj": 2.4
+  },
+  {
+   "p": 2019,
+   "rev": 13237.0,
+   "op": 1237.0,
+   "ni": 644.0,
+   "assets": 8090.0,
+   "liab": null,
+   "equity": -865.0,
+   "dps": 2.4,
+   "payout": 103.4,
+   "yield": null,
+   "dps_adj": 2.4
+  },
+  {
+   "p": 2020,
+   "rev": 5405.0,
+   "op": 1040.0,
+   "ni": -366.0,
+   "assets": 11161.0,
+   "liab": null,
+   "equity": -1495.0,
+   "dps": 1.2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2021,
+   "rev": 6434.0,
+   "op": 1604.0,
+   "ni": 844.0,
+   "assets": 6031.0,
+   "liab": null,
+   "equity": -661.0,
+   "dps": 0.3,
+   "payout": 9.8,
+   "yield": null,
+   "dps_adj": 0.3
+  },
+  {
+   "p": 2022,
+   "rev": 7882.0,
+   "op": 2009.0,
+   "ni": 1333.0,
+   "assets": 5133.0,
+   "liab": null,
+   "equity": -1517.0,
+   "dps": 0.45,
+   "payout": 9.0,
+   "yield": null,
+   "dps_adj": 0.45
+  },
+  {
+   "p": 2023,
+   "rev": 7560.0,
+   "op": 1376.0,
+   "ni": 800.0,
+   "assets": 5243.0,
+   "liab": null,
+   "equity": -2205.0,
+   "dps": 0.8,
+   "payout": 23.2,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2024,
+   "rev": 7429.0,
+   "op": 1285.0,
+   "ni": 878.0,
+   "assets": 4984.0,
+   "liab": null,
+   "equity": -1626.0,
+   "dps": 0.8,
+   "payout": 20.7,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2025,
+   "rev": 7307.0,
+   "op": 1266.0,
+   "ni": 798.0,
+   "assets": 4989.0,
+   "liab": null,
+   "equity": -1592.0,
+   "dps": 0.8,
+   "payout": 22.2,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2026,
+   "rev": 7291.0,
+   "op": 1126.0,
+   "ni": 649.0,
+   "assets": 5089.0,
+   "liab": null,
+   "equity": -1109.0,
+   "dps": 0.8,
+   "payout": 25.7,
+   "yield": null,
+   "dps_adj": 0.8
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1526.0,
+   "op": 183.0,
+   "ni": 152.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1610.0,
+   "op": 218.0,
+   "ni": 106.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2787.0,
+   "op": 678.0,
+   "ni": 453.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1424.0,
+   "op": 209.0,
+   "ni": 105.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1549.0,
+   "op": 157.0,
+   "ni": 64.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1594.0,
+   "op": 161.0,
+   "ni": 77.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 2724.0,
+   "op": 599.0,
+   "ni": 403.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1378.0,
+   "op": 231.0,
+   "ni": 183.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 1514.0,
+   "op": 216.0,
+   "ni": 118.0
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 1577.0,
+   "op": 108.0,
+   "ni": 38.0
+  }
+ ]
+}
