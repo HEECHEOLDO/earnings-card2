@@ -1558,6 +1558,12 @@ def main():
     # 대상: 국내 상장 보통주 전부 · 미국 전부 · 비상장 탭 회사 전부 (시총 큰 순서로)
     kr = [c for c in sorted(mc, key=lambda c: -(mc[c].get("c") or 0)) if c.endswith("0") and mc[c].get("c")]
     us = sorted([t for t in mu if mu[t].get("c")], key=lambda t: -mu[t]["c"])
+    try:                                                   # 시총 목록(나스닥 화면)에 빠진 미국 실적 회사도 (고프로·아이맥스·C3.ai 등 — 2026-12)
+        for c in json.load(open("data/us/index.json", encoding="utf-8"))["companies"]:
+            if c["code"] not in mu:
+                us.append(c["code"])
+    except Exception:                                      # noqa: BLE001
+        pass
     if "--top" in sys.argv:
         n = int(sys.argv[sys.argv.index("--top") + 1]); kr, us, ul = kr[:n], us[:n], ul[:n]
     FORCE = set(x for x in re.split(r"[,\s]+", os.environ.get("FLOW_CODES", "")) if x)   # 손으로 몇 곳만 다시 (예: FLOW_CODES=053610)
