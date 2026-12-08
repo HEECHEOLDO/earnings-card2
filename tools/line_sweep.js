@@ -44,7 +44,19 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
     for (const c of res) if (c.ov.length || c.blank) { bad++; console.log('✗ ' + id + '  ' + (c.blank ? '비어 있음 ' : '') + c.ov.join(' | ')); }
   };
 
-  if (what === 'price') {
+  if (/^(index|us|unlisted)$/.test(what)) {      // 실적·미국·비상장 — 주소(?code=)로 회사를 바꿔 가며
+    if (process.env.STUB_CHART !== '0') await ctx.route('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/**', r => r.fulfill({ contentType: 'application/javascript', body: 'window.Chart=function(){return{destroy:function(){},update:function(){},data:{datasets:[]},options:{}}};window.Chart.register=function(){};window.Chart.defaults={font:{},plugins:{legend:{},tooltip:{}},scale:{grid:{},ticks:{}}};' }));
+    const idx = JSON.parse(fs.readFileSync(path.join(ROOT, what === 'index' ? 'data/index.json' : 'data/' + what + '/index.json'), 'utf8'));
+    let codes = (idx.companies || []).filter(c => what !== 'index' || /코스피|코스닥/.test(c.market || '')).map(c => c.code);
+    codes = sample(codes, +a1 || 150, 3);
+    for (const c of codes) {
+      await page.goto('http://site.local/' + what + '.html?code=' + c, { waitUntil: 'load' }).catch(() => {});
+      await page.waitForTimeout(2500);
+      await settle(page);
+      report(what + '?code=' + c, await page.evaluate(analyze).catch(() => []));
+      if (n % 50 === 0) console.log('… ' + n + '장');
+    }
+  } else if (what === 'price') {
     await page.goto('http://site.local/price.html', { waitUntil: 'load' }); await page.waitForTimeout(5000);
     const codes = await page.evaluate(() => window.__pc.list().map(x => x.code));
     const pick = sample(codes, +a1 || 300, 11);

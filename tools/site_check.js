@@ -139,6 +139,8 @@ if (require.main === module) (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1200, height: 1500 } });
   await ctx.addInitScript(init);
+  // 샌드박스에서 Chart.js 를 못 받으면 빈 껍데기로 대신한다 (카드 캔버스는 사이트가 직접 그려서 점검에 지장 없다)
+  if (process.env.STUB_CHART !== '0') await ctx.route('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/**', r => r.fulfill({ contentType: 'application/javascript', body: 'window.Chart=function(){return{destroy:function(){},update:function(){},data:{datasets:[]},options:{}}};window.Chart.register=function(){};window.Chart.defaults={font:{},plugins:{legend:{},tooltip:{}},scale:{grid:{},ticks:{}}};' }));
   await ctx.route('http://site.local/**', r => {
     const u = new URL(r.request().url()); const f = path.join(ROOT, decodeURIComponent(u.pathname));
     if (f.startsWith(ROOT) && fs.existsSync(f) && fs.statSync(f).isFile()) r.fulfill({ body: fs.readFileSync(f), contentType: T[path.extname(f)] || 'application/octet-stream' });

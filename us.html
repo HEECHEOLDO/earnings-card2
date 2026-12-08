@@ -1979,7 +1979,7 @@
 
   function logoListFor(state) {
     var code = state.company && state.company.code;
-    return code ? ['./logo/us/' + code + '.png'] : null;
+    return code && !/^\d{6}$/.test(code) ? ['./logo/us/' + code + '.png'] : null;   // 처음 잠깐 보이는 견본(삼성전자)은 미국 로고가 없다
   }
 
   function drawCard(ctx, state) {
