@@ -1,0 +1,35 @@
+{
+ "kind": "ul",
+ "name": "해태에이치티비",
+ "urls": [
+  "https://www.htb.co.kr",
+  "https://htb.co.kr",
+  "http://www.htb.co.kr"
+ ],
+ "cands": [
+  {
+   "file": "c0.png",
+   "from": "https://www.htb.co.kr",
+   "tag": "A",
+   "src": "",
+   "s": "brand_off     "
+  },
+  {
+   "file": "c1.png",
+   "from": "https://www.htb.co.kr",
+   "tag": "IMG",
+   "src": "/Images/main/logo_footer.png",
+   "s": "   /Images/main/logo_footer.png  "
+  },
+  {
+   "file": "o0.png",
+   "from": "https://www.htb.co.kr/Images/main/logo_footer.png",
+   "tag": "orig"
+  },
+  {
+   "file": "head.png",
+   "from": "https://www.htb.co.kr/index.jsp",
+   "tag": "head"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "kind": "ul",
+ "name": "원앤원",
+ "urls": [
+  "https://www.wonandone.co.kr/main",
+  "http://wonandone.co.kr",
+  "http://www.wonandone.co.kr"
+ ],
+ "cands": [
+  {
+   "file": "head.png",
+   "from": "https://www.wonandone.co.kr/main",
+   "tag": "head"
+  },
+  {
+   "file": "u1/head.png",
+   "from": "https://wonandone.co.kr/",
+   "tag": "head"
+  },
+  {
+   "file": "u2/head.png",
+   "from": "https://www.wonandone.co.kr/",
+   "tag": "head"
+  }
+ ]
+}
