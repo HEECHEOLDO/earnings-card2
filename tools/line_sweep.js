@@ -82,8 +82,10 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
       if (process.env.OPTS && what === 'flow') list = fs.readFileSync(process.env.OPTS, 'utf8').split(/\s+/).filter(Boolean);   // 고른 회사만 (예: 적자 카드)
       for (const o of list) {
         await page.evaluate(() => { (window.__texts || []).length = 0; (window.__segs || []).length = 0; (window.__fills || []).length = 0; });
-        await page.evaluate(([k, o]) => window.__ig.go(k, o), [k, o]);
+        await page.evaluate(([k, o, cum]) => { if (cum) window.__flowCum = true; window.__ig.go(k, o); }, [k, o, !!process.env.CUM]);
         await settle(page);
+        const lift = await page.evaluate(() => { const l = window.__flowLift || []; window.__flowLift = []; return l; });
+        if (lift.length) console.log('△ ' + what + '?k=' + k + '&o=' + o + '  막대에서 멀리 올라간 이름표: ' + [...new Set(lift)].join(', '));
         report(what + '?k=' + k + (o != null ? '&o=' + encodeURIComponent(o) : ''), await page.evaluate(analyze));
       }
     }
