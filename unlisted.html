@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="./ul-title.js?v=1209a"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   :root {
@@ -316,7 +317,7 @@
   h3.sec { font-size: 13px; font-weight: 700; margin: 0 0 2px; }
   .divider { height: 1px; background: var(--border); margin: 2px 0; }
 </style>
-<script src="./card-theme.js?v=1208ui"></script>
+<script src="./card-theme.js?v=1209n"></script>
 <script src="./card-overlay.js?v=1202a"></script>
 <style id="nav-wrap">
   .nav { flex-wrap: wrap; border-radius: 18px; gap: 4px; padding: 4px; }
@@ -754,6 +755,10 @@
         .then(function (r) { if (!r.ok) throw new Error('no index'); return r.json(); })
         .then(function (j) {
           Adapter.index = j.companies || [];
+          Adapter.index.forEach(function (c) {   // 브랜드가 익숙한 곳은 브랜드 이름으로 (ul-title.js) — 법인명은 brand 에 넣어 검색되게
+            var t = window.ulTitle ? window.ulTitle(c.code, c.name) : c.name;
+            if (t !== c.name) { c.legal = c.name; c.brand = [c.brand, c.name].filter(Boolean).join(', '); c.name = t; }
+          });
           Adapter.markets = j.markets || null;
           Adapter.source = 'dart';
           return j;
@@ -813,6 +818,7 @@
         .then(function (d) {
           d.annual = (d.annual || []).filter(function (x) { return x.rev != null && x.op != null; });
           d.quarterly = (d.quarterly || []).filter(function (x) { return x.rev != null && x.op != null; });
+          if (window.ulTitle) { var t = window.ulTitle(code, d.name); if (t !== d.name) { d.legal = d.name; d.name = t; } }   // 브랜드가 익숙한 곳은 브랜드 이름으로
           Adapter.loaded[code] = d;
           return d;
         })
@@ -2733,7 +2739,7 @@ var labelOps = [];          // 값 글자는 보조 선을 그린 뒤에 얹는�
   });
 })();
 </script>
-<script src="./allsearch.js"></script>
+<script src="./allsearch.js?v=1209n"></script>
 <script src="./health.js" defer></script>
 <script src="./card-ratio.js?v=1129e"></script>
 </body>

@@ -896,12 +896,17 @@
       group(X, lnC, cC);
     }
     var rx = x4 + nw + 10, mw = R - rx, lastR = -1e9;
-    var rl = (NL ? [] : [{ n: ni >= 0 ? '순이익' : '순손실', v: m(Math.abs(ni)), sub: mg('이익률', ni), y: g.yN + Math.min(g.hN, 120) / 2, c: ni >= 0 ? GN : RD, big: 1 }]).concat(g.right.map(function (r) { return { n: r.n, v: m(r.v), y: r.y + r.h / 2, c: RD }; }));
+    var rl = (NL ? [] : [{ n: ni >= 0 ? '순이익' : '순손실', v: m(Math.abs(ni)), sub: mg('이익률', ni), y: g.yN + Math.min(g.hN, 120) / 2, c: ni >= 0 ? GN : RD, big: 1 }]).concat(g.right.map(function (r) { return { n: r.n, v: m(r.v), y: r.y + r.h / 2, c: RD, from: r.from }; }));
+    if (NL && LMODE() !== 'A') {                // 순손실 이름표 — 빗금(못 메운 몫)이 있는 오른쪽 막대 바로 아래 줄에, 다른 항목과 같은 줄에 놓는다
+      var kNL = -1; rl.forEach(function (t, i) { if (t.from === 'op') kNL = i; });
+      var loNL = outs[outs.length - 1];
+      rl.splice(kNL + 1, 0, { n: '순손실', v: m(Math.abs(ni)), sub: '빗금 = 영업이익으로 못 메운 몫', y: loNL.y + loNL.h - NL / 2, c: '#E0606E', big: 1, nl: 1 });
+    }
     // 위에서부터 쌓고, 바닥(데드존)을 넘으면 아래에서부터 밀어 올린다
     var rh = function (t) { return (t.big ? (t.sub ? 88 : 62) : (t.sub ? 80 : 54)) * FS; };   // 순이익 줄은 영업이익 크기라 더 높다
     var ry = rl.map(function (t) { var h = rh(t), y0 = Math.max(t.y - h / 2, lastR + 4); lastR = y0 + h; return y0; });
     for (var k2 = rl.length - 1, lim2 = BOT + 6; k2 >= 0; k2--) { var hh2 = rh(rl[k2]); if (ry[k2] + hh2 > lim2) ry[k2] = lim2 - hh2; lim2 = ry[k2] - 4; }
-    if (NL) {                                                             // 순손실 이름표 — 빗금(나안)·순손실 막대(가안) 왼쪽에
+    if (NL && LMODE() === 'A') {                                          // 가안: 순손실 막대 옆 이름표 (나안은 오른쪽 목록에 넣었다)
       GID++;
       var lnNL = [['순손실', 800, Math.round(22 * FS), '#8E2430', -36 * FS], [m(Math.abs(ni)), 900, Math.round(30 * FS), '#8E2430', 0]], cNL = [], xa = LMODE() === 'A' ? xm : x4, yc = outs[outs.length - 1].y + outs[outs.length - 1].h - NL / 2;
       [0, 20, -20, 40, 60, 90].forEach(function (dy) { cNL.push([xa - 12, yc + 14 * FS + dy, 'right']); });

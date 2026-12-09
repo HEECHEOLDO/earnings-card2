@@ -78,7 +78,8 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
     for (const [k, opts] of ids) {
       if (what === 'infographic' && k === 'sankey') continue;
       if (what === 'flow' && k !== 'sankey') continue;
-      const list = opts ? (opts.length > 60 ? sample(opts, +a1 || 40, 5) : opts) : [null];
+      let list = opts ? (opts.length > 60 ? sample(opts, +a1 || 40, 5) : opts) : [null];
+      if (process.env.OPTS && what === 'flow') list = fs.readFileSync(process.env.OPTS, 'utf8').split(/\s+/).filter(Boolean);   // 고른 회사만 (예: 적자 카드)
       for (const o of list) {
         await page.evaluate(() => { (window.__texts || []).length = 0; (window.__segs || []).length = 0; (window.__fills || []).length = 0; });
         await page.evaluate(([k, o]) => window.__ig.go(k, o), [k, o]);

@@ -26,7 +26,7 @@
         var k = K[c.code] || K[String(c.code).replace('.', '-')];
         out.push({ m: 'us', code: c.code, name: k || c.name, sub: c.code + (c.legal_name ? ' · ' + c.legal_name : ''), alt: (c.legal_name || '') + ' ' + c.name });
       });
-      ((r[2] && r[2].companies) || []).forEach(function (c) { out.push({ m: 'ul', code: c.code, name: c.name, sub: c.brand || c.sector || '', alt: c.brand || '' }); });
+      ((r[2] && r[2].companies) || []).forEach(function (c) { var t = window.ulTitle ? window.ulTitle(c.code, c.name) : c.name; out.push({ m: 'ul', code: c.code, name: t, sub: t !== c.name ? c.name : (c.brand || c.sector || ''), alt: (c.brand || '') + ' ' + c.name }); });
       A.list = out;
       return out;
     });
