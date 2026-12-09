@@ -1,0 +1,59 @@
+{
+ "name": "레브잇",
+ "legal_name": "레브잇",
+ "code": "01829882",
+ "market": "비상장",
+ "sector": "배달·커머스",
+ "brand": "올웨이즈",
+ "basis": "별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-09",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 279.4,
+   "op": -307.0,
+   "ni": -296.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2024,
+   "rev": 494.5,
+   "op": -293.1,
+   "ni": -280.1,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2025,
+   "rev": 424.8,
+   "op": 25.6,
+   "ni": 23.9,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2023": "전기:20250401003364",
+  "2024": "20250401003364",
+  "2025": "20260407000956"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "name": "에프지코리아",
+ "legal_name": "에프지코리아",
+ "code": "01766574",
+ "market": "비상장",
+ "sector": "카페·외식",
+ "brand": "파이브가이즈",
+ "basis": "별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-09",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 99.9,
+   "op": -13.3,
+   "ni": -13.5,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2024,
+   "rev": 465.1,
+   "op": 33.7,
+   "ni": 20.5,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2025,
+   "rev": 538.4,
+   "op": 10.2,
+   "ni": 2.5,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2023": "전기:20250327000250",
+  "2024": "20250327000250",
+  "2025": "20260327000093"
+ }
+}

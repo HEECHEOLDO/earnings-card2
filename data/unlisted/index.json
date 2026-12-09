@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-09",
- "count": 351,
+ "count": 369,
  "markets": {
-  "비상장": 351
+  "비상장": 369
  },
  "companies": [
   {
@@ -105,6 +105,15 @@
    "updated": "2026-11-24"
   },
   {
+   "name": "공영홈쇼핑",
+   "code": "01095582",
+   "market": "비상장",
+   "sector": "배달·커머스",
+   "brand": "공영쇼핑",
+   "annual_only": true,
+   "updated": "2026-12-09"
+  },
+  {
    "name": "공차코리아",
    "code": "01023114",
    "market": "비상장",
@@ -184,6 +193,15 @@
    "brand": "나이키",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "넛지헬스케어",
+   "code": "01502578",
+   "market": "비상장",
+   "sector": "플랫폼·앱",
+   "brand": "캐시워크",
+   "annual_only": true,
+   "updated": "2026-12-09"
   },
   {
    "name": "네오플",
@@ -283,6 +301,15 @@
    "brand": "위고비",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "놀부",
+   "code": "00408859",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "놀부부대찌개, 놀부보쌈",
+   "annual_only": true,
+   "updated": "2026-12-09"
   },
   {
    "name": "놀유니버스",
@@ -510,6 +537,15 @@
    "updated": "2026-10-26"
   },
   {
+   "name": "레브잇",
+   "code": "01829882",
+   "market": "비상장",
+   "sector": "배달·커머스",
+   "brand": "올웨이즈",
+   "annual_only": true,
+   "updated": "2026-12-09"
+  },
+  {
    "name": "로쏘",
    "code": "01070750",
    "market": "비상장",
@@ -517,6 +553,15 @@
    "brand": "성심당",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "로앤컴퍼니",
+   "code": "01951792",
+   "market": "비상장",
+   "sector": "플랫폼·앱",
+   "brand": "로톡",
+   "annual_only": true,
+   "updated": "2026-12-09"
   },
   {
    "name": "로젠",
@@ -787,6 +832,24 @@
    "brand": "뮤직카우",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "미디어윌네트웍스",
+   "code": "00966618",
+   "market": "비상장",
+   "sector": "플랫폼·앱",
+   "brand": "알바천국",
+   "annual_only": true,
+   "updated": "2026-12-09"
+  },
+  {
+   "name": "미리디",
+   "code": "01454387",
+   "market": "비상장",
+   "sector": "플랫폼·앱",
+   "brand": "미리캔버스",
+   "annual_only": true,
+   "updated": "2026-12-09"
   },
   {
    "name": "민트로켓",
@@ -1401,6 +1464,15 @@
    "updated": "2026-10-27"
   },
   {
+   "name": "알라딘커뮤니케이션",
+   "code": "00617235",
+   "market": "비상장",
+   "sector": "배달·커머스",
+   "brand": "알라딘, 알라딘중고서점",
+   "annual_only": true,
+   "updated": "2026-12-09"
+  },
+  {
    "name": "알리익스프레스코리아",
    "code": "01944598",
    "market": "비상장",
@@ -1617,6 +1689,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "에프지코리아",
+   "code": "01766574",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "파이브가이즈",
+   "annual_only": true,
+   "updated": "2026-12-09"
+  },
+  {
    "name": "에픽게임즈코리아",
    "code": "01814552",
    "market": "비상장",
@@ -1752,6 +1833,15 @@
    "updated": "2026-11-16"
   },
   {
+   "name": "와드",
+   "code": "01629936",
+   "market": "비상장",
+   "sector": "플랫폼·앱",
+   "brand": "캐치테이블",
+   "annual_only": true,
+   "updated": "2026-12-09"
+  },
+  {
    "name": "와디즈",
    "code": "01419481",
    "market": "비상장",
@@ -1813,6 +1903,15 @@
    "brand": "하늘보리, 아침햇살",
    "annual_only": false,
    "updated": "2026-11-23"
+  },
+  {
+   "name": "원앤원",
+   "code": "00562704",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "원할머니보쌈",
+   "annual_only": true,
+   "updated": "2026-12-09"
   },
   {
    "name": "월급쟁이부자들",
@@ -1885,6 +1984,15 @@
    "brand": "스파오, 미쏘, 뉴발란스, 후아유",
    "annual_only": false,
    "updated": "2026-11-23"
+  },
+  {
+   "name": "이랜드이츠",
+   "code": "01407893",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "애슐리, 자연별곡, 피자몰",
+   "annual_only": true,
+   "updated": "2026-12-09"
   },
   {
    "name": "이마트24",
@@ -1975,6 +2083,24 @@
    "brand": "자라",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "자비스앤빌런즈",
+   "code": "01585225",
+   "market": "비상장",
+   "sector": "플랫폼·앱",
+   "brand": "삼쩜삼",
+   "annual_only": true,
+   "updated": "2026-12-09"
+  },
+  {
+   "name": "장스푸드",
+   "code": "01638970",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "60계치킨, 60계",
+   "annual_only": true,
+   "updated": "2026-12-09"
   },
   {
    "name": "재규어랜드로버코리아",
@@ -2344,6 +2470,15 @@
    "brand": "웨이브",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "쿠우쿠우",
+   "code": "01835500",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "쿠우쿠우",
+   "annual_only": true,
+   "updated": "2026-12-09"
   },
   {
    "name": "쿠팡",
@@ -2814,6 +2949,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "한국신용데이터",
+   "code": "01647002",
+   "market": "비상장",
+   "sector": "플랫폼·앱",
+   "brand": "캐시노트",
+   "annual_only": true,
+   "updated": "2026-12-09"
+  },
+  {
    "name": "한국쓰리엠",
    "code": "00158398",
    "market": "비상장",
@@ -3039,6 +3183,15 @@
    "updated": "2026-11-16"
   },
   {
+   "name": "핫시즈너",
+   "code": "01075977",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "엽기떡볶이, 엽떡",
+   "annual_only": true,
+   "updated": "2026-12-09"
+  },
+  {
    "name": "해브앤비",
    "code": "00963499",
    "market": "비상장",
@@ -3055,6 +3208,15 @@
    "brand": "부라보콘, 누가바",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "해태에이치티비",
+   "code": "00301893",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "썬키스트, 평창수, 갈배사이다",
+   "annual_only": true,
+   "updated": "2026-12-09"
   },
   {
    "name": "현대디에프",

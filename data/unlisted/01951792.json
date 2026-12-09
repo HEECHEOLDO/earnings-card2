@@ -1,0 +1,45 @@
+{
+ "name": "로앤컴퍼니",
+ "legal_name": "로앤컴퍼니",
+ "code": "01951792",
+ "market": "비상장",
+ "sector": "플랫폼·앱",
+ "brand": "로톡",
+ "basis": "연결",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-09",
+ "annual": [
+  {
+   "p": 2024,
+   "rev": 93.1,
+   "op": -94.9,
+   "ni": -100.1,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2025,
+   "rev": 154.0,
+   "op": -56.9,
+   "ni": 186.6,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2024": "전기:20260414000517",
+  "2025": "20260414000517"
+ }
+}
