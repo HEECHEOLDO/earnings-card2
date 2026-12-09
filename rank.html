@@ -477,7 +477,7 @@
       var tw = ctx.measureText(tm[1]).width;
       ctx.font = font(400, ns); ctx.fillStyle = T.inkSoft; ctx.fillText(tm[2], XT + tw, y); }
     else { ctx.font = font(900, ns); ctx.fillText(title, XT, y); }
-    if (sub) { var ss = fit(sub, 700, 40, 26, W); y += ns * 0.22 + ss * 0.86;
+    if (sub) { var ss = fit(sub, 700, 40, 26, W); y += ns * 0.22 + (function () { ctx.font = font(900, ns); var a = ctx.measureText(title).actualBoundingBoxDescent || 0, b = ctx.measureText('가').actualBoundingBoxDescent || 0; return Math.max(0, a - b); })() + ss * 0.86;   // 제목의 Q·g·y 꼬리만큼 둘째 줄을 내린다
       ctx.fillStyle = T.inkSoft; ctx.font = font(700, ss); ctx.fillText(sub, X0, y); }
 
     var footY = CH - S.bottom - 4, ruleY = footY - 27 * 0.85 - 18;

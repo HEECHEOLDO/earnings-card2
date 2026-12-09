@@ -1436,6 +1436,7 @@
     ctx.font = font(900, ns);
     if (canTrack) ctx.letterSpacing = T.type.nameTrack;
     ctx.fillText(state.name || '', CX + lgD + lgGap, y);
+    var __dsc = function (t) { var m = ctx.measureText(t); return m.actualBoundingBoxDescent || 0; }; var nDesc = Math.max(0, __dsc(state.name || '') - __dsc('가'));   // Q·g·y 처럼 한글보다 아래로 내려가는 꼬리만큼 둘째 줄을 내린다
     var nw = ctx.measureText(state.name || '').width;
     if (canTrack) ctx.letterSpacing = '0px';
     if (state.josa) {
@@ -1443,7 +1444,7 @@
       ctx.fillText(state.josa, CX + lgD + lgGap + nw + 4, y);      // 같은 글자 밑선(baseline)에 맞춘다
     }
     if (ss) {
-      y += ns*T.type.nameToSub + ss*0.86;
+      y += ns*T.type.nameToSub + nDesc + ss*0.86;
       ctx.font = font(900, ss);
       ctx.fillStyle = T.sub;                 // 둘째 줄은 중간 회색 — 이름이 먼저 읽히게
       ctx.fillText(state.sub, CX, y);

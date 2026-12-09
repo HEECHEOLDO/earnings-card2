@@ -793,11 +793,12 @@
     if (lgIm) drawTitleLogo(ctx, lgIm, CX, y - ns * LOGO_K.mid, lgD);
     ctx.fillStyle = T.ink;
     ctx.fillText(state.name || '', NX, y);
+    var __dsc = function (t) { var m = ctx.measureText(t); return m.actualBoundingBoxDescent || 0; }; var nDesc = Math.max(0, __dsc(state.name || '') - __dsc('가'));   // Q·g·y 처럼 한글보다 아래로 내려가는 꼬리만큼 둘째 줄을 내린다
     if (canTrack) ctx.letterSpacing = '0px';
     ctx.restore();
 
     if (ss) {
-      y += ns*T.type.nameToSub + ss*0.86;
+      y += ns*T.type.nameToSub + nDesc + ss*0.86;
       var pS = easeOut(P('sub'));
       ctx.save();
       ctx.globalAlpha = pS;

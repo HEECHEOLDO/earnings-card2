@@ -183,7 +183,7 @@
     var title = document.getElementById('title').value, sub = document.getElementById('sub').value;
     var ns = fit(title, 900, 92, 52, W), y = S.top + ns * 0.86;
     ctx.font = font(900, ns); ctx.fillText(title, X0, y);
-    var ss = fit(sub, 700, 40, 26, W); y += ns * 0.22 + ss * 0.86;
+    var ss = fit(sub, 700, 40, 26, W); y += ns * 0.22 + (function () { ctx.font = font(900, ns); var a = ctx.measureText(title).actualBoundingBoxDescent || 0, b = ctx.measureText('가').actualBoundingBoxDescent || 0; return Math.max(0, a - b); })() + ss * 0.86;   // 제목의 Q·g·y 꼬리만큼 둘째 줄을 내린다
     ctx.fillStyle = T.inkSoft; ctx.font = font(700, ss); ctx.fillText(sub, X0, y);
 
     // 버블 영역

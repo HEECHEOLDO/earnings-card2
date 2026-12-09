@@ -2028,9 +2028,10 @@
     if (canTrack) ctx.letterSpacing = T.type.nameTrack;
     if (lgIm) drawTitleLogo(ctx, lgIm, CX, y - nameSize * LOGO_K.mid, lgD);
     ctx.fillText(line1, CX + lgD + lgGap, y);
+    var __dsc = function (t) { var m = ctx.measureText(t); return m.actualBoundingBoxDescent || 0; }; var nDesc = Math.max(0, __dsc(line1) - __dsc('가'));   // Q·g·y 처럼 한글보다 아래로 내려가는 꼬리만큼 둘째 줄을 내린다
     if (canTrack) ctx.letterSpacing = '0px';
 
-    y += nameSize * T.type.nameToSub + subSize * 0.86;
+    y += nameSize * T.type.nameToSub + nDesc + subSize * 0.86;
     ctx.font = font(900, subSize);
     ctx.fillStyle = '#4B4F58';   // 둘째 줄은 중간 회색 — 이름이 먼저 읽히게
     ctx.fillText(line2, CX, y);
