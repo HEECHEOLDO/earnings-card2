@@ -32,7 +32,13 @@ function init() {   // 페이지 스크립트보다 먼저: fillText 자리 모�
     const dev = (g, x, y) => { const t = g.getTransform(); return [t.a * x + t.c * y + t.e, t.b * x + t.d * y + t.f]; };
     const bp = P0.beginPath, mt = P0.moveTo, lt = P0.lineTo, st = P0.stroke, qc = P0.quadraticCurveTo, bc = P0.bezierCurveTo;
     P0.beginPath = function () { cur.set(this, { segs: [], last: null, pts: [] }); return bp.apply(this, arguments); };
-    const at = P0.arcTo, fl = P0.fill, fr = P0.fillRect;
+    const at = P0.arcTo, fl = P0.fill, fr = P0.fillRect, cl = P0.clip, sv = P0.save, rs = P0.restore;
+    const clipS = new WeakMap();   // 잘라 그리기(clip) 상자 — 빗금처럼 막대 안으로 잘린 선은 그 상자 안에서만 본다
+    P0.save = function () { const st = clipS.get(this) || []; st.push(this.__clip || null); clipS.set(this, st); return sv.apply(this, arguments); };
+    P0.restore = function () { const st = clipS.get(this) || []; this.__clip = st.length ? st.pop() : null; return rs.apply(this, arguments); };
+    P0.clip = function () { try { const c = cur.get(this); if (c) { const P = c.pts.concat(c.segs.flatMap(q => [[q[0], q[1]], [q[2], q[3]]])); if (P.length) { const xs = P.map(p => p[0]), ys = P.map(p => p[1]); this.__clip = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; } } } catch (e) { /* 넘긴다 */ } return cl.apply(this, arguments); };
+    const rc = P0.rect;
+    P0.rect = function (x, y, w, h) { const c = cur.get(this); if (c) { const a = dev(this, x, y), b = dev(this, x + w, y + h); c.pts.push(a, b); } return rc.apply(this, arguments); };
     P0.arcTo = function (a, b, c2, d) { const c = cur.get(this); if (c) { c.pts.push(dev(this, a, b), dev(this, c2, d)); } return at.apply(this, arguments); };
     P0.fill = function () {
       try { const c = cur.get(this); if (c) { const P = c.pts.concat(c.segs.flatMap(q => [[q[0], q[1]], [q[2], q[3]]])); if (c.last) P.push(c.last); if (P.length) { const xs = P.map(p => p[0]), ys = P.map(p => p[1]); FB.push({ c: this.canvas, b: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], q: ++window.__seq }); } } } catch (e) { /* 넘긴다 */ }
@@ -51,7 +57,7 @@ function init() {   // 페이지 스크립트보다 먼저: fillText 자리 모�
       try {
         const c = cur.get(this), t = this.getTransform(), lw = this.lineWidth * Math.hypot(t.a, t.b);
         if (c && c.segs.length && lw >= 3 && !(this.getLineDash() || []).length && this.globalAlpha > 0.3)
-          { const q = ++window.__seq; for (const s of c.segs) SG.push({ c: this.canvas, s, lw, q }); }
+          { const q = ++window.__seq, clip = this.__clip || null; for (const s of c.segs) SG.push({ c: this.canvas, s, lw, q, clip }); }
       } catch (e) { /* 넘긴다 */ }
       return st.apply(this, arguments);
     };
@@ -116,7 +122,8 @@ function analyze() {   // 페이지 안에서: 보이는 카드마다 비었는�
         const b = { x: t.x + 1, y: t.y + 1, w: t.w - 2, h: t.h - 2 };
         const FBc = (window.__fills || []).filter(f => f.c === c);
         const covered = (q) => FBc.some(f => f.q > q.q && f.q < t.q && f.b[0] <= b.x + 1 && f.b[1] <= b.y + 1 && f.b[2] >= b.x + b.w - 1 && f.b[3] >= b.y + b.h - 1 && (f.b[2] - f.b[0]) * (f.b[3] - f.b[1]) < b.w * b.h * 12);   // 선 다음·글자 전에 글자 크기쯤의 바탕
-        const hit = SG.find(q => segHit(q.s, b, q.lw / 2) && !covered(q));
+        const inClip = (q) => !q.clip || segHit(q.s, { x: Math.max(b.x, q.clip[0]), y: Math.max(b.y, q.clip[1]), w: Math.min(b.x + b.w, q.clip[2]) - Math.max(b.x, q.clip[0]), h: Math.min(b.y + b.h, q.clip[3]) - Math.max(b.y, q.clip[1]) }, q.lw / 2) && b.x < q.clip[2] && b.x + b.w > q.clip[0] && b.y < q.clip[3] && b.y + b.h > q.clip[1];
+        const hit = SG.find(q => segHit(q.s, b, q.lw / 2) && !covered(q) && inClip(q));
         if (hit) ov.push('선 ⟷ ' + t.s.slice(0, 20));
       }
       const words = U.map(t => t.s).join(' ');

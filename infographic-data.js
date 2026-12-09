@@ -317,7 +317,7 @@
       D.total = D.inds.reduce(function (s, g) { return s + g.sum; }, 0);
       D.sec = {}; D.inds.forEach(function (g) { g.codes.forEach(function (c) { if (!D.sec[c]) D.sec[c] = (g.short || g.name).trim(); }); });
       D.asof = (D.kr && D.kr.asof) || '';
-      return ONLY ? Promise.all([J('./data/flow/index.json'), J('./data/unlisted/index.json').catch(function () { return null; }), J('./data/flow/_seg_ko.json?v=1130b').catch(function () { return null; })]).then(function (r2) {
+      return ONLY ? Promise.all([J('./data/flow/index.json'), J('./data/unlisted/index.json').catch(function () { return null; }), J('./data/flow/_seg_ko.json?v=1209s').catch(function () { return null; })]).then(function (r2) {
         D.flow = (r2[0] && r2[0].items) || {};
         Object.keys(D.flow).forEach(function (c) { var it = D.flow[c]; if (it && it.m === 'UL' && window.ulTitle) { var t = window.ulTitle(c, it.n); if (t !== it.n) { D.ulLegal = D.ulLegal || {}; D.ulLegal[c] = it.n; it.n = t; } } });   // 비상장: 브랜드가 익숙한 곳은 브랜드 이름으로 (ul-title.js)
         SEG_MAP = r2[2] || {};                                           // 영어 매출 구분 이름 → 한글 (사업 설명은 우리말로, 상표·제품 이름은 그대로)
@@ -698,6 +698,8 @@
         }
         if (f && f.rev > 0 && f.cogs > f.rev && f.sga == null && Math.abs(f.rev - f.cogs - f.op) <= f.rev * 0.01)   // '영업비용' 한 줄로 공시(아크릴·한패스): 원가가 아니라 비용 전체 → 매출 → 영업비용 + 영업손실로
           f = Object.assign({}, f, { cogs: null, gross: null });
+        else if (f && f.rev > 0 && f.cogs > f.rev && f.op < 0)   // 매출원가가 매출보다 큰 회사(매출총손실 — 플러그파워·WCP 등): 원가·판관비를 합친 '영업비용' 한 덩어리 → 매출 → 영업비용 + 영업손실 (옛 그림으로 빠지지 않게)
+          f = Object.assign({}, f, { cogs: null, gross: null, sga: null, items: [], rnd: null, sm: null, ga: null });
         if (f && f.rev > 0 && f.op < f.rev && f.ni != null && (f.rev - (f.cogs || 0) >= 0 || (f.gross != null && f.sga != null && Math.abs(f.gross - f.sga - f.op) <= f.rev * 0.01))) {        // 영업손실이어도 그린다(손실 모양)
           var nm2 = us ? ko(code, enShort((D.us.stocks[code] || {}).n || code)) : ul && window.ulTitle ? window.ulTitle(code, f.name) : f.name;
           return Promise.all([ul ? img('./logo/unlisted/' + code + '.png').then(function (i) { return { logo: i }; }) : logo({ code: code }, us),

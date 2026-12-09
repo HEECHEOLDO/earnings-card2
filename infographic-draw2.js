@@ -620,10 +620,17 @@
       GID++;
       var nP = small ? 19 : 22, vP = small ? 26 : 30, nW = small ? 700 : 800, gap = small ? 28 : 36;
       var w = Math.max(tw(name, nW, Math.round(nP * FS)), tw(val, 900, Math.round(vP * FS)), sub ? tw(sub, 700, Math.round(17 * FS)) : 0) / 2 + 6, hh = 13 + (gap + 20) * FS + (sub ? 26 * FS : 0);
-      lboxes.forEach(function (bx) { if (x - w < bx[1] && x + w > bx[0] && y - hh < bx[3] && y > bx[2]) y = bx[2] - 4; });   // 옆 이름표와 겹치면 위로
+      var x00 = x, y00 = y, hitAt = function (xx) { return lboxes.some(function (bx) { return xx - w < bx[1] && xx + w > bx[0] && y - hh < bx[3] && y > bx[2]; }); };
+      if (hitAt(x)) {                                                   // 옆 이름표와 겹치면 먼저 옆으로 조금 비킨다 — 위로 멀리 올리면 어느 막대 이름인지 헷갈린다
+        var xs = [];
+        lboxes.forEach(function (bx) { xs.push(bx[1] + w + 4, bx[0] - w - 4); });
+        xs = xs.filter(function (xx) { return xx - w >= L && xx + w <= R && Math.abs(xx - x00) <= w * 1.2 && !hitAt(xx); }).sort(function (a, b) { return Math.abs(a - x00) - Math.abs(b - x00); });
+        if (xs.length) x = xs[0];
+        else { lboxes.forEach(function (bx) { if (x - w < bx[1] && x + w > bx[0] && y - hh < bx[3] && y > bx[2]) y = bx[2] - 4; }); if (y00 - y > 40) (window.__flowLift = window.__flowLift || []).push(name); }
+      }
       GID--;
       var d0 = sub ? 26 * FS : 0, ln = (sub ? [[sub, 700, Math.round(17 * FS), SOFT, -12]] : []).concat([[val, 900, Math.round(vP * FS), col, -13 - d0], [name, nW, Math.round(nP * FS), col, -13 - gap * FS - d0]]);
-      var cs = aboveCands(x, y, w);
+      var cs = aboveCands(x, y, w).concat(x !== x00 ? aboveCands(x00, y00, w) : []);
       if (more) cs = cs.slice(0, 30).concat(more(ln, d0)).concat(cs.slice(30));
       var pk = group(X, ln, cs);
       lboxes.push([pk[0] - w, pk[0] + w, pk[1] - hh, pk[1]]);
