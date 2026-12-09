@@ -624,7 +624,7 @@
       if (hitAt(x)) {                                                   // 옆 이름표와 겹치면 먼저 옆으로 조금 비킨다 — 위로 멀리 올리면 어느 막대 이름인지 헷갈린다
         var xs = [];
         lboxes.forEach(function (bx) { xs.push(bx[1] + w + 4, bx[0] - w - 4); });
-        xs = xs.filter(function (xx) { return xx - w >= L && xx + w <= R && Math.abs(xx - x00) <= w * 1.2 && !hitAt(xx); }).sort(function (a, b) { return Math.abs(a - x00) - Math.abs(b - x00); });
+        xs = xs.filter(function (xx) { return xx - w >= L && xx + w <= R && Math.abs(xx - x00) <= w * 2.6 && !hitAt(xx); }).sort(function (a, b) { return Math.abs(a - x00) - Math.abs(b - x00); });
         if (xs.length) x = xs[0];
         else { lboxes.forEach(function (bx) { if (x - w < bx[1] && x + w > bx[0] && y - hh < bx[3] && y > bx[2]) y = bx[2] - 4; }); if (y00 - y > 40) (window.__flowLift = window.__flowLift || []).push(name); }
       }
@@ -877,7 +877,7 @@
       if (hitAt(x)) {
         var xs = [];
         boxes.forEach(function (bx) { xs.push(bx[1] + w + 4, bx[0] - w - 4); });
-        xs = xs.filter(function (xx) { return (!xr || xx + w <= xr) && (!xl || xx - w >= xl) && Math.abs(xx - x00) <= w * 1.2 && !hitAt(xx); })
+        xs = xs.filter(function (xx) { return (!xr || xx + w <= xr) && (!xl || xx - w >= xl) && Math.abs(xx - x00) <= w * 2.6 && !hitAt(xx); })
                .sort(function (a, b) { return Math.abs(a - x00) - Math.abs(b - x00); });
         if (xs.length) x = xs[0];
         else { boxes.forEach(function (bx) { if (x - w < bx[1] && x + w > bx[0] && y - hh < bx[3] && y > bx[2]) y = bx[2] - 4; }); if (y00 - y > 40) (window.__flowLift = window.__flowLift || []).push(name); }   // 점검용: 막대에서 멀리 올라간 이름표
