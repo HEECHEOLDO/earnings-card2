@@ -977,9 +977,18 @@ def nowcast_us(items):
         log("  야후로 받은 종목 %d / %d" % (yh_ok, yh_try))
     # CNBC: 나스닥·야후가 둘 다 못 준 종목 (ETF 포함) — 시가총액 표보다 먼저 쓴다
     still = [g[0] for g in got if not g[4]]
-    cnbc = _cnbc_quotes(still) if still else {}
+    # 나스닥 일별 종가는 장 마감 뒤 몇 시간 늦게 올라온다 — CNBC 시세로 마지막 날을 하나 더 잇는다 (2026-12)
+    # 미국 장(뉴욕 16:00)이 끝난 날의 시세만 쓴다: 장중 가격은 종가가 아니다
+    cnbc = _cnbc_quotes([g[0] for g in got])
     if still:
-        log("  CNBC 로 받은 종목 %d / %d" % (len(cnbc), len(still)))
+        log("  CNBC 로 받은 종목 %d / %d" % (len([c for c in still if c.upper() in cnbc]), len(still)))
+    try:
+        from zoneinfo import ZoneInfo
+        _et = datetime.now(ZoneInfo("America/New_York"))
+    except Exception:                             # noqa: BLE001
+        _et = datetime.utcnow() - timedelta(hours=5)
+    et_closed = _et.strftime("%Y-%m-%d") if (_et.hour, _et.minute) >= (16, 30) else (_et - timedelta(days=1)).strftime("%Y-%m-%d")
+    tail_n = 0
     cmc_d, cmc = _cmc_prices()
     try:
         with open(OUT_M, encoding="utf-8") as f:
@@ -1037,6 +1046,10 @@ def nowcast_us(items):
                 cr = cmc_rows(code, av)
                 if cr and not (pn and it.get("ncb") == av["asof"] and len(pn) == 3 and pn[2] >= cr[-1][0]):
                     rows = cr; by_cmc += 1
+            q = cnbc.get(code.upper())
+            if rows and q and rows[-1][0] < q[0] <= et_closed and rows[-1][1] > 0 and 0.5 < q[1] / rows[-1][1] < 2.0:
+                rows = list(rows) + [(q[0], float(q[1]))]
+                tail_n += 1
             base = _close_on(rows, av["asof"])
             last = rows[-1] if rows else None
             if base and last and last[0] == av["asof"]:
@@ -1086,6 +1099,7 @@ def nowcast_us(items):
             done += 1
     log("해외 올해 수익률 최신화: %d종목 (그중 CNBC %d · 시가총액 표 현재가 %d · 야후 %d) · 이미 최신 %d · 지난 값 유지 %d · 못 함 %d"
         % (done, by_cnbc, by_cmc, yh_ok, fresh, kept, skip))
+    log("  CNBC 로 마지막 날(%s) 종가를 이어 붙인 종목 %d" % (et_closed, tail_n))
 
 
 def attach_nc(items):
