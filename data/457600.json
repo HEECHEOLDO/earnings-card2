@@ -1,11 +1,11 @@
 {
- "name": "벡트",
+ "name": "벡트로보틱스",
  "split_adjusted": false,
- "legal_name": "벡트",
+ "legal_name": "벡트로보틱스",
  "code": "457600",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-20",
+ "updated": "2026-12-09",
  "annual": [
   {
    "p": 2024,
@@ -85,5 +85,6 @@
    "ni": -12.6
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

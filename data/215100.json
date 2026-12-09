@@ -5,8 +5,21 @@
  "code": "215100",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-20",
+ "updated": "2026-12-09",
  "annual": [
+  {
+   "p": 2016,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.4,
+   "assets": 68.9,
+   "liab": 13.1,
+   "equity": 55.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
   {
    "p": 2017,
    "rev": 143.7,
@@ -128,13 +141,6 @@
  "quarterly": [
   {
    "y": 2024,
-   "q": 1,
-   "rev": 32.4,
-   "op": -4.3,
-   "ni": -0.7
-  },
-  {
-   "y": 2024,
    "q": 2,
    "rev": 33.9,
    "op": -2.9,
@@ -204,5 +210,6 @@
    "ni": -2.0
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

@@ -5,7 +5,7 @@
  "code": "014200",
  "market": "기타",
  "sector": "",
- "updated": "2026-11-16",
+ "updated": "2026-12-09",
  "annual": [
   {
    "p": 2016,
@@ -149,9 +149,9 @@
   {
    "y": 2024,
    "q": 3,
-   "rev": null,
-   "op": null,
-   "ni": null
+   "rev": 174.9,
+   "op": 2.5,
+   "ni": -149.4
   },
   {
    "y": 2024,
@@ -210,5 +210,6 @@
    "ni": -27.2
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

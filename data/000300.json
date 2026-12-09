@@ -5,7 +5,7 @@
  "code": "000300",
  "market": "코스피",
  "sector": "",
- "updated": "2026-11-19",
+ "updated": "2026-12-09",
  "annual": [
   {
    "p": 2016,
@@ -170,16 +170,18 @@
   {
    "y": 2025,
    "q": 2,
-   "rev": 68.6,
-   "op": -17.1,
-   "ni": 5.6
+   "rev": 55.6,
+   "op": -19.7,
+   "ni": 5.6,
+   "restated": true
   },
   {
    "y": 2025,
    "q": 3,
-   "rev": 103.0,
-   "op": 42.5,
-   "ni": 28.9
+   "rev": 89.0,
+   "op": 8.0,
+   "ni": 28.9,
+   "restated": true
   },
   {
    "y": 2025,
@@ -210,5 +212,6 @@
    "ni": null
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

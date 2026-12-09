@@ -5,8 +5,34 @@
  "code": "239340",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-20",
+ "updated": "2026-12-09",
  "annual": [
+  {
+   "p": 2016,
+   "rev": 0.0,
+   "op": -0.6,
+   "ni": 0.0,
+   "assets": 103.2,
+   "liab": 10.4,
+   "equity": 92.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 0.0,
+   "op": -0.4,
+   "ni": 0.6,
+   "assets": 104.0,
+   "liab": 10.6,
+   "equity": 93.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
   {
    "p": 2019,
    "rev": 246.8,
@@ -102,13 +128,6 @@
  "quarterly": [
   {
    "y": 2024,
-   "q": 1,
-   "rev": 45.3,
-   "op": 1.1,
-   "ni": 4.6
-  },
-  {
-   "y": 2024,
    "q": 2,
    "rev": 40.8,
    "op": -13.8,
@@ -178,5 +197,6 @@
    "ni": -16.9
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }
