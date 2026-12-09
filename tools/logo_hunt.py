@@ -165,6 +165,15 @@ def main():
                     urls.append(h)
             print("==", kind, code, name, urls)
             got = []
+            if urls and urls[0].startswith("itunes?"):        # 앱스토어 검색 (앱 이름) — 첫 결과의 공식 아이콘
+                try:
+                    r = ctx.request.get("https://itunes.apple.com/search?country=kr&entity=software&limit=1&term=" + urllib.parse.quote(urls[0][7:].replace("+", " ")), timeout=20000)
+                    res = (r.json().get("results") or [{}])[0]
+                    if res.get("trackId"):
+                        urls[0] = "itunes:%s" % res["trackId"]
+                        print("  앱스토어 검색:", res.get("trackName"), res.get("sellerName"))
+                except Exception as e:                    # noqa: BLE001
+                    print("  앱스토어 검색 실패", e)
             if urls and urls[0].startswith("itunes:"):        # 앱스토어 공식 아이콘
                 try:
                     r = ctx.request.get("https://itunes.apple.com/lookup?id=%s&country=kr" % urls[0][7:], timeout=20000)
