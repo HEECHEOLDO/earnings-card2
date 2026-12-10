@@ -1,11 +1,11 @@
 {
- "name": "국일제지",
+ "name": "에스엠국일",
  "split_adjusted": false,
- "legal_name": "국일제지",
+ "legal_name": "에스엠국일",
  "code": "078130",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-20",
+ "updated": "2026-12-10",
  "annual": [
   {
    "p": 2016,
@@ -141,13 +141,6 @@
  "quarterly": [
   {
    "y": 2024,
-   "q": 1,
-   "rev": 173.3,
-   "op": -26.6,
-   "ni": -25.1
-  },
-  {
-   "y": 2024,
    "q": 2,
    "rev": 205.1,
    "op": -8.7,
@@ -217,5 +210,6 @@
    "ni": -2.3
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }
