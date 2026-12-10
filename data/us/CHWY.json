@@ -2,7 +2,7 @@
  "name": "CHWY",
  "split_adjusted": false,
  "restated_from": null,
- "legal_name": "Chewy, Inc.",
+ "legal_name": "CHEWY, INC.",
  "code": "CHWY",
  "cik": "0001766502",
  "market": "미국",
@@ -10,7 +10,7 @@
  "unit": "백만달러",
  "fiscal": true,
  "fye": 1,
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "annual": [
   {
    "p": 2018,
@@ -110,7 +110,7 @@
    "ni": 392.7,
    "assets": 3014.5,
    "liab": 2753.0,
-   "equity": 389.9,
+   "equity": 469.4,
    "dps": null,
    "payout": null,
    "yield": null,
@@ -121,9 +121,9 @@
    "rev": 12601.5,
    "op": 254.3,
    "ni": 222.8,
-   "assets": 3740.6,
-   "liab": 3370.1,
-   "equity": 370.5,
+   "assets": 3819.2,
+   "liab": 3507.6,
+   "equity": 311.6,
    "dps": null,
    "payout": null,
    "yield": null,
@@ -131,13 +131,6 @@
   }
  ],
  "quarterly": [
-  {
-   "y": 2025,
-   "q": 1,
-   "rev": 2877.7,
-   "op": 64.6,
-   "ni": 66.9
-  },
   {
    "y": 2025,
    "q": 2,
@@ -200,6 +193,13 @@
    "rev": 3330.2,
    "op": 92.0,
    "ni": 80.5
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 3375.1,
+   "op": 108.6,
+   "ni": 77.4
   }
  ]
 }
