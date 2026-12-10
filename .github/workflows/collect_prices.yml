@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: '0 18 * * *'       # KST 03:00 — 전체 (국내는 전날 종가)
     - cron: '37 22 * * 1-5'    # KST 07:37 화~토 — 미국 장 마감(06:00) 뒤 해외만 다시 (어제 미국 종가까지)
+    - cron: '23 2 * * 2-6'     # KST 11:23 화~토 — 위 예약을 깃허브가 건너뛸 때를 대비한 한 번 더 (해외만)
   workflow_dispatch:
     inputs:
       only:
@@ -35,7 +36,7 @@ jobs:
         env:
           # Secrets 에 AV_KEY 가 있으면 그 값을, 없으면 코드에 박힌 키를 씁니다.
           AV_KEY: ${{ secrets.AV_KEY }}
-          ONLY: ${{ github.event.inputs.only || (github.event.schedule == '37 22 * * 1-5' && '--us' || '') }}
+          ONLY: ${{ github.event.inputs.only || ((github.event.schedule == '37 22 * * 1-5' || github.event.schedule == '23 2 * * 2-6') && '--us' || '') }}
         run: python3 collect_prices.py $ONLY
 
       - name: 해외 최근 종가를 주가 추이 일별 종가로 (03:00 수집이 더 옛 값으로 되돌리지 않게)
