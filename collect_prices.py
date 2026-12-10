@@ -683,6 +683,15 @@ def load_universe(args, only):
                     add(c["code"], c.get("name") or c["code"], "KR", c.get("market") or "")
         except Exception:                     # noqa: BLE001
             log("! data/index.json 을 읽지 못했습니다 (국내 건너뜀)")
+        # 시가총액 목록에 있는데 실적 목록엔 없는 회사(은행·보험·지주 — KB금융·신한지주·삼성생명 등)도 주가 차트·수익률은 그린다
+        #  (시총 순위·업종 회전·52주 범위 카드가 이 회사들 차트를 찾는다) 2026-12
+        try:
+            with open("data/mcap.json", encoding="utf-8") as f:
+                for c, v in (json.load(f).get("stocks") or {}).items():
+                    if is_kr(c):
+                        add(c, (v or {}).get("n") or c, "KR", "")
+        except Exception:                     # noqa: BLE001
+            pass
         # 새로 상장한 회사 — 아직 실적 보고서가 없어 위 목록에 없는 곳(엠비디)이나 은행(케이뱅크)도 주가 차트는 그린다
         try:
             with open("data/market/ipo.json", encoding="utf-8") as f:
@@ -699,6 +708,14 @@ def load_universe(args, only):
                     add(c["code"], c["code"], "US", c.get("legal_name") or "")
         except Exception:                     # noqa: BLE001
             log("! data/us/index.json 을 읽지 못했습니다 (해외 건너뜀)")
+        # 미국 시총 상위 150 중 실적 목록에 없는 곳(스페이스X·앤트로픽·SK하이닉스 ADR·노바티스·HSBC 등)도 차트·수익률은 그린다 2026-12
+        try:
+            with open("data/mcap_us.json", encoding="utf-8") as f:
+                for x in json.load(f).get("us") or []:
+                    if x.get("code"):
+                        add(x["code"], x["code"], "US", x.get("name") or "")
+        except Exception:                     # noqa: BLE001
+            pass
         # 시총 순위(미국)에 오른 회사도 — 외국 회사(TSMC·도요타 등)는 위 목록에 없어서
         # 새로 순위에 들면 월말 주가가 없어 순위 영상에서 실제 값을 못 쓴다. 이렇게 두면 저절로 따라 들어온다
         try:
