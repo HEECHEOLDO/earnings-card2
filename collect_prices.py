@@ -711,9 +711,14 @@ def load_universe(args, only):
         # 미국 시총 상위 150 중 실적 목록에 없는 곳(스페이스X·앤트로픽·SK하이닉스 ADR·노바티스·HSBC 등)도 차트·수익률은 그린다 2026-12
         try:
             with open("data/mcap_us.json", encoding="utf-8") as f:
-                for x in json.load(f).get("us") or []:
+                _m = json.load(f)
+                for x in _m.get("us") or []:
                     if x.get("code"):
                         add(x["code"], x["code"], "US", x.get("name") or "")
+                # 미국 상장 전체(외국 ADR 포함) 시총 상위 150 — 인포그래픽 '미국 시총 상위 100' 카드가 쓰는 목록
+                _st = _m.get("stocks") or {}
+                for k in sorted((k for k in _st if (_st[k] or {}).get("c")), key=lambda k: -_st[k]["c"])[:150]:
+                    add(k, k, "US", _st[k].get("n") or "")
         except Exception:                     # noqa: BLE001
             pass
         # 시총 순위(미국)에 오른 회사도 — 외국 회사(TSMC·도요타 등)는 위 목록에 없어서
