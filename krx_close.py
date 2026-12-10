@@ -177,7 +177,8 @@ def fetch():
     d, got, calls = START, 0, 0
     while d < today:
         ds = d.strftime("%Y%m%d")
-        if d.weekday() < 5 and ds not in none and not os.path.exists(os.path.join(DIR, ds + ".json")):
+        fp = os.path.join(DIR, ds + ".json")
+        if d.weekday() < 5 and ds not in none and (not os.path.exists(fp) or is_stopgap(fp)):
             try:
                 c = day_close(key, d)
             except RuntimeError as e:
@@ -197,6 +198,42 @@ def fetch():
     with open(NONE, "w") as f:
         json.dump(sorted(none), f)
     log("KRX 종가: 새로 받은 날 %d · 모두 %d일" % (got, len(glob.glob(os.path.join(DIR, "2*.json")))))
+    stopgap(none)
+
+
+def is_stopgap(fp):
+    try:
+        return bool(json.load(open(fp)).get("naver"))
+    except Exception:                         # noqa: BLE001
+        return False
+
+
+def stopgap(none):
+    """공공데이터포털이 며칠째 안 올라올 때(2026-12 첫 주처럼) — 그 사이 날은 네이버 일별 종가(data/chart/kr)로 임시 파일을 만든다.
+    상승·하락 종목 수, 신고가·신저가, 공모주 성적표가 며칠씩 멈추지 않게. {"naver": 1} 표시가 붙어 있어 KRX 값이 올라오면 다음 실행에서 바꿔 쓴다."""
+    have = sorted(os.path.basename(f)[:-5] for f in glob.glob(os.path.join(DIR, "2*.json")))
+    if not have:
+        return
+    last = datetime.strptime(have[-1], "%Y%m%d").date()
+    by = {}
+    for f in glob.glob(os.path.join("data", "chart", "kr", "*.json")):
+        try:
+            d = json.load(open(f, encoding="utf-8")).get("d") or []
+        except Exception:                     # noqa: BLE001
+            continue
+        code = os.path.basename(f)[:-5]
+        for a, b in d[-15:]:
+            if str(a) > have[-1] and b:
+                by.setdefault(str(a), {})[code] = int(b) if float(b).is_integer() else b
+    n = 0
+    for ds in sorted(by):
+        if len(by[ds]) < 1500 or ds in none:      # 거의 전 종목이 있는 날만 (장이 열린 날)
+            continue
+        with open(os.path.join(DIR, ds + ".json"), "w", encoding="utf-8") as f:
+            json.dump({"c": by[ds], "naver": 1}, f, separators=(",", ":"), sort_keys=True)
+        n += 1
+    if n:
+        log("::notice::KRX 종가가 아직 안 올라온 %d일(%s 뒤)은 네이버 일별 종가로 임시로 채움 — KRX 값이 오면 바꿔 씀" % (n, last.strftime("%Y-%m-%d")))
 
 
 # ---------------------------------------------------------------- 이미 만든 파일 고치기

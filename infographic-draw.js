@@ -332,13 +332,16 @@ window.__vcFoot = function (X, src) {
       });
     });
     // 업종 범례
-    var lx = L, ly = BOT - 26;
+    // 범례 — 줄 수를 먼저 세어 바닥(꼬리말) 위에서 끝나게 위로 쌓는다. 두 줄을 넘으면 글자를 줄인다
+    var lfz = 22, nLines = function (fz) { var x = L, n = 1; o.legend.forEach(function (s) { X.font = font(800, fz); var w = X.measureText(s[0] + ' ' + s[1]).width + 44; if (x + w > R) { x = L; n++; } x += w + 14; }); return n; };
+    while (lfz > 17 && nLines(lfz) > 2) lfz--;
+    var lx = L, ly = BOT - 26 - (nLines(lfz) - 1) * (lfz + 10);
     o.legend.forEach(function (s) {
-      X.font = font(800, 22); var w = X.measureText(s[0] + ' ' + s[1]).width + 44;
-      if (lx + w > R) { lx = L; ly += 32; }
-      X.fillStyle = o.colors[s[0]]; X.beginPath(); X.arc(lx + 9, ly - 7, 9, 0, 7); X.fill();
+      X.font = font(800, lfz); var w = X.measureText(s[0] + ' ' + s[1]).width + 44;
+      if (lx + w > R) { lx = L; ly += lfz + 10; }
+      X.fillStyle = o.colors[s[0]]; X.beginPath(); X.arc(lx + 9, ly - 7, 9 * lfz / 22, 0, 7); X.fill();
       X.fillStyle = T.ink; X.textAlign = 'left'; X.textBaseline = 'alphabetic'; X.fillText(s[0], lx + 24, ly);
-      X.fillStyle = T.soft; X.font = font(700, 22); X.fillText(s[1], lx + 30 + X.measureText(s[0]).width + 2, ly);
+      X.fillStyle = T.soft; X.font = font(700, lfz); X.fillText(s[1], lx + 30 + X.measureText(s[0]).width + 2, ly);
       lx += w + 14;
     });
     foot(X, o.src);

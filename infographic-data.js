@@ -618,7 +618,7 @@
       top.forEach(function (k) { var s = SECTOR_US[st[k].s] || st[k].s || '기타'; if (!g[s]) { g[s] = []; order.push(s); } g[s].push({ code: k, n: st[k].n, ko: ko(k, st[k].n), v: st[k].c, cap: usd(st[k].c) }); });
       var groups = order.map(function (s) { return { g: s, v: g[s].reduce(function (t, x) { return t + x.v; }, 0), kids: g[s] }; });
       var tot = groups.reduce(function (s, x) { return s + x.v; }, 0);
-      var bound = circle(540, 712, 372, 96), G = best(bound, groups.map(function (x) { return x.v; }), 300, 3);
+      var bound = circle(540, 700, 352, 96), G = best(bound, groups.map(function (x) { return x.v; }), 300, 3);
       groups.forEach(function (x, i) {
         x.poly = G[i];
         if (x.poly.length < 3) { x.kids = []; return; }
@@ -1426,7 +1426,7 @@
           if (/\b(inc|llc|l\.?p\.?|corp|ltd|holdings|partners|fund)\b/i.test(z.who)) return '대주주(법인)';
           var nm = z.who.split(/[\s,]+/)[0]; nm = nm.charAt(0) + nm.slice(1).toLowerCase();
           var r = /chief executive|\bceo\b/i.test(z.title) ? 'CEO' : /chair/i.test(z.title) ? '회장' : /chief financial|\bcfo\b/i.test(z.title) ? 'CFO' : /president/i.test(z.title) ? '사장' : z.title ? '임원' : z.dir ? '이사' : z.ten ? '대주주' : '내부자';
-          return r + ' ' + nm;
+          return r + ' ' + (nm.split('-')[0].length > 9 ? nm.split('-')[0].slice(0, 8) + '…' : nm.split('-')[0]);   // 긴 성(Cannon-Brookes)은 앞부분만 — 길면 막대 밑으로 잘려 들어갔다
         };
         var rows = j.buy.slice(0, K('insider', 'n', 10)).map(function (z) { var k = window.US_KO && window.US_KO[z.t]; return { n: (k || z.t) + ' · ' + (z.who2 || who(z)), v: z.usd / 1e6, lab: '$' + (z.usd >= 1e6 ? (z.usd / 1e6).toFixed(1) + 'M' : Math.round(z.usd / 1e3) + 'K'), c: '#2E9E6B', t: z.t }; });
         return Promise.all(rows.map(function (r) { return img('./logo/us/' + r.t + '.png').then(function (i) { r.logo = i; }); })).then(function () {
@@ -1439,7 +1439,7 @@
         var rows = j.items.map(function (r) { var v = (r.now / r.prc - 1) * 100; return { n: r.name, code: r.code, v: v, lab: (v >= 0 ? '+' : '') + Math.round(v) + '%' }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, K('ipo', 'n', 15));
         var up = j.items.filter(function (r) { return r.now > r.prc; }).length;
         return Promise.all(rows.map(function (r) { return img('./logo/kr/' + r.code + '.png').then(function (i) { r.logo = i; }); })).then(function () {
-          return { fn: 'bars', o: { kicker: '최근 1년 새로 상장한 ' + j.items.length + '곳', h1: '공모가보다 오른 곳 ' + up + '곳', rows: rows }, asof: j.updated, tail: '기준 · 공모가 대비 지금 (DART 증권신고서 공모가)' };
+          return { fn: 'bars', o: { kicker: '최근 1년 새로 상장한 ' + j.items.length + '곳', h1: '공모가보다 오른 곳 ' + up + '곳', rows: rows }, asof: String(j.updated || '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'), tail: '기준 · 공모가 대비 지금 (DART 증권신고서 공모가)' };
         });
       });
     } },
