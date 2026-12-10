@@ -211,7 +211,7 @@
     var lx = cx + r0 + 40, ly = TOP + 110, rh = Math.min(64, (BOT - 140 - ly) / o.parts.length);
     o.parts.forEach(function (p, i) {
       var y = ly + i * rh; X.fillStyle = p.c; rr(X, lx, y - 20, 24, 24, 5); X.fill();
-      X.fillStyle = T.ink; X.textAlign = 'left'; var nf = 22; X.font = font(800, nf); while (nf > 15 && X.measureText(p.n).width > R - lx - 140) { nf--; X.font = font(800, nf); } X.fillText(p.n, lx + 36, y);   // 이름은 자르지 않고 줄인다
+      X.fillStyle = T.ink; X.textAlign = 'left'; var nf = 22, nm = p.n; X.font = font(800, nf); while (nf > 15 && X.measureText(nm).width > R - lx - 140) { nf--; X.font = font(800, nf); } while (nm.length > 4 && X.measureText(nm).width > R - lx - 140) nm = nm.slice(0, -2) + '…'; if (nm !== p.n && nm.slice(-2) === '……') nm = nm.slice(0, -1); X.fillText(nm, lx + 36, y);   // 이름은 먼저 줄이고, 그래도 길면(영문 법인명 등) 끝을 … 로 — 오른쪽 % 와 겹치지 않게
       X.fillStyle = T.soft; X.font = font(700, 18); if (p.sub) X.fillText(p.sub, lx + 36, y + 22);
       X.fillStyle = T.ink; X.font = font(900, 26); X.textAlign = 'right'; X.fillText(o.vfmt ? o.vfmt(p) : p.v.toFixed(2) + '%', R, y + 2);
     });

@@ -1648,7 +1648,7 @@
         var money = function (v) { return k.us ? '$' + v.toFixed(2) : Math.round(v).toLocaleString() + '원'; };
         return { fn: 'columns', o: { h1: k.nm + ', 1주당 배당 ' + money(dv(last)), bars: an.map(function (a, i) { return { v: dv(a), c: i === an.length - 1 ? '#2E7D6B' : '#A9C9BF', tick: "'" + String(a.p).slice(2), hi: true, hiLab: k.us ? dv(a).toFixed(2) : Math.round(dv(a)).toLocaleString() }; }),
           fmt: function (v) { return k.us ? '$' + v.toFixed(v < 1 ? 2 : 1) : Math.round(v).toLocaleString(); },
-          stats: [[money(dv(last)), "'" + String(last.p).slice(2) + '년 1주당 배당'], [last.payout != null ? Math.round(last.payout) + '%' : '-', '배당성향 (순이익 중 배당)'], [streak + '년', '연속 안 줄였다', '#2E7D6B']],
+          stats: [[money(dv(last)), "'" + String(last.p).slice(2) + '년 1주당 배당'], last.payout != null ? [Math.round(last.payout) + '%', '배당성향 (순이익 중 배당)'] : null, [streak + '년', '연속 안 줄였다', '#2E7D6B']].filter(Boolean),   // 배당성향이 없으면 '-' 대신 칸을 뺀다
           legend: [['1주당 배당금' + (k.us ? ' (달러)' : ' (원)'), '#2E7D6B']] },
           src: '회계연도 배당 · 액면분할 반영 · ' + (k.us ? 'SEC' : 'DART') + ' 사업보고서' };
       });
