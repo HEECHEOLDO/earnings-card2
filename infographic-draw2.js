@@ -633,6 +633,8 @@
       var cs = aboveCands(x, y, w).concat(x !== x00 ? aboveCands(x00, y00, w) : []);
       if (more) cs = cs.slice(0, 30).concat(more(ln, d0)).concat(cs.slice(30));
       var pk = group(X, ln, cs);
+      if (!REC && y00 - pk[1] > 70) (window.__flowLift = window.__flowLift || []).push(name);
+      if (REC && y00 - pk[1] > 70) REC.push({ far: 1, t: name });   // 막대에서 멀리 떴다 — 글자 크기 고를 때 감점
       lboxes.push([pk[0] - w, pk[0] + w, pk[1] - hh, pk[1]]);
     }
     above(x1 + nw / 2, g.yR, '총 매출', m(rev), BL);
@@ -716,11 +718,12 @@
       if (o.__hR != null && o.__hR < 200) { bad += 2; why.push(fsT + ' 그래프가 너무 작음 ' + Math.round(o.__hR)); }   // 글자를 키우느라 막대가 쪼그라들면 안 된다   // 글자를 키우느라 그래프가 너무 좁아지면 안 된다
       b.forEach(function (a, i) {
         if (a.rib) return;
+        if (a.far) { bad++; why.push(fsT + ' FAR ' + a.t); return; }
         if (a.bar) { if (a.y1 > BOT + 4 || a.y0 < TOP + 20) { bad += 3; why.push(fsT + ' 막대 넘침'); } return; }
         for (var q = 0; q < b.length; q++) if (b[q].rib && ribHit(b[q], a, 2)) { bad++; why.push(fsT + ' RIB ' + a.t); break; }   // 글자가 리본 위에 올라가면 안 된다
         if (a.x0 < L - 4 || a.x1 > R + 4 || a.y0 < TOP + 24 || a.y1 > BOT + 22) { bad++; why.push(fsT + ' OUT ' + a.t); }
         for (var j = 0; j < b.length; j++) {
-          var c = b[j]; if (j === i || c.rib || (!c.bar && j < i)) continue;
+          var c = b[j]; if (j === i || c.rib || c.far || (!c.bar && j < i)) continue;
           var p = c.bar ? 3 : c.g === a.g ? 1 : P; if (Math.min(a.x1, c.x1) - Math.max(a.x0, c.x0) > -p && Math.min(a.y1, c.y1) - Math.max(a.y0, c.y0) > -p) { bad++; why.push(fsT + ' OVL ' + a.t + [a.x0, a.y0, a.x1, a.y1].map(Math.round) + '×' + (c.bar ? '막대' + [c.x0, c.y0, c.x1, c.y1].map(Math.round) : c.t)); }
         }
       });
@@ -885,6 +888,8 @@
       GID--;
       var d0 = sub ? 26 * FS : 0, ln = (sub ? [[sub, 700, Math.round(17 * FS), SOFT, -12]] : []).concat([[val, 900, Math.round(30 * FS), col, -13 - d0], [name, 800, Math.round(22 * FS), col, -13 - 36 * FS - d0]]);
       var pk = group(X, ln, aboveCands(x, y, w, xl, xr).concat(y !== y00 || x !== x00 ? aboveCands(x00, y00, w) : []));
+      if (!REC && y00 - pk[1] > 70) (window.__flowLift = window.__flowLift || []).push(name);
+      if (REC && y00 - pk[1] > 70) REC.push({ far: 1, t: name });   // 이름표가 막대에서 멀리 떴다 — 글자 크기 고를 때 감점 (작은 글자로 막대 곁에 두는 편을 고르게)
       boxes.push([pk[0] - w, pk[0] + w, pk[1] - hh, pk[1]]);
     }
     above(x1 + nw / 2, g.yR, '총 매출', m(rev), '', BL, (hasG ? x2 : x3) - 4, hasSeg ? x0 + nw + 4 : 0);
