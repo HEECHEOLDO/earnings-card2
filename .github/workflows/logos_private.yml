@@ -50,6 +50,7 @@ jobs:
           git add logo/unlisted private_logos.json logos_check_private.html data/krcorp.json
           git diff --cached --quiet && { echo "변경 없음"; exit 0; }
           git commit -m "비상장·해외 투자 종목 로고 $(TZ=Asia/Seoul date +%F)"
+          set +e   # 밀어 넣기가 한 번 거절돼도 다시 시도한다 (bash -e 로 첫 실패에 멈추던 것)
           for i in 1 2 3 4 5 6 7 8; do
             git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
             git rebase --abort 2>/dev/null; sleep $((RANDOM % 20 + 5))
