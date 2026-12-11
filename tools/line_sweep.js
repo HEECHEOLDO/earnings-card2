@@ -3,6 +3,7 @@
 //   node tools/line_sweep.js price [종목 수=300] [기간=1y,3y,10y]
 //   node tools/line_sweep.js infographic [회사별 카드 표본 수=40]
 //   node tools/line_sweep.js flow [표본 수=0(전부)]          돈의 흐름 카드
+//   node tools/line_sweep.js guru [표본 수=0(전부)] [donut,bar]  포트폴리오
 // 결과: 문제 있는 것만 한 줄씩 (주소 · 내용). 끝에 개수.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -55,6 +56,21 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
       await settle(page);
       report(what + '?code=' + c, await page.evaluate(analyze).catch(() => []));
       if (n % 50 === 0) console.log('… ' + n + '장');
+    }
+  } else if (what === 'guru') {                   // 포트폴리오 — 모든 투자자·기업·정치인을 도넛·막대로
+    await page.goto('http://site.local/guru.html', { waitUntil: 'load' }); await page.waitForTimeout(4000);
+    const keys = await page.$$eval('#f-fund option', os => os.map(o => o.value).filter(v => v && v !== 'custom'));
+    for (const ct of (a2 || 'donut,bar').split(',')) {
+      for (const k of sample(keys, +a1 || 0, 9)) {
+        await page.evaluate(() => { (window.__texts || []).length = 0; (window.__segs || []).length = 0; (window.__fills || []).length = 0; window.__donutDbg = null; });
+        await page.evaluate(([k, ct]) => { const s = document.getElementById('f-fund'); s.value = k; s.dispatchEvent(new Event('change'));
+          const b = document.querySelector('button[data-ct=' + ct + ']'); if (b) b.click(); }, [k, ct]);
+        await settle(page);
+        const miss = await page.evaluate(() => (window.__donutDbg && window.__donutDbg.miss) || []);
+        if (ct === 'donut' && miss.length) { bad++; console.log('✗ guru?f=' + k + '  빠진 이름표: ' + miss.join(', ')); }
+        report('guru?f=' + k + '&ct=' + ct, await page.evaluate(analyze));
+        if (n % 100 === 0) console.log('… ' + n + '장');
+      }
     }
   } else if (what === 'price') {
     await page.goto('http://site.local/price.html', { waitUntil: 'load' }); await page.waitForTimeout(5000);
