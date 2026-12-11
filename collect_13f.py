@@ -29,7 +29,7 @@ from datetime import datetime, timezone, timedelta
 UA = "fincard personal project heecheoldo@gmail.com"
 OUT = "data/13f.json"
 TOP_N = 40                 # 종목이 수천 개인 기관도 있어 상위만 저장
-NAME_VER = 12
+NAME_VER = 13
 SLEEP = 0.15
 
 # (키, 카드 제목, 공시 주체, CIK)
@@ -211,7 +211,7 @@ KO = {
     # 통신·유틸리티·부동산
     "AT&T": "AT&T", "VERIZON": "버라이즌", "T MOBILE": "T모바일", "TELEPHONE & DATA": "TDS", "TELEPHONE DATA": "TDS",
     "NEXTERA": "넥스트에라", "DUKE ENERGY": "듀크에너지", "SOUTHERN CO": "서던컴퍼니", "DOMINION": "도미니언",
-    "CONSTELLATION ENERGY": "컨스텔E", "VISTRA": "비스트라", "VISTA ENERGY": "비스타에너지", "VISTA OIL": "비스타에너지", "AMERICAN TOWER": "아메리칸타워",
+    "CONSTELLATION ENERGY": "컨스텔E", "VISTRA": "비스트라", "VISTA ENERGY": "비스타", "VISTA OIL": "비스타", "AMERICAN TOWER": "아메리칸타워",
     "PROLOGIS": "프로로지스", "EQUINIX": "에퀴닉스", "CROWN CASTLE": "크라운캐슬", "REALTY INCOME": "리얼티인컴",
     "SIMON PROPERTY": "사이먼", "PUBLIC STORAGE": "퍼블릭ST", "WELLTOWER": "웰타워",
     # 중국·기타 해외
@@ -777,6 +777,48 @@ def parse_infotable(xml_text):
 ETF_BRANDS = {"아이셰어즈", "뱅가드", "SPDR", "SPDR섹터", "인베스코"}
 
 
+_ETF_TK = None
+
+
+def etf_ticker(cusip):
+    """ETF CUSIP → 티커. OpenFIGI(무료, 키 없이 분당 25번)로 찾고 data/cusip_ticker.json 에 쌓아 둔다.
+    미국 상장(US) 한 개로 정해질 때만 — 못 찾으면 None (이름으로 둔다)"""
+    global _ETF_TK
+    if not cusip or len(cusip) != 9:
+        return None
+    fp = os.path.join("data", "cusip_ticker.json")
+    if _ETF_TK is None:
+        try:
+            with open(fp, encoding="utf-8") as f:
+                _ETF_TK = json.load(f)
+        except Exception:                          # noqa: BLE001
+            _ETF_TK = {}
+    if cusip in _ETF_TK:
+        return _ETF_TK[cusip] or None
+    tk = None
+    try:
+        import urllib.request
+        req = urllib.request.Request("https://api.openfigi.com/v3/mapping", method="POST",
+                                     data=json.dumps([{"idType": "ID_CUSIP", "idValue": cusip, "exchCode": "US"}]).encode(),
+                                     headers={"Content-Type": "application/json"})
+        res = json.loads(urllib.request.urlopen(req, timeout=20).read().decode())
+        data = (res[0] or {}).get("data") or []
+        tks = sorted({d.get("ticker") for d in data if d.get("ticker")})
+        if len(tks) == 1 and re.fullmatch(r"[A-Z]{2,5}", tks[0]):
+            tk = tks[0]
+        time.sleep(2.6)
+    except Exception as e:                         # noqa: BLE001
+        print("   OpenFIGI 못 받음", cusip, e)
+        return None                                # 다음에 다시 (쌓지 않는다)
+    _ETF_TK[cusip] = tk or ""
+    try:
+        with open(fp, "w", encoding="utf-8") as f:
+            json.dump(_ETF_TK, f, ensure_ascii=False, indent=0, sort_keys=True)
+    except Exception:                              # noqa: BLE001
+        pass
+    return tk
+
+
 def etf_name(brand, cls):
     s = (cls or "").upper().replace("&AMP;", "&")
     s = re.sub(r"\b(ISHARES|VANGUARD|SPDR|INVESCO)\b", " ", s)          # 종류 칸에 운용사 이름이 또 들어 있으면 뗀다
@@ -877,7 +919,7 @@ def build(rows):
         brand = final_name(name) in ETF_BRANDS
         key = (cusip9 or name + cls) if brand else (cusip6 or name)
         b = by.setdefault(key, {"raw": name, "value": 0.0, "shares": 0.0,
-                                "cls": cls if brand else ""})
+                                "cls": cls if brand else "", "cusip": cusip9 if brand else ""})
         b["value"] += value
         b["shares"] += shares
         if len(name) > len(b["raw"]):
@@ -894,7 +936,8 @@ def build(rows):
         name = final_name(b["raw"])
         ticker = name if name != clean_name(b["raw"]) else None
         if b.get("cls"):
-            name, ticker = etf_name(name, b["cls"]), None
+            t = etf_ticker(b.get("cusip"))           # ETF 는 티커로 (SOXX·IVV …) — CUSIP 로 찾은 것만
+            name, ticker = (t, t) if t else (etf_name(name, b["cls"]), None)
         out.append({
             "name": name,
             "raw": b["raw"],
