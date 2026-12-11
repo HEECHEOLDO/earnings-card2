@@ -2,7 +2,7 @@
  "name": "COO",
  "split_adjusted": true,
  "restated_from": null,
- "legal_name": "The Cooper Companies, Inc.",
+ "legal_name": "THE COOPER COMPANIES, INC.",
  "code": "COO",
  "cik": "0000711404",
  "market": "미국",
@@ -10,21 +10,8 @@
  "unit": "백만달러",
  "fiscal": true,
  "fye": 10,
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "annual": [
-  {
-   "p": 2016,
-   "rev": 1966.8,
-   "op": 324.1,
-   "ni": 273.9,
-   "assets": 4478.6,
-   "liab": 1782.7,
-   "equity": 2695.9,
-   "dps": 0.03,
-   "payout": 1.1,
-   "yield": null,
-   "dps_adj": 0.01
-  },
   {
    "p": 2017,
    "rev": 2139.0,
@@ -141,16 +128,22 @@
    "payout": null,
    "yield": null,
    "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 4246.3,
+   "op": 587.8,
+   "ni": 596.6,
+   "assets": 12632.5,
+   "liab": 4346.4,
+   "equity": 8286.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
   }
  ],
  "quarterly": [
-  {
-   "y": 2024,
-   "q": 2,
-   "rev": 942.6,
-   "op": 161.7,
-   "ni": 88.9
-  },
   {
    "y": 2024,
    "q": 3,
@@ -213,6 +206,13 @@
    "rev": 1066.2,
    "op": 222.0,
    "ni": 432.8
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1074.5,
+   "op": 184.0,
+   "ni": 110.9
   }
  ]
 }
