@@ -29,7 +29,7 @@ from datetime import datetime, timezone, timedelta
 UA = "fincard personal project heecheoldo@gmail.com"
 OUT = "data/13f.json"
 TOP_N = 40                 # 종목이 수천 개인 기관도 있어 상위만 저장
-NAME_VER = 11
+NAME_VER = 12
 SLEEP = 0.15
 
 # (키, 카드 제목, 공시 주체, CIK)
@@ -787,15 +787,25 @@ def etf_name(brand, cls):
     known = ETF_KNOWN.get((brand, s))
     if known:
         return known
-    for kw, nm in ETF_WORDS:                                             # 비트코인·이더리움·금·은 같은 현물 ETF
-        if kw in s:
+    for pat, nm in ETF_WORDS:                                            # 종류 낱말로 무엇에 투자하는 ETF 인지
+        if re.search(pat, s):
             return nm
-    # 라벨이 길면 카드 글자가 전부 작아진다 — 14자 안쪽으로
-    return (brand + " " + s)[:14].strip() if s else brand
+    # 무엇인지 알 수 없는 약어(CMN·SHS 등)는 잘린 영문 대신 '운용사 ETF'
+    return brand + " ETF"
 
 
-ETF_WORDS = [("BITCOIN", "비트코인 ETF"), ("ETHEREUM", "이더리움 ETF"), ("ETHER", "이더리움 ETF"),
-             ("GOLD", "금 ETF"), ("SILVER", "은 ETF")]
+ETF_WORDS = [
+    (r"BITCOIN", "비트코인 ETF"), (r"ETHER", "이더리움 ETF"), (r"GOLD", "금 ETF"), (r"SILVER", "은 ETF"),
+    (r"SEMICDTR|SEMICONDUCTOR", "반도체 ETF"), (r"INF TECH|TECHN", "기술주 ETF"),
+    (r"RUS\s*1000\s*GR", "러셀1000 성장 ETF"), (r"RUS\s*1000\s*VAL", "러셀1000 가치 ETF"),
+    (r"RUS MID|MRNGSTR MID|MID CAP", "미국 중형주 ETF"),
+    (r"MRNGSTR GR|S&P US GWT|GROWTH", "미국 성장주 ETF"), (r"MRNGSTR VAL|S&P US VLU|VALUE", "미국 가치주 ETF"),
+    (r"MRNGSTR TTL|TTL STK", "미국 전체 ETF"), (r"EQL WGT|EQUAL", "S&P500 동일비중 ETF"), (r"P500|S&P500", "S&P500 ETF"),
+    (r"INT-TERM CORP|IBOXX INV|INV GRDE|CORP", "미국 회사채 ETF"), (r"20 YR|20\+", "미국 장기국채 ETF"),
+    (r"TREAS", "미국 국채 ETF"), (r"\bMBS\b", "MBS ETF"),
+    (r"BRAZIL", "브라질 ETF(EWZ)"), (r"STH KOR|KOREA", "한국 ETF(EWY)"), (r"FTSE DEV|DEV MKT|EAFE|INTL", "선진국 ETF"),
+    (r"EMKT|EMR MKT|EMERGING", "신흥국 ETF"), (r"MSCI TOTAL|ACWI", "전세계 ETF"),
+]
 
 
 # 자주 나오는 ETF 는 '무엇(티커)' 로 짧게
