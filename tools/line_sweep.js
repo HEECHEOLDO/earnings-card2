@@ -55,6 +55,21 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
       await page.waitForTimeout(2500);
       await settle(page);
       report(what + '?code=' + c, await page.evaluate(analyze).catch(() => []));
+      if (process.env.PER) {        // 기간별로도 — 연간·분기 × 시작 구간 몇 가지 (구간 수가 바뀌면 값 글자 자리도 바뀐다)
+        for (const per of ['annual', 'quarterly']) {
+          const ok = await page.evaluate(per => { const b = document.querySelector('button[data-period=' + per + ']'); if (!b) return false; b.click(); return true; }, per);
+          if (!ok) continue;
+          await page.waitForTimeout(700);
+          const nopt = await page.evaluate(() => { const s = document.getElementById('range-from'); return s ? s.options.length : 0; });
+          const picks = [...new Set([0, nopt - 10, nopt - 7, nopt - 6, nopt - 3].filter(i => i >= 0 && i < nopt))];
+          for (const i of picks) {
+            await page.evaluate(() => { (window.__texts || []).length = 0; (window.__segs || []).length = 0; (window.__fills || []).length = 0; });
+            await page.evaluate(i => { const s = document.getElementById('range-from'); if (!s) return; s.selectedIndex = i; s.dispatchEvent(new Event('change')); }, i);
+            await settle(page);
+            report(what + '?code=' + c + '&p=' + per + '&from=' + i, await page.evaluate(analyze).catch(() => []));
+          }
+        }
+      }
       if (n % 50 === 0) console.log('… ' + n + '장');
     }
   } else if (what === 'guru') {                   // 포트폴리오 — 모든 투자자·기업·정치인을 도넛·막대로
