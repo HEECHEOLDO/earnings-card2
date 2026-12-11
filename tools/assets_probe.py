@@ -55,9 +55,6 @@ rg = j["result"][0]["rgsMno"]
 d = json.loads(get("https://www.peti.go.kr/peoptp/getListDetailPrptOptp.do", {"rgsMno": rg, "csrfToken": tok}))
 L = d.get("list") or []
 print("N", len(L), list(d))
-keys = set()
 for x in L:
-    keys |= {k for k, v in x.items() if v not in (None, "")}
-print("KEYS", sorted(keys))
-for x in L:
-    print("ROW", json.dumps({k: v for k, v in x.items() if v not in (None, "")}, ensure_ascii=False)[:600])
+    for y in x.get("optpList") or []:
+        print("ROW", json.dumps({k: v for k, v in y.items() if v not in (None, "")}, ensure_ascii=False)[:500])
