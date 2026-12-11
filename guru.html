@@ -861,9 +861,11 @@
     for (var i = 0; i < SHORT.length; i++) if (SHORT[i][0].test(n)) return SHORT[i][1];
     if (/[\u3131-\uD79D]/.test(n)) return shortKo(n);
     if (n.length <= 12) return n;
+    n = n.replace(/([a-z])([A-Z])/g, '$1 $2');                 // BlackstoneCapitalPartn → Blackstone Capital Partn
     var w = n.replace(/\b(Inc|Corp|Corporation|Ltd|Limited|AS|ASA|AG|SA|NV|JSC|PLC|Co|Holdings?|Group|Sys|Systems|Resh|Tr|Fd|ETF|ETP|US)\b\.?/gi, ' ')
       .replace(/[-–,]/g, ' ').replace(/\s+/g, ' ').trim().split(' '), out = '';
     for (var k = 0; k < w.length; k++) { var t = out ? out + ' ' + w[k] : w[k]; if (t.length > 12 && out) break; out = t; }
+    if (out.length > 12) out = out.slice(0, 11) + '…';           // 한 낱말이 너무 길 때
     return out || n.slice(0, 12);
   }
   function normalize(items, topN, labelMode, minPct) {
@@ -1371,10 +1373,10 @@
        조각 밖으로 조금 더(최대 ±40°) 돌리고, 더 멀리, 조금 더 작게까지 찾아 본다. */
     items.forEach(function (it) {
       if (placed.some(function (p) { return p.r === it.r && p.box; })) return;
-      var lim = Math.max(24, Math.min(40, it.sweep * 90 / Math.PI + 24));
+      var lim = Math.max(30, Math.min(60, it.sweep * 90 / Math.PI + 30));
       var best = null, bestCost = Infinity;
       for (var o = 0; o <= D.pushMax + D.pullMax; o += 6) {
-        for (var sz = it.size; sz >= D.labelMin - 4; sz -= 2) {
+        for (var sz = it.size; sz >= D.labelMin - 6; sz -= 2) {
           for (var a = 0; a <= lim; a += 2) {
             [a, -a].forEach(function (sw) {
               var box = boxOnRing(it, it.mid + sw * Math.PI / 180, D.labelGap + o, sz);
