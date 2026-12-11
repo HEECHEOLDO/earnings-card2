@@ -38,7 +38,8 @@ def show(u, data=None):
     return b
 
 
-show("https://www.peti.go.kr/main.do")
-show("https://www.peti.go.kr/peOptpListVie.do")
-show("https://www.peti.go.kr/prptOptp.do")
-show("https://www.assembly.go.kr/portal/cnts/cntsNamgzn/gongbo.do?cntsDivCd=NAMGZN&pdfClsCd=CPR&menuNo=601019")
+b = get("https://www.peti.go.kr/peOptpListVie.do")
+for key in ["getListOptpListVie", "getOptpCatlPdf", "peOptpListOptp.do", "fn_search", "function fn_"]:
+    for m in re.finditer(re.escape(key), b):
+        print("---", key); print(b[max(0, m.start()-600): m.start()+1500])
+        break
