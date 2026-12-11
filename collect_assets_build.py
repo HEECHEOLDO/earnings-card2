@@ -13,7 +13,7 @@ OUT = os.path.join("data", "pol.json")
 
 # 신고서에 적힌 이름 → 미국 티커 (한글 이름표 us_ko.js 로 못 찾는 것만)
 US_ALIAS = {
-    "마이크로스트래티지": "MSTR", "MicroStrategy": "MSTR", "스트래티지": "MSTR",
+    "마이크로스트래티지": "MSTR", "MicroStrategy": "MSTR",
     "팔란티어테크": "PLTR", "팔란티어": "PLTR",
     "알파벳A": "GOOGL", "알파벳ClassA": "GOOGL", "알파벳C": "GOOG",
     "비트마인이머션테크놀로지스": "BMNR", "BITMNEIMRSNORD": "BMNR",

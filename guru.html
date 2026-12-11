@@ -839,9 +839,27 @@
   var SHORT = [[/^ishares expanded tech/i, '소프트웨어 ETF'], [/^아이셰어즈 MSCI STH/, '한국 ETF(EWY)'], [/^아이셰어즈 MSCI BRA/, '브라질 ETF(EWZ)'],
     [/^인베스코 PURBTA/, '인베스코 ETF'], [/^Telephone AND Data/i, 'TDS'], [/^Compagnie Financiere R/i, '리치몬트'], [/^Americas CAR Mart/i, '카마트'],
     [/^Acacia Resh/i, '아카시아'], [/^Kaspi KZ/i, '카스피'], [/^Evaxion/i, '에박시온'], [/^Flexshares/i, '플렉스셰어즈 ETF']];
+  // 국내 이름 줄이기 — 꼬리 괄호·법인 표기를 떼고, 긴 업종 낱말을 흔히 쓰는 줄임말로
+  var KO_SHORT = [[/테크놀로지스?/g, '테크'], [/인베스트먼트/g, '인베스트'], [/엔터테인먼트/g, '엔터'], [/바이오사이언스/g, '바이오'],
+    [/바이오시스템즈/g, '바이오'], [/투자파트너스/g, '투자'], [/인프라스트럭처투융자/g, '인프라'], [/커뮤니케이션즈?/g, '커뮤니케이션'],
+    [/머티리얼즈/g, '소재'], [/에프앤비/g, 'F&B'], [/파이낸셜/g, '금융'], [/헬스케어홀딩스/g, '헬스케어'], [/에너지솔루션/g, '에너지솔루션']];
+  function koWidth(t) { var w = 0; for (var i = 0; i < t.length; i++) w += /[\u3131-\uD79D\u4E00-\u9FFF]/.test(t[i]) ? 2 : 1; return w; }
+  function shortKo(n) {
+    var t = n.replace(/\s*[\(（\[][^\)）\]]*[\)）\]]?\s*$/, '')        // 꼬리 괄호 (구. ○○) · [12 34…  · (KOSPI)
+      .replace(/^\s*[\(\[][^\)\]]*[\)\]]\s*/, '').replace(/주식회사|㈜|\(주\)/g, '').replace(/\s+수익증권$/, '').trim();
+    if (koWidth(t) <= 16) return t || n;
+    KO_SHORT.forEach(function (r) { t = t.replace(r[0], r[1]); });
+    t = t.replace(/(코리아|홀딩스|그룹)$/, '');
+    if (koWidth(t) <= 16) return t;
+    // 그래도 길면 8글자 + … (단어 중간이어도 앞부분이 회사 이름의 핵심)
+    var out = '', w = 0;
+    for (var i = 0; i < t.length; i++) { var c = koWidth(t[i]); if (w + c > 14) break; out += t[i]; w += c; }
+    return out + '…';
+  }
   function shortName(n) {
     n = String(n || '');
     for (var i = 0; i < SHORT.length; i++) if (SHORT[i][0].test(n)) return SHORT[i][1];
+    if (/[\u3131-\uD79D]/.test(n)) return shortKo(n);
     if (n.length <= 12) return n;
     var w = n.replace(/\b(Inc|Corp|Corporation|Ltd|Limited|AS|ASA|AG|SA|NV|JSC|PLC|Co|Holdings?|Group|Sys|Systems|Resh|Tr|Fd|ETF|ETP|US)\b\.?/gi, ' ')
       .replace(/[-–,]/g, ' ').replace(/\s+/g, ' ').trim().split(' '), out = '';
@@ -1349,6 +1367,29 @@
       });
     }
 
+    /* 그래도 자리를 못 잡은 라벨(붐비는 구간의 작은 조각·12시의 '기타')은 빠뜨리지 않는다.
+       조각 밖으로 조금 더(최대 ±40°) 돌리고, 더 멀리, 조금 더 작게까지 찾아 본다. */
+    items.forEach(function (it) {
+      if (placed.some(function (p) { return p.r === it.r && p.box; })) return;
+      var lim = Math.max(24, Math.min(40, it.sweep * 90 / Math.PI + 24));
+      var best = null, bestCost = Infinity;
+      for (var o = 0; o <= D.pushMax + D.pullMax; o += 6) {
+        for (var sz = it.size; sz >= D.labelMin - 4; sz -= 2) {
+          for (var a = 0; a <= lim; a += 2) {
+            [a, -a].forEach(function (sw) {
+              var box = boxOnRing(it, it.mid + sw * Math.PI / 180, D.labelGap + o, sz);
+              if (onDonut(box) || outside(box)) return;
+              for (var q = 0; q < placed.length; q++) if (placed[q].box && hits(box, placed[q].box)) return;
+              var cost = o * 1.2 + Math.abs(sw) * 3 + (it.size - sz) * 6;
+              if (cost < bestCost) { bestCost = cost; best = box; }
+            });
+          }
+        }
+        if (best && o > 40) break;
+      }
+      if (best) placed.push({ r: it.r, box: best });
+    });
+
     /* 한 군데가 붐벼 원 전체가 밀려나면, 붐비지 않는 라벨(마켈의 '기타'·버크셔)까지 도넛에서 멀어진다.
        자리를 잡은 뒤 라벨마다 다시 도넛 쪽으로 당겨 본다 — 다른 라벨과 안 겹치는 가장 가까운 자리로.
        큰 조각부터, 두 번 돌린다. 글자 크기는 그대로. */
@@ -1374,7 +1415,7 @@
           }
         });
     }
-    window.__donutDbg = { cx: cx, cy: cy, R: R, boxes: placed.map(function (p) { return p.box && { n: p.r.name, x1: p.box.x1, x2: p.box.x2, y1: p.box.y1, y2: p.box.y2 }; }) };
+    window.__donutDbg = { n: rows.length, miss: items.filter(function (it) { return !placed.some(function (p) { return p.r === it.r && p.box; }); }).map(function (it) { return it.r.name; }), cx: cx, cy: cy, R: R, boxes: placed.map(function (p) { return p.box && { n: p.r.name, x1: p.box.x1, x2: p.box.x2, y1: p.box.y1, y2: p.box.y2 }; }) };
 
     /* 비중이 큰 라벨이 작은 라벨보다 작아 보이면 안 된다.
        배치는 앞에서부터 자리 되는 대로 잡혀서, 붐비는 구간 가운데에 낀

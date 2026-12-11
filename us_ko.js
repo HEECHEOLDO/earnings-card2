@@ -11,7 +11,7 @@ window.US_KO = {
   ORCL:'오라클', CSCO:'시스코', IBM:'IBM', NOW:'서비스나우', AMAT:'어플라이드머티',
   LRCX:'램리서치', KLAC:'KLA', ASML:'ASML', ARM:'ARM', PLTR:'팔란티어',
   UBER:'우버', ABNB:'에어비앤비', SHOP:'쇼피파이', PYPL:'페이팔', SQ:'블록',
-  COIN:'코인베이스', MSTR:'마이크로스트래티지', BAC:'뱅크오브아메리카', WFC:'웰스파고',
+  COIN:'코인베이스', MSTR:'스트래티지', BAC:'뱅크오브아메리카', WFC:'웰스파고',
   GS:'골드만삭스', MS:'모건스탠리', C:'씨티그룹', BLK:'블랙록', AXP:'아멕스',
   ABBV:'애브비', MRK:'머크', PFE:'화이자', TMO:'서모피셔', ABT:'애보트',
   AMGN:'암젠', BMY:'BMS', GILD:'길리어드', NVO:'노보노디스크', ISRG:'인튜이티브',
