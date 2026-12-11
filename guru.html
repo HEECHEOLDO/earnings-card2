@@ -1133,10 +1133,16 @@
       // 이름
       ctx.fillStyle = T.ink;
       var nmW = bw + gap * 0.6, px = fitText(ctx, r.name, 800, 26, 14, nmW), sp = r.name.indexOf(' ');
-      if (px < 20 && sp > 0) {                     // 이름이 길면 두 줄로 (자르지 않는다)
-        var mid = r.name.length / 2, best = sp;
+      var tooWide = ctx.measureText(r.name).width > nmW + 0.5;
+      if ((px < 20 && sp > 0) || (tooWide && r.name.replace(/…$/, '').length >= 4)) {   // 이름이 길면 두 줄로 — 띄어쓰기가 없으면(한글 회사명) 가운데 글자에서
+        var mid = r.name.length / 2, best = sp, cut = 1;
         for (var k = 0; k < r.name.length; k++) if (r.name[k] === ' ' && Math.abs(k - mid) < Math.abs(best - mid)) best = k;
-        var a1 = r.name.slice(0, best), a2 = r.name.slice(best + 1);
+        if (best <= 0) { best = Math.ceil(r.name.replace(/…$/, '').length / 2); cut = 0; }
+        var a1 = r.name.slice(0, best), a2 = r.name.slice(best + cut);
+        var two = [a1, a2].map(function (t) {      // 두 줄로도 넘치면 줄 끝을 … 로
+          ctx.font = font(800, 13); if (ctx.measureText(t).width <= nmW) return t;
+          while (t.length > 1 && ctx.measureText(t + '…').width > nmW) t = t.slice(0, -1); return t + '…'; });
+        a1 = two[0]; a2 = two[1];
         var p2 = Math.min(fitText(ctx, a1, 800, 22, 13, nmW), fitText(ctx, a2, 800, 22, 13, nmW)); ctx.font = font(800, p2);
         ctx.fillText(a1, cxm, base + 30); ctx.fillText(a2, cxm, base + 30 + p2 + 4);
       } else ctx.fillText(r.name, cxm, base + 36);
