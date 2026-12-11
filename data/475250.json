@@ -1,11 +1,11 @@
 {
- "name": "하나33호스팩",
+ "name": "하나33호기업인수목적",
  "split_adjusted": false,
- "legal_name": "하나33호스팩",
+ "legal_name": "하나33호기업인수목적",
  "code": "475250",
- "market": "코스닥",
+ "market": "기타",
  "sector": "",
- "updated": "2026-10-25",
+ "updated": "2026-12-11",
  "annual": [
   {
    "p": 2024,
@@ -37,5 +37,6 @@
    "ni": 0.4
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

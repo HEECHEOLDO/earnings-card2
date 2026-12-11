@@ -5,7 +5,7 @@
  "code": "445360",
  "market": "기타",
  "sector": "",
- "updated": "2026-11-21",
+ "updated": "2026-12-11",
  "annual": [
   {
    "p": 2023,
@@ -38,7 +38,7 @@
   {
    "y": 2023,
    "q": 4,
-   "rev": null,
+   "rev": 0.0,
    "op": -0.1,
    "ni": 0.2
   },
@@ -85,5 +85,6 @@
    "ni": 0.4
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

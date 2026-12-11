@@ -5,8 +5,21 @@
  "code": "450050",
  "market": "기타",
  "sector": "",
- "updated": "2026-10-26",
+ "updated": "2026-12-11",
  "annual": [
+  {
+   "p": 2023,
+   "rev": 0.0,
+   "op": -0.3,
+   "ni": 0.6,
+   "assets": 104.5,
+   "liab": 10.2,
+   "equity": 94.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
   {
    "p": 2024,
    "rev": 0.0,
@@ -22,6 +35,27 @@
   }
  ],
  "quarterly": [
+  {
+   "y": 2023,
+   "q": 4,
+   "rev": 0.0,
+   "op": -0.0,
+   "ni": 0.4
+  },
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.5
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 0.0,
+   "op": -0.1,
+   "ni": 0.4
+  },
   {
    "y": 2024,
    "q": 3,
@@ -58,5 +92,6 @@
    "ni": 0.4
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

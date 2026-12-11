@@ -5,7 +5,7 @@
  "code": "372290",
  "market": "기타",
  "sector": "",
- "updated": "2026-10-26",
+ "updated": "2026-12-11",
  "annual": [
   {
    "p": 2020,
@@ -15,6 +15,32 @@
    "assets": 15889.6,
    "liab": 7351.9,
    "equity": 8537.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 0.0,
+   "op": -0.2,
+   "ni": -0.0,
+   "assets": 84.3,
+   "liab": 7.5,
+   "equity": 76.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 0.0,
+   "op": -0.2,
+   "ni": 0.5,
+   "assets": 85.1,
+   "liab": 7.8,
+   "equity": 77.2,
    "dps": null,
    "payout": null,
    "yield": null,
@@ -44,5 +70,6 @@
    "ni": 0.4
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

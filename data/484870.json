@@ -5,7 +5,7 @@
  "code": "484870",
  "market": "코스피",
  "sector": "",
- "updated": "2026-11-21",
+ "updated": "2026-12-11",
  "annual": [
   {
    "p": 2024,
@@ -85,5 +85,6 @@
    "ni": 78.0
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

@@ -5,7 +5,7 @@
  "code": "442310",
  "market": "기타",
  "sector": "",
- "updated": "2026-11-21",
+ "updated": "2026-12-11",
  "annual": [
   {
    "p": 2023,
@@ -78,5 +78,6 @@
    "ni": 0.5
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

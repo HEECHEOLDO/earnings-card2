@@ -5,9 +5,51 @@
  "code": "446190",
  "market": "기타",
  "sector": "",
- "updated": "2026-10-27",
- "annual": [],
+ "updated": "2026-12-11",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 0.0,
+   "op": -0.3,
+   "ni": 2.0,
+   "assets": 121.8,
+   "liab": 21.2,
+   "equity": 100.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
  "quarterly": [
+  {
+   "y": 2023,
+   "q": 4,
+   "rev": 0.0,
+   "op": -0.0,
+   "ni": 0.7
+  },
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 0.0,
+   "op": -0.3,
+   "ni": 0.1
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 0.0,
+   "op": -0.2,
+   "ni": -0.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 0.0,
+   "op": -0.4,
+   "ni": -0.3
+  },
   {
    "y": 2025,
    "q": 1,
@@ -23,5 +65,6 @@
    "ni": 0.2
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }
