@@ -42,6 +42,7 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
   let bad = 0, n = 0;
   const report = (id, res) => {
     n++;
+    page.evaluate(() => { const m = window.__valMiss || []; window.__valMiss = []; return m; }).then(m => { if (m.length) { bad++; console.log('✗ ' + id + '  빠진 막대 값: ' + m.join(', ')); } }).catch(() => {});
     for (const c of res) if (c.ov.length || c.blank) { bad++; console.log('✗ ' + id + '  ' + (c.blank ? '비어 있음 ' : '') + c.ov.join(' | ')); }
   };
 
