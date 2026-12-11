@@ -49,3 +49,11 @@ r = get("https://www.peti.go.kr/peoptp/getListOptpListVie.do", {"fromOptpDt": "2
 print("TAB2", r[:1500])
 r = get("https://www.peti.go.kr/peoptp/getListOptpListVie.do", {"fromOptpDt": "20260301", "toOptpDt": "20260430", "firstCount": 1, "lastCount": 30, "orSeCd": "", "cmmtOrnm": "국회", "csrfToken": tok})
 print("TAB1", r[:3000])
+
+j = json.loads(get("https://www.peti.go.kr/peoptp/getListOptpListVie.do", {"fromOptpDt": "20260301", "toOptpDt": "20260430", "firstCount": 1, "lastCount": 20, "ornm": "", "rgsDtrNm": "안철수", "srchSe": "dtrSrch", "csrfToken": tok}))
+rg = j["result"][0]["rgsMno"]
+r = get("https://www.peti.go.kr/peoptp/getOptpCatlPdf.do", {"rgsMno": rg, "se": "dtrSrch", "csrfToken": tok})
+print("PDF", r[:800])
+for key in ["RAONKUPLOAD.", "raonk", "Handler", "handler"]:
+    for m in list(re.finditer(key, b))[:3]:
+        print("RK", key, b[max(0,m.start()-200):m.start()+300].replace("\n"," "))
