@@ -1152,7 +1152,7 @@
     var gw = Math.min(slot * (nBars === 1 ? 0.46 : 0.62),
                       T.barMaxGroup * (nBars === 1 ? 0.55 : 1));
     var bw = gw / nBars;
-    var showVals = n <= T.valueLabelMax;
+    var allVals = n <= T.valueLabelMax, showVals = true;   // 구간이 많으면 맨 끝(최신) 막대에만 값을 적는다 (2026-12)
 
     function yA(v) { return plotB - ((v - A.min) / (A.max - A.min)) * plotH; }
     function yB(v) { return plotB - ((v - B.min) / (B.max - B.min)) * plotH; }
@@ -1245,6 +1245,7 @@ var labelOps = [];          // 값 글자는 보조 선을 그린 뒤에 얹는�
       };
       var freeB = function (b, self) {
         if (b[1] < oy - 4 || b[1] + b[3] > plotB + 2) return false;
+        if (b[0] < plotL + 2 || b[0] + b[2] > plotR - 2) return false;      // 양쪽 눈금 글자 자리는 비운다
         if (bars.some(function (q) { return q !== self && b[0] < q.x + q.w + 3 && b[0] + b[2] > q.x - 3 && b[1] < q.y + q.h && b[1] + b[3] > q.y - 3; })) return false;
         if (placedB.some(function (q) { return b[0] < q[0] + q[2] + 4 && b[0] + b[2] + 4 > q[0] && b[1] < q[1] + q[3] && b[1] + b[3] > q[1]; })) return false;
         if (lpts.some(function (d) { return d[0] > b[0] - 10 && d[0] < b[0] + b[2] + 10 && d[1] > b[1] - 10 && d[1] < b[1] + b[3] + 10; })) return false;
@@ -1252,6 +1253,7 @@ var labelOps = [];          // 값 글자는 보조 선을 그린 뒤에 얹는�
       };
       ctx.textAlign = 'left';
       bars.forEach(function (q) {
+        if (!allVals && q.i !== n - 1) return;
         var r = rows[q.i], bdef = barDefs[q.j], v = r[bdef.key] || 0;
         var txt = fmtAmount(v, unit), w = ctx.measureText(txt).width;
         var cx = q.x + q.w / 2, out = nBars === 1 ? 0 : (q.j === 0 ? -1 : 1);
@@ -1262,6 +1264,11 @@ var labelOps = [];          // 값 글자는 보조 선을 그린 뒤에 얹는�
         for (var k = 1; k <= 5; k++) {                                     // 한 칸씩 더 위로 (보조 선을 피해)
           cands.push([cx - w / 2, base + step * k]);
           if (out) cands.push([out < 0 ? q.x + q.w - w : q.x, base + step * k]);
+        }
+        for (var k2 = 0; k2 <= 5; k2++) cands.push([Math.min(cx - w / 2, plotR - 4 - w), base + step * k2]);   // 맨 오른쪽 막대: 눈금 글자 앞에서 멈춤
+        // 그래도 자리가 없으면(바로 옆 막대가 훨씬 높을 때) 같은 묶음 위쪽 빈 곳까지 올라가며 찾는다
+        for (var yy = base + step * 6; v >= 0 ? yy > oy - 4 : yy + vh < plotB; yy += step / 2) {
+          [q.x, cx - w / 2, q.x + q.w - w, plotR - 4 - w].forEach(function (xx) { cands.push([xx, yy]); });
         }
         for (var c = 0; c < cands.length; c++) {
           var b = [cands[c][0], cands[c][1], w, vh];
@@ -1279,6 +1286,7 @@ var labelOps = [];          // 값 글자는 보조 선을 그린 뒤에 얹는�
           labelOps.push([txt, b2, colors[bdef.color], true]);
           return;
         }
+        (window.__valMiss = window.__valMiss || []).push(txt);      // 점검용 — 자리를 못 찾아 빠진 값
       });
       ctx.textAlign = 'left';
     }
