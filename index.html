@@ -1333,7 +1333,7 @@
     var gw = Math.min(slot * (nBars === 1 ? 0.46 : 0.62),
                       T.barMaxGroup * (nBars === 1 ? 0.55 : 1));
     var bw = gw / nBars;
-    var showVals = n <= T.valueLabelMax;
+    var allVals = n <= T.valueLabelMax, showVals = true;   // 구간이 많으면 맨 끝(최신) 막대에만 값을 적는다 (2026-12)
 
     function yA(v) { return plotB - ((v - A.min) / (A.max - A.min)) * plotH; }
     function yB(v) { return plotB - ((v - B.min) / (B.max - B.min)) * plotH; }
@@ -1424,6 +1424,7 @@
       };
       ctx.textAlign = 'left';
       bars.forEach(function (q) {
+        if (!allVals && q.i !== n - 1) return;
         var r = rows[q.i], bdef = barDefs[q.j], v = r[bdef.key] || 0;
         var txt = fmtAmount(v, unit), w = ctx.measureText(txt).width;
         var cx = q.x + q.w / 2, out = nBars === 1 ? 0 : (q.j === 0 ? -1 : 1);
