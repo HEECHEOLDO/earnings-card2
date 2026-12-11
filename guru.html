@@ -528,6 +528,12 @@
     return m[1].slice(2) + '년 ' + q + '분기';
   }
 
+  function polLabel(d) {                     // '2025-12-31' -> '25년 말' · '2026-06-30' -> '26년 6월 말'
+    var m = /^(\d{4})-(\d{2})/.exec(d || '');
+    if (!m) return '';
+    return m[1].slice(2) + '년 ' + (m[2] === '12' ? '말' : parseInt(m[2], 10) + '월 말');
+  }
+
   function monthLabel(d) {                   // '2026-11-10' -> '26년 11월'
     var m = /^(\d{4})-(\d{2})/.exec(d || '');
     return m ? m[1].slice(2) + '년 ' + parseInt(m[2], 10) + '월' : '';
@@ -545,11 +551,17 @@
       fetch('./data/13f.json', { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error('no file'); return r.json(); }),
       loadKr5(),
-      fetch('./data/krcorp.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      fetch('./data/krcorp.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }),
+      fetch('./data/pol.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
     ])
       .then(function (both) {
-        var j = both[0], k5 = both[1], kc = both[2];
+        var j = both[0], k5 = both[1], kc = both[2], pol = both[3];
         j.funds = j.funds || {};
+        if (pol && pol.funds) {                                  // 정치인 — 공직자 재산공개의 상장주식 (가구 합계)
+          Object.keys(pol.funds).sort(function (a, b) { return (pol.funds[b].total_value || 0) - (pol.funds[a].total_value || 0); }).forEach(function (k) {
+            j.funds['pol_' + k] = pol.funds[k];
+          });
+        }
         if (kc && kc.funds) {                                    // 국내 상장사가 직접 들고 있는 주식 (정기보고서 타법인 출자 현황)
           Object.keys(kc.funds).sort(function (a, b) { return (kc.funds[b].total_value || 0) - (kc.funds[a].total_value || 0); }).forEach(function (k) {
             var f = kc.funds[k];
@@ -566,7 +578,8 @@
         var sel = document.getElementById('f-fund');
         // 투자자 / 유명 기업 두 묶음으로 나눠 보여준다
         var groups = { investor: document.createElement('optgroup'), manager: document.createElement('optgroup'), corp: document.createElement('optgroup'),
-                       kr5: document.createElement('optgroup'), krcorp: document.createElement('optgroup') };
+                       kr5: document.createElement('optgroup'), krcorp: document.createElement('optgroup'), pol: document.createElement('optgroup') };
+        groups.pol.label = '정치인 (재산공개 주식)';
         groups.krcorp.label = '국내 기업 (회사가 직접 투자한 종목)';
         groups.investor.label = '유명 투자자';
         groups.manager.label = '자산운용사·대형 금융사';
@@ -579,14 +592,17 @@
           });
           var o = document.createElement('option');
           o.value = k;
-          o.textContent = f.title + '  (' + (f.kind === 'kr5' ? monthLabel(f.period) : quarterLabel(f.period)) + ')';
-          groups[f.kind === 'corp' ? 'corp' : f.kind === 'krcorp' ? 'krcorp' : f.kind === 'kr5' ? 'kr5' : f.kind === 'manager' ? 'manager' : 'investor'].appendChild(o);
+          o.textContent = f.title + '  (' + (f.kind === 'kr5' ? monthLabel(f.period) : f.kind === 'pol' ? polLabel(f.period) : quarterLabel(f.period)) + ')';
+          groups[f.kind === 'corp' ? 'corp' : f.kind === 'krcorp' ? 'krcorp' : f.kind === 'kr5' ? 'kr5' : f.kind === 'manager' ? 'manager' : f.kind === 'pol' ? 'pol' : 'investor'].appendChild(o);
         });
         sel.appendChild(groups.investor);
+        if (groups.pol.children.length) sel.appendChild(groups.pol);
         if (groups.manager.children.length) sel.appendChild(groups.manager);
         if (groups.corp.children.length) sel.appendChild(groups.corp);
         if (groups.krcorp.children.length) sel.appendChild(groups.krcorp);
         if (groups.kr5.children.length) sel.appendChild(groups.kr5);
+        var qf = (/[?&]f=([^&]+)/.exec(location.search) || [])[1];      // ?f=pol_620120110017 처럼 바로 열기
+        if (qf && j.funds[decodeURIComponent(qf)]) { sel.value = decodeURIComponent(qf); applyFund(sel.value); }
       })
       .catch(function () {
         var sel = document.getElementById('f-fund');
@@ -635,7 +651,7 @@
     document.getElementById('f-josa').value = topic(f.title).slice(f.title.length);
     document.getElementById('f-sub').value = '어디에 투자하고 있을까?';
     document.getElementById('f-basis').value = f.kind === 'krcorp' ? "'" + String(f.report || '').replace(/^20(\d\d) /, '$1년 ') + ' 기준'   // 3분기보고서에 이 표를 비워 둔 회사는 반기보고서가 가장 최근
-      : "'" + (f.kind === 'kr5' ? monthLabel(f.period) : quarterLabel(f.period)) + ' 기준';
+      : "'" + (f.kind === 'kr5' ? monthLabel(f.period) : f.kind === 'pol' ? polLabel(f.period) : quarterLabel(f.period)) + ' 기준';
     // 상위 40개만 저장돼 있다 — 나머지는 '기타'로 넣어야 비중이 전체(100%) 기준이 된다
     // (안 넣으면 시타델 1위 7.8% 가 27.7% 로 부풀려졌다)
     var lines = f.holdings.map(function (h) { return h.name + ' ' + h.weight + '%'; });
@@ -649,6 +665,14 @@
       note.innerHTML = '<b>' + f.entity + '</b> 대량보유(5%) 공시 · ' + f.period + ' 시가총액 기준 · 지분 5% 이상 ' +
         f.count.toLocaleString('ko-KR') + '종목. 국내에는 보유 종목 전체를 내는 공시가 없어 5% 미만으로 가진 종목은 빠집니다. ' +
         '금액 = 최근 공시 지분율 × 지금 시가총액이고, 비중은 이 종목들끼리 나눈 값입니다.';
+      refresh();
+      return;
+    }
+    if (f.kind === 'pol') {
+      note.innerHTML = '<b>' + f.title + '</b> ' + f.entity + ' · ' + (f.notice || '재산공개') + ' (' + f.optpDt + ' 공개, ' + f.period + ' 기준) · 상장주식 ' +
+        f.count.toLocaleString('ko-KR') + '종목. 본인·배우자·직계가족이 신고한 상장주식을 합친 것입니다. 신고서에는 종목별로 주식 수만 있어 ' +
+        '금액 = 주식 수 × 기준일 종가(해외는 그날 환율)로 셈했고, 신고서의 줄 합계와 맞춰 봤습니다. 비상장주식·채권·펀드는 빠집니다.' +
+        (f.other ? ' 값을 찾지 못한 종목은 신고 합계에서 뺀 나머지로 \'기타\'에 넣었습니다.' : '');
       refresh();
       return;
     }
@@ -678,7 +702,7 @@
     var inp = document.getElementById('f-search'), ul = document.getElementById('f-sugg'), sel = document.getElementById('f-fund');
     var items = [], cur = -1;
     function nz(t) { return String(t || '').toLowerCase().replace(/[\s·.,()㈜]/g, ''); }
-    function group(f) { return f.kind === 'krcorp' ? '국내 기업' : f.kind === 'kr5' ? '국내 기관' : f.kind === 'corp' ? '해외 기업' : f.kind === 'manager' ? '운용사' : '투자자'; }
+    function group(f) { return f.kind === 'pol' ? '정치인' : f.kind === 'krcorp' ? '국내 기업' : f.kind === 'kr5' ? '국내 기관' : f.kind === 'corp' ? '해외 기업' : f.kind === 'manager' ? '운용사' : '투자자'; }
     function close() { ul.style.display = 'none'; inp.setAttribute('aria-expanded', 'false'); cur = -1; }
     function pick(i) {
       var it = items[i]; if (!it) return;
@@ -1033,8 +1057,9 @@
      '기타'는 막대로 그리지 않는다(상위 몇 개만 견주는 그림). 높이는 1위 막대 기준. */
   function wonOf(usd) {
     if (!usd) return '';
-    var eok = state.fundKind === 'kr5' ? usd : (FX ? usd * FX / 1e8 : 0);   // 국내(5% 공시)는 이미 억원
+    var eok = state.fundKind === 'kr5' ? usd : (state.fundKind === 'pol' || state.fundKind === 'krcorp') ? usd / 1e8 : (FX ? usd * FX / 1e8 : 0);   // 국내(5% 공시)는 이미 억원 · 국내 기업·정치인은 원
     if (!eok) return '';
+    if (eok < 1) return Math.max(1, Math.round(eok * 1e4)).toLocaleString('ko-KR') + '만원';     // 정치인 소액 보유
     return eok >= 1e4 ? (eok / 1e4).toFixed(eok >= 1e6 - 500 ? 0 : 1) + '조원' : Math.round(eok).toLocaleString('ko-KR') + '억원';
   }
   function drawBars(ctx, x0, top, W, bottom) {
