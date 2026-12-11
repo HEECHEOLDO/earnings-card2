@@ -1,0 +1,38 @@
+# 정치인 재산공개(주식) — 공직윤리시스템 재산공개 → 포트폴리오 탭 '정치인' 묶음 (collect_assets.py)
+name: 정치인 재산공개 수집
+
+on:
+  schedule:
+    - cron: "17 1 * * 1"     # 매주 월 10:17 KST — 정기 공개(3월 말)·수시 공개(새로 임명)를 따라간다
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect-assets
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 받기
+        run: python3 collect_assets.py
+      - name: 종목별로 풀기
+        run: if [ -f collect_assets_build.py ]; then python3 collect_assets.py build; fi
+      - name: 올리기
+        run: |
+          set +e
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/assets data/pol.json 2>/dev/null
+          git diff --cached --quiet && { echo "바뀐 것 없음"; exit 0; }
+          git commit -qm "정치인 재산공개 갱신"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 7; done
+          exit 1
