@@ -1133,10 +1133,16 @@
       // 이름
       ctx.fillStyle = T.ink;
       var nmW = bw + gap * 0.6, px = fitText(ctx, r.name, 800, 26, 14, nmW), sp = r.name.indexOf(' ');
-      if (px < 20 && sp > 0) {                     // 이름이 길면 두 줄로 (자르지 않는다)
-        var mid = r.name.length / 2, best = sp;
+      var tooWide = ctx.measureText(r.name).width > nmW + 0.5;
+      if ((px < 20 && sp > 0) || (tooWide && r.name.replace(/…$/, '').length >= 4)) {   // 이름이 길면 두 줄로 — 띄어쓰기가 없으면(한글 회사명) 가운데 글자에서
+        var mid = r.name.length / 2, best = sp, cut = 1;
         for (var k = 0; k < r.name.length; k++) if (r.name[k] === ' ' && Math.abs(k - mid) < Math.abs(best - mid)) best = k;
-        var a1 = r.name.slice(0, best), a2 = r.name.slice(best + 1);
+        if (best <= 0) { best = Math.ceil(r.name.replace(/…$/, '').length / 2); cut = 0; }
+        var a1 = r.name.slice(0, best), a2 = r.name.slice(best + cut);
+        var two = [a1, a2].map(function (t) {      // 두 줄로도 넘치면 줄 끝을 … 로
+          ctx.font = font(800, 13); if (ctx.measureText(t).width <= nmW) return t;
+          while (t.length > 1 && ctx.measureText(t + '…').width > nmW) t = t.slice(0, -1); return t + '…'; });
+        a1 = two[0]; a2 = two[1];
         var p2 = Math.min(fitText(ctx, a1, 800, 22, 13, nmW), fitText(ctx, a2, 800, 22, 13, nmW)); ctx.font = font(800, p2);
         ctx.fillText(a1, cxm, base + 30); ctx.fillText(a2, cxm, base + 30 + p2 + 4);
       } else ctx.fillText(r.name, cxm, base + 36);
@@ -1243,7 +1249,7 @@
 
     function boxAt(it, mid, rad, size) {
       var c = Math.cos(mid), sn = Math.sin(mid);
-      var anchor = Math.abs(c) < D.vertZone ? 'center' : (c >= 0 ? 'left' : 'right');
+      var anchor = Math.abs(c) < 0.45 ? 'center' : (c >= 0 ? 'left' : 'right');   // 글줄 맞춤 (이름·비중)
       // 이름이 길면 글자를 줄여 카드 밖으로 나가지 않게 한다
       ctx.font = font(800, size);
       var raw = ctx.measureText(it.r.name).width;
@@ -1259,8 +1265,11 @@
       var h = size * 0.74 + D.lineGap + ps * 0.74;
       var x = cx + c * rad, y = cy + sn * rad;
 
-      var x1 = anchor === 'left' ? x : (anchor === 'right' ? x - w : x - w/2);
-      return { x1:x1, x2:x1+w, y1:y-h/2, y2:y+h/2, x:x, y:y, w:w, h:h,
+      // 가로 자리는 각도에 따라 부드럽게 — 3시는 점에서 오른쪽으로, 9시는 왼쪽으로, 6시·12시는 가운데.
+      // (예전처럼 왼쪽/가운데/오른쪽 세 가지로 끊으면 7시·5시 작은 조각 이름이 조각에서 옆으로 비껴 보였다)
+      var x1 = x - w * (1 - c) / 2;
+      var tx = anchor === 'left' ? x1 : (anchor === 'right' ? x1 + w : x1 + w / 2);
+      return { x1:x1, x2:x1+w, y1:y-h/2, y2:y+h/2, x:tx, y:y, w:w, h:h,
                anchor:anchor, size:size, ps:ps, wcut:wcut };
     }
     // 글상자의 '도넛에 가장 가까운 모서리'가 목표 거리에 오도록 반지름을 맞춘다.
@@ -1371,9 +1380,9 @@
 
     /* 그래도 자리를 못 잡은 라벨(붐비는 구간의 작은 조각·12시의 '기타')은 빠뜨리지 않는다.
        조각 밖으로 조금 더(최대 ±40°) 돌리고, 더 멀리, 조금 더 작게까지 찾아 본다. */
-    items.forEach(function (it) {
+    [60, 100].forEach(function (LIM) { items.forEach(function (it) {
       if (placed.some(function (p) { return p.r === it.r && p.box; })) return;
-      var lim = Math.max(30, Math.min(60, it.sweep * 90 / Math.PI + 30));
+      var lim = Math.max(30, Math.min(LIM, it.sweep * 90 / Math.PI + LIM / 2));
       var best = null, bestCost = Infinity;
       for (var o = 0; o <= D.pushMax + D.pullMax; o += 6) {
         for (var sz = it.size; sz >= D.labelMin - 6; sz -= 2) {
@@ -1390,7 +1399,7 @@
         if (best && o > 40) break;
       }
       if (best) placed.push({ r: it.r, box: best });
-    });
+    }); });
 
     /* 한 군데가 붐벼 원 전체가 밀려나면, 붐비지 않는 라벨(마켈의 '기타'·버크셔)까지 도넛에서 멀어진다.
        자리를 잡은 뒤 라벨마다 다시 도넛 쪽으로 당겨 본다 — 다른 라벨과 안 겹치는 가장 가까운 자리로.
