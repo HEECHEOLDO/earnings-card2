@@ -728,7 +728,17 @@ def add_logos(funds):
     """모든 펀드 보유 종목에 logo 필드를 채운다 (공시가 그대로여도)."""
     for f in funds.values():
         for h in f.get("holdings", []):
-            h["logo"] = logo_ticker(h.get("raw", ""))
+            tk = (h.get("ticker") or "").replace(".", "-").upper()
+            if h.get("cls") and tk and os.path.exists(os.path.join("logo", "us", tk + ".png")):
+                h["logo"] = tk                       # ETF — 티커 로고 (SOXX·SPY·VOO …)
+            elif h.get("cls"):
+                iss = ETF_ISSUER_LOGO.get(clean_name(h.get("raw", "")).split(" ")[0].upper())
+                h["logo"] = iss if iss and os.path.exists(os.path.join("logo", "us", iss + ".png")) else None   # 운용사 로고
+            else:
+                h["logo"] = logo_ticker(h.get("raw", ""))
+
+
+ETF_ISSUER_LOGO = {"ISHARES": "BLK", "STATE": "STT", "SPDR": "STT", "INVESCO": "IVZ", "JPMORGAN": "JPM", "DIREXION": None}
 
 
 def local(tag):
