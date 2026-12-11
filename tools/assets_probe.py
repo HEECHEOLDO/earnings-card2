@@ -52,11 +52,12 @@ print("TAB1", r[:3000])
 
 j = json.loads(get("https://www.peti.go.kr/peoptp/getListOptpListVie.do", {"fromOptpDt": "20260301", "toOptpDt": "20260430", "firstCount": 1, "lastCount": 20, "ornm": "", "rgsDtrNm": "안철수", "srchSe": "dtrSrch", "csrfToken": tok}))
 rg = j["result"][0]["rgsMno"]
-h = get("https://www.peti.go.kr/peoptp/openPeOptpListVieDtlPop.do", {"rgsMno": rg, "optpDt": "2026-03-26", "rmk": "국회_안철수(2026-03-26).pdf", "csrfToken": tok})
-print("POPLEN", len(h))
-for m in re.finditer(r"url\s*:\s*['\"]([^'\"]+)", h): print("POPURL", m.group(1))
-for m in re.finditer(r"<(iframe|embed|object)[^>]*>", h): print("POPEMB", m.group(0)[:300])
-t = re.sub(r"<script.*?</script>|<style.*?</style>", " ", h, flags=re.S); t = re.sub(r"<[^>]+>", " ", t); t = re.sub(r"\s+", " ", t)
-i = t.find("증권"); print("POPTXT", t[max(0,i-1500): i+3000] if i>=0 else t[:3000])
-m = re.search(r"getListDetailPrptOptp[\s\S]{0,200}", h); i = h.find("getListDetailPrptOptp")
-print("DJS", h[max(0,i-1500):i+600])
+d = json.loads(get("https://www.peti.go.kr/peoptp/getListDetailPrptOptp.do", {"rgsMno": rg, "csrfToken": tok}))
+L = d.get("list") or []
+print("N", len(L), list(d))
+keys = set()
+for x in L:
+    keys |= {k for k, v in x.items() if v not in (None, "")}
+print("KEYS", sorted(keys))
+for x in L:
+    print("ROW", json.dumps({k: v for k, v in x.items() if v not in (None, "")}, ensure_ascii=False)[:600])
