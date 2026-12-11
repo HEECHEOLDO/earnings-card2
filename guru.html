@@ -179,7 +179,7 @@
   #f-sugg li:hover,#f-sugg li[aria-selected="true"]{background:var(--surface-2)}
   #f-sugg li .sub{font-size:12px;color:var(--text-mute);flex:none;text-align:right}
   #f-sugg li.empty{color:var(--text-mute);cursor:default;justify-content:center}
-  #f-sugg .head{padding:6px 12px 6px;font-size:12px;color:var(--text-mute)}
+  #f-sugg .head{padding:6px 12px 6px;font-size:12px;color:var(--text-mute);position:sticky;top:-4px;z-index:1;background:var(--surface,#1a222c);font-weight:600}
 </style>
 <script src="./card-theme.js?v=1209n"></script>
 <script src="./card-overlay.js?v=1202a"></script>
@@ -278,7 +278,7 @@
       <div class="fsearch">
         <label class="fld" for="f-search">포트폴리오 찾기</label>
         <input id="f-search" type="search" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="f-sugg"
-               placeholder="투자자·회사 이름, 또는 든 종목 (예: 버핏, 국민연금, 엔비디아)">
+               placeholder="눌러서 목록 보기 · 이름이나 종목 (예: 버핏, 안철수, 엔비디아)">
         <ul id="f-sugg" role="listbox"></ul>
       </div>
       <div class="ctl-row" style="margin:0 0 12px">
@@ -713,7 +713,7 @@
     function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
     function render(q) {
       var F = (F13 && F13.funds) || {}, n = nz(q);
-      if (!n) { close(); return; }
+      if (!n) { renderAll(); return; }
       var byName = [], byHold = [];
       Object.keys(F).forEach(function (k) {
         var f = F[k], t = nz(f.title) + '|' + nz(f.entity);
@@ -738,8 +738,27 @@
       }
       ul.innerHTML = html; ul.style.display = 'block'; inp.setAttribute('aria-expanded', 'true'); cur = -1;
     }
+    // 빈 칸을 누르면 전체 목록을 묶음별로 펼친다 (드롭다운) — 글자를 치면 거기서 걸러진다
+    function renderAll() {
+      var F = (F13 && F13.funds) || {}, html = '';
+      items = [];
+      Array.prototype.forEach.call(sel.querySelectorAll('optgroup'), function (g) {
+        var opts = g.querySelectorAll('option');
+        if (!opts.length) return;
+        html += '<li class="head" aria-hidden="true">' + esc(g.label) + '</li>';
+        Array.prototype.forEach.call(opts, function (o) {
+          var f = F[o.value]; if (!f) return;
+          html += '<li role="option" data-i="' + items.length + '"><span>' + esc(f.title) + '</span><span class="sub">' +
+            esc(o.textContent.replace(f.title, '').replace(/[()\s]+/g, ' ').trim()) + '</span></li>';
+          items.push({ k: o.value, f: f });
+        });
+      });
+      if (!items.length) { close(); return; }
+      ul.innerHTML = html; ul.style.display = 'block'; inp.setAttribute('aria-expanded', 'true'); cur = -1; ul.scrollTop = 0;
+    }
     inp.addEventListener('input', function () { render(inp.value); });
-    inp.addEventListener('focus', function () { if (inp.value) render(inp.value); });
+    inp.addEventListener('focus', function () { render(inp.value); });
+    inp.addEventListener('click', function () { if (ul.style.display !== 'block') render(inp.value); });
     inp.addEventListener('keydown', function (e) {
       var opts = ul.querySelectorAll('li[role=option]');
       if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
