@@ -76,17 +76,20 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
   } else if (what === 'guru') {                   // 포트폴리오 — 모든 투자자·기업·정치인을 도넛·막대로
     await page.goto('http://site.local/guru.html', { waitUntil: 'load' }); await page.waitForTimeout(4000);
     const keys = await page.$$eval('#f-fund option', os => os.map(o => o.value).filter(v => v && v !== 'custom'));
-    for (const ct of (a2 || 'donut,bar').split(',')) {
+    for (const top of (process.env.TOPS || '').split(',')) {      // 표시 종목 수 (TOPS=5,8,10) — 비우면 기본값
+     if (top) await page.evaluate(t => { const r = document.getElementById('f-top'); r.value = t; r.dispatchEvent(new Event('input')); r.dispatchEvent(new Event('change')); }, top);
+     for (const ct of (a2 || 'donut,bar').split(',')) {
       for (const k of sample(keys, +a1 || 0, 9)) {
         await page.evaluate(() => { (window.__texts || []).length = 0; (window.__segs || []).length = 0; (window.__fills || []).length = 0; window.__donutDbg = null; });
         await page.evaluate(([k, ct]) => { const s = document.getElementById('f-fund'); s.value = k; s.dispatchEvent(new Event('change'));
           const b = document.querySelector('button[data-ct=' + ct + ']'); if (b) b.click(); }, [k, ct]);
         await settle(page);
         const miss = await page.evaluate(() => (window.__donutDbg && window.__donutDbg.miss) || []);
-        if (ct === 'donut' && miss.length) { bad++; console.log('✗ guru?f=' + k + '  빠진 이름표: ' + miss.join(', ')); }
-        report('guru?f=' + k + '&ct=' + ct, await page.evaluate(analyze));
+        if (ct === 'donut' && miss.length) { bad++; console.log('✗ guru?f=' + k + (top ? '&top=' + top : '') + '  빠진 이름표: ' + miss.join(', ')); }
+        report('guru?f=' + k + '&ct=' + ct + (top ? '&top=' + top : ''), await page.evaluate(analyze));
         if (n % 100 === 0) console.log('… ' + n + '장');
       }
+     }
     }
   } else if (what === 'price') {
     await page.goto('http://site.local/price.html', { waitUntil: 'load' }); await page.waitForTimeout(5000);
