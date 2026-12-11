@@ -732,7 +732,7 @@ def add_logos(funds):
             if h.get("cls") and tk and os.path.exists(os.path.join("logo", "us", tk + ".png")):
                 h["logo"] = tk                       # ETF — 티커 로고 (SOXX·SPY·VOO …)
             elif h.get("cls"):
-                iss = ETF_ISSUER_LOGO.get(clean_name(h.get("raw", "")).split(" ")[0].upper())
+                iss = ETF_ISSUER_LOGO.get((h.get("raw") or "").upper().split(" ")[0])
                 h["logo"] = iss if iss and os.path.exists(os.path.join("logo", "us", iss + ".png")) else None   # 운용사 로고
             else:
                 h["logo"] = logo_ticker(h.get("raw", ""))
