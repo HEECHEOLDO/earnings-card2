@@ -211,7 +211,7 @@ KO = {
     # 통신·유틸리티·부동산
     "AT&T": "AT&T", "VERIZON": "버라이즌", "T MOBILE": "T모바일", "TELEPHONE & DATA": "TDS", "TELEPHONE DATA": "TDS",
     "NEXTERA": "넥스트에라", "DUKE ENERGY": "듀크에너지", "SOUTHERN CO": "서던컴퍼니", "DOMINION": "도미니언",
-    "CONSTELLATION ENERGY": "컨스텔E", "VISTRA": "비스트라", "AMERICAN TOWER": "아메리칸타워",
+    "CONSTELLATION ENERGY": "컨스텔E", "VISTRA": "비스트라", "VISTA ENERGY": "비스타에너지", "VISTA OIL": "비스타에너지", "AMERICAN TOWER": "아메리칸타워",
     "PROLOGIS": "프로로지스", "EQUINIX": "에퀴닉스", "CROWN CASTLE": "크라운캐슬", "REALTY INCOME": "리얼티인컴",
     "SIMON PROPERTY": "사이먼", "PUBLIC STORAGE": "퍼블릭ST", "WELLTOWER": "웰타워",
     # 중국·기타 해외
@@ -779,6 +779,7 @@ ETF_BRANDS = {"아이셰어즈", "뱅가드", "SPDR", "SPDR섹터", "인베스�
 
 def etf_name(brand, cls):
     s = (cls or "").upper().replace("&AMP;", "&")
+    s = re.sub(r"\b(ISHARES|VANGUARD|SPDR|INVESCO)\b", " ", s)          # 종류 칸에 운용사 이름이 또 들어 있으면 뗀다
     s = re.sub(r"\b(ETF|ETFS|SHS|SHARES|TR|TRUST|FD|FDS|FUND|CORE|INDEX|COM|NEW)\b", " ", s)
     s = re.sub(r"S&P\s*500", "S&P500", s)
     s = re.sub(r"S&P TTL STK( MKT)?|TOTAL STOCK( MKT| MARKET)?|TOTAL STK MKT", "토탈마켓", s)
@@ -786,8 +787,15 @@ def etf_name(brand, cls):
     known = ETF_KNOWN.get((brand, s))
     if known:
         return known
+    for kw, nm in ETF_WORDS:                                             # 비트코인·이더리움·금·은 같은 현물 ETF
+        if kw in s:
+            return nm
     # 라벨이 길면 카드 글자가 전부 작아진다 — 14자 안쪽으로
-    return (brand + " " + s).strip()[:14] if s else brand
+    return (brand + " " + s)[:14].strip() if s else brand
+
+
+ETF_WORDS = [("BITCOIN", "비트코인 ETF"), ("ETHEREUM", "이더리움 ETF"), ("ETHER", "이더리움 ETF"),
+             ("GOLD", "금 ETF"), ("SILVER", "은 ETF")]
 
 
 # 자주 나오는 ETF 는 '무엇(티커)' 로 짧게
@@ -880,6 +888,7 @@ def build(rows):
         out.append({
             "name": name,
             "raw": b["raw"],
+            "cls": b.get("cls") or None,
             "ticker": ticker,
             "weight": round(b["value"] / total * 100, 2),
             "value": round(b["value"]),
