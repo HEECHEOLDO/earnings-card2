@@ -352,6 +352,18 @@ def kr_xbrl(corp, old=None):
     return None
 
 
+def prev_doc(r0, rows):
+    """바로 앞 보고서(같은 해 누적 — 3분기면 반기, 반기면 1분기, 사업보고서면 3분기) 원문"""
+    import probe_audit as P
+    nm = r0["report_nm"]
+    want = ".06" if ".09" in nm else ".03" if ".06" in nm else ".09" if ".12" in nm else None
+    yr = re.search(r"\((\d{4})\.", nm)
+    if not want or not yr:
+        return None
+    pv = next((r for r in rows if r["rcept_dt"] < r0["rcept_dt"] and "(%s%s" % (yr.group(1), want) in r["report_nm"]), None)
+    return P.fetch_doc(pv["rcept_no"]) if pv else None
+
+
 def prev_cum_segs(r0, rows, names):
     """이번 보고서 매출 표가 누적(1~9월)뿐일 때 — 바로 앞 보고서(1~6월 누적)의 같은 표를 찾아 빼면 이번 3개월 실제 값이 된다.
     → {이름: 앞 보고서 누적 금액} 또는 None"""
@@ -676,6 +688,20 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
         it = FA._group(det, sga_t, "기타 영업비용" if opx_only else "기타 판관비") if sga_ok(det) else []
         if it:
             v["items"], v["items_from"], want_i = it, "본문", False
+    if want_i and tabs and rows:                  # 주석 표가 누적(1~9월)뿐이면 — 앞 보고서 누적 표를 빼서 이번 3개월 실제 값 (합이 이번 숫자와 맞을 때만)
+        try:
+            pdoc = prev_doc(r0, rows)
+            if pdoc:
+                hx = OPX_H if opx_only else SGA_H
+                cur = FA._cands(tabs, hx, FA.SGA_KEEP, SGA_DROP)
+                prv = FA._cands(FA._tables(pdoc), hx, FA.SGA_KEEP, SGA_DROP)
+                det = FA._cum_diff(cur, prv, sga_t)
+                it = FA._group(det, sga_t, "기타 영업비용" if opx_only else "기타 판관비") if det and sga_ok(det) else []
+                if it:
+                    v["items"], v["items_from"], want_i = it, "본문", False
+                    v["items_how"] = "누적 빼기"
+        except Exception as e:                      # noqa: BLE001
+            v["items_err"] = str(e)[:100]
     if want_s and tabs:
         rv = FA._breakdown(tabs, v["rev"], REV_H, FA.REV_KEEP, FA.REV_DROP)
         sg = FA._segments([x for x in rv if not FA.REV_DROP.search(x[0])], v["rev"]) if rv else []

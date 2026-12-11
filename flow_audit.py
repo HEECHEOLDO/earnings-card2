@@ -87,6 +87,52 @@ def _breakdown(tables, target, total_rx, keep, drop, min_rows=2, tol=0.02, cols=
     return best[1] if best else []
 
 
+def _cands(tables, total_rx, keep, drop, min_rows=4):
+    """세부 표 후보들 — 표마다 · 금액 칸마다 {이름: 원} (같은 이름은 더한다). 합계 줄은 빼고."""
+    out = []
+    for rows, u, ctx in tables:
+        for col in range(4):
+            got, any_tot = {}, False
+            for r in rows:
+                if not r:
+                    continue
+                n = P.acct(r[0])
+                am = _amounts(r)
+                v = am[col] if len(am) > col else None
+                if v is None or not n:
+                    continue
+                if TOTAL_RX.match(n) or total_rx.search(n):
+                    any_tot = True
+                    continue
+                if drop.search(n) or not keep.search(n):
+                    continue
+                got[n] = got.get(n, 0.0) + v * u
+            if len(got) >= min_rows and any_tot:
+                out.append(got)
+    return out
+
+
+def _cum_diff(cur, prev, target, tol=0.02):
+    """이번 보고서 누적 표 − 앞 보고서 누적 표 = 이번 3개월 (이름이 같은 줄끼리).
+    합이 target(이번 3개월 숫자)과 맞는 짝만 → [[이름, 원], ...] 또는 []"""
+    best = None
+    for a in cur:
+        for b in prev:
+            common = set(a) & set(b)
+            if len(common) < max(3, len(a) * 0.8) or len(common) < len(b) * 0.8:
+                continue
+            q = {n: a[n] - b.get(n, 0.0) for n in a}
+            s = sum(q.values())
+            if abs(s - target) > abs(target) * tol:
+                continue
+            if any(x < -abs(target) * 0.01 for x in q.values()):
+                continue
+            sc = abs(s - target)
+            if best is None or sc < best[0]:
+                best = (sc, [[n, x] for n, x in q.items() if x > 0])
+    return best[1] if best else []
+
+
 REV_KEEP = re.compile(r"(매출|수익|수입|수수료)$|매출액$")
 REV_DROP = re.compile(r"^총수익|^총매출|중단|^지급|판매수수료|잡수익|잡이익|고객과의\s*계약|기타\s*원천|원가|총이익|영업외|이자|금융|배당|기타수익|잡이익|환|평가|처분|지분법|법인세|시점|기간에\s*걸쳐|특수관계|채권|선수|미수|충당")
 SGA_KEEP = re.compile(r".")
