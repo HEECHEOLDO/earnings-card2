@@ -173,8 +173,17 @@ def build():
         if not hold:
             continue
         sv = sum(h["value"] for h in hold.values())
-        tot = sv + other
-        hs = sorted(hold.values(), key=lambda h: -h["value"])
+        # 예금 — 신고서 '예금' 항목 합계 (본인·배우자·직계, 은행·증권·보험 예치금). 정치자금 계좌(034023)는 개인 돈이 아니라 뺀다
+        dep = sum((num(r.get("prc")) or 0) * 1000 for r in d["rows"]
+                  if r.get("prptItmCd") == "034005" and r.get("rnCd") and (num(r.get("prc")) or 0) > 0)
+        sub = [r for r in d["rows"] if r.get("prptItmCd") == "034005" and not r.get("rnCd")]
+        if sub and abs((num(sub[0].get("prc")) or 0) * 1000 - dep) > 1000:
+            log("!! %s 예금 소계 %s ≠ 줄 합 %.0f" % (d["name"], sub[0].get("prc"), dep))
+        items = list(hold.values())
+        if dep > 0:
+            items.append({"name": "예금", "code": None, "value": dep, "logo": "etc/deposit", "deposit": True})
+        tot = sv + other + dep
+        hs = sorted(items, key=lambda h: -h["value"])
         for h in hs:
             h["weight"] = round(h["value"] / tot * 100, 2)
             h["value"] = round(h["value"])
@@ -183,10 +192,11 @@ def build():
         funds[d["peId"]] = {
             "title": title, "entity": "%s %s" % (d.get("org") or "", d.get("pos") or ""), "kind": "pol",
             "period": basis, "optpDt": d.get("optpDt"), "notice": d.get("notice"), "optpKind": d.get("kind"),
-            "count": len(hs), "total_value": round(tot), "reported": round(total), "other": round(other),
+            "count": len([h for h in hs if not h.get("deposit")]), "total_value": round(tot), "reported": round(total), "other": round(other),
+            "deposit": round(dep), "stocks": round(sv + other),
             "unit": "원", "holdings": hs,
         }
-        log("ok %-4s %s 기준 %d종목 신고 %.1f억 · 계산 %.1f억 · 기타 %.1f억" % (title, basis, len(hs), total / 1e8, sv / 1e8, other / 1e8))
+        log("ok %-4s %s 기준 %d종목 신고 %.1f억 · 계산 %.1f억 · 기타 %.1f억 · 예금 %.1f억" % (title, basis, len(hs), total / 1e8, sv / 1e8, other / 1e8, dep / 1e8))
     for m in misses:
         log("   값 못 찾음:", m)
     out = {"source": "공직윤리시스템 재산공개 (국회·정부 공직자윤리위원회 공고)", "funds": funds}
