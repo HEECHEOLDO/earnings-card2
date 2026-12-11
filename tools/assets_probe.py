@@ -38,8 +38,14 @@ def show(u, data=None):
     return b
 
 
+import json
 b = get("https://www.peti.go.kr/peOptpListVie.do")
-for key in ["getListOptpListVie", "getOptpCatlPdf", "peOptpListOptp.do", "fn_search", "function fn_"]:
-    for m in re.finditer(re.escape(key), b):
-        print("---", key); print(b[max(0, m.start()-600): m.start()+1500])
-        break
+tok = re.search(r'id="csrfToken" type="hidden" value="([^"]+)"', b).group(1)
+m = re.search(r"function fnMakePdf[\s\S]{0,1500}", b)
+print(m.group(0)[:1500] if m else "no fnMakePdf")
+m = re.search(r"var se\b[\s\S]{0,300}|se\s*=\s*[^;]{0,120};", b)
+print("SE", m.group(0) if m else None)
+r = get("https://www.peti.go.kr/peoptp/getListOptpListVie.do", {"fromOptpDt": "20260301", "toOptpDt": "20260430", "firstCount": 1, "lastCount": 20, "ornm": "", "rgsDtrNm": "안철수", "srchSe": "dtrSrch", "csrfToken": tok})
+print("TAB2", r[:1500])
+r = get("https://www.peti.go.kr/peoptp/getListOptpListVie.do", {"fromOptpDt": "20260301", "toOptpDt": "20260430", "firstCount": 1, "lastCount": 30, "orSeCd": "", "cmmtOrnm": "국회", "csrfToken": tok})
+print("TAB1", r[:3000])
