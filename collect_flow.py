@@ -342,7 +342,8 @@ def kr_xbrl(corp, old=None):
                         v["mix_err"] = (mix or {}).get("err", "사업보고서 못 찾음")
                 except Exception as e:              # noqa: BLE001
                     v["mix_err"] = str(e)[:120]
-            if (not v.get("items") and v.get("sga")) or not v.get("segs") or "비중" in (v.get("seg_note") or ""):
+            weak_i = not v.get("items") or (v.get("items_from") and v.get("items_from") != "본문")   # 없거나, 다른 기간(연간) 비중으로 나눈 것 — 카드에 안 그려진다
+            if weak_i or not v.get("segs") or "비중" in (v.get("seg_note") or ""):
                 try:                                # XBRL 에 세부가 없는 작은 회사 — 보고서 원문(주석 표)에서 · 비중으로 어림한 매출 구분도 원문 표로 실제 값을 찾는다
                     doc_fallback(v, r0, [r for r in rows if "사업보고서" in r["report_nm"]][:1], fa, ia, rows)
                 except Exception as e:              # noqa: BLE001
@@ -641,7 +642,14 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
     def sga_ok(det):
         s = sum(x for _, x in det)
         return det and sum(x for n, x in det if SGA_OK.search(n)) >= s * 0.6
-    want_i, want_s = not v.get("items") and v.get("sga"), not v.get("segs") or "비중" in (v.get("seg_note") or "")
+    # 영업비용 세부의 기준: 판관비 → (매출원가만 있으면) 매출 − 원가 − 영업이익 → (한 줄 '영업비용' 회사) 매출 − 영업이익
+    opx_only = v.get("cogs") is None and v.get("sga") is None
+    sga_t = v.get("sga")
+    if not sga_t and v.get("rev") and v.get("op") is not None:
+        sga_t = (v["rev"] - v["cogs"] - v["op"]) if v.get("cogs") is not None else (v["rev"] - v["op"])
+    OPX_H = re.compile(r"^(영업비용|비용)(합계|계)?$")
+    weak_i = not v.get("items") or (v.get("items_from") and v.get("items_from") != "본문")
+    want_i, want_s = weak_i and sga_t and sga_t > 0, not v.get("segs") or "비중" in (v.get("seg_note") or "")
     doc = P.fetch_doc(r0["rcept_no"])
     tabs = FA._tables(doc) if doc else []
     if want_s and tabs:                           # 사업부문별 매출 표 ('주요 제품 현황' 등) — 이번 분기 그대로이거나, 누적이면 앞 보고서 누적을 뺀다
@@ -663,9 +671,9 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
                     v.pop("seg_note", None); v["seg_from"] = "부문 표 누적 빼기"; want_s = False
                 else:
                     v["seg_err"] = "부문 표 누적 빼기 검산 안 맞음"
-    if want_i and tabs:
-        det = FA._breakdown(tabs, v["sga"], SGA_H, FA.SGA_KEEP, SGA_DROP, min_rows=4)
-        it = FA._group(det, v["sga"], "기타 판관비") if sga_ok(det) else []
+    if want_i and tabs:                           # 금액 칸을 여럿 본다 (분기보고서 주석: 3개월 · 누적 …) — 합계가 이번 기간 숫자와 맞는 칸만
+        det = FA._breakdown(tabs, sga_t, OPX_H if opx_only else SGA_H, FA.SGA_KEEP, SGA_DROP, min_rows=4, cols=(0, 1, 2, 3))
+        it = FA._group(det, sga_t, "기타 영업비용" if opx_only else "기타 판관비") if sga_ok(det) else []
         if it:
             v["items"], v["items_from"], want_i = it, "본문", False
     if want_s and tabs:

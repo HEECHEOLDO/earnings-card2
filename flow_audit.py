@@ -33,18 +33,37 @@ def _tables(doc):
 TOTAL_RX = re.compile(r"^(합계|계|총계|소계|합\s*계|총\s*계)$")
 
 
-def _breakdown(tables, target, total_rx, keep, drop, min_rows=2, tol=0.02):
-    """합계(또는 합)가 target(원)과 맞는 표에서 항목들 → [[이름, 원], ...]. 못 찾으면 []"""
+def _amounts(cells):
+    """계정명 다음 칸들의 금액 모두 (first_amount 와 같은 규칙 — 주석 번호는 건너뛴다)"""
+    toks = [c for c in cells[1:] if c not in ("", "-")]
+    vals = []
+    for c in toks:
+        if re.fullmatch(r"\d{1,2}(,\d{1,2})+", c):
+            continue
+        v = P.num(c)
+        if v is not None:
+            vals.append((c, v))
+    if len(vals) >= 3 and "," not in vals[0][0] and abs(vals[0][1]) < 100:
+        vals = vals[1:]
+    return [v for _, v in vals]
+
+
+def _breakdown(tables, target, total_rx, keep, drop, min_rows=2, tol=0.02, cols=(0,)):
+    """합계(또는 합)가 target(원)과 맞는 표에서 항목들 → [[이름, 원], ...]. 못 찾으면 []
+    cols: 몇 번째 금액 칸을 볼지 — 분기보고서 주석은 '3개월 · 누적 · 전기 3개월 · 전기 누적' 처럼 칸이 여럿이라
+    맞는 칸을 고른다 (합계가 target 과 맞는 칸만 — 어림하지 않는다)"""
     best = None
     if not target or target <= 0:
         return []
     for rows, u, ctx in tables:
+      for col in cols:
         items, tot = [], None
         for r in rows:
             if not r:
                 continue
             n = P.acct(r[0])
-            v = P.first_amount(r)
+            am = _amounts(r) if col else None
+            v = P.first_amount(r) if not col else (am[col] if len(am) > col else None)
             if v is None or not n:
                 continue
             if TOTAL_RX.match(n) or total_rx.search(n):
