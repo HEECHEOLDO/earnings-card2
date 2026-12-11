@@ -1374,9 +1374,9 @@
 
     /* 그래도 자리를 못 잡은 라벨(붐비는 구간의 작은 조각·12시의 '기타')은 빠뜨리지 않는다.
        조각 밖으로 조금 더(최대 ±40°) 돌리고, 더 멀리, 조금 더 작게까지 찾아 본다. */
-    items.forEach(function (it) {
+    [60, 100].forEach(function (LIM) { items.forEach(function (it) {
       if (placed.some(function (p) { return p.r === it.r && p.box; })) return;
-      var lim = Math.max(30, Math.min(60, it.sweep * 90 / Math.PI + 30));
+      var lim = Math.max(30, Math.min(LIM, it.sweep * 90 / Math.PI + LIM / 2));
       var best = null, bestCost = Infinity;
       for (var o = 0; o <= D.pushMax + D.pullMax; o += 6) {
         for (var sz = it.size; sz >= D.labelMin - 6; sz -= 2) {
@@ -1393,7 +1393,7 @@
         if (best && o > 40) break;
       }
       if (best) placed.push({ r: it.r, box: best });
-    });
+    }); });
 
     /* 한 군데가 붐벼 원 전체가 밀려나면, 붐비지 않는 라벨(마켈의 '기타'·버크셔)까지 도넛에서 멀어진다.
        자리를 잡은 뒤 라벨마다 다시 도넛 쪽으로 당겨 본다 — 다른 라벨과 안 겹치는 가장 가까운 자리로.

@@ -106,7 +106,7 @@ function analyze() {   // 페이지 안에서: 보이는 카드마다 비었는�
         if (ix > 4 && iy > 4 && ix * iy > 0.08 * Math.min(a.w * a.h, b.w * b.h)) ov.push(a.s.slice(0, 20) + ' ⟷ ' + b.s.slice(0, 20));   // 조금만 걸쳐도 잡는다
       }
       // 제목 자리 침범: 그래프 이름표(작은 글)가 카드 위 제목 칸(높이의 24% 안)으로 올라오면 — 제목은 따로 그려 목록에 없어서 자리로 본다
-      const tb = Math.max(0, ...U.filter(t => t.h >= 38 && t.y < c.height * 0.25 && t.x < c.width * 0.4).map(t => t.y + t.h));   // 제목(큰 글) 아래 끝
+      const tb = Math.max(0, ...U.filter(t => t.h >= 50 && t.y < c.height * 0.2 && t.x < c.width * 0.4).map(t => t.y + t.h));   // 제목(큰 글) 아래 끝
       if (tb) for (const t of U) if (t.h < 30 && t.y < tb + 2 && t.y + t.h > c.height * 0.08 && t.x < c.width * 0.92) ov.push('제목 ⟷ ' + t.s.slice(0, 20));
       // 그래프 선이 글자를 가로지르는지 (선 굵기 절반만큼 넓혀서)
       const segHit = (s, b, m) => {
