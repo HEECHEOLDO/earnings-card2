@@ -738,7 +738,7 @@ def add_logos(funds):
                 h["logo"] = logo_ticker(h.get("raw", ""))
 
 
-ETF_ISSUER_LOGO = {"ISHARES": "BLK", "STATE": "STT", "SPDR": "STT", "INVESCO": "IVZ", "JPMORGAN": "JPM", "DIREXION": None}
+ETF_ISSUER_LOGO = {"ISHARES": "SOXX", "VANGUARD": "VOO", "STATE": "SPY", "SPDR": "SPY", "INVESCO": "IVZ", "JPMORGAN": "JPM"}   # 운용사 브랜드 로고 파일 (SOXX=아이셰어즈 · VOO=뱅가드 · SPY=SPDR)
 
 
 def local(tag):
