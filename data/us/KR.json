@@ -2,7 +2,7 @@
  "name": "KR",
  "split_adjusted": false,
  "restated_from": null,
- "legal_name": "KROGER CO",
+ "legal_name": "Kroger Co.",
  "code": "KR",
  "cik": "0000056873",
  "market": "미국",
@@ -10,7 +10,7 @@
  "unit": "백만달러",
  "fiscal": true,
  "fye": 2,
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "annual": [
   {
    "p": 2017,
@@ -134,9 +134,9 @@
    "rev": 147642.0,
    "op": 1890.0,
    "ni": 1024.0,
-   "assets": 49491.0,
-   "liab": 43645.0,
-   "equity": 5846.0,
+   "assets": 49992.0,
+   "liab": 44465.0,
+   "equity": 5527.0,
    "dps": 1.37,
    "payout": 86.4,
    "yield": null,
@@ -206,6 +206,13 @@
    "rev": 34621.0,
    "op": 971.0,
    "ni": 642.0
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 34874.0,
+   "op": 996.0,
+   "ni": 665.0
   }
  ]
 }
