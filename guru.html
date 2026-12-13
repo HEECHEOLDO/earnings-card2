@@ -842,17 +842,31 @@
   // 국내 이름 줄이기 — 꼬리 괄호·법인 표기를 떼고, 긴 업종 낱말을 흔히 쓰는 줄임말로
   var KO_SHORT = [[/테크놀로지스?/g, '테크'], [/인베스트먼트/g, '인베스트'], [/엔터테인먼트/g, '엔터'], [/바이오사이언스/g, '바이오'],
     [/바이오시스템즈/g, '바이오'], [/투자파트너스/g, '투자'], [/인프라스트럭처투융자/g, '인프라'], [/커뮤니케이션즈?/g, '커뮤니케이션'],
-    [/머티리얼즈/g, '소재'], [/에프앤비/g, 'F&B'], [/파이낸셜/g, '금융'], [/헬스케어홀딩스/g, '헬스케어'], [/에너지솔루션/g, '에너지솔루션']];
+    [/머티리얼즈/g, '소재'], [/에프앤비/g, 'F&B'], [/파이낸셜/g, '금융'], [/헬스케어홀딩스/g, '헬스케어'], [/에너지솔루션/g, '에너지솔루션'],
+    [/인베스트(먼트)?$/g, '인베'], [/에이아이/g, 'AI'], [/커뮤니케이션$/g, '커뮤'], [/사이언스$/g, ''], [/솔루션즈$/g, '솔루션'],
+    [/시스템즈$/g, '시스템'], [/바이오파마$/g, '바이오'], [/바이오텍$/g, '바이오'], [/벤처파트너스$/g, '벤처스'], [/엔젤파트너스$/g, '엔젤'],
+    [/디벨로프먼트$/g, '개발'], [/매니지먼트$/g, '']];
   function koWidth(t) { var w = 0; for (var i = 0; i < t.length; i++) w += /[\u3131-\uD79D\u4E00-\u9FFF]/.test(t[i]) ? 2 : 1; return w; }
+  // 흔히 부르는 이름 (길어서 글자가 작아지던 것)
+  var KO_FAMILIAR = { '삼성바이오로직스': '삼성바이오', 'LG에너지솔루션': 'LG엔솔', '마이크로소프트': 'MS', '두산에너빌리티': '두산에너빌',
+    '메리츠금융지주': '메리츠금융', '아이엠금융지주': 'iM금융', '네이버파이낸셜': '네이버페이', 'HD현대일렉트릭': 'HD일렉트릭',
+    'HD한국조선해양': 'HD조선해양', 'POSCO홀딩스': '포스코홀딩스', 'YG엔터테인먼트': 'YG엔터', '롯데글로벌로지스': '롯데로지스',
+    'LG디스플레이': 'LG디플', '브룩필드자산운용': '브룩필드', '셰니에르파트너스': '셰니에르', '에스케이에코플랜트': 'SK에코플랜트',
+    '에스케이에코플…': 'SK에코플랜트', '삼성에피스홀딩스': '삼성에피스', '현대지에프홀딩스': '현대지에프', '코스맥스비티아이': '코스맥스BTI',
+    '엔에이치엔페이코': 'NHN페이코', '케이지모빌리티': 'KG모빌리티', '솔루스첨단소재': '솔루스소재', '삼화콘덴서공업': '삼화콘덴서',
+    '한국주철관공업': '한국주철관', '이글루코퍼레이션': '이글루', '갤럭시코퍼레이션': '갤럭시코프', '인덴트코퍼레이션': '인덴트' };
   function shortKo(n) {
     var t = n.replace(/\s*[\(（\[][^\)）\]]*[\)）\]]?\s*$/, '')        // 꼬리 괄호 (구. ○○) · [12 34…  · (KOSPI)
       .replace(/^\s*[\(\[][^\)\]]*[\)\]]\s*/, '').replace(/주식회사|㈜|\(주\)/g, '').replace(/\s+수익증권$/, '').trim();
-    if (koWidth(t) <= 16) return t || n;
+    if (KO_FAMILIAR[t]) return KO_FAMILIAR[t];
+    if (koWidth(t) <= 12) return t || n;            // 6글자까지는 그대로
+    var t0 = t;
     KO_SHORT.forEach(function (r) { t = t.replace(r[0], r[1]); });
-    t = t.replace(/(코리아|홀딩스|그룹)$/, '');
-    if (koWidth(t) <= 16) return t;
-    // 그래도 길면 8글자 + … (단어 중간이어도 앞부분이 회사 이름의 핵심)
-    var out = '', w = 0;
+    // 회사 이름 뒤에 붙는 꼬리말 — 떼도 알아볼 수 있는 것만 (앞에 3글자 넘게 남을 때)
+    var tail = t.replace(/(코퍼레이션|컴퍼니|인터내셔널|인터내셔날|글로벌|코리아|홀딩스|그룹)$/, '');
+    if (koWidth(tail) >= 6) t = tail;
+    if (koWidth(t) <= 16) return koWidth(t) < koWidth(t0) || koWidth(t0) > 16 ? t : t0;
+    var out = '', w = 0;                            // 그래도 길면 7글자 + …
     for (var i = 0; i < t.length; i++) { var c = koWidth(t[i]); if (w + c > 14) break; out += t[i]; w += c; }
     return out + '…';
   }
@@ -1426,7 +1440,32 @@
           }
         });
     }
-    window.__donutDbg = { n: rows.length, miss: items.filter(function (it) { return !placed.some(function (p) { return p.r === it.r && p.box; }); }).map(function (it) { return it.r.name; }), cx: cx, cy: cy, R: R, boxes: placed.map(function (p) { return p.box && { n: p.r.name, x1: p.box.x1, x2: p.box.x2, y1: p.box.y1, y2: p.box.y2 }; }) };
+    /* 붐빈 곳 때문에 줄여 둔 이름표를, 자리를 다 잡은 뒤 다시 키워 본다 (같은 크기 등급끼리 들쭉날쭉하지 않게).
+       자기 자리 근처(더 멀리·조금 돌려)에서 원래 크기에 가장 가까운 크기로 — 다른 이름표와 안 겹칠 때만. */
+    for (var up = 0; up < 2; up++) {
+      placed.forEach(function (p, i) {
+        if (!p.box) return;
+        var it = null; for (var k = 0; k < items.length; k++) if (items[k].r === p.r) it = items[k];
+        if (!it || p.box.size >= it.size || p.box.wcut) return;
+        var cur = p.box, curOff = Math.hypot((cur.x1 + cur.x2) / 2 - cx, (cur.y1 + cur.y2) / 2 - cy) - R;
+        var limit = Math.max(8, Math.min(D.swingMax, it.sweep * 90 / Math.PI * D.swingFrac));
+        for (var sz = it.size; sz > cur.size; sz -= 1) {
+          var got = null;
+          for (var o = 0; o <= D.pushMax + D.pullMax && !got; o += 4) {
+            for (var sw = 0; sw < swings.length && !got; sw++) {
+              if (Math.abs(swings[sw]) > limit) continue;
+              var box = boxOnRing(it, it.mid + swings[sw] * Math.PI / 180, D.labelGap + o, sz);
+              if (onDonut(box) || outside(box) || box.size < sz) continue;
+              var clash = false;
+              for (var q = 0; q < placed.length && !clash; q++) if (q !== i && placed[q].box && hits(box, placed[q].box)) clash = true;
+              if (!clash) got = box;
+            }
+          }
+          if (got) { p.box = got; break; }
+        }
+      });
+    }
+    window.__donutDbg = { n: rows.length, miss: items.filter(function (it) { return !placed.some(function (p) { return p.r === it.r && p.box; }); }).map(function (it) { return it.r.name; }), cx: cx, cy: cy, R: R, boxes: placed.map(function (p) { var it = items.filter(function (i) { return i.r === p.r; })[0] || {}; return p.box && { n: p.r.name, pct: p.r.pct, want: it.size, mid: it.mid, size: p.box.size, wcut: p.box.wcut, x1: p.box.x1, x2: p.box.x2, y1: p.box.y1, y2: p.box.y2, x: p.box.x, y: p.box.y }; }) };
 
     /* 비중이 큰 라벨이 작은 라벨보다 작아 보이면 안 된다.
        배치는 앞에서부터 자리 되는 대로 잡혀서, 붐비는 구간 가운데에 낀
