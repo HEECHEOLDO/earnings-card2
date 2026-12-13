@@ -29,7 +29,7 @@ from datetime import datetime, timezone, timedelta
 UA = "fincard personal project heecheoldo@gmail.com"
 OUT = "data/13f.json"
 TOP_N = 40                 # 종목이 수천 개인 기관도 있어 상위만 저장
-NAME_VER = 13
+NAME_VER = 14
 SLEEP = 0.15
 
 # (키, 카드 제목, 공시 주체, CIK)
@@ -927,9 +927,10 @@ def build(rows):
         name, cusip6, value, shares = row[:4]
         cls, cusip9 = (row[4], row[5]) if len(row) > 5 else ("", "")
         brand = final_name(name) in ETF_BRANDS
-        key = (cusip9 or name + cls) if brand else (cusip6 or name)
+        etf = brand or bool(FUND_RE.search(name))       # 'SPDR S&P 500 ETF TRUST'처럼 이름 칸에 ETF 이름을 다 적은 공시도
+        key = (cusip9 or name + cls) if etf else (cusip6 or name)
         b = by.setdefault(key, {"raw": name, "value": 0.0, "shares": 0.0,
-                                "cls": cls if brand else "", "cusip": cusip9 if brand else ""})
+                                "cls": cls if brand else "", "cusip": cusip9 if etf else "", "etf": etf})
         b["value"] += value
         b["shares"] += shares
         if len(name) > len(b["raw"]):
@@ -945,13 +946,16 @@ def build(rows):
     for b in items[:TOP_N]:
         name = final_name(b["raw"])
         ticker = name if name != clean_name(b["raw"]) else None
-        if b.get("cls"):
-            t = etf_ticker(b.get("cusip"))           # ETF 는 티커로 (SOXX·IVV …) — CUSIP 로 찾은 것만
-            name, ticker = (t, t) if t else (etf_name(name, b["cls"]), None)
+        if b.get("etf"):
+            t = etf_ticker(b.get("cusip"))           # ETF 는 티커로 (SOXX·IVV·SPY …) — CUSIP 로 찾은 것만
+            if t:
+                name, ticker = t, t
+            elif b.get("cls"):
+                name, ticker = etf_name(name, b["cls"]), None
         out.append({
             "name": name,
             "raw": b["raw"],
-            "cls": b.get("cls") or None,
+            "cls": b.get("cls") or ("ETF" if b.get("etf") else None),
             "ticker": ticker,
             "weight": round(b["value"] / total * 100, 2),
             "value": round(b["value"]),
