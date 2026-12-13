@@ -1415,9 +1415,18 @@
         }
         return true;
       };
+      // 양쪽 눈금 글자 자리 — 값 글자는 이 글자들만 피하면 그래프 밖 여백(눈금 사이)까지 나갈 수 있다
+      var tickB = [];
+      (function () {
+        var f0 = ctx.font; ctx.font = font(600, T.type.tick);
+        A.ticks.forEach(function (t) { var s = fmtAmount(Math.abs(t) < 1e-9 ? 0 : t, unit), tw = ctx.measureText(s).width; tickB.push([plotL - 10 - tw, yA(t) - T.type.tick * 0.6, tw, T.type.tick * 1.2]); });
+        if (showLine) B.ticks.forEach(function (t) { var s = spec.line.fmt(t), tw = ctx.measureText(s).width; tickB.push([plotR + 10, yB(t) - T.type.tick * 0.6, tw, T.type.tick * 1.2]); });
+        ctx.font = f0;
+      })();
       var freeB = function (b, self) {
         if (b[1] < oy - 4 || b[1] + b[3] > plotB + 2) return false;
-        if (b[0] < plotL + 2 || b[0] + b[2] > plotR - 2) return false;      // 양쪽 눈금 글자 자리는 비운다
+        if (b[0] < plotL - 70 || b[0] + b[2] > plotR + 70) return false;
+        if (tickB.some(function (q) { return b[0] < q[0] + q[2] + 6 && b[0] + b[2] + 6 > q[0] && b[1] < q[1] + q[3] + 2 && b[1] + b[3] + 2 > q[1]; })) return false;
         if (bars.some(function (q) { return q !== self && b[0] < q.x + q.w + 3 && b[0] + b[2] > q.x - 3 && b[1] < q.y + q.h && b[1] + b[3] > q.y - 3; })) return false;
         if (placedB.some(function (q) { return b[0] < q[0] + q[2] + 4 && b[0] + b[2] + 4 > q[0] && b[1] < q[1] + q[3] && b[1] + b[3] > q[1]; })) return false;
         if (lpts.some(function (d) { return d[0] > b[0] - 10 && d[0] < b[0] + b[2] + 10 && d[1] > b[1] - 10 && d[1] < b[1] + b[3] + 10; })) return false;
