@@ -5,7 +5,7 @@
  "code": "307160",
  "market": "기타",
  "sector": "",
- "updated": "2026-11-23",
+ "updated": "2026-12-13",
  "annual": [
   {
    "p": 2018,
@@ -28,6 +28,19 @@
    "assets": 90.4,
    "liab": 7.3,
    "equity": 83.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 0.0,
+   "op": -0.2,
+   "ni": 0.6,
+   "assets": 91.0,
+   "liab": 7.4,
+   "equity": 83.6,
    "dps": null,
    "payout": null,
    "yield": null,

@@ -5,7 +5,7 @@
  "code": "148140",
  "market": "기타",
  "sector": "",
- "updated": "2026-11-23",
+ "updated": "2026-12-13",
  "annual": [
   {
    "p": 2017,
@@ -106,6 +106,19 @@
    "assets": 340.7,
    "liab": 442.0,
    "equity": -101.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 0.0,
+   "op": -22.9,
+   "ni": -33.1,
+   "assets": 324.0,
+   "liab": 458.3,
+   "equity": -134.3,
    "dps": null,
    "payout": null,
    "yield": null,
