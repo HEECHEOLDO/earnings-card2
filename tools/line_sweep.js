@@ -57,7 +57,8 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
       await settle(page);
       report(what + '?code=' + c, await page.evaluate(analyze).catch(() => []));
       if (process.env.PER) {        // 기간별로도 — 연간·분기 × 시작 구간 몇 가지 (구간 수가 바뀌면 값 글자 자리도 바뀐다)
-        for (const per of ['annual', 'quarterly']) {
+        if (process.env.LINEOFF) await page.evaluate(() => { const c = document.getElementById('chk-line'); if (c && c.checked) { c.checked = false; c.dispatchEvent(new Event('change')); } });
+        for (const per of (process.env.PERS || 'annual,quarterly').split(',')) {
           const ok = await page.evaluate(per => { const b = document.querySelector('button[data-period=' + per + ']'); if (!b) return false; b.click(); return true; }, per);
           if (!ok) continue;
           await page.waitForTimeout(700);
