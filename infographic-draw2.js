@@ -921,7 +921,7 @@
     if (NL && LMODE() !== 'A') {                // 순손실 이름표 — 빗금(못 메운 몫)이 있는 오른쪽 막대 바로 아래 줄에, 다른 항목과 같은 줄에 놓는다
       var kNL = -1; rl.forEach(function (t, i) { if (t.from === 'op') kNL = i; });
       var loNL = outs[outs.length - 1];
-      rl.splice(kNL + 1, 0, { n: '순손실', v: m(Math.abs(ni)), sub: '빗금 = 영업이익으로 못 메운 몫', y: loNL.y + loNL.h - NL / 2, c: '#E0606E', big: 1, nl: 1 });
+      rl.splice(kNL + 1, 0, { n: '순손실', v: m(Math.abs(ni)), y: loNL.y + loNL.h - NL / 2, c: '#E0606E', big: 1, nl: 1 });
     }
     // 위에서부터 쌓고, 바닥(데드존)을 넘으면 아래에서부터 밀어 올린다
     var rh = function (t) { return (t.big ? (t.sub ? 88 : 62) : (t.sub ? 80 : 54)) * FS; };   // 순이익 줄은 영업이익 크기라 더 높다
