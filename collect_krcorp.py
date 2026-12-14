@@ -251,8 +251,23 @@ def clean_ul(nm):
     s = re.sub(r"\(\s*\*\s*\d*\s*\)|\(\s*주\s*\)|㈜|주식회사|\(유\)|유한회사", "", nm)
     s = re.sub(r",?\s*(Inc|Corp|Corporation|Co|Ltd|Limited|PBC|LLC)\.?$", "", s.strip(), flags=re.I)
     s = re.sub(r"\([^)]*(우선주|전환|상환|사채|신주인수권|보통주)[^)]*\)?", "", s)   # (전환상환우선주) 같은 증권 종류 꼬리
-    s = re.sub(r"\s+", " ", s).strip()[:22]
+    s = re.sub(r"\s+", " ", s).strip()
+    s = tidy_ul(s)[:22]
     return re.sub(r"\s*\([^)]*$", "", s).strip() or s                    # 잘려서 닫히지 않은 괄호
+
+
+def tidy_ul(s):
+    """이름 뒤에 붙은 옛 이름·주식 종류·각주를 뗀다 (2026-12 — 카드에 '에스유앤피(구. 주)엠벤처…' · '에어스메디컬우' 로 나오던 것)"""
+    t = re.sub(r"\s*\(\s*구[.,\s].*$|\s+구[,.]\s.*$", "", s)                # 옛 이름: 에스유앤피(구. 엠벤처투자) · 한소 구, 리드제넥스
+    t = re.sub(r"\s*\((코스닥|코스피|유가증권|코넥스)\)", "", t)
+    t = re.sub(r"\s*\(?\s*제?\s*\d\s*종.*$", "", t)                        # 제1종 전환우선주식 · (제2종 종류주) · 제5종
+    t = re.sub(r"\s*\d+\s*우$", "", t)                                     # 메가존클라우드15우 (15회차 우선주)
+    t = re.sub(r"(주식)?유한(회사|공사)$|주식$", "", t)                     # 안청재산보험주식유한회사
+    t = re.sub(r"(?<=[A-Za-z])Co\.?$|,?\s*Co\.?,?\s*Ltd\.?$", "", t)       # XEXYMIXJAPANCo.,Ltd.
+    if len(t) >= 6 and t.endswith("우") and not re.search(r"(대|로|보|노|플로)우$", t):
+        t = t[:-1]                                                       # 에어스메디컬우 · 엔에이치엔페이코우 (우선주)
+    t = re.sub(r"[\s,·\-]+$", "", t).strip()
+    return t or s
 # 보고서에 적힌 ETF 이름 → (카드 이름, 티커) — 운용사 이름만으로는 무슨 ETF 인지 모르니 '무엇에 투자하는 ETF' 로 적는다
 ETF_ALIAS = {"ROUNDHILL MEMORY": ("메모리 ETF(DRAM)", "DRAM"), "ISHARES SEMICONDUCTOR": ("반도체 ETF(SOXX)", "SOXX"),
              "VANGUARD S&P 500": ("S&P500 ETF(VOO)", "VOO"), "VANGUARD S P 500": ("S&P500 ETF(VOO)", "VOO")}
@@ -545,7 +560,7 @@ def main():
             print("!! 중단:", C.ABORT)
             break
     funds = {k: v for k, v in funds.items() if k in labels or (v.get("auto") and qualifies(v))}
-    relogo(funds)
+    refresh_ul(funds)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"updated": today.isoformat(), "source": "DART 정기보고서 타법인 출자 현황 · 한국거래소 종가",
                    "funds": funds}, f, ensure_ascii=False, separators=(",", ":"))
@@ -554,11 +569,13 @@ def main():
     print("끝:", cnt, "· 싣는 회사", len(funds), "(저절로", sum(1 for v in funds.values() if v.get("auto")), ") · DART 호출", C._call_count)
 
 
-def relogo(funds):
+def refresh_ul(funds):
     """비상장 지분 로고를 private_logos.json 으로 다시 붙인다 — 건너뛴(그대로) 회사도 새로 들어온 로고가 보이게"""
     n = 0
     for f in funds.values():
         for h in f.get("holdings") or []:
+            if h.get("ul") and h.get("name") and h["name"] != "기타":
+                h["name"] = tidy_ul(h["name"])            # 이름 다듬기 규칙이 바뀌면 건너뛴(그대로) 회사도 새 이름으로
             if not h.get("ul") or h.get("logo"):
                 continue
             cn = clean_ul(h.get("raw") or h.get("name") or "")
@@ -566,6 +583,21 @@ def relogo(funds):
             if lg:
                 h["logo"] = lg
                 n += 1
+        hs, by = [], {}
+        for h in f.get("holdings") or []:                  # 이름을 다듬고 나니 같은 회사(보통주 + 우선주)가 두 줄이면 합친다
+            k = h.get("name") if h.get("ul") and h.get("name") != "기타" else None
+            if k and k in by:
+                g = by[k]
+                g["value"] = (g.get("value") or 0) + (h.get("value") or 0)
+                g["shares"] = (g.get("shares") or 0) + (h.get("shares") or 0)
+                g["weight"] = round((g.get("weight") or 0) + (h.get("weight") or 0), 2)
+                g["logo"] = g.get("logo") or h.get("logo")
+                continue
+            if k:
+                by[k] = h
+            hs.append(h)
+        if len(hs) != len(f.get("holdings") or []):
+            f["holdings"] = sorted(hs, key=lambda h: (h.get("name") == "기타", -(h.get("value") or 0)))
     print("로고 새로 붙임", n)
     return n
 
