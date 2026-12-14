@@ -1451,6 +1451,9 @@
         for (var yy = base + step * 6; v >= 0 ? yy > oy - 4 : yy + vh < plotB; yy += step / 2) {
           [q.x, cx - w / 2, q.x + q.w - w, plotR - 4 - w].forEach(function (xx) { cands.push([xx, yy]); });
         }
+        // 자기 막대에서 멀리 떨어진 자리는 버린다 — 첫해 값이 맨 오른쪽에 가 붙어 다른 해 값처럼 보이던 것 (퓨리오사 '22 영업이익, 2026-12)
+        var near = q.w / 2 + w / 2 + 14;
+        cands = cands.filter(function (cd) { return Math.abs(cd[0] + w / 2 - cx) <= near; });
         for (var c = 0; c < cands.length; c++) {
           var b = [cands[c][0], cands[c][1], w, vh];
           if (!freeB(b, q)) continue;
