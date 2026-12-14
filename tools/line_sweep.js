@@ -49,7 +49,7 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
   if (/^(index|us|unlisted)$/.test(what)) {      // 실적·미국·비상장 — 주소(?code=)로 회사를 바꿔 가며
     if (process.env.STUB_CHART !== '0') await ctx.route('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/**', r => r.fulfill({ contentType: 'application/javascript', body: 'window.Chart=function(){return{destroy:function(){},update:function(){},data:{datasets:[]},options:{}}};window.Chart.register=function(){};window.Chart.defaults={font:{},plugins:{legend:{},tooltip:{}},scale:{grid:{},ticks:{}}};' }));
     const idx = JSON.parse(fs.readFileSync(path.join(ROOT, what === 'index' ? 'data/index.json' : 'data/' + what + '/index.json'), 'utf8'));
-    let codes = (idx.companies || []).filter(c => what !== 'index' || /코스피|코스닥/.test(c.market || '')).map(c => c.code);
+    let codes = (idx.companies || []).filter(c => what !== 'index' || (/코스피|코스닥/.test(c.market || '') && !/스팩|기업인수목적/.test(c.name || ''))).map(c => c.code);
     codes = sample(codes, +a1 || 150, 3);
     for (const c of codes) {
       await page.goto('http://site.local/' + what + '.html?code=' + c, { waitUntil: 'load' }).catch(() => {});
