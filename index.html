@@ -782,7 +782,7 @@
       return fetch('./data/index.json', { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error('no index'); return r.json(); })
         .then(function (j) {
-          Adapter.index = j.companies || [];
+          Adapter.index = (j.companies || []).filter(function (c) { return !/스팩|기업인수목적/.test(c.name || ''); });   // 스팩(기업인수목적회사)은 실적이 거의 0이라 카드에서 뺀다
           Adapter.markets = j.markets || null;
           Adapter.source = 'dart';
           return j;
