@@ -1282,6 +1282,17 @@ var labelOps = [];          // 값 글자는 보조 선을 그린 뒤에 얹는�
         // 자기 막대에서 멀리 떨어진 자리는 버린다 — 첫해 값이 맨 오른쪽에 가 붙어 다른 해 값처럼 보이던 것 (퓨리오사 '22 영업이익, 2026-12)
         var near = q.w / 2 + w / 2 + 14;
         cands = cands.filter(function (cd) { return Math.abs(cd[0] + w / 2 - cx) <= near; });
+        // 막대 끝 바로 옆(한 칸 안)이 보조 선에만 걸리면 — 멀리 올라가지 말고 거기에 종이색 바탕을 깔고 둔다 (씨싸이트 '26 매출·브랜디 '25 매출이 선 위로 떠 있던 것)
+        var closeC = cands.filter(function (cd) { return Math.abs(cd[1] - base) <= Math.abs(step) + 0.5; });
+        var lineOk0 = function (b2) { var s0 = lsegs, p0 = lpts; lsegs = []; lpts = []; var ok = freeB(b2, q); lsegs = s0; lpts = p0; return ok; };
+        for (var c0 = 0; c0 < closeC.length; c0++) {
+          var b0 = [closeC[c0][0], closeC[c0][1], w, vh];
+          if (freeB(b0, q)) { placedB.push(b0); labelOps.push([txt, b0, colors[bdef.color], false]); return; }
+        }
+        for (var c1 = 0; c1 < closeC.length; c1++) {
+          var b1 = [closeC[c1][0], closeC[c1][1], w, vh];
+          if (lineOk0(b1)) { placedB.push(b1); labelOps.push([txt, b1, colors[bdef.color], true]); return; }
+        }
         for (var c = 0; c < cands.length; c++) {
           var b = [cands[c][0], cands[c][1], w, vh];
           if (!freeB(b, q)) continue;
