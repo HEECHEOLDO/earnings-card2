@@ -64,7 +64,8 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
           if (!ok) continue;
           await page.waitForTimeout(700);
           const nopt = await page.evaluate(() => { const s = document.getElementById('range-from'); return s ? s.options.length : 0; });
-          const picks = [...new Set([0, nopt - 10, nopt - 7, nopt - 6, nopt - 3].filter(i => i >= 0 && i < nopt))];
+          const picks = process.env.ONE ? [] : [...new Set([0, nopt - 10, nopt - 7, nopt - 6, nopt - 3].filter(i => i >= 0 && i < nopt))];   // ONE=1: 기간마다 기본 구간 한 장만
+          if (process.env.ONE) { await settle(page); report(what + '?code=' + c + '&p=' + per, await page.evaluate(analyze).catch(() => [])); }
           for (const i of picks) {
             await page.evaluate(() => { (window.__texts || []).length = 0; (window.__segs || []).length = 0; (window.__fills || []).length = 0; });
             await page.evaluate(i => { const s = document.getElementById('range-from'); if (!s) return; s.selectedIndex = i; s.dispatchEvent(new Event('change')); }, i);
