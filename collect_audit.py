@@ -146,9 +146,13 @@ def amounts(cells):
 
 def pick2(rows, cands, loose):
     """(계정명, 당기, 전기) — 전기는 금액이 딱 둘일 때만 (아니면 None)"""
+    # 머리줄에 '주석' 칸이 있으면 그 칸은 금액이 아니다 — 전기 칸이 비어 금액이 하나뿐인 줄에서 주석 번호(20)를 당기 금액으로 읽던 것 (로앤컴퍼니 법인세)
+    note = next((r.index("주석") for r in rows[:4] if r and "주석" in r[1:]), None)
     names = {}
     for r in rows:
         if r:
+            if note is not None and len(r) > note and re.fullmatch(r"\d{1,2}(,\d{1,2})*", r[note] or ""):
+                r = r[:note] + r[note + 1:]
             names.setdefault(P.acct(r[0]), r)
     hits = [(c, names[c]) for c in cands if c in names]
     if loose and not hits:
