@@ -144,7 +144,7 @@ SEG_GENERIC = re.compile(r"고객과의계약|외부고객|^매출액?$|^영업�
 SEG_SKIP = re.compile(r"^(소계|계|합계|총계|총수익|총매출액?|차감계|매출액계)$|소계$|합계$")
 SEG_TIME = re.compile(r"한시점|기간에걸쳐|수익인식")
 SEG_BADCTX = re.compile(r"특수관계|피투자|재무정보|유형자산|무형자산|부채|약정|성격별|비용의|담보|보증|리스|재고")
-SEG_BADNAME = re.compile(r"매출원가|매출총이익|영업이익|영업손실|판매비|급여|감가|법인세|자산|부채")
+SEG_BADNAME = re.compile(r"매출원가|매출총이익|영업이익|영업손실|판매비|급여|감가|법인세|자산|부채|예금|현금|금융상품|채권|차입|대여|미수|선급|보증금")
 SEG_REGION = re.compile(r"^(국내|해외|내수|수출|한국|대한민국|국외|아시아|기타아시아|미국|미주|북미|유럽|중국|일본|기타지역|기타국가|직수출|로컬수출|국내매출|해외매출|수출매출|내수매출)")
 
 
@@ -174,7 +174,7 @@ def _seg_row(r):
 
 def _seg_note(tables, rev):
     """주석의 '매출(수익) 구분' 표 — 맨 아래 합계 줄이 손익계산서 매출과 같은 표에서, 합계·소계·상위 묶음 줄을 빼고
-    남은 항목들의 합이 매출과 맞을 때만 (3% 안) → [[이름, 원], ...]. 품목 표가 있으면 지역 표보다 먼저"""
+    남은 항목들의 합이 매출과 맞을 때만 (0.5% 안) → [[이름, 원], ...]. 품목 표가 있으면 지역 표보다 먼저"""
     if not rev or rev <= 0:
         return []
     found = []
@@ -213,7 +213,7 @@ def _seg_note(tables, rev):
         if len(pos) < 2 or any(SEG_GENERIC.search(n) for n, _ in pos):
             continue
         sm = sum(v for _, v in pos)
-        if abs(sm - rev) > rev * 0.03 or max(v for _, v in pos) >= sm * 0.95:
+        if abs(sm - rev) > rev * 0.005 or max(v for _, v in pos) >= sm * 0.95:     # 합이 매출과 맞아야 (할인·장려금을 빼는 표는 안 쓴다 — 나눠 빼면 어림이 된다)
             continue
         region = sum(1 for n, _ in pos if SEG_REGION.search(n)) >= len(pos) * 0.6
         found.append((region, abs(sm - rev), pos))
