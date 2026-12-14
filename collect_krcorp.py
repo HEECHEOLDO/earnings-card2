@@ -545,12 +545,29 @@ def main():
             print("!! 중단:", C.ABORT)
             break
     funds = {k: v for k, v in funds.items() if k in labels or (v.get("auto") and qualifies(v))}
+    relogo(funds)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump({"updated": today.isoformat(), "source": "DART 정기보고서 타법인 출자 현황 · 한국거래소 종가",
                    "funds": funds}, f, ensure_ascii=False, separators=(",", ":"))
     with open(SCAN, "w", encoding="utf-8") as f:
         json.dump({"updated": today.isoformat(), "items": seen}, f, ensure_ascii=False, separators=(",", ":"))
     print("끝:", cnt, "· 싣는 회사", len(funds), "(저절로", sum(1 for v in funds.values() if v.get("auto")), ") · DART 호출", C._call_count)
+
+
+def relogo(funds):
+    """비상장 지분 로고를 private_logos.json 으로 다시 붙인다 — 건너뛴(그대로) 회사도 새로 들어온 로고가 보이게"""
+    n = 0
+    for f in funds.values():
+        for h in f.get("holdings") or []:
+            if not h.get("ul") or h.get("logo"):
+                continue
+            cn = clean_ul(h.get("raw") or h.get("name") or "")
+            lg = PRIVATE_LOGO.get(re.sub(r"\s+", " ", h.get("name") or "").lower()) or PRIVATE_LOGO.get(cn.lower()) or PRIVATE_LOGO.get((h.get("raw") or "").strip().lower())
+            if lg:
+                h["logo"] = lg
+                n += 1
+    print("로고 새로 붙임", n)
+    return n
 
 
 if __name__ == "__main__":
