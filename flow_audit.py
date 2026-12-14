@@ -140,6 +140,89 @@ SGA_OK = re.compile(r"급여|상여|퇴직|복리|감가|상각|수수료|광고
 SGA_DROP = re.compile(r"^(판매비와관리비|판매비와일반관리비|영업비용|매출원가)$|원가|합계|소계|수익|영업외|금융|이자|법인세")
 
 
+SEG_GENERIC = re.compile(r"고객과의계약|외부고객|^매출액?$|^영업수익$|^수익$|^총?매출액?합?계?$")
+SEG_SKIP = re.compile(r"^(소계|계|합계|총계|총수익|총매출액?|차감계|매출액계)$|소계$|합계$")
+SEG_TIME = re.compile(r"한시점|기간에걸쳐|수익인식")
+SEG_BADCTX = re.compile(r"특수관계|피투자|재무정보|유형자산|무형자산|부채|약정|성격별|비용의|담보|보증|리스|재고")
+SEG_BADNAME = re.compile(r"매출원가|매출총이익|영업이익|영업손실|판매비|급여|감가|법인세|자산|부채")
+SEG_REGION = re.compile(r"^(국내|해외|내수|수출|한국|대한민국|국외|아시아|기타아시아|미국|미주|북미|유럽|중국|일본|기타지역|기타국가|직수출|로컬수출|국내매출|해외매출|수출매출|내수매출)")
+
+
+def _seg_row(r):
+    """표 한 줄 → (이름, 첫 금액) — 이름은 금액 앞 글자 칸 중 마지막 (구분 | 상품매출 | 금액 … 처럼 두 칸에 걸친 줄도)"""
+    texts, amt = [], None
+    for i, c in enumerate(r):
+        if c in ("", "-"):
+            continue
+        v = P.num(c)
+        if v is None:
+            if amt is None:
+                texts.append(c)
+            continue
+        if i == 0:
+            texts.append(c)
+            continue
+        if amt is None and not ("," not in c and abs(v) < 100 and len([x for x in r[i + 1:] if P.num(x) is not None]) >= 1):
+            amt = v
+            break
+    if not texts:
+        return None, amt
+    n = re.sub(r"^.*[:：]", "", P.acct(texts[-1])) or P.acct(texts[-1])
+    n = re.sub(r"\(주석?[^)]*\)", "", n).strip()
+    return n, amt
+
+
+def _seg_note(tables, rev):
+    """주석의 '매출(수익) 구분' 표 — 맨 아래 합계 줄이 손익계산서 매출과 같은 표에서, 합계·소계·상위 묶음 줄을 빼고
+    남은 항목들의 합이 매출과 맞을 때만 (3% 안) → [[이름, 원], ...]. 품목 표가 있으면 지역 표보다 먼저"""
+    if not rev or rev <= 0:
+        return []
+    found = []
+    for rows, u, ctx in tables:
+        if SEG_BADCTX.search(ctx[-160:]) or len(rows) < 3 or len(rows) > 40:
+            continue
+        parsed = [_seg_row(r) for r in rows]
+        t = None
+        for i, (n, v) in enumerate(parsed):
+            if v is not None and abs(v * u - rev) <= rev * 0.005:
+                t = i
+        if t is None:
+            continue
+        items = []
+        for n, v in parsed[:t]:
+            if v is None or not n or SEG_SKIP.search(n) or SEG_TIME.search(n):
+                continue
+            items.append([n, v * u])
+        if not items or any(SEG_BADNAME.search(n) for n, _ in items):
+            continue
+        # 바로 아래 몇 줄의 합과 같은 줄(재화의공급 = 상품 + 제품 + 기타)은 묶음 → 뺀다
+        keep = []
+        for i, (n, v) in enumerate(items):
+            acc, parent = 0.0, False
+            for j in range(i + 1, len(items)):
+                acc += items[j][1]
+                if abs(acc - v) <= abs(v) * 0.002:
+                    parent = True
+                    break
+                if abs(acc) > abs(v) * 1.01:
+                    break
+            if not parent:
+                keep.append([n, v])
+        items = keep
+        pos = [[n, v] for n, v in items if v > 0]
+        if len(pos) < 2 or any(SEG_GENERIC.search(n) for n, _ in pos):
+            continue
+        sm = sum(v for _, v in pos)
+        if abs(sm - rev) > rev * 0.03 or max(v for _, v in pos) >= sm * 0.95:
+            continue
+        region = sum(1 for n, _ in pos if SEG_REGION.search(n)) >= len(pos) * 0.6
+        found.append((region, abs(sm - rev), pos))
+    if not found:
+        return []
+    found.sort(key=lambda x: (x[0], x[1]))
+    return found[0][2]
+
+
 def _block(rows, start_rx, end_rx, u, total):
     """손익계산서 안에서 start 줄 다음부터 end 줄 전까지의 세부 줄들 (예전 회계기준 보고서는 세부를 표 안에 적는다)
     → 합이 total(원)과 3% 안으로 맞으면 [[이름, 원], ...]"""
@@ -282,6 +365,8 @@ def flow(code):
         rv = _first_block(grab, tables, REVH, re.compile(r"^(매출원가|영업비용|매출총이익|영업원가)"), u, d["rev"]) or \
             _breakdown(tables, d["rev"], re.compile(r"^(매출액|영업수익|수익|매출)(합계)?$"), REV_KEEP, REV_DROP)
         d["segs"] = _segments([x for x in rv if not REV_DROP.search(x[0])], d["rev"])
+        if not d["segs"]:
+            d["segs"] = _segments(_seg_note(tables, d["rev"]), d["rev"])
         ref = d["sga"] if d["sga"] else opex
         det = _first_block(grab, tables, re.compile(r"^(판매비와관리비|판매비와일반관리비|판매관리비|영업비용)$"), re.compile(r"^(영업이익|영업손실|영업손익|영업이익\(손실\)|영업손실\(이익\))"), u, ref) or \
             (_breakdown(tables, ref, re.compile(r"^(판매비와관리비|판매비와일반관리비|영업비용)(합계)?$"), SGA_KEEP, SGA_DROP, min_rows=4) if ref and ref > 0 else [])
