@@ -1,0 +1,87 @@
+{
+ "name": "피알앤디컴퍼니",
+ "legal_name": "피알앤디컴퍼니",
+ "code": "01617436",
+ "market": "비상장",
+ "sector": "자동차",
+ "brand": "헤이딜러",
+ "basis": "연결·별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-14",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 389.7,
+   "op": 0.4,
+   "ni": 2.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2022,
+   "rev": 665.9,
+   "op": -156.0,
+   "ni": -155.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2023,
+   "rev": 898.5,
+   "op": 50.4,
+   "ni": 55.7,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2024,
+   "rev": 1223.5,
+   "op": 31.6,
+   "ni": -311.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2025,
+   "rev": 2997.0,
+   "op": 145.0,
+   "ni": -4.8,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2021": "전기:20230414000974",
+  "2022": "20230414000974",
+  "2023": "20240412001486",
+  "2024": "20250414000614",
+  "2025": "20260402001950"
+ }
+}

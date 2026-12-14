@@ -1,0 +1,73 @@
+{
+ "name": "정육각",
+ "legal_name": "정육각",
+ "code": "01627211",
+ "market": "비상장",
+ "sector": "배달·커머스",
+ "brand": "정육각, 초록마을",
+ "basis": "별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-14",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 401.2,
+   "op": -251.5,
+   "ni": -264.5,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2022,
+   "rev": 414.5,
+   "op": -282.5,
+   "ni": -765.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2023,
+   "rev": 282.5,
+   "op": -67.4,
+   "ni": -314.9,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2024,
+   "rev": 282.1,
+   "op": -56.8,
+   "ni": 237.2,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2021": "전기:20230825000619",
+  "2022": "20230825000619",
+  "2023": "20240426000938",
+  "2024": "20251001000349"
+ }
+}
