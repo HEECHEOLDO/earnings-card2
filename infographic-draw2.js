@@ -640,7 +640,13 @@
     above(x1 + nw / 2, g.yR, '총 매출', m(rev), BL);
     if (LB) {                                                               // 나안: 빗금 옆에 영업손실 → 그 밑에 순손실
       var lnB = [['영업손실', 800, Math.round(22 * FS), DK, -36 * FS], [m(Math.abs(op)), 900, Math.round(30 * FS), DK, 0]];
-      if (ni != null) lnB.push([(ni >= 0 ? '순이익 ' : '순손실 ') + m(Math.abs(ni)), 800, Math.round(20 * FS), ni >= 0 ? GN : DK, 36 * FS]);
+      var txB = o.tax || 0, exB = ni != null ? ni + txB - op : 0;            // 영업외 손익 = 순이익 + 법인세 − 영업이익 (공시 숫자끼리 더하고 뺀 값)
+      if (ni != null && ni >= 0 && exB > 0) {                                  // 영업손실인데 순이익: 무엇으로 메웠는지 한 줄씩
+        lnB.push(['영업외이익 +' + m(exB), 800, Math.round(20 * FS), GN, 36 * FS]);
+        var dyB = 64;
+        if (Math.abs(txB) >= rev * 0.002) { lnB.push([(txB > 0 ? '법인세 −' : '법인세 환급 +') + m(Math.abs(txB)), 700, Math.round(18 * FS), txB > 0 ? RD : GN, dyB * FS]); dyB += 28; }
+        lnB.push(['= 순이익 ' + m(ni), 900, Math.round(22 * FS), GN, (dyB + 4) * FS]);
+      } else if (ni != null) lnB.push([(ni >= 0 ? '순이익 ' : '순손실 ') + m(Math.abs(ni)), 800, Math.round(20 * FS), ni >= 0 ? GN : DK, 36 * FS]);
       var cB = [], yH = g.yE + g.hG, hL1 = Math.max(8, g.hL), sideL = function (k) { return [x3 - 12, yH + hL1 * k + 18 * FS, 'right']; }, sideR = function (k) { return [x3 + nw + 12, yH + hL1 * k + 18 * FS, 'left']; };
       var ks = [0.5, 0.35, 0.65, 0.2, 0.8, 0, 1];
       if (!hasItems) ks.forEach(function (k) { cB.push(sideR(k)); });   // 오른쪽(세부 항목 자리)이 비었으면 빗금 오른쪽 먼저 — 왼쪽 매출원가 이름표와 헷갈리지 않게
