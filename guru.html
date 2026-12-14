@@ -895,10 +895,10 @@
     // 상위 N개를 고르되, 최소 비중에 못 미치는 조각은 기타로 묶는다.
     // 1%짜리 조각은 도넛에선 실선 한 줄인데 라벨만 커서 카드가 지저분해진다.
     var head = [], rest = 0;
-    var i = 0;
+    var i = 0, MIN_NAMED = 5;
     rows.forEach(function (r) {
       if (r.name === '기타') { rest += r.pct; return; }   // 직접 적은 '기타' 줄은 항상 기타 조각으로
-      if (i < topN && r.pct >= minPct) head.push(r);
+      if (i < topN && (r.pct >= minPct || i < MIN_NAMED)) head.push(r);   // 고루 나눠 든 큰 펀드도 회사 5곳은 보이게 (시타델·블랙록 — 2.5% 넘는 종목이 한두 개뿐)
       else rest += r.pct;
       i++;
     });
