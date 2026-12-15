@@ -131,6 +131,35 @@ def hunt(page, url, d):
             pass
         if m >= 4:
             break
+    # 사이트 아이콘(apple-touch-icon·큰 파비콘)과 대표 그림(og:image) — 로고 요소를 못 찾는 사이트용 (2026-12)
+    try:
+        page.wait_for_load_state("networkidle", timeout=15000)
+    except Exception:                                 # noqa: BLE001
+        pass
+    try:
+        icons = page.evaluate("""() => {
+          const out = [];
+          for (const l of document.querySelectorAll('link[rel*="icon"]')) out.push([l.getAttribute('href'), +((l.getAttribute('sizes') || '0x0').split('x')[0]) || (l.rel.includes('apple') ? 180 : 0)]);
+          const og = document.querySelector('meta[property="og:image"]'); if (og) out.push([og.getAttribute('content'), 1]);
+          return out.filter(x => x[0]); }""")
+        icons.sort(key=lambda x: -x[1])
+        k = 0
+        for href, sz in icons:
+            u = urllib.parse.urljoin(page.url, href)
+            try:
+                r = page.context.request.get(u, timeout=20000)
+                if r.ok and len(r.body()) > 400:
+                    ext = (os.path.splitext(urllib.parse.urlparse(u).path)[1] or ".png").lower()[:5]
+                    fn = "i%d%s" % (k, ext)
+                    open(os.path.join(d, fn), "wb").write(r.body())
+                    found.append({"file": fn, "from": u, "tag": "icon" if sz != 1 else "og"})
+                    k += 1
+            except Exception:                         # noqa: BLE001
+                pass
+            if k >= 3:
+                break
+    except Exception:                                 # noqa: BLE001
+        pass
     # 머리 부분 통째로 (후보가 없을 때 보고 자르려고)
     try:
         page.screenshot(path=os.path.join(d, "head.png"), clip={"x": 0, "y": 0, "width": 1280, "height": 220})
@@ -188,7 +217,7 @@ def main():
                 urls = urls[1:]
             page = ctx.new_page()
             for u in urls[:3]:
-                if len([g for g in got if g["tag"] not in ("head",)]) >= 1:
+                if len([g for g in got if g["tag"] not in ("head", "orig", "icon", "og")]) >= 1:
                     break                             # 첫 주소에서 후보를 찾았으면 다음 주소는 안 본다
                 u = u if u.startswith("http") else "https://" + u
                 sub = os.path.join(d, "u%d" % len(got)) if got else d
