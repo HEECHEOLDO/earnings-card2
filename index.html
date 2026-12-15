@@ -1457,6 +1457,14 @@
         // 막대 끝 바로 옆(한 칸 안)이 보조 선에만 걸리면 — 멀리 올라가지 말고 거기에 종이색 바탕을 깔고 둔다 (씨싸이트 '26 매출·브랜디 '25 매출이 선 위로 떠 있던 것)
         var closeC = cands.filter(function (cd) { return Math.abs(cd[1] - base) <= Math.abs(step) + 0.5; });
         var lineOk0 = function (b2) { var s0 = lsegs, p0 = lpts; lsegs = []; lpts = []; var ok = freeB(b2, q); lsegs = s0; lpts = p0; return ok; };
+        // 막대 바로 위 자리가 꺾은선 점·선에만 걸리면 — 한 칸 위로 띄우지 말고 바깥쪽으로 조금씩 비켜 본다 (인텔 '26.3Q 매출 21.9가 점 위로 떠 있던 것)
+        var dirX = out || -1;
+        var dotOk = function (b3) { var p0 = lpts; lpts = []; var ok = freeB(b3, q) && !p0.some(function (d) { return d[0] > b3[0] - 4 && d[0] < b3[0] + b3[2] + 4 && d[1] > b3[1] - 4 && d[1] < b3[1] + b3[3] + 4; }); lpts = p0; return ok; };   // 점은 바짝 비켜도 된다
+        for (var sh = 0; sh <= w / 2 + 8; sh += 2) {
+          var bs = [cx - w / 2 + dirX * sh, base, w, vh];
+          if (dotOk(bs)) { placedB.push(bs); labelOps.push([txt, bs, colors[bdef.color], false]); return; }
+        }
+        if (lineOk0([cx - w / 2, base, w, vh])) { var bl = [cx - w / 2, base, w, vh]; placedB.push(bl); labelOps.push([txt, bl, colors[bdef.color], true]); return; }   // 그래도 걸리면 막대 바로 위에 바탕을 깔고
         for (var c0 = 0; c0 < closeC.length; c0++) {
           var b0 = [closeC[c0][0], closeC[c0][1], w, vh];
           if (freeB(b0, q)) { placedB.push(b0); labelOps.push([txt, b0, colors[bdef.color], false]); return; }
