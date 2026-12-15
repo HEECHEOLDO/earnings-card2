@@ -132,14 +132,30 @@ def logo_path(slug, m):
     f = "logo/global/%s.png" % slug
     if not os.path.exists(f) and m.get("logo"):
         b = None
-        for u in (m["logo"].replace("/64/", "/256/"), m["logo"]):      # 큰 로고가 있으면 그것부터
+        got = []
+        for u in (m["logo"].replace("/64/", "/256/"), m["logo"]):      # 큰 로고와 작은 아이콘을 둘 다 받아
             try:
                 x = urllib.request.urlopen(urllib.request.Request(BASE + u, headers=UA), timeout=30).read()
                 if x[:4] == b"\x89PNG" or x[:4] == b"RIFF":
-                    b = x
-                    break
+                    got.append(x)
             except Exception:                      # noqa: BLE001
                 pass
+        def squareness(x):
+            # 흰·투명 여백을 뺀 그림의 가로세로 비 — 1에 가까울수록 원에 잘 들어간다 (아람코·공상은행은 큰 쪽이 긴 글자 로고)
+            try:
+                import io
+                from PIL import Image, ImageChops
+                im = Image.open(io.BytesIO(x)).convert("RGBA")
+                bg = Image.new("RGBA", im.size, (255, 255, 255, 0))
+                al = im.split()[3].point(lambda v: 255 if v > 30 else 0)
+                wh = ImageChops.invert(im.convert("L").point(lambda v: 255 if v > 235 else 0))
+                bb = ImageChops.multiply(al, wh).getbbox() or (0, 0, im.width, im.height)
+                w_, h_ = bb[2] - bb[0], bb[3] - bb[1]
+                return max(w_, h_) / max(1, min(w_, h_)) + (0 if im.width >= 128 else 0.35)   # 비슷하면 큰 그림
+            except Exception:                      # noqa: BLE001
+                return 99
+        if got:
+            b = min(got, key=squareness)
         if b:
             try:
                 import io
