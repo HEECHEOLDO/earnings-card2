@@ -438,6 +438,8 @@ def flow(code):
             d["segs"] = _segments(_seg_note(tables, d["rev"]), d["rev"])
         if not d["segs"]:
             d["segs"] = _segments(_seg_sections(tables, d["rev"]), d["rev"])
+        if d["segs"] and any(SEG_BADNAME.search(n) or re.search(r"투자주식|지분|종속기업|관계기업", n) for n, _ in d["segs"]):
+            d["segs"] = []                            # 합만 우연히 매출과 맞은 재무상태표·투자 표 (두나무: 종속기업투자주식 + 관계기업투자주식)
         ref = d["sga"] if d["sga"] else opex
         det = _first_block(grab, tables, re.compile(r"^(판매비와관리비|판매비와일반관리비|판매관리비|영업비용)$"), re.compile(r"^(영업이익|영업손실|영업손익|영업이익\(손실\)|영업손실\(이익\))"), u, ref) or \
             (_breakdown(tables, ref, re.compile(r"^(판매비와관리비|판매비와일반관리비|영업비용)(합계)?$"), SGA_KEEP, SGA_DROP, min_rows=4) if ref and ref > 0 else [])
