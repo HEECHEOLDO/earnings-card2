@@ -1,0 +1,179 @@
+"""전 세계 자산 시총 순위 (순위 탭 '전 세계 자산') — data/rank_global.json
+
+  현재: companiesmarketcap '자산 순위' 상위 100 (주식·금·은·코인·ETF) — 매일
+  연말: 회사마다 companiesmarketcap '연말 시가총액' 표 (2005~지난해) — 처음 한 번 + 해마다 1월에 다시
+        금·은: 그해 마지막 종가(CNBC 연봉) × 추정 총량 — 지금 총량(사이트 시총 ÷ 오늘 가격)에서 해마다 늘어난 몫을 뺀다
+        비트코인: 그해 마지막 종가 × 그해 말 발행량(반감기 일정으로 계산)
+  python3 collect_global_rank.py          → 현재만 (연말 자료가 없거나 1월이면 연말도)
+  python3 collect_global_rank.py --hist   → 연말도 다시
+"""
+import datetime as D, html, json, os, re, sys, time, urllib.parse, urllib.request
+
+OUT = "data/rank_global.json"
+BASE = "https://companiesmarketcap.com"
+UA = {"User-Agent": "Mozilla/5.0 (earnings-card2 data bot; +https://heecheoldo.github.io/earnings-card2/)"}
+YEARS = [2005, 2010, 2015, 2020, 2025]
+GOLD_GROW, SILVER_GROW = 0.016, 0.015          # 해마다 늘어나는 지상 총량 비율 (추정 — 금 생산 연 3천여 톤 ÷ 21만 톤)
+NOW = D.datetime.utcnow()
+
+
+def get(u, tries=3):
+    for i in range(tries):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read().decode("utf-8", "replace")
+        except Exception as e:                    # noqa: BLE001
+            if "404" in str(e):
+                return ""
+            time.sleep(3 + i * 4)
+    return ""
+
+
+def usd(s):
+    m = re.search(r"\$\s*([\d.,]+)\s*([TBMK]?)", s or "")
+    if not m:
+        return None
+    v = float(m.group(1).replace(",", ""))
+    return v * {"T": 1e12, "B": 1e9, "M": 1e6, "K": 1e3, "": 1}[m.group(2)]
+
+
+def txt(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+def rows_of(page):
+    """순위 표 → [{slug, name, code, cap, country, logo}]"""
+    out = []
+    for r in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
+        m = re.search(r'href="/([^/"]+)/marketcap/"', r)
+        if not m:
+            continue
+        name = txt((re.search(r'class="company-name"[^>]*>(.*?)</div>', r, re.S) or [None, ""])[1]) if re.search(r'class="company-name"', r) else ""
+        code = txt((re.search(r'class="company-code"[^>]*>(.*?)</div>', r, re.S) or [None, ""])[1]) if re.search(r'class="company-code"', r) else ""
+        tds = re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)
+        cap = next((usd(txt(t)) for t in tds if re.search(r"\$\s*[\d.,]+\s*[TB]\b", txt(t))), None)
+        ctry = txt((re.search(r'class="responsive-hidden">(.*?)</span>', r, re.S) or [None, ""])[1]) if "responsive-hidden" in r else ""
+        logo = (re.search(r'src="(/img/company-logos/[^"]+)"', r) or [None, ""])[1]
+        if name and cap:
+            out.append({"slug": m.group(1), "name": name, "code": re.sub(r"^\d+\s*", "", code), "cap": cap, "country": ctry, "logo": logo})
+    return out
+
+
+def kind(r):
+    c, n = r["code"].upper(), r["name"]
+    if c.startswith("GOLD"):
+        return "gold"
+    if c.startswith("SILVER"):
+        return "silver"
+    if c in ("BTC", "ETH", "USDT", "XRP", "BNB", "SOL", "USDC", "DOGE", "TRX", "ADA") or "crypto" in r["slug"]:
+        return "coin"
+    if re.search(r"\bETF\b|\bTrust\b|iShares|SPDR|Vanguard .*(ETF|Index)", n):
+        return "etf"
+    return "stock"
+
+
+def history(slug):
+    """회사 연말 시가총액 표 → {연도: 달러}"""
+    t = get("%s/%s/marketcap/" % (BASE, slug))
+    out = {}
+    for r in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S):
+        tds = [txt(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)]
+        if len(tds) >= 2 and re.fullmatch(r"(19|20)\d\d", tds[0]):
+            v = usd(tds[1])
+            if v:
+                out[tds[0]] = v
+    return out
+
+
+def cnbc_year_close(sym):
+    t = get("https://ts-api.cnbc.com/harmony/app/bars/%s/1Y/19950101000000/%s000000/adjusted/EST5EDT.json"
+            % (urllib.parse.quote(sym), NOW.strftime("%Y%m%d")))
+    try:
+        bars = json.loads(t)["barData"]["priceBars"]
+    except Exception:                              # noqa: BLE001
+        return {}
+    return {b["tradeTime"][:4]: float(b["close"]) for b in bars}
+
+
+def btc_supply(year):
+    """그해 12월 31일 발행량 — 블록 보상 일정 (2012-11·2016-07·2020-05·2024-04 반감) · 하루 144블록으로 셈"""
+    days = (D.date(year, 12, 31) - D.date(2009, 1, 3)).days
+    h, s, reward, left = 0, 0.0, 50.0, days * 144
+    while left > 0:
+        step = min(left, 210000 - h % 210000)
+        s += step * reward; left -= step; h += step
+        if h % 210000 == 0:
+            reward /= 2
+    return s
+
+
+def main():
+    old = {}
+    if os.path.exists(OUT):
+        old = json.load(open(OUT, encoding="utf-8"))
+    page = get(BASE + "/assets-by-market-cap/")
+    now = rows_of(page)
+    if len(now) < 50:
+        print("자산 순위를 못 읽음 (%d줄) — 그대로 둠" % len(now)); sys.exit(0)
+    for r in now:
+        r["kind"] = kind(r)
+    if "--peek" in sys.argv:
+        for r in now[:25] + now[-3:]:
+            print(r)
+        print("ETF·코인·금속", [(r["name"], r["slug"], r["kind"]) for r in now if r["kind"] != "stock"])
+        print("GE", history("general-electric"))
+        return
+    gold = next((r for r in now if r["kind"] == "gold"), None)
+    silver = next((r for r in now if r["kind"] == "silver"), None)
+
+    hist = old.get("hist") or {}
+    meta = old.get("meta") or {}
+    want_hist = "--hist" in sys.argv or not hist or (NOW.month == 1 and old.get("hist_year") != NOW.year)
+    if want_hist:
+        cands = {r["slug"]: r for r in now}
+        for p in range(1, 6):                       # 회사 순위 1~500위 — 예전 큰 회사(GE·씨티·인텔·페트로차이나…)도 지금 목록 안에 있다
+            for r in rows_of(get(BASE + ("/page/%d/" % p if p > 1 else "/"))):
+                r["kind"] = "stock"
+                cands.setdefault(r["slug"], r)
+            time.sleep(1)
+        print("연말 표 읽을 곳", len(cands))
+        hist = {}
+        for i, (slug, r) in enumerate(cands.items()):
+            if r["kind"] in ("gold", "silver", "coin"):
+                continue
+            h = history(slug)
+            if h:
+                hist[slug] = {y: h[y] for y in map(str, YEARS) if y in h}
+            meta[slug] = {k: r[k] for k in ("name", "code", "country", "logo", "kind")}
+            time.sleep(0.8)
+            if i % 50 == 0:
+                print("  ", i, slug, hist.get(slug), flush=True)
+        # 금·은·비트코인 연말 (추정)
+        gp, sp, bp = cnbc_year_close("@GC.1"), cnbc_year_close("@SI.1"), cnbc_year_close("BTC.CM=")
+        if gold and gp.get(str(NOW.year)):
+            stock_now = gold["cap"] / gp[str(NOW.year)]
+            hist["gold"] = {str(y): round(gp[str(y)] * stock_now * (1 - GOLD_GROW) ** (NOW.year - y)) for y in YEARS if str(y) in gp}
+        if silver and sp.get(str(NOW.year)):
+            stock_now = silver["cap"] / sp[str(NOW.year)]
+            hist["silver"] = {str(y): round(sp[str(y)] * stock_now * (1 - SILVER_GROW) ** (NOW.year - y)) for y in YEARS if str(y) in sp}
+        hist["bitcoin"] = {str(y): round(bp[str(y)] * btc_supply(y)) for y in YEARS if str(y) in bp and y >= 2010}
+        print("금", hist.get("gold"), "은", hist.get("silver"), "비트코인", hist.get("bitcoin"))
+    for r in now:
+        meta[r["slug"]] = {k: r[k] for k in ("name", "code", "country", "logo", "kind")}
+    cols = {}
+    for y in YEARS:
+        ys = str(y)
+        lst = sorted(([s, h[ys]] for s, h in hist.items() if ys in h), key=lambda x: -x[1])[:30]
+        if lst:
+            cols[ys] = [[s, round(v / 1e8)] for s, v in lst]           # 억달러
+    cols["now"] = [[r["slug"], round(r["cap"] / 1e8)] for r in now[:30]]
+    out = {"updated": NOW.strftime("%Y-%m-%d"), "asof": (NOW - D.timedelta(hours=6)).strftime("%Y-%m-%d"), "unit": "억달러",
+           "source": "companiesmarketcap (자산 순위 · 연말 시가총액) · 금·은·비트코인 연말은 CNBC 연말 종가 × 추정 총량",
+           "cols": cols, "meta": {s: meta[s] for c in cols.values() for s, _ in c if s in meta} | {s: meta.get(s, {}) for s in ("gold", "silver", "bitcoin")},
+           "hist": hist, "hist_year": NOW.year if want_hist else old.get("hist_year")}
+    json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    for k, c in cols.items():
+        print(k, [m for m, _ in c[:12]])
+
+
+if __name__ == "__main__":
+    main()
