@@ -1,11 +1,12 @@
-# 수집 지킴이 — 예약 실행이 빠져 시가총액 자료가 멈추면 그 워크플로를 다시 돌린다 (2026-12-15)
+# 수집 지킴이 — 3시간마다: 예약 실행이 빠졌거나, 실패했거나, 돌았는데 자료 날짜가 그대로인 수집을 다시 돌린다 (2026-12-15)
+# 다음 차례에 다시 보고 아직이면 또 돌린다 (하루 3번까지). 그래도 안 되면 data/watchdog.json → 사이트 '데이터 상태'에 문제로 뜬다.
 name: 수집 지킴이
 on:
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   actions: write
 concurrency:
   group: watchdog
@@ -13,14 +14,22 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: 멈춘 수집 다시 돌리기
+      - name: 점검하고 다시 돌리기
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          for w in $(python3 tools/watchdog.py); do
-            if gh run list -w "$w" -L 3 --json status -q '.[].status' | grep -qE 'queued|in_progress|waiting|pending'; then echo "$w 이미 도는 중"; continue; fi
+          pip install -q croniter
+          for w in $(python3 tools/watchdog.py --json); do
             gh workflow run "$w" --ref main && echo "$w 다시 돌림"
           done
+      - name: 점검 결과 저장
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/watchdog.json
+          if git diff --staged --quiet; then exit 0; fi
+          git commit -qm "수집 지킴이 $(TZ=Asia/Seoul date +'%m-%d %H:%M')"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin main && git push -q && exit 0; sleep 7; done

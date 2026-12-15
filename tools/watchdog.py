@@ -1,12 +1,25 @@
-"""수집 지킴이 — 깃허브 예약 실행이 빠져 자료가 멈췄으면, 다시 돌려야 할 워크플로 파일 이름을 한 줄씩 출력한다.
+"""수집 지킴이 — 예약 실행이 빠졌거나, 실패했거나, 돌았는데 자료가 안 바뀐 수집을 찾아 다시 돌린다.
 (2026-12-15: 미국 시가총액 예약이 12-12 뒤로 한 번도 안 돌아 카드가 12월 11일에 멈춰 있었다)
-워크플로에서: for w in $(python3 tools/watchdog.py); do gh workflow run "$w"; done
+
+  python3 tools/watchdog.py          → 다시 돌릴 워크플로 파일 이름을 한 줄씩 (사유는 stderr)
+  python3 tools/watchdog.py --json   → data/watchdog.json 에 쓸 점검 결과
+
+한 워크플로를 하루(한국 날짜)에 지킴이가 3번 넘게 다시 돌리지는 않는다 — 휴장일처럼 새 자료가 원래 없는 날 끝없이 돌지 않게.
 """
-import json
+import glob, json, os, re, subprocess, sys
 from datetime import datetime, timedelta, timezone
 
+try:
+    from croniter import croniter
+except ImportError:                         # 로컬 시험용
+    croniter = None
+
 KST = timezone(timedelta(hours=9))
-NOW = datetime.now(KST)
+NOW = datetime.now(timezone.utc)
+TODAY_KST = NOW.astimezone(KST).date()
+GRACE = timedelta(minutes=100)              # 예약 시각에서 이만큼 지나도 실행이 없으면 '빠짐'
+SKIP = {"watchdog.yml"}
+MAX_PER_DAY = 3
 
 
 def jl(p):
@@ -16,10 +29,20 @@ def jl(p):
         return {}
 
 
-def last_weekday(d):
-    while d.weekday() >= 5:
-        d -= timedelta(days=1)
-    return d
+def gh(args):
+    r = subprocess.run(["gh"] + args, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ""
+
+
+def runs(wf, n=12):
+    out = gh(["run", "list", "-w", wf, "-L", str(n), "--json", "status,conclusion,event,createdAt,databaseId"])
+    try:
+        rs = json.loads(out or "[]")
+    except ValueError:
+        return []
+    for r in rs:
+        r["t"] = datetime.strptime(r["createdAt"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    return rs
 
 
 def day(s):
@@ -29,19 +52,79 @@ def day(s):
         return None
 
 
-out = []
-# 미국 시가총액 — 미국 장은 한국 시각 아침 6시쯤 끝난다. 08시가 지나면 '어제(한국 날짜)'까지의 마지막 평일 종가가 있어야 한다.
-us_due = last_weekday((NOW - timedelta(hours=8)).date() - timedelta(days=1))
-us = day(jl("data/mcap_us.json").get("asof"))
-if us is None or us < us_due:
-    out.append(("collect_us_mcap.yml", "미국 시총 %s < %s" % (us, us_due)))
-# 국내 시가총액 — 장 마감 뒤(18시) 오늘 평일 종가
-kr_due = last_weekday((NOW - timedelta(hours=18)).date())
-kr = day(jl("data/mcap.json").get("asof"))
-if kr is None or kr < kr_due:
-    out.append(("collect_mcap.yml", "국내 시총 %s < %s" % (kr, kr_due)))
+def last_weekday(d):
+    while d.weekday() >= 5:
+        d -= timedelta(days=1)
+    return d
 
-import sys
-for w, why in out:
-    print(w)
-    print("  다시 돌림:", why, file=sys.stderr)
+
+# 돌았는데도 자료 날짜가 그대로면 다시 — 자료 날짜로 확인할 수 있는 것
+def data_stale():
+    now_kst = NOW.astimezone(KST)
+    out = {}
+    us_due = last_weekday((now_kst - timedelta(hours=8)).date() - timedelta(days=1))
+    us = day(jl("data/mcap_us.json").get("asof"))
+    if us is None or us < us_due:
+        out["collect_us_mcap.yml"] = "미국 시가총액 %s 기준 (있어야 할 날 %s)" % (us, us_due)
+    kr_due = last_weekday((now_kst - timedelta(hours=18)).date())
+    kr = day(jl("data/mcap.json").get("asof"))
+    if kr is None or kr < kr_due:
+        out["collect_mcap.yml"] = "국내 시가총액 %s 기준 (있어야 할 날 %s)" % (kr, kr_due)
+    return out
+
+
+def main():
+    want, report = {}, []
+    stale = data_stale()
+    for f in sorted(glob.glob(".github/workflows/*.yml")):
+        wf = os.path.basename(f)
+        if wf in SKIP:
+            continue
+        txt = open(f, encoding="utf-8").read()
+        crons = re.findall(r"cron:\s*['\"]([^'\"]+)['\"]", txt)
+        if not crons:
+            continue
+        rs = runs(wf)
+        busy = any(r["status"] in ("queued", "in_progress", "waiting", "pending", "requested") for r in rs)
+        mine_today = sum(1 for r in rs if r["event"] == "workflow_dispatch" and r["t"].astimezone(KST).date() == TODAY_KST)
+        why = None
+        # 1) 예약 시각이 지났는데 그 뒤로 실행이 하나도 없다
+        if croniter:
+            prev = max(croniter(c, NOW - GRACE).get_prev(datetime) for c in crons).replace(tzinfo=timezone.utc)
+            if not any(r["t"] >= prev - timedelta(minutes=5) for r in rs):
+                why = "예약 실행 빠짐 (%s UTC 예정)" % prev.strftime("%m-%d %H:%M")
+        # 2) 마지막 실행이 실패했다
+        done = [r for r in rs if r["status"] == "completed"]
+        if not why and done and done[0]["conclusion"] in ("failure", "timed_out", "startup_failure"):
+            why = "마지막 실행 실패 (%s)" % done[0]["createdAt"]
+        # 3) 돌았는데 자료가 안 바뀌었다
+        if not why and wf in stale:
+            why = stale[wf]
+        st = "ok"
+        if why:
+            if busy:
+                st = "running"
+            elif mine_today >= MAX_PER_DAY:
+                st = "gave_up"
+            else:
+                st = "rerun"
+                want[wf] = why
+        report.append({"workflow": wf, "status": st, "why": why or "", "reruns_today": mine_today,
+                       "last": done[0]["createdAt"] if done else None,
+                       "last_ok": next((r["createdAt"] for r in done if r["conclusion"] == "success"), None)})
+    return want, report
+
+
+if __name__ == "__main__":
+    want, report = main()
+    if "--json" in sys.argv:
+        bad = [r for r in report if r["status"] == "gave_up"]
+        json.dump({"checked": NOW.astimezone(KST).strftime("%Y-%m-%d %H:%M"), "rerun": [r for r in report if r["status"] == "rerun"],
+                   "gave_up": bad, "running": [r for r in report if r["status"] == "running"], "total": len(report)},
+                  open("data/watchdog.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    for w, why in want.items():
+        print(w)
+        print("  다시 돌림: %s — %s" % (w, why), file=sys.stderr)
+    for r in report:
+        if r["status"] == "gave_up":
+            print("::warning::%s 오늘 %d번 다시 돌렸는데도 안 됨 — %s" % (r["workflow"], r["reruns_today"], r["why"]), file=sys.stderr)

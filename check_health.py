@@ -112,6 +112,10 @@ def extra_note(key):
 
 def freshness():
     out = []
+    w = jload("data/watchdog.json", {}) or {}
+    for g in w.get("gave_up", []):         # 수집 지킴이가 하루 3번 다시 돌렸는데도 안 된 것
+        out.append({"key": "wd_" + g["workflow"], "name": "자동 수집 " + g["workflow"], "page": "", "last": (g.get("last_ok") or "")[:10] or None,
+                    "days": None, "status": "bad", "msg": "다시 돌려도 안 됨 — " + g.get("why", ""), "note": ""})
     for key, name, page, paths, warn, bad in SOURCES:
         d, src = last_date(paths)
         if d is None:
