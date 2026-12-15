@@ -46,7 +46,7 @@ def rows_of(page):
     out = []
     for r in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
         m = re.search(r'href="/(?:[^/"]+/)*?([^/"]+)/(?:marketcap|overview)/"', r) or re.search(r'class="name-td".*?href="/(?:[^"]*/)?([^/"]+)/?"', r, re.S)
-        if not m:
+        if not m and 'class="company-name"' not in r:
             continue
         name = txt((re.search(r'class="company-name"[^>]*>(.*?)</div>', r, re.S) or [None, ""])[1]) if re.search(r'class="company-name"', r) else ""
         code = txt((re.search(r'class="company-code"[^>]*>(.*?)</div>', r, re.S) or [None, ""])[1]) if re.search(r'class="company-code"', r) else ""
@@ -55,7 +55,8 @@ def rows_of(page):
         ctry = txt((re.search(r'class="responsive-hidden">(.*?)</span>', r, re.S) or [None, ""])[1]) if "responsive-hidden" in r else ""
         logo = (re.search(r'src="(/img/company-logos/[^"]+)"', r) or [None, ""])[1]
         if name and cap:
-            out.append({"slug": m.group(1), "name": name, "code": re.sub(r"^\d+\s*", "", code), "cap": cap, "country": ctry, "logo": logo})
+            slug = m.group(1) if m else re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")   # 코인 줄은 링크가 없다 (Bitcoin → bitcoin)
+            out.append({"slug": slug, "name": name, "code": re.sub(r"^\d+\s*", "", code), "cap": cap, "country": ctry, "logo": logo})
     return out
 
 
