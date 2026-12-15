@@ -327,6 +327,20 @@ def _seg_cols(tables, rev):
     return []
 
 
+def seg_bad(segs):
+    """합만 우연히 매출과 맞은 재무상태표·투자·회사별 표 (두나무 종속기업투자주식 · 신세계푸드 종속회사별)"""
+    return bool(segs) and any(SEG_BADNAME.search(n) or re.search(r"투자주식|지분|종속기업|관계기업|Inc\.?$|Ltd|Corp|주식회사|㈜|코리아$", n, re.I) for n, _ in segs)
+
+
+def note_segs(tables, rev):
+    """주석 매출 표 세 가지 읽기 (맨 아래 합계 · 묶음 · 열) — 합이 rev(원)와 맞는 것만"""
+    for f in (_seg_note, _seg_sections, _seg_cols):
+        sg = _segments(f(tables, rev), rev)
+        if sg and not seg_bad(sg):
+            return sg
+    return []
+
+
 def _block(rows, start_rx, end_rx, u, total):
     """손익계산서 안에서 start 줄 다음부터 end 줄 전까지의 세부 줄들 (예전 회계기준 보고서는 세부를 표 안에 적는다)
     → 합이 total(원)과 3% 안으로 맞으면 [[이름, 원], ...]"""
@@ -475,7 +489,7 @@ def flow(code):
             d["segs"] = _segments(_seg_sections(tables, d["rev"]), d["rev"])
         if not d["segs"]:
             d["segs"] = _segments(_seg_cols(tables, d["rev"]), d["rev"])
-        if d["segs"] and any(SEG_BADNAME.search(n) or re.search(r"투자주식|지분|종속기업|관계기업|Inc\.?$|Ltd|Corp|주식회사|㈜|코리아$", n, re.I) for n, _ in d["segs"]):
+        if seg_bad(d["segs"]):
             d["segs"] = []                            # 합만 우연히 매출과 맞은 재무상태표·투자 표 (두나무: 종속기업투자주식 + 관계기업투자주식)
         ref = d["sga"] if d["sga"] else opex
         det = _first_block(grab, tables, re.compile(r"^(판매비와관리비|판매비와일반관리비|판매관리비|영업비용)$"), re.compile(r"^(영업이익|영업손실|영업손익|영업이익\(손실\)|영업손실\(이익\))"), u, ref) or \
