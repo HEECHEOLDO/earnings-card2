@@ -1,0 +1,132 @@
+{
+ "900290": {
+  "kind": "kr",
+  "name": "GRT",
+  "urls": [
+   "https://www.grt-tongli.co.kr"
+  ],
+  "cands": [
+   {
+    "file": "c0.png",
+    "from": "https://www.grt-tongli.co.kr",
+    "tag": "IMG",
+    "src": "https://static.gabia.com/www/common/img/logo.png",
+    "s": "  gabia https://static.gabia.com/www/common/img/logo.png  "
+   },
+   {
+    "file": "o0.png",
+    "from": "https://static.gabia.com/www/common/img/logo.png",
+    "tag": "orig"
+   },
+   {
+    "file": "head.png",
+    "from": "http://errdoc.gabia.io/403.html",
+    "tag": "head"
+   }
+  ]
+ },
+ "066410": {
+  "kind": "kr",
+  "name": "버킷스튜디오",
+  "urls": [
+   "http://www.towin-global.com"
+  ],
+  "cands": []
+ },
+ "109070": {
+  "kind": "kr",
+  "name": "주성코퍼레이션",
+  "urls": [
+   "http://www.joosungcorp.com"
+  ],
+  "cands": []
+ },
+ "01551565": {
+  "kind": "ul",
+  "name": "발란",
+  "urls": [],
+  "cands": [
+   {
+    "file": "o0.png",
+    "from": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cf/d7/05/cfd70595-fded-c2a8-4782-5bb1d2a1d857/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg",
+    "tag": "orig",
+    "s": "머스트잇(MUST IT) - 믿을 수 있는 럭셔리 쇼핑"
+   }
+  ]
+ },
+ "00669353": {
+  "kind": "ul",
+  "name": "일룸",
+  "urls": [
+   "itunes?iloom",
+   "http://www.iloom.com"
+  ],
+  "cands": []
+ },
+ "00408859": {
+  "kind": "ul",
+  "name": "놀부",
+  "urls": [
+   "itunes?놀부",
+   "http://www.nolboo.co.kr"
+  ],
+  "cands": []
+ },
+ "00562704": {
+  "kind": "ul",
+  "name": "원앤원",
+  "urls": [
+   "itunes?원할머니보쌈",
+   "http://www.wonandone.co.kr"
+  ],
+  "cands": []
+ },
+ "01407893": {
+  "kind": "ul",
+  "name": "이랜드이츠",
+  "urls": [],
+  "cands": [
+   {
+    "file": "o0.png",
+    "from": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/cf/a7/ae/cfa7aef7-b91b-025d-4069-185ba1ea44ec/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
+    "tag": "orig",
+    "s": "애슐리 멤버스"
+   }
+  ]
+ },
+ "00414780": {
+  "kind": "ul",
+  "name": "스와치그룹코리아",
+  "urls": [
+   "https://www.swatchgroup.com/en/swatch-group",
+   "http://없음."
+  ],
+  "cands": [
+   {
+    "file": "c0.png",
+    "from": "https://www.swatchgroup.com/en/swatch-group",
+    "tag": "DIV",
+    "src": "",
+    "s": "branding     "
+   },
+   {
+    "file": "c1.png",
+    "from": "https://www.swatchgroup.com/en/swatch-group",
+    "tag": "DIV",
+    "src": "",
+    "s": " CybotCookiebotDialogHeaderLogosWrapper    "
+   },
+   {
+    "file": "head.png",
+    "from": "https://www.swatchgroup.com/en/swatch-group",
+    "tag": "head"
+   }
+  ]
+ },
+ "00319166": {
+  "kind": "ul",
+  "name": "대방건설",
+  "urls": [],
+  "cands": []
+ }
+}

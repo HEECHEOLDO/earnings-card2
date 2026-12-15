@@ -1,0 +1,26 @@
+{
+ "kind": "kr",
+ "name": "GRT",
+ "urls": [
+  "https://www.grt-tongli.co.kr"
+ ],
+ "cands": [
+  {
+   "file": "c0.png",
+   "from": "https://www.grt-tongli.co.kr",
+   "tag": "IMG",
+   "src": "https://static.gabia.com/www/common/img/logo.png",
+   "s": "  gabia https://static.gabia.com/www/common/img/logo.png  "
+  },
+  {
+   "file": "o0.png",
+   "from": "https://static.gabia.com/www/common/img/logo.png",
+   "tag": "orig"
+  },
+  {
+   "file": "head.png",
+   "from": "http://errdoc.gabia.io/403.html",
+   "tag": "head"
+  }
+ ]
+}
