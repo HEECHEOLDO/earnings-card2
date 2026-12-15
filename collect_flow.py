@@ -1492,6 +1492,11 @@ def work_kr(job):
             FX.WHY = ""
             x = kr_xbrl(corp, old)
             why = FX.WHY
+            if not x and mk == "UL":
+                # 사업보고서를 내는 비상장(두나무)인데 XBRL 에서 매출 기간을 못 찾으면 보고서 본문의 손익계산서로 (2026-12)
+                import flow_audit as FA
+                x = FA.flow(code)
+                why = FA.WHY or why
         if x == "SAME":
             return job, "SAME", "", C._call_count - c0, time.time() - t0
         d = scaled(x, 1e8) if x else None

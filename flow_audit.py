@@ -143,7 +143,7 @@ SGA_DROP = re.compile(r"^(판매비와관리비|판매비와일반관리비|영�
 SEG_GENERIC = re.compile(r"고객과의계약|외부고객|^매출액?$|^영업수익$|^수익$|^총?매출액?합?계?$")
 SEG_SKIP = re.compile(r"^(소계|계|합계|총계|총수익|총매출액?|차감계|매출액계)$|소계$|합계$")
 SEG_TIME = re.compile(r"한시점|기간에걸쳐|수익인식")
-SEG_BADCTX = re.compile(r"특수관계|피투자|재무정보|유형자산|무형자산|부채|약정|성격별|비용의|담보|보증|리스|재고")
+SEG_BADCTX = re.compile(r"특수관계|피투자|재무정보|유형자산|무형자산|부채|약정|성격별\s*분류|비용의|담보|보증|리스|재고")   # '지역 및 성격별 구분'(매출 표)은 쓴다 — 비용의 성격별 분류만 뺀다 (2026-12)
 SEG_BADNAME = re.compile(r"매출원가|매출총이익|영업이익|영업손실|판매비|급여|감가|법인세|자산|부채|예금|현금|금융상품|채권|차입|대여|미수|선급|보증금")
 SEG_REGION = re.compile(r"^(국내|해외|내수|수출|한국|대한민국|국외|아시아|기타아시아|미국|미주|북미|유럽|중국|일본|기타지역|기타국가|직수출|로컬수출|국내매출|해외매출|수출매출|내수매출)")
 
@@ -217,6 +217,75 @@ def _seg_note(tables, rev):
             continue
         region = sum(1 for n, _ in pos if SEG_REGION.search(n)) >= len(pos) * 0.6
         found.append((region, abs(sm - rev), pos))
+    if not found:
+        return []
+    found.sort(key=lambda x: (x[0], x[1]))
+    return found[0][2]
+
+
+SEG_OTHER = re.compile(r"^기타\s*원천.*수익$|^기타수익원천|^그\s*밖의\s*원천")
+
+
+def _sec_pick(parsed, rev, other):
+    """표 하나를 머리줄(금액 없는 줄·'내수/수출:')과 합계 줄로 나눈 묶음들 중, 항목 합이 매출과 맞는 묶음 → [[이름, 원], ...]
+    합이 '고객과의 계약 수익'이고 매출 = 그것 + 기타 원천 수익이면 그 줄을 '기타 수익'으로 더한다 (둘 다 표에 적힌 숫자 — 어림 없음)"""
+    secs, cur = [], []
+    for n, v in parsed:
+        if v is None or not n:
+            if cur:
+                secs.append(cur)
+            cur = []
+            continue
+        if SEG_SKIP.search(n) or SEG_GENERIC.search(n):
+            if cur:
+                secs.append(cur)
+            cur = []
+            continue
+        cur.append([n, v])
+    if cur:
+        secs.append(cur)
+    out = []
+    for sec in secs:
+        if any(SEG_TIME.search(n) for n, _ in sec) or any(SEG_BADNAME.search(n) for n, _ in sec) or any(SEG_OTHER.search(n) for n, _ in sec):
+            continue
+        pos = [x for x in sec if x[1] > 0]
+        if len(pos) < 2 or len(pos) != len(sec):
+            continue
+        sm = sum(v for _, v in pos)
+        d0, d1 = abs(sm - rev), (abs(sm + other - rev) if other else None)
+        if d1 is not None and d1 <= rev * 0.005 and d1 < d0:
+            items = pos + [["기타 수익", other]]
+        elif d0 <= rev * 0.005:
+            items = pos
+        else:
+            continue
+        if max(v for _, v in items) >= sum(v for _, v in items) * 0.95:
+            continue
+        out.append(items)
+    return out
+
+
+def _seg_sections(tables, rev):
+    """주석 매출 표가 '내수/수출 · 주요 서비스 · 지역' 처럼 묶음으로 나뉘고 합계 줄이 묶음마다(또는 없이) 있는 경우 (놀유니버스·티맵모빌리티)"""
+    if not rev or rev <= 0:
+        return []
+    other = None
+    for rows, u, ctx in tables:
+        for r in rows:
+            n, v = _seg_row(r)
+            if n and v and SEG_OTHER.search(n) and 0 < v * u < rev * 0.2:
+                other = v * u
+                break
+        if other:
+            break
+    found = []
+    for rows, u, ctx in tables:
+        if SEG_BADCTX.search(ctx[-160:]) or len(rows) < 3 or len(rows) > 45:
+            continue
+        parsed = [(n, None if v is None else v * u) for n, v in (_seg_row(r) for r in rows)]
+        for items in _sec_pick(parsed, rev, other):
+            region = sum(1 for n, _ in items if SEG_REGION.search(n)) >= len(items) * 0.6
+            found.append((region, -len(items), items))
     if not found:
         return []
     found.sort(key=lambda x: (x[0], x[1]))
@@ -367,6 +436,8 @@ def flow(code):
         d["segs"] = _segments([x for x in rv if not REV_DROP.search(x[0])], d["rev"])
         if not d["segs"]:
             d["segs"] = _segments(_seg_note(tables, d["rev"]), d["rev"])
+        if not d["segs"]:
+            d["segs"] = _segments(_seg_sections(tables, d["rev"]), d["rev"])
         ref = d["sga"] if d["sga"] else opex
         det = _first_block(grab, tables, re.compile(r"^(판매비와관리비|판매비와일반관리비|판매관리비|영업비용)$"), re.compile(r"^(영업이익|영업손실|영업손익|영업이익\(손실\)|영업손실\(이익\))"), u, ref) or \
             (_breakdown(tables, ref, re.compile(r"^(판매비와관리비|판매비와일반관리비|영업비용)(합계)?$"), SGA_KEEP, SGA_DROP, min_rows=4) if ref and ref > 0 else [])
