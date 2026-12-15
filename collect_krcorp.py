@@ -220,10 +220,13 @@ _BACK = {}
 # 회사 주식이라기보다 사업용 출자 (부동산 리츠 · 도로·철도 민자 · 발전 · 거래소·증권금융 같은 금융 기반 기관)
 NOT_STOCK = re.compile(r"회사채|국공채|채권형|부동산투자|위탁관리|리츠|피에프브이|PFV|프로젝트금융|고속도로|도시철도|철도|터널|환승|풍력|태양광|발전|스마트시티|뉴스테이|"
                        r"제\s*\d+\s*호|\d+\s*호|한국거래소|힌국거래소|증권금융|예탁결제|코스콤|진흥|공사$|협동|공제|대부|캐피탈|자산운용|에셋$|"
-                       r"VCC|DLI|CREDIT|TOPCO|HOLDCO|SPV", re.I)
+                       r"VCC|DLI|CREDIT|TOPCO|HOLDCO|SPV|"
+                       r"수익증권|개발사업|사업에쿼티|데이터센터|IDC$|블록버스터|인프라포트폴리오|인프라스트럭처투융자", re.I)   # 2026-12: 사업·사모 투자 (회사 주식이 아니다)
 FUNDLIKE = re.compile(r"\b(FUND|PARTNERS?|CAPITAL|VENTURES?|L\.?P\.?|PRIVATE|EQUITY|MEZZANINE|REAL ESTATE|INFRASTRUCTURE|OPPORTUNIT|SPC)\b"
-                      r"|조합|펀드|공제|협회|협동|사모|리츠|신탁|PEF|재단|기금|출자|LLC.*FUND")
-PRIVATE_NAME = {"anthropic": "앤트로픽"}     # 카드에 한글로 적을 비상장 회사
+                      r"|조합|펀드|공제|협회|협동|사모|리츠|신탁|PEF|재단|기금|출자|LLC.*FUND"
+                      r"|(?<![A-Z])FUNDS?(?![A-Z])|CO-INVESTMENT|OFFSHORE|\bSOSV\b|\bTRANSLINK\b|\bVIF-|CAPITALPARTN|TOP PICKS|EXEMPTED LIMITED"
+                      r"|바이아웃|넥스트빅씽|-플럭스|킴코-유안타|창업벤처전문|신성장동력|\bELB\b|전환사채|아주 좋은|문화산업전문|디지털트랜스포|제[일이삼사오육칠팔구십]+호")   # FUNDⅠ·Ⅱ (로마 숫자가 붙어 \b 로는 안 잡히던 것) · 벤처펀드 이름
+PRIVATE_NAME = {"anthropic": "앤트로픽", "맥쿼리한국인프라투융자회사": "맥쿼리인프라", "맥쿼리인프라(맥쿼리한국인프라투융자회사)": "맥쿼리인프라"}     # 카드에 한글로 적을 비상장 회사
 
 
 def _private_logo():
@@ -240,7 +243,7 @@ def _private_logo():
 
 
 PRIVATE_LOGO = _private_logo()
-for _k, _v in {"tsmc": "us/TSM", "verizon communications": "us/VZ", "팔란티어테크놀로지": "us/PLTR"}.items():   # 해외 상장사인데 보고서 이름이 달라 못 맞춘 곳
+for _k, _v in {"맥쿼리인프라": "kr/088980", "tsmc": "us/TSM", "verizon communications": "us/VZ", "팔란티어테크놀로지": "us/PLTR"}.items():   # 해외 상장사인데 보고서 이름이 달라 못 맞춘 곳
     if os.path.exists(os.path.join("logo", _v + ".png")):
         PRIVATE_LOGO.setdefault(_k, _v)
 
@@ -248,12 +251,21 @@ for _k, _v in {"tsmc": "us/TSM", "verizon communications": "us/VZ", "팔란티�
 def clean_ul(nm):
     """비상장 회사 이름 다듬기 — (주)·주식회사·(*1)·보통주·전환우선주 같은 꼬리표를 뗀다"""
     nm = JUNK_TAG.sub("", SHARE_TAG.sub("", nm).strip())
+    nm = foot_ul(nm)
     s = re.sub(r"\(\s*\*\s*\d*\s*\)|\(\s*주\s*\)|㈜|주식회사|\(유\)|유한회사", "", nm)
     s = re.sub(r",?\s*(Inc|Corp|Corporation|Co|Ltd|Limited|PBC|LLC)\.?$", "", s.strip(), flags=re.I)
     s = re.sub(r"\([^)]*(우선주|전환|상환|사채|신주인수권|보통주)[^)]*\)?", "", s)   # (전환상환우선주) 같은 증권 종류 꼬리
     s = re.sub(r"\s+", " ", s).strip()
     s = tidy_ul(s)[:22]
     return re.sub(r"\s*\([^)]*$", "", s).strip() or s                    # 잘려서 닫히지 않은 괄호
+
+
+def foot_ul(s):
+    """보고서 각주·사업자번호 꼬리 ('비투엔,5)' · '아이오케이이엔엠 스테이지원엔터),4)' · '템퍼스AI\\n (주1)' · '더다봄(205-81-43826)')"""
+    s = re.sub(r"\s*\n.*$", "", s, flags=re.S)
+    s = re.sub(r"\s+\S+\),\s*\d+\)$", "", s)
+    s = re.sub(r",\s*\d+\)$", "", s)
+    return re.sub(r"\s*\(\d{3}-\d{2}-\d{5}\)", "", s).strip()
 
 
 def tidy_ul(s):
