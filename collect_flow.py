@@ -1690,6 +1690,8 @@ def main():
                 pr, old = 0, dict(old, src=None)
             if old and old.get("docv") != DOC_VER and (len(old.get("items") or []) < 2 or len(old.get("segs") or []) < 2):
                 pr, old = 2, None                       # 매출 구분·판관비 세부가 없던 회사 — 보고서 원문에서 다시
+            elif old and "비중" in (old.get("seg_note") or "") and old.get("docv") != DOC_VER and pr is None:
+                pr, old = 2, dict(old, src=None)             # 다른 기간 비중으로 나눠 카드에 안 보이던 매출 구분 — 원문 주석 매출 표(DOC_VER 6)로 이번 기간 실제 값을 다시 찾는다 (더본코리아, 2026-12)
             elif old and "비중" in (old.get("seg_note") or "") and old.get("segv") != SEG_VER and pr is None:
                 pr, old = 2, dict(old, src=None)             # 누적 비중으로 어림했던 매출 구분 — 앞 보고서 누적을 빼서 실제 값으로 다시
             elif old and old.get("segs") and re.search(r"표|누적", old.get("seg_from") or "") and old.get("segv") != SEG_VER and pr is None:
