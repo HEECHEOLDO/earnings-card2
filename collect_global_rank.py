@@ -106,6 +106,35 @@ def btc_supply(year):
     return s
 
 
+ALIAS = {"GOOG": "GOOGL", "BRK-B": "BRK-A"}
+
+
+def logo_path(slug, m):
+    """카드에 쓸 로고 — 이미 있는 고해상 로고(미국·국내·코인)를 먼저, 없으면 원본 사이트 로고를 logo/global 에 받아 둔다"""
+    k, c = m.get("kind"), (m.get("code") or "").upper()
+    if k in ("gold", "silver"):
+        return "global/" + k
+    if c == "BTC":
+        return "coin/BTC"
+    if c == "ETH":
+        return "coin/ETH"
+    t = ALIAS.get(c, c)
+    if re.fullmatch(r"\d{6}\.K[SQ]", t) and os.path.exists("logo/kr/%s.png" % t[:6]):
+        return "kr/" + t[:6]
+    if os.path.exists("logo/us/%s.png" % t):
+        return "us/" + t
+    f = "logo/global/%s.png" % slug
+    if not os.path.exists(f) and m.get("logo"):
+        try:
+            b = urllib.request.urlopen(urllib.request.Request(BASE + m["logo"], headers=UA), timeout=30).read()
+            if b[:4] == b"\x89PNG":
+                os.makedirs("logo/global", exist_ok=True)
+                open(f, "wb").write(b)
+        except Exception:                          # noqa: BLE001
+            pass
+    return "global/" + slug if os.path.exists(f) else ""
+
+
 def main():
     old = {}
     if os.path.exists(OUT):
@@ -167,6 +196,10 @@ def main():
         if lst:
             cols[ys] = [[s, round(v / 1e8)] for s, v in lst]           # 억달러
     cols["now"] = [[r["slug"], round(r["cap"] / 1e8)] for r in now[:30]]
+    used = {s for c in cols.values() for s, _ in c[:20]}
+    for s_ in used:
+        if s_ in meta:
+            meta[s_]["lp"] = logo_path(s_, meta[s_])
     out = {"updated": NOW.strftime("%Y-%m-%d"), "asof": (NOW - D.timedelta(hours=6)).strftime("%Y-%m-%d"), "unit": "억달러",
            "source": "companiesmarketcap (자산 순위 · 연말 시가총액) · 금·은·비트코인 연말은 CNBC 연말 종가 × 추정 총량",
            "cols": cols, "meta": {s: meta[s] for c in cols.values() for s, _ in c if s in meta} ,
