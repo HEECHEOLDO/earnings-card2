@@ -312,12 +312,15 @@ def _seg_cols(tables, rev):
             nums = [0.0 if c in ("-", "－") else P.num(c) for c in vals]
             if len(nums) != len(head) or any(x is None for x in nums):
                 continue
-            tot = nums[-1] * u
-            if abs(tot - rev) > rev * 0.005 or abs(sum(nums[:-1]) - nums[-1]) > abs(nums[-1]) * 0.002:
+            # 단위가 표 첫 줄('(단위: 천원)')에만 있어 표 앞 글에서 못 읽은 경우 — 합계 칸이 매출과 맞는 단위로
+            uu = next((x for x in (u, 1000.0, 1.0, 1e6) if abs(nums[-1] * x - rev) <= rev * 0.005), None)
+            if uu is None or abs(sum(nums[:-1]) - nums[-1]) > abs(nums[-1]) * 0.002:
                 continue
-            items = [[n, v * u] for n, v in zip(head[:-1], nums[:-1]) if v and v > 0]
+            items = [[n, v * uu] for n, v in zip(head[:-1], nums[:-1]) if v and v > 0]
             if len(items) < 2 or any(SEG_BADNAME.search(n) or SEG_GENERIC.search(n) or SEG_TIME.search(n) for n, _ in items):
                 continue
+            if any(re.search(r"Inc\.?$|Ltd|Corp|주식회사|㈜|\(주\)|코리아$|홀딩스$", n, re.I) for n, _ in items):
+                continue                              # 회사(종속기업)별 열 — 매출 구분이 아니다 (신세계푸드)
             if max(v for _, v in items) >= sum(v for _, v in items) * 0.95:
                 continue
             return items
