@@ -12,7 +12,7 @@ import datetime as D, html, json, os, re, sys, time, urllib.parse, urllib.reques
 OUT = "data/rank_global.json"
 BASE = "https://companiesmarketcap.com"
 UA = {"User-Agent": "Mozilla/5.0 (earnings-card2 data bot; +https://heecheoldo.github.io/earnings-card2/)"}
-YEARS = [2005, 2010, 2015, 2020, 2025]
+YEARS = list(range(2005, 2026))           # 해마다 (2005년 전은 그 뒤 상장 폐지된 큰 회사 — NTT 도코모·노텔·AOL 등 — 가 빠져 순위가 틀어진다)
 GOLD_GROW, SILVER_GROW = 0.016, 0.015          # 해마다 늘어나는 지상 총량 비율 (추정 — 금 생산 연 3천여 톤 ÷ 21만 톤)
 NOW = D.datetime.utcnow()
 
