@@ -45,7 +45,7 @@ def rows_of(page):
     """순위 표 → [{slug, name, code, cap, country, logo}]"""
     out = []
     for r in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
-        m = re.search(r'href="/([^/"]+)/marketcap/"', r)
+        m = re.search(r'href="/([^/"]+)/(?:marketcap|overview)/"', r)
         if not m:
             continue
         name = txt((re.search(r'class="company-name"[^>]*>(.*?)</div>', r, re.S) or [None, ""])[1]) if re.search(r'class="company-name"', r) else ""
