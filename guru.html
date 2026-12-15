@@ -885,7 +885,7 @@
     if (out.length > 12) out = out.slice(0, 11) + '…';           // 한 낱말이 너무 길 때
     return out || n.slice(0, 12);
   }
-  function normalize(items, topN, labelMode, minPct) {
+  function normalize(items, topN, labelMode, minPct, forceN) {
     var total = items.reduce(function (s, x) { return s + x.w; }, 0);
     if (!total) return [];
     var rows = items.map(function (x) {
@@ -901,7 +901,7 @@
     var i = 0;
     rows.forEach(function (r) {
       if (r.name === '기타') { rest += r.pct; return; }   // 직접 적은 '기타' 줄은 항상 기타 조각으로
-      if (i < topN && r.pct >= minPct) head.push(r);
+      if (forceN != null ? i < forceN : (i < topN && r.pct >= minPct)) head.push(r);
       else rest += r.pct;
       i++;
     });
@@ -1711,6 +1711,7 @@
       err.style.display = 'none';
     }
 
+    state._auto = state.chart === 'bar' ? null : { items: items, topN: topN, label: document.getElementById('f-label').value };
     state.rows = normalize(items, topN, document.getElementById('f-label').value,
                            state.chart === 'bar' ? 0 : parseFloat(document.getElementById('f-min').value));   // 막대는 작은 것도 상위 N개를 그대로
     state.colors = ramp(document.getElementById('color-base').value,
@@ -1728,7 +1729,38 @@
     }).join('') + '</table>';
   }
 
+  /* 도넛에 이름을 몇 곳까지 붙일지 — 포트폴리오마다 계산한다.
+     기본(최소 비중 이상)보다 더 붙여도 이름표가 모두 자기 조각 바로 옆, 같은 거리에, 줄이지 않은 크기로 들어가면 더 붙인다.
+     고루 나눠 든 큰 펀드(시타델 1위 1.7%)는 '기타 100%' 대신 들어가는 만큼 보이고, 붐비면 거기서 멈춘다. */
+  var _scratch = null;
+  function cleanLayout(rows) {
+    if (!_scratch) { _scratch = document.createElement('canvas'); _scratch.width = canvas.width; _scratch.height = canvas.height; }
+    var keep = state.rows; state.rows = rows; window.__donutDbg = null;
+    try { drawCard(_scratch.getContext('2d')); } finally { state.rows = keep; }
+    var g = window.__donutDbg; if (!g || g.miss.length) return false;
+    var off = [];
+    for (var i = 0; i < g.boxes.length; i++) {
+      var b = g.boxes[i]; if (!b) return false;
+      if (b.size < b.want - 2 && !b.wcut) return false;                      // 붐벼서 글자를 줄였다
+      var bx = (b.x1 + b.x2) / 2, by = (b.y1 + b.y2) / 2, a = Math.atan2(by - g.cy, bx - g.cx), d = Math.abs(Math.atan2(Math.sin(a - b.mid), Math.cos(a - b.mid)));
+      if (d > 0.30) return false;                                            // 자기 조각에서 17° 넘게 비껴 났다
+      var nx = Math.max(b.x1, Math.min(g.cx, b.x2)), ny = Math.max(b.y1, Math.min(g.cy, b.y2));
+      off.push(Math.hypot(nx - g.cx, ny - g.cy) - g.R);
+    }
+    return Math.max.apply(null, off) - Math.min.apply(null, off) <= 40;     // 몇 개만 바깥으로 밀려 지그재그가 되지 않았다
+  }
+  function autoRows() {
+    var A = state._auto; if (!A || state.chart === 'bar' || !A.items.length) return;
+    var base = state.rows, named = base.filter(function (r) { return !r.etc; }).length;
+    var maxN = Math.min(A.topN, A.items.length);
+    for (var n = maxN; n > named; n--) {
+      var rows = normalize(A.items, A.topN, A.label, 0, n);
+      if (rows[n - 1] && rows[n - 1].pct < 0.4) continue;                    // 0.4% 밑은 도넛에서 선 한 줄이라 이름을 달지 않는다
+      if (cleanLayout(rows)) { state.rows = rows; state.colors = ramp(document.getElementById('color-base').value, rows.length, rows); renderList(); return; }
+    }
+  }
   function drawPreview() {
+    autoRows();
     var ctx = canvas.getContext('2d');
     drawCard(ctx);
     drawSelection(ctx);
