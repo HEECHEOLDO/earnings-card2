@@ -188,7 +188,7 @@
       <h3>카드 만들기</h3>
       <div class="row">
         <div><label class="f" for="mk">시장</label>
-          <select id="mk"><option value="kospi" selected>코스피</option><option value="kosdaq">코스닥</option><option value="all">국내 전체 (코스피+코스닥)</option><option value="us">미국 (상장 전체)</option><option value="us_only">미국 (미국 회사만)</option></select></div>
+          <select id="mk"><option value="kospi" selected>코스피</option><option value="kosdaq">코스닥</option><option value="all">국내 전체 (코스피+코스닥)</option><option value="us">미국 (상장 전체)</option><option value="us_only">미국 (미국 회사만)</option><option value="global">전 세계 자산 (주식·금·은·코인)</option></select></div>
         <div><label class="f" for="n">순위</label>
           <select id="n"><option value="10" selected>TOP 10</option><option value="15">TOP 15</option></select></div>
       </div>
@@ -251,8 +251,10 @@
   var CW = 1080, CH = 1350, MAXCOL = 10;
   var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
   var DATA = null, ON = {};                  // ON[칸 키] = true
-  var MK_NAME = { kospi: '코스피', kosdaq: '코스닥', all: '국내주식', us: '미국', us_only: '미국' };
-  function isUS() { return /^us/.test($('mk').value); }
+  var MK_NAME = { kospi: '코스피', kosdaq: '코스닥', all: '국내주식', us: '미국', us_only: '미국', global: '전 세계 자산' };
+  var GLP = {};                              // 전 세계 자산 로고 자리 (data/rank_global.json meta.lp)
+  function isUS() { return /^(us|global)/.test($('mk').value); }   // 달러로 잰다 (전 세계 자산도)
+  function isGL() { return $('mk').value === 'global'; }
   // 미국 국기 — 높이 h, 왼쪽 위 (x, y). 폭은 1.9h
   function drawUSFlag(c, x, y, h) {
     var w = h * 1.9, sh = h / 13, cw = w * 0.4, ch = sh * 7;
@@ -297,8 +299,9 @@
     return _bg;
   }
   var LOGO = {};
-  function logo(code) {                      // 국내는 logo/kr/코드, 미국은 logo/us/티커
+  function logo(code) {                      // 국내는 logo/kr/코드, 미국은 logo/us/티커, 전 세계 자산은 g:이름 → meta.lp
     var dir = /^\d/.test(code) ? 'kr' : 'us', key = dir + '/' + code;
+    if (/^g:/.test(code)) { key = GLP[code] || ''; if (!key) return null; }
     if (LOGO[key] !== undefined) return LOGO[key];
     var im = new Image(); LOGO[key] = im;
     im.onload = draw; im.onerror = function () { LOGO[key] = null; draw(); };
@@ -415,7 +418,7 @@
     var d = nowDate().split('-'); return d[0] + '.' + d[1];
   }
   function chosen() { return keys().filter(function (k) { return ON[k]; }); }
-  function nowDate() { var c = DATA.cols.now || {}; return (isUS() && c.us_date) || c.date || ''; }
+  function nowDate() { var c = DATA.cols.now || {}; return (isGL() && c.g_date) || (isUS() && c.us_date) || c.date || ''; }
   function preset(p) {
     var ks = keys(); ON = {};
     var pick = p === 'none' ? [] : p === 'r5' ? ks.slice(-5)
@@ -465,12 +468,13 @@
 
     // 제목 — 시가총액 탭과 같은 모양: 태극기 + 굵은 시장 이름 + 회색 '시총 순위'
     var title = $('title').value, sub = $('sub').value, flag = $('chk-icon').checked;
-    var fr = isUS() ? 1.9 : 1.5;
+    var fr = isGL() ? 1.0 : isUS() ? 1.9 : 1.5;
     var ns = 92, fw = function (s) { return flag ? s * 0.66 * fr + s * 0.24 : 0; };
     ctx.font = font(900, ns);
     while (ns > 36 && ctx.measureText(title).width + fw(ns) > W) { ns -= 1; ctx.font = font(900, ns); }
     var y = S.top + ns * 0.86, XT = X0 + fw(ns);
-    if (flag) (isUS() ? drawUSFlag : drawTaegeuk)(ctx, X0, y - ns * 0.37 - ns * 0.33, ns * 0.66);
+    if (flag && isGL()) { ctx.save(); ctx.font = Math.round(ns * 0.7) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textBaseline = 'middle'; ctx.fillText('🌐', X0 - ns * 0.04, y - ns * 0.37); ctx.restore(); }
+    else if (flag) (isUS() ? drawUSFlag : drawTaegeuk)(ctx, X0, y - ns * 0.37 - ns * 0.33, ns * 0.66);
     var tm = title.match(/^(.*\S)( 시총 순위)$/);
     ctx.fillStyle = T.ink;
     if (tm) { ctx.font = font(900, ns); ctx.fillText(tm[1], XT, y);
@@ -619,7 +623,7 @@
   $('n').addEventListener('change', refresh);
   var lastRegion = null;
   $('mk').addEventListener('change', function () {   // 국내 ↔ 미국을 바꾸면 연도 고르기도 처음 상태로
-    var r = isUS() ? 'us' : 'kr';
+    var r = isGL() ? 'global' : isUS() ? 'us' : 'kr';
     if (r !== lastRegion) { lastRegion = r; LCOL = {}; preset(keys().length > 12 ? 'five' : 'all'); }
     refresh();
   });
@@ -900,6 +904,17 @@
   fetch('./data/rank.json', { cache: 'no-cache' })
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(freshNow)
+    .then(function (j) {                       // 전 세계 자산 순위(따로 수집)를 같은 칸 모양으로 붙인다
+      return fetch('./data/rank_global.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        .then(function (g) {
+          if (g && g.cols) Object.keys(g.cols).forEach(function (k) {
+            j.cols[k] = j.cols[k] || {};
+            j.cols[k].global = g.cols[k].map(function (r) { var m = g.meta[r[0]] || {}; GLP['g:' + r[0]] = m.lp || ''; return ['g:' + r[0], m.name || r[0], r[1]]; });
+            if (k === 'now') j.cols.now.g_date = g.asof;
+          });
+          return j;
+        });
+    })
     .then(function (j) {
       DATA = j; lastRegion = 'kr'; preset(keys().length > 12 ? 'five' : 'all');
       var ks = keys(), first = ks[0], last = ks.filter(function (k) { return k !== 'now'; }).pop();
