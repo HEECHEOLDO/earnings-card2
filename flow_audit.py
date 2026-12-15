@@ -292,6 +292,38 @@ def _seg_sections(tables, rev):
     return found[0][2]
 
 
+def _seg_cols(tables, rev):
+    """매출 구분이 열로 놓인 표 (레진엔터테인먼트: 구분 | 웹툰 | MD | 기타 | 합계 — 줄은 '컨텐츠의 제공 · 국내 · 국외')
+    맨 끝 열 '합계'가 매출과 같고(0.5%) 앞 열들의 합이 그 합계와 맞는(0.2%) 줄 → [[열 이름, 원], ...]"""
+    if not rev or rev <= 0:
+        return []
+    for rows, u, ctx in tables:
+        if SEG_BADCTX.search(ctx[-160:]) or len(rows) < 2 or len(rows) > 45:
+            continue
+        head = None
+        for r in rows:
+            cells = [c.strip() for c in r[1:] if c.strip()]
+            if len(cells) >= 3 and all(P.num(c) is None for c in cells) and re.search(r"^(합\s*계|계|총\s*계)$", cells[-1]):
+                head = [re.sub(r"\s+", "", c) for c in cells]
+                continue
+            if not head:
+                continue
+            vals = [c.strip() for c in r[1:] if c.strip()]
+            nums = [0.0 if c in ("-", "－") else P.num(c) for c in vals]
+            if len(nums) != len(head) or any(x is None for x in nums):
+                continue
+            tot = nums[-1] * u
+            if abs(tot - rev) > rev * 0.005 or abs(sum(nums[:-1]) - nums[-1]) > abs(nums[-1]) * 0.002:
+                continue
+            items = [[n, v * u] for n, v in zip(head[:-1], nums[:-1]) if v and v > 0]
+            if len(items) < 2 or any(SEG_BADNAME.search(n) or SEG_GENERIC.search(n) or SEG_TIME.search(n) for n, _ in items):
+                continue
+            if max(v for _, v in items) >= sum(v for _, v in items) * 0.95:
+                continue
+            return items
+    return []
+
+
 def _block(rows, start_rx, end_rx, u, total):
     """손익계산서 안에서 start 줄 다음부터 end 줄 전까지의 세부 줄들 (예전 회계기준 보고서는 세부를 표 안에 적는다)
     → 합이 total(원)과 3% 안으로 맞으면 [[이름, 원], ...]"""
@@ -438,6 +470,8 @@ def flow(code):
             d["segs"] = _segments(_seg_note(tables, d["rev"]), d["rev"])
         if not d["segs"]:
             d["segs"] = _segments(_seg_sections(tables, d["rev"]), d["rev"])
+        if not d["segs"]:
+            d["segs"] = _segments(_seg_cols(tables, d["rev"]), d["rev"])
         if d["segs"] and any(SEG_BADNAME.search(n) or re.search(r"투자주식|지분|종속기업|관계기업", n) for n, _ in d["segs"]):
             d["segs"] = []                            # 합만 우연히 매출과 맞은 재무상태표·투자 표 (두나무: 종속기업투자주식 + 관계기업투자주식)
         ref = d["sga"] if d["sga"] else opex
