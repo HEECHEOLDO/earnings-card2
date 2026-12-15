@@ -1304,6 +1304,7 @@ var labelOps = [];          // 값 글자는 보조 선을 그린 뒤에 얹는�
         for (var c = 0; c < cands.length; c++) {
           var b = [cands[c][0], cands[c][1], w, vh];
           if (!freeB(b, q)) continue;
+          if (window.__farDbg && Math.abs(b[1] - base) > vh * 1.5) window.__farDbg.push(txt + ' ' + Math.round(Math.abs(b[1] - base) / vh * 10) / 10);   // 점검용 — 막대에서 멀리 놓인 값
           placedB.push(b);
           labelOps.push([txt, b, colors[bdef.color], false]);
           return;
