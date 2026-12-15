@@ -451,6 +451,8 @@ def fetch_dividend(corp_code, year):
     for r in res.get("list", []):
         se = (r.get("se") or "").replace(" ", "")
         knd = (r.get("stock_knd") or "").replace(" ", "")
+        if knd in ("-", "－"):      # DART 가 종류 칸을 '-' 로 주는 회사가 많다 (네오팜 등) — 종류 표기 없음으로 본다 (2026-12 수정)
+            knd = ""
         val = to_num(r.get("thstrm"))
         if val is None:
             continue
