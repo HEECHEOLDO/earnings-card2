@@ -753,7 +753,7 @@
   function dropCmp(i) {
     if (i === 0) {                                      // 첫 종목을 빼면 다음 종목이 첫 자리로
       var nx = state.cmp.shift(), c = state.cmpData[nx.code] || {};
-      state.item = nx; state.data = c.data; state.logo = c.logo; state.name = nx.name; $('c-name').value = nx.name; $('q').value = nx.name;
+      state.item = nx; state.data = c.data; state.logo = c.logo; state.name = nx.name; $('c-name').value = nx.name; $('q').value = '';
       if (!state.colorUser) { state.color = (nx.ix && !nx.coin ? null : logoColor(nx.logo)) || '#2B59C3'; $('c-color').value = state.color; }
     } else state.cmp.splice(i - 1, 1);
     state.titleUser = false; render();
@@ -761,7 +761,7 @@
   if ($('cmp-chips')) $('cmp-chips').addEventListener('click', function (e) { var b = e.target.closest('button[data-i]'); if (b) dropCmp(+b.dataset.i); });
   function pick(it) {
     state.item = it; state.data = null; state.logo = null; state.titleUser = false; state.nameUser = false;
-    state.name = it.name; $('c-name').value = it.name; $('q').value = it.name;
+    state.name = it.name; $('c-name').value = it.name; $('q').value = '';
     if (!state.colorUser) state.color = '#2B59C3';
     var p1 = load(it).then(function (d) { state.data = d; });
     var p2 = new Promise(function (res) { logoImg(it, function (im) { state.logo = im; res(); }); });

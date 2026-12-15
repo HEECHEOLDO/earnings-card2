@@ -3040,7 +3040,7 @@
     if (!hit) return;
     if (hit.__go) { closeSuggest(); location.href = hit.__go; return; }   // '전체' 찾기에서 다른 시장 회사 → 그 탭으로
     closeSuggest();
-    qInput.value = hit.name;
+    qInput.value = '';
     qInput.blur();
     var btn = document.getElementById('btn-load');
     btn.disabled = true;
@@ -3247,7 +3247,7 @@
   });
 
   setupColorPicker(refresh);
-  document.getElementById('q').value = '삼성전자';
+  document.getElementById('q').value = '';
   Adapter.init().then(function (idx) {
     var pill = document.getElementById('src-pill');
     var n = (Adapter.index || []).length;
@@ -3256,7 +3256,7 @@
       var qs = (location.search.match(/[?&]code=(\d[0-9A-Z]{5})/) || [])[1];
       var first = (qs && Adapter.match(qs)) || Adapter.match('삼성전자') || Adapter.index[0];
       if (first) {
-        document.getElementById('q').value = first.name;
+        document.getElementById('q').value = '';
         return Adapter.load(first.code).then(function (c) {
           if (c) state.company = c;
           applyLogoColor();

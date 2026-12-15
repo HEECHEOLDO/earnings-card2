@@ -2561,7 +2561,7 @@ var labelOps = [];          // 값 글자는 보조 선을 그린 뒤에 얹는�
     if (!hit) return;
     if (hit.__go) { closeSuggest(); location.href = hit.__go; return; }   // '전체' 찾기에서 다른 시장 회사 → 그 탭으로
     closeSuggest();
-    qInput.value = hit.name;
+    qInput.value = '';
     qInput.blur();
     var btn = document.getElementById('btn-load');
     btn.disabled = true;
@@ -2765,7 +2765,7 @@ var labelOps = [];          // 값 글자는 보조 선을 그린 뒤에 얹는�
       var qs = (location.search.match(/[?&]code=(\d{6,8})/) || [])[1];
       var first = (qs && Adapter.match(qs)) || Adapter.match('토스') || Adapter.index[0];
       if (first) {
-        document.getElementById('q').value = first.name;
+        document.getElementById('q').value = '';
         return Adapter.load(first.code).then(function (c) {
           if (c) state.company = c;
           applyLogoColor();

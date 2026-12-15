@@ -421,7 +421,7 @@
     }
     function pick(it) {
       state.item = it; state.data = null; state.logo = null;
-      state.name = it.name; $('c-name').value = it.name; qIn.value = it.name;
+      state.name = it.name; $('c-name').value = it.name; qIn.value = '';
       var p1 = fetch('./data/holders/' + it.code + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
         .catch(function () { return null; }).then(function (d) { state.data = d; });
       var p2 = new Promise(function (res) { logoImg(it.code, function (im) { state.logo = im; res(); }); });
