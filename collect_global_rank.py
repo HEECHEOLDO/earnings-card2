@@ -45,7 +45,7 @@ def rows_of(page):
     """순위 표 → [{slug, name, code, cap, country, logo}]"""
     out = []
     for r in re.findall(r"<tr[^>]*>(.*?)</tr>", page, re.S):
-        m = re.search(r'href="/([^/"]+)/(?:marketcap|overview)/"', r)
+        m = re.search(r'href="/(?:[^/"]+/)*?([^/"]+)/(?:marketcap|overview)/"', r) or re.search(r'class="name-td".*?href="/(?:[^"]*/)?([^/"]+)/?"', r, re.S)
         if not m:
             continue
         name = txt((re.search(r'class="company-name"[^>]*>(.*?)</div>', r, re.S) or [None, ""])[1]) if re.search(r'class="company-name"', r) else ""
@@ -110,6 +110,10 @@ def btc_supply(year):
 ALIAS = {"GOOG": "GOOGL", "BRK-B": "BRK-A"}
 
 
+def bslug_of(now):
+    return next((r["slug"] for r in now if r["code"].upper() == "BTC"), "bitcoin")
+
+
 def logo_path(slug, m):
     """카드에 쓸 로고 — 이미 있는 고해상 로고(미국·국내·코인)를 먼저, 없으면 원본 사이트 로고를 logo/global 에 받아 둔다"""
     k, c = m.get("kind"), (m.get("code") or "").upper()
@@ -131,6 +135,15 @@ def logo_path(slug, m):
             if b[:4] == b"\x89PNG":
                 os.makedirs("logo/global", exist_ok=True)
                 open(f, "wb").write(b)
+                try:                                # 64px 로고 → 흰 원 256px 가운데 (카드의 다른 로고처럼 원을 채우게)
+                    from PIL import Image, ImageDraw
+                    im = Image.open(f).convert("RGBA"); bb = im.getbbox() or (0, 0, im.width, im.height); im = im.crop(bb)
+                    S = 256; k = S * 0.62 / max(im.width, im.height); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
+                    out = Image.new("RGBA", (S, S), (0, 0, 0, 0)); mk = Image.new("L", (S, S), 0); ImageDraw.Draw(mk).ellipse([0, 0, S - 1, S - 1], fill=255)
+                    bg = Image.new("RGBA", (S, S), (255, 255, 255, 255)); out.paste(bg, (0, 0), mk)
+                    out.paste(im, ((S - im.width) // 2, (S - im.height) // 2), im); out.save(f)
+                except Exception:                   # noqa: BLE001
+                    pass
         except Exception:                          # noqa: BLE001
             pass
     return "global/" + slug if os.path.exists(f) else ""
@@ -200,11 +213,18 @@ def main():
         if lst:
             cols[ys] = [[s, round(v / 1e8)] for s, v in lst]           # 억달러
     cols["now"] = [[r["slug"], round(r["cap"] / 1e8)] for r in now[:30]]
+    for s_, h in hist.items():
+        if s_ not in meta and s_ == bslug_of(now):
+            meta[s_] = {"name": "Bitcoin", "code": "BTC", "country": "", "logo": "", "kind": "coin"}
     used = {s for c in cols.values() for s, _ in c[:20]}
     for s_ in used:
         if s_ in meta:
             meta[s_]["lp"] = logo_path(s_, meta[s_])
-    out = {"updated": NOW.strftime("%Y-%m-%d"), "asof": (NOW - D.timedelta(hours=6)).strftime("%Y-%m-%d"), "unit": "억달러",
+    et = NOW - D.timedelta(hours=5)                 # 미국 동부 (겨울) — 장 마감(16시) 전이면 전 평일 종가
+    ad = (et - D.timedelta(hours=16)).date()
+    while ad.weekday() >= 5:
+        ad -= D.timedelta(days=1)
+    out = {"updated": NOW.strftime("%Y-%m-%d"), "asof": ad.isoformat(), "unit": "억달러",
            "source": "companiesmarketcap (자산 순위 · 연말 시가총액) · 금·은·비트코인 연말은 CNBC 연말 종가 × 추정 총량",
            "cols": cols, "meta": {s: meta[s] for c in cols.values() for s, _ in c if s in meta} ,
            "hist": hist, "hist_year": NOW.year if want_hist else old.get("hist_year")}
