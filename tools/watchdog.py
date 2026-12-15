@@ -70,6 +70,9 @@ def data_stale():
     kr = day(jl("data/mcap.json").get("asof"))
     if kr is None or kr < kr_due:
         out["collect_mcap.yml"] = "국내 시가총액 %s 기준 (있어야 할 날 %s)" % (kr, kr_due)
+    g = day(jl("data/rank_global.json").get("updated"))
+    if g is None or g < (now_kst - timedelta(hours=9)).date():
+        out["collect_global_rank.yml"] = "전 세계 자산 순위 %s (있어야 할 날 %s)" % (g, (now_kst - timedelta(hours=9)).date())
     return out
 
 

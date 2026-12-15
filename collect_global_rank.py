@@ -155,8 +155,9 @@ def main():
         if silver and sp.get(str(NOW.year)):
             stock_now = silver["cap"] / sp[str(NOW.year)]
             hist["silver"] = {str(y): round(sp[str(y)] * stock_now * (1 - SILVER_GROW) ** (NOW.year - y)) for y in YEARS if str(y) in sp}
-        hist["bitcoin"] = {str(y): round(bp[str(y)] * btc_supply(y)) for y in YEARS if str(y) in bp and y >= 2010}
-        print("금", hist.get("gold"), "은", hist.get("silver"), "비트코인", hist.get("bitcoin"))
+        bslug = next((r["slug"] for r in now if r["code"].upper() == "BTC"), "bitcoin")
+        hist[bslug] = {str(y): round(bp[str(y)] * btc_supply(y)) for y in YEARS if str(y) in bp and y >= 2010}
+        print("금", hist.get("gold"), "은", hist.get("silver"), "비트코인", hist.get(bslug))
     for r in now:
         meta[r["slug"]] = {k: r[k] for k in ("name", "code", "country", "logo", "kind")}
     cols = {}
@@ -168,7 +169,7 @@ def main():
     cols["now"] = [[r["slug"], round(r["cap"] / 1e8)] for r in now[:30]]
     out = {"updated": NOW.strftime("%Y-%m-%d"), "asof": (NOW - D.timedelta(hours=6)).strftime("%Y-%m-%d"), "unit": "억달러",
            "source": "companiesmarketcap (자산 순위 · 연말 시가총액) · 금·은·비트코인 연말은 CNBC 연말 종가 × 추정 총량",
-           "cols": cols, "meta": {s: meta[s] for c in cols.values() for s, _ in c if s in meta} | {s: meta.get(s, {}) for s in ("gold", "silver", "bitcoin")},
+           "cols": cols, "meta": {s: meta[s] for c in cols.values() for s, _ in c if s in meta} ,
            "hist": hist, "hist_year": NOW.year if want_hist else old.get("hist_year")}
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for k, c in cols.items():

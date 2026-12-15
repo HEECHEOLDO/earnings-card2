@@ -1,0 +1,36 @@
+# 전 세계 자산 시총 순위 (순위 탭 '전 세계 자산') — 매일 KST 07:47 (미국 장 마감 뒤). 연말 표는 처음·1월에만 다시 읽는다.
+name: 전 세계 자산 순위 수집
+on:
+  schedule:
+    - cron: '47 22 * * *'
+  workflow_dispatch:
+    inputs:
+      hist:
+        description: '연말 표도 다시 읽기 (1이면)'
+        required: false
+        default: ''
+permissions:
+  contents: write
+concurrency:
+  group: global-rank
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 수집
+        run: python3 collect_global_rank.py ${{ github.event.inputs.hist == '1' && '--hist' || '' }}
+      - name: 커밋
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/rank_global.json
+          if git diff --staged --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -qm "전 세계 자산 순위 $(TZ=Asia/Seoul date +'%Y-%m-%d')"
+          for i in 1 2 3 4 5; do git pull -q --rebase --autostash origin main && git push -q && exit 0; sleep 9; done
+          exit 1
