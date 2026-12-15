@@ -1,6 +1,6 @@
 {
  "name": "풍국주정",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "풍국주정",
  "code": "023900",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 100.0,
    "payout": 31.78,
    "yield": null,
-   "dps_adj": 100.0
+   "dps_adj": 250.0
   },
   {
    "p": 2017,
@@ -28,10 +28,10 @@
    "assets": 1628.1,
    "liab": 321.8,
    "equity": 1306.3,
-   "dps": null,
+   "dps": 270.0,
    "payout": 24.01,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 270.0
   },
   {
    "p": 2018,
@@ -41,10 +41,10 @@
    "assets": 1740.7,
    "liab": 331.6,
    "equity": 1409.1,
-   "dps": null,
+   "dps": 200.0,
    "payout": 24.07,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 200.0
   },
   {
    "p": 2019,
@@ -54,10 +54,10 @@
    "assets": 1800.7,
    "liab": 325.9,
    "equity": 1474.8,
-   "dps": null,
+   "dps": 160.0,
    "payout": 25.88,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 160.0
   },
   {
    "p": 2020,
@@ -67,10 +67,10 @@
    "assets": 1850.6,
    "liab": 295.1,
    "equity": 1555.5,
-   "dps": null,
+   "dps": 180.0,
    "payout": 25.88,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 180.0
   },
   {
    "p": 2021,
@@ -80,10 +80,10 @@
    "assets": 1900.1,
    "liab": 287.4,
    "equity": 1612.7,
-   "dps": null,
+   "dps": 120.0,
    "payout": 21.19,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 120.0
   },
   {
    "p": 2022,
@@ -93,10 +93,10 @@
    "assets": 1907.6,
    "liab": 245.2,
    "equity": 1662.3,
-   "dps": null,
+   "dps": 60.0,
    "payout": 21.97,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 60.0
   },
   {
    "p": 2023,
@@ -106,10 +106,10 @@
    "assets": 1931.9,
    "liab": 172.3,
    "equity": 1759.6,
-   "dps": null,
+   "dps": 100.0,
    "payout": 14.88,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 100.0
   },
   {
    "p": 2024,
@@ -119,10 +119,10 @@
    "assets": 2152.4,
    "liab": 291.8,
    "equity": 1860.5,
-   "dps": null,
+   "dps": 160.0,
    "payout": 25.05,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 160.0
   },
   {
    "p": 2025,
@@ -132,10 +132,10 @@
    "assets": 2237.4,
    "liab": 255.8,
    "equity": 1981.6,
-   "dps": null,
+   "dps": 200.0,
    "payout": 24.62,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 200.0
   }
  ],
  "quarterly": [
