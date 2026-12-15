@@ -976,6 +976,14 @@
         if (EP === 'bar') {                                              // (시안) 막대 바로 위 가운데
           var cB = []; [0, -10, -20, -32, -46].forEach(function (dy) { [0, -0.3, -0.6, 0.2].forEach(function (k) { cB.push([bc + k * wx2, g.yX - 12 + dy, 'center']); }); });
           cX = cB.concat(cX);
+          // 왼쪽 글자(영업이익)에 막혀 위로 멀리 뜨게 되면, 오른쪽으로 비켜 막대 가까이 놓을 자리를 먼저 본다 (티앤엘 법인세 환급, 2026-12)
+          // 깨끗한 자리일 때만 — 어디도 깨끗하지 않을 때의 '덜 닿는 자리' 고르기는 예전 그대로 둔다
+          var f0 = cX.filter(function (c) { return !clash(boxOf(X, lnX, c)); })[0];
+          if (!f0 || f0[1] < g.yX - 12 - 10) {
+            var cR = []; [0, -10].forEach(function (dy) { [0.5, 0.8, 1].forEach(function (k) { if (bc + (k + 1) * wx2 <= R) cR.push([bc + k * wx2, g.yX - 12 + dy, 'center']); }); });
+            var fR = cR.filter(function (c) { return !clash(boxOf(X, lnX, c)); })[0];
+            if (fR && (!f0 || fR[1] > f0[1])) cX = [fR].concat(cX);
+          }
         } else if (EP === 'left') {                                      // (시안) 막대 왼쪽에 한 줄로
           lnX = [['영업외이익 +' + m(exIn), 800, Math.round(20 * FS), GN, 0]];
           var cL = []; [0, -8, 8, -16, 16].forEach(function (dy) { cL.push([xm - 10, g.yX + Math.max(2, g.hEx) / 2 + 7 * FS + dy, 'right']); });

@@ -2138,8 +2138,7 @@
         var wrap = document.createElement('div'); wrap.className = 'co-wrap';
         var q = document.createElement('input'); q.type = 'text'; q.className = 'co-q'; q.autocomplete = 'off'; q.spellcheck = false;
         q.setAttribute('autocorrect', 'off'); q.setAttribute('autocapitalize', 'off'); q.setAttribute('aria-label', '회사 이름 찾기');
-        var cur1 = list.filter(function (o) { return o[0] === sel[c.id]; })[0];
-        q.placeholder = (cur1 ? cur1[1] + ' · ' : '') + '회사·서비스 이름이나 코드 (눌러서 전체 보기)';
+        q.placeholder = '회사·서비스 이름이나 코드 (눌러서 전체 보기)';   // 지금 고른 회사 이름은 넣지 않는다 — 검색 창은 늘 빈칸 (2026-12)
         var ul = document.createElement('ul'); ul.className = 'co-sug'; ul.setAttribute('role', 'listbox');
         var items = [], act = -1;
         function norm(s) { return String(s).toLowerCase().replace(/[\s·.,()&-]/g, ''); }
