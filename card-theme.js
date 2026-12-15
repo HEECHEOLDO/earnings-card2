@@ -13,6 +13,9 @@
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) { /* 저장 안 됨 */ }
   root.setAttribute('data-mode', saved === 'light' ? 'light' : 'dark');   // 기본은 다크 — 화이트를 고른 사람만 화이트로 연다
+  // 카드 글꼴(Noto Sans KR) 굵기를 처음부터 모두 받아 둔다 — 탭들이 document.fonts.ready 를 기다릴 때 이 받기도 함께 기다리게 된다.
+  // 안 그러면 아직 화면에 안 쓴 굵기(800·900)는 받지 않은 채 캔버스에 그려져 기본 글꼴(가는 고딕)로 나오는 때가 있었다 (2026-12-15)
+  try { if (document.fonts && document.fonts.load) ['400', '500', '600', '700', '800', '900'].forEach(function (w) { document.fonts.load(w + " 40px 'Noto Sans KR'", '가A1').catch(function () { }); }); } catch (e) { /* 글꼴 API 없음 */ }
   // 공통 UI 규칙 (ui.css) — 각 탭 <style> 뒤에 붙도록 문서가 다 읽힌 뒤 머리말 끝에 넣는다
   (function () { function add() { if (document.getElementById('ui-css')) return; var l = document.createElement('link'); l.id = 'ui-css'; l.rel = 'stylesheet'; l.href = 'ui.css?v=1208a'; document.head.appendChild(l); }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add(); })();

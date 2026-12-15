@@ -274,7 +274,7 @@
   document.getElementById('dl').addEventListener('click', function () {
     var a = document.createElement('a'); a.download = 'bubble.png'; a.href = cv.toDataURL('image/png'); a.click();
   });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+  (document.fonts ? Promise.all(['400', '500', '600', '700', '800', '900'].map(function (w) { return document.fonts.load(w + " 40px 'Noto Sans KR'", '가A1'); })).catch(function () { }).then(function () { return document.fonts.ready; }) : Promise.resolve()).then(draw);   // 굵기마다 받아 둔 뒤 그린다
   draw();
 })();
 </script>

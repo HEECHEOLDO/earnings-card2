@@ -2297,7 +2297,13 @@
     }
     $('btn-mode').addEventListener('click', function () { var r = document.documentElement; r.setAttribute('data-mode', r.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'); draw(); });
     $('c-hint').textContent = '자료 불러오는 중…';
-    loadAll().then(function () { return document.fonts && document.fonts.ready; }).then(function () {
+    // 캔버스 글자는 웹 글꼴이 다 받아진 뒤에 그린다 — fonts.ready 만 기다리면 아직 안 쓴 굵기(800·900)는 안 받아져
+    // 휴대폰에서 기본 글꼴(가는 고딕)로 그려지는 때가 있었다 (2026-12-15 동원F&B 저장 그림). 굵기마다 직접 불러 둔다.
+    var fontsP = !document.fonts ? Promise.resolve() : Promise.all(['400', '500', '600', '700', '800', '900'].map(function (w) {
+      return document.fonts.load(w + " 40px 'Noto Sans KR'", '가A1');
+    })).catch(function () {});
+    if (document.fonts) document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', function () { try { draw(); } catch (e) { } });   // 늦게 받아지면 다시 그린다
+    loadAll().then(function () { return fontsP; }).then(function () { return document.fonts && document.fonts.ready; }).then(function () {
       $('src-pill').textContent = ONLY ? '돈의 흐름 · 국내·미국 ' + Object.keys(D.flow || {}).length + '곳' : '인포그래픽 ' + (CARDS.length - 1) + '종 · ' + md(D.asof) + ' 기준';
       window.__ig = { ids: function () { return CARDS.map(function (c) { var l = optsOf(c); return [c.id, l ? l.map(function (o) { return o[0]; }) : null]; }); }, go: function (k, o) { if (o != null) sel[k] = o; pick(k); } };   // 점검 도구용 (카드·선택지 목록)
       var qs = new URLSearchParams(location.search), k0 = qs.get('k'); if (qs.get('o')) sel[k0] = qs.get('o'); if (k0 && (qs.get('n') || qs.get('ord'))) { CFG[k0] = {}; if (qs.get('n')) CFG[k0].n = +qs.get('n'); if (qs.get('ord')) CFG[k0].ord = qs.get('ord'); }   // 세부 설정을 주소로도 (확인용)
