@@ -1,6 +1,6 @@
 {
  "name": "쿠쿠홀딩스",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "쿠쿠홀딩스",
  "code": "192400",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 3100.0,
    "payout": 31.56,
    "yield": 2.4,
-   "dps_adj": 3100.0
+   "dps_adj": 620.0
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 4100.0,
    "payout": 4.01,
    "yield": 2.5,
-   "dps_adj": 4100.0
+   "dps_adj": 820.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 3000.0,
    "payout": 22.04,
    "yield": 2.5,
-   "dps_adj": 3000.0
+   "dps_adj": 600.0
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 3000.0,
    "payout": 23.48,
    "yield": 2.9,
-   "dps_adj": 3000.0
+   "dps_adj": 600.0
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 3300.0,
    "payout": 19.22,
    "yield": 3.3,
-   "dps_adj": 3300.0
+   "dps_adj": 660.0
   },
   {
    "p": 2021,
@@ -80,10 +80,10 @@
    "assets": 10708.9,
    "liab": 1841.5,
    "equity": 8867.4,
-   "dps": null,
+   "dps": 700.0,
    "payout": 15.02,
-   "yield": null,
-   "dps_adj": null
+   "yield": 3.6,
+   "dps_adj": 700.0
   },
   {
    "p": 2022,
@@ -93,10 +93,10 @@
    "assets": 11495.3,
    "liab": 1817.6,
    "equity": 9677.7,
-   "dps": null,
+   "dps": 800.0,
    "payout": 21.3,
-   "yield": null,
-   "dps_adj": null
+   "yield": 4.8,
+   "dps_adj": 800.0
   },
   {
    "p": 2023,
@@ -106,10 +106,10 @@
    "assets": 12481.1,
    "liab": 1703.7,
    "equity": 10777.4,
-   "dps": null,
+   "dps": 1100.0,
    "payout": 28.3,
-   "yield": null,
-   "dps_adj": null
+   "yield": 6.6,
+   "dps_adj": 1100.0
   },
   {
    "p": 2024,
@@ -119,10 +119,10 @@
    "assets": 13698.7,
    "liab": 1734.6,
    "equity": 11964.1,
-   "dps": null,
+   "dps": 1200.0,
    "payout": 27.21,
-   "yield": null,
-   "dps_adj": null
+   "yield": 5.0,
+   "dps_adj": 1200.0
   },
   {
    "p": 2025,

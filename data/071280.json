@@ -1,6 +1,6 @@
 {
  "name": "로체시스템즈",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "로체시스템즈",
  "code": "071280",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 50.0,
    "payout": 10.03,
    "yield": 0.41,
-   "dps_adj": 50.0
+   "dps_adj": 25.0
   },
   {
    "p": 2017,
@@ -28,10 +28,10 @@
    "assets": 851.2,
    "liab": 178.3,
    "equity": 673.0,
-   "dps": null,
+   "dps": 20.0,
    "payout": 9.16,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.4,
+   "dps_adj": 20.0
   },
   {
    "p": 2018,
@@ -80,10 +80,10 @@
    "assets": 1235.5,
    "liab": 399.8,
    "equity": 835.7,
-   "dps": null,
+   "dps": 20.0,
    "payout": 3.15,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.3,
+   "dps_adj": 20.0
   },
   {
    "p": 2022,
@@ -93,10 +93,10 @@
    "assets": 1337.6,
    "liab": 293.0,
    "equity": 1044.6,
-   "dps": null,
+   "dps": 50.0,
    "payout": 3.67,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.6,
+   "dps_adj": 50.0
   },
   {
    "p": 2023,
@@ -106,10 +106,10 @@
    "assets": 1367.8,
    "liab": 251.5,
    "equity": 1116.3,
-   "dps": null,
+   "dps": 50.0,
    "payout": 8.4,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.8,
+   "dps_adj": 50.0
   },
   {
    "p": 2024,
@@ -119,10 +119,10 @@
    "assets": 1574.7,
    "liab": 352.2,
    "equity": 1222.5,
-   "dps": null,
+   "dps": 50.0,
    "payout": 6.15,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.3,
+   "dps_adj": 50.0
   },
   {
    "p": 2025,
@@ -132,10 +132,10 @@
    "assets": 1623.7,
    "liab": 246.0,
    "equity": 1377.7,
-   "dps": null,
+   "dps": 50.0,
    "payout": 6.24,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.6,
+   "dps_adj": 50.0
   }
  ],
  "quarterly": [

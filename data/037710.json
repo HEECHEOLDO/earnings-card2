@@ -1,6 +1,6 @@
 {
  "name": "광주신세계",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "광주신세계",
  "code": "037710",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 1250.0,
    "payout": 4.39,
    "yield": 0.51,
-   "dps_adj": 1250.0
+   "dps_adj": 250.0
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 1250.0,
    "payout": 4.18,
    "yield": 0.55,
-   "dps_adj": 1250.0
+   "dps_adj": 250.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 3000.0,
    "payout": 10.64,
    "yield": 1.68,
-   "dps_adj": 3000.0
+   "dps_adj": 600.0
   },
   {
    "p": 2019,
@@ -54,10 +54,10 @@
    "assets": 7524.2,
    "liab": 912.3,
    "equity": 6611.9,
-   "dps": null,
+   "dps": 3500.0,
    "payout": 11.68,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.11,
+   "dps_adj": 700.0
   },
   {
    "p": 2020,
@@ -67,10 +67,10 @@
    "assets": 7844.3,
    "liab": 861.6,
    "equity": 6982.7,
-   "dps": null,
+   "dps": 3500.0,
    "payout": 12.91,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.28,
+   "dps_adj": 700.0
   },
   {
    "p": 2021,
@@ -80,10 +80,10 @@
    "assets": 8522.8,
    "liab": 1064.7,
    "equity": 7458.1,
-   "dps": null,
+   "dps": 8500.0,
    "payout": 25.82,
-   "yield": null,
-   "dps_adj": null
+   "yield": 4.76,
+   "dps_adj": 1700.0
   },
   {
    "p": 2022,
@@ -93,10 +93,10 @@
    "assets": 9134.5,
    "liab": 1235.4,
    "equity": 7899.1,
-   "dps": null,
+   "dps": 2200.0,
    "payout": 30.74,
-   "yield": null,
-   "dps_adj": null
+   "yield": 6.6,
+   "dps_adj": 2200.0
   },
   {
    "p": 2023,
@@ -106,10 +106,10 @@
    "assets": 9344.7,
    "liab": 1152.6,
    "equity": 8192.1,
-   "dps": null,
+   "dps": 2200.0,
    "payout": 36.27,
-   "yield": null,
-   "dps_adj": null
+   "yield": 7.03,
+   "dps_adj": 2200.0
   },
   {
    "p": 2024,

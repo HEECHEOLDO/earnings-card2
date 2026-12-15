@@ -1,6 +1,6 @@
 {
  "name": "한국석유공업",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "한국석유공업",
  "code": "004090",
  "market": "코스피",
@@ -15,10 +15,10 @@
    "assets": 2622.3,
    "liab": 1232.5,
    "equity": 1389.8,
-   "dps": null,
+   "dps": 1500.0,
    "payout": 8.09,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.46,
+   "dps_adj": 75.0
   },
   {
    "p": 2017,
@@ -28,10 +28,10 @@
    "assets": 2848.3,
    "liab": 1380.8,
    "equity": 1467.5,
-   "dps": null,
+   "dps": 2000.0,
    "payout": 13.3,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.04,
+   "dps_adj": 100.0
   },
   {
    "p": 2018,
@@ -41,10 +41,10 @@
    "assets": 3072.9,
    "liab": 1595.8,
    "equity": 1477.1,
-   "dps": null,
+   "dps": 1500.0,
    "payout": 21.3,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.13,
+   "dps_adj": 75.0
   },
   {
    "p": 2019,
@@ -67,10 +67,10 @@
    "assets": 3164.9,
    "liab": 1724.7,
    "equity": 1440.2,
-   "dps": null,
+   "dps": 1600.0,
    "payout": 15.1,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.64,
+   "dps_adj": 80.0
   },
   {
    "p": 2021,
@@ -80,10 +80,10 @@
    "assets": 3421.3,
    "liab": 1882.0,
    "equity": 1539.3,
-   "dps": null,
+   "dps": 110.0,
    "payout": 12.0,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.0,
+   "dps_adj": 110.0
   },
   {
    "p": 2022,
@@ -93,10 +93,10 @@
    "assets": 3470.7,
    "liab": 1833.3,
    "equity": 1637.4,
-   "dps": null,
+   "dps": 110.0,
    "payout": 12.2,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.1,
+   "dps_adj": 110.0
   },
   {
    "p": 2023,

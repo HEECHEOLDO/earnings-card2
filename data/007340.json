@@ -1,6 +1,6 @@
 {
  "name": "DN오토모티브",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "DN오토모티브",
  "code": "007340",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 350.0,
    "payout": 9.06,
    "yield": 1.41,
-   "dps_adj": 350.0
+   "dps_adj": 875.0
   },
   {
    "p": 2017,
@@ -28,10 +28,10 @@
    "assets": 7786.3,
    "liab": 2658.3,
    "equity": 5127.9,
-   "dps": null,
+   "dps": 700.0,
    "payout": 11.43,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.24,
+   "dps_adj": 700.0
   },
   {
    "p": 2018,
@@ -106,10 +106,10 @@
    "assets": 45673.9,
    "liab": 31729.7,
    "equity": 13944.2,
-   "dps": null,
+   "dps": 3000.0,
    "payout": 9.41,
-   "yield": null,
-   "dps_adj": null
+   "yield": 4.19,
+   "dps_adj": 3000.0
   },
   {
    "p": 2024,

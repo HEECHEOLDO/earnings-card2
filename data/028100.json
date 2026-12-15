@@ -15,10 +15,10 @@
    "assets": 2988.7,
    "liab": 1494.4,
    "equity": 1494.3,
-   "dps": null,
+   "dps": 200.0,
    "payout": 19.88,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.0,
+   "dps_adj": 200.0
   },
   {
    "p": 2017,
@@ -28,10 +28,10 @@
    "assets": 2576.3,
    "liab": 1014.0,
    "equity": 1562.4,
-   "dps": null,
+   "dps": 200.0,
    "payout": 15.98,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.7,
+   "dps_adj": 200.0
   },
   {
    "p": 2018,
@@ -41,10 +41,10 @@
    "assets": 2847.6,
    "liab": 1100.0,
    "equity": 1747.6,
-   "dps": null,
+   "dps": 200.0,
    "payout": 12.07,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.2,
+   "dps_adj": 200.0
   },
   {
    "p": 2019,
@@ -54,10 +54,10 @@
    "assets": 3222.7,
    "liab": 1283.9,
    "equity": 1938.8,
-   "dps": null,
+   "dps": 200.0,
    "payout": 11.87,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.1,
+   "dps_adj": 200.0
   },
   {
    "p": 2020,
@@ -67,10 +67,10 @@
    "assets": 3348.4,
    "liab": 1433.0,
    "equity": 1915.4,
-   "dps": null,
+   "dps": 75.0,
    "payout": 41.5,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.5,
+   "dps_adj": 75.0
   },
   {
    "p": 2021,
@@ -80,10 +80,10 @@
    "assets": 3508.3,
    "liab": 1464.3,
    "equity": 2043.9,
-   "dps": null,
+   "dps": 350.0,
    "payout": 103.4,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.0,
+   "dps_adj": 350.0
   },
   {
    "p": 2022,
@@ -106,10 +106,10 @@
    "assets": 3909.3,
    "liab": 1620.2,
    "equity": 2289.2,
-   "dps": null,
+   "dps": 500.0,
    "payout": 69.21,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 500.0
   },
   {
    "p": 2024,
@@ -119,10 +119,10 @@
    "assets": 4002.5,
    "liab": 1731.5,
    "equity": 2271.0,
-   "dps": null,
+   "dps": 500.0,
    "payout": 57.52,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 500.0
   },
   {
    "p": 2025,
@@ -132,10 +132,10 @@
    "assets": 4551.5,
    "liab": 2265.6,
    "equity": 2285.9,
-   "dps": null,
+   "dps": 600.0,
    "payout": 38.85,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 600.0
   }
  ],
  "quarterly": [

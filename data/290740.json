@@ -1,6 +1,6 @@
 {
  "name": "액트로",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "액트로",
  "code": "290740",
  "market": "코스닥",
@@ -15,10 +15,10 @@
    "assets": 890.4,
    "liab": 260.1,
    "equity": 630.3,
-   "dps": null,
+   "dps": 400.0,
    "payout": 13.8,
    "yield": 3.1,
-   "dps_adj": null
+   "dps_adj": 200.0
   },
   {
    "p": 2019,

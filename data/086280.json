@@ -1,6 +1,6 @@
 {
  "name": "현대글로비스",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "현대글로비스",
  "code": "086280",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 3000.0,
    "payout": 22.3,
    "yield": 1.9,
-   "dps_adj": 3000.0
+   "dps_adj": 1500.0
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 3000.0,
    "payout": 16.5,
    "yield": 2.2,
-   "dps_adj": 3000.0
+   "dps_adj": 1500.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 3300.0,
    "payout": 28.3,
    "yield": 2.5,
-   "dps_adj": 3300.0
+   "dps_adj": 1650.0
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 3500.0,
    "payout": 26.1,
    "yield": 2.4,
-   "dps_adj": 3500.0
+   "dps_adj": 1750.0
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 3500.0,
    "payout": 21.7,
    "yield": 1.9,
-   "dps_adj": 3500.0
+   "dps_adj": 1750.0
   },
   {
    "p": 2021,
@@ -83,7 +83,7 @@
    "dps": 3800.0,
    "payout": 18.2,
    "yield": 2.2,
-   "dps_adj": 3800.0
+   "dps_adj": 1900.0
   },
   {
    "p": 2022,
@@ -96,7 +96,7 @@
    "dps": 5700.0,
    "payout": 18.0,
    "yield": 3.3,
-   "dps_adj": 5700.0
+   "dps_adj": 2850.0
   },
   {
    "p": 2023,
@@ -106,10 +106,10 @@
    "assets": 147250.2,
    "liab": 69411.0,
    "equity": 77839.2,
-   "dps": null,
+   "dps": 6300.0,
    "payout": 22.3,
-   "yield": null,
-   "dps_adj": null
+   "yield": 3.7,
+   "dps_adj": 3150.0
   },
   {
    "p": 2024,

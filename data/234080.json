@@ -1,6 +1,6 @@
 {
  "name": "JW생명과학",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "JW생명과학",
  "code": "234080",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 600.0,
    "payout": 31.3,
    "yield": 12.0,
-   "dps_adj": 600.0
+   "dps_adj": 300.0
   },
   {
    "p": 2017,
@@ -28,10 +28,10 @@
    "assets": 1985.3,
    "liab": 964.3,
    "equity": 1021.0,
-   "dps": null,
+   "dps": 1000.0,
    "payout": 47.2,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.42,
+   "dps_adj": 500.0
   },
   {
    "p": 2018,
@@ -41,10 +41,10 @@
    "assets": 2008.6,
    "liab": 916.0,
    "equity": 1092.6,
-   "dps": null,
+   "dps": 500.0,
    "payout": 50.0,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.32,
+   "dps_adj": 500.0
   },
   {
    "p": 2019,
@@ -54,10 +54,10 @@
    "assets": 2014.0,
    "liab": 787.9,
    "equity": 1226.2,
-   "dps": null,
+   "dps": 500.0,
    "payout": 50.0,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.55,
+   "dps_adj": 500.0
   },
   {
    "p": 2020,
@@ -67,10 +67,10 @@
    "assets": 2144.0,
    "liab": 819.1,
    "equity": 1324.9,
-   "dps": null,
+   "dps": 500.0,
    "payout": 50.0,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.3,
+   "dps_adj": 500.0
   },
   {
    "p": 2021,
@@ -106,10 +106,10 @@
    "assets": 2558.4,
    "liab": 964.4,
    "equity": 1593.9,
-   "dps": null,
+   "dps": 500.0,
    "payout": 27.51,
-   "yield": null,
-   "dps_adj": null
+   "yield": 3.8,
+   "dps_adj": 500.0
   },
   {
    "p": 2024,
@@ -119,10 +119,10 @@
    "assets": 3253.2,
    "liab": 1248.8,
    "equity": 2004.4,
-   "dps": null,
+   "dps": 500.0,
    "payout": 17.6,
-   "yield": null,
-   "dps_adj": null
+   "yield": 4.4,
+   "dps_adj": 500.0
   },
   {
    "p": 2025,
@@ -132,10 +132,10 @@
    "assets": 3182.1,
    "liab": 976.3,
    "equity": 2205.8,
-   "dps": null,
+   "dps": 550.0,
    "payout": 29.77,
-   "yield": null,
-   "dps_adj": null
+   "yield": 4.4,
+   "dps_adj": 550.0
   }
  ],
  "quarterly": [

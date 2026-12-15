@@ -1,6 +1,6 @@
 {
  "name": "BGF에코머티리얼즈",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "BGF에코머티리얼즈",
  "code": "126600",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 150.0,
    "payout": 11.87,
    "yield": 1.07,
-   "dps_adj": 150.0
+   "dps_adj": 75.0
   },
   {
    "p": 2017,
@@ -28,10 +28,10 @@
    "assets": 1422.9,
    "liab": 441.5,
    "equity": 981.4,
-   "dps": null,
+   "dps": 70.0,
    "payout": 26.45,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.48,
+   "dps_adj": 70.0
   },
   {
    "p": 2018,
@@ -41,10 +41,10 @@
    "assets": 1673.8,
    "liab": 656.8,
    "equity": 1017.0,
-   "dps": null,
+   "dps": 70.0,
    "payout": 30.52,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.32,
+   "dps_adj": 70.0
   },
   {
    "p": 2019,
@@ -54,10 +54,10 @@
    "assets": 1564.1,
    "liab": 473.0,
    "equity": 1091.1,
-   "dps": null,
+   "dps": 70.0,
    "payout": 16.49,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.84,
+   "dps_adj": 70.0
   },
   {
    "p": 2020,
@@ -67,10 +67,10 @@
    "assets": 1504.2,
    "liab": 317.5,
    "equity": 1186.7,
-   "dps": null,
+   "dps": 100.0,
    "payout": 15.91,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.44,
+   "dps_adj": 100.0
   },
   {
    "p": 2021,
@@ -80,10 +80,10 @@
    "assets": 3067.6,
    "liab": 1506.3,
    "equity": 1561.3,
-   "dps": null,
+   "dps": 100.0,
    "payout": 300.13,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.9,
+   "dps_adj": 100.0
   },
   {
    "p": 2022,
@@ -93,10 +93,10 @@
    "assets": 3521.4,
    "liab": 1502.0,
    "equity": 2019.5,
-   "dps": null,
+   "dps": 100.0,
    "payout": 10.04,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.93,
+   "dps_adj": 100.0
   },
   {
    "p": 2023,
@@ -119,10 +119,10 @@
    "assets": 7152.4,
    "liab": 2213.2,
    "equity": 4939.3,
-   "dps": null,
+   "dps": 50.0,
    "payout": 20.79,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.79,
+   "dps_adj": 50.0
   },
   {
    "p": 2025,
@@ -132,10 +132,10 @@
    "assets": 7817.3,
    "liab": 2820.6,
    "equity": 4996.7,
-   "dps": null,
+   "dps": 50.0,
    "payout": 22.15,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.24,
+   "dps_adj": 50.0
   }
  ],
  "quarterly": [

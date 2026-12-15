@@ -80,10 +80,10 @@
    "assets": 1690.9,
    "liab": 730.1,
    "equity": 960.7,
-   "dps": null,
+   "dps": 100.0,
    "payout": 20.9,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.3,
+   "dps_adj": 100.0
   },
   {
    "p": 2022,
@@ -106,10 +106,10 @@
    "assets": 2912.6,
    "liab": 1793.1,
    "equity": 1119.4,
-   "dps": null,
+   "dps": 200.0,
    "payout": 33.91,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.8,
+   "dps_adj": 200.0
   },
   {
    "p": 2024,
@@ -132,10 +132,10 @@
    "assets": 2468.7,
    "liab": 970.5,
    "equity": 1498.2,
-   "dps": null,
+   "dps": 700.0,
    "payout": 26.1,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.5,
+   "dps_adj": 700.0
   }
  ],
  "quarterly": [

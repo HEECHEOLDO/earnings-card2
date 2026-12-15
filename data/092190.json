@@ -1,6 +1,6 @@
 {
  "name": "서울바이오시스",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "서울바이오시스",
  "code": "092190",
  "market": "코스닥",
@@ -15,10 +15,10 @@
    "assets": 5790.8,
    "liab": 3915.9,
    "equity": 1874.9,
-   "dps": null,
+   "dps": 38.0,
    "payout": 25.9,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 15.2
   },
   {
    "p": 2020,
@@ -28,10 +28,10 @@
    "assets": 5828.8,
    "liab": 3635.5,
    "equity": 2193.4,
-   "dps": null,
+   "dps": 143.0,
    "payout": 50.1,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 57.2
   },
   {
    "p": 2021,

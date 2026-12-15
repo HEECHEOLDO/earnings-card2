@@ -28,10 +28,10 @@
    "assets": 2985.1,
    "liab": 1633.0,
    "equity": 1352.0,
-   "dps": null,
+   "dps": 50.0,
    "payout": 29.7,
    "yield": 0.8,
-   "dps_adj": null
+   "dps_adj": 50.0
   },
   {
    "p": 2018,
@@ -119,10 +119,10 @@
    "assets": 5287.6,
    "liab": 1645.2,
    "equity": 3642.4,
-   "dps": null,
+   "dps": 100.0,
    "payout": 6.0,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.6,
+   "dps_adj": 100.0
   },
   {
    "p": 2025,

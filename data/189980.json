@@ -1,6 +1,6 @@
 {
  "name": "흥국에프엔비",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "흥국에프엔비",
  "code": "189980",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 100.0,
    "payout": 20.6,
    "yield": 20.0,
-   "dps_adj": 100.0
+   "dps_adj": 20.0
   },
   {
    "p": 2017,
@@ -28,10 +28,10 @@
    "assets": 702.3,
    "liab": 128.2,
    "equity": 574.1,
-   "dps": null,
+   "dps": 50.0,
    "payout": 13.4,
-   "yield": null,
-   "dps_adj": null
+   "yield": 10.0,
+   "dps_adj": 10.0
   },
   {
    "p": 2018,
@@ -41,10 +41,10 @@
    "assets": 818.5,
    "liab": 221.2,
    "equity": 597.3,
-   "dps": null,
+   "dps": 100.0,
    "payout": 25.4,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.6,
+   "dps_adj": 20.0
   },
   {
    "p": 2019,

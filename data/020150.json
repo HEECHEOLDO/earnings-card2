@@ -54,10 +54,10 @@
    "assets": 10369.3,
    "liab": 2214.8,
    "equity": 8154.5,
-   "dps": null,
+   "dps": 50.0,
    "payout": 4.9,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.1,
+   "dps_adj": 50.0
   },
   {
    "p": 2020,
@@ -67,10 +67,10 @@
    "assets": 10810.1,
    "liab": 2273.8,
    "equity": 8536.3,
-   "dps": null,
+   "dps": 200.0,
    "payout": 21.6,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.4,
+   "dps_adj": 200.0
   },
   {
    "p": 2021,
