@@ -462,7 +462,7 @@ def fetch_dividend(corp_code, year):
         if knd and ("우선" in knd or "의결권없" in knd):
             continue
         is_common = (not knd) or ("보통" in knd) or ("의결권있" in knd)
-        if "주당현금배당금" in se and ("기말" in knd or "중간" in knd or "분기" in knd):   # 기말·중간 배당을 나눠 적은 회사 (매일홀딩스) — 한 해 합계
+        if "주당현금배당금" in se and ("기말" in knd or "결산" in knd or "중간" in knd or "분기" in knd):   # 기말·중간 배당을 나눠 적은 회사 (매일홀딩스) — 한 해 합계
             parts.append(val)
             continue
 
