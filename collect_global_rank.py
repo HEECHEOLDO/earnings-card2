@@ -24,7 +24,8 @@ def get(u, tries=3):
         except Exception as e:                    # noqa: BLE001
             if "404" in str(e):
                 return ""
-            time.sleep(3 + i * 4)
+            print("   받기 실패", u, e, flush=True)
+            time.sleep(5 + i * 8)
     return ""
 
 
@@ -160,10 +161,13 @@ def main():
     if want_hist:
         cands = {r["slug"]: r for r in now}
         for p in range(1, 6):                       # 회사 순위 1~500위 — 예전 큰 회사(GE·씨티·인텔·페트로차이나…)도 지금 목록 안에 있다
-            for r in rows_of(get(BASE + ("/page/%d/" % p if p > 1 else "/"))):
+            pg = get(BASE + ("/page/%d/" % p if p > 1 else "/"))
+            rs = rows_of(pg)
+            print("  회사 순위 %d쪽: 글 %d · 줄 %d" % (p, len(pg), len(rs)), flush=True)
+            for r in rs:
                 r["kind"] = "stock"
                 cands.setdefault(r["slug"], r)
-            time.sleep(1)
+            time.sleep(3)
         print("연말 표 읽을 곳", len(cands))
         hist = {}
         for i, (slug, r) in enumerate(cands.items()):
