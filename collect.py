@@ -448,6 +448,7 @@ def fetch_dividend(corp_code, year):
         return {"dps": None, "payout": None, "yield": None}
 
     out = {"dps": None, "payout": None, "yield": None}
+    parts = []
     for r in res.get("list", []):
         se = (r.get("se") or "").replace(" ", "")
         knd = (r.get("stock_knd") or "").replace(" ", "")
@@ -457,10 +458,13 @@ def fetch_dividend(corp_code, year):
         if val is None:
             continue
 
-        # 우선주 줄은 건너뛴다. 보통주 줄이나 종류 표기가 없는 줄만 쓴다.
-        if knd and "우선" in knd:
+        # 우선주(=의결권 없는 주) 줄은 건너뛴다. 보통주(=의결권 있는 주) 줄이나 종류 표기가 없는 줄만 쓴다. (KCC·신라교역은 '의결권 있는 주'로 적는다)
+        if knd and ("우선" in knd or "의결권없" in knd):
             continue
-        is_common = (not knd) or ("보통" in knd)
+        is_common = (not knd) or ("보통" in knd) or ("의결권있" in knd)
+        if "주당현금배당금" in se and ("기말" in knd or "중간" in knd or "분기" in knd):   # 기말·중간 배당을 나눠 적은 회사 (매일홀딩스) — 한 해 합계
+            parts.append(val)
+            continue
 
         if "주당현금배당금" in se and is_common:
             if out["dps"] is None:          # 먼저 찾은 값을 지킨다 (덮어쓰지 않음)
@@ -473,6 +477,8 @@ def fetch_dividend(corp_code, year):
         elif "현금배당수익률" in se and is_common:
             if out["yield"] is None:
                 out["yield"] = val
+    if out["dps"] is None and parts:
+        out["dps"] = sum(parts)
     return out
 
 
