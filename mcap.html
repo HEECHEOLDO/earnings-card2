@@ -380,7 +380,8 @@
     var k = Math.min(+n, vals.length), tot = 0;
     for (var i = 0; i < k; i++) tot += vals[i];
     var won = money(tot);
-    if (isUSmk(mk) && fx && tot > 0) won += ' (' + krw(tot * fx) + ')';   // 미국: 달러 옆에 그날(그해 말) 환율로 원화
+    if (mk === 'krus' && fx && tot > 0) won = krw(tot * fx);              // 국내+미국: 원화만
+    else if (isUSmk(mk) && fx && tot > 0) won += ' (' + krw(tot * fx) + ')';   // 미국: 달러 옆에 그날(그해 말) 환율로 원화
     else if (!isUSmk(mk)) won += ' 원';                                      // 국내: 3,091조 원
     var sumTxt = k ? (pc ? a[0] + '년 말 · ' : '') + (k < +n ? k + '개' : '상위 ' + k + '개') + ' 시가총액 : ' + won : '';
     document.getElementById('sub').value = [extra, sumTxt].filter(Boolean).join(' · ');
@@ -629,8 +630,8 @@
     ["Chemical|Plastic", "🧪"], ["Metal|Steel|Mining|Gold|Precious", "⛏️"], ["Construction|Building|Homebuild|Engineering", "🏗️"],
     ["Machinery|Industrial|Electrical Products|Equipment", "⚙️"], ["Tobacco", "🚬"], ["Technology", "💻"], ["Consumer", "🛒"]];
   // 미국 국기 — 높이 h, 왼쪽 위 (x, y), 폭 1.9h
-  function drawUSFlag(c, x, y, h) {
-    var w = h * 1.9, sh = h / 13, cw = w * 0.4, ch = sh * 7;
+  function drawUSFlag(c, x, y, h, wq) {
+    var w = wq || h * 1.9, sh = h / 13, cw = w * 0.4, ch = sh * 7;
     c.save();
     c.beginPath(); if (c.roundRect) c.roundRect(x, y, w, h, h * 0.08); else c.rect(x, y, w, h); c.clip();
     c.fillStyle = '#ffffff'; c.fillRect(x, y, w, h);
@@ -679,7 +680,7 @@
     if (!icon) return 0;
     var mid = y - ns * 0.37;
     if (icon === 'KR') { var h = ns * 0.66; if (!dry) drawTaegeuk(c, x, mid - h / 2, h); return h * 1.5 + ns * 0.24; }
-    if (icon === 'KRUS') { var hk = ns * 0.66; if (!dry) { drawTaegeuk(c, x, mid - hk / 2, hk); drawUSFlag(c, x + hk * 1.5 + ns * 0.12, mid - hk / 2, hk); } return hk * 1.5 + ns * 0.12 + hk * 1.9 + ns * 0.24; }
+    if (icon === 'KRUS') { var hk = ns * 0.66; if (!dry) { drawTaegeuk(c, x, mid - hk / 2, hk); drawUSFlag(c, x + hk * 1.5 + ns * 0.12, mid - hk / 2, hk, hk * 1.5); } return hk * 1.5 + ns * 0.12 + hk * 1.5 + ns * 0.24; }   // 두 국기를 같은 크기로
     if (icon === 'US') { var hu = ns * 0.66; if (!dry) drawUSFlag(c, x, mid - hu / 2, hu); return hu * 1.9 + ns * 0.24; }
     c.save(); c.font = Math.round(ns * 0.86) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
     var w = c.measureText(icon).width;
