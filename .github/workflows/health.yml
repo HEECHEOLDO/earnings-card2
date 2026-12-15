@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: health-check
@@ -31,6 +32,12 @@ jobs:
         env:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
         run: python3 check_health.py || python3 check_health.py --local
+
+      - name: 멈춘 수집 다시 돌리기 (예약 실행이 빠진 날)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for w in $(python3 tools/watchdog.py); do gh workflow run "$w" --ref main && echo "$w 다시 돌림"; done || true
 
       - name: 오늘의 업데이트 (지난 24시간에 새로 들어온 것)
         run: python3 make_updates.py || echo "::warning::오늘의 업데이트를 만들지 못했습니다"

@@ -1,0 +1,26 @@
+# 수집 지킴이 — 예약 실행이 빠져 시가총액 자료가 멈추면 그 워크플로를 다시 돌린다 (2026-12-15)
+name: 수집 지킴이
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: write
+concurrency:
+  group: watchdog
+  cancel-in-progress: true
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 멈춘 수집 다시 돌리기
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for w in $(python3 tools/watchdog.py); do
+            if gh run list -w "$w" -L 3 --json status -q '.[].status' | grep -qE 'queued|in_progress|waiting|pending'; then echo "$w 이미 도는 중"; continue; fi
+            gh workflow run "$w" --ref main && echo "$w 다시 돌림"
+          done
