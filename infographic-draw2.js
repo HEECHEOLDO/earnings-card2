@@ -437,7 +437,14 @@
     for (i = 0; i < RB.length; i++) if (ribHit(RB[i], a, 3 - k)) { if (!all) return 1; n += 1; }
     return n;
   }
-  function group(X, lines, cands) {
+  // 막대 이름표: 후보를 '자기 막대에서 가까운 순서'로 — 앞 후보들이 다 막히면 멀리 떠 있던 것 (동원F&B 영업비용, 2026-12)
+  function gap(b, r) { var dx = Math.max(r[0] - b.x1, b.x0 - r[2], 0), dy = Math.max(r[1] - b.y1, b.y0 - r[3], 0); return Math.sqrt(dx * dx + dy * dy); }
+  function near(X, lines, cands, bar) {
+    return cands.map(function (c, i) { return [gap(boxOf(X, lines, c), bar) + i * 0.01, c]; })
+      .sort(function (p, q) { return p[0] - q[0]; }).map(function (p) { return p[1]; });
+  }
+  function group(X, lines, cands, bar, tag) {
+    if (bar) cands = near(X, lines, cands, bar);
     var pick = cands[0];
     var found = false;
     for (var i = 0; i < cands.length; i++) if (!clash(boxOf(X, lines, cands[i]))) { pick = cands[i]; found = true; break; }
@@ -451,6 +458,7 @@
       var bs = 1e9;
       for (i = 0; i < cands.length; i++) { var sc = clash(boxOf(X, lines, cands[i]), 1) + i * 0.001; if (sc < bs) { bs = sc; pick = cands[i]; } }
     }
+    if (bar && tag) { var gd = gap(boxOf(X, lines, pick), bar); if (gd > 40) (window.__farLab = window.__farLab || []).push(tag + ' ' + Math.round(gd)); }
     GID++;
     lines.forEach(function (l) { txt(X, l[0], pick[0], pick[1] + l[4], l[1], l[2], l[3], pick[2] || 'center'); });
     return pick;
@@ -907,8 +915,10 @@
     if (ew > x3 - 10 - (x2 + nw) - 12) { ex = x3 + nw / 2; ea = 'center'; ey = g.yE + g.hE + 26 * FS; }   // 기둥 사이가 좁으면 영업비용 막대 아래로
     var lnE = [['영업비용', 700, Math.round(19 * FS), RD, 0], [m(opex), 900, Math.round(26 * FS), RD, 28 * FS]], cE = [];   // 법인세·연구개발비와 같은 크기
     [0, 16, -16, 32, -32, 50, -50, 72, -72, 96, 120].forEach(function (dy) { cE.push([ex, ey + dy, ea]); });
-    [0, 20, 44, 70].forEach(function (dy) { [0, 0.5, -0.5, 1].forEach(function (k) { cE.push([x3 + nw / 2 + k * ew / 2, g.yE + g.hE + 26 * FS + dy, 'center']); }); });   // 영업비용 막대 바로 아래
-    group(X, lnE, cE);
+    [0, 20, 44, 70].forEach(function (dy) { [0, 0.5, -0.5, 1, -1].forEach(function (k) { cE.push([x3 + nw / 2 + k * ew / 2, g.yE + g.hE + 26 * FS + dy, 'center']); }); });   // 영업비용 막대 바로 아래
+    [0, 20, 44].forEach(function (dy) { cE.push([x3 + nw, g.yE + g.hE + 26 * FS + dy, 'right']); cE.push([x3 - 6, g.yE + g.hE + 26 * FS + dy, 'right']); });   // 막대 아래 왼쪽으로 (오른쪽은 세부 비용 리본이 내려간다)
+    [0, 0.25, 0.5].forEach(function (k) { cE.push([x3 - 10, g.yE + 19 * FS + k * g.hE, 'right']); });   // 막대 왼쪽 위쪽
+    group(X, lnE, cE, [x3, g.yE, x3 + nw, g.yE + Math.max(2, g.hE)], '영업비용');
     if (hasG) {   // 매출원가 이름표 — 영업비용 이름표와 부딪히면 그 아래로
       var cy = g.yC + Math.min(g.hC, 220) / 2, cw = Math.max(tw('매출원가', 700, Math.round(19 * FS)), tw(m(cogs), 900, Math.round(26 * FS)));
       var down = (window.__flowDir || 'down') === 'down', cx = x2 + nw + 12, ca = 'left';
@@ -920,7 +930,7 @@
       [0, 20, 40, 64, 90, 120, -20].forEach(function (dy) { cC.push([cx, cy + dy, ca]); });
       [0, 20, 44].forEach(function (dy) { [0, -0.5, 0.5].forEach(function (k) { cC.push([x2 + nw / 2 + k * cw / 2, g.yC + Math.max(2, g.hC) + 30 * FS + dy, 'center']); }); });   // 매출원가 막대 바로 아래
       [0, 30, 60].forEach(function (dy) { cC.push([x2 - 10, Math.max(cy, g.yR + g.hR + 24 * FS + 8) + dy, 'right']); });
-      group(X, lnC, cC);
+      group(X, lnC, cC, [x2, g.yC, x2 + nw, g.yC + Math.max(2, g.hC)], '매출원가');
     }
     var rx = x4 + nw + 10, mw = R - rx, lastR = -1e9;
     var rl = (NL ? [] : [{ n: ni >= 0 ? '순이익' : '순손실', v: m(Math.abs(ni)), sub: mg('이익률', ni), y: g.yN + Math.min(g.hN, 120) / 2, c: ni >= 0 ? GN : RD, big: 1 }]).concat(g.right.map(function (r) { return { n: r.n, v: m(r.v), y: r.y + r.h / 2, c: RD, from: r.from }; }));
