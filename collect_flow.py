@@ -150,7 +150,7 @@ def us_one(t, cik):
 
 
 # ------------------------------------------------------------------ 공시 원본(XBRL): 3개월 손익 + 매출 종류
-DOC_VER = 5                                        # 국내: 보고서 원문 대체(매출 구분·판관비 세부) — 세부가 없던 회사만 다시 · 3: 매출유형·품목 표(행 병합) · 4: 사업부문 매출 표(기간 칸 병합·단순합계) 새 읽기 · 5: '매출 및 수주상황' 아래 매출 실적 표
+DOC_VER = 6                                        # 국내: 보고서 원문 대체(매출 구분·판관비 세부) — 세부가 없던 회사만 다시 · 3: 매출유형·품목 표(행 병합) · 4: 사업부문 매출 표(기간 칸 병합·단순합계) 새 읽기 · 5: '매출 및 수주상황' 아래 매출 실적 표
 US_VER = 3                                         # 미국 읽는 법이 바뀌면 올림 — 세부·매출 구분이 없던(또는 달력 분기 대체값) 미국 회사만 다시
 UL_VER = 7                                         # 비상장(감사보고서) 읽는 법이 바뀌면 올림 — 비상장만 다시
 VER = 9                                            # 계산 방식이 바뀌면 올려서 다시 계산
@@ -683,6 +683,11 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
                     v.pop("seg_note", None); v["seg_from"] = "부문 표 누적 빼기"; want_s = False
                 else:
                     v["seg_err"] = "부문 표 누적 빼기 검산 안 맞음"
+    if want_s and tabs and v.get("rev"):          # 주석의 매출(수익) 구분 표 — 비상장 감사보고서와 같은 읽기 (합이 이번 분기 매출과 맞을 때만, 2026-12)
+        sg = FA.note_segs(tabs, v["rev"])
+        if sg:
+            v["segs"] = sg
+            v.pop("seg_note", None); v["seg_from"] = "주석 매출 표"; want_s = False
     if want_i and tabs:                           # 금액 칸을 여럿 본다 (분기보고서 주석: 3개월 · 누적 …) — 합계가 이번 기간 숫자와 맞는 칸만
         det = FA._breakdown(tabs, sga_t, OPX_H if opx_only else SGA_H, FA.SGA_KEEP, SGA_DROP, min_rows=4, cols=(0, 1, 2, 3))
         it = FA._group(det, sga_t, "기타 영업비용" if opx_only else "기타 판관비") if sga_ok(det) else []
