@@ -131,22 +131,41 @@ def logo_path(slug, m):
         return "us/" + t
     f = "logo/global/%s.png" % slug
     if not os.path.exists(f) and m.get("logo"):
-        try:
-            b = urllib.request.urlopen(urllib.request.Request(BASE + m["logo"], headers=UA), timeout=30).read()
-            if b[:4] == b"\x89PNG":
+        b = None
+        for u in (m["logo"].replace("/64/", "/256/"), m["logo"]):      # 큰 로고가 있으면 그것부터
+            try:
+                x = urllib.request.urlopen(urllib.request.Request(BASE + u, headers=UA), timeout=30).read()
+                if x[:4] == b"\x89PNG" or x[:4] == b"RIFF":
+                    b = x
+                    break
+            except Exception:                      # noqa: BLE001
+                pass
+        if b:
+            try:
+                import io
+                from PIL import Image, ImageDraw
+                im = Image.open(io.BytesIO(b)).convert("RGBA")
+                S = 256
+                mk = Image.new("L", (S, S), 0); ImageDraw.Draw(mk).ellipse([0, 0, S - 1, S - 1], fill=255)
+                out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+                px = im.load(); W, H = im.size
+                corners = [px[1, 1], px[W - 2, 1], px[1, H - 2], px[W - 2, H - 2]]
+                if all(c[3] > 200 for c in corners):
+                    # 네모난 앱 아이콘 모양(가장자리까지 색이 찬 로고) — 원을 꽉 채운다 (아람코가 흰 원 속 네모로 나오던 것)
+                    k = max(S / W, S / H) * 1.02
+                    big = im.resize((int(W * k) + 1, int(H * k) + 1), Image.LANCZOS)
+                    out.paste(big, ((S - big.width) // 2, (S - big.height) // 2))
+                    out.putalpha(mk)
+                else:
+                    # 투명 바탕 로고 — 흰 원 가운데
+                    bb = im.getbbox() or (0, 0, W, H); im = im.crop(bb)
+                    k = S * 0.64 / max(im.width, im.height); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
+                    out.paste(Image.new("RGBA", (S, S), (255, 255, 255, 255)), (0, 0), mk)
+                    out.paste(im, ((S - im.width) // 2, (S - im.height) // 2), im)
                 os.makedirs("logo/global", exist_ok=True)
-                open(f, "wb").write(b)
-                try:                                # 64px 로고 → 흰 원 256px 가운데 (카드의 다른 로고처럼 원을 채우게)
-                    from PIL import Image, ImageDraw
-                    im = Image.open(f).convert("RGBA"); bb = im.getbbox() or (0, 0, im.width, im.height); im = im.crop(bb)
-                    S = 256; k = S * 0.62 / max(im.width, im.height); im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))), Image.LANCZOS)
-                    out = Image.new("RGBA", (S, S), (0, 0, 0, 0)); mk = Image.new("L", (S, S), 0); ImageDraw.Draw(mk).ellipse([0, 0, S - 1, S - 1], fill=255)
-                    bg = Image.new("RGBA", (S, S), (255, 255, 255, 255)); out.paste(bg, (0, 0), mk)
-                    out.paste(im, ((S - im.width) // 2, (S - im.height) // 2), im); out.save(f)
-                except Exception:                   # noqa: BLE001
-                    pass
-        except Exception:                          # noqa: BLE001
-            pass
+                out.save(f)
+            except Exception as e:                 # noqa: BLE001
+                print("   로고 만들기 실패", slug, e)
     return "global/" + slug if os.path.exists(f) else ""
 
 
