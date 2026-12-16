@@ -487,6 +487,14 @@
     { id:'golf', chip:'골프·스포츠', title:'운동화·골프, 누가 남길까', items:[
       { u:'01503133', b:'나이키', logo:'us:NKE' }, { u:'00579944', b:'타이틀리스트', c:'#111111' }, { u:'00664385', b:'아식스', c:'#001E62' },
       { u:'00411154', b:'데상트', c:'#C8102E' }, { u:'00831589', b:'크록스', c:'#5BC236' }, { u:'01475265', b:'캘러웨이', c:'#111111' } ] },
+    { id:'kitchen', chip:'주방용품', title:'주방용품, 누가 남길까', items:[
+      { u:'00362140', b:'테팔', c:'#C8102E' }, { u:'00370893', b:'휘슬러', c:'#D50032' }, { u:'00914022', b:'휴롬', c:'#8DC63F' } ] },
+    { id:'smallapp', chip:'소형 가전', title:'선풍기·청소기, 누가 남길까', items:[
+      { k:'044340', b:'위닉스' }, { k:'002700', b:'신일전자' }, { u:'00137599', b:'한일전기', c:'#E2231A' },
+      { u:'00678403', b:'일렉트로룩스', c:'#011E41' } ] },
+    { id:'homecare', chip:'세제·면도기', title:'섬유유연제·면도기, 얼마 남길까', items:[
+      { u:'00116994', b:'피죤', c:'#00A0E9' }, { u:'01452802', b:'헨켈 (홈키파·퍼실)', c:'#E1000F' }, { u:'00114385', b:'도루코', c:'#1A1A1A' },
+      { u:'00139144', b:'아트박스', c:'#111111' } ] },
     { id:'globalliving', chip:'해외 생활 브랜드', title:'이케아·다이슨, 한국에서 얼마', items:[
       { u:'01505760', b:'이케아', c:'#0058A3' }, { u:'01454572', b:'다이슨', c:'#1A1A1A' }, { u:'00120234', b:'레고', c:'#E3000B' },
       { u:'00661360', b:'무인양품', c:'#7F0019' }, { u:'00411835', b:'다이소', c:'#E60012' } ] },
@@ -518,6 +526,9 @@
     { id:'apps', chip:'생활 앱', title:'앱 하나로 얼마 벌까', items:[
       { u:'01547845', b:'당근', c:'#FF6F0F' }, { u:'01271395', b:'리멤버', c:'#1A1A1A' }, { u:'01369548', b:'크몽', c:'#FFD400', ink:'#1F1F1F' },
       { u:'01543821', b:'클래스101', c:'#FF5600' }, { u:'01134766', b:'직방', c:'#FF7A00' } ] },
+    { id:'apps2', chip:'생활 앱 2탄', title:'앱 하나로 얼마 벌까 2탄', items:[
+      { u:'01377158', b:'아이디어스', c:'#FF7A2F' }, { u:'01582112', b:'세탁특공대', c:'#2F6BFF' }, { u:'01544273', b:'윌라', c:'#14C35A' },
+      { u:'01617436', b:'헤이딜러', c:'#3B5BFF' }, { u:'00928618', b:'텐바이텐', c:'#FF2D6F' } ] },
     { id:'parcel', chip:'택배', title:'택배, 누가 남길까', items:[
       { k:'000120', b:'CJ대한통운' }, { k:'002320', b:'한진' }, { u:'00207676', b:'롯데글로벌로지스', c:'#E60012' },
       { u:'00496809', b:'로젠', c:'#00A651' }, { u:'01558902', b:'쿠팡로지스틱스', c:'#E52528' } ] },
@@ -583,6 +594,7 @@
     { id:'hanmi', chip:'비만약', title:'한미약품 vs 일라이릴리', a:{ k:'128940', b:'한미약품' }, z:{ us:'LLY', b:'일라이릴리' } },
     { id:'hmc-tsla', chip:'전기차', title:'현대차 vs 테슬라', a:{ k:'005380', b:'현대차' }, z:{ us:'TSLA', b:'테슬라' } },
     // ── 국내끼리
+    { id:'kickboard', cat:'kr', chip:'공유 킥보드', title:'스윙 vs 지쿠', a:{ u:'01608447', b:'스윙', c:'#111111' }, z:{ u:'01645679', b:'지쿠', c:'#22C55E' } },
     { id:'aichip', cat:'kr', chip:'AI 반도체', title:'리벨리온 vs 퓨리오사AI', a:{ u:'01609598', b:'리벨리온', c:'#5B2BE0' }, z:{ u:'01649675', b:'퓨리오사AI', c:'#FF5A1F' } },
     { id:'nk', cat:'kr', chip:'플랫폼', title:'네이버 vs 카카오', a:{ k:'035420', b:'네이버' }, z:{ k:'035720', b:'카카오' } },
     { id:'sh', cat:'kr', chip:'반도체', title:'삼성전자 vs SK하이닉스', a:{ k:'005930', b:'삼성전자' }, z:{ k:'000660', b:'SK하이닉스' } },
@@ -900,7 +912,7 @@
 
 
   // 비교 묶음 제목 — 고른 지표(영업이익률·영업이익·매출·성장률)와 실제 숫자에 맞춰 만든다
-  var TOPIC = {coffee:'커피',chicken:'치킨',burger:'버거 4대장',bakery:'빵집',baseball:'야구단',cars:'수입차',luxury:'명품',cvs:'편의점',delivery:'배달앱',ramen:'라면 4사',beer:'술',game:'게임사',ecom:'쇼핑앱',beauty:'뷰티 유통',spa:'SPA 패션',outdoor:'아웃도어',watch:'시계·보석',furniture:'가구',ent:'엔터 4사',lcc:'저가항공',crypto:'코인 거래소',fintech:'핀테크',ott:'OTT',bigtech:'빅테크 한국 지사',pharma:'외국 제약사',chip:'반도체',ship:'조선 3사','defense-kr':'방산 4사',battery:'배터리',telco:'통신 3사','car-kr':'국산차',dept:'백화점 3사',dutyfree:'면세점','pharma-kr':'제약사',aesthetic:'피부 미용',kbeauty:'K-뷰티',food:'식품 대기업',catering:'급식 회사',cinema:'영화관 3사',news:'신문사',tv:'방송사',hotel:'호텔',stay:'야놀자 vs 여기어때',pizza:'피자',icecream:'아이스크림',drink:'음료',rental:'정수기·안마의자',edu:'교육 회사',build:'건설사',golf:'운동화·골프',books:'서점',luxury2:'명품 패션',fashionapp:'패션 앱',used:'중고 거래',luxapp:'명품 앱',coupangs:'쿠팡 계열사',kakaos:'카카오 계열사',navers:'네이버 계열사',apps:'생활 앱',whisky:'위스키',football:'야구단 vs 축구단',cars2:'수입차 2탄',gamedev:'게임 개발사',household:'생활용품'};
+  var TOPIC = {coffee:'커피',chicken:'치킨',burger:'버거 4대장',bakery:'빵집',baseball:'야구단',cars:'수입차',luxury:'명품',cvs:'편의점',delivery:'배달앱',ramen:'라면 4사',beer:'술',game:'게임사',ecom:'쇼핑앱',beauty:'뷰티 유통',spa:'SPA 패션',outdoor:'아웃도어',watch:'시계·보석',furniture:'가구',ent:'엔터 4사',lcc:'저가항공',crypto:'코인 거래소',fintech:'핀테크',ott:'OTT',bigtech:'빅테크 한국 지사',pharma:'외국 제약사',chip:'반도체',ship:'조선 3사','defense-kr':'방산 4사',battery:'배터리',telco:'통신 3사','car-kr':'국산차',dept:'백화점 3사',dutyfree:'면세점','pharma-kr':'제약사',aesthetic:'피부 미용',kbeauty:'K-뷰티',food:'식품 대기업',catering:'급식 회사',cinema:'영화관 3사',news:'신문사',tv:'방송사',hotel:'호텔',stay:'야놀자 vs 여기어때',pizza:'피자',icecream:'아이스크림',drink:'음료',rental:'정수기·안마의자',edu:'교육 회사',build:'건설사',golf:'운동화·골프',books:'서점',luxury2:'명품 패션',fashionapp:'패션 앱',used:'중고 거래',luxapp:'명품 앱',coupangs:'쿠팡 계열사',kakaos:'카카오 계열사',navers:'네이버 계열사',apps:'생활 앱',whisky:'위스키',football:'야구단 vs 축구단',cars2:'수입차 2탄',gamedev:'게임 개발사',household:'생활용품',apps2:'생활 앱 2탄',homecare:'생활용품 2탄'};
   function autoTitle(g, m) {
     var t = TOPIC[g.id] || g.title.replace(/,.*/, ''), n = g.items.length, top = n > 2 ? '제일' : '더';
     var fs = g.items.map(function (it) { return facts(it, $('c-basis').value); }).filter(function (f) { return f && !f.missing; });
