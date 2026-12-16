@@ -1,0 +1,39 @@
+# 무상증자·분할 확인 (수동) — EPS 다시 적힘 + 주식 수 배수가 맞는 해만 data/splits.json
+name: 무상증자·분할 확인 (수동)
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dart-collect
+  cancel-in-progress: false
+
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 채우기
+        env:
+          DART_API_KEY: ${{ secrets.DART_API_KEY }}
+        run: python3 tools/split_confirm.py
+      - name: 커밋
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/splits.json
+          git diff --cached --quiet && { echo "변경 없음"; exit 0; }
+          git commit -m "무상증자·분할 확인 $(TZ=Asia/Seoul date +%F)"
+          set +e
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            git rebase --abort 2>/dev/null; sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
