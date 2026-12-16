@@ -34,6 +34,9 @@ for code in (os.environ.get("CODES") or "").split(","):
             print("   T%d rev=%s op=%s ni=%s" % (i, A.pick2(rows, P.REV, False), A.pick2(rows, P.OP, True), A.pick2(rows, P.NI, True)))
             for x in rows[:40]:
                 print("      ", " | ".join(c[:20] for c in x[:5]))
+            for x in rows[40:]:
+                if re.search(r"순이익|순손실|법인세|순손익", " ".join(x)):
+                    print("     *", repr(x[:5]))
         if not shown:
             print("   손익 표 후보 없음 — 표 수", len(tabs))
     except Exception as e:
