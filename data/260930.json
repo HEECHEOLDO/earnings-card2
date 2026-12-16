@@ -1,6 +1,6 @@
 {
  "name": "씨티케이",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "씨티케이",
  "code": "260930",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 320.0,
    "payout": 20.6,
    "yield": 0.8,
-   "dps_adj": 320.0
+   "dps_adj": 160.0
   },
   {
    "p": 2018,
@@ -31,7 +31,7 @@
    "dps": 200.0,
    "payout": 18.5,
    "yield": 1.0,
-   "dps_adj": 200.0
+   "dps_adj": 100.0
   },
   {
    "p": 2019,
@@ -44,7 +44,7 @@
    "dps": 300.0,
    "payout": 27.5,
    "yield": 2.3,
-   "dps_adj": 300.0
+   "dps_adj": 150.0
   },
   {
    "p": 2020,
@@ -57,7 +57,7 @@
    "dps": 200.0,
    "payout": null,
    "yield": 1.4,
-   "dps_adj": 200.0
+   "dps_adj": 100.0
   },
   {
    "p": 2021,

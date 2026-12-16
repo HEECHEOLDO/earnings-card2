@@ -1,6 +1,6 @@
 {
  "name": "헥토파이낸셜",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "헥토파이낸셜",
  "code": "234340",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 380.0,
    "payout": null,
    "yield": 1.36,
-   "dps_adj": 380.0
+   "dps_adj": 253.3
   },
   {
    "p": 2020,
@@ -31,7 +31,7 @@
    "dps": 350.0,
    "payout": null,
    "yield": 1.09,
-   "dps_adj": 350.0
+   "dps_adj": 233.3
   },
   {
    "p": 2021,
@@ -44,7 +44,7 @@
    "dps": 470.0,
    "payout": null,
    "yield": 1.49,
-   "dps_adj": 470.0
+   "dps_adj": 313.3
   },
   {
    "p": 2022,
@@ -57,7 +57,7 @@
    "dps": 500.0,
    "payout": null,
    "yield": 2.29,
-   "dps_adj": 500.0
+   "dps_adj": 333.3
   },
   {
    "p": 2023,
@@ -70,7 +70,7 @@
    "dps": 350.0,
    "payout": 25.7,
    "yield": 1.32,
-   "dps_adj": 350.0
+   "dps_adj": 233.3
   },
   {
    "p": 2024,
@@ -83,7 +83,7 @@
    "dps": 350.0,
    "payout": 32.4,
    "yield": 2.39,
-   "dps_adj": 350.0
+   "dps_adj": 233.3
   },
   {
    "p": 2025,

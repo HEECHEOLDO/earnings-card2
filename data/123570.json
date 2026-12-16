@@ -1,6 +1,6 @@
 {
  "name": "이엠넷",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "이엠넷",
  "code": "123570",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 20.0,
    "payout": 9.8,
    "yield": 0.44,
-   "dps_adj": 20.0
+   "dps_adj": 10.0
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 30.0,
    "payout": 8.7,
    "yield": 0.73,
-   "dps_adj": 30.0
+   "dps_adj": 15.0
   },
   {
    "p": 2018,

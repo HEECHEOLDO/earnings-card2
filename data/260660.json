@@ -1,6 +1,6 @@
 {
  "name": "알리코제약",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "알리코제약",
  "code": "260660",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 100.0,
    "payout": null,
    "yield": 20.0,
-   "dps_adj": 100.0
+   "dps_adj": 66.7
   },
   {
    "p": 2018,
@@ -57,7 +57,7 @@
    "dps": 100.0,
    "payout": 11.44,
    "yield": 0.7,
-   "dps_adj": 100.0
+   "dps_adj": 66.7
   },
   {
    "p": 2021,

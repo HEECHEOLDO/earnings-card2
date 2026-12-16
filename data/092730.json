@@ -1,6 +1,6 @@
 {
  "name": "네오팜",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "네오팜",
  "code": "092730",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 350.0,
    "payout": 32.0,
    "yield": 1.4,
-   "dps_adj": 350.0
+   "dps_adj": 175.0
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 500.0,
    "payout": 30.6,
    "yield": 1.2,
-   "dps_adj": 500.0
+   "dps_adj": 250.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 650.0,
    "payout": 29.8,
    "yield": 1.4,
-   "dps_adj": 650.0
+   "dps_adj": 325.0
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 750.0,
    "payout": 32.3,
    "yield": 1.5,
-   "dps_adj": 750.0
+   "dps_adj": 375.0
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 650.0,
    "payout": 28.0,
    "yield": 2.2,
-   "dps_adj": 650.0
+   "dps_adj": 325.0
   },
   {
    "p": 2021,
@@ -83,7 +83,7 @@
    "dps": 700.0,
    "payout": 30.7,
    "yield": 2.8,
-   "dps_adj": 700.0
+   "dps_adj": 350.0
   },
   {
    "p": 2022,
@@ -96,7 +96,7 @@
    "dps": 700.0,
    "payout": 32.2,
    "yield": 3.6,
-   "dps_adj": 700.0
+   "dps_adj": 350.0
   },
   {
    "p": 2023,
@@ -109,7 +109,7 @@
    "dps": 750.0,
    "payout": 25.3,
    "yield": 3.0,
-   "dps_adj": 750.0
+   "dps_adj": 375.0
   },
   {
    "p": 2024,

@@ -1,6 +1,6 @@
 {
  "name": "헥토이노베이션",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "헥토이노베이션",
  "code": "214180",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 450.0,
    "payout": 25.5,
    "yield": 1.5,
-   "dps_adj": 450.0
+   "dps_adj": 225.0
   },
   {
    "p": 2017,

@@ -1,6 +1,6 @@
 {
  "name": "쎄트렉아이",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "쎄트렉아이",
  "code": "099320",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 240.0,
    "payout": 26.76,
    "yield": 0.7,
-   "dps_adj": 240.0
+   "dps_adj": 120.0
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 310.0,
    "payout": 19.87,
    "yield": 0.8,
-   "dps_adj": 310.0
+   "dps_adj": 155.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 210.0,
    "payout": 16.32,
    "yield": 0.9,
-   "dps_adj": 210.0
+   "dps_adj": 105.0
   },
   {
    "p": 2019,

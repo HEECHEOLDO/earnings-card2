@@ -1,6 +1,6 @@
 {
  "name": "아이패밀리에스씨",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "아이패밀리에스씨",
  "code": "114840",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 65.0,
    "payout": 7.35,
    "yield": 0.37,
-   "dps_adj": 65.0
+   "dps_adj": 16.2
   },
   {
    "p": 2022,
@@ -31,7 +31,7 @@
    "dps": 63.0,
    "payout": 7.01,
    "yield": 0.51,
-   "dps_adj": 63.0
+   "dps_adj": 31.5
   },
   {
    "p": 2023,
@@ -44,7 +44,7 @@
    "dps": 158.0,
    "payout": 6.96,
    "yield": 0.61,
-   "dps_adj": 158.0
+   "dps_adj": 79.0
   },
   {
    "p": 2024,

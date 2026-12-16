@@ -1,6 +1,6 @@
 {
  "name": "HPSP",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "HPSP",
  "code": "403870",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 150.0,
    "payout": 2.75,
    "yield": 0.28,
-   "dps_adj": 150.0
+   "dps_adj": 37.5
   },
   {
    "p": 2023,

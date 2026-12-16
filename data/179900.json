@@ -1,6 +1,6 @@
 {
  "name": "유티아이",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "유티아이",
  "code": "179900",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 190.0,
    "payout": 9.39,
    "yield": 0.97,
-   "dps_adj": 190.0
+   "dps_adj": 63.3
   },
   {
    "p": 2018,

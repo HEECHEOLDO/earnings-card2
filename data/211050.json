@@ -1,6 +1,6 @@
 {
  "name": "인카금융서비스",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "인카금융서비스",
  "code": "211050",
  "market": "코스닥",
@@ -31,7 +31,7 @@
    "dps": 300.0,
    "payout": 14.83,
    "yield": 4.22,
-   "dps_adj": 300.0
+   "dps_adj": 60.0
   },
   {
    "p": 2023,
@@ -44,7 +44,7 @@
    "dps": 350.0,
    "payout": 11.93,
    "yield": 2.16,
-   "dps_adj": 350.0
+   "dps_adj": 70.0
   },
   {
    "p": 2024,

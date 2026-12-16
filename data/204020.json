@@ -1,6 +1,6 @@
 {
  "name": "그리티",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "그리티",
  "code": "204020",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 180.0,
    "payout": 35.3,
    "yield": 2.5,
-   "dps_adj": 180.0
+   "dps_adj": 90.0
   },
   {
    "p": 2019,

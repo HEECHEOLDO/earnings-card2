@@ -1,6 +1,6 @@
 {
  "name": "신진에스엠",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "신진에스엠",
  "code": "138070",
  "market": "코스닥",
@@ -31,7 +31,7 @@
    "dps": 120.0,
    "payout": 18.98,
    "yield": 1.71,
-   "dps_adj": 120.0
+   "dps_adj": 60.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 75.0,
    "payout": 21.81,
    "yield": 1.38,
-   "dps_adj": 75.0
+   "dps_adj": 37.5
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 70.0,
    "payout": 25.27,
    "yield": 1.29,
-   "dps_adj": 70.0
+   "dps_adj": 35.0
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 70.0,
    "payout": null,
    "yield": 1.51,
-   "dps_adj": 70.0
+   "dps_adj": 35.0
   },
   {
    "p": 2021,
@@ -83,7 +83,7 @@
    "dps": 120.0,
    "payout": 22.3,
    "yield": 1.95,
-   "dps_adj": 120.0
+   "dps_adj": 60.0
   },
   {
    "p": 2022,

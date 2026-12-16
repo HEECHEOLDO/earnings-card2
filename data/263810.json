@@ -1,6 +1,6 @@
 {
  "name": "상신전자",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "상신전자",
  "code": "263810",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 520.0,
    "payout": 43.99,
    "yield": null,
-   "dps_adj": 520.0
+   "dps_adj": 260.0
   },
   {
    "p": 2018,

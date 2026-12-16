@@ -1,6 +1,6 @@
 {
  "name": "SK케미칼",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "SK케미칼",
  "code": "285130",
  "market": "코스피",
@@ -31,7 +31,7 @@
    "dps": 400.0,
    "payout": 87.64,
    "yield": 0.6,
-   "dps_adj": 400.0
+   "dps_adj": 266.7
   },
   {
    "p": 2019,
@@ -44,7 +44,7 @@
    "dps": 450.0,
    "payout": 56.7,
    "yield": 0.7,
-   "dps_adj": 450.0
+   "dps_adj": 300.0
   },
   {
    "p": 2020,
@@ -57,7 +57,7 @@
    "dps": 2000.0,
    "payout": 10.3,
    "yield": 0.5,
-   "dps_adj": 2000.0
+   "dps_adj": 1333.3
   },
   {
    "p": 2021,

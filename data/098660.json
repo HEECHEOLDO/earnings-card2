@@ -1,6 +1,6 @@
 {
  "name": "에스티오",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "에스티오",
  "code": "098660",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 20.0,
    "payout": 5.0,
    "yield": 0.5,
-   "dps_adj": 20.0
+   "dps_adj": 13.3
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 20.0,
    "payout": -119.1,
    "yield": 0.68,
-   "dps_adj": 20.0
+   "dps_adj": 13.3
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 140.0,
    "payout": -383.8,
    "yield": 5.19,
-   "dps_adj": 140.0
+   "dps_adj": 93.3
   },
   {
    "p": 2019,

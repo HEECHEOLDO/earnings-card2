@@ -1,6 +1,6 @@
 {
  "name": "티앤엘",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "티앤엘",
  "code": "340570",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 400.0,
    "payout": 16.0,
    "yield": 0.9,
-   "dps_adj": 400.0
+   "dps_adj": 200.0
   },
   {
    "p": 2021,

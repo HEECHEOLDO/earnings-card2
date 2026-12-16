@@ -106,6 +106,10 @@ for code, name, y in cands:
         stat["EPS 그대로"] += 1
         checked.setdefault(code, []).append(str(y))
         continue
+    if f < 1 and not any(abs(1 / f / c - 1) <= 0.03 for c in C.CLEAN_RATIOS):
+        stat["EPS 그대로"] += 1  # 주식 병합이 아닌 감소(소각·손실 변동)는 분할 아님
+        checked.setdefault(code, []).append(str(y))
+        continue
     s0, s1 = shares(cc, y - 1), shares(cc, y)
     s = (s1 / s0) if s0 and s1 else None
     if not s or not (0.94 <= s / f <= 1.06):

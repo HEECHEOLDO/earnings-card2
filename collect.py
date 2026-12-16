@@ -504,7 +504,17 @@ def known_splits(code):
             if abs(v / c - 1) <= 0.03:
                 return float(c)
         return float(v)
-    return {int(k): snap(float(v)) for k, v in (_SPLITS.get(code) or {}).items()} if code else {}
+    out = {}
+    for k, v in (_SPLITS.get(code) or {}).items():
+        v = float(v)
+        if v < 1:  # 주식 수가 줄어든 해는 깔끔한 병합(1/2·1/5·1/10 …)만 — 자사주 소각·감자는 아님
+            r = [c for c in CLEAN_RATIOS if abs(1 / v / c - 1) <= 0.03]
+            if not r:
+                continue
+            out[int(k)] = 1.0 / r[0]
+        else:
+            out[int(k)] = snap(v)
+    return out
 
 
 def adjust_for_splits(rows, code=None):

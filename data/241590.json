@@ -1,6 +1,6 @@
 {
  "name": "화승엔터프라이즈",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "화승엔터프라이즈",
  "code": "241590",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 35.0,
    "payout": 2.72,
    "yield": 0.2,
-   "dps_adj": 35.0
+   "dps_adj": 17.5
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 35.0,
    "payout": 2.55,
    "yield": 0.2,
-   "dps_adj": 35.0
+   "dps_adj": 17.5
   },
   {
    "p": 2018,

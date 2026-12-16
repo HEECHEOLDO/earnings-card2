@@ -1,6 +1,6 @@
 {
  "name": "코스메카코리아",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "코스메카코리아",
  "code": "241710",
  "market": "코스닥",
@@ -31,7 +31,7 @@
    "dps": 200.0,
    "payout": 10.8,
    "yield": 0.3,
-   "dps_adj": 200.0
+   "dps_adj": 100.0
   },
   {
    "p": 2018,

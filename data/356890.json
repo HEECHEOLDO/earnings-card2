@@ -1,6 +1,6 @@
 {
  "name": "싸이버원",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "싸이버원",
  "code": "356890",
  "market": "코스닥",
@@ -31,7 +31,7 @@
    "dps": 80.0,
    "payout": 19.2,
    "yield": 0.6,
-   "dps_adj": 80.0
+   "dps_adj": 32.0
   },
   {
    "p": 2022,
@@ -44,7 +44,7 @@
    "dps": 80.0,
    "payout": 18.2,
    "yield": 0.9,
-   "dps_adj": 80.0
+   "dps_adj": 32.0
   },
   {
    "p": 2023,
@@ -57,7 +57,7 @@
    "dps": 50.0,
    "payout": 11.9,
    "yield": 0.5,
-   "dps_adj": 50.0
+   "dps_adj": 20.0
   },
   {
    "p": 2024,
