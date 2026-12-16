@@ -184,6 +184,24 @@ LIST = {
     "00857392": ("KB국민카드", "KB Kookmin Card", ["KB Kookmin Card logo"], "kbcard.com"),
     "01042623": ("하나카드", "Hana Card", ["Hana Card logo"], "hanacard.co.kr"),
     "00958822": ("우리카드", "Woori Card", ["Woori Card logo"], "wooricard.com"),
+    # 2026-12 추가 (4)
+    "01377158": ("아이디어스", None, ["Idus logo"], "idus.com"),
+    "01582112": ("세탁특공대", None, ["세탁특공대 로고"], "laundrygo.com"),
+    "01647057": ("아이엠택시", None, ["i.M Taxi logo"], "imtaxi.co.kr"),
+    "01608447": ("스윙 (기업)", None, ["Swing mobility logo"], "swingmobility.co"),
+    "01645679": ("지쿠", None, ["GCOO logo"], "gcoo.io"),
+    "01544273": ("윌라", None, ["Welaaa logo"], "welaaa.com"),
+    "00116994": ("피죤", None, ["Pigeon Korea logo"], "pigeon.co.kr"),
+    "01452802": ("헨켈", "Henkel", ["Henkel logo"], "henkel.co.kr"),
+    "00362140": ("테팔", "Tefal", ["Tefal logo"], "tefal.co.kr"),
+    "00114385": ("도루코", "Dorco", ["Dorco logo"], "dorco.co.kr"),
+    "00137599": ("한일전기", None, ["Hanil Electric logo"], "hanilelec.co.kr"),
+    "00914022": ("휴롬", "Hurom", ["Hurom logo"], "hurom.co.kr"),
+    "00139144": ("아트박스", None, ["Artbox logo"], "artbox.co.kr"),
+    "00370893": ("휘슬러", "Fissler", ["Fissler logo"], "fissler.co.kr"),
+    "00678403": ("일렉트로룩스", "Electrolux", ["Electrolux logo"], "electrolux.co.kr"),
+    "00207162": ("코멕스", None, ["Komax logo"], "komax.co.kr"),
+    "00928618": ("텐바이텐", None, ["10x10 logo"], "10x10.co.kr"),
 }
 # 자동으로 찾은 그림이 틀렸던 회사 — 다시 돌려도 자동으로는 안 찾는다 (logo_in_unlisted 로 직접 넣는다)
 NO_AUTO = {"01595921", "01149625", "01141100", "00222374", "00219051", "00120687"}   # 안테나(카카오엔터 로고가 잡힘) · 아이피엑스(캐릭터 로고가 잡힘)
