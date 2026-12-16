@@ -585,6 +585,8 @@ def collect_annual(corp_code, latest_year):
         rev = pick_account(fs, "rev", cumulative=False)
         op = pick_account(fs, "op", cumulative=False)
         ni = pick_account(fs, "ni", cumulative=False)
+        if rev == 0 and op:                     # 0원 매출 줄(교보생명 2023 IFRS17 전환)은 매출 없음으로 본다
+            rev = None
         if rev is None and op is not None and is_financial(fs):
             g = fin_gross(fs, cumulative=False)
             prev = rows[-1]["rev"] if rows and rows[-1]["p"] == y - 1 and rows[-1].get("rev") else None
