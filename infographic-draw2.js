@@ -934,6 +934,9 @@
     }
     var rx = x4 + nw + 10, mw = R - rx, lastR = -1e9;
     var rl = (NL ? [] : [{ n: ni >= 0 ? '순이익' : '순손실', v: m(Math.abs(ni)), sub: mg('이익률', ni), y: g.yN + Math.min(g.hN, 120) / 2, c: ni >= 0 ? GN : RD, big: 1 }]).concat(g.right.map(function (r) { return { n: r.n, v: m(r.v), y: r.y + r.h / 2, c: RD, from: r.from }; }));
+    if (!NL && ni < 0 && rl.length > 1) {      // 순손실(막대 없음)은 나가는 항목들 밑에 — 영업이익 → 법인세·영업외손실 → 순손실 순서로 읽히게 (헤이딜러, 2026-12)
+      var nlT = rl.shift(), lastT = rl[rl.length - 1]; nlT.y = lastT.y + 60 * FS; rl.push(nlT);
+    }
     if (NL && LMODE() !== 'A') {                // 순손실 이름표 — 빗금(못 메운 몫)이 있는 오른쪽 막대 바로 아래 줄에, 다른 항목과 같은 줄에 놓는다
       var kNL = -1; rl.forEach(function (t, i) { if (t.from === 'op') kNL = i; });
       var loNL = outs[outs.length - 1];
