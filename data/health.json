@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16 04:25",
+ "checked": "2026-12-16 11:20",
  "status": "ok",
  "sources": [
   {
@@ -16,8 +16,8 @@
    "key": "us",
    "name": "해외 실적",
    "page": "us.html",
-   "last": "2026-12-15",
-   "days": 1,
+   "last": "2026-12-16",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": "643종목"
@@ -26,8 +26,8 @@
    "key": "unlisted",
    "name": "비상장 실적 (정기보고서)",
    "page": "unlisted.html",
-   "last": "2026-12-15",
-   "days": 1,
+   "last": "2026-12-16",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": "42곳"
@@ -36,8 +36,8 @@
    "key": "audit",
    "name": "비상장 실적 (감사보고서)",
    "page": "unlisted.html",
-   "last": "2026-12-15",
-   "days": 1,
+   "last": "2026-12-16",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": "350곳 / 목록 356곳"
@@ -66,8 +66,8 @@
    "key": "mcap",
    "name": "시가총액",
    "page": "mcap.html",
-   "last": "2026-12-15",
-   "days": 1,
+   "last": "2026-12-16",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": "코스피 60 · 코스닥 60종목"
@@ -86,8 +86,8 @@
    "key": "rank",
    "name": "시총 순위",
    "page": "rank.html",
-   "last": "2026-12-15",
-   "days": 1,
+   "last": "2026-12-16",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -106,8 +106,8 @@
    "key": "guru",
    "name": "포트폴리오 (13F)",
    "page": "guru.html",
-   "last": "2026-12-15",
-   "days": 1,
+   "last": "2026-12-16",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": ""
