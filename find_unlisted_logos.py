@@ -165,9 +165,28 @@ LIST = {
     "00111801": ("일라이 릴리", "Eli Lilly and Company", ["Eli Lilly and Company logo"], "lilly.co.kr"),
     "00225733": ("머크 앤드 컴퍼니", "Merck & Co.", ["MSD logo"], "msd-korea.com"),
     "00197980": ("아스트라제네카", "AstraZeneca", ["AstraZeneca logo"], "astrazeneca.co.kr"),
+    # 2026-12 추가 (3)
+    "01065040": ("하나로마트", None, ["NH Nonghyup logo"], "nhhanaro.co.kr"),
+    "01322477": ("동행복권", None, ["동행복권 로고"], "dhlottery.co.kr"),
+    "00120687": ("린나이", "Rinnai", ["Rinnai logo"], "rinnai.co.kr"),
+    "01258464": ("문피아", None, ["Munpia logo"], "munpia.com"),
+    "01587038": ("빅히트 뮤직", "Big Hit Music", ["Big Hit Music logo"], "ibighit.com"),
+    "01171509": ("스케쳐스", "Skechers", ["Skechers logo"], "skechers.co.kr"),
+    "01141100": ("스타쉽엔터테인먼트", "Starship Entertainment", ["Starship Entertainment logo"], "starship-ent.com"),
+    "01753525": ("어도어", "Ador (company)", ["ADOR logo"], "ador.world"),
+    "00111731": ("캐리어에어컨", "Carrier Global", ["Carrier logo"], "carrier.co.kr"),
+    "00202228": ("천재교육", None, ["Chunjae logo"], "chunjae.co.kr"),
+    "01374692": ("시대인재", None, ["시대인재 로고"], "sdij.com"),
+    "00112882": ("교보생명", "Kyobo Life Insurance", ["Kyobo Life Insurance logo"], "kyobo.com"),
+    "00222374": ("현대카드", "Hyundai Card", ["Hyundai Card logo"], "hyundaicard.com"),
+    "00219051": ("롯데카드", "Lotte Card", ["Lotte Card logo"], "lottecard.co.kr"),
+    "00124656": ("비씨카드", "BC Card", ["BC Card logo"], "bccard.com"),
+    "00857392": ("KB국민카드", "KB Kookmin Card", ["KB Kookmin Card logo"], "kbcard.com"),
+    "01042623": ("하나카드", "Hana Card", ["Hana Card logo"], "hanacard.co.kr"),
+    "00958822": ("우리카드", "Woori Card", ["Woori Card logo"], "wooricard.com"),
 }
 # 자동으로 찾은 그림이 틀렸던 회사 — 다시 돌려도 자동으로는 안 찾는다 (logo_in_unlisted 로 직접 넣는다)
-NO_AUTO = set()
+NO_AUTO = {"01595921", "01149625"}   # 안테나(카카오엔터 로고가 잡힘) · 아이피엑스(캐릭터 로고가 잡힘)
 
 
 def companies():
