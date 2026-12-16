@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-16",
- "count": 392,
+ "count": 411,
  "markets": {
-  "비상장": 392
+  "비상장": 411
  },
  "companies": [
   {
@@ -168,6 +168,15 @@
    "updated": "2026-10-27"
   },
   {
+   "name": "귀뚜라미",
+   "code": "01424599",
+   "market": "비상장",
+   "sector": "생활가전·렌털",
+   "brand": "귀뚜라미보일러",
+   "annual_only": true,
+   "updated": "2026-12-16"
+  },
+  {
    "name": "그린카",
    "code": "00992242",
    "market": "비상장",
@@ -321,6 +330,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "농협하나로유통",
+   "code": "01065040",
+   "market": "비상장",
+   "sector": "배달·커머스",
+   "brand": "하나로마트",
+   "annual_only": true,
+   "updated": "2026-12-16"
+  },
+  {
    "name": "뉴넥스",
    "code": "01468511",
    "market": "비상장",
@@ -373,6 +391,15 @@
    "brand": "대방 디에트르",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "더블랙레이블",
+   "code": "01614545",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "더블랙레이블",
+   "annual_only": true,
+   "updated": "2026-12-16"
   },
   {
    "name": "더블유컨셉코리아",
@@ -445,6 +472,15 @@
    "brand": "동원참치, 양반김, 덴마크",
    "annual_only": false,
    "updated": "2026-11-16"
+  },
+  {
+   "name": "동행복권",
+   "code": "01322477",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "로또, 연금복권",
+   "annual_only": true,
+   "updated": "2026-12-16"
   },
   {
    "name": "두나무",
@@ -753,6 +789,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "린나이코리아",
+   "code": "00120687",
+   "market": "비상장",
+   "sector": "생활가전·렌털",
+   "brand": "린나이, 보일러, 가스레인지",
+   "annual_only": true,
+   "updated": "2026-12-16"
+  },
+  {
    "name": "마이리얼트립",
    "code": "01451043",
    "market": "비상장",
@@ -868,6 +913,15 @@
    "brand": "무인양품",
    "annual_only": true,
    "updated": "2026-12-07"
+  },
+  {
+   "name": "문피아",
+   "code": "01258464",
+   "market": "비상장",
+   "sector": "플랫폼·앱",
+   "brand": "문피아, 웹소설",
+   "annual_only": true,
+   "updated": "2026-12-16"
   },
   {
    "name": "문화방송",
@@ -1023,6 +1077,15 @@
    "updated": "2026-10-26"
   },
   {
+   "name": "불가리코리아",
+   "code": "00411376",
+   "market": "비상장",
+   "sector": "패션·명품·뷰티",
+   "brand": "불가리",
+   "annual_only": true,
+   "updated": "2026-12-16"
+  },
+  {
    "name": "불스원",
    "code": "00417680",
    "market": "비상장",
@@ -1129,6 +1192,15 @@
    "brand": "버거킹",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "빅히트뮤직",
+   "code": "01587038",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "빅히트, 방탄소년단, BTS",
+   "annual_only": true,
+   "updated": "2026-12-16"
   },
   {
    "name": "빗썸",
@@ -1356,6 +1428,24 @@
    "updated": "2026-11-24"
   },
   {
+   "name": "스케쳐스코리아",
+   "code": "01171509",
+   "market": "비상장",
+   "sector": "패션·명품·뷰티",
+   "brand": "스케쳐스",
+   "annual_only": true,
+   "updated": "2026-12-16"
+  },
+  {
+   "name": "스타쉽엔터테인먼트",
+   "code": "01141100",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "스타쉽, 아이브, 몬스타엑스",
+   "annual_only": true,
+   "updated": "2026-12-16"
+  },
+  {
    "name": "스테이션3",
    "code": "01449659",
    "market": "비상장",
@@ -1417,6 +1507,15 @@
    "brand": "까사미아",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "신세계라이브쇼핑",
+   "code": "01103386",
+   "market": "비상장",
+   "sector": "배달·커머스",
+   "brand": "신세계쇼핑",
+   "annual_only": true,
+   "updated": "2026-12-16"
   },
   {
    "name": "신세계면세점",
@@ -1536,6 +1635,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "아이피엑스",
+   "code": "01149625",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "라인프렌즈",
+   "annual_only": true,
+   "updated": "2026-12-16"
+  },
+  {
    "name": "아쿠쉬네트코리아",
    "code": "00579944",
    "market": "비상장",
@@ -1543,6 +1651,15 @@
    "brand": "타이틀리스트, 풋조이",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "안테나",
+   "code": "01595921",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "안테나뮤직",
+   "annual_only": true,
+   "updated": "2026-12-16"
   },
   {
    "name": "알라딘커뮤니케이션",
@@ -1597,6 +1714,15 @@
    "brand": "야놀자",
    "annual_only": false,
    "updated": "2026-11-23"
+  },
+  {
+   "name": "어도어",
+   "code": "01753525",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "어도어, 뉴진스",
+   "annual_only": true,
+   "updated": "2026-12-16"
   },
   {
    "name": "업스테이지",
@@ -1932,6 +2058,15 @@
    "updated": "2026-11-16"
   },
   {
+   "name": "오텍캐리어",
+   "code": "00111731",
+   "market": "비상장",
+   "sector": "생활가전·렌털",
+   "brand": "캐리어에어컨",
+   "annual_only": true,
+   "updated": "2026-12-16"
+  },
+  {
    "name": "와드",
    "code": "01629936",
    "market": "비상장",
@@ -2047,6 +2182,15 @@
    "brand": "위버스",
    "annual_only": true,
    "updated": "2026-10-26"
+  },
+  {
+   "name": "윈저글로벌",
+   "code": "00141723",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "윈저, W시리즈",
+   "annual_only": true,
+   "updated": "2026-12-16"
   },
   {
    "name": "유한킴벌리",
@@ -2407,6 +2551,15 @@
    "brand": "해커스",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "천재교육",
+   "code": "00202228",
+   "market": "비상장",
+   "sector": "교육",
+   "brand": "밀크T, 천재교과서",
+   "annual_only": true,
+   "updated": "2026-12-16"
   },
   {
    "name": "청오디피케이",
@@ -2967,6 +3120,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "폴스타오토모티브코리아",
+   "code": "01738234",
+   "market": "비상장",
+   "sector": "자동차",
+   "brand": "폴스타",
+   "annual_only": true,
+   "updated": "2026-12-16"
+  },
+  {
    "name": "풀무원식품",
    "code": "00684732",
    "market": "비상장",
@@ -3046,6 +3208,15 @@
    "brand": "하이네켄",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "하이컨시",
+   "code": "01374692",
+   "market": "비상장",
+   "sector": "교육",
+   "brand": "시대인재",
+   "annual_only": true,
+   "updated": "2026-12-16"
   },
   {
    "name": "한국경제신문",
