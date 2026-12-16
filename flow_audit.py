@@ -62,6 +62,9 @@ def _breakdown(tables, target, total_rx, keep, drop, min_rows=2, tol=0.02, cols=
             if not r:
                 continue
             n = P.acct(r[0])
+            if len(r) > 2 and r[1] and P.num(r[1]) is None and re.search(r"[가-힣A-Za-z]", r[1]) and (TOTAL_RX.match(n) or total_rx.search(n)):
+                r = [r[1]] + list(r[2:]); n = P.acct(r[0])   # XBRL 표: '판매비와관리비 | 급여,판관비 | 금액' — 둘째 칸이 실제 계정 (오리온홀딩스, 2026-12)
+            n = re.sub(r",(판관비|판매비와관리비)$", "", n)
             am = _amounts(r) if col else None
             v = P.first_amount(r) if not col else (am[col] if len(am) > col else None)
             if v is None or not n:
