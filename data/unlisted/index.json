@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-16",
- "count": 414,
+ "updated": "2026-12-17",
+ "count": 431,
  "markets": {
-  "비상장": 414
+  "비상장": 431
  },
  "companies": [
   {
@@ -175,6 +175,15 @@
    "brand": "귀뚜라미보일러",
    "annual_only": true,
    "updated": "2026-12-16"
+  },
+  {
+   "name": "그룹세브코리아",
+   "code": "00362140",
+   "market": "비상장",
+   "sector": "생활가전·렌털",
+   "brand": "테팔",
+   "annual_only": true,
+   "updated": "2026-12-17"
   },
   {
    "name": "그린카",
@@ -375,11 +384,11 @@
    "updated": "2026-10-23"
   },
   {
-   "name": "당근",
+   "name": "당근마켓",
    "code": "01547845",
    "market": "비상장",
-   "sector": "플랫폼",
-   "brand": "당근마켓, 당근페이",
+   "sector": "플랫폼·앱",
+   "brand": "당근마켓",
    "annual_only": true,
    "updated": "2026-12-04"
   },
@@ -411,6 +420,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "더스윙",
+   "code": "01608447",
+   "market": "비상장",
+   "sector": "자동차",
+   "brand": "스윙, 킥보드",
+   "annual_only": true,
+   "updated": "2026-12-17"
+  },
+  {
    "name": "더파운더즈",
    "code": "01655968",
    "market": "비상장",
@@ -436,6 +454,15 @@
    "brand": "데상트, 르꼬끄",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "도루코",
+   "code": "00114385",
+   "market": "비상장",
+   "sector": "생활용품",
+   "brand": "도루코, 면도기",
+   "annual_only": true,
+   "updated": "2026-12-17"
   },
   {
    "name": "동서식품",
@@ -1023,6 +1050,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "백패커",
+   "code": "01377158",
+   "market": "비상장",
+   "sector": "플랫폼·앱",
+   "brand": "아이디어스, 텀블벅",
+   "annual_only": true,
+   "updated": "2026-12-17"
+  },
+  {
    "name": "뱅크샐러드",
    "code": "01446759",
    "market": "비상장",
@@ -1224,7 +1260,7 @@
    "name": "빗썸",
    "code": "01214044",
    "market": "비상장",
-   "sector": "플랫폼",
+   "sector": "플랫폼·앱",
    "brand": "빗썸",
    "annual_only": true,
    "updated": "2026-12-04"
@@ -1669,6 +1705,15 @@
    "brand": "타이틀리스트, 풋조이",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "아트박스",
+   "code": "00139144",
+   "market": "비상장",
+   "sector": "생활용품",
+   "brand": "아트박스, 문구",
+   "annual_only": true,
+   "updated": "2026-12-17"
   },
   {
    "name": "안테나",
@@ -2166,6 +2211,15 @@
    "updated": "2026-11-23"
   },
   {
+   "name": "워시스왓",
+   "code": "01582112",
+   "market": "비상장",
+   "sector": "플랫폼·앱",
+   "brand": "세탁특공대",
+   "annual_only": true,
+   "updated": "2026-12-17"
+  },
+  {
    "name": "원앤원",
    "code": "00562704",
    "market": "비상장",
@@ -2355,6 +2409,24 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "인플루엔셜",
+   "code": "01544273",
+   "market": "비상장",
+   "sector": "플랫폼·앱",
+   "brand": "윌라, 오디오북",
+   "annual_only": true,
+   "updated": "2026-12-17"
+  },
+  {
+   "name": "일렉트로룩스코리아",
+   "code": "00678403",
+   "market": "비상장",
+   "sector": "생활가전·렌털",
+   "brand": "일렉트로룩스, 청소기",
+   "annual_only": true,
+   "updated": "2026-12-17"
+  },
+  {
    "name": "일룸",
    "code": "00669353",
    "market": "비상장",
@@ -2499,6 +2571,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "지바이크",
+   "code": "01645679",
+   "market": "비상장",
+   "sector": "자동차",
+   "brand": "지쿠, 킥보드",
+   "annual_only": true,
+   "updated": "2026-12-17"
+  },
+  {
    "name": "지앤푸드",
    "code": "00865638",
    "market": "비상장",
@@ -2542,6 +2623,15 @@
    "brand": "직방, 호갱노노",
    "annual_only": true,
    "updated": "2026-10-17"
+  },
+  {
+   "name": "진모빌리티",
+   "code": "01647057",
+   "market": "비상장",
+   "sector": "자동차",
+   "brand": "아이엠택시",
+   "annual_only": true,
+   "updated": "2026-12-17"
   },
   {
    "name": "채널에이",
@@ -2742,6 +2832,15 @@
    "updated": "2026-10-27"
   },
   {
+   "name": "코멕스산업",
+   "code": "00207162",
+   "market": "비상장",
+   "sector": "생활용품",
+   "brand": "코멕스, 밀폐용기",
+   "annual_only": true,
+   "updated": "2026-12-17"
+  },
+  {
    "name": "코빗",
    "code": "01221743",
    "market": "비상장",
@@ -2920,6 +3019,15 @@
    "brand": "테슬라",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "텐바이텐",
+   "code": "00928618",
+   "market": "비상장",
+   "sector": "배달·커머스",
+   "brand": "텐바이텐",
+   "annual_only": true,
+   "updated": "2026-12-17"
   },
   {
    "name": "토리든",
@@ -3190,6 +3298,15 @@
    "brand": "헤이딜러",
    "annual_only": true,
    "updated": "2026-12-14"
+  },
+  {
+   "name": "피죤",
+   "code": "00116994",
+   "market": "비상장",
+   "sector": "생활용품",
+   "brand": "피죤, 섬유유연제",
+   "annual_only": true,
+   "updated": "2026-12-17"
   },
   {
    "name": "핀다",
@@ -3561,6 +3678,15 @@
    "updated": "2026-11-24"
   },
   {
+   "name": "한일전기",
+   "code": "00137599",
+   "market": "비상장",
+   "sector": "생활가전·렌털",
+   "brand": "한일 선풍기",
+   "annual_only": true,
+   "updated": "2026-12-17"
+  },
+  {
    "name": "한화이글스",
    "code": "00234050",
    "market": "비상장",
@@ -3613,6 +3739,15 @@
    "brand": "썬키스트, 평창수, 갈배사이다",
    "annual_only": true,
    "updated": "2026-12-09"
+  },
+  {
+   "name": "헨켈홈케어코리아",
+   "code": "01452802",
+   "market": "비상장",
+   "sector": "생활용품",
+   "brand": "홈키파, 퍼실",
+   "annual_only": true,
+   "updated": "2026-12-17"
   },
   {
    "name": "현대디에프",
@@ -3721,6 +3856,24 @@
    "brand": "휘닉스파크",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "휘슬러코리아",
+   "code": "00370893",
+   "market": "비상장",
+   "sector": "생활용품",
+   "brand": "휘슬러, 압력솥",
+   "annual_only": true,
+   "updated": "2026-12-17"
+  },
+  {
+   "name": "휴롬",
+   "code": "00914022",
+   "market": "비상장",
+   "sector": "생활가전·렌털",
+   "brand": "휴롬, 착즙기",
+   "annual_only": true,
+   "updated": "2026-12-17"
   },
   {
    "name": "힐링페이퍼",

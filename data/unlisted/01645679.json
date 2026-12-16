@@ -1,0 +1,87 @@
+{
+ "name": "지바이크",
+ "legal_name": "지바이크",
+ "code": "01645679",
+ "market": "비상장",
+ "sector": "자동차",
+ "brand": "지쿠, 킥보드",
+ "basis": "연결·별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-17",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 335.3,
+   "op": 2.2,
+   "ni": -3.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2022,
+   "rev": 522.1,
+   "op": 82.8,
+   "ni": 72.9,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2023,
+   "rev": 550.9,
+   "op": 41.5,
+   "ni": 16.4,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2024,
+   "rev": 803.6,
+   "op": 69.3,
+   "ni": 12.4,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2025,
+   "rev": 792.5,
+   "op": -4.8,
+   "ni": -43.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2021": "전기:20230331004206",
+  "2022": "20230331004206",
+  "2023": "20240405000799",
+  "2024": "20250411000962",
+  "2025": "20260413001946"
+ }
+}

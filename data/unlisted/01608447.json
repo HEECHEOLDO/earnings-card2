@@ -1,0 +1,87 @@
+{
+ "name": "더스윙",
+ "legal_name": "더스윙",
+ "code": "01608447",
+ "market": "비상장",
+ "sector": "자동차",
+ "brand": "스윙, 킥보드",
+ "basis": "연결",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-17",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 209.0,
+   "op": 15.8,
+   "ni": 12.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2022,
+   "rev": 456.2,
+   "op": 16.7,
+   "ni": 12.4,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2023,
+   "rev": 539.0,
+   "op": 49.2,
+   "ni": 11.4,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2024,
+   "rev": 606.6,
+   "op": 14.8,
+   "ni": 4.8,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2025,
+   "rev": 947.5,
+   "op": 11.2,
+   "ni": -9.1,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2021": "전기:20230405000271",
+  "2022": "20230405000271",
+  "2023": "20240405002042",
+  "2024": "20250331004125",
+  "2025": "20260331001976"
+ }
+}

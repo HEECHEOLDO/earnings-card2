@@ -1,0 +1,59 @@
+{
+ "name": "진모빌리티",
+ "legal_name": "진모빌리티",
+ "code": "01647057",
+ "market": "비상장",
+ "sector": "자동차",
+ "brand": "아이엠택시",
+ "basis": "연결·별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-17",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 56.6,
+   "op": -138.4,
+   "ni": -142.7,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2022,
+   "rev": 217.9,
+   "op": -136.3,
+   "ni": -177.2,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2023,
+   "rev": 304.4,
+   "op": -56.4,
+   "ni": -110.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2021": "전기:20230407002957",
+  "2022": "20230407002957",
+  "2023": "20240429000170"
+ }
+}
