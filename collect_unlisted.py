@@ -310,7 +310,26 @@ def rebuild_index():
     path = os.path.join(OUT, "index.json")
     if not (os.path.exists(path) and C.data_unchanged(path, payload)):
         jsave(path, payload, indent=1)
+    rebuild_rank()
     return len(items)
+
+
+def rebuild_rank(top=30, since=2023, min_cos=200):
+    """순위 탭 '비상장 매출 순위' — 사업연도 매출 상위 회사. 큰 회사(정기보고서)는 2023년부터 받아 두어서
+    그 앞 해는 순위가 틀어지므로 뺀다. 회사 수가 모자란 해(아직 보고서가 덜 나온 해)도 뺀다."""
+    by = {}
+    for fn in sorted(os.listdir(OUT)) if os.path.isdir(OUT) else []:
+        if not (fn.endswith(".json") and fn[:-5].isdigit()):
+            continue
+        d = jload(os.path.join(OUT, fn), None) or {}
+        for r in d.get("annual") or []:
+            if r.get("rev") and r.get("p", 0) >= since:
+                by.setdefault(str(r["p"]), []).append([d.get("code", fn[:-5]), d.get("name", ""), round(r["rev"], 1)])
+    cols = {y: sorted(v, key=lambda x: -x[2])[:top] for y, v in by.items() if len(v) >= min_cos}
+    payload = {"updated": today(), "unit": "억원 (사업연도 매출)", "cols": cols}
+    path = os.path.join(C.OUT_DIR, "rank_unlisted.json")
+    if not (os.path.exists(path) and C.data_unchanged(path, payload)):
+        jsave(path, payload, indent=1)
 
 
 def status(lst):

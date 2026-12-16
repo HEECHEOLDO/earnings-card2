@@ -188,7 +188,7 @@
       <h3>카드 만들기</h3>
       <div class="row">
         <div><label class="f" for="mk">시장</label>
-          <select id="mk"><option value="kospi" selected>코스피</option><option value="kosdaq">코스닥</option><option value="all">국내 전체 (코스피+코스닥)</option><option value="us">미국 (상장 전체)</option><option value="us_only">미국 (미국 회사만)</option><option value="global">전 세계 자산 (주식·금·은·코인)</option></select></div>
+          <select id="mk"><option value="kospi" selected>코스피</option><option value="kosdaq">코스닥</option><option value="all">국내 전체 (코스피+코스닥)</option><option value="us">미국 (상장 전체)</option><option value="us_only">미국 (미국 회사만)</option><option value="global">전 세계 자산 (주식·금·은·코인)</option><option value="ul">비상장 (매출 순위)</option></select></div>
         <div><label class="f" for="n">순위</label>
           <select id="n"><option value="10" selected>TOP 10</option><option value="15">TOP 15</option></select></div>
       </div>
@@ -251,7 +251,7 @@
   var CW = 1080, CH = 1350, MAXCOL = 10;
   var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
   var DATA = null, ON = {};                  // ON[칸 키] = true
-  var MK_NAME = { kospi: '코스피', kosdaq: '코스닥', all: '국내주식', us: '미국', us_only: '미국', global: '전 세계 자산' };
+  var MK_NAME = { kospi: '코스피', kosdaq: '코스닥', all: '국내주식', us: '미국', us_only: '미국', global: '전 세계 자산', ul: '비상장' };
   var GLP = {};                              // 전 세계 자산 로고 자리 (data/rank_global.json meta.lp)
   function isUS() { return /^(us|global)/.test($('mk').value); }   // 달러로 잰다 (전 세계 자산도)
   function isGL() { return $('mk').value === 'global'; }
@@ -302,6 +302,7 @@
   function logo(code) {                      // 국내는 logo/kr/코드, 미국은 logo/us/티커, 전 세계 자산은 g:이름 → meta.lp
     var dir = /^\d/.test(code) ? 'kr' : 'us', key = dir + '/' + code;
     if (/^g:/.test(code)) { key = GLP[code] || ''; if (!key) return null; }
+    if (/^u:/.test(code)) key = 'unlisted/' + code.slice(2);   // 비상장 매출 순위
     if (LOGO[key] !== undefined) return LOGO[key];
     var im = new Image(); LOGO[key] = im;
     im.onload = draw; im.onerror = function () { LOGO[key] = null; draw(); };
@@ -456,7 +457,7 @@
   }
   function autoText() {
     var mk = $('mk').value, hi = $('hi').value;
-    $('title').value = MK_NAME[mk] + ' 시총 순위';
+    $('title').value = MK_NAME[mk] + (mk === 'ul' ? ' 매출 순위' : ' 시총 순위');
     $('sub').value = '';                       // 아래 줄은 비워 둔다 (직접 적으면 나온다)
   }
 
@@ -475,7 +476,7 @@
     var y = S.top + ns * 0.86, XT = X0 + fw(ns);
     if (flag && isGL()) { ctx.save(); ctx.font = Math.round(ns * 0.7) + 'px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; ctx.textBaseline = 'middle'; ctx.fillText('🌐', X0 - ns * 0.04, y - ns * 0.37); ctx.restore(); }
     else if (flag) (isUS() ? drawUSFlag : drawTaegeuk)(ctx, X0, y - ns * 0.37 - ns * 0.33, ns * 0.66);
-    var tm = title.match(/^(.*\S)( 시총 순위)$/);
+    var tm = title.match(/^(.*\S)( (?:시총|매출) 순위)$/);
     ctx.fillStyle = T.ink;
     if (tm) { ctx.font = font(900, ns); ctx.fillText(tm[1], XT, y);
       var tw = ctx.measureText(tm[1]).width;
@@ -603,6 +604,8 @@
     if (DATA && ON.now && DATA.cols.now && chosen().indexOf('now') >= 0) {
       var a = nowDate().split('-');
       foot = "'" + a[0].slice(2) + '년 ' + (+a[1]) + '월 ' + (+a[2]) + '일 기준';
+    } else if (DATA && $('mk').value === 'ul' && chosen().length) {   // 비상장: 마지막 사업연도
+      foot = "'" + String(chosen()[chosen().length - 1]).slice(2) + '년 사업연도 매출 기준';
     }
     ctx.fillText(foot, S.left, footY);
     ctx.textAlign = 'right'; ctx.fillText('@돈굴돈굴', CW - S.right, footY); ctx.textAlign = 'left';
@@ -623,8 +626,9 @@
   $('n').addEventListener('change', refresh);
   var lastRegion = null;
   $('mk').addEventListener('change', function () {   // 국내 ↔ 미국을 바꾸면 연도 고르기도 처음 상태로
-    var r = isGL() ? 'global' : isUS() ? 'us' : 'kr';
+    var r = isGL() ? 'global' : isUS() ? 'us' : $('mk').value === 'ul' ? 'ul' : 'kr';
     if (r !== lastRegion) { lastRegion = r; LCOL = {}; preset(keys().length > 12 ? 'five' : 'all'); }
+    if (r === 'ul') $('chk-tag').checked = true;   // 비상장은 SK온·SK에너지처럼 같은 로고가 많다
     refresh();
   });
   $('hi').addEventListener('change', function () { autoText(); draw(); });
@@ -759,7 +763,7 @@
     X.font = font(900, ns); while (ns > 36 && X.measureText(title).width + fw(ns) > R - L) { ns--; X.font = font(900, ns); }
     var y = top + ns * 0.86, XT = L + fw(ns);
     if (flag) (us ? drawUSFlag : drawTaegeuk)(X, L, y - ns * 0.7, ns * 0.66);
-    var tm = title.match(/^(.*\S)( 시총 순위)$/); X.textAlign = 'left'; X.textBaseline = 'alphabetic'; X.fillStyle = T.ink;
+    var tm = title.match(/^(.*\S)( (?:시총|매출) 순위)$/); X.textAlign = 'left'; X.textBaseline = 'alphabetic'; X.fillStyle = T.ink;
     if (tm) { X.font = font(900, ns); X.fillText(tm[1], XT, y); var tw = X.measureText(tm[1]).width;
       X.font = font(400, ns); X.fillStyle = T.inkSoft; X.fillText(tm[2], XT + tw, y); }
     else { X.font = font(900, ns); X.fillText(title, XT, y); }
@@ -906,6 +910,16 @@
     .then(freshNow)
     .then(function (j) {                       // 전 세계 자산 순위(따로 수집)를 같은 칸 모양으로 붙인다
       return fetch('./data/rank_global.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+        .then(function (g) {
+          return fetch('./data/rank_unlisted.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+            .then(function (u) {            // 비상장 매출 순위 (사업연도 매출, 억 원)
+              if (u && u.cols) Object.keys(u.cols).forEach(function (k) {
+                j.cols[k] = j.cols[k] || {};
+                j.cols[k].ul = u.cols[k].map(function (r) { return ['u:' + r[0], r[1], r[2]]; });
+              });
+              return g;
+            });
+        })
         .then(function (g) {
           if (g && g.cols) Object.keys(g.cols).forEach(function (k) {
             j.cols[k] = j.cols[k] || {};
