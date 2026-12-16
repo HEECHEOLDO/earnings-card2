@@ -5,7 +5,7 @@
  "code": "108670",
  "market": "코스피",
  "sector": "",
- "updated": "2026-11-27",
+ "updated": "2026-12-16",
  "annual": [
   {
    "p": 2016,
@@ -93,10 +93,10 @@
    "assets": 24837.3,
    "liab": 17037.9,
    "equity": 7799.4,
-   "dps": null,
+   "dps": 200.0,
    "payout": null,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.6,
+   "dps_adj": 200.0
   },
   {
    "p": 2023,

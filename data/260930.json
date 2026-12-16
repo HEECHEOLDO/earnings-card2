@@ -5,7 +5,7 @@
  "code": "260930",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-26",
+ "updated": "2026-12-16",
  "annual": [
   {
    "p": 2017,
@@ -119,10 +119,10 @@
    "assets": 2568.3,
    "liab": 1104.8,
    "equity": 1463.5,
-   "dps": null,
+   "dps": 110.0,
    "payout": null,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.4,
+   "dps_adj": 110.0
   }
  ],
  "quarterly": [

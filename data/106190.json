@@ -5,7 +5,7 @@
  "code": "106190",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-27",
+ "updated": "2026-12-16",
  "annual": [
   {
    "p": 2016,
@@ -54,10 +54,10 @@
    "assets": 1317.3,
    "liab": 331.4,
    "equity": 985.8,
-   "dps": null,
+   "dps": 50.0,
    "payout": -8.4,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.5,
+   "dps_adj": 50.0
   },
   {
    "p": 2020,
@@ -67,10 +67,10 @@
    "assets": 1284.5,
    "liab": 333.0,
    "equity": 951.4,
-   "dps": null,
+   "dps": 50.0,
    "payout": -11.23,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.3,
+   "dps_adj": 50.0
   },
   {
    "p": 2021,
@@ -80,10 +80,10 @@
    "assets": 1229.4,
    "liab": 290.5,
    "equity": 938.8,
-   "dps": null,
+   "dps": 50.0,
    "payout": -28.9,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.4,
+   "dps_adj": 50.0
   },
   {
    "p": 2022,

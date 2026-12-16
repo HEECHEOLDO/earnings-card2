@@ -5,7 +5,7 @@
  "code": "131180",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-26",
+ "updated": "2026-12-16",
  "annual": [
   {
    "p": 2016,
@@ -67,10 +67,10 @@
    "assets": 616.0,
    "liab": 63.6,
    "equity": 552.5,
-   "dps": null,
+   "dps": 40.0,
    "payout": -198.2,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.6,
+   "dps_adj": 40.0
   },
   {
    "p": 2021,

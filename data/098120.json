@@ -5,7 +5,7 @@
  "code": "098120",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-27",
+ "updated": "2026-12-16",
  "annual": [
   {
    "p": 2016,
@@ -15,10 +15,10 @@
    "assets": 447.4,
    "liab": 37.3,
    "equity": 410.1,
-   "dps": null,
+   "dps": 20.0,
    "payout": -98.22,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.27,
+   "dps_adj": 20.0
   },
   {
    "p": 2017,
