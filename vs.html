@@ -417,6 +417,10 @@
       { k:'329180', b:'HD현대중공업' }, { k:'042660', b:'한화오션' }, { k:'010140', b:'삼성중공업' } ] },
     { id:'defense-kr', chip:'방산', title:'방산 4사 성적표', items:[
       { k:'012450', b:'한화에어로스페이스' }, { k:'079550', b:'LIG넥스원' }, { k:'064350', b:'현대로템' }, { k:'047810', b:'한국항공우주' } ] },
+    { id:'nuclear', chip:'원전', title:'원전, 누가 남길까', items:[
+      { k:'034020', b:'두산에너빌리티' }, { k:'052690', b:'한전기술' }, { k:'051600', b:'한전KPS' } ] },
+    { id:'robot', chip:'로봇', title:'로봇, 돈 될까', items:[
+      { k:'277810', b:'레인보우로보틱스' }, { k:'454910', b:'두산로보틱스' }, { k:'108490', b:'로보티즈' } ] },
     { id:'battery', chip:'2차전지', title:'배터리, 누가 버틸까', items:[
       { k:'373220', b:'LG에너지솔루션' }, { k:'006400', b:'삼성SDI' }, { k:'247540', b:'에코프로비엠' }, { k:'003670', b:'포스코퓨처엠' } ] },
     { id:'telco', chip:'통신 3사', title:'통신 3사 성적표', items:[
@@ -426,6 +430,8 @@
     { id:'car-kr', chip:'국산차', title:'국산차 5사 성적표', items:[
       { k:'005380', b:'현대차' }, { k:'000270', b:'기아' }, { u:'00426873', b:'한국GM', c:'#D1A12C', ink:'#1F1F1F' },
       { u:'00361105', b:'르노코리아', c:'#FFCC33', ink:'#1F1F1F' }, { k:'003620', b:'KG모빌리티' } ] },
+    { id:'autoparts', chip:'자동차 부품', title:'차 부품, 누가 남길까', items:[
+      { k:'012330', b:'현대모비스' }, { k:'204320', b:'HL만도' }, { k:'011210', b:'현대위아' }, { k:'018880', b:'한온시스템' } ] },
     { id:'dept', chip:'백화점', title:'백화점 3사 성적표', items:[
       { k:'004170', b:'신세계' }, { k:'069960', b:'현대백화점' }, { k:'023530', b:'롯데쇼핑' } ] },
     { id:'dutyfree', chip:'면세점', title:'면세점, 누가 버틸까', items:[
@@ -437,9 +443,13 @@
     { id:'kbeauty', chip:'K-뷰티', title:'K-뷰티, 신흥 강자는', items:[
       { u:'01753163', b:'조선미녀 (구다이글로벌)', c:'#2F4F3E' }, { k:'278470', b:'에이피알' }, { k:'192820', b:'코스맥스' },
       { k:'161890', b:'한국콜마' }, { k:'090430', b:'아모레퍼시픽' }, { k:'051900', b:'LG생활건강' } ] },
+    { id:'odm', chip:'화장품 제조사', title:'화장품 만드는 회사, 누가 남길까', items:[
+      { k:'192820', b:'코스맥스' }, { k:'161890', b:'한국콜마' }, { k:'241710', b:'코스메카코리아' } ] },
     { id:'food', chip:'식품 대기업', title:'식품, 누가 제일 클까', items:[
       { k:'097950', b:'CJ제일제당' }, { u:'00340917', b:'동원F&B', c:'#E60012' }, { k:'001680', b:'대상' },
       { u:'00684732', b:'풀무원식품', c:'#5BB531' }, { u:'00115995', b:'동서식품', c:'#C8102E' } ] },
+    { id:'snack-kr', chip:'제과', title:'과자, 누가 남길까', items:[
+      { k:'271560', b:'오리온' }, { k:'280360', b:'롯데웰푸드' }, { k:'101530', b:'해태제과' }, { k:'264900', b:'크라운제과' } ] },
     { id:'catering', chip:'급식', title:'급식 회사 성적표', items:[
       { u:'00995258', b:'삼성웰스토리', c:'#1428A0' }, { u:'00291019', b:'아워홈', c:'#E4007F' }, { k:'051500', b:'CJ프레시웨이' }, { k:'453340', b:'현대그린푸드' } ] },
     // ── 생활·여가
@@ -573,6 +583,7 @@
     { id:'hanmi', chip:'비만약', title:'한미약품 vs 일라이릴리', a:{ k:'128940', b:'한미약품' }, z:{ us:'LLY', b:'일라이릴리' } },
     { id:'hmc-tsla', chip:'전기차', title:'현대차 vs 테슬라', a:{ k:'005380', b:'현대차' }, z:{ us:'TSLA', b:'테슬라' } },
     // ── 국내끼리
+    { id:'aichip', cat:'kr', chip:'AI 반도체', title:'리벨리온 vs 퓨리오사AI', a:{ u:'01609598', b:'리벨리온', c:'#5B2BE0' }, z:{ u:'01649675', b:'퓨리오사AI', c:'#FF5A1F' } },
     { id:'nk', cat:'kr', chip:'플랫폼', title:'네이버 vs 카카오', a:{ k:'035420', b:'네이버' }, z:{ k:'035720', b:'카카오' } },
     { id:'sh', cat:'kr', chip:'반도체', title:'삼성전자 vs SK하이닉스', a:{ k:'005930', b:'삼성전자' }, z:{ k:'000660', b:'SK하이닉스' } },
     { id:'hk', cat:'kr', chip:'자동차', title:'현대차 vs 기아', a:{ k:'005380', b:'현대차' }, z:{ k:'000270', b:'기아' } },
@@ -627,7 +638,16 @@
     { id:'mrk-kr', branch:true, chip:'한국 지사 vs 본사', title:'MSD, 한국은 몇 %', a:{ u:'00225733', b:'한국MSD', logo:'us:MRK' }, z:{ us:'MRK', b:'머크 본사' } },
     { id:'abbv-kr', branch:true, chip:'한국 지사 vs 본사', title:'애브비, 한국은 몇 %', a:{ u:'00976545', b:'한국애브비', logo:'us:ABBV' }, z:{ us:'ABBV', b:'애브비 본사' } },
     { id:'bmy-kr', branch:true, chip:'한국 지사 vs 본사', title:'BMS, 한국은 몇 %', a:{ u:'00115214', b:'한국BMS', logo:'us:BMY' }, z:{ us:'BMY', b:'BMS 본사' } },
-    { id:'pfe-kr', branch:true, chip:'한국 지사 vs 본사', title:'화이자, 한국은 몇 %', a:{ u:'00160603', b:'한국화이자', logo:'us:PFE' }, z:{ us:'PFE', b:'화이자 본사' } }
+    { id:'pfe-kr', branch:true, chip:'한국 지사 vs 본사', title:'화이자, 한국은 몇 %', a:{ u:'00160603', b:'한국화이자', logo:'us:PFE' }, z:{ us:'PFE', b:'화이자 본사' } },
+    { id:'googl-kr', branch:true, chip:'한국 지사 vs 본사', title:'구글, 한국에서 얼마 벌까', a:{ u:'01473717', b:'구글코리아', logo:'us:GOOGL' }, z:{ us:'GOOGL', b:'구글 본사' } },
+    { id:'meta-kr', branch:true, chip:'한국 지사 vs 본사', title:'메타, 한국에서 얼마 벌까', a:{ u:'01469635', b:'페이스북코리아', logo:'us:META' }, z:{ us:'META', b:'메타 본사' } },
+    { id:'intc-kr', branch:true, chip:'한국 지사 vs 본사', title:'인텔, 한국에서 얼마 벌까', a:{ u:'00221621', b:'인텔코리아', logo:'us:INTC' }, z:{ us:'INTC', b:'인텔 본사' } },
+    { id:'qcom-kr', branch:true, chip:'한국 지사 vs 본사', title:'퀄컴, 한국에서 얼마 벌까', a:{ u:'01053911', b:'한국퀄컴', logo:'us:QCOM' }, z:{ us:'QCOM', b:'퀄컴 본사' } },
+    { id:'adbe-kr', branch:true, chip:'한국 지사 vs 본사', title:'어도비, 한국에서 얼마 벌까', a:{ u:'01487950', b:'한국어도비', logo:'us:ADBE' }, z:{ us:'ADBE', b:'어도비 본사' } },
+    { id:'crm-kr', branch:true, chip:'한국 지사 vs 본사', title:'세일즈포스, 한국에서 얼마 벌까', a:{ u:'01769881', b:'세일즈포스코리아', logo:'us:CRM' }, z:{ us:'CRM', b:'세일즈포스 본사' } },
+    { id:'ko-kr', branch:true, chip:'한국 지사 vs 본사', title:'코카콜라, 한국에서 얼마 벌까', a:{ u:'00159953', b:'한국코카콜라', logo:'us:KO' }, z:{ us:'KO', b:'코카콜라 본사' } },
+    { id:'crox-kr', branch:true, chip:'한국 지사 vs 본사', title:'크록스, 한국에서 얼마 팔까', a:{ u:'00831589', b:'크록스코리아', logo:'us:CROX' }, z:{ us:'CROX', b:'크록스 본사' } },
+    { id:'kvue-kr', branch:true, chip:'한국 지사 vs 본사', title:'켄뷰, 한국은 몇 %', a:{ u:'00171469', b:'켄뷰코리아', logo:'us:KVUE' }, z:{ us:'KVUE', b:'켄뷰 본사' } }
   ];
 
   /* ---------------- 디자인 값 (다른 카드와 같은 값) ---------------- */
@@ -1265,8 +1285,8 @@
     buildPresets(); draw();
   }
   // 점검 도구(tools/line_sweep.js vs)가 묶음 카드를 하나씩 그려 보게 한다
-  window.__ig = { ids: function () { return GROUPS.map(function (g) { return [g.id, null]; }); },
-    go: function (k) { var g = GROUPS.filter(function (x) { return x.id === k; })[0]; if (g && MODE === 'group') pick(g); } };
+  window.__ig = { ids: function () { return GROUPS.map(function (g) { return ['group|' + g.id, null]; }).concat(PAIRS.map(function (g) { return ['pair|' + g.id, null]; })); },
+    go: function (k) { var p = k.split('|'); window.VS_SELECT(p[0], p[1]); } };
   var _t = null;
   function drawSoon() { if (_t) return; _t = requestAnimationFrame(function () { _t = null; draw(); }); }
   var fontsReady = false;
