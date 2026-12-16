@@ -5,7 +5,7 @@
  "code": "054090",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-28",
+ "updated": "2026-12-17",
  "annual": [
   {
    "p": 2016,
@@ -67,10 +67,10 @@
    "assets": 1589.8,
    "liab": 728.4,
    "equity": 861.4,
-   "dps": null,
+   "dps": 75.0,
    "payout": -119.1,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.2,
+   "dps_adj": 75.0
   },
   {
    "p": 2021,

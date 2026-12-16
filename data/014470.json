@@ -5,7 +5,7 @@
  "code": "014470",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-30",
+ "updated": "2026-12-17",
  "annual": [
   {
    "p": 2016,
@@ -54,10 +54,10 @@
    "assets": 2615.0,
    "liab": 789.1,
    "equity": 1825.9,
-   "dps": null,
+   "dps": 20.0,
    "payout": null,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.8,
+   "dps_adj": 20.0
   },
   {
    "p": 2020,

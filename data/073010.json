@@ -5,7 +5,7 @@
  "code": "073010",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-28",
+ "updated": "2026-12-17",
  "annual": [
   {
    "p": 2016,
@@ -119,10 +119,10 @@
    "assets": 1055.1,
    "liab": 341.2,
    "equity": 713.9,
-   "dps": null,
+   "dps": 15.0,
    "payout": null,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.35,
+   "dps_adj": 15.0
   },
   {
    "p": 2025,

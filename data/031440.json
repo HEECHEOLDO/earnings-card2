@@ -5,7 +5,7 @@
  "code": "031440",
  "market": "기타",
  "sector": "",
- "updated": "2026-11-29",
+ "updated": "2026-12-17",
  "annual": [
   {
    "p": 2016,
@@ -67,10 +67,10 @@
    "assets": 8872.0,
    "liab": 6039.2,
    "equity": 2832.8,
-   "dps": null,
+   "dps": 750.0,
    "payout": -13.2,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.1,
+   "dps_adj": 750.0
   },
   {
    "p": 2021,
@@ -93,10 +93,10 @@
    "assets": 9039.3,
    "liab": 6118.6,
    "equity": 2920.7,
-   "dps": null,
+   "dps": 750.0,
    "payout": -53.9,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.5,
+   "dps_adj": 750.0
   },
   {
    "p": 2023,

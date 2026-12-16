@@ -1,11 +1,11 @@
 {
- "name": "세기상사",
+ "name": "우양피앤엘",
  "split_adjusted": false,
- "legal_name": "세기상사",
+ "legal_name": "우양피앤엘",
  "code": "002420",
  "market": "코스피",
  "sector": "",
- "updated": "2026-11-28",
+ "updated": "2026-12-17",
  "annual": [
   {
    "p": 2016,
@@ -141,13 +141,6 @@
  "quarterly": [
   {
    "y": 2024,
-   "q": 1,
-   "rev": 85.6,
-   "op": -5.2,
-   "ni": -6.9
-  },
-  {
-   "y": 2024,
    "q": 2,
    "rev": 86.2,
    "op": -3.3,
@@ -184,9 +177,10 @@
   {
    "y": 2025,
    "q": 3,
-   "rev": 76.4,
-   "op": 0.2,
-   "ni": -1.1
+   "rev": 288.2,
+   "op": 1.9,
+   "ni": 122.1,
+   "restated": true
   },
   {
    "y": 2025,
@@ -217,5 +211,6 @@
    "ni": 33.7
   }
  ],
- "q_method": "strict"
+ "q_method": "strict",
+ "fy_end": 12
 }

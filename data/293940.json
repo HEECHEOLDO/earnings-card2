@@ -5,7 +5,7 @@
  "code": "293940",
  "market": "코스피",
  "sector": "",
- "updated": "2026-11-23",
+ "updated": "2026-12-17",
  "annual": [
   {
    "p": 2018,
@@ -113,19 +113,19 @@
   },
   {
    "p": 2026,
-   "rev": 853.3,
-   "op": 568.7,
-   "ni": 155.0,
-   "assets": 31316.8,
-   "liab": 23301.0,
-   "equity": 8015.8,
-   "dps": 182.0,
-   "payout": 152.6,
-   "yield": 3.32,
-   "dps_adj": 182.0
+   "rev": 900.7,
+   "op": 561.0,
+   "ni": 101.0,
+   "assets": 31031.7,
+   "liab": 23196.8,
+   "equity": 7834.8,
+   "dps": 184.0,
+   "payout": 236.7,
+   "yield": 3.68,
+   "dps_adj": 184.0
   }
  ],
  "quarterly": [],
  "q_method": "strict",
- "fy_end": 6
+ "fy_end": 9
 }

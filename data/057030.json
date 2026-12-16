@@ -5,7 +5,7 @@
  "code": "057030",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-28",
+ "updated": "2026-12-17",
  "annual": [
   {
    "p": 2016,
@@ -28,10 +28,10 @@
    "assets": 791.8,
    "liab": 360.9,
    "equity": 430.9,
-   "dps": null,
+   "dps": 100.0,
    "payout": null,
-   "yield": null,
-   "dps_adj": null
+   "yield": 3.5,
+   "dps_adj": 100.0
   },
   {
    "p": 2018,
@@ -41,10 +41,10 @@
    "assets": 773.2,
    "liab": 352.5,
    "equity": 420.7,
-   "dps": null,
+   "dps": 100.0,
    "payout": null,
-   "yield": null,
-   "dps_adj": null
+   "yield": 3.2,
+   "dps_adj": 100.0
   },
   {
    "p": 2019,
