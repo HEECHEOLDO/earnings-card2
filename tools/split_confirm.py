@@ -15,6 +15,11 @@ try:
     known = json.load(open(OUT, encoding="utf-8"))
 except Exception:
     known = {}
+CHK = os.path.join(C.OUT_DIR, "splits_checked.json")  # 이미 확인했는데 분할 아님 → 다시 안 부른다
+try:
+    checked = json.load(open(CHK, encoding="utf-8"))
+except Exception:
+    checked = {}
 MAXC = int(os.environ.get("MAX_CALLS") or 3000)
 _al, _st = {}, {}
 
@@ -71,7 +76,7 @@ for f in sorted(glob.glob(os.path.join(C.OUT_DIR, "??????.json"))):
         continue
     a = d["annual"]
     for p, c in zip(a, a[1:]):
-        if c["p"] != p["p"] + 1 or str(c["p"]) in known.get(code, {}):
+        if c["p"] != p["p"] + 1 or str(c["p"]) in known.get(code, {}) or str(c["p"]) in checked.get(code, []):
             continue
         if not (p.get("dps") and c.get("dps")):
             continue
@@ -94,20 +99,24 @@ for code, name, y in cands:
     e0, e1 = eps(alot(cc, y - 1), "thstrm"), eps(alot(cc, y), "frmtrm")
     if not e0 or not e1 or (e0 > 0) != (e1 > 0) or min(abs(e0), abs(e1)) < 1:
         stat["EPS 없음"] += 1
+        checked.setdefault(code, []).append(str(y))
         continue
     f = e0 / e1
     if 1 / 1.1 < f < 1.1:
         stat["EPS 그대로"] += 1
+        checked.setdefault(code, []).append(str(y))
         continue
     s0, s1 = shares(cc, y - 1), shares(cc, y)
     s = (s1 / s0) if s0 and s1 else None
     if not s or not (0.94 <= s / f <= 1.06):
         stat["주식 수 안 맞음"] += 1
+        checked.setdefault(code, []).append(str(y))
         print("  ✗ %s %s %d  EPS배수 %.3f  주식수배수 %s" % (code, name, y, f, s and round(s, 3)), flush=True)
         continue
     known.setdefault(code, {})[str(y)] = round(f, 4)
     stat["넣음"] += 1
     print("  ✓ %s %s %d  EPS %s→%s 배수 %.3f · 주식수배수 %.3f" % (code, name, y, e0, e1, f, s), flush=True)
 
+json.dump(checked, open(CHK, "w", encoding="utf-8"), ensure_ascii=False, sort_keys=True)
 json.dump(known, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1, sort_keys=True)
 print("== 끝:", stat, "· DART 호출", C._call_count)
