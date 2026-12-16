@@ -32,4 +32,7 @@ for n in want:
             continue
         res = C.api_get("list.json", {"corp_code": cc, "bgn_de": "20240101", "pblntf_ty": "F", "page_count": "3"}) or {}
         ls = [(x.get("report_nm"), x.get("rcept_dt")) for x in (res.get("list") or [])][:2]
+        if not ls:  # 감사보고서가 없으면 정기보고서(사업·분기보고서)를 본다
+            res = C.api_get("list.json", {"corp_code": cc, "bgn_de": "20240101", "pblntf_ty": "A", "page_count": "3"}) or {}
+            ls = [("정기 " + (x.get("report_nm") or ""), x.get("rcept_dt")) for x in (res.get("list") or [])][:2]
         print("찾음", n, cc, nm, ls)
