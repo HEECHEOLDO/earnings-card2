@@ -1,0 +1,54 @@
+{
+ "name": "우리카드",
+ "split_adjusted": false,
+ "legal_name": "우리카드",
+ "code": "00958822",
+ "market": "비상장",
+ "sector": "카드",
+ "brand": "우리카드",
+ "basis": "연결",
+ "q_method": "strict",
+ "updated": "2026-12-16",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": null,
+   "op": 1398.7,
+   "ni": 1120.7,
+   "assets": 174911.9,
+   "liab": 148304.1,
+   "equity": 26607.8,
+   "dps": 123.0,
+   "payout": 19.87,
+   "yield": null,
+   "dps_adj": 123.0
+  },
+  {
+   "p": 2024,
+   "rev": null,
+   "op": 1855.9,
+   "ni": 1480.5,
+   "assets": 166134.8,
+   "liab": 138288.2,
+   "equity": 27846.7,
+   "dps": 164.0,
+   "payout": 19.98,
+   "yield": null,
+   "dps_adj": 164.0
+  },
+  {
+   "p": 2025,
+   "rev": null,
+   "op": 2074.1,
+   "ni": 1511.3,
+   "assets": 175127.4,
+   "liab": 146204.2,
+   "equity": 28923.2,
+   "dps": 167.0,
+   "payout": 19.96,
+   "yield": null,
+   "dps_adj": 167.0
+  }
+ ],
+ "quarterly": []
+}

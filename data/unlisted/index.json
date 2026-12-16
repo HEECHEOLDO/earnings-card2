@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-16",
- "count": 411,
+ "count": 418,
  "markets": {
-  "비상장": 411
+  "비상장": 418
  },
  "companies": [
   {
@@ -31,6 +31,15 @@
    "brand": "현대오일뱅크 주유소",
    "annual_only": false,
    "updated": "2026-11-24"
+  },
+  {
+   "name": "KB국민카드",
+   "code": "00857392",
+   "market": "비상장",
+   "sector": "카드",
+   "brand": "KB국민카드",
+   "annual_only": true,
+   "updated": "2026-12-16"
   },
   {
    "name": "LG스포츠",
@@ -130,6 +139,15 @@
    "brand": "교보문고",
    "annual_only": true,
    "updated": "2026-10-26"
+  },
+  {
+   "name": "교보생명",
+   "code": "00112882",
+   "market": "비상장",
+   "sector": "보험",
+   "brand": "교보생명",
+   "annual_only": true,
+   "updated": "2026-12-16"
   },
   {
    "name": "교원",
@@ -717,6 +735,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "롯데카드",
+   "code": "00219051",
+   "market": "비상장",
+   "sector": "카드",
+   "brand": "롯데카드, 로카",
+   "annual_only": false,
+   "updated": "2026-12-16"
+  },
+  {
    "name": "롯데컬처웍스",
    "code": "01317642",
    "market": "비상장",
@@ -1156,6 +1183,15 @@
    "brand": "똑닥",
    "annual_only": true,
    "updated": "2026-11-25"
+  },
+  {
+   "name": "비씨카드",
+   "code": "00124656",
+   "market": "비상장",
+   "sector": "카드",
+   "brand": "BC카드, 페이북",
+   "annual_only": false,
+   "updated": "2026-12-16"
   },
   {
    "name": "비알코리아",
@@ -2101,6 +2137,15 @@
    "brand": "왓챠",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "우리카드",
+   "code": "00958822",
+   "market": "비상장",
+   "sector": "카드",
+   "brand": "우리카드",
+   "annual_only": true,
+   "updated": "2026-12-16"
   },
   {
    "name": "우리홈쇼핑",
@@ -3201,6 +3246,15 @@
    "updated": "2026-11-24"
   },
   {
+   "name": "하나카드",
+   "code": "01042623",
+   "market": "비상장",
+   "sector": "카드",
+   "brand": "하나카드, 트래블로그",
+   "annual_only": true,
+   "updated": "2026-12-16"
+  },
+  {
    "name": "하이네켄코리아",
    "code": "00470865",
    "market": "비상장",
@@ -3613,6 +3667,15 @@
    "brand": "힐스테이트",
    "annual_only": false,
    "updated": "2026-11-24"
+  },
+  {
+   "name": "현대카드",
+   "code": "00222374",
+   "market": "비상장",
+   "sector": "카드",
+   "brand": "현대카드, 현대캐피탈",
+   "annual_only": false,
+   "updated": "2026-12-16"
   },
   {
    "name": "현대홈쇼핑",
