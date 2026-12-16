@@ -1,41 +1,64 @@
 {
- "checked": "2026-12-16 23:22",
+ "checked": "2026-12-17 05:04",
  "rerun": [
   {
-   "workflow": "collect_anchor_kr.yml",
+   "workflow": "collect.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-16 12:10 UTC 예정)",
-   "reruns_today": 2,
-   "last": "2026-12-16T11:41:00Z",
-   "last_ok": "2026-12-16T11:41:00Z"
+   "why": "예약 실행 빠짐 (12-16 17:00 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-16T07:50:56Z",
+   "last_ok": "2026-12-16T07:50:56Z"
   },
   {
-   "workflow": "collect_flow.yml",
+   "workflow": "collect_coins.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-16 12:20 UTC 예정)",
-   "reruns_today": 2,
-   "last": "2026-12-16T09:13:56Z",
-   "last_ok": "2026-12-16T09:13:56Z"
+   "why": "예약 실행 빠짐 (12-16 18:17 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-16T11:46:18Z",
+   "last_ok": "2026-12-16T11:46:18Z"
+  },
+  {
+   "workflow": "collect_kr5.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-16 15:05 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-16T07:18:03Z",
+   "last_ok": "2026-12-16T07:18:03Z"
   },
   {
    "workflow": "collect_market.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-16 11:35 UTC 예정)",
-   "reruns_today": 1,
-   "last": "2026-12-16T10:17:23Z",
-   "last_ok": "2026-12-16T10:17:23Z"
-  }
- ],
- "gave_up": [
+   "why": "예약 실행 빠짐 (12-16 15:50 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-16T14:23:17Z",
+   "last_ok": "2026-12-16T14:23:17Z"
+  },
   {
-   "workflow": "collect_coins.yml",
-   "status": "gave_up",
-   "why": "예약 실행 빠짐 (12-16 12:17 UTC 예정)",
-   "reruns_today": 3,
-   "last": "2026-12-16T11:46:18Z",
-   "last_ok": "2026-12-16T11:46:18Z"
+   "workflow": "collect_prices.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-16 18:00 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-16T13:35:45Z",
+   "last_ok": "2026-12-16T13:35:45Z"
+  },
+  {
+   "workflow": "collect_unlisted.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-16 16:30 UTC 예정)",
+   "reruns_today": 1,
+   "last": "2026-12-16T15:03:47Z",
+   "last_ok": "2026-12-16T15:03:47Z"
+  },
+  {
+   "workflow": "collect_us.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-16 17:30 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-16T08:06:25Z",
+   "last_ok": "2026-12-16T08:06:25Z"
   }
  ],
+ "gave_up": [],
  "running": [],
  "total": 30
 }
