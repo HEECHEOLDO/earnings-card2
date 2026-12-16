@@ -28,6 +28,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 수집 지킴이의 3시간 예약이 깃허브에서 잘 안 돌아(12/15 등록 뒤 한 번도 안 돎) — 자주 도는 이 수집이 예약으로 돌 때마다 지킴이를 직접 깨운다
+  kick-watchdog:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run watchdog.yml -R ${{ github.repository }} --ref main || true
   collect:
     strategy:
       fail-fast: false

@@ -37,6 +37,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          pip install -q croniter || true      # 없으면 예약 빠짐을 못 잡는다
           for w in $(python3 tools/watchdog.py); do gh workflow run "$w" --ref main && echo "$w 다시 돌림"; done || true
 
       - name: 오늘의 업데이트 (지난 24시간에 새로 들어온 것)
