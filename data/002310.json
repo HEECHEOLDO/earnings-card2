@@ -1,6 +1,6 @@
 {
  "name": "아세아제지",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "아세아제지",
  "code": "002310",
  "market": "코스피",
@@ -31,7 +31,7 @@
    "dps": 450.0,
    "payout": 80.5,
    "yield": 2.5,
-   "dps_adj": 450.0
+   "dps_adj": 90.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 750.0,
    "payout": 8.5,
    "yield": 2.4,
-   "dps_adj": 750.0
+   "dps_adj": 150.0
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 600.0,
    "payout": 8.7,
    "yield": 2.0,
-   "dps_adj": 600.0
+   "dps_adj": 120.0
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 700.0,
    "payout": 11.6,
    "yield": 1.9,
-   "dps_adj": 700.0
+   "dps_adj": 140.0
   },
   {
    "p": 2021,
@@ -83,7 +83,7 @@
    "dps": 900.0,
    "payout": 8.9,
    "yield": 1.8,
-   "dps_adj": 900.0
+   "dps_adj": 180.0
   },
   {
    "p": 2022,
@@ -96,7 +96,7 @@
    "dps": 1000.0,
    "payout": 9.5,
    "yield": 2.6,
-   "dps_adj": 1000.0
+   "dps_adj": 200.0
   },
   {
    "p": 2023,
@@ -109,7 +109,7 @@
    "dps": 2420.0,
    "payout": 26.1,
    "yield": 3.0,
-   "dps_adj": 2420.0
+   "dps_adj": 484.0
   },
   {
    "p": 2024,

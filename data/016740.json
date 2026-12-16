@@ -1,6 +1,6 @@
 {
  "name": "두올",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "두올",
  "code": "016740",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 115.0,
    "payout": 15.95,
    "yield": 2.43,
-   "dps_adj": 115.0
+   "dps_adj": 76.7
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 100.0,
    "payout": 15.24,
    "yield": 1.68,
-   "dps_adj": 100.0
+   "dps_adj": 66.7
   },
   {
    "p": 2018,

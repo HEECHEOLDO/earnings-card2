@@ -1,6 +1,6 @@
 {
  "name": "아이윈",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "아이윈",
  "code": "090150",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 30.0,
    "payout": 13.1,
    "yield": 0.5,
-   "dps_adj": 30.0
+   "dps_adj": 13.2
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 30.0,
    "payout": -9.1,
    "yield": 1.1,
-   "dps_adj": 30.0
+   "dps_adj": 13.2
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 50.0,
    "payout": -18.0,
    "yield": 2.2,
-   "dps_adj": 50.0
+   "dps_adj": 22.0
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 100.0,
    "payout": 44.8,
    "yield": 3.1,
-   "dps_adj": 100.0
+   "dps_adj": 44.0
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 120.0,
    "payout": 62.5,
    "yield": 2.9,
-   "dps_adj": 120.0
+   "dps_adj": 52.9
   },
   {
    "p": 2021,
@@ -83,7 +83,7 @@
    "dps": 100.0,
    "payout": 82.8,
    "yield": 1.0,
-   "dps_adj": 100.0
+   "dps_adj": 44.0
   },
   {
    "p": 2022,

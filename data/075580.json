@@ -1,6 +1,6 @@
 {
  "name": "세진중공업",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "세진중공업",
  "code": "075580",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 100.0,
    "payout": 27.1,
    "yield": 3.2,
-   "dps_adj": 100.0
+   "dps_adj": 66.7
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 30.0,
    "payout": 61.6,
    "yield": 1.1,
-   "dps_adj": 30.0
+   "dps_adj": 20.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 20.0,
    "payout": 43.4,
    "yield": 0.5,
-   "dps_adj": 20.0
+   "dps_adj": 13.3
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 20.0,
    "payout": 32.4,
    "yield": 0.4,
-   "dps_adj": 20.0
+   "dps_adj": 13.3
   },
   {
    "p": 2020,

@@ -1,6 +1,6 @@
 {
  "name": "부광약품",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "부광약품",
  "code": "003000",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 500.0,
    "payout": 113.51,
    "yield": 1.69,
-   "dps_adj": 500.0
+   "dps_adj": 416.7
   },
   {
    "p": 2017,

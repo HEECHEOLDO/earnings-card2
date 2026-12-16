@@ -1,6 +1,6 @@
 {
  "name": "레드캡투어",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "레드캡투어",
  "code": "038390",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 600.0,
    "payout": 42.9,
    "yield": 3.3,
-   "dps_adj": 600.0
+   "dps_adj": 300.0
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 600.0,
    "payout": 57.1,
    "yield": 3.7,
-   "dps_adj": 600.0
+   "dps_adj": 300.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 800.0,
    "payout": 46.8,
    "yield": 5.3,
-   "dps_adj": 800.0
+   "dps_adj": 400.0
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 800.0,
    "payout": 29.6,
    "yield": 5.0,
-   "dps_adj": 800.0
+   "dps_adj": 400.0
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 600.0,
    "payout": 43.5,
    "yield": 3.2,
-   "dps_adj": 600.0
+   "dps_adj": 300.0
   },
   {
    "p": 2021,
@@ -83,7 +83,7 @@
    "dps": 800.0,
    "payout": 54.3,
    "yield": 3.8,
-   "dps_adj": 800.0
+   "dps_adj": 400.0
   },
   {
    "p": 2022,
@@ -96,7 +96,7 @@
    "dps": 900.0,
    "payout": 34.8,
    "yield": 4.7,
-   "dps_adj": 900.0
+   "dps_adj": 450.0
   },
   {
    "p": 2023,
@@ -109,7 +109,7 @@
    "dps": 900.0,
    "payout": 45.2,
    "yield": 5.7,
-   "dps_adj": 900.0
+   "dps_adj": 450.0
   },
   {
    "p": 2024,

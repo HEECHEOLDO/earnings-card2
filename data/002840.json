@@ -1,6 +1,6 @@
 {
  "name": "미원상사",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "미원상사",
  "code": "002840",
  "market": "코스피",
@@ -44,7 +44,7 @@
    "dps": 5000.0,
    "payout": 17.98,
    "yield": 2.0,
-   "dps_adj": 5000.0
+   "dps_adj": 769.6
   },
   {
    "p": 2019,

@@ -1,6 +1,6 @@
 {
  "name": "KISCO홀딩스",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "KISCO홀딩스",
  "code": "001940",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 900.0,
    "payout": 6.0,
    "yield": 1.48,
-   "dps_adj": 900.0
+   "dps_adj": 180.0
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 1250.0,
    "payout": 29.71,
    "yield": 1.75,
-   "dps_adj": 1250.0
+   "dps_adj": 250.0
   },
   {
    "p": 2018,

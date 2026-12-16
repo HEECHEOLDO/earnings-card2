@@ -1,6 +1,6 @@
 {
  "name": "플랜티넷",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "플랜티넷",
  "code": "075130",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 150.0,
    "payout": 47.1,
    "yield": 2.1,
-   "dps_adj": 150.0
+   "dps_adj": 75.0
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 150.0,
    "payout": null,
    "yield": 2.8,
-   "dps_adj": 150.0
+   "dps_adj": 75.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 150.0,
    "payout": 91.0,
    "yield": 3.4,
-   "dps_adj": 150.0
+   "dps_adj": 75.0
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 250.0,
    "payout": 82.5,
    "yield": 5.5,
-   "dps_adj": 250.0
+   "dps_adj": 125.0
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 200.0,
    "payout": 150.8,
    "yield": 3.3,
-   "dps_adj": 200.0
+   "dps_adj": 100.0
   },
   {
    "p": 2021,
@@ -83,7 +83,7 @@
    "dps": 200.0,
    "payout": 25.6,
    "yield": 2.3,
-   "dps_adj": 200.0
+   "dps_adj": 100.0
   },
   {
    "p": 2022,

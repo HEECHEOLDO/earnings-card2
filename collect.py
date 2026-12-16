@@ -487,7 +487,27 @@ def fetch_dividend(corp_code, year):
 CLEAN_RATIOS = [2, 2.5, 3, 4, 5, 10, 20, 50, 100]
 
 
-def adjust_for_splits(rows):
+_SPLITS = None
+
+
+def known_splits(code):
+    """tools/split_confirm.py 가 DART 원문(EPS 다시 적힘 + 주식 수 배수)으로 확인한 무상증자·분할 {연도: 배수}"""
+    global _SPLITS
+    if _SPLITS is None:
+        try:
+            with open(os.path.join(OUT_DIR, "splits.json"), encoding="utf-8") as f:
+                _SPLITS = json.load(f)
+        except Exception:
+            _SPLITS = {}
+    def snap(v):  # EPS 반올림 오차(1.983 등) → 흔한 배수(2)로, 3% 안에 있을 때만
+        for c in (1.1, 1.2, 1.25, 1.3, 1.5) + tuple(CLEAN_RATIOS):
+            if abs(v / c - 1) <= 0.03:
+                return float(c)
+        return float(v)
+    return {int(k): snap(float(v)) for k, v in (_SPLITS.get(code) or {}).items()} if code else {}
+
+
+def adjust_for_splits(rows, code=None):
     """
     액면분할을 감지해 과거 주당배당금을 '현재 주식 수 기준'으로 환산한다.
 
@@ -512,7 +532,13 @@ def adjust_for_splits(rows):
     factor = [1.0] * len(rows)
     cum = 1.0
     found = False
+    ks = known_splits(code)
     for i in range(len(rows) - 1, 0, -1):
+        if rows[i].get("p") in ks:                   # 원문으로 확인한 해는 그 배수 그대로 (2026-12)
+            cum *= ks[rows[i]["p"]]
+            found = True
+            factor[i - 1] = cum
+            continue
         a, b = shares[i - 1], shares[i]
         d0, d1 = rows[i - 1].get("dps"), rows[i].get("dps")
         if a and b and a > 0 and d0 and d1:
@@ -726,7 +752,7 @@ def collect_company(code, corp_map, latest_year, alias=None):
 
     worst = check_quarters_vs_annual(annual, quarterly) if LAST_FY_END.get(corp_code, 12) == 12 else None   # 결산월이 다르면 달력 분기 합 ≠ 회계연도
 
-    split = adjust_for_splits(annual)
+    split = adjust_for_splits(annual, code)
     if split:
         log("  [분할] 액면분할 감지 — 과거 주당배당금을 현재 주식 수 기준으로 환산했습니다")
         for a in annual:
@@ -1101,7 +1127,7 @@ def build_screen():
             with open(os.path.join(OUT_DIR, fn), encoding="utf-8") as f:
                 d0 = json.load(f)
             if d0.get("annual"):          # 분할 환산은 매번 다시 — 판정 규칙을 고치면 바로 반영된다
-                adjust_for_splits(d0["annual"])
+                adjust_for_splits(d0["annual"], fn[:-5])
             if d0.get("annual"):          # 단위가 틀린 해는 바로잡는다
                 clean_annual(d0["annual"])
             if d0.get("quarterly"):       # 단위가 틀린 분기는 비운다

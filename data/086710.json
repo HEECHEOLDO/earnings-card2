@@ -1,6 +1,6 @@
 {
  "name": "선진뷰티사이언스",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "선진뷰티사이언스",
  "code": "086710",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 20.0,
    "payout": 3.22,
    "yield": 4.0,
-   "dps_adj": 20.0
+   "dps_adj": 10.0
   },
   {
    "p": 2021,
@@ -31,7 +31,7 @@
    "dps": 20.0,
    "payout": 7.5,
    "yield": 4.0,
-   "dps_adj": 20.0
+   "dps_adj": 10.0
   },
   {
    "p": 2022,

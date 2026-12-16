@@ -1,6 +1,6 @@
 {
  "name": "HDC랩스",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "HDC랩스",
  "code": "039570",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 300.0,
    "payout": 13.09,
    "yield": 1.01,
-   "dps_adj": 300.0
+   "dps_adj": 150.0
   },
   {
    "p": 2017,

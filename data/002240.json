@@ -1,6 +1,6 @@
 {
  "name": "고려제강",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "고려제강",
  "code": "002240",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 350.0,
    "payout": 15.8,
    "yield": 0.83,
-   "dps_adj": 350.0
+   "dps_adj": 276.6
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 350.0,
    "payout": 26.6,
    "yield": 0.99,
-   "dps_adj": 350.0
+   "dps_adj": 276.6
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 350.0,
    "payout": 206.8,
    "yield": 1.45,
-   "dps_adj": 350.0
+   "dps_adj": 304.3
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 350.0,
    "payout": 70.1,
    "yield": 1.72,
-   "dps_adj": 350.0
+   "dps_adj": 304.3
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 300.0,
    "payout": 71.0,
    "yield": 1.83,
-   "dps_adj": 300.0
+   "dps_adj": 260.8
   },
   {
    "p": 2021,

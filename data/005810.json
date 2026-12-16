@@ -1,6 +1,6 @@
 {
  "name": "풍산홀딩스",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "풍산홀딩스",
  "code": "005810",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 1400.0,
    "payout": 14.9,
    "yield": 2.9,
-   "dps_adj": 1400.0
+   "dps_adj": 622.2
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 1800.0,
    "payout": 17.4,
    "yield": 3.4,
-   "dps_adj": 1800.0
+   "dps_adj": 800.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 1700.0,
    "payout": 31.5,
    "yield": 4.5,
-   "dps_adj": 1700.0
+   "dps_adj": 755.6
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 1400.0,
    "payout": 37.9,
    "yield": 4.1,
-   "dps_adj": 1400.0
+   "dps_adj": 622.2
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 1200.0,
    "payout": 56.8,
    "yield": 4.2,
-   "dps_adj": 1200.0
+   "dps_adj": 533.3
   },
   {
    "p": 2021,
@@ -83,7 +83,7 @@
    "dps": 1400.0,
    "payout": 7.9,
    "yield": 4.8,
-   "dps_adj": 1400.0
+   "dps_adj": 933.3
   },
   {
    "p": 2022,
@@ -96,7 +96,7 @@
    "dps": 1300.0,
    "payout": 17.0,
    "yield": 4.5,
-   "dps_adj": 1300.0
+   "dps_adj": 866.7
   },
   {
    "p": 2023,
@@ -109,7 +109,7 @@
    "dps": 1400.0,
    "payout": 15.8,
    "yield": 3.8,
-   "dps_adj": 1400.0
+   "dps_adj": 933.3
   },
   {
    "p": 2024,

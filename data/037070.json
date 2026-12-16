@@ -1,6 +1,6 @@
 {
  "name": "파세코",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "파세코",
  "code": "037070",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 200.0,
    "payout": null,
    "yield": 3.4,
-   "dps_adj": 200.0
+   "dps_adj": 140.1
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 210.0,
    "payout": 79.98,
    "yield": 3.6,
-   "dps_adj": 210.0
+   "dps_adj": 147.1
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 200.0,
    "payout": 58.86,
    "yield": 4.2,
-   "dps_adj": 200.0
+   "dps_adj": 140.1
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 250.0,
    "payout": 40.43,
    "yield": 2.7,
-   "dps_adj": 250.0
+   "dps_adj": 175.1
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 300.0,
    "payout": 29.59,
    "yield": 2.2,
-   "dps_adj": 300.0
+   "dps_adj": 210.1
   },
   {
    "p": 2021,
@@ -83,7 +83,7 @@
    "dps": 300.0,
    "payout": 21.97,
    "yield": 1.37,
-   "dps_adj": 300.0
+   "dps_adj": 210.1
   },
   {
    "p": 2022,

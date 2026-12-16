@@ -14,7 +14,7 @@ import collect
 
 n = 0
 for fn in sorted(os.listdir(collect.OUT_DIR)):
-    if not (fn.endswith(".json") and fn[:-5].isdigit()):
+    if not (fn.endswith(".json") and collect.is_kr(fn[:-5])):
         continue
     path = os.path.join(collect.OUT_DIR, fn)
     with open(path, encoding="utf-8") as f:
@@ -23,7 +23,7 @@ for fn in sorted(os.listdir(collect.OUT_DIR)):
     if not a:
         continue
     before = ([r.get("dps_adj") for r in a], bool(d.get("split_adjusted")))
-    sp = collect.adjust_for_splits(a)
+    sp = collect.adjust_for_splits(a, fn[:-5])
     if before != ([r.get("dps_adj") for r in a], sp):
         d["split_adjusted"] = sp
         with open(path, "w", encoding="utf-8") as f:

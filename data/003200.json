@@ -1,6 +1,6 @@
 {
  "name": "일신방직",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "일신방직",
  "code": "003200",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 2800.0,
    "payout": 31.6,
    "yield": 2.1,
-   "dps_adj": 2800.0
+   "dps_adj": 280.0
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 1500.0,
    "payout": 21.7,
    "yield": 1.4,
-   "dps_adj": 1500.0
+   "dps_adj": 150.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 2000.0,
    "payout": 21.6,
    "yield": 2.1,
-   "dps_adj": 2000.0
+   "dps_adj": 200.0
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 1500.0,
    "payout": 42.8,
    "yield": 2.1,
-   "dps_adj": 1500.0
+   "dps_adj": 150.0
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 1500.0,
    "payout": 32.5,
    "yield": 1.8,
-   "dps_adj": 1500.0
+   "dps_adj": 150.0
   },
   {
    "p": 2021,
@@ -83,7 +83,7 @@
    "dps": 3000.0,
    "payout": 10.5,
    "yield": 2.85,
-   "dps_adj": 3000.0
+   "dps_adj": 300.0
   },
   {
    "p": 2022,
@@ -96,7 +96,7 @@
    "dps": 5000.0,
    "payout": 10.0,
    "yield": 4.65,
-   "dps_adj": 5000.0
+   "dps_adj": 500.0
   },
   {
    "p": 2023,

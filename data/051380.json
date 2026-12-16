@@ -1,6 +1,6 @@
 {
  "name": "피씨디렉트",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "피씨디렉트",
  "code": "051380",
  "market": "코스닥",
@@ -18,7 +18,7 @@
    "dps": 20.0,
    "payout": 11.9,
    "yield": 0.47,
-   "dps_adj": 20.0
+   "dps_adj": 10.0
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 50.0,
    "payout": 12.6,
    "yield": 1.15,
-   "dps_adj": 50.0
+   "dps_adj": 25.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 100.0,
    "payout": 24.3,
    "yield": 2.17,
-   "dps_adj": 100.0
+   "dps_adj": 50.0
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 100.0,
    "payout": 20.3,
    "yield": 0.98,
-   "dps_adj": 100.0
+   "dps_adj": 50.0
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 150.0,
    "payout": 18.9,
    "yield": 1.33,
-   "dps_adj": 150.0
+   "dps_adj": 75.0
   },
   {
    "p": 2021,
@@ -83,7 +83,7 @@
    "dps": 600.0,
    "payout": 35.4,
    "yield": 2.29,
-   "dps_adj": 600.0
+   "dps_adj": 300.0
   },
   {
    "p": 2022,
@@ -96,7 +96,7 @@
    "dps": 300.0,
    "payout": -55.5,
    "yield": 3.77,
-   "dps_adj": 300.0
+   "dps_adj": 150.0
   },
   {
    "p": 2023,

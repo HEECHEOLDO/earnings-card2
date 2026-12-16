@@ -30,7 +30,7 @@ for f in sorted(glob.glob(os.path.join(C.OUT_DIR, "*.json"))):
                 r["yield"] = got["yield"]
             n += 1
     if n:
-        d["split_adjusted"] = C.adjust_for_splits(d["annual"])
+        d["split_adjusted"] = C.adjust_for_splits(d["annual"], code)
         C.save_company(code, d)
         files += 1; fixed += n
         print("%s %s  %d개 해 채움: %s" % (code, d.get("name"), n, ", ".join("%d=%s" % (r["p"], r["dps"]) for r in bad if r.get("dps"))), flush=True)

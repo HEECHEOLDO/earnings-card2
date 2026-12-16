@@ -1,6 +1,6 @@
 {
  "name": "블루산업개발",
- "split_adjusted": false,
+ "split_adjusted": true,
  "legal_name": "블루산업개발",
  "code": "006740",
  "market": "코스피",
@@ -18,7 +18,7 @@
    "dps": 45.0,
    "payout": 14.72,
    "yield": 1.46,
-   "dps_adj": 45.0
+   "dps_adj": 18.0
   },
   {
    "p": 2017,
@@ -31,7 +31,7 @@
    "dps": 40.0,
    "payout": 18.54,
    "yield": 1.33,
-   "dps_adj": 40.0
+   "dps_adj": 16.0
   },
   {
    "p": 2018,
@@ -44,7 +44,7 @@
    "dps": 40.0,
    "payout": 5.02,
    "yield": 1.18,
-   "dps_adj": 40.0
+   "dps_adj": 16.0
   },
   {
    "p": 2019,
@@ -57,7 +57,7 @@
    "dps": 40.0,
    "payout": 7.75,
    "yield": 1.18,
-   "dps_adj": 40.0
+   "dps_adj": 16.0
   },
   {
    "p": 2020,
@@ -70,7 +70,7 @@
    "dps": 40.0,
    "payout": 8.25,
    "yield": 0.56,
-   "dps_adj": 40.0
+   "dps_adj": 16.0
   },
   {
    "p": 2021,
@@ -83,7 +83,7 @@
    "dps": 40.0,
    "payout": 10.98,
    "yield": 0.55,
-   "dps_adj": 40.0
+   "dps_adj": 16.0
   },
   {
    "p": 2022,
@@ -96,7 +96,7 @@
    "dps": 779.0,
    "payout": 173.36,
    "yield": 6.48,
-   "dps_adj": 779.0
+   "dps_adj": 311.6
   },
   {
    "p": 2023,
