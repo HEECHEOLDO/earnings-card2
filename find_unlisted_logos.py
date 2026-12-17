@@ -205,6 +205,17 @@ LIST = {
 }
 # 자동으로 찾은 그림이 틀렸던 회사 — 다시 돌려도 자동으로는 안 찾는다 (logo_in_unlisted 로 직접 넣는다)
 NO_AUTO = {"01582112", "01595921", "01149625", "01141100", "00222374", "00219051", "00120687"}   # 안테나(카카오엔터 로고가 잡힘) · 아이피엑스(캐릭터 로고가 잡힘)
+# 위키·공용에서 틀린 그림이 잡혔던 회사는 브랜드 홈페이지 아이콘만 본다 (받은 뒤 눈으로 확인)
+SITE_ONLY = set(NO_AUTO)
+LIST.update({
+    "00408859": ("놀부", None, [], "nolboo.co.kr"),
+    "01551565": ("발란", None, [], "balaan.co.kr"),
+    "01595921": ("안테나", None, [], "antenna.co.kr"),
+    "01149625": ("라인프렌즈", None, [], "ipx.co.kr"),
+    "00562704": ("원할머니보쌈", None, [], "wonandone.co.kr"),
+    "00141723": ("윈저글로벌", None, [], "windsorglobal.co.kr"),
+    "00319166": ("대방건설", None, [], "daebanggroup.com"),
+})
 
 
 def companies():
@@ -237,7 +248,7 @@ def main():
     if "--list-only" not in sys.argv:          # 목록에 없는 비상장사도 대표 브랜드 이름으로 한 번
         targets += [c for c in allc if c not in LIST]
     for code in targets:
-        if code in manual or code in NO_AUTO or (only and code not in only):
+        if code in manual or (code in NO_AUTO and not (only and code in only and code in SITE_ONLY)) or (only and code not in only):
             continue
         dst = os.path.join(DIR, code + ".png")
         if not only and os.path.exists(dst):
@@ -250,8 +261,8 @@ def main():
             ko, en, words, domain = brand or None, None, [], None
         name = c.get("brand") or c.get("name") or ko or code
         got, why = None, ""
-        for step in (lambda: from_page("ko", ko), lambda: from_page("en", en),
-                     lambda: from_commons(words), lambda: from_site(domain)):
+        steps = (lambda: from_site(domain),) if code in SITE_ONLY else (lambda: from_page("ko", ko), lambda: from_page("en", en), lambda: from_commons(words), lambda: from_site(domain))
+        for step in steps:
             try:
                 r = step()
             except Exception as e:            # noqa: BLE001
