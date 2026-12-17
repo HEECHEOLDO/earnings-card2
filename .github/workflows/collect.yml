@@ -86,6 +86,7 @@ jobs:
             --budget ${{ github.event.inputs.budget || '12000' }} \
             --refresh-days ${{ github.event.inputs.refresh_days || '9' }} \
             --max-minutes 180
+          python3 build_extra.py || echo "::warning::build_extra 실패"     # 1조 클럽·흑자 전환 (API 0회)
 
       - name: 변경분 커밋
         if: steps.guard.outputs.skip != '1'

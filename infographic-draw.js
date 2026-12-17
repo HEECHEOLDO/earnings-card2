@@ -324,7 +324,13 @@ window.__vcFoot = function (X, src) {
         if (rr < 24) return;
         var big = rr > 60, lr = Math.min(rr * 0.42, 40);
         X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = '#fff';
-        if (big && k.logo) { logoAt(X, k.logo, c[0], c[1] - lr * 0.7, lr); }
+        if (big && k.logo) {   // 아래 금액 글자 상자가 칸 밖(경계선 위)으로 나가면 묶음을 조금씩 올린다
+          var pin = function (x, y) { var q = k.poly, ins = false; for (var i = 0, j = q.length - 1; i < q.length; j = i++) { if ((q[i][1] > y) !== (q[j][1] > y) && x < (q[j][0] - q[i][0]) * (y - q[i][1]) / (q[j][1] - q[i][1]) + q[i][0]) ins = !ins; } return ins; };
+          X.font = font(900, Math.min(28, rr * 0.32)); var hw = X.measureText(k.cap).width / 2 + 6;
+          for (var up = 0; up < rr * 0.6; up += 4) { var yb = c[1] - up + lr * 0.75 + 30 + 16; if (pin(c[0] - hw, yb) && pin(c[0] + hw, yb)) break; }
+          if (up < rr * 0.6) c = [c[0], c[1] - up];
+          logoAt(X, k.logo, c[0], c[1] - lr * 0.7, lr);
+        }
         var nm = k.ko || k.n, nf = big ? Math.min(26, rr * 0.3) : Math.min(19, rr * 0.45); X.font = font(800, nf);
         while (nf > 14 && X.measureText(nm).width > rr * 1.8) { nf--; X.font = font(800, nf); }   // 이름은 자르지 않고 줄인다 · 14보다 작아질 칸은 이름 없이
         if (nf >= 14 && X.measureText(nm).width <= rr * 1.8) X.fillText(nm, c[0], big && k.logo ? c[1] + lr * 0.75 : c[1] - (rr > 34 ? 9 : 0));

@@ -129,6 +129,10 @@ function analyze() {   // 페이지 안에서: 보이는 카드마다 비었는�
       const words = U.map(t => t.s).join(' ');
       const eng = [...new Set((words.match(/[A-Za-z][A-Za-z&.'-]{3,}/g) || []))];
       const ds = [...words.matchAll(/(20\d\d)[.\-/년 ]\s?(\d{1,2})[.\-/월 ]\s?(\d{1,2})/g)].map(m => m[1] + String(m[2]).padStart(2, '0') + String(m[3]).padStart(2, '0'));
+      for (const t of U) {   // 이상한 값 글자: '-0억'·'0억'·NaN·undefined (안랩 '영업비용 -0억', 2026-12)
+        const z = t.s.replace(/\s+/g, '');
+        if (/^[-−+]?0(\.0+)?(억|조|만|원|%|억원|조원|만원)?$/.test(z) && /^[-−+]/.test(z) || /NaN|undefined|Infinity|null/.test(z)) ov.push('값 이상: ' + t.s.slice(0, 20));
+      }
       out.push({ id: c.id || '(이름 없음)', w: c.width, h: c.height, blank, n: U.length, ov: [...new Set(ov)].slice(0, 8), eng: eng.slice(0, 12), last: ds.sort().pop() || null });
     }
     (window.__texts || []).length = 0; (window.__segs || []).length = 0; (window.__fills || []).length = 0;   // 같은 배열을 비운다 (갈아 끼우면 가로채기가 옛 배열에 쓴다)

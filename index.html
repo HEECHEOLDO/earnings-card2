@@ -1149,8 +1149,10 @@
     if (unit === '원') return Math.round(v).toLocaleString('ko-KR');
     if (unit === '조원') {
       var jo = v / 10000;
-      return jo.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      var dg = jo !== 0 && Math.abs(jo) < 0.05 ? (Math.abs(jo) < 0.005 ? 3 : 2) : 1;   // 0 에 가까우면 '-0.0' 대신 자리를 늘린다 (코어위브 영업손실 4,600만 달러)
+      return jo.toLocaleString('ko-KR', { minimumFractionDigits: dg, maximumFractionDigits: dg });
     }
+    if (v !== 0 && Math.abs(v) < 1) return v.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).replace(/^-0$/, '0');   // 1억 안쪽은 소수 한 자리 ('-0' 대신 '-0.5' · 안테나 '22)
     return Math.round(v).toLocaleString('ko-KR');
   }
   function fmtChip(v, unit) {

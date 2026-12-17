@@ -33,7 +33,16 @@ def read(cc, yr, rc):
     yearly = avg * 12 / MONTHS[rc]
     if not (1e7 <= yearly <= 6e8):
         return {"bad": "평균 급여 범위 밖 %.0f만원" % (avg / 1e4)}
-    return {"emp": int(emp), "pay": round(pay / 1e8, 1), "avg": round(avg / 1e4)}   # 명 · 억 원 · 만 원
+    sx = {}
+    for r in body:                                         # 성별 (남·여) 직원 수·급여 총액
+        k = {"남": "m", "여": "f"}.get((r.get("sexdstn") or "").strip())
+        if k:
+            sx[k + "e"] = sx.get(k + "e", 0) + (num(r.get("sm")) or 0)
+            sx[k + "p"] = sx.get(k + "p", 0) + (num(r.get("fyer_salary_totamt")) or 0)
+    out = {"emp": int(emp), "pay": round(pay / 1e8, 1), "avg": round(avg / 1e4)}   # 명 · 억 원 · 만 원
+    if sx.get("me") and sx.get("fe") and abs(sx["me"] + sx["fe"] - emp) <= emp * 0.01:
+        out.update(me=int(sx["me"]), fe=int(sx["fe"]), ma=round(sx["mp"] / sx["me"] / 1e4) if sx.get("mp") else None, fa=round(sx["fp"] / sx["fe"] / 1e4) if sx.get("fp") else None)
+    return out
 
 
 def main():

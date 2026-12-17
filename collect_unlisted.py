@@ -324,9 +324,18 @@ def rebuild_rank(top=30, since=2023, min_cos=200):
         d = jload(os.path.join(OUT, fn), None) or {}
         for r in d.get("annual") or []:
             if r.get("rev") and r.get("p", 0) >= since:
-                by.setdefault(str(r["p"]), []).append([d.get("code", fn[:-5]), d.get("name", ""), round(r["rev"], 1)])
-    cols = {y: sorted(v, key=lambda x: -x[2])[:top] for y, v in by.items() if len(v) >= min_cos}
-    payload = {"updated": today(), "unit": "억원 (사업연도 매출)", "cols": cols}
+                by.setdefault(str(r["p"]), []).append([d.get("code", fn[:-5]), d.get("name", ""), round(r["rev"], 1), None if r.get("op") is None else round(r["op"], 1)])
+    cols = {y: [x[:3] for x in sorted(v, key=lambda x: -x[2])[:top]] for y, v in by.items() if len(v) >= min_cos}
+    ops = {y: sorted([x for x in v if x[3] is not None and x[3] <= x[2] * 1.01], key=lambda x: -x[3])[:top] for y, v in by.items() if len(v) >= min_cos}   # 영업이익 순위 (영업이익 > 매출인 지주사형은 뺀다)
+    loss = {y: sorted([x for x in v if x[3] is not None and x[3] < 0], key=lambda x: x[3])[:top] for y, v in by.items() if len(v) >= min_cos}   # 영업손실 큰 순
+    grow = {}
+    for y, v in by.items():                                 # 매출이 1년 사이 가장 많이 는 회사 (전년 매출 100억 이상)
+        if len(v) < min_cos or str(int(y) - 1) not in by:
+            continue
+        pv = {x[0]: x[2] for x in by[str(int(y) - 1)]}
+        g = [x + [pv[x[0]]] for x in v if pv.get(x[0], 0) >= 100]
+        grow[y] = sorted(g, key=lambda x: -(x[2] / x[4]))[:top]
+    payload = {"updated": today(), "unit": "억원 (사업연도 매출)", "cols": cols, "op": ops, "loss": loss, "grow": grow}
     path = os.path.join(C.OUT_DIR, "rank_unlisted.json")
     if not (os.path.exists(path) and C.data_unchanged(path, payload)):
         jsave(path, payload, indent=1)

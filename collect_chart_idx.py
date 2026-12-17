@@ -138,6 +138,33 @@ def coins(d0, w0):
     return ok
 
 
+# 나스닥 지수 기호 (S&P 500 은 나스닥에 없다 — 2026-12 시험: SPX·INX·GSPC 모두 없음)
+NQ_IDX = {"IXIC": "COMP", "NDX": "NDX", "DJI": "INDU", "RUT": "RUT", "SOX": "SOX"}
+
+
+def nq_rank(sym, today, w):
+    try:
+        import daily_rank
+        url = ("https://api.nasdaq.com/api/quote/%s/historical?assetclass=index&fromdate=%s&limit=9999"
+               % (sym, (today - timedelta(days=int(10.2 * 365.25))).strftime("%Y-%m-%d")))
+        t = get(url, tries=2)
+        rows = []
+        for x in ((((json.loads(t).get("data") or {}).get("tradesTable")) or {}).get("rows") or []) if t else []:
+            m, d, y = (x.get("date") or "").split("/")
+            c = float(str(x.get("close") or "0").replace(",", ""))
+            if c > 0:
+                rows.append((int(y + m + d), c))
+        rows.sort()
+        wm = {a: b for a, b in w}
+        ok = [abs(b / wm[a] - 1) < 0.01 for a, b in rows if a in wm]
+        if len(rows) > 2000 and len(ok) >= 50 and sum(ok) >= len(ok) * 0.98:
+            return daily_rank.rank(rows)
+        print("  %-6s 10년 일별 %d · 주별과 맞음 %d/%d — 순위 안 만듦" % (sym, len(rows), sum(ok), len(ok)))
+    except Exception as e:                    # noqa: BLE001
+        print("  %-6s 10년 일별 오류 %s" % (sym, e))
+    return None
+
+
 def naver_rows(sym, today):
     url = ("https://api.finance.naver.com/siseJson.naver?symbol=%s&requestType=1&startTime=%s&endTime=%s&timeframe=day"
            % (sym, (today - timedelta(days=int(YEARS * 365.25) + 10)).strftime("%Y%m%d"), today.strftime("%Y%m%d")))
@@ -194,6 +221,10 @@ def main():
                     j["r"] = r
             except Exception:                 # noqa: BLE001
                 pass
+        if src == "cnbc" and code in NQ_IDX:   # 해외 지수 하루 등락 순위 — 나스닥 지수 10년 일별 (주별과 98% 넘게 1% 안에서 맞을 때만)
+            r = nq_rank(NQ_IDX[code], today, j["w"])
+            if r:
+                j["r"] = r
         if src == "cnbc":
             j = keep_tail(os.path.join(OUT_DIR, code + ".json"), j)
         with open(os.path.join(OUT_DIR, code + ".json"), "w", encoding="utf-8") as f:

@@ -102,6 +102,22 @@ def fetch(code):
     raise RuntimeError(last)
 
 
+WRONG = {"PRMB"}   # Primo Brands 에 Primoris 로고가 잡혔다 (2026-12)
+
+
+def blank_png(png):
+    """가운데가 거의 한 색이면 빈 로고"""
+    try:
+        import io
+        from PIL import Image, ImageStat
+        im = Image.open(io.BytesIO(png)).convert("RGBA").resize((64, 64))
+        bg = Image.new("RGBA", im.size, (128, 128, 128, 255))
+        c = Image.alpha_composite(bg, im).convert("L").crop((12, 12, 52, 52))
+        return ImageStat.Stat(c).stddev[0] < 4
+    except Exception:                            # noqa: BLE001
+        return False
+
+
 def main():
     only = [a for a in sys.argv[1:] if not a.startswith("--")]
     want, names = targets()
@@ -119,6 +135,10 @@ def main():
     for i, c in enumerate(todo, 1):
         try:
             png, src = fetch(c)
+            if blank_png(png):                   # 흰 원·단색만 받은 경우(UAA·ALPS·DBGI) — 버린다 (2026-12)
+                raise RuntimeError("빈 그림")
+            if c in WRONG:
+                raise RuntimeError("다른 회사 로고가 잡혀서 막음")
             open(os.path.join(DIR, c + ".png"), "wb").write(png)
             rows.append((c, names.get(c, c), src, True)); ok += 1
         except Exception as e:                   # noqa: BLE001

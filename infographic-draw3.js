@@ -40,7 +40,7 @@
     var t = Math.max(-1, Math.min(1, v / k)), a = t >= 0 ? [214, 54, 44] : [43, 108, 217], n = [232, 229, 222], m = Math.pow(Math.abs(t), 0.7);
     return 'rgb(' + a.map(function (c, i) { return Math.round(n[i] + (c - n[i]) * m); }).join(',') + ')';
   }
-  function pct(v, d) { return (v > 0 ? '+' : '') + v.toFixed(d == null ? 0 : d) + '%'; }
+  function pct(v, d) { d = d == null ? 0 : d; if (v !== 0 && Math.abs(v) < 0.5 * Math.pow(10, -d)) d++; if (v !== 0 && Math.abs(v) < 0.5 * Math.pow(10, -d)) d++; return (v > 0 ? '+' : '') + v.toFixed(d) + '%'; }   // 0 에 가까우면 '+0.0%' 대신 자리를 늘린다
 
   /* 1) 분포 — o.bins:[{lo, hi, n}], o.mark:{v, label}, o.stats:[[큰 글자, 설명]] */
   function hist(X, o) {
@@ -142,6 +142,7 @@
   function heatgrid(X, o) {
     head(X, o);
     X.font = font(800, 22); var lw0 = Math.max.apply(null, o.years.map(function (y) { return X.measureText(o.rowLabel ? o.rowLabel(y) : "'" + String(y).slice(2)).width; })) + 14;
+    if (o.sparse === true) { var av = []; o.years.forEach(function (y) { o.rows[y].forEach(function (v) { if (v != null) av.push(Math.abs(v)); }); }); av.sort(function (a, b) { return b - a; }); o.sparse = av[Math.min(av.length - 1, 11)] || 1e9; }   // 시안: 크게 움직인 칸 12개만 숫자
     var NC = o.cols ? o.cols.length : 12, top = TOP + 30, ny = o.years.length, lw = Math.max(o.lw || 76, lw0), tw = 104, cw = (R - L - lw - tw) / NC, ch = Math.min(80, (BOT - 30 - top) / (ny + 1));
     X.fillStyle = T.soft; X.font = font(800, 19); X.textAlign = 'center';
     for (var m = 0; m < NC; m++) X.fillText(o.cols ? o.cols[m] : (m + 1) + '월', L + lw + cw * m + cw / 2, top - 12);
@@ -152,7 +153,7 @@
       o.rows[y].forEach(function (v, m) {
         var x = L + lw + cw * m;
         X.fillStyle = v == null ? 'rgba(16,18,22,0.05)' : heat(v, o.k || 10); rr(X, x + 2, cy + 2, cw - 4, ch - 4, 6); X.fill();
-        if (v != null) { X.fillStyle = Math.abs(v) >= 6 ? '#fff' : '#111214'; X.font = font(800, 19); X.textAlign = 'center'; X.fillText(v.toFixed(1), x + cw / 2, cy + ch / 2 + 1); }
+        if (v != null && (!o.sparse || Math.abs(v) >= o.sparse)) { X.fillStyle = Math.abs(v) >= 6 ? '#fff' : '#111214'; X.font = font(800, 19); X.textAlign = 'center'; X.fillText((Math.abs(v) < 0.05 ? 0 : v).toFixed(1), x + cw / 2, cy + ch / 2 + 1); }
       });
       var t = o.total[y]; if (t != null) {
         X.fillStyle = heat(t, 40); rr(X, R - tw + 8, cy + 2, tw - 8, ch - 4, 6); X.fill();
@@ -165,7 +166,7 @@
     X.fillStyle = T.ink; X.font = font(800, 20); X.textAlign = 'left'; X.fillText('평균', L, ay + 26);
     for (m = 0; m < NC; m++) {
       var vs = o.years.map(function (y) { return o.rows[y][m]; }).filter(function (v) { return v != null; }), a = vs.reduce(function (s, v) { return s + v; }, 0) / (vs.length || 1);
-      X.fillStyle = a >= 0 ? T.up : T.down; X.font = font(900, 19); X.textAlign = 'center'; X.fillText(a.toFixed(1), L + lw + cw * m + cw / 2, ay + 26);
+      X.fillStyle = a >= 0 ? T.up : T.down; X.font = font(900, 19); X.textAlign = 'center'; X.fillText((Math.abs(a) < 0.05 ? 0 : a).toFixed(1), L + lw + cw * m + cw / 2, ay + 26);
     }
     foot(X, o.src);
   }

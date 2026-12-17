@@ -1247,11 +1247,13 @@
     }
     if (unit === '조원') {
       var jo = v / 10000;
-      return jo.toLocaleString('ko-KR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      var dg = jo !== 0 && Math.abs(jo) < 0.05 ? (Math.abs(jo) < 0.005 ? 3 : 2) : 1;   // 0 에 가까우면 '-0.0' 대신 자리를 늘린다 (코어위브 영업손실 4,600만 달러)
+      return jo.toLocaleString('ko-KR', { minimumFractionDigits: dg, maximumFractionDigits: dg });
     }
     if (unit === '십억달러') {
       var b = v / 1000;
-      return b.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+      var dg = b !== 0 && Math.abs(b) < 0.05 ? (Math.abs(b) < 0.005 ? 3 : 2) : 1;   // 0 에 가까우면 '-0.0' 대신 자리를 늘린다 (코어위브 영업손실 4,600만 달러)
+      return b.toLocaleString('en-US', { minimumFractionDigits: dg, maximumFractionDigits: dg });
     }
     return Math.round(v).toLocaleString('ko-KR');
   }

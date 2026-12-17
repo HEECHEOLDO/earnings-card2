@@ -20,7 +20,17 @@
   function bars(X, o) {
     var R = X.__cardR || R0;          // 넓은 비율로 저장할 때는 오른쪽 끝이 더 멀다 (card-ratio.js)
     head(X, o);
-    var rows = o.rows, n = rows.length, top = TOP, avail = BOT - top - (o.legend ? 46 : 0), rowH = Math.min(n <= 10 ? 190 : 78, avail / n), huge = rowH >= 100;
+    var V2 = false && window.__igV2, rows = V2 && !o.keepAll ? o.rows.slice(0, 10) : o.rows, n = rows.length, top = TOP;
+    if (V2 && rows.length) {                 // 시안: 맨 위에 '답' 한 줄 — 제목 질문에 바로 답하는 큰 숫자 (없으면 1위)
+      var h0 = rows[0], H = o.hero || [h0.lab, h0.n + (o.noRank ? '' : ' 1위'), o.ans && o.ans !== o.h1 ? o.ans : (h0.sub || ''), h0.c];
+      X.textBaseline = 'alphabetic'; X.textAlign = 'left';
+      X.fillStyle = H[3] || T.up; X.font = font(900, 84); X.fillText(H[0], L, top + 74);
+      var hw = X.measureText(H[0]).width;
+      X.fillStyle = T.ink; X.font = font(800, 36); X.fillText(fit(X, H[1], R - L - hw - 24), L + hw + 24, top + 50);
+      X.fillStyle = T.soft; X.font = font(600, 26); X.fillText(fit(X, H[2] || '', R - L - hw - 24), L + hw + 24, top + 86);
+      top += 130;
+    }
+    var avail = BOT - top - (o.legend ? 46 : 0), rowH = Math.min(n <= 10 ? 190 : 78, avail / n), huge = rowH >= 100;
     var neg = rows.some(function (r) { return r.v < 0; }), pos = rows.some(function (r) { return r.v > 0; });
     var mx = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.v); })) || 1;
     var labF = font(900, huge ? 34 : rowH >= 66 ? 27 : 25); X.font = labF;
@@ -35,12 +45,16 @@
     if (neg && pos) { var mp = Math.max.apply(null, rows.map(function (r) { return r.v; })), mn = -Math.min.apply(null, rows.map(function (r) { return r.v; })); var f = mp / (mp + mn); var lw0 = Math.max(huge ? 140 : 90, nlw); zero = x0 + lw0 + (bw - lw0) * (1 - f) * 0.85; span = RP - zero; nspan = zero - x0 - lw0; mx = Math.max(mp, 1e-9); var mxn = Math.max(mn, 1e-9); }
     rows.forEach(function (r, i) {
       var y = top + i * rowH, cy = y + rowH / 2, big = rowH >= 66;
+      if (V2 && i === 0) { X.fillStyle = 'rgba(214,54,44,0.07)'; rr(X, L - 14, y + 3, R - L + 28, rowH - 6, 10); X.fill(); }   // 시안: 1위 줄에 옅은 띠
       X.fillStyle = T.soft; X.font = font(800, 22); X.textAlign = 'right'; X.textBaseline = 'middle'; if (!o.noRank) X.fillText(i + 1, L + 26, cy);   // 순위가 아닌 목록은 번호 없이
       logoAt(X, r.logo, L + 62, cy, huge ? 28 : big ? 24 : 21);
       X.textAlign = 'left'; X.fillStyle = T.ink; var nf = huge ? 34 : big ? 29 : 27; X.font = font(800, nf);
       while (nf > 16 && X.measureText(r.n).width > x0 - NX - 10) { nf -= 1; X.font = font(800, nf); }   // 이름은 자르지 않고 줄인다 · 회색 설명 줄은 없음
-      X.fillText(r.n, NX, cy + 1);
+      if (false && V2 && r.sub && rowH >= 60) {        // 시안: 이름 아래 회색 설명 한 줄 (1년 전 값·직원 수 등)
+        X.fillText(r.n, NX, cy - 11); var nfS = X.font; X.fillStyle = T.soft; X.font = font(600, 20); X.fillText(fit(X, r.sub, x0 - NX - 12), NX, cy + 17); X.font = nfS;
+      } else X.fillText(r.n, NX, cy + 1);
       var w = r.v >= 0 ? span * r.v / mx : nspan * (-r.v) / (mxn || mx), bh = huge ? Math.min(56, rowH * 0.45) : Math.min(36, rowH * 0.56);
+      if (o.thick) bh = 8 + (Math.min(60, rowH * 0.8) - 8) * Math.sqrt(r.w / o.thick);   // 막대 두께 = 무게(직원 수 등)
       X.fillStyle = r.c || (r.v >= 0 ? T.up : T.down);
       if (r.v >= 0) rr(X, zero, cy - bh / 2, Math.max(w, 3), bh, 6); else rr(X, zero - w, cy - bh / 2, Math.max(w, 3), bh, 6);
       X.fill();
@@ -64,6 +78,144 @@
     }
     foot(X, o.src);
   }
+
+  /* 전환 막대 — 1년 전 → 지금 (0 을 가운데 두고 점 두 개를 화살표로). rows: {n, logo, was, now} · 적자→흑자·흑자→적자가 한눈에 */
+  function swing(X, o) {
+    var R = X.__cardR || R0;
+    head(X, o);
+    var rows = o.rows, n = rows.length, top = TOP + 50, rowH = Math.min(80, (BOT - top - 20) / n);
+    var sq = function (v) { return (v < 0 ? -1 : 1) * Math.sqrt(Math.abs(v)); };   // 제곱근 눈금 — 한 회사가 너무 커도 나머지 화살표가 보이게
+    var mx = Math.max.apply(null, rows.map(function (r) { return Math.max(Math.abs(sq(r.was)), Math.abs(sq(r.now))); })) || 1;
+    var x0 = L + 250, x1 = R - 20, z = x0 + (x1 - x0) * 0.42, k = Math.min(z - x0 - 70, x1 - z - 110) / mx;
+    X.strokeStyle = T.soft; X.lineWidth = 2; X.beginPath(); X.moveTo(z, top - 30); X.lineTo(z, top + n * rowH); X.stroke();
+    X.fillStyle = T.soft; X.font = font(800, 21); X.textAlign = 'center'; X.textBaseline = 'alphabetic';
+    X.fillText('적자', z - (z - x0) / 2, top - 22); X.fillText('흑자', z + (x1 - z) / 2, top - 22); X.fillText('0', z, top - 22);
+    rows.forEach(function (r, i) {
+      var cy = top + i * rowH + rowH / 2, a = z + sq(r.was) * k, b = z + sq(r.now) * k, up = r.now >= r.was, col = r.now >= 0 ? T.up : T.down;
+      X.strokeStyle = T.rule; X.lineWidth = 1; X.beginPath(); X.moveTo(L, top + (i + 1) * rowH); X.lineTo(R, top + (i + 1) * rowH); X.stroke();
+      logoAt(X, r.logo, L + 22, cy, 22);
+      X.fillStyle = T.ink; X.textAlign = 'left'; X.textBaseline = 'middle'; var nf = 27; X.font = font(800, nf);
+      while (nf > 17 && X.measureText(r.n).width > x0 - L - 70) { nf--; X.font = font(800, nf); }
+      X.fillText(r.n, L + 56, cy + 1);
+      X.strokeStyle = col; X.globalAlpha = 0.35; X.lineWidth = 12; X.lineCap = 'round'; X.beginPath(); X.moveTo(a, cy); X.lineTo(b, cy); X.stroke(); X.globalAlpha = 1;
+      var dir = b >= a ? 1 : -1; X.fillStyle = col; X.beginPath(); X.moveTo(b + dir * 4, cy); X.lineTo(b - dir * 14, cy - 11); X.lineTo(b - dir * 14, cy + 11); X.closePath(); X.fill();   // 화살촉 = 지금
+      X.fillStyle = '#B9B6AE'; X.beginPath(); X.arc(a, cy, 8, 0, 7); X.fill();                                                                            // 회색 점 = 1년 전
+      var e = function (v) { return (v < 0 ? '−' : '+') + Math.abs(Math.round(v)).toLocaleString() + '억'; };
+      X.font = font(900, 24); X.fillStyle = col; X.textAlign = dir > 0 ? 'left' : 'right'; X.fillText(e(r.now), b + dir * 14, cy + 1);
+      X.font = font(700, 19); X.fillStyle = T.soft; X.textAlign = dir > 0 ? 'right' : 'left'; X.fillText(e(r.was), a - dir * 14, cy + 1);
+      X.textBaseline = 'alphabetic'; X.lineCap = 'butt';
+    });
+    var ly = top + n * rowH + 40; X.textAlign = 'left';
+    X.fillStyle = '#B9B6AE'; X.beginPath(); X.arc(L + 10, ly - 7, 8, 0, 7); X.fill(); X.fillStyle = T.ink; X.font = font(700, 22); X.fillText(o.wasLab || '1년 전', L + 28, ly);
+    var lw = X.measureText(o.wasLab || '1년 전').width; X.fillStyle = o.up === false ? T.down : T.up; X.beginPath(); X.moveTo(L + 70 + lw, ly - 7); X.lineTo(L + 52 + lw, ly - 18); X.lineTo(L + 52 + lw, ly + 4); X.closePath(); X.fill();
+    X.fillStyle = T.ink; X.fillText(o.nowLab || '지금', L + 82 + lw, ly);
+    foot(X, o.src);
+  }
+  base.swing = swing;
+
+  /* 면적 지도 — 막대 대신 네모 크기로 '얼마나 큰 몫인가' (rows: {n, v, lab, c, logo}) · 범례는 bars 와 같다 */
+  function sq(items, x, y, w, h) {
+    var out = [], rest = items.slice().sort(function (a, b) { return b.v - a.v; }), tot = rest.reduce(function (s, a) { return s + a.v; }, 0), sc = w * h / tot, row = [];
+    rest.forEach(function (a) { a.__a = a.v * sc; });
+    function worst(r, s) { var t = 0, mx = 0, mn = 1e18; r.forEach(function (a) { t += a.__a; mx = Math.max(mx, a.__a); mn = Math.min(mn, a.__a); }); return Math.max(s * s * mx / (t * t), t * t / (s * s * mn)); }
+    function lay() { var t = row.reduce(function (s, a) { return s + a.__a; }, 0); if (w >= h) { var cw = t / h, yy = y; row.forEach(function (a) { out.push({ it: a, x: x, y: yy, w: cw, h: a.__a / cw }); yy += a.__a / cw; }); x += cw; w -= cw; } else { var ch = t / w, xx = x; row.forEach(function (a) { out.push({ it: a, x: xx, y: y, w: a.__a / ch, h: ch }); xx += a.__a / ch; }); y += ch; h -= ch; } }
+    while (rest.length) { var c = rest[0], s = Math.min(w, h); if (!row.length || worst(row.concat([c]), s) <= worst(row, s)) { row.push(c); rest.shift(); } else { lay(); row = []; } }
+    if (row.length) lay(); return out;
+  }
+  function tiles(X, o) {
+    var R = X.__cardR || R0; head(X, o);
+    var bot = BOT - (o.legend ? 60 : 10), cells = sq(o.rows, L, TOP, R - L, bot - TOP);
+    cells.forEach(function (c) {
+      var r = c.it, m = Math.min(c.w, c.h); X.fillStyle = r.c || T.up; rr(X, c.x + 3, c.y + 3, c.w - 6, c.h - 6, 8); X.fill();
+      var cx = c.x + c.w / 2, cy = c.y + c.h / 2, lr = Math.min(40, m * 0.16), nf = Math.max(17, Math.min(38, m * 0.14)), vf = Math.max(18, Math.min(52, m * 0.18));
+      X.textAlign = 'center'; X.textBaseline = 'middle'; X.fillStyle = '#fff';
+      X.font = font(800, nf); while (nf > 12 && X.measureText(r.n).width > c.w - 10) { nf--; X.font = font(800, nf); }
+      var nm = [r.n], nOk = X.measureText(r.n).width <= c.w - 10;
+      if (!nOk && r.n.length > 3) { var hf = Math.ceil(r.n.length / 2); nm = [r.n.slice(0, hf), r.n.slice(hf)]; nf = 16; X.font = font(800, nf); while (nf > 12 && X.measureText(nm[0]).width > c.w - 10) { nf--; X.font = font(800, nf); } nOk = X.measureText(nm[0]).width <= c.w - 10; }   // 좁은 칸: 이름 두 줄
+      var nh = nm.length * nf + (nm.length - 1) * 2, showLogo = r.logo && m > 110, hTot = (showLogo ? lr * 2 + 10 : 0) + nh + 6 + vf, y0 = cy - hTot / 2;
+      if (hTot > c.h - 14) { showLogo = false; hTot = nh + 6 + vf; y0 = cy - hTot / 2; }
+      if (showLogo) { logoAt(X, r.logo, cx, y0 + lr, lr); y0 += lr * 2 + 10; }
+      if (nOk) nm.forEach(function (t, k) { X.fillText(t, cx, y0 + nf / 2 + k * (nf + 2)); });
+      X.font = font(900, vf); if (X.measureText(r.lab).width <= c.w - 12) X.fillText(r.lab, cx, y0 + nh + 6 + vf / 2);
+    });
+    X.textBaseline = 'alphabetic';
+    if (o.legend) { var lx = L, ly = BOT - 14; o.legend.forEach(function (g) { X.fillStyle = g[1]; rr(X, lx, ly - 16, 22, 22, 4); X.fill(); X.fillStyle = T.ink; X.font = font(700, 22); X.textAlign = 'left'; X.fillText(g[0], lx + 30, ly + 2); lx += X.measureText(g[0]).width + 70; }); }
+    foot(X, o.src);
+  }
+  base.tiles = tiles;
+
+  /* 시간 위의 점 — 큰 하루들이 언제 몰렸는지 (pts: {t(0~1), v, lab, c}) · ticks: [[t, '20']] */
+  function timedots(X, o) {
+    var R = X.__cardR || R0; head(X, o);
+    var top = TOP + 40, bot = BOT - 50, x0 = L + 20, x1 = R - 150, mx = Math.max.apply(null, o.pts.map(function (p) { return Math.abs(p.v); })) * 1.08;
+    var yp = function (v) { return (top + bot) / 2 - (bot - top) / 2 * v / mx; }, xp = function (t) { return x0 + (x1 - x0) * t; }, z = yp(0);
+    o.ticks.forEach(function (t) { X.strokeStyle = T.rule; X.lineWidth = 1; X.beginPath(); X.moveTo(xp(t[0]), top - 10); X.lineTo(xp(t[0]), bot + 10); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 19); X.textAlign = 'center'; X.fillText(t[1], xp(t[0]), bot + 40); });
+    X.strokeStyle = T.soft; X.lineWidth = 2; X.beginPath(); X.moveTo(x0, z); X.lineTo(x1, z); X.stroke();
+    var placed = [];
+    o.pts.slice().sort(function (a, b) { return Math.abs(b.v) - Math.abs(a.v); }).forEach(function (p) {
+      var x = xp(p.t), y = yp(p.v); X.strokeStyle = p.c; X.globalAlpha = 0.5; X.lineWidth = 3; X.beginPath(); X.moveTo(x, z); X.lineTo(x, y); X.stroke(); X.globalAlpha = 1;
+      X.fillStyle = p.c; X.beginPath(); X.arc(x, y, 11, 0, 7); X.fill();
+      X.font = font(900, 22); var w = Math.max(X.measureText(p.lab).width, (X.font = font(700, 18), X.measureText(p.d).width)), up = p.v >= 0;
+      var cands = [[x + 18, y - 22], [x - 18 - w, y - 22]], col = [];   // 바로 옆 → 안 되면 오른쪽 칸에 쌓고 가는 선으로 잇는다
+      for (var yy = top - 30; yy < bot; yy += 8) col.push([x1 + 26, yy]); col.sort(function (a, b) { return Math.abs(a[1] + 22 - y) - Math.abs(b[1] + 22 - y); }); cands = cands.concat(col);
+      for (var i = 0; i < cands.length; i++) {
+        var b = [cands[i][0], cands[i][1], w, 44]; if (b[0] < x0 - 10 || b[0] + w > R || b[1] < top - 40 || b[1] + 44 > bot + 20) continue;
+        if (Math.abs(b[1] + 22 - z) < 26 && b[0] < x && b[0] + w > x - 40) continue;
+        if (placed.some(function (q) { return !(b[0] + b[2] < q[0] || b[0] > q[0] + q[2] || b[1] + b[3] < q[1] || b[1] > q[1] + q[3]); })) continue;
+        if (o.pts.some(function (q) { var qx = xp(q.t), qy = yp(q.v), lo = Math.min(qy, z), hi = Math.max(qy, z); return qx > b[0] - 14 && qx < b[0] + w + 14 && hi > b[1] - 14 && lo < b[1] + 58; })) continue;
+        placed.push(b); if (i > 1) { X.strokeStyle = p.c; X.globalAlpha = 0.6; X.lineWidth = 1.5; X.beginPath(); X.moveTo(x + 12, y); X.lineTo(b[0] - 6, b[1] + 22); X.stroke(); X.globalAlpha = 1; }
+        X.textAlign = 'left'; X.textBaseline = 'top'; X.fillStyle = p.c; X.font = font(900, 22); X.fillText(p.lab, b[0], b[1]); X.fillStyle = T.soft; X.font = font(700, 18); X.fillText(p.d, b[0], b[1] + 25); X.textBaseline = 'alphabetic'; break;
+      }
+    });
+    foot(X, o.src);
+  }
+  base.timedots = timedots;
+
+  /* 선 하나 — 기간이 길수록 (pts: {x(해), v, lab}) */
+  function oneline(X, o) {
+    var R = X.__cardR || R0; head(X, o);
+    var top = TOP + 60, bot = BOT - 90, x0 = L + 40, x1 = R - 60, xm = o.pts[o.pts.length - 1].x, mx = Math.max.apply(null, o.pts.map(function (p) { return p.v; }));
+    mx = Math.ceil(mx / 10) * 10;
+    var xp = function (x) { return x0 + (x1 - x0) * (x - o.pts[0].x) / (xm - o.pts[0].x); }, yp = function (v) { return bot - (bot - top) * v / mx; };
+    for (var g = 0; g <= mx; g += 10) { X.strokeStyle = g ? T.rule : T.soft; X.lineWidth = g ? 1 : 2; X.beginPath(); X.moveTo(x0, yp(g)); X.lineTo(x1, yp(g)); X.stroke(); }
+    X.beginPath(); X.moveTo(xp(o.pts[0].x), yp(0)); o.pts.forEach(function (p) { X.lineTo(xp(p.x), yp(p.v)); }); X.lineTo(xp(xm), yp(0)); X.closePath(); X.globalAlpha = 0.14; X.fillStyle = o.c; X.fill(); X.globalAlpha = 1;
+    X.strokeStyle = o.c; X.lineWidth = 6; X.lineJoin = 'round'; X.beginPath(); o.pts.forEach(function (p, i) { if (i) X.lineTo(xp(p.x), yp(p.v)); else X.moveTo(xp(p.x), yp(p.v)); }); X.stroke();
+    o.pts.forEach(function (p) {
+      var x = xp(p.x), y = yp(p.v); X.fillStyle = '#fff'; X.beginPath(); X.arc(x, y, 12, 0, 7); X.fill(); X.strokeStyle = o.c; X.lineWidth = 5; X.stroke();
+      X.fillStyle = T.ink; X.font = font(900, 34); X.textAlign = 'left'; X.fillText(p.lab, x + 16, y - 18); X.textAlign = 'center';   // 선이 왼쪽 위에서 내려오므로 오른쪽 위에 쓴다
+      X.fillStyle = T.soft; X.font = font(800, 24); X.fillText(p.x + '년', x, bot + 40);
+    });
+    if (o.legend) { X.fillStyle = o.c; rr(X, L, BOT - 30, 22, 22, 4); X.fill(); X.fillStyle = T.ink; X.font = font(700, 22); X.textAlign = 'left'; X.fillText(o.legend, L + 30, BOT - 12); }
+    foot(X, o.src);
+  }
+  base.oneline = oneline;
+
+  /* 대각선 산점도 — 가로 = 몸값 비중, 세로 = 이익 비중 (pts: {n, a, b}) · 대각선 위 = 몸값보다 더 번다 */
+  function diag(X, o) {
+    var R = X.__cardR || R0; head(X, o);
+    var top = TOP + 20, bot = BOT - 80, x0 = L + 60, x1 = R - 20, s = function (v) { return Math.sqrt(Math.max(0, v)); };
+    var mx = s(Math.max.apply(null, o.pts.map(function (p) { return Math.max(p.a, p.b); })) * 1.08), side = Math.min(x1 - x0, bot - top);
+    x1 = x0 + side; var xp = function (v) { return x0 + side * s(v) / mx; }, yp = function (v) { return bot - side * s(v) / mx; }; top = bot - side;
+    X.fillStyle = 'rgba(46,158,107,0.08)'; X.beginPath(); X.moveTo(x0, bot); X.lineTo(x0, top); X.lineTo(x1, top); X.closePath(); X.fill();
+    [1, 5, 10, 20, 40].forEach(function (v) { if (s(v) > mx) return; X.strokeStyle = T.rule; X.lineWidth = 1; X.beginPath(); X.moveTo(xp(v), top); X.lineTo(xp(v), bot); X.moveTo(x0, yp(v)); X.lineTo(x1, yp(v)); X.stroke();
+      X.fillStyle = T.soft; X.font = font(700, 18); X.textAlign = 'center'; X.fillText(v + '%', xp(v), bot + 26); X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillText(v + '%', x0 - 8, yp(v)); X.textBaseline = 'alphabetic'; });
+    X.strokeStyle = T.soft; X.lineWidth = 2; X.beginPath(); X.moveTo(x0, bot); X.lineTo(x1, bot); X.moveTo(x0, bot); X.lineTo(x0, top); X.stroke();
+    X.setLineDash([8, 8]); X.beginPath(); X.moveTo(x0, bot); X.lineTo(x1, top); X.stroke(); X.setLineDash([]);
+    X.fillStyle = o.ca; X.font = font(800, 21); X.textAlign = 'center'; X.fillText(o.left + ' →', (x0 + x1) / 2, bot + 58);
+    X.save(); X.translate(L + 4, (top + bot) / 2); X.rotate(-Math.PI / 2); X.fillStyle = o.cb; X.fillText(o.right + ' →', 0, 0); X.restore();
+    var placed = [];
+    o.pts.slice().sort(function (a, b) { return b.a - a.a; }).forEach(function (p) {
+      var x = xp(p.a), y = yp(p.b), c = p.b >= p.a ? o.cb : o.ca; X.fillStyle = c; X.beginPath(); X.arc(x, y, 10, 0, 7); X.fill();
+      X.font = font(800, 20); var w = X.measureText(p.n).width;
+      var cs = [[x + 15, y - 10], [x - 15 - w, y - 10], [x - w / 2, y - 38], [x - w / 2, y + 16], [x + 13, y - 32], [x + 13, y + 10], [x - 13 - w, y - 32], [x - 13 - w, y + 10]];
+      for (var i = 0; i < cs.length; i++) { var b = [cs[i][0], cs[i][1], w, 22]; if (b[0] < x0 + 2 || b[0] + w > R || b[1] < top || b[1] + 22 > bot) continue;
+        if (placed.some(function (q) { return !(b[0] + b[2] < q[0] || b[0] > q[0] + q[2] || b[1] + b[3] < q[1] || b[1] > q[1] + q[3]); })) continue;
+        if (o.pts.some(function (q) { var qx = xp(q.a), qy = yp(q.b); return q !== p && qx > b[0] - 10 && qx < b[0] + w + 10 && qy > b[1] - 10 && qy < b[1] + 32; })) continue;
+        placed.push(b); X.textAlign = 'left'; X.textBaseline = 'top'; X.lineJoin = 'round'; X.lineWidth = 5; X.strokeStyle = 'rgba(250,250,248,0.92)'; X.strokeText(p.n, b[0], b[1]); X.fillStyle = T.ink; X.fillText(p.n, b[0], b[1]); X.textBaseline = 'alphabetic'; break; }
+    });
+    foot(X, o.src);
+  }
+  base.diag = diag;
 
   /* 2) 돈의 흐름 (생키) — 매출 → 영업이익·영업비용 → 순이익·세금 등. o: {rev, op, ni, money(v), pct(v), period, logo} */
   function ribbon(X, xa, ya0, ya1, xb, yb0, yb1, col) {
@@ -155,7 +307,7 @@
         X.fillStyle = x.a.c; rr(X, cx + 2, cy + 2, cw - 4, ch - 4, 8); X.fill();
         X.fillStyle = x.a.ink || '#111214'; X.textAlign = 'center'; X.textBaseline = 'middle';
         X.font = font(800, 18); X.fillText(fit(X, x.a.s || x.a.n, cw - 8), cx + cw / 2, cy + ch / 2 - 13);
-        X.font = font(900, 19); X.fillText((x.v > 0 ? '+' : '') + (Math.abs(x.v) >= 100 ? Math.round(x.v) : x.v.toFixed(0)) + '%', cx + cw / 2, cy + ch / 2 + 13);
+        X.font = font(900, 19); X.fillText((x.v > 0 ? '+' : '') + (Math.abs(x.v) >= 100 ? Math.round(x.v) : Math.abs(x.v) < 0.5 && x.v !== 0 ? x.v.toFixed(1) : x.v.toFixed(0)) + '%', cx + cw / 2, cy + ch / 2 + 13);
       });
     });
     X.textBaseline = 'alphabetic';
@@ -1008,4 +1160,5 @@
     if (!o.__dry) window.__vcFoot(X, o.src);
   }
   base.sankey3 = sankey3;
+
 })();

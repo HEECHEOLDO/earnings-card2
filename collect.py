@@ -764,6 +764,9 @@ def collect_company(code, corp_map, latest_year, alias=None):
 
     worst = check_quarters_vs_annual(annual, quarterly) if LAST_FY_END.get(corp_code, 12) == 12 else None   # 결산월이 다르면 달력 분기 합 ≠ 회계연도
 
+    for r in annual:                                    # 검증: 매출이 음수인 해는 공시 정정·중단영업 재작성 흔적 — 그리지 않는다 (솔브레인홀딩스 2023, 2026-12)
+        if r.get("rev") is not None and r["rev"] < 0:
+            r["rev"] = None
     split = adjust_for_splits(annual, code)
     if split:
         log("  [분할] 액면분할 감지 — 과거 주당배당금을 현재 주식 수 기준으로 환산했습니다")
