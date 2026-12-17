@@ -1,13 +1,13 @@
 {
- "checked": "2026-12-17 22:50",
+ "checked": "2026-12-18 00:09",
  "rerun": [
   {
-   "workflow": "collect_market.yml",
+   "workflow": "collect_coins.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-17 11:35 UTC 예정)",
-   "reruns_today": 2,
-   "last": "2026-12-17T03:29:30Z",
-   "last_ok": "2026-12-17T03:29:30Z"
+   "why": "예약 실행 빠짐 (12-17 12:17 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-17T09:57:57Z",
+   "last_ok": "2026-12-17T09:57:57Z"
   }
  ],
  "gave_up": [],
