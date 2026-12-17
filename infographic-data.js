@@ -442,7 +442,7 @@
   function eok(v) { return v >= 1e4 ? (v / 1e4).toFixed(1) + '조' : Math.round(v).toLocaleString() + '억'; }
   function pct1(v) { return (v > 0 ? '+' : '') + v.toFixed(v !== 0 && Math.abs(v) < 0.05 ? 2 : 1) + '%'; }   // 0.05% 안쪽은 '+0.0%' 대신 두 자리
   var IDXOPT = [['KOSPI', '코스피'], ['KOSDAQ', '코스닥'], ['SPX', 'S&P 500'], ['NDX', '나스닥 100'], ['SOX', '필라델피아 반도체'], ['N225', '닛케이 225']];
-  var IDXN = {}; IDXOPT.forEach(function (x) { IDXN[x[0]] = x[1]; });
+  var IDXN = { IXIC: '나스닥' }; IDXOPT.forEach(function (x) { IDXN[x[0]] = x[1]; });   // 나스닥 종합(IXIC)은 하루 등락 카드에만
   // 지수: 주별(약 10년) + 일별(최근 1년)을 합친 종가
   function IDXS(code) {
     return JJ('./data/chart/idx/' + code + '.json').then(function (j) {
