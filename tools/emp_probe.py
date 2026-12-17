@@ -12,7 +12,7 @@ def n(x):
 for code in (os.environ.get("CODES") or "").split(","):
     cc = cm.get(code, {}).get("corp_code") if isinstance(cm.get(code), dict) else cm.get(code)
     j = C.api_get("empSttus.json", {"corp_code": cc, "bsns_year": yr, "reprt_code": "11011"}) or {}
-    rows = j.get("list") or []
+    rows = [r for r in (j.get("list") or []) if "합계" not in (r.get("fo_bbm") or "") + (r.get("sexdstn") or "") and "계" != (r.get("fo_bbm") or "").strip()]   # 성별합계·합계 줄은 빼야 두 번 안 센다 (LG전자)
     tot = sum(n(r.get("sm")) or 0 for r in rows)
     pay = sum(n(r.get("fyer_salary_totamt")) or 0 for r in rows)
     print("##", code, cc, "행", len(rows), "직원", int(tot), "급여총액(억)", round(pay / 1e8, 1), "1인평균(만원)", round(pay / tot / 1e4) if tot else None,
