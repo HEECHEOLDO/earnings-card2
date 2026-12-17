@@ -24,7 +24,7 @@ for nm, url in SITES:
         txt = html.unescape(re.sub(r"<script.*?</script>|<style.*?</style>", " ", t, flags=re.S))
         alts = re.findall(r'alt="([^"]{2,40})"', t)
         words = re.sub(r"<[^>]+>", " ", txt); words = re.sub(r"\s+", " ", words)
-        print("##", nm, url, "len", len(t), "| alt:", alts[:80], flush=True)
-        print("## TXT", nm, words[:1500], flush=True)
+        print("##", nm, url, "len", len(t), "| alt:", alts[:400], flush=True)
+        print("## TXT", nm, words[:12000], flush=True)
     except Exception as e:  # noqa
         print("##", nm, url, "오류", str(e)[:100], flush=True)
