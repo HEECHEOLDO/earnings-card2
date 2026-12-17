@@ -1,13 +1,37 @@
 {
- "checked": "2026-12-18 00:09",
+ "checked": "2026-12-18 04:25",
  "rerun": [
   {
-   "workflow": "collect_coins.yml",
+   "workflow": "collect.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-17 12:17 UTC 예정)",
+   "why": "예약 실행 빠짐 (12-17 17:00 UTC 예정)",
    "reruns_today": 0,
-   "last": "2026-12-17T09:57:57Z",
-   "last_ok": "2026-12-17T09:57:57Z"
+   "last": "2026-12-16T23:18:54Z",
+   "last_ok": "2026-12-16T23:18:54Z"
+  },
+  {
+   "workflow": "collect_kr5.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-17 15:05 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-16T22:30:12Z",
+   "last_ok": "2026-12-16T22:30:12Z"
+  },
+  {
+   "workflow": "collect_unlisted.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-17 16:30 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-16T23:10:45Z",
+   "last_ok": "2026-12-16T23:10:45Z"
+  },
+  {
+   "workflow": "collect_us.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-17 17:30 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-16T23:28:19Z",
+   "last_ok": "2026-12-16T23:28:19Z"
   }
  ],
  "gave_up": [],
