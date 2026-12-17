@@ -1,6 +1,47 @@
 {
- "checked": "2026-12-17 07:38",
- "rerun": [],
+ "checked": "2026-12-17 11:52",
+ "rerun": [
+  {
+   "workflow": "collect_cash.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-16 23:41 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-16T19:25:17Z",
+   "last_ok": "2026-12-16T19:25:17Z"
+  },
+  {
+   "workflow": "collect_econ.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-16 23:40 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-16T10:17:22Z",
+   "last_ok": "2026-12-16T10:17:22Z"
+  },
+  {
+   "workflow": "collect_fx_kr.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-17 00:23 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-16T19:31:02Z",
+   "last_ok": "2026-12-16T19:31:02Z"
+  },
+  {
+   "workflow": "collect_market.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-16 23:35 UTC 예정)",
+   "reruns_today": 1,
+   "last": "2026-12-16T22:47:43Z",
+   "last_ok": "2026-12-16T22:47:43Z"
+  },
+  {
+   "workflow": "health.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-17 00:10 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-16T11:40:11Z",
+   "last_ok": "2026-12-16T11:40:11Z"
+  }
+ ],
  "gave_up": [],
  "running": [],
  "total": 30
