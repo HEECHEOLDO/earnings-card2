@@ -1,15 +1,6 @@
 {
- "checked": "2026-12-17 14:51",
- "rerun": [
-  {
-   "workflow": "collect_chart_us.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-17 04:10 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-17T03:32:36Z",
-   "last_ok": "2026-12-16T12:20:06Z"
-  }
- ],
+ "checked": "2026-12-17 15:00",
+ "rerun": [],
  "gave_up": [],
  "running": [],
  "total": 30
