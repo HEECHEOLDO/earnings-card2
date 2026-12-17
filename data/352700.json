@@ -5,7 +5,7 @@
  "code": "352700",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-12-01",
+ "updated": "2026-12-18",
  "annual": [
   {
    "p": 2020,
@@ -80,10 +80,10 @@
    "assets": 1615.0,
    "liab": 114.1,
    "equity": 1500.9,
-   "dps": null,
+   "dps": 50.0,
    "payout": -15.73,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.03,
+   "dps_adj": 50.0
   }
  ],
  "quarterly": [
