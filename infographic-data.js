@@ -1793,9 +1793,9 @@
         if (it.length < 5) throw new Error('자료가 적어요');
         var ok = function (v) { return v >= 10000 ? (v / 10000).toFixed(2) + '억' : v.toLocaleString() + '만'; };
         var rows = it.map(function (r) { return { code: r.code, n: r.n, v: r.avg, w: r.emp, lab: ok(r.avg), sub: '직원 ' + r.emp.toLocaleString() + '명', c: '#2B6CD9' }; });
-        return Promise.all(rows.map(function (r) { return logo(r).catch(function () { return r; }); })).then(function () {
+        return Promise.all(rows.map(function (r) { return D.st[r.code] ? logo(r).catch(function () { return r; }) : r; })).then(function () {   // 상장 폐지된 옛 코드(메리츠증권 등)는 로고 없이
           var V = !window.__igOld, mw = Math.max.apply(null, rows.map(function (r) { return r.w; }));
-          return { fn: 'bars', o: { kicker: j.lab + ' · 1인 평균 급여', per: j.lab, h1: rows[0].n + ' ' + rows[0].lab, rows: rows, thick: V ? mw : 0, legend: V ? [['막대 두께 = 직원 수', '#2B6CD9']] : null }, src: j.lab + ' ' + j.report + ' 직원 현황 (DART) · 급여 총액 ÷ 직원 수' };
+          return { fn: 'bars', o: { kicker: j.lab + ' · 1인 평균 급여', per: j.lab, h1: rows[0].n + ' ' + rows[0].lab, rows: rows, thick: 0, legend: null }, src: j.lab + ' ' + j.report + ' 직원 현황 (DART) · 급여 총액 ÷ 직원 수' };
         });
       });
     } },
@@ -2119,11 +2119,11 @@
         }).filter(Boolean);
         if (pts.length < 30) throw new Error('자료가 적어요');
         var good = pts.filter(function (p) { return p.x > 0 && p.y >= 10; }).sort(function (a, b) { return b.v - a.v; });
-        return Promise.all(good.slice(0, 12).map(function (p) { return logo(p).catch(function () { return p; }); })).then(function () {
+        return Promise.all(good.map(function (p) { return logo(p).catch(function () { return p; }); })).then(function () {   // 초록 점은 모두 로고로 (크기 = 시총)
           pts.forEach(function (p) { if (p.c === '#9AA0A8') p.v = 1; });   // 회색은 작은 점으로만 — 초록(현금 많고 잘 버는 회사)이 눈에 띄게
-          return { fn: 'scatter', o: { h1: '현금도 많고 잘 버는 회사 ' + good.length + '곳', pts: good.concat(pts.filter(function (p) { return good.indexOf(p) < 0; })), labels: 8,
+          return { fn: 'scatter', o: { h1: '현금도 많고 잘 버는 회사 ' + good.length + '곳', pts: good.concat(pts.filter(function (p) { return good.indexOf(p) < 0; })), labels: 8, logoDots: true,
             xr: [-100, 150], yr: [-20, 40], xt: [-100, -50, 0, 50, 100, 150], yt: [-20, 0, 20, 40], xl: '순현금 ÷ 시가총액 →', yl: '최근 분기 영업이익률 →', q1: '현금 많고 잘 버는 회사', q3: '' },
-            src: QLAB(pts) + ' · 시총 3천억 이상 · 원 크기 = 시총' };
+            src: QLAB(pts) + ' · 시총 3천억 이상 · 로고·원 크기 = 시총' };
         });
       });
     } },

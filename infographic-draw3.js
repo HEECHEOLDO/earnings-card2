@@ -236,9 +236,13 @@
     var pts = o.pts.slice().sort(function (a, b) { return b.v - a.v; }), placed = [];
     pts.forEach(function (p) {
       var r = 8 + 42 * Math.sqrt(p.v / mv), x = xp(p.x), y = yp(p.y);
-      X.globalAlpha = 0.78; X.fillStyle = p.c; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); X.globalAlpha = 1;
-      X.strokeStyle = 'rgba(255,255,255,0.9)'; X.lineWidth = 2; X.stroke();
-      if (r > 22) logoAt(X, p.logo, x, y, Math.min(18, r * 0.5));
+      if (o.logoDots && p.logo && r >= 12) {   // 점 대신 로고 — 크기가 곧 시총
+        logoAt(X, p.logo, x, y, r); X.strokeStyle = p.c; X.lineWidth = 3; X.beginPath(); X.arc(x, y, r, 0, 7); X.stroke();
+      } else {
+        X.globalAlpha = 0.78; X.fillStyle = p.c; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); X.globalAlpha = 1;
+        X.strokeStyle = 'rgba(255,255,255,0.9)'; X.lineWidth = 2; X.stroke();
+        if (r > 22) logoAt(X, p.logo, x, y, Math.min(18, r * 0.5));
+      }
       var ox = p.x > xr[1] ? 1 : p.x < xr[0] ? -1 : 0, oy = p.y > yr[1] ? -1 : p.y < yr[0] ? 1 : 0;   // 눈금 밖 값 — 가장자리에 붙이고 바깥쪽 화살표
       if (ox || oy) { var ax = x + ox * (r + 4), ay = y + oy * (r + 4); X.fillStyle = T.ink; X.beginPath();
         if (ox) { X.moveTo(ax + ox * 12, ay); X.lineTo(ax, ay - 8); X.lineTo(ax, ay + 8); } else { X.moveTo(ax, ay + oy * 12); X.lineTo(ax - 8, ay); X.lineTo(ax + 8, ay); }
