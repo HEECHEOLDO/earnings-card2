@@ -659,7 +659,7 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
     sga_t = v.get("sga")
     if not sga_t and v.get("rev") and v.get("op") is not None:
         sga_t = (v["rev"] - v["cogs"] - v["op"]) if v.get("cogs") is not None else (v["rev"] - v["op"])
-    OPX_H = re.compile(r"^(영업비용|비용)(합계|계)?$")
+    OPX_H = re.compile(r"^(영업비용|비용|판매비와관리비|판매비와일반관리비)(합계|계)?$")   # 영업비용 한 줄 회사도 주석은 '판매비와관리비' 표 (웹젠)
     weak_i = not v.get("items") or (v.get("items_from") and v.get("items_from") != "본문")
     want_i, want_s = weak_i and sga_t and sga_t > 0, not v.get("segs") or "비중" in (v.get("seg_note") or "")
     doc = P.fetch_doc(r0["rcept_no"])
