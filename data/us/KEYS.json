@@ -13,19 +13,6 @@
  "updated": "2026-12-18",
  "annual": [
   {
-   "p": 2016,
-   "rev": 2918.0,
-   "op": 375.0,
-   "ni": 335.0,
-   "assets": 3796.0,
-   "liab": 2283.0,
-   "equity": 1513.0,
-   "dps": null,
-   "payout": null,
-   "yield": null,
-   "dps_adj": null
-  },
-  {
    "p": 2017,
    "rev": 3189.0,
    "op": 148.0,
@@ -141,16 +128,22 @@
    "payout": null,
    "yield": null,
    "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 7157.0,
+   "op": 1702.0,
+   "ni": 1513.0,
+   "assets": 12570.0,
+   "liab": 5618.0,
+   "equity": 6952.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
   }
  ],
  "quarterly": [
-  {
-   "y": 2024,
-   "q": 1,
-   "rev": 1259.0,
-   "op": 221.0,
-   "ni": 176.0
-  },
   {
    "y": 2024,
    "q": 2,
@@ -213,6 +206,13 @@
    "rev": 1846.0,
    "op": 461.0,
    "ni": 397.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1994.0,
+   "op": 586.0,
+   "ni": null
   }
  ]
 }
