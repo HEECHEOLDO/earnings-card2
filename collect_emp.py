@@ -37,6 +37,7 @@ def read(cc, yr, rc):
 
 
 def main():
+    C.API_KEY = C.get_key()
     corp = C.load_corp_map()
     codes = [l.split()[0] for l in open("tickers_all.txt", encoding="utf-8") if l.strip() and not l.startswith("#")]
     codes = [c for c in codes if c in corp]
