@@ -255,8 +255,13 @@
       if (p.__out) { var pv = function (v) { return (v > 0 ? '+' : '') + Math.round(v).toLocaleString() + '%'; }; nm = p.n + ' ' + (p.x > xr[1] || p.x < xr[0] ? pv(p.x) : pv(p.y)); }
       X.font = font(800, 18); var w = X.measureText(nm).width; if (p.__out && p.x > xr[1]) { x = xp(p.x) - r - 10 - w / 2; y = yp(p.y) + 6; }
       if (y - 18 < top) y = yp(p.y) + r + 24;                              // 맨 위 점 — 이름표를 아래로 (제목과 겹치지 않게)
-      var box = [x - w / 2, y - 16, x + w / 2, y + 4];
-      if (box[0] < x0 || box[2] > x1 || placed.some(function (b) { return !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]); })) return;
+      var cx = xp(p.x), cy = yp(p.y), box, cand = o.logoDots ? [[cx, cy + r + 22], [cx, cy - r - 8], [cx + r + 8 + w / 2, cy + 6], [cx - r - 8 - w / 2, cy + 6]] : [[x, y]];   // 로고 지도: 자기 원 바로 아래 → 위 → 오른쪽 → 왼쪽
+      if (o.logoDots && r > 34) cand.unshift([cx, cy + r * 0.62]);                                 // 큰 원은 원 안 아래쪽에 — 다른 회사 이름처럼 보이지 않게
+      var others = o.logoDots ? pts.filter(function (q) { return q !== p; }).map(function (q) { return [xp(q.x), yp(q.y), Math.max(13, 8 + 42 * Math.sqrt(q.v / mv))]; }) : [];
+      var hit = function (bx) { return bx[0] < x0 || bx[2] > x1 || bx[1] < top || bx[3] > bot || placed.some(function (b) { return !(bx[2] < b[0] || bx[0] > b[2] || bx[3] < b[1] || bx[1] > b[3]); })
+        || others.some(function (q) { return q[0] > bx[0] - 4 && q[0] < bx[2] + 4 && q[1] > bx[1] - 4 && q[1] < bx[3] + 4 && q[2] < r; }); };   // 다른(더 작은) 회사 로고 한가운데에 이름이 얹히면 그 회사 이름으로 보인다
+      for (var ci = 0; ci < cand.length; ci++) { box = [cand[ci][0] - w / 2, cand[ci][1] - 16, cand[ci][0] + w / 2, cand[ci][1] + 4]; if (!hit(box)) { x = cand[ci][0]; y = cand[ci][1]; break; } box = null; }
+      if (!box) return;
       placed.push(box); X.textAlign = 'center'; X.lineJoin = 'round'; X.lineWidth = 5; X.strokeStyle = 'rgba(250,250,248,0.92)'; X.strokeText(nm, x, y); X.fillStyle = T.ink; X.fillText(nm, x, y);   // 바탕색 테두리 — 점·선 위에서도 읽히게
     });
     foot(X, o.src);

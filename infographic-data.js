@@ -2128,12 +2128,13 @@
         var F = sc.fields, ic = F.indexOf('code'), im = F.indexOf('qMargin'), M = {}; sc.rows.forEach(function (x) { M[x[ic]] = x[im]; });
         var pts = Object.keys(j.items).map(function (c) {
           var v = j.items[c], s = D.st[c] || {}, m = M[c]; if (!s.c || s.c < cap || m == null) return null;
-          var x = (v.cash + v.stfa - v.debt) / s.c * 100; if (m > 100 || m < -100) return null;   // 이익률 100% 넘는 지주사(지분법 이익)는 뺀다 · 그 밖의 눈금 밖 회사는 가장자리에 화살표와 실제 값
+          var x = (v.cash + v.stfa - v.debt) / s.c * 100; if (m > 100 || m < -20 || x < -100 || x > 150) return null;   // 지도 밖(빚이 시총보다 큰 회사·큰 적자·지분법 이익 지주사)은 그리지 않는다 — 가장자리 화살표 없이
           return { code: c, n: v.n, x: x, y: m, v: s.c, p: v.p, c: x > 0 && m >= 10 ? '#2E7D6B' : '#9AA0A8' };
         }).filter(Boolean);
         pts = pts.sort(function (a, b) { return b.v - a.v; }).slice(0, K('cashmap', 'n', 150));   // 시총 큰 순으로 고른 수만큼
         if (pts.length < 10) throw new Error('자료가 적어요');
-        var YT = [-20, 0]; while (YT[YT.length - 1] < Math.max(40, Math.max.apply(null, pts.map(function (p) { return p.y; })))) YT.push(YT[YT.length - 1] + 20);   // 위쪽 눈금은 가장 높은 이익률까지 (큰 원이 제목에 닿지 않게 조금 더)
+        // 눈금은 자료 범위에 맞춘다 — 가장자리에 화살표로 몰리는 회사가 없게 (빚이 시총의 몇 배인 회사는 왼쪽으로 길게)
+        var YT = [-20, 0]; while (YT[YT.length - 1] < Math.max(40, Math.max.apply(null, pts.map(function (p) { return p.y; })))) YT.push(YT[YT.length - 1] + 20);   // 위쪽 눈금은 가장 높은 이익률까지
         var good = pts.filter(function (p) { return p.x > 0 && p.y >= 10; }).sort(function (a, b) { return b.v - a.v; });
         return Promise.all(pts.map(function (p) { return logo(p).catch(function () { return p; }); })).then(function () {   // 모든 회사를 로고로 (크기 = 시총)
           return { fn: 'scatter', o: { h1: '현금도 많고 잘 버는 회사 ' + good.length + '곳', pts: good.concat(pts.filter(function (p) { return good.indexOf(p) < 0; })), labels: 8, logoDots: true, labelSet: (function () {   // 이름표: 오른쪽 끝·위쪽 끝·시총 큰 회사
