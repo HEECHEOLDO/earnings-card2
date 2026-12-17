@@ -267,6 +267,61 @@
    "slug": "ddangya",
    "q": "땅야",
    "dev": "Blatform"
+  },
+  "카카오톡": {
+   "slug": "kakaotalk",
+   "q": "카카오톡",
+   "dev": "Kakao"
+  },
+  "밴드": {
+   "slug": "band",
+   "q": "네이버 밴드 BAND",
+   "dev": "NAVER"
+  },
+  "네이버 카페": {
+   "slug": "navercafe",
+   "q": "네이버 카페",
+   "dev": "NAVER"
+  },
+  "X": {
+   "slug": "x",
+   "q": "X",
+   "dev": "X Corp"
+  },
+  "핀터레스트": {
+   "slug": "pinterest",
+   "q": "Pinterest",
+   "dev": "Pinterest"
+  },
+  "페이스북": {
+   "slug": "facebook",
+   "q": "Facebook",
+   "dev": "Meta"
+  },
+  "스레드": {
+   "slug": "threads",
+   "q": "Threads",
+   "dev": "Instagram"
+  },
+  "디스코드": {
+   "slug": "discord",
+   "q": "Discord",
+   "dev": "Discord"
+  },
+  "에브리타임": {
+   "slug": "everytime",
+   "q": "에브리타임",
+   "dev": "Vinu"
+  },
+  "텔레그램": {
+   "slug": "telegram",
+   "q": "Telegram Messenger",
+   "dev": "Telegram"
+  },
+  "네이버 블로그": {
+   "slug": "naverblog",
+   "q": "네이버 블로그",
+   "dev": "NAVER"
   }
  }
 }
