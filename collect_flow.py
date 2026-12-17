@@ -748,6 +748,7 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
             if exact:
                 v["segs"], want_s = exact, False
                 v["seg_from"] = "누적 빼기"
+                v.pop("seg_note", None)                 # 실제 값이니 '비중' 표시를 지운다 (두산·일동홀딩스: 남아 있어 카드에서 숨던 것)
             else:
                 k = v["rev"] / v["cum_rev"]
                 v["segs"], v["seg_note"], want_s = [[n, x * k] for n, x in sg], "매출 종류는 %s 누적 비중" % v.get("cum_lab", ""), False
