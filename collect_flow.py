@@ -396,7 +396,26 @@ def prev_cum_segs(r0, rows, names):
     rv = FA._breakdown(tabs, pcum, REV_H, FA.REV_KEEP, FA.REV_DROP) if tabs and pcum else None
     sg = FA._segments([x for x in rv if not FA.REV_DROP.search(x[0])], pcum) if rv else []
     got = {n: x for n, x in sg}
+    if not (got and set(names) <= set(got)) and tabs and pcum:     # 주석 매출 표·사업부문 표 읽기로도 (이번 보고서와 같은 읽기, 2026-12)
+        got = {n: x for n, x in cum_seg_any(tabs, pcum)}
     return got if got and set(names) <= set(got) else None
+
+
+def cum_seg_any(tabs, total):
+    """누적 매출(원)과 합이 맞는 매출 구분 — 손익 주석 표 → 주석 매출 표(세 가지 읽기) → 사업부문 매출 표(연결조정이 거의 없을 때만)"""
+    import flow_audit as FA
+    REV_H = re.compile(r"^(매출액|영업수익|수익|매출)(합계|계)?$")
+    rv = FA._breakdown(tabs, total, REV_H, FA.REV_KEEP, FA.REV_DROP)
+    sg = FA._segments([x for x in rv if not FA.REV_DROP.search(x[0])], total) if rv else []
+    if sg:
+        return sg
+    sg = FA.note_segs(tabs, total)
+    if sg:
+        return sg
+    got = seg_pick(tabs, total)
+    if got and seg_ok(got) and abs(got[1] or 0) <= abs(total) * 0.005:
+        return [[n, x] for n, x in sorted(got[0].items(), key=lambda t: -t[1]) if x > 0]
+    return []
 
 
 SEGT_HEAD = re.compile(r"^(사업부문|부문|사업부|구분|사업구분|부문명|매출유형|품목|제품구분|제품)$")
@@ -713,8 +732,7 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
         if sg:
             v["segs"], want_s = sg, False
     if want_s and tabs and v.get("cum_rev"):      # 분기보고서 '매출 현황' 표는 대개 누적(1~9월) — 누적 매출과 합이 맞는 표의 비중으로 이번 분기를 나눈다
-        rv = FA._breakdown(tabs, v["cum_rev"], REV_H, FA.REV_KEEP, FA.REV_DROP)
-        sg = FA._segments([x for x in rv if not FA.REV_DROP.search(x[0])], v["cum_rev"]) if rv else []
+        sg = cum_seg_any(tabs, v["cum_rev"])        # 손익 주석 → 주석 매출 표 → 사업부문 표 (누적 표만 있는 회사 439곳, 2026-12)
         if sg and not v.get("cum_segs"):
             v["cum_segs"] = [[n, x] for n, x in sg]     # 누적 매출과 합이 맞는 누적 표 — 누적 보기에서는 실제 값
         if sg:
