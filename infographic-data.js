@@ -199,7 +199,7 @@
     treemap: [['n', '업종 수', 6, 30, 24]], ranked: [['n', '종목 수', 5, 20, 15], ['ord', '순서']], dumbbell: [['n', '종목 수', 10, 20, 15]],
     radial: [['n', '종목 수', 8, 20, 20]], thennow: [['n', '순위 수', 5, 10, 10]], margin: [['n', '종목 수', 5, 20, 15]],
     usmap: [['n', '종목 수', 20, 100, 60]], usranked: [['n', '종목 수', 5, 20, 15], ['ord', '순서']], dividend: [['n', '종목 수', 5, 20, 15]],
-    slope: [['n', '순위 수', 8, 20, 15]], profit: [['n', '종목 수', 5, 20, 15]], cashmap: [['n', '기업 수', 30, 500, 300]], range52: [['n', '종목 수', 10, 20, 15]],
+    slope: [['n', '순위 수', 8, 20, 15]], profit: [['n', '종목 수', 5, 20, 15]], cashmap: [['n', '기업 수', 30, 500, 150]], range52: [['n', '종목 수', 10, 20, 15]],
     revgrowth: [['n', '종목 수', 5, 20, 15]], roe: [['n', '종목 수', 5, 20, 15]], gurucommon: [['n', '종목 수', 5, 20, 15]],
     waffle: [['n', '종목 수', 3, 9, 9]], voronoi: [['n', '종목 수', 20, 80, 50]], buyback: [['n', '회사 수', 5, 15, 10]], ipo: [['n', '종목 수', 5, 20, 15]], insider: [['n', '사람 수', 5, 15, 10]], indgrowth: [['n', '업종 수', 6, 15, 12]], marginchg: [['n', '회사 수', 5, 15, 10]]
   };
@@ -2128,16 +2128,18 @@
         var F = sc.fields, ic = F.indexOf('code'), im = F.indexOf('qMargin'), M = {}; sc.rows.forEach(function (x) { M[x[ic]] = x[im]; });
         var pts = Object.keys(j.items).map(function (c) {
           var v = j.items[c], s = D.st[c] || {}, m = M[c]; if (!s.c || s.c < cap || m == null) return null;
-          var x = (v.cash + v.stfa - v.debt) / s.c * 100; if (x < -100 || x > 150 || m < -20 || m > 40) return null;
+          var x = (v.cash + v.stfa - v.debt) / s.c * 100; if (m > 100 || m < -100) return null;   // 이익률 100% 넘는 지주사(지분법 이익)는 뺀다 · 그 밖의 눈금 밖 회사는 가장자리에 화살표와 실제 값
           return { code: c, n: v.n, x: x, y: m, v: s.c, p: v.p, c: x > 0 && m >= 10 ? '#2E7D6B' : '#9AA0A8' };
         }).filter(Boolean);
-        pts = pts.sort(function (a, b) { return b.v - a.v; }).slice(0, K('cashmap', 'n', 300));   // 시총 큰 순으로 고른 수만큼
+        pts = pts.sort(function (a, b) { return b.v - a.v; }).slice(0, K('cashmap', 'n', 150));   // 시총 큰 순으로 고른 수만큼
         if (pts.length < 10) throw new Error('자료가 적어요');
+        var YT = [-20, 0]; while (YT[YT.length - 1] < Math.max(40, Math.max.apply(null, pts.map(function (p) { return p.y; })))) YT.push(YT[YT.length - 1] + 20);   // 위쪽 눈금은 가장 높은 이익률까지 (큰 원이 제목에 닿지 않게 조금 더)
         var good = pts.filter(function (p) { return p.x > 0 && p.y >= 10; }).sort(function (a, b) { return b.v - a.v; });
-        return Promise.all(good.map(function (p) { return logo(p).catch(function () { return p; }); })).then(function () {   // 초록 점은 모두 로고로 (크기 = 시총)
-          pts.forEach(function (p) { if (p.c === '#9AA0A8') p.v = 1; });   // 회색은 작은 점으로만 — 초록(현금 많고 잘 버는 회사)이 눈에 띄게
-          return { fn: 'scatter', o: { h1: '현금도 많고 잘 버는 회사 ' + good.length + '곳', pts: good.concat(pts.filter(function (p) { return good.indexOf(p) < 0; })), labels: 8, logoDots: true,
-            xr: [-100, 150], yr: [-20, 40], xt: [-100, -50, 0, 50, 100, 150], yt: [-20, 0, 20, 40], xl: '순현금 ÷ 시가총액 →', yl: '최근 분기 영업이익률 →', q1: '현금 많고 잘 버는 회사', q3: '' },
+        return Promise.all(pts.map(function (p) { return logo(p).catch(function () { return p; }); })).then(function () {   // 모든 회사를 로고로 (크기 = 시총)
+          return { fn: 'scatter', o: { h1: '현금도 많고 잘 버는 회사 ' + good.length + '곳', pts: good.concat(pts.filter(function (p) { return good.indexOf(p) < 0; })), labels: 8, logoDots: true, labelSet: (function () {   // 이름표: 오른쪽 끝·위쪽 끝·시총 큰 회사
+              var by = function (f) { return pts.slice().sort(f).slice(0, 5); }, L = {};
+              by(function (a, b) { return b.x - a.x; }).concat(by(function (a, b) { return b.y - a.y; }), by(function (a, b) { return b.v - a.v; })).forEach(function (p) { L[p.code] = 1; }); return L; })(),
+            xr: [-100, 150], yr: [-20, YT[YT.length - 1] + 8], xt: [-100, -50, 0, 50, 100, 150], yt: YT, xl: '순현금 ÷ 시가총액 →', yl: '최근 분기 영업이익률 →', q1: '현금 많고 잘 버는 회사', q3: '' },
             src: QLAB(pts) };
         });
       });

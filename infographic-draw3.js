@@ -236,8 +236,8 @@
     var pts = o.pts.slice().sort(function (a, b) { return b.v - a.v; }), placed = [];
     pts.forEach(function (p) {
       var r = 8 + 42 * Math.sqrt(p.v / mv), x = xp(p.x), y = yp(p.y);
-      if (o.logoDots && p.logo && r >= 12) {   // 점 대신 로고 — 크기가 곧 시총
-        logoAt(X, p.logo, x, y, r); X.strokeStyle = p.c; X.lineWidth = 3; X.beginPath(); X.arc(x, y, r, 0, 7); X.stroke();
+      if (o.logoDots && p.logo) {   // 점 대신 로고 — 크기가 곧 시총 · 초록 테두리 = 현금 많고 잘 버는 회사
+        r = Math.max(r, 13); logoAt(X, p.logo, x, y, r); X.strokeStyle = p.c; X.lineWidth = p.c === '#9AA0A8' ? 1.5 : 3; X.beginPath(); X.arc(x, y, r, 0, 7); X.stroke();
       } else {
         X.globalAlpha = 0.78; X.fillStyle = p.c; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); X.globalAlpha = 1;
         X.strokeStyle = 'rgba(255,255,255,0.9)'; X.lineWidth = 2; X.stroke();
@@ -250,7 +250,7 @@
     });
     // 이름표: 큰 것부터, 겹치면 건너뜀
     pts.slice().sort(function (a, b) { return (b.__out ? 1 : 0) - (a.__out ? 1 : 0); }).forEach(function (p, i) {   // 눈금 밖 점은 이름표를 먼저 — 실제 값을 함께
-      if (i >= (o.labels || 14) && !p.__out) return;
+      if (o.labelSet ? !o.labelSet[p.code] : (i >= (o.labels || 14) && !p.__out)) return;
       var r = 8 + 42 * Math.sqrt(p.v / mv), x = xp(p.x), y = yp(p.y) - r - 8, nm = p.n;
       if (p.__out) { var pv = function (v) { return (v > 0 ? '+' : '') + Math.round(v).toLocaleString() + '%'; }; nm = p.n + ' ' + (p.x > xr[1] || p.x < xr[0] ? pv(p.x) : pv(p.y)); }
       X.font = font(800, 18); var w = X.measureText(nm).width; if (p.__out && p.x > xr[1]) { x = xp(p.x) - r - 10 - w / 2; y = yp(p.y) + 6; }
