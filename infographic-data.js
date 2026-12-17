@@ -199,7 +199,7 @@
     treemap: [['n', '업종 수', 6, 30, 24]], ranked: [['n', '종목 수', 5, 20, 15], ['ord', '순서']], dumbbell: [['n', '종목 수', 10, 20, 15]],
     radial: [['n', '종목 수', 8, 20, 20]], thennow: [['n', '순위 수', 5, 10, 10]], margin: [['n', '종목 수', 5, 20, 15]],
     usmap: [['n', '종목 수', 20, 100, 60]], usranked: [['n', '종목 수', 5, 20, 15], ['ord', '순서']], dividend: [['n', '종목 수', 5, 20, 15]],
-    slope: [['n', '순위 수', 8, 20, 15]], profit: [['n', '종목 수', 5, 20, 15]], range52: [['n', '종목 수', 10, 20, 15]],
+    slope: [['n', '순위 수', 8, 20, 15]], profit: [['n', '종목 수', 5, 20, 15]], cashmap: [['n', '기업 수', 30, 500, 300]], range52: [['n', '종목 수', 10, 20, 15]],
     revgrowth: [['n', '종목 수', 5, 20, 15]], roe: [['n', '종목 수', 5, 20, 15]], gurucommon: [['n', '종목 수', 5, 20, 15]],
     waffle: [['n', '종목 수', 3, 9, 9]], voronoi: [['n', '종목 수', 20, 80, 50]], buyback: [['n', '회사 수', 5, 15, 10]], ipo: [['n', '종목 수', 5, 20, 15]], insider: [['n', '사람 수', 5, 15, 10]], indgrowth: [['n', '업종 수', 6, 15, 12]], marginchg: [['n', '회사 수', 5, 15, 10]]
   };
@@ -1800,7 +1800,13 @@
         if (it.length < 5) throw new Error('자료가 적어요');
         var ok = function (v) { return v >= 10000 ? (v / 10000).toFixed(2) + '억' : v.toLocaleString() + '만'; };
         var rows = it.map(function (r) { return { code: r.code, n: r.n, v: r.avg, w: r.emp, lab: ok(r.avg), sub: '직원 ' + r.emp.toLocaleString() + '명', c: '#2B6CD9' }; });
-        return Promise.all(rows.map(function (r) { return D.st[r.code] ? logo(r).catch(function () { return r; }) : r; })).then(function () {   // 상장 폐지된 옛 코드(메리츠증권 등)는 로고 없이
+        var GRPLOGO = [[/^메리츠/, '138040'], [/^(케이비|KB|국민은행)/, '105560'], [/^신한/, '055550'], [/^우리(은행|금융)/, '316140'], [/^하나은행/, '086790'], [/^(부산|경남)은행/, '138930'],
+          [/^(광주|전북)은행/, '175330'], [/^아이엠뱅크/, '139130'], [/^에스케이브로드밴드/, '017670'], [/^동원F&B/, '006040']];   // 상장 안 된 계열사(옛 코드) — 같은 그룹 상장사 로고
+        return Promise.all(rows.map(function (r) {
+          if (D.st[r.code]) return logo(r).catch(function () { return r; });
+          var g = GRPLOGO.filter(function (x) { return x[0].test(r.n); })[0]; if (!g) return r;
+          return img('./logo/kr/' + g[1] + '.png').then(function (i) { r.logo = i; return r; }).catch(function () { return r; });
+        })).then(function () {
           var V = !window.__igOld, mw = Math.max.apply(null, rows.map(function (r) { return r.w; }));
           return { fn: 'bars', o: { kicker: j.lab + ' · 1인 평균 급여', per: j.lab, h1: rows[0].n + ' ' + rows[0].lab, rows: rows, thick: 0, legend: null }, src: j.lab + ' ' + j.report + ' 직원 현황 (DART) · 급여 총액 ÷ 직원 수' };
         });
@@ -2115,22 +2121,24 @@
           src: nd ? "'" + nd.slice(2, 4) + '년 ' + (+nd.slice(4, 6)) + '월 ' + (+nd.slice(6, 8)) + '일 종가 · 공모가 대비' : '공모가 대비' };
       });
     } },
-    { id: 'cashmap', name: '곳간 지도', icon: '🧭', build: function () {
+    { id: 'cashmap', name: '곳간 지도', icon: '🧭', opts: [['3000', '시총 3천억 이상'], ['10000', '시총 1조 이상'], ['50000', '시총 5조 이상']], build: function (cap) {
+      cap = +cap || 3000;
       return Promise.all([JJ('./data/cash.json'), JJ('./data/screen.json')]).then(function (r) {
         var j = r[0], sc = r[1]; if (!j || j.v !== 2) throw new Error('현금 자료를 모으는 중이에요');
         var F = sc.fields, ic = F.indexOf('code'), im = F.indexOf('qMargin'), M = {}; sc.rows.forEach(function (x) { M[x[ic]] = x[im]; });
         var pts = Object.keys(j.items).map(function (c) {
-          var v = j.items[c], s = D.st[c] || {}, m = M[c]; if (!s.c || s.c < 3000 || m == null) return null;
+          var v = j.items[c], s = D.st[c] || {}, m = M[c]; if (!s.c || s.c < cap || m == null) return null;
           var x = (v.cash + v.stfa - v.debt) / s.c * 100; if (x < -100 || x > 150 || m < -20 || m > 40) return null;
           return { code: c, n: v.n, x: x, y: m, v: s.c, p: v.p, c: x > 0 && m >= 10 ? '#2E7D6B' : '#9AA0A8' };
         }).filter(Boolean);
-        if (pts.length < 30) throw new Error('자료가 적어요');
+        pts = pts.sort(function (a, b) { return b.v - a.v; }).slice(0, K('cashmap', 'n', 300));   // 시총 큰 순으로 고른 수만큼
+        if (pts.length < 10) throw new Error('자료가 적어요');
         var good = pts.filter(function (p) { return p.x > 0 && p.y >= 10; }).sort(function (a, b) { return b.v - a.v; });
         return Promise.all(good.map(function (p) { return logo(p).catch(function () { return p; }); })).then(function () {   // 초록 점은 모두 로고로 (크기 = 시총)
           pts.forEach(function (p) { if (p.c === '#9AA0A8') p.v = 1; });   // 회색은 작은 점으로만 — 초록(현금 많고 잘 버는 회사)이 눈에 띄게
           return { fn: 'scatter', o: { h1: '현금도 많고 잘 버는 회사 ' + good.length + '곳', pts: good.concat(pts.filter(function (p) { return good.indexOf(p) < 0; })), labels: 8, logoDots: true,
             xr: [-100, 150], yr: [-20, 40], xt: [-100, -50, 0, 50, 100, 150], yt: [-20, 0, 20, 40], xl: '순현금 ÷ 시가총액 →', yl: '최근 분기 영업이익률 →', q1: '현금 많고 잘 버는 회사', q3: '' },
-            src: QLAB(pts) + ' · 시총 3천억 이상 · 로고·원 크기 = 시총' };
+            src: QLAB(pts) };
         });
       });
     } },
@@ -2196,6 +2204,36 @@
       var kr = Object.keys(it).filter(function (k) { return k.indexOf('kr_') === 0 && it[k].ok; }).length;   // 한국 지표(한국은행)가 아직 없으면 한국 경제 카드도 숨긴다
       if (kr < 2) { var kb = bar.querySelector('[data-k="krdash"]'); if (kb) kb.style.display = 'none'; }
     }).catch(function () {});
+    // 검색 창 + 드롭다운 (기업 검색과 같은 모양) — 단추 묶음은 숨기고 고른 상태만 들고 있는다
+    var qi = $('igq'), sg = $('igsug');
+    if (qi && sg && !ONLY) {
+      bar.style.display = 'none';
+      var grpOf = {}; GRP.forEach(function (g) { g[1].forEach(function (id) { grpOf[id] = g[0]; }); });
+      var items = function () { return Array.prototype.map.call(bar.querySelectorAll('button'), function (b) { var c = CARDS.filter(function (x) { return x.id === b.dataset.k; })[0]; var t = ''; try { t = TITLE[c.id] ? TITLE[c.id]('', { o: {} }) : ''; } catch (e) { t = ''; } return b.style.display === 'none' ? null : { id: c.id, n: c.name, ic: c.icon, g: grpOf[c.id] || '기타', t: t.replace(/ \/ /, ' ') + ({ cashmap: ' 현금 순현금', cashco: ' 현금 빚', netcash: ' 순현금 빚' }[c.id] || '') }; }).filter(Boolean); };   // 카드 제목 글자로도 찾는다
+      var hi = -1, shown = [];
+      var esc = function (t) { return String(t).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); };
+      var render = function () {
+        var q = qi.value.trim().toLowerCase().replace(/\s+/g, ''), all = items();
+        shown = q ? all.filter(function (x) { return (x.n + x.g + x.t).toLowerCase().replace(/\s+/g, '').indexOf(q) >= 0; }) : all;
+        var html = '', lastG = '';
+        if (!q) html += '<li class="head">' + all.length + '가지 카드 · 이름으로 찾기</li>';
+        shown.forEach(function (x, i) { if (x.g !== lastG) { html += '<li class="grp">' + esc(x.g) + '</li>'; lastG = x.g; } html += '<li role="option" data-i="' + i + '"' + (i === hi ? ' aria-selected="true"' : '') + (x.id === cur ? ' class="on"' : '') + '><span><span class="ic" aria-hidden="true">' + x.ic + '</span> ' + esc(x.n) + '</span></li>'; });
+        if (!shown.length) html = '<li class="empty">찾는 카드가 없어요</li>';
+        sg.innerHTML = html; sg.style.display = 'block';
+      };
+      var choose = function (i) { var x = shown[i]; if (!x) return; qi.value = ''; qi.placeholder = x.ic + ' ' + x.n + ' (눌러서 다른 카드)'; sg.style.display = 'none'; qi.blur(); pick(x.id); };
+      qi.addEventListener('focus', function () { hi = -1; render(); });
+      qi.addEventListener('input', function () { hi = shown.length ? 0 : -1; render(); hi = shown.length ? 0 : -1; render(); });
+      qi.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') { hi = Math.min(shown.length - 1, hi + 1); render(); e.preventDefault(); }
+        else if (e.key === 'ArrowUp') { hi = Math.max(0, hi - 1); render(); e.preventDefault(); }
+        else if (e.key === 'Enter') { choose(hi < 0 ? 0 : hi); e.preventDefault(); }
+        else if (e.key === 'Escape') { sg.style.display = 'none'; qi.blur(); }
+      });
+      sg.addEventListener('mousedown', function (e) { var li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); choose(+li.dataset.i); } });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.igsearch')) sg.style.display = 'none'; });
+      window.__igSetQ = function (id) { var c = CARDS.filter(function (x) { return x.id === id; })[0]; if (c) qi.placeholder = c.icon + ' ' + c.name + ' (눌러서 다른 카드)'; };
+    }
     // 사진 얹기 — 국내·해외 실적 탭과 같은 기능 (뒤로 보낸 사진은 배경 바로 위, 앞 사진은 그림 위)
     var OV = window.CardOverlay ? window.CardOverlay.attach({ canvas: cv, width: 1080, height: 1350, mount: document.querySelector('.cardctl'), redraw: function () { draw(); } }) : null;
     if (OV && !window.__vc.__ovHooked) { var g0 = window.__vc.grainOnly; window.__vc.grainOnly = function (G) { g0(G); OV.paintBack(G); }; window.__vc.__ovHooked = true; }
@@ -2269,7 +2307,7 @@
       });
     }
     function pick(id) {
-      cur = id;
+      cur = id; if (window.__igSetQ) window.__igSetQ(id);
       Array.prototype.forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.k === id)); });
       var c = CARDS.filter(function (x) { return x.id === id; })[0], list = optsOf(c);
       if (list && !list.some(function (o) { return o[0] === sel[id]; })) sel[id] = list[0][0];

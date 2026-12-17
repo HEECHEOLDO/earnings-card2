@@ -76,6 +76,19 @@
   .pick>b{width:100%}
   .pick small{padding-left:0}
   #kinds{flex-direction:column;gap:8px!important;width:100%}
+  .igsearch{position:relative;width:100%}
+  .igsearch input{width:100%;box-sizing:border-box;height:44px;font-family:inherit;font-size:15px;color:var(--text);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:0 14px}
+  .igsearch input:focus{outline:none;border-color:var(--accent)}
+  .igsearch input::placeholder{color:var(--text-soft)}
+  #igsug{display:none;position:absolute;z-index:40;left:0;right:0;top:48px;margin:0;padding:4px;list-style:none;max-height:52vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);box-shadow:0 14px 34px -12px rgba(0,0,0,.35)}
+  #igsug li[data-i]{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:15px;color:var(--text)}
+  #igsug li[data-i]:hover,#igsug li[aria-selected="true"]{background:var(--surface-2)}
+  #igsug li.on{color:var(--accent);font-weight:700}
+  #igsug li .ic{display:inline-block;width:22px;text-align:center}
+  #igsug li.grp{padding:10px 12px 4px;font-size:12px;font-weight:700;color:var(--text-mute)}
+  #igsug li.head{padding:6px 12px 8px;font-size:12px;color:var(--text-mute);border-bottom:1px solid var(--border);margin-bottom:2px}
+  #igsug li.empty{padding:14px;text-align:center;color:var(--text-mute);font-size:14px}
+  @media (max-width:760px){.igsearch input{font-size:16px}}
   .kgrp{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
   .kgrp>span{font-size:12px;font-weight:700;color:var(--text-mute);width:78px;flex:none}
   @media (max-width:640px){.kgrp>span{width:100%}}
@@ -324,7 +337,7 @@
 <script src="./infographic-draw3.js?v=1217d"></script>
 <script src="./infographic-draw4.js?v=1210e"></script>
 <script src="./card-overlay.js?v=1202a"></script>
-<script src="./infographic-data.js?v=1217e"></script>
+<script src="./infographic-data.js?v=1217g"></script>
 <script src="./health.js" defer></script>
 <script src="./card-ratio.js?v=1129e"></script>
 </body>
