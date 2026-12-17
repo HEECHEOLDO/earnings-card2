@@ -696,7 +696,7 @@
           var fyr = String(f.end || '').slice(0, 4), annual = f.start && f.end && (new Date(f.end) - new Date(f.start)) / 864e5 > 300;
           if (!(annual && String(f.items_from) === fyr)) f.items = [];        // 연간 카드에 그해 연간 표면 실제 값이라 둔다
         }
-        if (f && f.rev > 0 && f.cogs > f.rev && f.sga == null && Math.abs(f.rev - f.cogs - f.op) <= f.rev * 0.01)   // '영업비용' 한 줄로 공시(아크릴·한패스): 원가가 아니라 비용 전체 → 매출 → 영업비용 + 영업손실로
+        if (f && f.rev > 0 && f.cogs != null && f.sga == null && Math.abs(f.rev - f.cogs - f.op) <= f.rev * 0.01)   // '영업비용' 한 줄로 공시(아크릴·한패스·안랩): 원가가 아니라 비용 전체 → 매출 → 영업비용 + 영업이익(손실)로 — 흑자 회사에서 '영업비용 -0억'이 나오던 것 (2026-12)
           f = Object.assign({}, f, { cogs: null, gross: null });
         else if (f && f.rev > 0 && f.cogs > f.rev && f.op < 0)   // 매출원가가 매출보다 큰 회사(매출총손실 — 플러그파워·WCP 등): 원가·판관비를 합친 '영업비용' 한 덩어리 → 매출 → 영업비용 + 영업손실 (옛 그림으로 빠지지 않게)
           f = Object.assign({}, f, { cogs: null, gross: null, sga: null, items: [], rnd: null, sm: null, ga: null });
