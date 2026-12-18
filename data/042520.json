@@ -5,21 +5,8 @@
  "code": "042520",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-12-12",
+ "updated": "2026-12-19",
  "annual": [
-  {
-   "p": 2016,
-   "rev": 290.5,
-   "op": 59.9,
-   "ni": 47.7,
-   "assets": 647.2,
-   "liab": 172.0,
-   "equity": 475.1,
-   "dps": 100.0,
-   "payout": 19.73,
-   "yield": 0.55,
-   "dps_adj": 100.0
-  },
   {
    "p": 2017,
    "rev": 390.6,
@@ -136,17 +123,22 @@
    "payout": null,
    "yield": null,
    "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1362.7,
+   "op": 117.7,
+   "ni": 52.5,
+   "assets": 1484.7,
+   "liab": 726.4,
+   "equity": 758.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
   }
  ],
  "quarterly": [
-  {
-   "y": 2024,
-   "q": 1,
-   "rev": 204.5,
-   "op": 1.9,
-   "ni": -4.3,
-   "fq": 2
-  },
   {
    "y": 2024,
    "q": 2,
@@ -218,6 +210,14 @@
    "op": 41.0,
    "ni": 17.9,
    "fq": 3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 351.7,
+   "op": 11.8,
+   "ni": -21.3,
+   "fq": 4
   }
  ],
  "q_method": "strict",

@@ -5,7 +5,7 @@
  "code": "298050",
  "market": "코스피",
  "sector": "",
- "updated": "2026-12-01",
+ "updated": "2026-12-19",
  "annual": [
   {
    "p": 2018,
@@ -106,10 +106,10 @@
    "assets": 39034.1,
    "liab": 30769.1,
    "equity": 8265.0,
-   "dps": null,
+   "dps": 2500.0,
    "payout": null,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.3,
+   "dps_adj": 2500.0
   }
  ],
  "quarterly": [
