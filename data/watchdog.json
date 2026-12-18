@@ -1,6 +1,23 @@
 {
- "checked": "2026-12-19 01:30",
- "rerun": [],
+ "checked": "2026-12-19 02:43",
+ "rerun": [
+  {
+   "workflow": "collect_coins.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-18 15:17 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-18T12:54:32Z",
+   "last_ok": "2026-12-18T12:54:32Z"
+  },
+  {
+   "workflow": "collect_kr5.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-18 15:05 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-17T19:32:33Z",
+   "last_ok": "2026-12-17T19:32:33Z"
+  }
+ ],
  "gave_up": [],
  "running": [],
  "total": 31
