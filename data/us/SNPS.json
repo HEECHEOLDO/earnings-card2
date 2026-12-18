@@ -10,21 +10,8 @@
  "unit": "백만달러",
  "fiscal": true,
  "fye": 10,
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "annual": [
-  {
-   "p": 2016,
-   "rev": 2422.5,
-   "op": 317.4,
-   "ni": 266.8,
-   "assets": 5240.4,
-   "liab": 2045.2,
-   "equity": 3195.1,
-   "dps": null,
-   "payout": null,
-   "yield": null,
-   "dps_adj": null
-  },
   {
    "p": 2017,
    "rev": 2724.9,
@@ -141,16 +128,22 @@
    "payout": null,
    "yield": null,
    "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 9774.0,
+   "op": 1027.3,
+   "ni": 789.9,
+   "assets": 48073.9,
+   "liab": 17464.7,
+   "equity": 30609.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
   }
  ],
  "quarterly": [
-  {
-   "y": 2024,
-   "q": 2,
-   "rev": 1454.7,
-   "op": 332.1,
-   "ni": 292.1
-  },
   {
    "y": 2024,
    "q": 3,
@@ -213,6 +206,13 @@
    "rev": 2476.8,
    "op": 357.5,
    "ni": 545.8
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 2612.4,
+   "op": 346.3,
+   "ni": 162.0
   }
  ]
 }
