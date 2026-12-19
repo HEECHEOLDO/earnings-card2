@@ -68,13 +68,14 @@ def streak(xs, this_year):
 
     def up(y):
         a, b = reg[y], reg[y - 1]
-        if len(a) == len(b):
-            return sum(a) > sum(b) * 1.0001
-        return sum(a) / len(a) > sum(b) / len(b) * 1.0001
+        # 연간 합이 늘었거나, 1회분 평균이 늘었거나(배당일이 해를 넘겨 밀린 해), 가장 큰 1회분이 늘었으면 올린 해
+        return sum(a) > sum(b) * 1.0001 or sum(a) / len(a) > sum(b) / len(b) * 1.0001 or max(a) > max(b) * 1.0001
     n, y = 0, last
     while y - 1 in reg and up(y):
         n += 1
         y -= 1
+    if os.environ.get("CODES"):
+        print("시험 끊긴 해", y, {k: [round(v, 4) for v in reg[k]] for k in range(y - 2, y + 2) if k in reg})
     capped = (y == ys[0])
     # 기록이 끊긴 해(배당이 없는 해)가 중간에 있으면 그 해에서 멈춘 것 — 정상
     return {"n": n, "capped": capped, "since": y + 1 if n else None, "first": ys[0], "last": last, "dps": round(sum(reg[last]), 4)}
