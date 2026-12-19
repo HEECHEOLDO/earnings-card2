@@ -109,13 +109,24 @@ def yahoo_bars(sym, rng, itv):
     return None
 
 
+NQ = {"fail": 0, "dead": False}   # 나스닥 API 가 응답을 안 주는 날(2026-12-16 저녁~)은 종목마다 25초×2 를 기다려 1시간 안에 못 끝났다 → 연달아 5번 못 받으면 이번 실행에선 안 부른다 (순위는 있던 값을 30일까지 유지)
+
+
 def nasdaq_bars(sym, start):
+    if NQ["dead"]:
+        return None
     for cls in ("stocks", "etf"):
         url = ("https://api.nasdaq.com/api/quote/%s/historical?assetclass=%s&fromdate=%s&limit=9999"
                % (urllib.parse.quote(sym.replace("-", ".")), cls, start))
         t = get(url, tries=1)
         if not t:
+            NQ["fail"] += 1
+            if NQ["fail"] >= 5:
+                NQ["dead"] = True
+                log("  나스닥 API 가 연달아 응답이 없어 이번 실행에서는 더 부르지 않음")
+                return None
             continue
+        NQ["fail"] = 0
         try:
             rows = ((((json.loads(t).get("data") or {}).get("tradesTable")) or {}).get("rows")) or []
             out = []
