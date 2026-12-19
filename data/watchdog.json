@@ -1,6 +1,15 @@
 {
- "checked": "2026-12-20 06:45",
- "rerun": [],
+ "checked": "2026-12-20 08:08",
+ "rerun": [
+  {
+   "workflow": "collect_holders.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-19 21:17 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-19T00:37:51Z",
+   "last_ok": "2026-12-19T00:37:51Z"
+  }
+ ],
  "gave_up": [],
  "running": [],
  "total": 32
