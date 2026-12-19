@@ -1,0 +1,29 @@
+name: 미국 배당 연속 인상 연수
+on:
+  schedule:
+    - cron: '17 22 3 * *'      # 매달 4일 07:17 KST
+  workflow_dispatch:
+concurrency:
+  group: divstreak
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 배당 기록 읽고 연속 인상 연수 계산 (검증 실패면 저장 안 함)
+        run: python3 collect_divstreak.py
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/us_divstreak.json
+          git diff --cached --quiet && exit 0
+          git commit -m "미국 배당 연속 인상 연수 갱신"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep 5; done
