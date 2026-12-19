@@ -73,7 +73,7 @@ def streak(xs, this_year):
     while y - 1 in reg and up(y):
         n += 1
         y -= 1
-    capped = (y == ys[0])
+    capped = (y == ys[0]) or y <= 1975   # 기록 첫해까지 이어졌거나, 1970년대 이전(분할로 잘게 나뉜 금액이 거칠어 한두 해 틀릴 수 있음)이면 '그 이상' 표시
     # 기록이 끊긴 해(배당이 없는 해)가 중간에 있으면 그 해에서 멈춘 것 — 정상
     return {"n": n, "capped": capped, "since": y + 1 if n else None, "first": ys[0], "last": last, "dps": round(sum(reg[last]), 4)}
 
@@ -103,7 +103,7 @@ def main():
         print("검증 %-4s %s년 (기대 %d년 넘음) %s" % (t, got, want, "OK" if got and got >= want else "확인 필요"))
     for t in ("MMM", "T"):
         print("검증 %-4s %s (배당 깎은 회사 — 10년 넘으면 안 됨)" % (t, (items.get(t) or {}).get("n")))
-    bad = [t for t, w in (("KO", 60), ("JNJ", 60), ("PG", 60), ("XOM", 40)) if not ((items.get(t) or {}).get("n", 0) >= w)] + [t for t in ("MMM", "T") if (items.get(t) or {}).get("n", 0) >= 10]
+    bad = [t for t, w in (("KO", 60), ("JNJ", 60), ("PG", 60), ("XOM", 40), ("MCD", 45), ("CVX", 35)) if not ((items.get(t) or {}).get("n", 0) >= w)] + [t for t in ("MMM", "T") if (items.get(t) or {}).get("n", 0) >= 10]
     if bad:
         print("검증 실패 — 저장 안 함:", bad)
         return 1
