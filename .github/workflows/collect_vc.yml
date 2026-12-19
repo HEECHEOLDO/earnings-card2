@@ -1,0 +1,30 @@
+name: VC 포트폴리오
+on:
+  schedule:
+    - cron: '29 23 9 * *'      # 매달 10일 08:29 KST
+  workflow_dispatch:
+concurrency:
+  group: vc
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pillow
+      - name: 투자사 공식 홈페이지 포트폴리오 읽기 (검증 실패면 저장 안 함)
+        run: python3 collect_vc.py
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/vc.json logo/vc
+          git diff --cached --quiet && exit 0
+          git commit -m "VC 포트폴리오 갱신"
+          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep 5; done

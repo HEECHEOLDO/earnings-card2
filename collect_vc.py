@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""VC 포트폴리오 → data/vc.json + logo/vc/<투자사>/<번호>.png   (인포그래픽 'VC가 먼저 알아본 회사들')
+
+자료는 투자사 공식 홈페이지 포트폴리오 화면만 쓴다 (로그인·유료 사이트는 안 씀).
+ - 매쉬업벤처스: 회사 카드마다 이름 + 로고 그림 (홈페이지에 올린 로고를 그대로 받는다)
+ - 프라이머: 포트폴리오 노트 제목 + 회사 홈페이지 주소 → 그 홈페이지의 아이콘(apple-touch-icon·큰 favicon)
+ - 알토스벤처스: 회사 이름(현재·회수) — 로고 그림이 없어서, 사이트에 이미 있는 같은 회사 로고만 붙인다(이름 대조표)
+로고를 못 받은 회사는 이름만 (틀린 그림을 붙이지 않는다).
+"""
+import io, json, os, re, sys, time, html, urllib.request, urllib.parse
+from datetime import datetime, timezone
+
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36"}
+OUT = "data/vc.json"
+
+
+def get(url, binary=False, timeout=30):
+    for i in range(2):
+        try:
+            r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+            return r if binary else r.decode("utf-8", "ignore")
+        except Exception:                          # noqa: BLE001
+            time.sleep(2)
+    return None
+
+
+def save_logo(raw, path, min_px=48):
+    """그림을 PNG 로 (투명 배경 유지) — 너무 작으면 버린다"""
+    try:
+        from PIL import Image
+        im = Image.open(io.BytesIO(raw))
+        im.load()
+        if getattr(im, "n_frames", 1) > 1:
+            im.seek(0)
+        im = im.convert("RGBA")
+        if max(im.size) < min_px:
+            return False
+        if max(im.size) > 600:
+            k = 600 / max(im.size)
+            im = im.resize((max(1, int(im.width * k)), max(1, int(im.height * k))))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        im.save(path, "PNG", optimize=True)
+        return True
+    except Exception:                              # noqa: BLE001
+        return False
+
+
+def mashup():
+    base = "https://www.mashupventures.co/portfolio"
+    t = get(base)
+    out = []
+    if not t:
+        return None
+    for m in re.finditer(r'<a class="catalog-card company-card"[^>]*>(.*?)</a>', t, re.S):
+        b = m.group(1)
+        nm = re.search(r"<h3>(.*?)</h3>", b, re.S)
+        src = re.search(r'<img[^>]+src="([^"]+)"', b)
+        if not nm:
+            continue
+        name = html.unescape(re.sub(r"<[^>]+>", "", nm.group(1))).strip()
+        out.append({"n": name, "img": urllib.parse.urljoin(base + "/", src.group(1)) if src else None})
+    return out
+
+
+def primer():
+    t = get("https://www.primer.kr")
+    if not t:
+        return None
+    t = t.replace('\\"', '"')
+    out, seen = [], set()
+    for m in re.finditer(r'"type":"note","channel":null,"post":null,"note":\{"id":"[^"]+".{0,200}?"title":"(.*?)","visibility".{0,1500}?"customField":(\{[^{}]*\})', t, re.S):
+        title = html.unescape(m.group(1)).strip()
+        site = re.findall(r'"(https?://[^"]+)"', m.group(2))
+        nm = re.sub(r"\s*\(.*?\)\s*$", "", title).strip()
+        if not nm or nm in seen:
+            continue
+        seen.add(nm)
+        out.append({"n": nm, "exit": bool(re.search(r"매각|상장|인수|IPO|exit", title, re.I)), "site": site[0] if site else None})
+    return out
+
+
+def site_icon(site):
+    """회사 홈페이지가 직접 내건 아이콘 — 가장 큰 것"""
+    t = get(site, timeout=20)
+    if not t:
+        return None
+    best, bs = None, 0
+    for m in re.finditer(r"<link[^>]+>", t, re.I):
+        tag = m.group(0)
+        if not re.search(r'rel="[^"]*(icon|apple-touch-icon)[^"]*"', tag, re.I):
+            continue
+        h = re.search(r'href="([^"]+)"', tag)
+        if not h:
+            continue
+        sz = re.search(r'sizes="(\d+)x\d+"', tag)
+        s = int(sz.group(1)) if sz else (180 if "apple-touch" in tag.lower() else 32)
+        if s > bs:
+            best, bs = urllib.parse.urljoin(site, html.unescape(h.group(1))), s
+    if not best:
+        best = urllib.parse.urljoin(site, "/apple-touch-icon.png")
+    return best
+
+
+# 알토스 회사 이름 → 사이트에 이미 있는 로고 (data/unlisted 의 공식 로고, 국내 상장사 로고)
+ALTOS_KO = {
+    "Viva Republica": ("토스", "unlisted/01212921"), "Danggeun Market": ("당근", "unlisted/01547845"), "Dunamu": ("두나무", "unlisted/01310241"),
+    "Zigbang": ("직방", "unlisted/01134766"), "Wad (dba Catch Table)": ("캐치테이블", "unlisted/01629936"), "KREAM": ("KREAM", "unlisted/01529876"),
+    "ZIGZAG": ("지그재그", "unlisted/01372117"), "Channel Corporation": ("채널톡", "unlisted/01648560"), "Backpackr": ("아이디어스", "unlisted/01377158"),
+    "Kmong": ("크몽", "unlisted/01369548"), "Laundrygo": ("런드리고", "unlisted/01552476"), "SpoonLabs": ("스푼", "unlisted/01375804"),
+    "MyRealTrip": ("마이리얼트립", "unlisted/01451043"), "Coupang": ("쿠팡", "unlisted/01019166"), "Woowa Brothers": ("배달의민족", "unlisted/01063273"),
+    "Krafton": ("크래프톤", "kr/259960"), "Green Car": ("그린카", "unlisted/00992242"), "Socar": ("쏘카", "kr/403550"), "Hyperconnect": ("하이퍼커넥트", None),
+    "Toss Bank": ("토스뱅크", None), "Roblox": ("로블록스", "us/RBLX"), "29cm": ("29CM", None), "Syntekabio": ("신테카바이오", "kr/226330"),
+}
+
+
+def altos():
+    t = get("https://altos.vc")
+    if not t:
+        return None
+    names = [html.unescape(x).strip() for x in re.findall(r'data-framer-name="Company"[^>]*><p[^>]*>(.*?)</p>', t)]
+    # 같은 목록이 화면 크기별로 여러 번 들어 있다 → 처음 나온 순서대로 한 번씩, '회수(Exited)' 묶음 표시
+    ex_at = t.find("Exited Companies")
+    pos = {}
+    for m in re.finditer(r'data-framer-name="Company"[^>]*><p[^>]*>(.*?)</p>', t):
+        pos.setdefault(html.unescape(m.group(1)).strip(), m.start())
+    out = []
+    for n in dict.fromkeys(names):
+        k = ALTOS_KO.get(n)
+        out.append({"n": k[0] if k else n, "en": n, "logo": k[1] if k and k[1] else None, "exit": ex_at > 0 and pos[n] > ex_at and pos[n] < ex_at + 200000})
+    return out
+
+
+def main():
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    old = json.load(open(OUT)) if os.path.exists(OUT) else {"vcs": []}
+    oldv = {v["id"]: v for v in old.get("vcs", [])}
+    vcs = []
+    m = mashup()
+    if m:
+        cos = []
+        for i, c in enumerate(m):
+            p = "logo/vc/mashup/%03d.png" % i
+            ok = bool(c["img"]) and save_logo(get(c["img"], binary=True) or b"", p)
+            cos.append({"n": c["n"], "logo": p[5:-4] if ok else None, "wide": True})
+        vcs.append({"id": "mashup", "n": "매쉬업벤처스", "src": "mashupventures.co", "cos": cos})
+        print("매쉬업 %d곳 · 로고 %d" % (len(cos), sum(1 for c in cos if c["logo"])))
+    elif "mashup" in oldv:
+        vcs.append(oldv["mashup"])
+    p = primer()
+    if p:
+        cos = []
+        for i, c in enumerate(p):
+            path = "logo/vc/primer/%03d.png" % i
+            ok = False
+            if c["site"]:
+                ic = site_icon(c["site"])
+                ok = bool(ic) and save_logo(get(ic, binary=True) or b"", path, min_px=96)
+            cos.append({"n": c["n"], "logo": path[5:-4] if ok else None, "exit": c["exit"]})
+            time.sleep(0.2)
+        vcs.append({"id": "primer", "n": "프라이머", "src": "primer.kr", "cos": cos})
+        print("프라이머 %d곳 · 로고 %d" % (len(cos), sum(1 for c in cos if c["logo"])))
+    elif "primer" in oldv:
+        vcs.append(oldv["primer"])
+    a = altos()
+    if a:
+        vcs.append({"id": "altos", "n": "알토스벤처스", "src": "altos.vc", "cos": a})
+        print("알토스 %d곳 · 로고 %d · 회수 %d" % (len(a), sum(1 for c in a if c["logo"]), sum(1 for c in a if c["exit"])))
+    elif "altos" in oldv:
+        vcs.append(oldv["altos"])
+    bad = [v["id"] for v in vcs if len(v["cos"]) < 5]
+    if bad or len(vcs) < 3:
+        print("검증 실패 — 저장 안 함:", bad, len(vcs))
+        return 1
+    order = {"altos": 0, "primer": 1, "mashup": 2}
+    vcs.sort(key=lambda v: order.get(v["id"], 9))
+    json.dump({"v": 2, "asof": now, "vcs": vcs}, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
