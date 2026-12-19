@@ -1187,7 +1187,10 @@ def collect_one(ticker, info):
         A["rev"].setdefault(fy, v)
     dbg("사용 태그:", _used_tag)
     if not A["rev"]:
-        return None, "매출 태그를 못 찾음"
+        # 막 상장해 아직 10-K 가 없는 회사(스페이스X 2026 등)는 분기 자료만이라도 싣는다 — 첫 10-K 가 나오면 연간도 자동으로
+        if not quarter_series(facts, "rev", fiscal_end_month(facts)):
+            return None, "매출 태그를 못 찾음"
+        log("  연간 자료 없음 — 상장 첫해라 분기 자료만")
 
     fys = sorted(A["rev"].keys())[-(YEARS + 1):]
     annual = []
