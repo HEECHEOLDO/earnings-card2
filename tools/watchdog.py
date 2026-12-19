@@ -100,6 +100,9 @@ def main():
         done = [r for r in rs if r["status"] == "completed"]
         if not why and done and done[0]["conclusion"] in ("failure", "timed_out", "startup_failure"):
             why = "마지막 실행 실패 (%s)" % done[0]["createdAt"]
+        # 2-1) 두 번 연달아 취소 — 대개 시간 제한에 걸린 것 (2026-12-16~19 미국 주가: 나스닥 무응답으로 매번 1시간 넘김)
+        if not why and len(done) >= 2 and all(r["conclusion"] == "cancelled" for r in done[:2]):
+            why = "연달아 취소됨 — 시간 제한에 걸리는지 확인 필요 (%s)" % done[0]["createdAt"]
         # 3) 돌았는데 자료가 안 바뀌었다
         if not why and wf in stale:
             why = stale[wf]

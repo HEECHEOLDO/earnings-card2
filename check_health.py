@@ -46,6 +46,10 @@ SOURCES = [
     ("rank",     "시총 순위", "rank.html", ["data/rank.json"], 4, 7),
     ("fx",       "환율",       "buy.html",      ["data/fx_usdkrw.json"], 3, 6),
     ("guru",     "포트폴리오 (13F)", "guru.html", ["data/13f.json"], 7, 14),
+    # 주가 탭 차트 — 마지막 거래일 기준 (주말·휴일이 끼면 3~4일은 정상)
+    ("chart_kr", "국내 주가 (주가 탭)", "price.html", ["data/chart/kr/005930.json"], 4, 6),
+    ("chart_us", "미국 주가 (주가 탭)", "price.html", ["data/chart/us/AAPL.json"], 4, 6),
+    ("idx_us",   "미국 지수", "price.html", ["data/chart/idx/SPX.json"], 4, 6),
 ]
 
 
@@ -77,6 +81,10 @@ def last_date(paths):
                 return max(ds), p
         elif day(j.get("updated")):
             return day(j.get("updated")), p
+        elif isinstance(j.get("d"), list) and j["d"]:          # 주가 파일: 마지막 거래일 (YYYYMMDD)
+            v = str(j["d"][-1][0])
+            if day(v[:4] + "-" + v[4:6] + "-" + v[6:8]):
+                return day(v[:4] + "-" + v[4:6] + "-" + v[6:8]), p
     return None, None
 
 
