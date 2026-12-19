@@ -62,5 +62,6 @@ window.US_KO = {
   NRG:'NRG에너지', CSX:'CSX', HWM:'하우멧', CNP:'센터포인트에너지', TER:'테라다인', A:'애질런트', VLO:'발레로', CBRE:'CBRE', CMI:'커민스', EME:'엠코',
   GPN:'글로벌페이먼츠', INCY:'인사이트', WEC:'WEC에너지', SOLV:'솔벤텀', IVZ:'인베스코', CNC:'센틴', HAS:'해즈브로', NDAQ:'나스닥', WDAY:'워크데이', KR:'크로거',
   MSI:'모토로라솔루션', HST:'호스트호텔', CF:'CF인더스트리', PCG:'PG&E', TYL:'타일러테크', CPRT:'코파트', JKHY:'잭헨리',
-  SPCX:'스페이스X', 'BRK-B':'버크셔해서웨이', SKHY:'SK하이닉스 ADR', RY:'캐나다왕립은행', CCZ:'컴캐스트 ZONES', MUFG:'미쓰비시UFJ', BHP:'BHP', WELL:'웰타워', TD:'TD은행', SAN:'산탄데르', BUD:'AB인베브', TJX:'TJX', SMFG:'미쓰이스미토모', HDB:'HDFC은행', BBVA:'BBVA', IBN:'ICICI은행', BTI:'BAT', SCCO:'서던코퍼', MFG:'미즈호', NEM:'뉴몬트', BMO:'몬트리올은행', ENB:'엔브리지'
+  SPCX:'스페이스X', 'BRK-B':'버크셔해서웨이', SKHY:'SK하이닉스 ADR', RY:'캐나다왕립은행', CCZ:'컴캐스트 ZONES', MUFG:'미쓰비시UFJ', BHP:'BHP', WELL:'웰타워', TD:'TD은행', SAN:'산탄데르', BUD:'AB인베브', TJX:'TJX', SMFG:'미쓰이스미토모', HDB:'HDFC은행', BBVA:'BBVA', IBN:'ICICI은행', BTI:'BAT', SCCO:'서던코퍼', MFG:'미즈호', NEM:'뉴몬트', BMO:'몬트리올은행', ENB:'엔브리지',
+  EMR:'에머슨', CLX:'클로락스', GPC:'제뉴인 파츠', AFL:'애플랙', 'BF-B':'브라운포맨', SHW:'셔윈윌리엄스', SWK:'스탠리 블랙앤데커', CINF:'신시내티 파이낸셜', BRO:'브라운앤브라운', CASY:'케이시스',
 };
