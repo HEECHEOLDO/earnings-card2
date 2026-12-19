@@ -1225,7 +1225,7 @@ def collect_one(ticker, info):
         log("  [분할] %s" % ", ".join("%s %g배" % (e[:10], v) for e, v in events))
         split = adjust_splits_by_filing(annual, events, FILED.get("dps", {}))
     else:
-        split = adjust_splits(annual, A["shares"])
+        split = adjust_splits(annual, A["shares"]) if annual else False   # 연간 자료가 없으면(상장 첫해) 분할 보정 없음
 
     if split:
         log("  [분할] 액면분할 감지 — 과거 주당배당금을 현재 주식 수 기준으로 환산")
