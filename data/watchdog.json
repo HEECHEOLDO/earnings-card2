@@ -1,16 +1,41 @@
 {
- "checked": "2026-12-20 02:03",
+ "checked": "2026-12-20 04:52",
  "rerun": [
   {
-   "workflow": "collect_kr5.yml",
+   "workflow": "collect.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-19 15:05 UTC 예정)",
+   "why": "예약 실행 빠짐 (12-19 17:00 UTC 예정)",
    "reruns_today": 0,
-   "last": "2026-12-18T19:30:53Z",
-   "last_ok": "2026-12-18T19:30:53Z"
+   "last": "2026-12-18T20:55:25Z",
+   "last_ok": "2026-12-18T20:55:25Z"
+  },
+  {
+   "workflow": "collect_prices.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-19 18:00 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-19T08:07:57Z",
+   "last_ok": "2026-12-19T08:07:57Z"
+  },
+  {
+   "workflow": "collect_unlisted.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-19 16:30 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-18T20:43:51Z",
+   "last_ok": "2026-12-18T20:43:51Z"
   }
  ],
  "gave_up": [],
- "running": [],
- "total": 31
+ "running": [
+  {
+   "workflow": "collect_chart_us.yml",
+   "status": "running",
+   "why": "연달아 취소됨 — 시간 제한에 걸리는지 확인 필요 (2026-12-19T09:58:25Z)",
+   "reruns_today": 1,
+   "last": "2026-12-19T09:58:25Z",
+   "last_ok": null
+  }
+ ],
+ "total": 32
 }
