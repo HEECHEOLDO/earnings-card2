@@ -5,7 +5,7 @@
  "code": "002900",
  "market": "코스피",
  "sector": "",
- "updated": "2026-12-01",
+ "updated": "2026-12-20",
  "annual": [
   {
    "p": 2016,
@@ -28,10 +28,10 @@
    "assets": 5366.2,
    "liab": 4278.5,
    "equity": 1087.6,
-   "dps": null,
+   "dps": 15.0,
    "payout": -4.3,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.9,
+   "dps_adj": 15.0
   },
   {
    "p": 2018,
@@ -41,10 +41,10 @@
    "assets": 5815.5,
    "liab": 4772.9,
    "equity": 1042.6,
-   "dps": null,
+   "dps": 10.0,
    "payout": -2.2,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.5,
+   "dps_adj": 10.0
   },
   {
    "p": 2019,

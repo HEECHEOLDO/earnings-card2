@@ -5,7 +5,7 @@
  "code": "006280",
  "market": "코스피",
  "sector": "",
- "updated": "2026-12-01",
+ "updated": "2026-12-20",
  "annual": [
   {
    "p": 2016,
@@ -119,10 +119,10 @@
    "assets": 27438.8,
    "liab": 12628.6,
    "equity": 14810.2,
-   "dps": null,
+   "dps": 1500.0,
    "payout": -65.14,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.9,
+   "dps_adj": 1500.0
   },
   {
    "p": 2025,
@@ -132,10 +132,10 @@
    "assets": 29711.0,
    "liab": 15768.2,
    "equity": 13942.7,
-   "dps": null,
+   "dps": 1500.0,
    "payout": null,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.9,
+   "dps_adj": 1500.0
   }
  ],
  "quarterly": [

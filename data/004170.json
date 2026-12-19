@@ -5,7 +5,7 @@
  "code": "004170",
  "market": "코스피",
  "sector": "",
- "updated": "2026-12-01",
+ "updated": "2026-12-20",
  "annual": [
   {
    "p": 2016,
@@ -67,10 +67,10 @@
    "assets": 127691.1,
    "liab": 77118.6,
    "equity": 50572.5,
-   "dps": null,
+   "dps": 1500.0,
    "payout": -14.26,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.64,
+   "dps_adj": 1500.0
   },
   {
    "p": 2021,

@@ -5,7 +5,7 @@
  "code": "002600",
  "market": "코스피",
  "sector": "",
- "updated": "2026-12-01",
+ "updated": "2026-12-20",
  "annual": [
   {
    "p": 2016,
@@ -106,10 +106,10 @@
    "assets": 3940.0,
    "liab": 2443.6,
    "equity": 1496.4,
-   "dps": null,
+   "dps": 6000.0,
    "payout": null,
-   "yield": null,
-   "dps_adj": null
+   "yield": 3.5,
+   "dps_adj": 6000.0
   },
   {
    "p": 2024,

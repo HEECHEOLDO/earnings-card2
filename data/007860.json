@@ -5,7 +5,7 @@
  "code": "007860",
  "market": "코스피",
  "sector": "",
- "updated": "2026-12-01",
+ "updated": "2026-12-20",
  "annual": [
   {
    "p": 2016,
@@ -28,10 +28,10 @@
    "assets": 27676.6,
    "liab": 17676.6,
    "equity": 10000.0,
-   "dps": null,
+   "dps": 100.0,
    "payout": -14.8,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.4,
+   "dps_adj": 100.0
   },
   {
    "p": 2018,
@@ -41,10 +41,10 @@
    "assets": 26963.1,
    "liab": 17460.4,
    "equity": 9502.7,
-   "dps": null,
+   "dps": 50.0,
    "payout": -6.1,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.4,
+   "dps_adj": 50.0
   },
   {
    "p": 2019,
@@ -54,10 +54,10 @@
    "assets": 22153.6,
    "liab": 14103.6,
    "equity": 8050.1,
-   "dps": null,
+   "dps": 50.0,
    "payout": -1.8,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.7,
+   "dps_adj": 50.0
   },
   {
    "p": 2020,
@@ -67,10 +67,10 @@
    "assets": 21510.1,
    "liab": 13244.2,
    "equity": 8265.9,
-   "dps": null,
+   "dps": 50.0,
    "payout": -20.2,
-   "yield": null,
-   "dps_adj": null
+   "yield": 0.5,
+   "dps_adj": 50.0
   },
   {
    "p": 2021,
