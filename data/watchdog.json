@@ -1,15 +1,6 @@
 {
- "checked": "2026-12-20 06:17",
- "rerun": [
-  {
-   "workflow": "collect_coins.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-19 18:17 UTC 예정)",
-   "reruns_today": 1,
-   "last": "2026-12-19T17:09:36Z",
-   "last_ok": "2026-12-19T17:09:36Z"
-  }
- ],
+ "checked": "2026-12-20 06:45",
+ "rerun": [],
  "gave_up": [],
  "running": [],
  "total": 32
