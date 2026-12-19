@@ -1,16 +1,16 @@
 {
- "checked": "2026-12-19 21:04",
- "rerun": [
+ "checked": "2026-12-19 23:15",
+ "rerun": [],
+ "gave_up": [
   {
-   "workflow": "collect_cash.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-19 09:13 UTC 예정)",
-   "reruns_today": 2,
-   "last": "2026-12-19T02:37:57Z",
-   "last_ok": "2026-12-19T02:37:57Z"
+   "workflow": "collect_coins.yml",
+   "status": "gave_up",
+   "why": "예약 실행 빠짐 (12-19 12:17 UTC 예정)",
+   "reruns_today": 3,
+   "last": "2026-12-19T09:19:45Z",
+   "last_ok": "2026-12-19T09:19:45Z"
   }
  ],
- "gave_up": [],
  "running": [],
  "total": 31
 }
