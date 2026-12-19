@@ -34,8 +34,8 @@
    "unit": "달러",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261217,
-   "n": 916
+   "last": 20261218,
+   "n": 917
   },
   "brent": {
    "ok": true,
@@ -43,8 +43,8 @@
    "unit": "달러",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261217,
-   "n": 932
+   "last": 20261218,
+   "n": 933
   },
   "natgas": {
    "ok": true,
@@ -116,7 +116,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261218,
-   "n": 949
+   "n": 951
   },
   "kr3y": {
    "ok": false,
@@ -129,8 +129,8 @@
    "unit": "%",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261218,
-   "n": 948
+   "last": 20261217,
+   "n": 946
   },
   "usdkrw": {
    "ok": true,
@@ -148,7 +148,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261218,
-   "n": 1002
+   "n": 1021
   },
   "eurkrw": {
    "ok": true,
