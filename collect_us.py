@@ -301,7 +301,9 @@ def pick_units(facts, kind):
     groups = gather(TAGS[kind])
     if not any(n >= 1 for n, _, _ in groups):
         # 연간 값이 있는 주 태그가 없으면 대체 태그를 앞에, 분기만 있는 새 태그는 뒤에
-        groups = gather(FALLBACK.get(kind, [])) + groups
+        fb = gather(FALLBACK.get(kind, []))
+        # 대체 태그에도 연간 값이 없으면(상장 첫해라 분기만 있는 회사: 스페이스X) 주 태그(영업이익)를 앞에 — 세전이익이 영업이익 자리에 들어가지 않게
+        groups = (fb + groups) if any(n >= 1 for n, _, _ in fb) else (groups + fb)
     elif FALLBACK.get(kind):
         # 주 태그를 예전에만 쓰고 그만둔 회사: 대체 태그가 1년 넘게 더 최근까지 있으면 대체 태그를 앞에
         # (버크셔: 영업이익 태그는 2013년이 마지막, 세전이익은 지금까지 — 영업이익이 전부 비어 있었다)
