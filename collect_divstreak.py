@@ -83,17 +83,30 @@ def main():
     old = json.load(open(OUT)) if os.path.exists(OUT) else {"items": {}}
     items, miss = {}, []
     only = [x for x in (os.environ.get("ONLY") or "").split(",") if x]
-    for t in (only or tickers()):
-        xs = divs(t)
+    todo = list(only or tickers())
+    for rnd in range(3):                       # 야후가 잠깐 막는 종목이 있어 못 받은 것만 쉬었다가 두 번 더
+        miss2 = []
+        for t in todo:
+            xs = divs(t)
+            if not xs:
+                miss2.append(t)
+                continue
+            s = streak(xs, this_year)
+            if s and (s["n"] >= 10 or only):
+                items[t] = s
+            time.sleep(0.3 + rnd)
+        print("받기 %d회차: 못 받음 %d" % (rnd + 1, len(miss2)))
+        todo = miss2
+        if not todo:
+            break
+        time.sleep(60)
+    for t in todo:
+        xs = None
         if not xs:
             if t in old.get("items", {}):
                 items[t] = old["items"][t]
             miss.append(t)
             continue
-        s = streak(xs, this_year)
-        if s and (s["n"] >= 10 or only):
-            items[t] = s
-        time.sleep(0.3)
     if only:
         for t in only:
             print("시험", t, items.get(t))
