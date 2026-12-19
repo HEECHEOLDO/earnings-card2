@@ -1,0 +1,31 @@
+{
+ "name": "APA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "APA CORPORATION",
+ "code": "APA",
+ "cik": "0001841666",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2021,
+   "q": 1,
+   "rev": 0.0,
+   "op": 592.0,
+   "ni": 450.0
+  },
+  {
+   "y": 2021,
+   "q": 2,
+   "rev": 0.0,
+   "op": 666.0,
+   "ni": 408.0
+  }
+ ]
+}

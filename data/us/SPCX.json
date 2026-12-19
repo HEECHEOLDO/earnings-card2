@@ -4,7 +4,9 @@
  "restated_from": null,
  "legal_name": "Space Exploration Technologies Corp.",
  "code": "SPCX",
- "cik": "0001181412",
+ "cik": [
+  "0001181412"
+ ],
  "market": "미국",
  "currency": "USD",
  "unit": "백만달러",
