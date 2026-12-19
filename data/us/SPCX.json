@@ -1,0 +1,45 @@
+{
+ "name": "SPCX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Space Exploration Technologies Corp.",
+ "code": "SPCX",
+ "cik": "0001181412",
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 4071.0,
+   "op": -870.0,
+   "ni": -1008.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 5576.0,
+   "op": -492.0,
+   "ni": -1054.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 7814.0,
+   "op": -518.0,
+   "ni": -541.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 14575.0,
+   "op": 4014.0,
+   "ni": 4404.0
+  }
+ ]
+}
