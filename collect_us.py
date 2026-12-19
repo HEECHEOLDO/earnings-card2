@@ -1589,6 +1589,8 @@ def main():
             data, reason = collect_one(t, info)
         except Exception as e:            # noqa: BLE001
             log("! 예외: %r" % e)
+            import traceback
+            log("  " + " | ".join(traceback.format_exc().strip().splitlines()[-6:]))
             report.append((t, "실패", 0, 0, "예외 %s" % type(e).__name__))
             continue
         if not data:
