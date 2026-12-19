@@ -31,6 +31,7 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1200, height: 1500 } });
+  if (process.env.RATIO) await ctx.addInitScript('try{localStorage.setItem("cardRatio",' + JSON.stringify(process.env.RATIO) + ')}catch(e){}');   // RATIO=11·75·169 — 카드 비율별 점검
   await ctx.addInitScript(init);
   await ctx.route('http://site.local/**', r => {
     const u = new URL(r.request().url()); const f = path.join(ROOT, decodeURIComponent(u.pathname));
@@ -115,6 +116,7 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
     const ids = await page.evaluate(() => window.__ig.ids());
     for (const [k, opts] of ids) {
       if (what === 'infographic' && k === 'sankey') continue;
+      if (process.env.ONLYK && !process.env.ONLYK.split(',').includes(k)) continue;   // 고른 카드만
       if (what === 'flow' && k !== 'sankey') continue;
       let list = opts ? (opts.length > 60 ? sample(opts, +a1 || 40, 5) : opts) : [null];
       if (process.env.OPTS && what === 'flow') list = fs.readFileSync(process.env.OPTS, 'utf8').split(/\s+/).filter(Boolean);   // 고른 회사만 (예: 적자 카드)
@@ -124,7 +126,19 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
         await settle(page);
         const lift = await page.evaluate(() => { const l = window.__flowLift || []; window.__flowLift = []; return l; });
         if (lift.length) console.log('△ ' + what + '?k=' + k + '&o=' + o + '  막대에서 멀리 올라간 이름표: ' + [...new Set(lift)].join(', '));
-        report(what + '?k=' + k + (o != null ? '&o=' + encodeURIComponent(o) : ''), await page.evaluate(analyze));
+        if (process.env.RATIO && process.env.RATIO !== '45') {   // 비율별 점검: 저장 단추가 그리는 큰 캔버스를 화면에 붙여서 그것을 본다 (미리보기는 늘 4:5)
+          await page.evaluate(() => {
+            (window.__texts || []).length = 0; (window.__segs || []).length = 0; (window.__fills || []).length = 0;
+            document.querySelectorAll('canvas.__ratio').forEach(x => x.remove());
+            const ce = document.createElement.bind(document);
+            document.createElement = function (t) { const e = ce(t); if (String(t).toLowerCase() === 'canvas') { e.className = '__ratio'; e.style.cssText = 'position:absolute;left:0;top:0;width:200px'; document.body.appendChild(e); } return e; };
+            const AC = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () {};   // 실제로 받지는 않는다
+            try { document.getElementById('c-dl').click(); } finally { document.createElement = ce; setTimeout(() => { HTMLAnchorElement.prototype.click = AC; }, 3000); }
+          });
+          await page.waitForTimeout(700);
+          await page.evaluate(() => { const L = [...document.querySelectorAll('canvas.__ratio')]; L.slice(0, -1).forEach(x => x.remove()); });   // 다시 그린 경우 마지막 것만 본다
+        }
+        report(what + '?k=' + k + (o != null ? '&o=' + encodeURIComponent(o) : '') + (process.env.RATIO ? ' [' + process.env.RATIO + ']' : ''), await page.evaluate(analyze));
       }
     }
   }

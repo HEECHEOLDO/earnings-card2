@@ -191,7 +191,7 @@
     if (/(ng|[lmnkp]|[^e]c)$/i.test(wd)) return w + '은';                            // ELECTRIC(일렉트릭), Amazon
     return w + '는';
   }
-  var EMOJI = {scai: '🤖', scsearch: '🔎', scplatform: '📱', scvendor: '📲', scmobileos: '🤖', scbrowser: '🌐', scsocial: '💬', appusers: '📱', apptime: '⏱️', apppercap: '🙋', cloud3: '☁️', scsearch3: '🔎', scai3: '🤖', scyoy: '🔀', abroad: '🌏', heatq: '🌡️', ipoline: '🎟️', cashmap: '💰', treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💵', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔', intra: '📉', holdloss: '⏳', dca: '💸', pxearn: '🧭', per100: '🪙', debt: '🏦', divhist: '💵', missed: '🎯', totret: '🎁', corr: '🔗', movers: '🌏', idxyear: '📈', owners: '🍩', cashtop: '💰', salary: '💼', ulop: '🔒', club: '🏛️', turn: '🔄', netcash: '🏧', cashco: '🏦'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
+  var EMOJI = {divking: '👑', divaris: '🎩', vcwall: '🚀', scai: '🤖', scsearch: '🔎', scplatform: '📱', scvendor: '📲', scmobileos: '🤖', scbrowser: '🌐', scsocial: '💬', appusers: '📱', apptime: '⏱️', apppercap: '🙋', cloud3: '☁️', scsearch3: '🔎', scai3: '🤖', scyoy: '🔀', abroad: '🌏', heatq: '🌡️', ipoline: '🎟️', cashmap: '💰', treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💵', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔', intra: '📉', holdloss: '⏳', dca: '💸', pxearn: '🧭', per100: '🪙', debt: '🏦', divhist: '💵', missed: '🎯', totret: '🎁', corr: '🔗', movers: '🌏', idxyear: '📈', owners: '🍩', cashtop: '💰', salary: '💼', ulop: '🔒', club: '🏛️', turn: '🔄', netcash: '🏧', cashco: '🏦'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
   // 카드별 세부 설정 (인포그래픽 탭 '세부 설정') — 항목 수 · 순서. 기본값은 예전 그대로
   var CFG = {};
   function K(id, k, def) { var v = CFG[id] && CFG[id][k]; return v == null ? def : v; }
@@ -304,6 +304,9 @@
     heatq: function (o) { return (MK(o) || '코스피') + ' TOP 15 영업이익 / 1년 전보다 늘었나 줄었나'; },
     ipoline: function () { return '최근 1년 새로 상장한 종목 / 공모가보다 올랐나'; },
     cashmap: function () { return '현금도 많고 / 장사도 잘하는 기업'; },
+    divking: function (o, r) { return '미국 배당왕 ' + ((r && r.o.cnt) || '') + '곳 / 50년 넘게 배당을 올렸다'; },
+    divaris: function (o, r) { return '미국 배당귀족 ' + ((r && r.o.cnt) || '') + '곳 / 25년 넘게 배당을 올렸다'; },
+    vcwall: function (o, r) { return ((r && r.o.vc) || 'VC') + '가 / 먼저 알아본 회사들'; },
     scai: function (o) { return 'AI 챗봇 점유율 / ' + ({ ww: '세계', KR: '한국', US: '미국' }[o] || '세계') + '에서 가장 많이 쓰는 챗봇'; },
     scsearch: function (o) { o = o || 'KR'; return ({ ww: '세계', KR: '한국', US: '미국' }[o]) + ' 검색 점유율 / ' + (o === 'KR' ? '구글 vs 네이버' : '구글은 얼마나 쓸까'); },
     scplatform: function (o) { return '인터넷 접속 모바일 vs PC / ' + ({ ww: '세계', KR: '한국', US: '미국' }[o] || '세계') + ', 언제 모바일이 앞섰나'; },
@@ -557,6 +560,22 @@
     n = w.join(' ');
     if (n.length > 18) n = n.split(/\s+/).slice(0, 2).join(' ');
     return n;
+  }
+  // 배당왕·배당귀족 — 연속 배당 인상 연수 (collect_divstreak.py: 야후 배당 기록, 연간 배당 기준 · '+' 는 기록 첫해부터 이어져 실제로는 더 길 수 있음)
+  function divCard(lo, hi) {
+    return Promise.all([JJ('./data/us_divstreak.json'), JJ('./data/us/index.json')]).then(function (a) {
+      var j = a[0], ix = a[1]; if (!j || !j.items) throw new Error('배당 기록을 모으는 중이에요');
+      var nm = {}; ((ix && ix.companies) || []).forEach(function (c) { nm[c.code] = enShort(c.legal_name || c.name); });
+      var rows = Object.keys(j.items).map(function (t) { var v = j.items[t]; return { t: t, n: v.n, cap: v.capped }; })
+        .filter(function (r) { return r.n >= lo && r.n <= hi; }).sort(function (x, y) { return y.n - x.n || (x.t < y.t ? -1 : 1); });
+      if (!rows.length) throw new Error('해당하는 회사가 없어요');
+      var items = rows.slice(0, 30).map(function (r) { return { n: ko(r.t, nm[r.t] || r.t), sub: r.n + '년' + (r.cap ? '+' : ''), logoSrc: './logo/us/' + r.t + '.png', c: '#2E9E6B' }; });
+      return Promise.all(items.map(function (it) { return img(it.logoSrc).then(function (i) { it.logo = i; }).catch(function () {}); })).then(function () {
+        return { fn: 'logowall', o: { cnt: rows.length, more: rows.length - items.length, cols: items.length <= 9 ? 3 : items.length <= 16 ? 4 : items.length <= 25 ? 5 : 6, groups: [{ n: '', items: items }],
+            legend: (rows.length > items.length ? '연속 인상 연수 긴 순 ' + items.length + '곳 (전체 ' + rows.length + '곳) · ' : '') + "'+' = 배당 기록이 시작된 해부터 줄곧 올림" },
+          src: "'" + j.asof.slice(2, 4) + '.' + (+j.asof.slice(5, 7)) + '.' + (+j.asof.slice(8)) + ' 기준 · S&P 500·나스닥 100 · 연간 배당 기준 (야후 파이낸스 배당 기록)' };
+      });
+    });
   }
   function ko(code, n) { return (window.US_KO && window.US_KO[code]) || n; }
 
@@ -2121,6 +2140,19 @@
           src: nd ? "'" + nd.slice(2, 4) + '년 ' + (+nd.slice(4, 6)) + '월 ' + (+nd.slice(6, 8)) + '일 종가 · 공모가 대비' : '공모가 대비' };
       });
     } },
+    { id: 'divking', name: '미국 배당왕', icon: '👑', draft: true, build: function () { return divCard(50, 999); } },
+    { id: 'divaris', name: '미국 배당귀족', icon: '🎩', draft: true, build: function () { return divCard(25, 999); } },
+    { id: 'vcwall', name: 'VC가 찍은 스타트업', icon: '🚀', draft: true, opts: [['altos', '알토스벤처스'], ['primer', '프라이머'], ['mashup', '매쉬업벤처스']], build: function (vid) {
+      return JJ('./data/vc.json').then(function (j) {
+        var v = (j && j.vcs || []).filter(function (x) { return x.id === (vid || 'altos'); })[0];
+        if (!v || !v.cos.length) throw new Error('이 투자사 자료를 모으는 중이에요');
+        var items = v.cos.map(function (c) { return { n: c.n, exit: !!c.exit, logoSrc: './logo/' + c.logo + '.png' }; });
+        return Promise.all(items.map(function (it) { return img(it.logoSrc).then(function (i) { it.logo = i; }).catch(function () {}); })).then(function () {
+          return { fn: 'logowall', o: { vc: v.n, cols: items.length <= 4 ? 2 : items.length <= 9 ? 3 : items.length <= 16 ? 4 : 5, groups: [{ n: '', items: items }], legend: items.some(function (x) { return x.exit; }) ? '흐린 로고 = 상장·매각으로 투자금을 이미 회수한 회사' : null },
+            src: "'" + j.asof.slice(2, 4) + '.' + (+j.asof.slice(5, 7)) + '.' + (+j.asof.slice(8)) + ' ' + v.src + ' 포트폴리오 기준' };
+        });
+      });
+    } },
     { id: 'cashmap', name: '현금도 많고 장사도 잘하는 기업', icon: '💰', opts: [['3000', '시총 3천억 이상'], ['10000', '시총 1조 이상'], ['50000', '시총 5조 이상']], build: function (cap) {
       cap = +cap || 3000;
       return Promise.all([JJ('./data/cash.json'), JJ('./data/screen.json')]).then(function (r) {
@@ -2196,7 +2228,8 @@
     if (ONLY) bar.style.display = 'none';
     GRP.forEach(function (g) { var d = document.createElement('div'); d.className = 'kgrp'; d.innerHTML = '<span>' + g[0] + '</span>'; bar.appendChild(d); g[1].forEach(function (id) { gbox[id] = d; }); });
     CARDS.forEach(function (c) {
-      if (ONLY ? c.id !== ONLY : c.id === 'sankey' || c.id === 'owners') return;   // 돈의 흐름은 따로 탭 · '누가 주인인가'는 주주 탭과 같은 내용이라 뺀다
+      if (ONLY ? c.id !== ONLY : c.id === 'sankey' || c.id === 'owners') return;
+      if (c.draft && !/[?&]draft=1/.test(location.search)) return;   // 시안 카드 — 승인 전에는 목록에 안 보임 (주소 ?draft=1 로만)   // 돈의 흐름은 따로 탭 · '누가 주인인가'는 주주 탭과 같은 내용이라 뺀다
       var b = document.createElement('button'); b.className = 'preset'; b.dataset.k = c.id; b.setAttribute('aria-pressed', 'false');
       b.innerHTML = '<span aria-hidden="true">' + c.icon + '</span> ' + c.name; (gbox[c.id] || bar.lastChild).appendChild(b);
       b.addEventListener('click', function () { pick(c.id); });
@@ -2392,13 +2425,15 @@
       if (!last) return;
       if (last.skey) keep(last.skey, last.o.h1 !== last.auto.h ? { h: last.o.h1, base: last.auto.h } : null);   // 고친 제목으로 받았으면 기억 · 기본 제목이면 지운다
       window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi)$/.test(last.fn) ? 1 : 0;
-      window.CARD_RATIO_FLEX = /^(bars|waffle|radial|compare|calendar|growth|line|lines|columns|multiples|hist|butterfly|heatgrid|underwater|scatter|slope|range)$/.test(last.fn);   // 축이 있는 그림(막대·선·열지도 등): 넓은 비율에서 글자는 그대로, 그림만 오른쪽 끝까지 넓힌다 · 원·네모 칸 그림은 펼치지 않는다 (CAP)
-      var big = document.createElement('canvas'); big.width = 1080 * 3; big.height = 1350 * 3;
-      var g = big.getContext('2d'); g.scale(3, 3); window.__vc[last.fn](g, last.o); if (OV) OV.paintFront(g);
+      window.CARD_RATIO_FLEX = /^(bars|waffle|radial|compare|calendar|growth|line|lines|columns|multiples|hist|butterfly|heatgrid|underwater|scatter|slope|range|tiles|timedots|oneline|diag|swing|logowall)$/.test(last.fn);   // 축이 있는 그림(막대·선·열지도 등): 넓은 비율에서 글자는 그대로, 그림만 오른쪽 끝까지 넓힌다 · 원·네모 칸 그림은 펼치지 않는다 (CAP)
+      var mk = function () { var cv = document.createElement('canvas'); cv.width = 1080 * 3; cv.height = 1350 * 3; var gg = cv.getContext('2d'); gg.scale(3, 3); window.__vc[last.fn](gg, last.o); if (OV) OV.paintFront(gg); return [cv, gg]; };
+      var mm = mk();
+      if (window.CardRatio && window.CardRatio.overlap(mm[1])) { window.CARD_RATIO_NOBOOST = 1; try { mm = mk(); } finally { window.CARD_RATIO_NOBOOST = 0; } }   // 넓은 비율에서 키운 글자가 겹치면 키우지 않고 다시 그린다
+      var big = mm[0], fname = '돈굴돈굴_' + last.name + '_' + D.asof + '.png';   // 받는 사이 다른 카드로 바꿔도 이름이 남게
       big.toBlob(function (blob) {
         if (!blob) { alert('그림을 만들지 못했습니다. 새로고침 후 다시 눌러 주세요.'); return; }
         var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-        a.download = '돈굴돈굴_' + last.name + '_' + D.asof + '.png';
+        a.download = fname;
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
       }, 'image/png');
     });

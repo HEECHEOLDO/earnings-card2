@@ -220,13 +220,13 @@
   function scatter(X, o) {
     head(X, o);
     X.font = font(700, 19); var yw = Math.max.apply(null, o.yt.map(function (v) { return X.measureText(pct(v)).width; }));
-    var top = TOP + 10, bot = BOT - 70, x0 = L + 34 + yw + 10, x1 = R - 10, xr = o.xr, yr = o.yr;   // 세로 눈금 글자가 데드존 안에
+    var top = TOP + 10, bot = BOT - 70, x0 = L + 34 + yw + 10 + ((X.__cardAR || 0) > 1.2 ? 26 : 0), x1 = R - 10, xr = o.xr, yr = o.yr;   // 넓은 비율은 글자가 커지므로 세로 제목과 눈금 사이를 띄운다   // 세로 눈금 글자가 데드존 안에
     var xp = function (v) { return x0 + (x1 - x0) * (Math.max(xr[0], Math.min(xr[1], v)) - xr[0]) / (xr[1] - xr[0]); }, yp = function (v) { return bot - (bot - top) * (Math.max(yr[0], Math.min(yr[1], v)) - yr[0]) / (yr[1] - yr[0]); };
     // 사분면 바탕
     X.fillStyle = 'rgba(214,54,44,0.06)'; X.fillRect(xp(0), top, x1 - xp(0), yp(0) - top);
     X.fillStyle = 'rgba(43,108,217,0.06)'; X.fillRect(x0, yp(0), xp(0) - x0, bot - yp(0));
     o.xt.forEach(function (v) { X.strokeStyle = v === 0 ? T.ink : T.rule; X.lineWidth = v === 0 ? 2 : 1; X.beginPath(); X.moveTo(xp(v), top); X.lineTo(xp(v), bot); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 19); var tw0 = X.measureText(pct(v)).width / 2, tx = Math.max(L + tw0, Math.min(R - tw0, xp(v))); X.textAlign = 'center'; X.fillText(pct(v), tx, bot + 26); });
-    o.yt.forEach(function (v) { X.strokeStyle = v === 0 ? T.ink : T.rule; X.lineWidth = v === 0 ? 2 : 1; X.beginPath(); X.moveTo(x0, yp(v)); X.lineTo(x1, yp(v)); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 19); X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillText(pct(v), x0 - 8, yp(v)); X.textBaseline = 'alphabetic'; });
+    o.yt.forEach(function (v) { X.strokeStyle = v === 0 ? T.ink : T.rule; X.lineWidth = v === 0 ? 2 : 1; X.beginPath(); X.moveTo(x0, yp(v)); X.lineTo(x1, yp(v)); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 19); X.textAlign = 'right'; X.textBaseline = 'middle'; X.fillText(pct(v), x0 - 8, Math.min(yp(v), bot - 14)); X.textBaseline = 'alphabetic'; });
     X.fillStyle = T.soft; X.font = font(800, 20); X.textAlign = 'center'; X.fillText(o.xl, (x0 + x1) / 2, bot + 58);
     X.save(); X.translate(L + 14, (top + bot) / 2); X.rotate(-Math.PI / 2); X.fillText(o.yl, 0, 0); X.restore();
     // 사분면 이름
@@ -255,10 +255,11 @@
       if (p.__out) { var pv = function (v) { return (v > 0 ? '+' : '') + Math.round(v).toLocaleString() + '%'; }; nm = p.n + ' ' + (p.x > xr[1] || p.x < xr[0] ? pv(p.x) : pv(p.y)); }
       X.font = font(800, 18); var w = X.measureText(nm).width; if (p.__out && p.x > xr[1]) { x = xp(p.x) - r - 10 - w / 2; y = yp(p.y) + 6; }
       if (y - 18 < top) y = yp(p.y) + r + 24;                              // 맨 위 점 — 이름표를 아래로 (제목과 겹치지 않게)
-      var cx = xp(p.x), cy = yp(p.y), box, cand = o.logoDots ? [[cx, cy + r + 22], [cx, cy - r - 8], [cx + r + 8 + w / 2, cy + 6], [cx - r - 8 - w / 2, cy + 6]] : [[x, y]];   // 로고 지도: 자기 원 바로 아래 → 위 → 오른쪽 → 왼쪽
+      var cx = xp(p.x), cy = yp(p.y), box, cand = o.logoDots ? [[cx, cy + r + 22], [cx, cy - r - 8], [cx + r + 8 + w / 2, cy + 6], [cx - r - 8 - w / 2, cy + 6]] : [[x, y], [cx + r + 8 + w / 2, cy + 6], [cx - r - 8 - w / 2, cy + 6], [cx, cy + r + 22]];   // 로고 지도: 자기 원 바로 아래 → 위 → 오른쪽 → 왼쪽
       if (o.logoDots && r > 34) cand.unshift([cx, cy + r * 0.62]);                                 // 큰 원은 원 안 아래쪽에 — 다른 회사 이름처럼 보이지 않게
       var others = o.logoDots ? pts.filter(function (q) { return q !== p; }).map(function (q) { return [xp(q.x), yp(q.y), Math.max(13, 8 + 42 * Math.sqrt(q.v / mv))]; }) : [];
       var hit = function (bx) { return bx[0] < x0 || bx[2] > x1 || bx[1] < top || bx[3] > bot || placed.some(function (b) { return !(bx[2] < b[0] || bx[0] > b[2] || bx[3] < b[1] || bx[1] > b[3]); })
+        || ((o.xt.some(function (v) { var gx = xp(v); return gx > bx[0] - 3 && gx < bx[2] + 3; }) || o.yt.some(function (v) { var gy = yp(v); return gy > bx[1] - 3 && gy < bx[3] + 3; })))   // 눈금선 위에 이름이 얹히지 않게
         || others.some(function (q) { return q[0] > bx[0] - 4 && q[0] < bx[2] + 4 && q[1] > bx[1] - 4 && q[1] < bx[3] + 4 && q[2] < r; }); };   // 다른(더 작은) 회사 로고 한가운데에 이름이 얹히면 그 회사 이름으로 보인다
       for (var ci = 0; ci < cand.length; ci++) { box = [cand[ci][0] - w / 2, cand[ci][1] - 16, cand[ci][0] + w / 2, cand[ci][1] + 4]; if (!hit(box)) { x = cand[ci][0]; y = cand[ci][1]; break; } box = null; }
       if (!box) return;

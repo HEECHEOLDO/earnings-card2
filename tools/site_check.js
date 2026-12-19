@@ -163,6 +163,7 @@ if (require.main === module) (async () => {
   const tabs = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1200, height: 1500 } });
+  if (process.env.RATIO) await ctx.addInitScript('try{localStorage.setItem("cardRatio",' + JSON.stringify(process.env.RATIO) + ')}catch(e){}');   // RATIO=11·75·169 — 카드 비율별 점검
   await ctx.addInitScript(init);
   // 샌드박스에서 Chart.js 를 못 받으면 빈 껍데기로 대신한다 (카드 캔버스는 사이트가 직접 그려서 점검에 지장 없다)
   if (process.env.STUB_CHART !== '0') await ctx.route('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/**', r => r.fulfill({ contentType: 'application/javascript', body: 'window.Chart=function(){return{destroy:function(){},update:function(){},data:{datasets:[]},options:{}}};window.Chart.register=function(){};window.Chart.defaults={font:{},plugins:{legend:{},tooltip:{}},scale:{grid:{},ticks:{}}};' }));

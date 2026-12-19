@@ -87,7 +87,7 @@
     var sq = function (v) { return (v < 0 ? -1 : 1) * Math.sqrt(Math.abs(v)); };   // 제곱근 눈금 — 한 회사가 너무 커도 나머지 화살표가 보이게
     var mx = Math.max.apply(null, rows.map(function (r) { return Math.max(Math.abs(sq(r.was)), Math.abs(sq(r.now))); })) || 1;
     var x0 = L + 250, x1 = R - 20, z = x0 + (x1 - x0) * 0.42, k = Math.min(z - x0 - 70, x1 - z - 110) / mx;
-    X.strokeStyle = T.soft; X.lineWidth = 2; X.beginPath(); X.moveTo(z, top - 30); X.lineTo(z, top + n * rowH); X.stroke();
+    X.strokeStyle = T.soft; X.lineWidth = 2; X.beginPath(); X.moveTo(z, top - 12); X.lineTo(z, top + n * rowH); X.stroke();   // 0 글자 아래에서 시작 (선이 0 을 꿰뚫지 않게)
     X.fillStyle = T.soft; X.font = font(800, 21); X.textAlign = 'center'; X.textBaseline = 'alphabetic';
     X.fillText('적자', z - (z - x0) / 2, top - 22); X.fillText('흑자', z + (x1 - z) / 2, top - 22); X.fillText('0', z, top - 22);
     rows.forEach(function (r, i) {
@@ -193,7 +193,7 @@
   /* 대각선 산점도 — 가로 = 몸값 비중, 세로 = 이익 비중 (pts: {n, a, b}) · 대각선 위 = 몸값보다 더 번다 */
   function diag(X, o) {
     var R = X.__cardR || R0; head(X, o);
-    var top = TOP + 20, bot = BOT - 80, x0 = L + 60, x1 = R - 20, s = function (v) { return Math.sqrt(Math.max(0, v)); };
+    var top = TOP + 20, bot = BOT - 80, x0 = L + 60 + ((X.__cardAR || 0) > 1.2 ? 30 : 0), x1 = R - 20, s = function (v) { return Math.sqrt(Math.max(0, v)); };   // 넓은 비율: 글자가 커져서 세로 제목과 눈금 사이를 띄운다
     var mx = s(Math.max.apply(null, o.pts.map(function (p) { return Math.max(p.a, p.b); })) * 1.08), side = Math.min(x1 - x0, bot - top);
     x1 = x0 + side; var xp = function (v) { return x0 + side * s(v) / mx; }, yp = function (v) { return bot - side * s(v) / mx; }; top = bot - side;
     X.fillStyle = 'rgba(46,158,107,0.08)'; X.beginPath(); X.moveTo(x0, bot); X.lineTo(x0, top); X.lineTo(x1, top); X.closePath(); X.fill();
@@ -216,6 +216,34 @@
     foot(X, o.src);
   }
   base.diag = diag;
+
+  /* 로고 벽 — 묶음(VC 등)마다 이름 한 줄 + 로고 격자 (groups: [{n, sub, items:[{n, logo, exit}]}]) */
+  function logowall(X, o) {
+    var R = X.__cardR || R0; head(X, o);
+    var cols = o.cols || 7, cw = (R - L) / cols, rows = 0; o.groups.forEach(function (g) { rows += Math.ceil(g.items.length / cols); });
+    var heads = o.groups.filter(function (g) { return g.n; }).length, avail = BOT - TOP - 20 - heads * 46 - (o.legend ? 40 : 0), rh = Math.min(o.groups.length === 1 ? 230 : 118, avail / Math.max(1, rows)), lr = Math.min(o.groups.length === 1 ? 72 : 34, rh * 0.32, cw * 0.36), y = TOP + 10;
+    var sub = o.groups.some(function (g) { return g.items.some(function (it) { return it.sub; }); }), nf0 = o.groups.length === 1 ? 22 : 17;
+    lr = Math.max(16, Math.min(lr, (rh - (sub ? nf0 * 2 + 30 : nf0 + 18)) / 2));   // 이름·숫자 두 줄이 다음 줄 로고에 닿지 않게
+    if (o.groups.length === 1) { y = TOP + 10 + Math.max(0, (avail - rh * rows) / 2); }
+    o.groups.forEach(function (g) {
+      if (g.n) {   // 묶음 이름이 없으면(한 묶음 카드) 머리줄 없이 바로 격자
+        X.textAlign = 'left'; X.fillStyle = T.ink; X.font = font(900, 26); X.fillText(g.n, L, y + 26);
+        var w = X.measureText(g.n).width; X.fillStyle = T.soft; X.font = font(700, 19); X.fillText(g.sub || '', L + w + 12, y + 26);
+        X.strokeStyle = T.rule; X.lineWidth = 1; X.beginPath(); X.moveTo(L, y + 38); X.lineTo(R, y + 38); X.stroke();
+        y += 46;
+      }
+      g.items.forEach(function (it, i) {
+        var nl = g.items.length % cols, lastRow = Math.floor(i / cols) === Math.floor((g.items.length - 1) / cols) && nl, cx = L + cw * (i % cols) + cw / 2 + (lastRow ? (cols - nl) * cw / 2 : 0), cy = y + Math.floor(i / cols) * rh + lr + 6;   // 덜 찬 마지막 줄은 가운데로
+        X.globalAlpha = it.exit ? 0.55 : 1; logoAt(X, it.logo, cx, cy, lr); X.globalAlpha = 1;
+        var nf = o.groups.length === 1 ? 22 : 17; X.fillStyle = it.exit ? T.soft : T.ink; X.font = font(800, nf); X.textAlign = 'center'; X.fillText(fit(X, it.n, cw - 6), cx, cy + lr + nf + 6);
+        if (it.sub) { X.fillStyle = it.c || T.up; X.font = font(900, nf + 2); X.fillText(it.sub, cx, cy + lr + nf * 2 + 14); }   // 로고 · 이름 · 숫자(연속 배당 연수 등)
+      });
+      y += Math.ceil(g.items.length / cols) * rh;
+    });
+    if (o.legend) { X.fillStyle = T.soft; X.font = font(700, 18); X.textAlign = 'left'; X.fillText(o.legend, L, BOT - 4); }
+    foot(X, o.src);
+  }
+  base.logowall = logowall;
 
   /* 2) 돈의 흐름 (생키) — 매출 → 영업이익·영업비용 → 순이익·세금 등. o: {rev, op, ni, money(v), pct(v), period, logo} */
   function ribbon(X, xa, ya0, ya1, xb, yb0, yb1, col) {

@@ -35,7 +35,7 @@
       ctx.__cardR = (W - m - tx) / sx - (x1 - 980);
     } else ctx.__cardR = 0;
     ctx.__cardAR = W / H; ctx.__cardBoost = 0; ctx.__cardK = sy / sx;   // 가로 1 이 세로 1 의 몇 배로 그려지는지 (원·간격을 맞출 때)                           // 그리는 쪽이 넓은 비율인지 알 수 있게 (두 열로 나누기 등)
-    var c = { boost: W / H > 1.2 && !(+window.CARD_RATIO_CAP), edge: true, S: S, W: W, H: H, one: one, sx: sx, sy: sy, k: sy / sx, tx: tx, ty: m - y0 * sy, x0: x0, m: m, TB: TB, FB: FB, y1: y1 };
+    var c = { boxes: [], boost: W / H > 1.2 && !(+window.CARD_RATIO_CAP) && !window.CARD_RATIO_NOBOOST, edge: true, S: S, W: W, H: H, one: one, sx: sx, sy: sy, k: sy / sx, tx: tx, ty: m - y0 * sy, x0: x0, m: m, TB: TB, FB: FB, y1: y1 };
     var cv = ctx.canvas; cv.width = W * S; cv.height = H * S;         // 크기를 바꾸면 그리기 상태가 처음으로 돌아간다
     M.set(ctx, c); DONE.add(cv); base(ctx, c, 1, 0, 0, 1, 0, 0);
   }
@@ -143,11 +143,31 @@
         if (f0) this.font = f0; return r0;
       }
       var f1 = boosted(this, c);
+      if (c.boost && String(t).trim()) {   // 글자 자리를 적어 둔다 — 키운 글자끼리 겹치면 저장할 때 키우지 않고 다시 그린다 (CardRatio.overlap)
+        var tf = O.getTransform.call(this);
+        if (Math.abs(tf.b) < 1e-6 && Math.abs(tf.c) < 1e-6) {
+          var px = +((/(\d+(?:\.\d+)?)px/.exec(this.font) || [])[1] || 0), ww = O.measureText.call(this, String(t)).width * c.k, al = this.textAlign, bl = this.textBaseline;
+          var bx0 = al === 'center' ? x - ww / 2 : (al === 'right' || al === 'end') ? x - ww : x;
+          var by0 = bl === 'top' ? y : bl === 'middle' ? y - px / 2 : bl === 'bottom' ? y - px : y - px * 0.8;
+          var p0 = [tf.a * bx0 + tf.e, tf.d * by0 + tf.f], p1 = [tf.a * (bx0 + ww) + tf.e, tf.d * (by0 + px * 0.95) + tf.f];
+          c.boxes.push([Math.min(p0[0], p1[0]), Math.min(p0[1], p1[1]), Math.max(p0[0], p1[0]), Math.max(p0[1], p1[1]), String(t)]);
+        }
+      }
       this.save(); this.translate(x, y); O.scale.call(this, c.k, 1);
       fn.call(this, t, 0, 0, mw == null ? undefined : mw / c.k); this.restore();
       if (f1) this.font = f1;
     };
     return me;
+  }
+  // 넓은 비율 저장: 키운 글자끼리 겹쳤는지 (같은 글을 두 번 그린 그림자·테두리는 뺀다)
+  function overlapOf(ctx) {
+    var c = M.get(ctx); if (!c || !c.boost) return false; var B = c.boxes, seen = {};
+    B = B.filter(function (b) { var k = b[4] + '|' + Math.round(b[0]) + '|' + Math.round(b[1]); if (seen[k]) return false; seen[k] = 1; return true; });
+    for (var i = 0; i < B.length; i++) for (var j = i + 1; j < B.length; j++) {
+      var a = B[i], b = B[j], ix = Math.min(a[2], b[2]) - Math.max(a[0], b[0]), iy = Math.min(a[3], b[3]) - Math.max(a[1], b[1]);
+      if (ix > 2 && iy > 1 && ix * iy > 0.02 * Math.min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1]))) return true;
+    }
+    return false;
   }
   var FTME = null;
   P.fillText = FTME = txt(O.fillText); P.strokeText = txt(O.strokeText);
@@ -306,6 +326,6 @@
     } };
   }
   var choose = function (k) { if (R[k]) cur = k; };
-  window.CardRatio = { get: function () { return cur; }, set: function (k) { if (R[k]) cur = k; }, choose: function (k, q) { choose(k, q); }, sizes: R, frame: frame };
+  window.CardRatio = { overlap: overlapOf, get: function () { return cur; }, set: function (k) { if (R[k]) cur = k; }, choose: function (k, q) { choose(k, q); }, sizes: R, frame: frame };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();
