@@ -74,6 +74,12 @@
       ha.href = './status.html'; ha.title = '데이터 상태 자세히 보기';
       ha.innerHTML = '<span class="dot" style="background:' + color[st] + '"></span>' + text + (when ? ' · ' + when + ' 점검' : '');
       box.insertBefore(ha, rb);
+      // 카드 목록 (AI 에이전트용 catalog.txt) — 맨 왼쪽 작은 링크
+      var cat = document.createElement('a');
+      cat.href = './catalog.html'; cat.title = '이 사이트에서 만들 수 있는 카드 전체 목록 (AI 에이전트에게 주는 글 주소)';
+      cat.style.marginRight = '14px'; cat.style.color = 'var(--accent-text,#1E4E8C)'; cat.style.fontWeight = '600';
+      cat.textContent = '📋 카드 목록 (AI용)';
+      box.insertBefore(cat, box.firstChild);
       // 오늘의 업데이트 — 이 화면에 새로 들어온 것이 있으면 앞에 한 줄 (data/updates.json)
       var PAGE_OF = { kr:'index.html', us:'us.html', unlisted:'unlisted.html', mcap:'mcap.html', screen:'screen.html' };
       fetch('./data/updates.json', { cache: 'no-cache' })
@@ -92,7 +98,7 @@
           a.href = './status.html#updates'; a.title = '오늘 새로 들어온 데이터 보기';
           a.style.marginRight = '14px'; a.style.color = 'var(--accent-text,#1E4E8C)'; a.style.fontWeight = '600';
           a.textContent = '↻ ' + t;
-          box.insertBefore(a, box.firstChild);
+          box.insertBefore(a, cat.nextSibling);
         }).catch(function () {});
     })
     .catch(function () {});
