@@ -260,6 +260,8 @@ def main():
     if a:
         cms = altos_cms(get("https://altos.vc"))
         if len(cms) >= 100:                          # 회사 목록 자료가 온전하면 그것을 기준으로 (회수한 회사 포함 전체 포트폴리오)
+            shown = set(c["en"] for c in a)
+            cms = [c for c in cms if c["exit"] or c["en"] in shown]   # 홈페이지 목록에 보이는 회사 + 회수한 회사만 (자료 파일에만 남은 옛 항목은 뺀다)
             have = set(c["en"] for c in cms)
             a = [{"n": ALTOS_KO[c["en"]][0] if c["en"] in ALTOS_KO else c["en"], "en": c["en"], "logo": None, "exit": c["exit"], "src": c["logo"]} for c in cms] + \
                 [dict(c, src=None) for c in a if c["en"] not in have]
