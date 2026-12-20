@@ -5,7 +5,7 @@
  - 매쉬업벤처스: 회사 카드마다 이름 + 로고 그림 (홈페이지에 올린 로고를 그대로 받는다)
  - 프라이머: 포트폴리오 노트 제목 + 노트 대표 그림(프라이머가 올린 회사 로고). 없으면 회사 홈페이지 아이콘
  - 알토스벤처스: 회사 이름(현재·회수). 로고는 회사 줄을 눌러 펼치면 나오는 알토스가 올린 로고 그림
-   (화면을 실제로 열어야 보여서 브라우저(playwright)로 하나씩 펼쳐 읽는다). 못 받으면 사이트에 있는 같은 회사 로고(이름 대조표)
+   (페이지가 읽어 오는 회사 목록 자료 파일(Framer CMS)에 로고·'Exited' 표시가 함께 있다). 못 받으면 사이트에 있는 같은 회사 로고(이름 대조표)
 로고를 못 받은 회사는 이름만 (틀린 그림을 붙이지 않는다).
 """
 import io, json, os, re, sys, time, html, urllib.request, urllib.parse
@@ -132,46 +132,38 @@ def altos():
     return out
 
 
-def altos_logos(names):
-    """{영문 이름: 로고 그림 주소} — 알토스 홈페이지에서 회사 줄을 하나씩 펼쳐 'Logo' 칸의 그림을 읽는다"""
-    try:
-        from playwright.sync_api import sync_playwright
-    except ImportError:
-        print("playwright 없음 — 알토스 로고는 대조표만")
-        return {}
-    JS = """(n) => {
-      const ps = [...document.querySelectorAll('[data-framer-name="Company"] p')].filter(p => p.textContent.trim() === n && p.offsetParent);
-      const p = ps[0]; if (!p) return null;
-      let box = p; while (box && !/^Accordion/.test(box.getAttribute('data-framer-name') || '')) box = box.parentElement;
-      const im = box && box.querySelector('[data-framer-name="Logo"] img');
-      return im ? im.src : '';
-    }"""
+ALTOS_CMS = ["https://framerusercontent.com/cms/44nd3g4MxkTPNSUGrFuU/KRJMYCKYxi0haGeENcjB/owvGahTaa-chunk-default-0.framercms"]   # 찾지 못하면 쓰는 주소 (2026-12 확인)
+
+
+def altos_cms(page, names):
+    """알토스 홈페이지 회사 목록 자료(Framer CMS 묶음 파일) → {영문 이름: {"logo": 그림 주소, "exit": 회수 여부}}
+    회사 줄을 펼치면 보이는 로고·'Exited' 표시가 이 파일에 들어 있다. 파일 주소는 페이지 스크립트에서 찾는다."""
+    urls, seen, q = [], set(), re.findall(r'https://framerusercontent\.com/[^"\' )]+\.mjs', page or "")
+    while q and len(seen) < 80:
+        u = q.pop(0)
+        if u in seen:
+            continue
+        seen.add(u)
+        s = get(u) or ""
+        for x in re.findall(r'["\']([^"\']*?chunk-default-\d+\.framercms)["\']', s):
+            full = urllib.parse.urljoin(u, x)
+            if full not in urls:
+                urls.append(full)
+        q += [urllib.parse.urljoin(u, x) for x in re.findall(r'["\'](\.{0,2}/?[A-Za-z0-9_./-]+\.mjs)["\']', s) if "framerusercontent" in urllib.parse.urljoin(u, x)]
     out = {}
-    with sync_playwright() as pw:
-        b = pw.chromium.launch()
-        pg = b.new_page(viewport={"width": 1400, "height": 1000}, user_agent=UA["User-Agent"])
-        pg.goto("https://altos.vc", timeout=90000, wait_until="networkidle")
-        pg.wait_for_timeout(3000)
-        for n in names:
-            try:
-                h = pg.evaluate_handle("""(n) => [...document.querySelectorAll('[data-framer-name="Company"] p')].find(p => p.textContent.trim() === n && p.offsetParent) || null""", n)
-                el = h.as_element()
-                if not el:
-                    continue
-                el.scroll_into_view_if_needed(); el.click()
-                src = None
-                for _ in range(20):
-                    pg.wait_for_timeout(200)
-                    src = pg.evaluate(JS, n)
-                    if src:
-                        break
-                if src:
-                    out[n] = src.split("?")[0]
-                el.click(); pg.wait_for_timeout(250)     # 다시 접는다
-            except Exception as e:                       # noqa: BLE001
-                print("  알토스 펼치기 실패", n, str(e)[:80])
-        b.close()
-    print("알토스 로고 그림 %d / %d" % (len(out), len(names)))
+    for u in urls + [x for x in ALTOS_CMS if x not in urls]:
+        raw = get(u, binary=True)
+        if not raw:
+            continue
+        t = raw.decode("utf-8", "ignore")
+        for rec in re.split(r"\x00\x00\x00\x02id\x0c", t):
+            strs = re.findall(r"\x0c\x00\x00[\x00-\x02][\x00-\xff]([^\x00]{1,300})", rec)
+            m = re.search(r'\{"src":"(https://framerusercontent\.com/images/[^"?]+)', rec)
+            for nm in strs:                       # 홈페이지에 보이는 회사 이름과 같은 글이 그 회사 줄
+                if nm in names and nm not in out:
+                    out[nm] = {"logo": m.group(1) if m else None, "exit": "\x06Exited" in rec}
+                    break
+    print("알토스 CMS 파일 %d개 · 회사 %d" % (len(urls) or len(ALTOS_CMS), len(out)))
     return out
 
 
@@ -208,9 +200,12 @@ def main():
         vcs.append(oldv["primer"])
     a = altos()
     if a:
-        srcs = altos_logos([c["en"] for c in a])
+        cms = altos_cms(get("https://altos.vc"), set(c["en"] for c in a))
         for i, c in enumerate(a):
-            u = srcs.get(c["en"])
+            r = cms.get(c["en"]) or {}
+            if r.get("exit"):
+                c["exit"] = True
+            u = r.get("logo")
             path = "logo/vc/altos/%03d.png" % i
             if u and save_logo(get(u, binary=True) or b"", path):
                 c["logo"] = path[5:-4]
