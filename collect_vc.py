@@ -72,7 +72,7 @@ def primer():
         title = html.unescape(m.group(1)).strip()
         site = re.findall(r'"(https?://[^"]+)"', m.group(2))
         nm = re.sub(r"\s*\(.*?\)\s*$", "", title).strip()
-        if not nm or nm in seen:
+        if not nm or nm in seen or re.search(r'["\\{}]|^primer', nm, re.I) or len(nm) > 30:   # 회사 이름이 아닌 노트(소개 글 등)는 뺀다
             continue
         seen.add(nm)
         out.append({"n": nm, "exit": bool(re.search(r"매각|상장|인수|IPO|exit", title, re.I)), "site": site[0] if site else None})
