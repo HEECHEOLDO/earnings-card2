@@ -73,8 +73,11 @@ def kind(r):
     return "stock"
 
 
+HALF = {}                                     # 회사 6월 말 시가총액 {slug: {연도: 달러}} — 같은 페이지의 달마다 차트 자료에서
+
+
 def history(slug):
-    """회사 연말 시가총액 표 → {연도: 달러}"""
+    """회사 연말 시가총액 표 → {연도: 달러} (같은 페이지 차트 자료로 6월 말도 HALF 에)"""
     t = get("%s/%s/marketcap/" % (BASE, slug))
     out = {}
     for r in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S):
@@ -83,6 +86,17 @@ def history(slug):
             v = usd(tds[1])
             if v:
                 out[tds[0]] = v
+    pts = [(D.datetime.utcfromtimestamp(int(d)).date(), int(m)) for d, m in re.findall(r'\{\s*"d"\s*:\s*(\d{9,10})\s*,\s*"m"\s*:\s*(\d+)\s*\}', t)]
+    if pts and out:
+        # 차트 값의 단위를 같은 페이지 연말 표와 견줘 맞춘다 (12월 값 ÷ 연말 표 — 가운데 값)
+        ks = sorted(out[str(d.year)] / m for d, m in pts if d.month == 12 and str(d.year) in out and m)
+        if ks:
+            u = ks[len(ks) // 2]
+            h = {}
+            for d, m in pts:
+                if d.month == 6 and m:
+                    h[str(d.year)] = m * u
+            HALF[slug] = h
     return out
 
 
@@ -249,10 +263,25 @@ def main():
         if lst:
             cols[ys] = [[s, round(v / 1e8)] for s, v in lst]           # 억달러
     cols["now"] = [[r["slug"], round(r["cap"] / 1e8)] for r in now[:30]]
+    # 전 세계 기업만 (시가총액 탭 '전 세계') — 주식만 상위 50, 연말·6월 말·현재 (금·은·코인·ETF 빼고)
+    isst = lambda s_: (meta.get(s_) or {}).get("kind", "stock") == "stock" and s_ not in ("gold", "silver") and s_ != bslug_of(now)
+    half = HALF if HALF else (old.get("half_hist") or {})
+    stocks, stocks_h = {}, {}
+    for y in YEARS + [NOW.year]:
+        ys = str(y)
+        if y in YEARS:
+            lst = sorted(([s_, h[ys]] for s_, h in hist.items() if ys in h and isst(s_)), key=lambda x: -x[1])[:50]
+            if len(lst) >= 10:
+                stocks[ys] = [[s_, round(v / 1e8)] for s_, v in lst]
+        if y < NOW.year or NOW.month >= 7:
+            lst = sorted(([s_, h[ys]] for s_, h in half.items() if ys in h and isst(s_)), key=lambda x: -x[1])[:50]
+            if len(lst) >= 10:
+                stocks_h[ys] = [[s_, round(v / 1e8)] for s_, v in lst]
+    stocks["now"] = [[r["slug"], round(r["cap"] / 1e8)] for r in now if r["kind"] == "stock"][:50]
     for s_, h in hist.items():
         if s_ not in meta and s_ == bslug_of(now):
             meta[s_] = {"name": "Bitcoin", "code": "BTC", "country": "", "logo": "", "kind": "coin"}
-    used = {s for c in cols.values() for s, _ in c[:20]}
+    used = {s for c in cols.values() for s, _ in c[:20]} | {s for c in list(stocks.values()) + list(stocks_h.values()) for s, _ in c[:50]}
     for s_ in used:
         if s_ in meta:
             meta[s_]["lp"] = logo_path(s_, meta[s_])
@@ -262,8 +291,10 @@ def main():
         ad -= D.timedelta(days=1)
     out = {"updated": NOW.strftime("%Y-%m-%d"), "asof": ad.isoformat(), "unit": "억달러",
            "source": "companiesmarketcap (자산 순위 · 연말 시가총액) · 금·은·비트코인 연말은 CNBC 연말 종가 × 추정 총량",
-           "cols": cols, "meta": {s: meta[s] for c in cols.values() for s, _ in c if s in meta} ,
-           "hist": hist, "hist_year": NOW.year if want_hist else old.get("hist_year")}
+           "cols": cols, "stocks": stocks, "stocks_half": stocks_h,
+           "meta": {s: meta[s] for c in list(cols.values()) + list(stocks.values()) + list(stocks_h.values()) for s, _ in c if s in meta},
+           "hist": hist, "half_hist": half, "hist_year": NOW.year if want_hist else old.get("hist_year")}
+    print("전 세계 기업: 연말 %d개 해 · 6월 말 %d개 해 · 현재 %d곳" % (len(stocks) - 1, len(stocks_h), len(stocks["now"])))
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for k, c in cols.items():
         print(k, [m for m, _ in c[:12]])
