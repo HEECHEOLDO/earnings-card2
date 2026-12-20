@@ -5,6 +5,7 @@
 출처 (먼저 되는 곳):
   1) 미 연준 FRED DEXKOUS (원/달러 일별, 1981~) — 그달 마지막 값
   2) Frankfurter (유럽중앙은행 기준환율, 1999~) — 그달 마지막 값
+     + 1996~1998년은 미 연준 H.10 지난 자료 페이지(dat96_ko — FRED 와 같은 뉴욕 정오 환율) 그달 마지막 값
 검증: 연말 환율(rank.json 의 usdkrw)과 12월 값이 3% 넘게 다르면 저장하지 않는다.
 """
 import csv, io, json, os, sys, time, urllib.request
@@ -50,10 +51,27 @@ def main():
             src, m = "Frankfurter (유럽중앙은행)", month_last([(d, v["KRW"]) for d, v in j["rates"].items()])
         except Exception:                            # noqa: BLE001
             pass
+    if m and min(m) > "1996-01":                       # 1996~1998: 미 연준 H.10 지난 자료 (FRED 가 막혔을 때)
+        import re
+        MON = {"Jan": 1, "Feb": 2, "Mar": 3, "Apr": 4, "May": 5, "Jun": 6, "Jul": 7, "Aug": 8, "Sep": 9, "Oct": 10, "Nov": 11, "Dec": 12}
+        t = get("https://www.federalreserve.gov/releases/h10/hist/dat96_ko.htm")
+        pairs = []
+        for d_, mo, yy, v in re.findall(r">(\d{1,2})-<ABBR[^>]*>(\w{3})-</ABBR>(\d{2})&nbsp;</th>\s*<td[^>]*>[&nbsp;\s]*([\d.]+)", t):
+            y = 1900 + int(yy) if int(yy) > 50 else 2000 + int(yy)
+            if y < 1999 and float(v) > 0:
+                pairs.append(("%d-%02d-%02d" % (y, MON[mo], int(d_)), float(v)))
+        old = month_last(pairs)
+        print("미 연준 H.10 1996~1998: %d달" % len(old))
+        if len(old) >= 30:
+            m = dict(old, **m)
+            src += " + 미 연준 H.10 (1996~1998)"
     cur = date.today().strftime("%Y-%m")
     m = {k: round(v, 2) for k, v in m.items() if k < cur}
     rk = json.load(open(os.path.join("data", "rank.json"), encoding="utf-8"))["cols"]
-    bad = [(y, c["usdkrw"], m.get(y + "-12")) for y, c in rk.items() if c.get("usdkrw") and m.get(y + "-12") and abs(m[y + "-12"] / c["usdkrw"] - 1) > 0.03]
+    diff = [(y, c["usdkrw"], m.get(y + "-12")) for y, c in rk.items() if c.get("usdkrw") and m.get(y + "-12") and abs(m[y + "-12"] / c["usdkrw"] - 1) > 0.03]
+    bad = [x for x in diff if x[0] >= "1999"]          # 1996~1998 연말 칸은 한국은행 값(외환위기 때 시장 환율과 크게 달랐다) — 비교만 적는다
+    if len(diff) > len(bad):
+        print("  참고: 1990년대 연말 칸(한국은행)과 미 연준 12월 말 값 차이 %s" % [x for x in diff if x[0] < "1999"])
     print("달마다 환율 %d달 (%s~%s) · 출처 %s · 연말 환율과 3%% 넘게 다른 해 %s" % (len(m), min(m) if m else "-", max(m) if m else "-", src, bad))
     if len(m) < 100 or len(bad) > 2:
         print("검증 실패 — 저장 안 함")
