@@ -1,16 +1,16 @@
 {
- "checked": "2026-12-20 23:37",
- "rerun": [],
- "gave_up": [
+ "checked": "2026-12-21 00:52",
+ "rerun": [
   {
    "workflow": "collect_prices.yml",
-   "status": "gave_up",
+   "status": "rerun",
    "why": "연달아 취소됨 — 시간 제한에 걸리는지 확인 필요 (2026-12-20T04:46:12Z)",
-   "reruns_today": 3,
+   "reruns_today": 0,
    "last": "2026-12-20T04:46:12Z",
    "last_ok": "2026-12-19T08:07:57Z"
   }
  ],
+ "gave_up": [],
  "running": [],
  "total": 35
 }
