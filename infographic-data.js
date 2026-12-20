@@ -577,9 +577,11 @@
          return { n: divName(r.t, ko(r.t, nm[r.t] || r.t)), alt: r.t, sub: r.n + '년' + (r.cap ? '+' : ''), logoSrc: './logo/us/' + r.t + '.png', c: '#2E9E6B' }; });
       return Promise.all(items.map(function (it) { return img(it.logoSrc).then(function (i) { it.logo = i; }).catch(function () {}); })).then(function () {
         var src = "'" + j.asof.slice(2, 4) + '.' + (+j.asof.slice(5, 7)) + '.' + (+j.asof.slice(8)) + ' 기준';
-        if (form === 'bars') {   // 연수 막대 — 가장 오래 올린 회사부터
-          var N = Math.min(rows.length, K(lo >= 50 ? 'divking' : 'divaris', 'n', 15));
-          return { fn: 'bars', o: { cnt: rows.length, rows: items.slice(0, N).map(function (it, i) { return { n: ko(rows[i].t, nm[rows[i].t] || rows[i].t), v: rows[i].n, lab: it.sub, logo: it.logo, c: '#2E9E6B' }; }) }, src: src };
+        if (form === 'bars') {   // 연수 막대 — 같은 연수 회사는 한 줄에 묶는다 (막대 안에 로고) · 오래 올린 연수부터
+          var G = [], by = {};
+          rows.forEach(function (r, i) { if (!by[r.n]) { by[r.n] = { lab: r.n + '년', v: r.n, items: [] }; G.push(by[r.n]); } by[r.n].items.push({ n: items[i].n, full: DIV_SHORT[r.t] || ko(r.t, nm[r.t] || r.t), logo: items[i].logo }); });
+          var NG = Math.min(G.length, K(lo >= 50 ? 'divking' : 'divaris', 'n', 18));
+          return { fn: 'yrbars', o: { cnt: rows.length, rows: G.slice(0, NG), c: '#2E9E6B' }, src: src + (NG < G.length ? ' · 오래 올린 ' + NG + '개 연수' : '') };
         }
         if (form === 'decade') {  // 언제부터 올렸나 — 연속 인상이 시작된 연대별로 로고를 쌓는다
           var Y = +j.asof.slice(0, 4) - 1, g = {};
@@ -2446,7 +2448,7 @@
       if (!last) return;
       if (last.skey) keep(last.skey, last.o.h1 !== last.auto.h ? { h: last.o.h1, base: last.auto.h } : null);   // 고친 제목으로 받았으면 기억 · 기본 제목이면 지운다
       window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi)$/.test(last.fn) ? 1 : 0;
-      window.CARD_RATIO_FLEX = /^(bars|waffle|radial|compare|calendar|growth|line|lines|columns|multiples|hist|butterfly|heatgrid|underwater|scatter|slope|range|tiles|timedots|oneline|diag|swing|logowall|logostack)$/.test(last.fn);   // 축이 있는 그림(막대·선·열지도 등): 넓은 비율에서 글자는 그대로, 그림만 오른쪽 끝까지 넓힌다 · 원·네모 칸 그림은 펼치지 않는다 (CAP)
+      window.CARD_RATIO_FLEX = /^(bars|waffle|radial|compare|calendar|growth|line|lines|columns|multiples|hist|butterfly|heatgrid|underwater|scatter|slope|range|tiles|timedots|oneline|diag|swing|logowall|logostack|yrbars)$/.test(last.fn);   // 축이 있는 그림(막대·선·열지도 등): 넓은 비율에서 글자는 그대로, 그림만 오른쪽 끝까지 넓힌다 · 원·네모 칸 그림은 펼치지 않는다 (CAP)
       var mk = function () { var cv = document.createElement('canvas'); cv.width = 1080 * 3; cv.height = 1350 * 3; var gg = cv.getContext('2d'); gg.scale(3, 3); window.__vc[last.fn](gg, last.o); if (OV) OV.paintFront(gg); return [cv, gg]; };
       var mm = mk();
       if (window.CardRatio && window.CardRatio.overlap(mm[1])) { window.CARD_RATIO_NOBOOST = 1; try { mm = mk(); } finally { window.CARD_RATIO_NOBOOST = 0; } }   // 넓은 비율에서 키운 글자가 겹치면 키우지 않고 다시 그린다

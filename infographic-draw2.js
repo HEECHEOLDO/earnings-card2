@@ -277,6 +277,31 @@
   }
   base.logostack = logostack;
 
+  /* 같은 연수끼리 한 줄 — 왼쪽 'N년', 막대 길이 = 연수, 막대 안에 그 연수 회사 로고들, 끝에 'M곳'. o: {rows:[{lab, v, items:[{logo}]}], mx, c} */
+  function yrbars(X, o) {
+    var R = X.__cardR || R0; head(X, o);
+    var rows = o.rows, n = rows.length, top = TOP + 6, bot = BOT - 10;
+    var rowH = Math.min(78, (bot - top) / n), bh = Math.max(24, rowH * 0.8), r = bh / 2 - 3;
+    X.font = font(900, Math.min(30, Math.round(rowH * 0.5))); var labW = Math.max.apply(null, rows.map(function (q) { return X.measureText(q.lab).width; }));
+    var x0 = L + labW + 22, cntF = font(900, Math.min(26, Math.round(rowH * 0.44))); X.font = cntF;
+    var cntW = X.measureText('00곳').width + 14, bw = R - x0 - cntW, mx = o.mx || Math.max.apply(null, rows.map(function (q) { return q.v; }));
+    rows.forEach(function (q, i) {
+      var cy = top + i * rowH + rowH / 2, need = q.items.length * (2 * r + 4) + 8, w = Math.max(bw * q.v / mx, need);
+      X.save(); X.globalAlpha = 0.32; X.fillStyle = o.c || '#2E9E6B'; rr(X, x0, cy - bh / 2, w, bh, bh / 2); X.fill(); X.restore();
+      var nmF = font(800, Math.min(24, Math.round(rowH * 0.4))); X.font = nmF;     // 회사가 적어 자리가 남으면 로고 옆에 이름도
+      var wid = function (key) { return q.items.reduce(function (t, it) { return t + 2 * r + 28 + X.measureText(it[key] || it.n || '').width; }, 8); };
+      var key = wid('full') <= w - 6 ? 'full' : 'n', named = wid(key) <= w - 6, x = x0 + 4;   // 긴 이름이 들어가면 긴 이름, 아니면 짧은 이름, 그래도 안 되면 로고만
+      q.items.forEach(function (it) { var cx = x + r;
+        if (it.logo) logoAt(X, it.logo, cx, cy, r); else { X.fillStyle = T.gray; X.beginPath(); X.arc(cx, cy, r, 0, 7); X.fill(); }
+        x += 2 * r + 4;
+        if (named) { X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillStyle = T.ink; X.font = nmF; X.fillText(it[key] || it.n || '', x + 4, cy + 1); x += X.measureText(it[key] || it.n || '').width + 24; } });
+      X.textBaseline = 'middle'; X.textAlign = 'right'; X.fillStyle = T.ink; X.font = font(900, Math.min(30, Math.round(rowH * 0.5))); X.fillText(q.lab, x0 - 14, cy + 1);
+      if (q.items.length > 1) { X.textAlign = 'left'; X.fillStyle = o.c || '#2E9E6B'; X.font = cntF; X.fillText(q.items.length + '곳', x0 + w + 10, cy + 1); }   // 한 곳뿐이면 숫자 없이
+    });
+    X.textBaseline = 'alphabetic'; foot(X, o.src);
+  }
+  base.yrbars = yrbars;
+
   /* 2) 돈의 흐름 (생키) — 매출 → 영업이익·영업비용 → 순이익·세금 등. o: {rev, op, ni, money(v), pct(v), period, logo} */
   function ribbon(X, xa, ya0, ya1, xb, yb0, yb1, col) {
     var m = (xa + xb) / 2;
