@@ -1,0 +1,400 @@
+# 돈굴돈굴 카드 목록 — AI 에이전트용 안내
+
+갱신: 2026-12-20 14:31 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
+사이트: https://heecheoldo.github.io/earnings-card2/
+기계용 전체 자료: https://heecheoldo.github.io/earnings-card2/catalog.json
+
+## 쓰는 법
+1. 아래 탭 중 하나를 고른다 → "바로 열기" 주소를 연다 (회사·카드·선택지를 주소로 바로 고를 수 있는 탭은 주소 꼴이 적혀 있다).
+2. 화면에서 남은 선택지(기간·순위 개수 등)를 고른다.
+3. "PNG 내려받기" 단추로 카드 그림을 받는다. 카드 비율: 4:5(1080×1350, 기본) · 1:1 · 7:5 · 16:9. 일부 탭은 MP4·GIF 영상도.
+4. 모든 숫자는 공시·거래소 자료에서 매일 자동으로 갱신된다. 카드 왼쪽 아래에 기준 날짜.
+
+## 탭 목록 (15개)
+
+### 1. 국내 실적 — https://heecheoldo.github.io/earnings-card2/index.html
+만드는 카드: 국내 상장사 한 곳의 실적 카드: 매출·영업이익·순이익 막대(최근 10년 또는 최근 10분기), 배당 추이, 재무 요약.
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/index.html?code=005930
+고를 수 있는 대상: 3,046개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/kr.txt
+선택 — 시작 연도: 2016년 / 2017년 / 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년
+선택 — 끝 연도: 2017년 / 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년 / 2026 1~3Q 누적
+단추: 최근 10년 / 최근 10분기 / 배당금
+
+### 2. 해외 실적 — https://heecheoldo.github.io/earnings-card2/us.html
+만드는 카드: 미국 상장사 한 곳의 실적 카드 (SEC 공시). 원화/달러 표시 고르기. 최근 10년·10분기·배당.
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/us.html?code=AAPL
+고를 수 있는 대상: 645개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/us.txt
+선택 — 시작 연도: 2017년 / 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년
+선택 — 끝 연도: 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년 / 2026년
+단추: 최근 10년 / 최근 10분기 / 배당금
+
+### 3. 비상장 실적 — https://heecheoldo.github.io/earnings-card2/unlisted.html
+만드는 카드: 비상장 회사(감사보고서) 실적 카드: 최근 2~3년.
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/unlisted.html?code=00165459
+고를 수 있는 대상: 431개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/unlisted.txt
+선택 — 기간: 3년 / 2년
+단추: 최근 10년 / 최근 10분기
+
+### 4. 돈의 흐름 — https://heecheoldo.github.io/earnings-card2/flow.html
+만드는 카드: 회사 한 곳의 손익 흐름(매출→원가→영업이익→순이익) 생키 그림. 국내·미국·비상장. 누적 보기 가능. MP4·GIF 영상도.
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/flow.html?k=sankey&o=kr:005930
+고를 수 있는 대상: 3,355개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/flow.txt
+
+### 5. 주가 추이 — https://heecheoldo.github.io/earnings-card2/price.html
+만드는 카드: 종목·지수·코인 주가 선 그래프 (올해·1개월~10년·전체). 여러 종목 비교 가능. MP4·GIF 영상도.
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/price.html?code=005930
+단추: 전체 / 국내 / 해외 / 지수 / 코인 / 코스피 / 코스닥 / S&P 500 / 나스닥 / 다우 / 반도체(SOX) / 닛케이 / 올해 / 1개월 / 3개월 / 6개월 / 1년 / 3년 / 5년 / 10년
+
+### 6. 그때 샀다면 — https://heecheoldo.github.io/earnings-card2/buy.html
+만드는 카드: 몇 년 전에 샀다면 지금 얼마인지 (1~20년 전). 여러 종목 한 번에.
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/buy.html
+
+### 7. 연간 수익률 — https://heecheoldo.github.io/earnings-card2/returns.html
+만드는 카드: 종목의 해마다 수익률 원 그림 (시작·끝 연도 고르기).
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/returns.html
+선택 — 시장: 전체 / 국내 / 해외
+
+### 8. 등락 순위 — https://heecheoldo.github.io/earnings-card2/moves.html
+만드는 카드: 여러 종목·지수를 고른 기간의 상승폭/하락폭 순위 막대로.
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/moves.html
+선택 — 개수: 3개 / 4개 / 5개 / 6개 / 7개 / 8개 / 9개 / 10개
+단추: 전체 / 국내 / 해외 / 지수 / 코스피 / 코스닥 / S&P 500 / 나스닥 / 다우 / 반도체(SOX) / 닛케이 / 하락폭 순위 / 상승폭 순위 / 올해 / 1개월 / 3개월 / 6개월 / 1년 / 2년 / 3년 / 4년 / 5년 / 6년 / 7년 / 8년 / 9년 / 10년
+
+### 9. 시총 순위 — https://heecheoldo.github.io/earnings-card2/rank.html
+만드는 카드: 연도별 시가총액 순위 TOP 10/15 (코스피·코스닥·미국·전 세계 자산·비상장 매출). 순위 흐름 영상도.
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/rank.html
+선택 — 시장: 코스피 / 코스닥 / 국내 전체 (코스피+코스닥) / 미국 (상장 전체) / 미국 (미국 회사만) / 전 세계 자산 (주식·금·은·코인) / 비상장 (매출 순위)
+선택 — 순위 개수: TOP 10 / TOP 15
+선택 — 강조할 회사: 없음 / 삼성전자 / SK하이닉스 / SK스퀘어 / LG에너지솔루션 / 삼성전기 / 삼성바이오로직스 / 현대차 / 삼성생명 / KB금융 / 셀트리온 / HD현대중공업 / 한화에어로스페이스 / 두산에너빌리티 / LG화학 / NAVER / 삼성SDI / 카카오 / 삼성물산 / 한국전력 / 아모레퍼시픽 / 현대모비스 / POSCO / 현대중공업 / 신한지주 / 기아차 / 국민은행 / 우리금융 / LG필립스LCD / SK텔레콤 / 한국통신공사 / 국민은행 / 담배인삼공사 / 주택은행 / 대우중공업 / 엘지전자 / 데이콤 / 현대건설 / 신한은행 / 조흥은행
+단추: 1995 / 1996 / 1997 / 1998 / 1999 / 2000 / 2001 / 2002 / 2003 / 2004 / 2005 / 2006 / 2007 / 2008 / 2009 / 2010 / 2011 / 2012 / 2013 / 2014 / 2015 / 2016 / 2017 / 2018 / 2019 / 2020 / 2021 / 2022 / 2023 / 2024 / 2025 / 현재
+
+### 10. 시가총액 — https://heecheoldo.github.io/earnings-card2/mcap.html
+만드는 카드: 시가총액 원(버블) 그림 TOP 10~50 (시장·업종·테마·미국 섹터, 연도별).
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/mcap.html
+선택 — 시장: 코스피 / 코스닥 / 국내 전체 (코스피+코스닥) / 업종별… / 테마별… / 미국 / 국내+미국 / 미국 섹터별… / 미국 업종별…
+선택 — 순위 개수: TOP 10 / TOP 20 / TOP 30 / TOP 50
+선택 — 연도: 현재 / 2025년 말 / 2024년 말 / 2023년 말 / 2022년 말 / 2021년 말 / 2020년 말 / 2019년 말 / 2018년 말 / 2017년 말 / 2016년 말 / 2015년 말 / 2014년 말 / 2013년 말 / 2012년 말 / 2011년 말 / 2010년 말 / 2009년 말 / 2008년 말 / 2007년 말 / 2006년 말 / 2005년 말 / 2004년 말 / 2003년 말 / 2002년 말 / 2001년 말 / 2000년 말 / 1999년 말 / 1998년 말 / 1997년 말 / 1996년 말 / 1995년 말
+
+### 11. 비교 — https://heecheoldo.github.io/earnings-card2/vs.html
+만드는 카드: 같은 업종 브랜드끼리 매출·영업이익·이익률 비교 (묶음 고르기). 숫자 비교 또는 기간별 추이.
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/vs.html
+선택 — 보여줄 숫자: 영업이익률 / 영업이익 / 매출 / 순이익 / 매출 성장률 / 1만 원 팔면 남는 돈 / 시가총액 (상장사)
+선택 — 순서: 큰 숫자 큰 순 / 매출 큰 순
+선택 — 카드 형태: 숫자 비교 / 기간별 추이
+선택 — 추이 지표: 매출 / 영업이익 / 순이익 / 영업이익률
+선택 — 단위: 연간 / 분기
+선택 — 실적 기준: 최근 4분기 합계 / 올해 누적 (수집된 분기까지) / 작년 연간
+단추: 커피 프랜차이즈 / 치킨 프랜차이즈 / 햄버거 / 빵집 / 라면 / 맥주·주류 / 식품 대기업 / 급식 / 피자 / 아이스크림 / 음료 / 명품 하우스 / 편의점 / 배달앱 / 이커머스 / 뷰티 유통 / SPA 패션 / 아웃도어 / 시계·보석 / 가구·침대 / 백화점 / 면세점 / K-뷰티 / 렌털·가전 / 골프·스포츠 / 서점 / 명품 패션 / 프로야구단 / 게임사 / 엔터 4사 / 저가항공 / OTT / 영화관 / 신문사 / 방송사 / 호텔 / 숙박앱 / 수입차 / 반도체 / 조선 / 방산 / 2차전지 / 통신 3사 / 국산차 / 국내 제약 / 미용 의료 / 교육 / 건설사 / 코인 거래소 / 핀테크 / 빅테크 한국 지사 / 글로벌 제약 한국 지사 / 패션 앱 / 중고·리셀 / 명품 플랫폼 / 쿠팡 계열사 / 카카오 계열사 / 네이버 계열사 / 생활 앱 / 위스키 / 야구 vs 축구 / 수입차 2 / 게임 개발사 / 생활용품 / 홈쇼핑 / 대형마트 / K-팝 레이블 / 카드사 / 원전 / 로봇 / 정유 / 자동차 부품 / 화장품 제조사 / 제과 / 보일러 / 입시·학습 / 주방용품 / 소형 가전 / 세제·면도기 / 해외 생활 브랜드 / 운동화 / 생활 앱 2탄 / 택배 / 렌터카·카셰어 / 택시·내비 앱 / 웹툰·웹소설
+
+### 12. 포트폴리오 — https://heecheoldo.github.io/earnings-card2/guru.html
+만드는 카드: 유명 투자자·기관 13F 보유 종목 도넛/막대 (워런 버핏, 국민연금 등).
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/guru.html?f=berkshire
+고를 수 있는 대상: 589개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/guru.txt
+선택 — 포트폴리오: 590개 (목록 파일 참고)
+선택 — 라벨: 티커 / 회사명
+
+### 13. 주주 현황 — https://heecheoldo.github.io/earnings-card2/holders.html
+만드는 카드: 국내 상장사 한 곳의 주주 구성.
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/holders.html?code=005930
+
+### 14. 종목 스크리닝 — https://heecheoldo.github.io/earnings-card2/screen.html
+만드는 카드: 조건(배당귀족·고ROE·턴어라운드 등)에 맞는 국내 종목을 골라 로고 그리드·막대 카드로.
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/screen.html
+선택 — 정렬: 매출(억) 높은 순 / 영업이익(억) 높은 순 / 영업이익률 높은 순 / ROE 높은 순 / 부채비율 높은 순 / 매출CAGR5 높은 순 / DPS(원) 높은 순 / 배당성향 높은 순 / 배당증가 높은 순 / 분기OP YoY 높은 순 / 매출(억) 낮은 순 / 영업이익(억) 낮은 순 / 영업이익률 낮은 순 / ROE 낮은 순 / 부채비율 낮은 순 / 매출CAGR5 낮은 순 / DPS(원) 낮은 순 / 배당성향 낮은 순 / 배당증가 낮은 순 / 분기OP YoY 낮은 순
+선택 — 개수: 3 / 4 / 6 / 9 / 12
+선택 — 카드 순서: 매출 큰 순 (알 만한 회사부터) / 표 정렬 순서대로
+선택 — 카드 모양: 자동 (조건에 맞게) / 로고 그리드 / 막대 차트 / 연속 기록 (년) / 1위 강조 / 연도 + 계단 막대 / 성장 막대 (증가율) / 연도 칸 (년) / 계단 막대 (해마다 값) / 그때 → 지금 (몇 배)
+선택 — 보여줄 숫자: 매출 / 영업이익 / 영업이익률 / 순이익률 / ROE / 5년 평균 ROE / ROA / 매출 CAGR 3년 / 매출 CAGR 5년 / 매출 CAGR 10년 / 영업이익 CAGR 5년 / 연속 매출 증가 / 주당배당금 / 배당성향 / 시가배당률 / 배당 CAGR 5년 / 연속 배당 / 연속 배당 증가 / 부채비율 / 연속 흑자 / 적자 횟수 / 이익률 변동성 / 데이터 보유 / 분기 영업이익률 / 분기 매출 YoY / 분기 영업이익 YoY / 분기 영업이익
+단추: 배당귀족 / 고ROE 우량주 / 꾸준한 성장주 / 턴어라운드 / 고배당 / 실적 서프라이즈 / 실적 쇼크 / 분기 흑자전환 / 분기 적자전환 / 저평가 알짜
+
+### 15. 인포그래픽 — https://heecheoldo.github.io/earnings-card2/infographic.html
+만드는 카드: 주제별 카드 400여 장 (한국 증시 지도·순위·시장 이벤트·실적·미국·경제). 아래 "인포그래픽 카드 전체"에 카드별 바로 가기 주소.
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/infographic.html?k=treemap
+카드 104장 → 아래 "인포그래픽 카드 전체"
+
+## 인포그래픽 카드 전체 (104장, 묶음별)
+
+### [한국 증시]
+- 한국 증시 지도 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=treemap
+    · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=treemap&o=all
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=treemap&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=treemap&o=kosdaq
+- 올해 많이 오른 종목 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=ranked
+    · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=ranked&o=all
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=ranked&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=ranked&o=kosdaq
+- 연초 대비 지금 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=dumbbell
+- 한 바퀴 수익률 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=radial
+- 크기 비교 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=compare
+- 지수 vs 내 종목 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=breadth
+    · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=breadth&o=all
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=breadth&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=breadth&o=kosdaq
+- 누가 시총을 올렸나 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=contrib
+- 대형주 vs 중소형주 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=tiers
+    · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=tiers&o=all
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=tiers&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=tiers&o=kosdaq
+- 업종 성적표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=sectors
+    · 한국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=sectors&o=kr
+    · 미국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=sectors&o=us
+- 시총 쏠림 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=concentration
+- 52주 최고·최저 사이 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=range52
+    · 한국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=range52&o=kr
+    · 미국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=range52&o=us
+- 업종 로테이션 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=rotation
+- 코스닥 vs 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=kqrel
+
+### [순위·역사]
+- 10년 순위 변천 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=bump
+- 30년 전과 지금 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=thennow
+- 1년 등락 달력 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=calendar
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=calendar&o=KOSPI
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=calendar&o=KOSDAQ
+    · S&P 500 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=calendar&o=SPX
+    · 나스닥 100 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=calendar&o=NDX
+    · 필라델피아 반도체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=calendar&o=SOX
+    · 닛케이 225 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=calendar&o=N225
+- 월별 수익률 표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=monthly
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=monthly&o=KOSPI
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=monthly&o=KOSDAQ
+    · S&P 500 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=monthly&o=SPX
+    · 나스닥 100 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=monthly&o=NDX
+    · 필라델피아 반도체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=monthly&o=SOX
+    · 닛케이 225 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=monthly&o=N225
+- 고점 대비 하락폭 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=drawdown
+- 작년 말 vs 지금 순위 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=slope
+- 시총 1위의 역사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=king
+
+### [미국·세계]
+- 미국 증시 지도 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=voronoi
+- 세계 증시 성적표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=world
+- 미국 수익률 지도 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=usmap
+- 미국 많이 오른 종목 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=usranked
+- 한미 맞수 비교 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=rivals
+- 원·달러 환율 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=fx
+    · 20년 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=fx&o=20
+    · 5년 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=fx&o=5
+    · 1년 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=fx&o=1
+- 클라우드 3사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cloud3
+
+### [실적·배당]
+- 실적 지도 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=surprise
+- 영업이익률 TOP — https://heecheoldo.github.io/earnings-card2/infographic.html?k=margin
+    · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=margin&o=all
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=margin&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=margin&o=kosdaq
+- 시총 비중 vs 이익 비중 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=profitshare
+- 이익과 주가 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scatter
+- 배당수익률 TOP — https://heecheoldo.github.io/earnings-card2/infographic.html?k=dividend
+    · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=dividend&o=all
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=dividend&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=dividend&o=kosdaq
+- 돈 잘 버는 회사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=profit
+- 10년 매출 성장 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=revgrowth
+- ROE TOP — https://heecheoldo.github.io/earnings-card2/infographic.html?k=roe
+- 비상장 회사 매출 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=unlisted
+    · 프로 구단 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=unlisted&o=%ED%94%84%EB%A1%9C%EC%8A%A4%ED%8F%AC%EC%B8%A0
+    · 카페·외식 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=unlisted&o=%EC%B9%B4%ED%8E%98%C2%B7%EC%99%B8%EC%8B%9D
+    · 배달·커머스 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=unlisted&o=%EB%B0%B0%EB%8B%AC%C2%B7%EC%BB%A4%EB%A8%B8%EC%8A%A4
+    · 패션·뷰티 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=unlisted&o=%ED%8C%A8%EC%85%98%C2%B7%EB%AA%85%ED%92%88%C2%B7%EB%B7%B0%ED%8B%B0
+    · 게임 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=unlisted&o=%EA%B2%8C%EC%9E%84
+    · 플랫폼·앱 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=unlisted&o=%ED%94%8C%EB%9E%AB%ED%8F%BC%C2%B7%EC%95%B1
+    · 해외 IT 한국법인 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=unlisted&o=%ED%95%B4%EC%99%B8%20IT%C2%B7%EC%A0%84%EC%9E%90
+- 연속 성장 기록 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=streak
+- 실적 시즌 성적표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=season
+- 주요 기업 실적표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=qtop
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=qtop&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=qtop&o=kosdaq
+    · 미국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=qtop&o=us
+- 주가 vs 이익 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=pxearn
+    선택지: 회사 고르기 (o=kr:종목코드 또는 o=us:티커 — catalog/kr.txt · catalog/us.txt)
+- 100원 팔면 남는 돈 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=per100
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=per100&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=per100&o=kosdaq
+    · 미국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=per100&o=us
+- 빚은 얼마나 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=debt
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=debt&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=debt&o=kosdaq
+    · 미국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=debt&o=us
+- 배당 10년 기록 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=divhist
+    선택지: 회사 고르기 (o=kr:종목코드 또는 o=us:티커 — catalog/kr.txt · catalog/us.txt)
+- 배당까지 받으면 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=totret
+    선택지: 회사 고르기 (o=kr:종목코드 또는 o=us:티커 — catalog/kr.txt · catalog/us.txt)
+- 현금 부자 TOP 10 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashtop
+    · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashtop&o=all
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashtop&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashtop&o=kosdaq
+- 직원 평균 연봉 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=salary
+    · 직원 1,000명 이상 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=salary&o=big
+    · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=salary&o=all
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=salary&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=salary&o=kosdaq
+- 비상장 순위 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=ulop
+    · 영업이익 순위 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=ulop&o=op
+    · 적자 큰 회사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=ulop&o=loss
+    · 매출 급성장 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=ulop&o=grow
+- 1조 클럽 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=club
+    · 매출 1조 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=club&o=rev
+    · 영업이익 1조 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=club&o=op
+- 흑자 전환 · 적자 전환 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=turn
+    · 흑자로 돌아선 회사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=turn&o=up
+    · 적자로 돌아선 회사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=turn&o=dn
+- 시총 대비 순현금 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=netcash
+    · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=netcash&o=all
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=netcash&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=netcash&o=kosdaq
+- 회사 곳간 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashco
+    선택지: 회사 고르기 (o=kr:종목코드 또는 o=us:티커 — catalog/kr.txt · catalog/us.txt)
+- 해외에서 버는 회사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=abroad
+    · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=abroad&o=all
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=abroad&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=abroad&o=kosdaq
+- 실적 온도계 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=heatq
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=heatq&o=kospi
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=heatq&o=kosdaq
+- 미국 배당왕 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=divking
+- 미국 배당귀족 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=divaris
+- VC가 초기 투자한 회사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=vcwall
+    · 알토스벤처스 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=vcwall&o=altos
+    · 프라이머 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=vcwall&o=primer
+    · 매쉬업벤처스 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=vcwall&o=mashup
+- 현금도 많고 장사도 잘하는 기업 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashmap
+    · 시총 3천억 이상 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashmap&o=3000
+    · 시총 1조 이상 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashmap&o=10000
+    · 시총 5조 이상 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashmap&o=50000
+- 업종별 이익 증가율 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=indgrowth
+- 이익률 개선 TOP — https://heecheoldo.github.io/earnings-card2/infographic.html?k=marginchg
+
+### [투자·주주]
+- 자산별 수익률 퀼트 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=quilt
+- 10년 전 100만 원 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=growth
+- 대주주 지분 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=holders
+- 투자 대가 포트폴리오 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=waffle
+    · 워런 버핏 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=waffle&o=berkshire
+    · 국민연금 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=waffle&o=nps
+    · 캐시 우드 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=waffle&o=ark
+    · 빌 게이츠 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=waffle&o=gates
+    · 빌 애크먼 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=waffle&o=pershing
+    · 소프트뱅크 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=waffle&o=softbank
+    · 노르웨이 국부펀드 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=waffle&o=norges
+    · 레이 달리오 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=waffle&o=bridgewater
+- 대가들이 함께 담은 종목 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=gurucommon
+
+### [경제·생활]
+- 한미 기준금리 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=rates
+- 금 한 돈 가격 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=goldkrw
+- 원자재·코인 성적표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=commod
+- 환율로 본 해외여행 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=travel
+- 한미 물가 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=inflation
+- 미국 경제 한눈에 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=usdash
+- 코인 vs 금 vs 주식 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=race1y
+- 미국 기준금리 vs 2년물 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=fedpath
+
+### [시장 이벤트]
+- 상한가·하한가 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=limits
+- 오른 종목 vs 내린 종목 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=advdec
+- 신고가·신저가 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=hilo
+- 증시 폭락·폭등의 날 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=crash
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=crash&o=KOSPI
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=crash&o=KOSDAQ
+    · 나스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=crash&o=IXIC
+- 미국 공포지수 VIX — https://heecheoldo.github.io/earnings-card2/infographic.html?k=vix
+- 장단기 금리 역전 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=curve
+- 개인·외국인·기관 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=investor
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=investor&o=KOSPI
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=investor&o=KOSDAQ
+- 자사주 매입 TOP — https://heecheoldo.github.io/earnings-card2/infographic.html?k=buyback
+- 미국 내부자 매수 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=insider
+- 공모주 성적표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=ipo
+- 오늘의 증시 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=closing
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=closing&o=KOSPI
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=closing&o=KOSDAQ
+- 오늘 등락 화살표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=movers
+    · 세계 증시 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=movers&o=world
+    · 코스피 시총 상위 (금융사 빼고) — https://heecheoldo.github.io/earnings-card2/infographic.html?k=movers&o=krtop
+    · 미국 반도체주 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=movers&o=ussemi
+- 올해 최고·최저 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=idxyear
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=idxyear&o=KOSPI
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=idxyear&o=KOSDAQ
+    · S&P 500 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=idxyear&o=SPX
+    · 나스닥 100 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=idxyear&o=NDX
+    · WTI 유가 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=idxyear&o=wti
+    · 금 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=idxyear&o=gold
+    · 원·달러 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=idxyear&o=usdkrw
+- 공모주 1년 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=ipoline
+
+### [투자 상식]
+- 해마다 겪은 하락 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=intra
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=intra&o=KOSPI
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=intra&o=KOSDAQ
+    · S&P 500 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=intra&o=SPX
+    · 나스닥 100 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=intra&o=NDX
+- 오래 들고 있으면 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=holdloss
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=holdloss&o=KOSPI
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=holdloss&o=KOSDAQ
+    · S&P 500 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=holdloss&o=SPX
+    · 나스닥 100 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=holdloss&o=NDX
+- 매달 vs 한 번에 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=dca
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=dca&o=KOSPI
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=dca&o=KOSDAQ
+    · S&P 500 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=dca&o=SPX
+    · 나스닥 100 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=dca&o=NDX
+- 가장 좋은 주를 놓치면 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=missed
+    · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=missed&o=KOSPI
+    · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=missed&o=KOSDAQ
+    · S&P 500 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=missed&o=SPX
+    · 나스닥 100 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=missed&o=NDX
+- 같이 움직일까 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=corr
+
+### [웹 점유율]
+- AI 챗봇 점유율 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scai
+    · 세계 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scai&o=ww
+    · 미국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scai&o=US
+    · 한국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scai&o=KR
+- 검색 점유율 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scsearch
+    · 한국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scsearch&o=KR
+    · 미국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scsearch&o=US
+    · 세계 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scsearch&o=ww
+- 모바일 vs PC — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scplatform
+    · 세계 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scplatform&o=ww
+    · 한국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scplatform&o=KR
+    · 미국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scplatform&o=US
+- 삼성 vs 애플 (휴대폰) — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scvendor
+- 안드로이드 vs iOS — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scmobileos
+- 브라우저 점유율 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scbrowser
+- 소셜 유입 점유율 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scsocial
+    · 한국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scsocial&o=KR
+    · 미국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scsocial&o=US
+    · 세계 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scsocial&o=ww
+- 검색 한국·미국·세계 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scsearch3
+- AI 챗봇 한국·미국·세계 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scai3
+- 1년 새 점유율 변화 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scyoy
+    · AI 챗봇 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scyoy&o=ai
+    · 검색 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scyoy&o=search
+    · 브라우저 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scyoy&o=browser
+    · 소셜 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scyoy&o=social
+
+### [앱 사용]
+- 앱 사용자 순위 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=appusers
+    · 10개 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=appusers&o=10
+    · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=appusers&o=all
+    · 5개 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=appusers&o=5
+    · 3개 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=appusers&o=3
+- 앱 사용시간 순위 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apptime
+    · 10개 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apptime&o=10
+    · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apptime&o=all
+    · 5개 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apptime&o=5
+    · 3개 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apptime&o=3
+- 1인당 사용시간 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apppercap
+    · 10개 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apppercap&o=10
+    · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apppercap&o=all
+    · 5개 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apppercap&o=5
+    · 3개 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apppercap&o=3
+
+## 목록 파일
+- 국내 상장사 (종목코드 · 이름 · 시장 · 실적 카드 주소): https://heecheoldo.github.io/earnings-card2/catalog/kr.txt
+- 미국 상장사 (티커 · 이름 · 영문 이름 · 실적 카드 주소): https://heecheoldo.github.io/earnings-card2/catalog/us.txt
+- 비상장 회사 (DART 코드 · 이름 · 대표 브랜드 · 실적 카드 주소): https://heecheoldo.github.io/earnings-card2/catalog/unlisted.txt
+- 돈의 흐름 회사 (선택값 · 이름 · 카드 주소): https://heecheoldo.github.io/earnings-card2/catalog/flow.txt
+- 포트폴리오 (선택값 · 이름 · 카드 주소): https://heecheoldo.github.io/earnings-card2/catalog/guru.txt

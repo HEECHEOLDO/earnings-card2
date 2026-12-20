@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>카드 목록 · 돈굴돈굴</title>
+<meta name="description" content="돈굴돈굴 사이트에서 만들 수 있는 모든 카드 목록 — AI 에이전트가 읽기 쉬운 글 형태 (catalog.txt). 매일 자동 갱신.">
+<link rel="alternate" type="text/plain" href="./catalog.txt" title="카드 목록 (글)">
+<link rel="alternate" type="application/json" href="./catalog.json" title="카드 목록 (JSON)">
+<style>
+  :root { --bg:#F4F6F8; --surface:#FFFFFF; --border:#E2E6EB; --text:#16202B; --soft:#5A6673; --accent:#1E4E8C; --accent-soft:#E8F0FA; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0E141B; --surface:#161F29; --border:#26313D; --text:#E6EBF0; --soft:#93A1B0; --accent:#8FBDF0; --accent-soft:#17293D; } }
+  * { box-sizing: border-box }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Noto Sans KR', -apple-system, 'Malgun Gothic', sans-serif; }
+  body { padding: 20px 16px 80px }
+  main { max-width: 980px; margin: 0 auto }
+  h1 { font-size: 22px; margin: 4px 0 6px }
+  p { color: var(--soft); font-size: 14px; line-height: 1.6; margin: 0 0 12px }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px }
+  .links a, .links button { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--accent); text-decoration: none; cursor: pointer }
+  .links button { background: var(--accent-soft) }
+  pre { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; font-size: 13px; line-height: 1.55; white-space: pre-wrap; word-break: break-all; margin: 0 }
+  a.back { font-size: 13px; color: var(--soft) }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./index.html">← 돈굴돈굴</a>
+  <h1>카드 목록</h1>
+  <p>이 사이트에서 만들 수 있는 카드를 탭마다 모두 적은 목록이에요. AI 에이전트에게는 아래 글 주소(catalog.txt)를 주면 돼요. 매일 자동으로 갱신돼요.</p>
+  <div class="links">
+    <button id="copy" type="button">글 주소 복사</button>
+    <a href="./catalog.txt">catalog.txt (글)</a>
+    <a href="./catalog.json">catalog.json</a>
+    <a href="./catalog/kr.txt">국내 회사</a>
+    <a href="./catalog/us.txt">미국 회사</a>
+    <a href="./catalog/unlisted.txt">비상장</a>
+    <a href="./catalog/flow.txt">돈의 흐름</a>
+    <a href="./catalog/guru.txt">포트폴리오</a>
+  </div>
+  <pre id="txt">불러오는 중…</pre>
+</main>
+<script>
+  fetch('./catalog.txt', { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (t) { document.getElementById('txt').textContent = t; })
+    .catch(function () { document.getElementById('txt').textContent = '목록을 불러오지 못했어요. catalog.txt 를 직접 열어 주세요.'; });
+  document.getElementById('copy').addEventListener('click', function () {
+    var u = new URL('./catalog.txt', location.href).href, b = this;
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { b.textContent = '복사됨'; }, function () { prompt('글 주소', u); });
+  });
+</script>
+</body>
+</html>
