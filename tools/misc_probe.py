@@ -4,7 +4,9 @@ meta = json.loads(urllib.request.urlopen("https://registry.npmjs.org/mp4-muxer/5
 tgz = urllib.request.urlopen(meta["dist"]["tarball"], timeout=60).read()
 print("## SHA", meta["dist"].get("shasum"), hashlib.sha1(tgz).hexdigest(), meta.get("license"), flush=True)
 tf = tarfile.open(fileobj=io.BytesIO(tgz))
-b = tf.extractfile("package/build/mp4-muxer.min.js").read()
+print("## NAMES", [n for n in tf.getnames() if "build" in n], flush=True)
+nm = [n for n in tf.getnames() if n.endswith(".min.js") and "build" in n] or [n for n in tf.getnames() if n.endswith("mp4-muxer.js")]
+b = tf.extractfile(nm[0]).read()
 lic = tf.extractfile("package/LICENSE").read() if "package/LICENSE" in tf.getnames() else b""
 print("## LEN", len(b), flush=True)
 s = base64.b64encode(b).decode()
