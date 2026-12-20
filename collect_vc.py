@@ -281,6 +281,21 @@ def main():
         print("알토스 %d곳 · 로고 %d · 회수 %d" % (len(a), sum(1 for c in a if c["logo"]), sum(1 for c in a if c["exit"])))
     elif "altos" in oldv:
         vcs.append(oldv["altos"])
+    import hashlib
+    for v in vcs:     # 투자사 홈페이지가 다른 회사 로고를 잘못 붙여 둔 곳(같은 그림이 두 회사에) — 먼저 나온 회사만 두고 나머지는 이름만
+        seen = {}
+        for c in v["cos"]:
+            f = "logo/%s.png" % c["logo"] if c.get("logo") else None
+            if not f or not f.startswith("logo/vc/") or not os.path.exists(f):
+                continue
+            h = hashlib.md5(open(f, "rb").read()).hexdigest()
+            if h in seen:
+                print("  같은 로고 그림: %s ← %s (뒤쪽은 빼기)" % (seen[h], c["en"] if "en" in c else c["n"]))
+                c["logo"] = None
+                c.pop("wide", None)
+                os.remove(f)
+            else:
+                seen[h] = c.get("en") or c["n"]
     bad = [v["id"] for v in vcs if len(v["cos"]) < 5]
     if bad or len(vcs) < 3:
         print("검증 실패 — 저장 안 함:", bad, len(vcs))
