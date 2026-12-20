@@ -2154,7 +2154,7 @@
       return JJ('./data/vc.json').then(function (j) {
         var v = (j && j.vcs || []).filter(function (x) { return x.id === (vid || 'altos'); })[0];
         if (!v || !v.cos.length) throw new Error('이 투자사 자료를 모으는 중이에요');
-        var all = v.cos.slice().sort(function (a, b) { return (b.logo ? 1 : 0) - (a.logo ? 1 : 0) || (a.exit ? 1 : 0) - (b.exit ? 1 : 0); });   // 로고 있는 회사 먼저 (홈페이지 순서 유지)
+        var hg = function (c) { return /[가-힣]/.test(c.n) ? 0 : 1; }, all = v.cos.slice().sort(function (a, b) { return (b.logo ? 1 : 0) - (a.logo ? 1 : 0) || hg(a) - hg(b) || (a.exit ? 1 : 0) - (b.exit ? 1 : 0); });   // 로고 있는 회사 → 한국에 알려진 회사(한글 이름) 먼저 (그 안에서는 홈페이지 순서)
         var n = Math.min(all.length, K('vcwall', 'n', 40)), items = all.slice(0, n).map(function (c) { return { n: c.n, exit: !!c.exit, logoSrc: c.logo ? './logo/' + c.logo + '.png' : null }; });
         return Promise.all(items.map(function (it) { return it.logoSrc ? img(it.logoSrc).then(function (i) { it.logo = i; }).catch(function () {}) : null; })).then(function () {
           return { fn: 'logowall', o: { vc: v.n, total: all.length, tiles: true, left: true, tail: /[가이]$/, cols: Math.max(4, Math.ceil(Math.sqrt(items.length * 0.9))), groups: [{ n: '', items: items }],
