@@ -1,6 +1,6 @@
 # 돈굴돈굴 카드 목록 — AI 에이전트용 안내
 
-갱신: 2026-12-20 14:37 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
+갱신: 2026-12-20 21:15 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
 사이트: https://heecheoldo.github.io/earnings-card2/
 기계용 전체 자료: https://heecheoldo.github.io/earnings-card2/catalog.json
 
@@ -23,7 +23,7 @@
 ### 2. 해외 실적 — https://heecheoldo.github.io/earnings-card2/us.html
 만드는 카드: 미국 상장사 한 곳의 실적 카드 (SEC 공시). 원화/달러 표시 고르기. 최근 10년·10분기·배당.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/us.html?code=AAPL
-고를 수 있는 대상: 645개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/us.txt
+고를 수 있는 대상: 1,462개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/us.txt
 선택 — 시작 연도: 2017년 / 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년
 선택 — 끝 연도: 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년 / 2026년
 단추: 최근 10년 / 최근 10분기 / 배당금
@@ -38,7 +38,7 @@
 ### 4. 돈의 흐름 — https://heecheoldo.github.io/earnings-card2/flow.html
 만드는 카드: 회사 한 곳의 손익 흐름(매출→원가→영업이익→순이익) 생키 그림. 국내·미국·비상장. 누적 보기 가능. MP4·GIF 영상도.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/flow.html?k=sankey&o=kr:005930
-고를 수 있는 대상: 3,355개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/flow.txt
+고를 수 있는 대상: 3,945개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/flow.txt
 
 ### 5. 주가 추이 — https://heecheoldo.github.io/earnings-card2/price.html
 만드는 카드: 종목·지수·코인 주가 선 그래프 (올해·1개월~10년·전체). 여러 종목 비교 가능. MP4·GIF 영상도.
@@ -71,7 +71,7 @@
 ### 10. 시가총액 — https://heecheoldo.github.io/earnings-card2/mcap.html
 만드는 카드: 시가총액 원(버블) 그림 TOP 10~50 (시장·업종·테마·미국 섹터, 연도별).
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/mcap.html
-선택 — 시장: 코스피 / 코스닥 / 국내 전체 (코스피+코스닥) / 업종별… / 테마별… / 미국 / 국내+미국 / 미국 섹터별… / 미국 업종별…
+선택 — 시장: 코스피 / 코스닥 / 국내 전체 (코스피+코스닥) / 업종별… / 테마별… / 미국 / 국내+미국 / 전 세계 기업 / 미국 섹터별… / 미국 업종별…
 선택 — 순위 개수: TOP 10 / TOP 20 / TOP 30 / TOP 50
 선택 — 연도: 현재 / 2025년 말 / 2024년 말 / 2023년 말 / 2022년 말 / 2021년 말 / 2020년 말 / 2019년 말 / 2018년 말 / 2017년 말 / 2016년 말 / 2015년 말 / 2014년 말 / 2013년 말 / 2012년 말 / 2011년 말 / 2010년 말 / 2009년 말 / 2008년 말 / 2007년 말 / 2006년 말 / 2005년 말 / 2004년 말 / 2003년 말 / 2002년 말 / 2001년 말 / 2000년 말 / 1999년 말 / 1998년 말 / 1997년 말 / 1996년 말 / 1995년 말
 
@@ -254,7 +254,13 @@
     · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=heatq&o=kospi
     · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=heatq&o=kosdaq
 - 미국 배당왕 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=divking
+    · 로고 모음 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=divking&o=grid
+    · 연수 막대 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=divking&o=bars
+    · 시작한 연대 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=divking&o=decade
 - 미국 배당귀족 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=divaris
+    · 로고 모음 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=divaris&o=grid
+    · 연수 막대 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=divaris&o=bars
+    · 시작한 연대 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=divaris&o=decade
 - VC가 초기 투자한 회사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=vcwall
     · 알토스벤처스 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=vcwall&o=altos
     · 프라이머 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=vcwall&o=primer
