@@ -244,7 +244,7 @@
         } else logoAt(X, it.logo, cx, cy, lr);
         X.globalAlpha = 1;
         var nf = nf0; X.fillStyle = it.exit ? T.soft : T.ink; X.textAlign = 'center';
-        var nfx = nf; X.font = font(800, nfx); while (nfx > Math.max(10, nf * 0.5) && X.measureText(it.n).width > cw - 4) { nfx--; X.font = font(800, nfx); }   // 긴 이름은 글자를 줄여서 (말줄임은 마지막에만)
+        var nfx = nf; X.font = font(800, nfx); if (it.alt && X.measureText(it.n).width > cw - 4) it = Object.assign({}, it, { n: it.alt });   // 이름이 칸보다 길면(글자를 줄여야 하면) 티커로 while (nfx > Math.max(10, nf * 0.5) && X.measureText(it.n).width > cw - 4) { nfx--; X.font = font(800, nfx); }   // 긴 이름은 글자를 줄여서 (말줄임은 마지막에만)
         if (!(o.tiles && !it.logo)) X.fillText(fit(X, it.n, cw - 4), cx, cy + (o.tiles ? th / 2 + 4 : lr) + nf + 4);
         if (it.sub) { X.fillStyle = it.c || T.up; X.font = font(900, nf); X.fillText(it.sub, cx, cy + (o.tiles ? th / 2 + 4 : lr) + nf * 2 + 9); }   // 로고 · 이름 · 숫자(연속 배당 연수 등)
       });

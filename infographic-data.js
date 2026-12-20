@@ -574,7 +574,7 @@
         .filter(function (r) { return r.n >= lo && r.n <= hi; }).sort(function (x, y) { return y.n - x.n || (x.t < y.t ? -1 : 1); });
       if (!rows.length) throw new Error('해당하는 회사가 없어요');
       var items = rows.map(function (r) {   // 전부 보여 준다
-         return { n: divName(r.t, ko(r.t, nm[r.t] || r.t)), sub: r.n + '년' + (r.cap ? '+' : ''), logoSrc: './logo/us/' + r.t + '.png', c: '#2E9E6B' }; });
+         return { n: divName(r.t, ko(r.t, nm[r.t] || r.t)), alt: r.t, sub: r.n + '년' + (r.cap ? '+' : ''), logoSrc: './logo/us/' + r.t + '.png', c: '#2E9E6B' }; });
       return Promise.all(items.map(function (it) { return img(it.logoSrc).then(function (i) { it.logo = i; }).catch(function () {}); })).then(function () {
         return { fn: 'logowall', o: { left: true, cnt: rows.length, more: rows.length - items.length, cols: Math.max(5, Math.ceil(Math.sqrt(items.length * 1.25))), groups: [{ n: '', items: items }],   // 배당귀족과 같은 격자 (회사가 많으면 칸을 늘린다)
             legend: rows.some(function (r) { return r.cap; }) ? "'+' = 확인된 기록 동안 줄곧 올림 (실제로는 더 길 수 있음)" : '' },
