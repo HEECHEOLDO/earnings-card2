@@ -102,7 +102,8 @@ def fetch(code):
     raise RuntimeError(last)
 
 
-WRONG = {"PRMB"}   # Primo Brands 에 Primoris 로고가 잡혔다 (2026-12)
+WRONG = {"PRMB",   # Primo Brands 에 Primoris 로고가 잡혔다 (2026-12)
+         "AIG", "LU", "TWX", "EMC", "SUNW", "WCOM"}   # 티커를 다른 회사가 물려받아 엉뚱한 로고(AMIH·루팍스·선웍스 등)가 잡힌다 — AIG·SUNW 는 위키데이터 공식 로고를 따로 넣음 (2026-12)
 
 
 def blank_png(png):
