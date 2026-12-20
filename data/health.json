@@ -1,12 +1,12 @@
 {
- "checked": "2026-12-19 13:56",
+ "checked": "2026-12-20 13:45",
  "status": "ok",
  "sources": [
   {
    "key": "kr",
    "name": "국내 실적",
    "page": "index.html",
-   "last": "2026-12-19",
+   "last": "2026-12-20",
    "days": 0,
    "status": "ok",
    "msg": "정상",
@@ -16,17 +16,17 @@
    "key": "us",
    "name": "해외 실적",
    "page": "us.html",
-   "last": "2026-12-19",
+   "last": "2026-12-20",
    "days": 0,
    "status": "ok",
    "msg": "정상",
-   "note": "643종목"
+   "note": "645종목"
   },
   {
    "key": "unlisted",
    "name": "비상장 실적 (정기보고서)",
    "page": "unlisted.html",
-   "last": "2026-12-19",
+   "last": "2026-12-20",
    "days": 0,
    "status": "ok",
    "msg": "정상",
@@ -36,7 +36,7 @@
    "key": "audit",
    "name": "비상장 실적 (감사보고서)",
    "page": "unlisted.html",
-   "last": "2026-12-19",
+   "last": "2026-12-20",
    "days": 0,
    "status": "ok",
    "msg": "정상",
@@ -47,7 +47,7 @@
    "name": "연간 수익률",
    "page": "returns.html",
    "last": "2026-12-19",
-   "days": 0,
+   "days": 1,
    "status": "ok",
    "msg": "정상",
    "note": "국내 3,015 · 해외 616종목"
@@ -57,7 +57,7 @@
    "name": "그때 샀다면 (해외 주가)",
    "page": "buy.html",
    "last": "2026-12-19",
-   "days": 0,
+   "days": 1,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -67,7 +67,7 @@
    "name": "시가총액",
    "page": "mcap.html",
    "last": "2026-12-18",
-   "days": 1,
+   "days": 2,
    "status": "ok",
    "msg": "정상",
    "note": "코스피 60 · 코스닥 60종목"
@@ -77,7 +77,7 @@
    "name": "미국 시가총액",
    "page": "mcap.html",
    "last": "2026-12-19",
-   "days": 0,
+   "days": 1,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -86,7 +86,7 @@
    "key": "rank",
    "name": "시총 순위",
    "page": "rank.html",
-   "last": "2026-12-18",
+   "last": "2026-12-19",
    "days": 1,
    "status": "ok",
    "msg": "정상",
@@ -97,7 +97,7 @@
    "name": "환율",
    "page": "buy.html",
    "last": "2026-12-19",
-   "days": 0,
+   "days": 1,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -106,8 +106,38 @@
    "key": "guru",
    "name": "포트폴리오 (13F)",
    "page": "guru.html",
-   "last": "2026-12-19",
+   "last": "2026-12-20",
    "days": 0,
+   "status": "ok",
+   "msg": "정상",
+   "note": ""
+  },
+  {
+   "key": "chart_kr",
+   "name": "국내 주가 (주가 탭)",
+   "page": "price.html",
+   "last": "2026-12-18",
+   "days": 2,
+   "status": "ok",
+   "msg": "정상",
+   "note": ""
+  },
+  {
+   "key": "chart_us",
+   "name": "미국 주가 (주가 탭)",
+   "page": "price.html",
+   "last": "2026-12-18",
+   "days": 2,
+   "status": "ok",
+   "msg": "정상",
+   "note": ""
+  },
+  {
+   "key": "idx_us",
+   "name": "미국 지수",
+   "page": "price.html",
+   "last": "2026-12-18",
+   "days": 2,
    "status": "ok",
    "msg": "정상",
    "note": ""
