@@ -5,5 +5,5 @@ t = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Moz
 recs = re.split(r"\x00\x00\x00\x02id\x0c", t)
 for r in recs[1:40]:
     nm = re.search(r"zS8FaZ3BI\x0c\x00\x00\x00.([^\x00]+)", r)
-    imgs = re.findall(r"\t([A-Za-z0-9_-]{9})\n\x00\x00\x00.\{\"src\":\"https://framerusercontent\.com/images/([A-Za-z0-9]{6})", r)
+    imgs = re.findall(r"([A-Za-z0-9_-]{9})[^A-Za-z0-9{]{1,10}\{\"src\":\"https://framerusercontent\.com/images/([A-Za-z0-9]{6})", r)
     print("## R", nm.group(1) if nm else None, imgs, flush=True)
