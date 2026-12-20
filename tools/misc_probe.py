@@ -1,9 +1,11 @@
-"""시험 (출력만): 슈어디비던드 배당왕 명단 구조"""
+"""시험 (출력만): 알토스 포트폴리오 로고·링크"""
 import re, urllib.request
-H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36", "Accept-Language": "en-US"}
-t = urllib.request.urlopen(urllib.request.Request("https://www.suredividend.com/dividend-kings/", headers=H), timeout=40).read().decode("utf-8", "ignore")
-for w in ("Kimberly", "Gorman", "Dover"):
-    for m in list(re.finditer(w, t))[:3]:
-        print("## CTX", w, re.sub(r"\s+", " ", t[m.start() - 250:m.start() + 150]), flush=True)
-print("## TABLES", len(re.findall(r"<table", t)), flush=True)
-print("## PAREN", sorted(set(re.findall(r"\(([A-Z]{1,5}(?:\.[A-Z])?)\)", t)))[:120], flush=True)
+H = {"User-Agent": "Mozilla/5.0"}
+for u in ["https://altos.vc", "https://altos.vc/portfolio", "https://altos.vc/companies"]:
+    try:
+        t = urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=30).read().decode("utf-8", "ignore")
+    except Exception as e:
+        print("## ERR", u, e, flush=True); continue
+    print("## URL", u, len(t), "imgs", len(re.findall(r"<img", t)), flush=True)
+    i = t.find("Achilles"); print("## A", re.sub(r"\s+", " ", t[max(0, i - 2500):i + 200]), flush=True)
+    print("## HREF", sorted(set(re.findall(r'href="(https?://[^"]+)"', t)))[:80], flush=True)
