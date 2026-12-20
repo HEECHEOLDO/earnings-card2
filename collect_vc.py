@@ -282,20 +282,27 @@ def main():
     elif "altos" in oldv:
         vcs.append(oldv["altos"])
     import hashlib
-    for v in vcs:     # 투자사 홈페이지가 다른 회사 로고를 잘못 붙여 둔 곳(같은 그림이 두 회사에) — 먼저 나온 회사만 두고 나머지는 이름만
-        seen = {}
+    for v in vcs:     # 투자사 홈페이지가 다른 회사 로고를 잘못 붙여 둔 곳(같은 그림이 여러 회사에)
+        grp = {}
         for c in v["cos"]:
             f = "logo/%s.png" % c["logo"] if c.get("logo") else None
-            if not f or not f.startswith("logo/vc/") or not os.path.exists(f):
+            if f and f.startswith("logo/vc/") and os.path.exists(f):
+                grp.setdefault(hashlib.md5(open(f, "rb").read()).hexdigest(), []).append(c)
+        for cs in grp.values():
+            if len(cs) < 2:
                 continue
-            h = hashlib.md5(open(f, "rb").read()).hexdigest()
-            if h in seen:
-                print("  같은 로고 그림: %s ← %s (뒤쪽은 빼기)" % (seen[h], c["en"] if "en" in c else c["n"]))
-                c["logo"] = None
+            ko = [c for c in cs if c.get("en") in ALTOS_KO]
+            keep = None if ko else cs[0]     # 국내 회사가 끼어 있으면 누구 것인지 확실치 않아 모두 빼고 사이트에 있는 그 회사 로고로
+            print("  같은 로고 그림: %s → %s" % ([c.get("en") or c["n"] for c in cs], keep and (keep.get("en") or keep["n"])))
+            for c in cs:
+                if c is keep:
+                    continue
+                f = "logo/%s.png" % c["logo"]
+                if os.path.exists(f) and c["logo"].startswith("vc/"):
+                    os.remove(f)
                 c.pop("wide", None)
-                os.remove(f)
-            else:
-                seen[h] = c.get("en") or c["n"]
+                k = ALTOS_KO.get(c.get("en"))
+                c["logo"] = k[1] if k and k[1] else None
     bad = [v["id"] for v in vcs if len(v["cos"]) < 5]
     if bad or len(vcs) < 3:
         print("검증 실패 — 저장 안 함:", bad, len(vcs))
