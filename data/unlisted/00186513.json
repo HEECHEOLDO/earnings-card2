@@ -8,7 +8,7 @@
  "brand": "세븐일레븐",
  "basis": "연결·별도",
  "q_method": "strict",
- "updated": "2026-11-16",
+ "updated": "2026-12-21",
  "annual": [
   {
    "p": 2023,
@@ -18,10 +18,10 @@
    "assets": 25825.4,
    "liab": 20926.9,
    "equity": 4898.5,
-   "dps": null,
+   "dps": 0.0,
    "payout": 0.0,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 0.0
   },
   {
    "p": 2024,
@@ -31,10 +31,10 @@
    "assets": 22440.5,
    "liab": 18748.7,
    "equity": 3691.8,
-   "dps": null,
+   "dps": 0.0,
    "payout": 0.0,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 0.0
   },
   {
    "p": 2025,
@@ -44,10 +44,10 @@
    "assets": 18828.3,
    "liab": 15296.1,
    "equity": 3532.2,
-   "dps": null,
+   "dps": 0.0,
    "payout": 0.0,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 0.0
   }
  ],
  "quarterly": [
