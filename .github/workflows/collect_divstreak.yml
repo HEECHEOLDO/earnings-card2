@@ -1,8 +1,14 @@
 name: 미국 배당 연속 인상 연수
 on:
   schedule:
-    - cron: '17 22 3 * *'      # 매달 4일 07:17 KST
+    - cron: '17 22 3 * *'      # 매달 4일 07:17 KST — 야후 전체 기록까지
+    - cron: '43 21 * * *'      # 매일 06:43 KST — 배당왕·배당귀족 목록만 (가벼운 갱신)
   workflow_dispatch:
+    inputs:
+      light:
+        description: '목록만 (야후 기록 건너뜀)'
+        type: boolean
+        default: false
 concurrency:
   group: divstreak
   cancel-in-progress: false
@@ -18,6 +24,8 @@ jobs:
         with:
           python-version: '3.11'
       - name: 배당 기록 읽고 연속 인상 연수 계산 (검증 실패면 저장 안 함)
+        env:
+          LIGHT: ${{ (github.event.schedule == '43 21 * * *' || inputs.light) && '1' || '' }}
         run: python3 collect_divstreak.py
       - name: 저장
         run: |

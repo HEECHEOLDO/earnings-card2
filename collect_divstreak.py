@@ -171,7 +171,11 @@ def main():
     ref = None if only else ref_kings()
     todo = list(only or tickers())
     todo += [t for t in list(ref or {}) + list(dvk) + list(dva) if t not in todo]
-    for rnd in range(3):                       # 야후가 잠깐 막는 종목이 있어 못 받은 것만 쉬었다가 두 번 더
+    if os.environ.get("LIGHT") and old.get("items"):    # 매일 도는 가벼운 갱신: 배당왕·배당귀족 목록만 새로 읽고, 야후 전체 기록(대조용)은 매달 한 번
+        items = dict(old["items"])
+        todo = []
+        print("가벼운 갱신 — 야후 기록은 지난 것(%s) 그대로" % old.get("asof"))
+    for rnd in range(3 if todo else 0):        # 야후가 잠깐 막는 종목이 있어 못 받은 것만 쉬었다가 두 번 더
         miss2 = []
         for t in todo:
             xs = divs(t)
