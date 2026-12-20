@@ -337,19 +337,24 @@
         var ex = p.cx + vx * t - q.cx, ey = p.cy + vy * t - q.cy; return ex * ex + ey * ey < (rr0 + 3) * (rr0 + 3); }) ||
         labs.some(function (q) { for (var k = 1; k < 20; k++) { var px = p.cx + (tx - p.cx) * k / 20, py = p.cy + (ty - p.cy) * k / 20; if (px > q.x0 && px < q.x1 && py > q.y0 && py < q.y1) return true; } return false; });   /* 다른 이름표도 지나가지 않게 */
     }, labs = [];
+    var gap = function (q, b) { var gx = Math.max(b.x0 - q.cx, 0, q.cx - b.x1), gy = Math.max(b.y0 - q.cy, 0, q.cy - b.y1); return Math.sqrt(gx * gx + gy * gy) - rr0; };
+    var closer = function (p, b) { var me = gap(p, b); return pts.some(function (q) { return q !== p && gap(q, b) < me + 10; }); };   /* 붙인 이름표가 남의 얼굴에 더 가까우면 헷갈리니 안 씀 */
     var base0 = boxes.slice();
     function place(order) {                    // 이름표 자리 정하기 (그리지 않고) — 차례를 바꿔 가며 가장 좋은 배치를 고른다
       boxes = base0.slice(); labs = []; var res = [], fail = 0, far = 0, dsum = 0;
       order.forEach(function (p) {
         X.font = font(800, 21); var w1 = X.measureText(p.n).width; X.font = font(700, 18); var sub = p.r + '% · ' + p.yrs + '년', w2 = X.measureText(sub).width, w = Math.max(w1, w2), h = 46;
-      var cand = [[p.cx + rr0 + 8, p.cy - h / 2, 'left'], [p.cx - rr0 - 8 - w, p.cy - h / 2, 'left'], [p.cx - w / 2, p.cy - rr0 - 6 - h, 'left'], [p.cx - w / 2, p.cy + rr0 + 6, 'left'],
-        [p.cx + rr0 + 8, p.cy - h - 4, 'left'], [p.cx + rr0 + 8, p.cy + 4, 'left'], [p.cx - rr0 - 8 - w, p.cy - h - 4, 'left'], [p.cx - rr0 - 8 - w, p.cy + 4, 'left'], [p.cx - w / 2, p.cy + rr0 + 6 + h, 'left'], [p.cx - w / 2, p.cy - rr0 - 12 - 2 * h, 'left'], [p.cx + rr0 + 8, p.cy + h, 'left'], [p.cx - rr0 - 8 - w, p.cy + h, 'left'], [p.cx + rr0 + 8, p.cy - 2 * h, 'left'], [p.cx - rr0 - 8 - w, p.cy - 2 * h, 'left']];
+      var cand = [], g = 6;                     /* 원 바로 옆 (붙여서) — 오른쪽·왼쪽은 위아래로, 위·아래는 좌우로 밀어 보며 */
+      for (var sl = 0; sl <= 8; sl++) { var f = sl / 8, dy = (f - 0.5) * (h + 2 * rr0) * 0.9, dx = (f - 0.5) * (w + 2 * rr0) * 0.9;
+        cand.push([p.cx + rr0 + g, p.cy - h / 2 + dy], [p.cx - rr0 - g - w, p.cy - h / 2 + dy], [p.cx - w / 2 + dx, p.cy - rr0 - g - h], [p.cx - w / 2 + dx, p.cy + rr0 + g]); }
+      cand.sort(function (a, b) { return Math.abs(a[1] + h / 2 - p.cy) + Math.abs(a[0] + w / 2 - p.cx) * 0.3 - (Math.abs(b[1] + h / 2 - p.cy) + Math.abs(b[0] + w / 2 - p.cx) * 0.3); });
+      var NEAR = cand.length;
       for (var dd = 1; dd <= 3; dd++) for (var ang = 0; ang < 16; ang++) { var th = ang / 16 * 2 * Math.PI, dist = rr0 + 14 + dd * 34; cand.push([p.cx + Math.cos(th) * dist - (Math.cos(th) < -0.3 ? w : Math.cos(th) > 0.3 ? 0 : w / 2), p.cy + Math.sin(th) * dist - h / 2, 'left']); }   // 그래도 없으면 둘레를 돌며 더 멀리
         for (var i = 0; i < cand.length; i++) { var c = cand[i], b = { x0: c[0] - 10, x1: c[0] + w + 10, y0: c[1] - 1, y1: c[1] + h + 1 };
-          if (!hit(b) && !(i >= 8 && cross(p, b))) { boxes.push(b); labs.push(b); res.push([p, c, b, i >= 8, sub]); if (i >= 8) far++; var gx = Math.max(b.x0 - p.cx, 0, p.cx - b.x1), gy = Math.max(b.y0 - p.cy, 0, p.cy - b.y1); dsum += Math.sqrt(gx * gx + gy * gy); return; } }
+          if (!hit(b) && !(i >= NEAR && cross(p, b)) && !(i < NEAR && closer(p, b))) { boxes.push(b); labs.push(b); res.push([p, c, b, i >= NEAR, sub]); if (i >= NEAR) far++; var gx = Math.max(b.x0 - p.cx, 0, p.cx - b.x1), gy = Math.max(b.y0 - p.cy, 0, p.cy - b.y1); dsum += Math.sqrt(gx * gx + gy * gy); return; } }
         fail++;
       });
-      return { res: res, score: fail * 100000 + far * 300 + dsum };   /* 다 놓고 · 선 적게 · 원 가까이 */
+      return { res: res, score: fail * 100000 + far * 5000 + dsum };   /* 다 놓고 · 선 적게 · 원 가까이 */
     }
     var orders = [pts.slice().sort(function (a, b) { return b.r - a.r; }), pts.slice().sort(function (a, b) { return a.r - b.r; }), pts.slice().sort(function (a, b) { return a.yrs - b.yrs; }), pts.slice().sort(function (a, b) { return b.yrs - a.yrs; })];
     var seed = 7; for (var k = 0; k < 200; k++) { var o2 = pts.slice(); for (var m = o2.length - 1; m > 0; m--) { seed = (seed * 9301 + 49297) % 233280; var jj = Math.floor(seed / 233280 * (m + 1)), tmp = o2[m]; o2[m] = o2[jj]; o2[jj] = tmp; } orders.push(o2); }
