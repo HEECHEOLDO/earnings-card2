@@ -1,15 +1,20 @@
-"""시험 (출력만): mp4-muxer 5.1.3 (MIT) 빌드 파일을 받아 base64 로 찍는다 — 영상 저장을 사이트에 넣으려고"""
-import base64, hashlib, io, json, tarfile, urllib.request
-meta = json.loads(urllib.request.urlopen("https://registry.npmjs.org/mp4-muxer/5.1.3", timeout=60).read())
-tgz = urllib.request.urlopen(meta["dist"]["tarball"], timeout=60).read()
-print("## SHA", meta["dist"].get("shasum"), hashlib.sha1(tgz).hexdigest(), meta.get("license"), flush=True)
-tf = tarfile.open(fileobj=io.BytesIO(tgz))
-print("## NAMES", [n for n in tf.getnames() if "build" in n], flush=True)
-nm = [n for n in tf.getnames() if n.endswith(".min.js") and "build" in n] or [n for n in tf.getnames() if n.endswith("mp4-muxer.js")]
-b = tf.extractfile(nm[0]).read()
-lic = tf.extractfile("package/LICENSE").read() if "package/LICENSE" in tf.getnames() else b""
-print("## LEN", len(b), flush=True)
-s = base64.b64encode(b).decode()
-for i in range(0, len(s), 3000):
-    print("## B64 %05d %s" % (i // 3000, s[i:i + 3000]), flush=True)
-print("## LIC", base64.b64encode(lic).decode(), flush=True)
+"""시험 (출력만): 미국 옛 대기업 로고 — 영어 위키백과 문서의 위키데이터 로고(P154)를 받아 base64 로"""
+import base64, io, json, urllib.parse, urllib.request
+UA = {"User-Agent": "earnings-card2 logo check (github.com/HEECHEOLDO/earnings-card2)"}
+T = {"AIG": "American International Group", "LU": "Lucent Technologies", "TWX": "Time Warner", "EMC": "Dell EMC", "SUNW": "Sun Microsystems",
+     "NT": "Nortel", "WCOM": "WorldCom", "YHOO": "Yahoo! Inc. (1995–2017)"}
+g = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=40).read()
+for tk, title in T.items():
+    try:
+        j = json.loads(g("https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageprops&ppprop=wikibase_item&titles=" + urllib.parse.quote(title)))
+        q = [p["pageprops"]["wikibase_item"] for p in j["query"]["pages"].values() if "pageprops" in p][0]
+        e = json.loads(g("https://www.wikidata.org/wiki/Special:EntityData/%s.json" % q))["entities"][q]
+        fs = [c["mainsnak"]["datavalue"]["value"] for c in e["claims"].get("P154", []) if "datavalue" in c["mainsnak"]]
+        lab = e["labels"].get("en", {}).get("value")
+        if not fs:
+            print("## NO", tk, title, q, lab, flush=True); continue
+        f = fs[0]
+        b = g("https://commons.wikimedia.org/wiki/Special:FilePath/%s?width=512" % urllib.parse.quote(f.replace(" ", "_")))
+        print("## IMG", tk, q, lab, "|", f, "|", len(b), base64.b64encode(b).decode(), flush=True)
+    except Exception as ex:
+        print("## ERR", tk, title, ex, flush=True)
