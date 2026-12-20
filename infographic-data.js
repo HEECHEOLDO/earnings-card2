@@ -2166,8 +2166,8 @@
     { id: 'legends', name: '전설적 투자자 수익률', icon: '🏆', draft: true, build: function () {   // 출처는 data/legends.json (공개 자료로 확인한 값만 · 수수료 뒤가 있으면 그 값)
       return JJ('./data/legends.json').then(function (j) {
         if (!j || !j.items || !j.items.length) throw new Error('자료를 모으는 중이에요');
-        return { fn: 'legendmap', o: { h1: '전설적 투자자들 / 얼마나 오래, 얼마나 벌었나', pts: j.items.map(function (x) { return { n: x.n.replace(/ \(.*\)/, ''), e: x.e, r: x.r, yrs: x.yrs }; }), c: '#2E9E6B' },
-          src: "'" + j.updated.slice(2, 4) + '.' + (+j.updated.slice(5, 7)) + '.' + (+j.updated.slice(8)) + ' 기준' };
+        return { fn: 'legendmap', o: { h1: '전설적 투자자들 / 얼마나 오래, 얼마나 벌었나', pts: j.items.map(function (x) { return { n: x.n.replace(/ \(.*\)/, ''), e: x.e, r: x.r, yrs: x.yrs, av: x.av }; }), c: '#2E9E6B', big: j.items.some(function (x) { return x.av; }) },
+          src: '', noSrc: true };   // 이 카드는 왼쪽 아래 날짜를 쓰지 않는다 (사용자 요청)
       });
     } },
     { id: 'vcwall', name: 'VC가 초기 투자한 회사', icon: '🚀', opts: [['altos', '알토스벤처스'], ['primer', '프라이머'], ['mashup', '매쉬업벤처스']], build: function (vid) {
@@ -2385,7 +2385,7 @@
         if (cur !== id || key !== keyOf()) return;
         // 카드 아래 한 줄은 날짜만, 제목 아래 회색 설명 줄은 넣지 않는다
         var a = r.asof || (id === 'voronoi' ? D.us.asof : D.asof) || '', p = a.split('-');
-        r.o.h2 = ''; r.o.note = ''; r.o.src = r.src || (p.length === 3 ? "'" + p[0].slice(2) + '년 ' + (+p[1]) + '월 ' + (+p[2]) + '일 ' + (r.tail || '종가 기준') : '');
+        r.o.h2 = ''; r.o.note = ''; r.o.src = r.noSrc ? '' : r.src || (p.length === 3 ? "'" + p[0].slice(2) + '년 ' + (+p[1]) + '월 ' + (+p[2]) + '일 ' + (r.tail || '종가 기준') : '');
         last = r; last.name = c.name + (list ? '_' + list.filter(function (o) { return o[0] === sel[id]; })[0][1] : '');
         if (!r.auto) r.auto = { k: '', h: (EMOJI[id] ? EMOJI[id] + ' ' : '') + (TITLE[id] ? TITLE[id](list ? sel[id] : undefined, r) : r.o.h1) };   // 빨간 윗줄은 쓰지 않는다 · 앞에 이모지
         r.auto.src = r.o.src;

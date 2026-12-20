@@ -303,30 +303,100 @@
   base.yrbars = yrbars;
 
 
+  /* 캐릭터 얼굴 (사진 아님 · 직접 그린 캐리커처) — a: {hair, top:'side'|'swept'|'full'|'thin'|'bald', glass:0|'thin'|'thick'|'round', beard:0|'short', brow, face:'round'|'long'|'square', tie, old:0|1, smile:0|1} */
+  var avatar = function (X, cx, cy, r, a, bg) { (window.CardTheme ? window.CardTheme.raw(avatar0) : avatar0)(X, cx, cy, r, a, bg); };   // 캐릭터 색은 어두운 화면에서도 그대로 (흰머리가 검게 바뀌지 않게)
+  function avatar0(X, cx, cy, r, a, bg) {
+    X.save(); X.beginPath(); X.arc(cx, cy, r, 0, 7); X.clip();
+    X.fillStyle = bg; X.fillRect(cx - r, cy - r, 2 * r, 2 * r);
+    var HC = { white: '#F1F0EC', gray: '#9EA3A9', silver: '#C9CCCF', dark: '#3E352F', sandy: '#B8A27E' }[a.hair] || '#9EA3A9', skin = '#F0C7A3', line = '#7A5440', s = r / 24;
+    var fw = a.face === 'long' ? 9.5 : a.face === 'square' ? 11 : 11.5, fh = a.face === 'long' ? 13.5 : a.face === 'round' ? 12 : 12.5;
+    X.fillStyle = '#26303D'; X.beginPath(); X.ellipse(cx, cy + 26 * s, 21 * s, 12 * s, 0, 0, 7); X.fill();                      // 양복
+    X.fillStyle = '#FFFFFF'; X.beginPath(); X.moveTo(cx - 6 * s, cy + 12 * s); X.lineTo(cx + 6 * s, cy + 12 * s); X.lineTo(cx, cy + 22 * s); X.closePath(); X.fill();
+    if (a.tie) { X.fillStyle = a.tie; X.beginPath(); X.moveTo(cx - 1.6 * s, cy + 13 * s); X.lineTo(cx + 1.6 * s, cy + 13 * s); X.lineTo(cx + 2.2 * s, cy + 22 * s); X.lineTo(cx - 2.2 * s, cy + 22 * s); X.closePath(); X.fill(); }
+    X.fillStyle = skin; X.fillRect(cx - 3.5 * s, cy + 8 * s, 7 * s, 6 * s);                                                        // 목
+    X.beginPath(); X.ellipse(cx - fw, cy, 2.2 * s, 3.2 * s, 0, 0, 7); X.ellipse(cx + fw, cy, 2.2 * s, 3.2 * s, 0, 0, 7); X.fill();   // 귀
+    X.beginPath(); if (a.face === 'square') { rr(X, cx - fw * s, cy - fh * s, 2 * fw * s, 2 * fh * s, 6 * s); } else X.ellipse(cx, cy, fw * s, fh * s, 0, 0, 7); X.fill();   // 얼굴
+    X.fillStyle = HC; var T0 = cy - fh * s;
+    if (a.top === 'bald') { X.fillRect(cx - (fw + 0.5) * s, cy - 6 * s, 3 * s, 7 * s); X.fillRect(cx + (fw - 2.5) * s, cy - 6 * s, 3 * s, 7 * s); X.fillStyle = 'rgba(255,255,255,0.35)'; X.beginPath(); X.ellipse(cx - 3 * s, T0 + 3 * s, 3 * s, 1.5 * s, -0.3, 0, 7); X.fill(); }
+    else if (a.top === 'thin') { X.beginPath(); X.ellipse(cx, T0 + 1.5 * s, (fw - 1) * s, 3 * s, 0, Math.PI, 0); X.fill(); X.fillRect(cx - (fw + 0.5) * s, cy - 8 * s, 3 * s, 8 * s); X.fillRect(cx + (fw - 2.5) * s, cy - 8 * s, 3 * s, 8 * s); }
+    else if (a.top === 'side') {   // 옆 가르마로 빗어 넘김 (버핏)
+      X.beginPath(); X.moveTo(cx - (fw + 1) * s, cy - 3 * s); X.quadraticCurveTo(cx - (fw + 2) * s, T0 - 5 * s, cx - 2 * s, T0 - 4.5 * s); X.quadraticCurveTo(cx + (fw + 3) * s, T0 - 5 * s, cx + (fw + 1) * s, cy - 3 * s);
+      X.lineTo(cx + (fw - 1.5) * s, cy - 6 * s); X.quadraticCurveTo(cx + 2 * s, T0 + 1 * s, cx - 4 * s, T0 + 2.5 * s); X.quadraticCurveTo(cx - (fw - 1) * s, T0 + 3 * s, cx - (fw - 1.5) * s, cy - 6 * s); X.closePath(); X.fill();
+      X.strokeStyle = 'rgba(0,0,0,0.18)'; X.lineWidth = 0.8 * s; X.beginPath(); X.moveTo(cx - 4 * s, T0 - 3.5 * s); X.lineTo(cx - 3 * s, T0 + 3 * s); X.stroke(); }
+    else if (a.top === 'swept') {  // 뒤로 넘긴 풍성한 머리 (린치·애크먼)
+      X.beginPath(); X.moveTo(cx - (fw + 1) * s, cy - 1 * s); X.quadraticCurveTo(cx - (fw + 1) * s, T0 - 7 * s, cx, T0 - 7 * s); X.quadraticCurveTo(cx + (fw + 1) * s, T0 - 7 * s, cx + (fw + 1) * s, cy - 1 * s);
+      X.lineTo(cx + (fw - 1) * s, cy - 2 * s); X.quadraticCurveTo(cx, T0 - 1 * s, cx - (fw - 1) * s, cy - 2 * s); X.closePath(); X.fill(); }
+    else { X.beginPath(); X.ellipse(cx, T0 + 2 * s, (fw + 1) * s, 6 * s, 0, Math.PI, 0); X.fill(); X.fillRect(cx - (fw + 1) * s, T0 + 2 * s, 3 * s, 8 * s); X.fillRect(cx + (fw - 2) * s, T0 + 2 * s, 3 * s, 8 * s); }
+    X.strokeStyle = a.brow || HC; X.lineWidth = 1.5 * s; X.lineCap = 'round'; X.beginPath(); X.moveTo(cx - 6.5 * s, cy - 5 * s); X.lineTo(cx - 2 * s, cy - 5.6 * s); X.moveTo(cx + 2 * s, cy - 5.6 * s); X.lineTo(cx + 6.5 * s, cy - 5 * s); X.stroke();   // 눈썹
+    X.fillStyle = '#2A2A2A'; X.beginPath(); X.arc(cx - 4 * s, cy - 1.5 * s, 1.1 * s, 0, 7); X.arc(cx + 4 * s, cy - 1.5 * s, 1.1 * s, 0, 7); X.fill();   // 눈
+    X.strokeStyle = line; X.lineWidth = 0.9 * s; X.beginPath(); X.moveTo(cx, cy - 1 * s); X.lineTo(cx - 1.2 * s, cy + 3 * s); X.lineTo(cx + 0.5 * s, cy + 3.2 * s); X.stroke();   // 코
+    if (a.old) { X.strokeStyle = 'rgba(122,84,64,0.45)'; X.beginPath(); X.moveTo(cx - 6 * s, cy + 3 * s); X.quadraticCurveTo(cx - 6.5 * s, cy + 6 * s, cx - 4.5 * s, cy + 8 * s); X.moveTo(cx + 6 * s, cy + 3 * s); X.quadraticCurveTo(cx + 6.5 * s, cy + 6 * s, cx + 4.5 * s, cy + 8 * s); X.stroke(); }
+    if (a.beard) { X.fillStyle = HC; X.beginPath(); X.moveTo(cx - (fw - 0.5) * s, cy + 1 * s); X.quadraticCurveTo(cx - fw * s, cy + (fh + 1) * s, cx, cy + (fh + 1.5) * s); X.quadraticCurveTo(cx + fw * s, cy + (fh + 1) * s, cx + (fw - 0.5) * s, cy + 1 * s);
+      X.quadraticCurveTo(cx + 4 * s, cy + 3.5 * s, cx, cy + 3.8 * s); X.quadraticCurveTo(cx - 4 * s, cy + 3.5 * s, cx - (fw - 0.5) * s, cy + 1 * s); X.closePath(); X.fill(); }
+    X.strokeStyle = a.beard ? '#5A3E30' : line; X.lineWidth = 1 * s; X.beginPath();
+    if (a.smile) X.arc(cx, cy + 4.5 * s, 3.4 * s, 0.15 * Math.PI, 0.85 * Math.PI); else { X.moveTo(cx - 2.8 * s, cy + 7 * s); X.lineTo(cx + 2.8 * s, cy + 7 * s); } X.stroke();   // 입
+    if (a.glass) { X.strokeStyle = '#151515'; X.lineWidth = (a.glass === 'thick' ? 1.9 : a.glass === 'round' ? 1.6 : 0.8) * s; X.beginPath();
+      if (a.glass === 'round') { X.arc(cx - 4 * s, cy - 1.5 * s, 3.6 * s, 0, 7); X.moveTo(cx + 7.6 * s, cy - 1.5 * s); X.arc(cx + 4 * s, cy - 1.5 * s, 3.6 * s, 0, 7); }
+      else { X.stroke(); rr(X, cx - 8 * s, cy - 4.5 * s, 7 * s, 5.5 * s, 1.5 * s); X.stroke(); rr(X, cx + 1 * s, cy - 4.5 * s, 7 * s, 5.5 * s, 1.5 * s); X.stroke(); X.beginPath(); }
+      X.moveTo(cx - 1 * s, cy - 2.2 * s); X.lineTo(cx + 1 * s, cy - 2.2 * s); X.stroke(); }
+    X.restore();
+  }
   /* 전설적 투자자 — 가로: 운용 기간(년, 로그) · 세로: 연평균 수익률. 사진 대신 영문 머리글자 원. o: {pts:[{n, e, r, yrs}], c} */
   function legendmap(X, o) {
     var R = X.__cardR || R0; head(X, o);
     var top = TOP + 30, bot = BOT - 70, x0 = L + 58, x1 = R - 10, pts = o.pts;
-    var ylo = 10, yhi = Math.ceil(Math.max.apply(null, pts.map(function (p) { return p.r; })) / 5) * 5 + 2;
+    var ylo = 12, yhi = Math.max(40, Math.max.apply(null, pts.map(function (p) { return p.r; })) * 1.08);   /* 세로도 로그 — 66% 한 명 때문에 나머지가 눌리지 않게 */
     var lx = function (v) { return x0 + (Math.log(v) - Math.log(8)) / (Math.log(70) - Math.log(8)) * (x1 - x0); };
-    var ly = function (v) { return bot - (v - ylo) / (yhi - ylo) * (bot - top); };
+    var ly = function (v) { return bot - (Math.log(v) - Math.log(ylo)) / (Math.log(yhi) - Math.log(ylo)) * (bot - top); };
     X.textBaseline = 'middle'; X.lineWidth = 1;
-    for (var t = ylo; t <= yhi; t += 5) { var yy = ly(t); X.strokeStyle = T.rule; X.beginPath(); X.moveTo(x0, yy); X.lineTo(x1, yy); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'right'; X.fillText(t + '%', x0 - 10, yy); }
+    [15, 20, 30, 40, 50, 70].filter(function (t) { return t >= ylo && t <= yhi; }).forEach(function (t) { var yy = ly(t); X.strokeStyle = T.rule; X.beginPath(); X.moveTo(x0, yy); X.lineTo(x1, yy); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'right'; X.fillText(t + '%', x0 - 10, yy); });
     [10, 20, 30, 40, 60].forEach(function (v) { var xx = lx(v); X.strokeStyle = T.rule; X.beginPath(); X.moveTo(xx, top); X.lineTo(xx, bot); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'center'; X.fillText(v + '년', xx, bot + 24); });
     X.fillStyle = T.ink; X.font = font(800, 21); X.textAlign = 'left'; X.fillText('↑ 연평균 수익률', x0, top - 22); X.textAlign = 'right'; X.fillText('운용한 기간 →', x1, bot + 54);
-    var rr0 = 24, boxes = pts.map(function (p) { var cx = lx(p.yrs), cy = ly(p.r); return { x0: cx - rr0, x1: cx + rr0, y0: cy - rr0, y1: cy + rr0 }; });
+    var rr0 = o.big ? 31 : 24, boxes = pts.map(function (p) { var cx = lx(p.yrs), cy = ly(p.r); return { x0: cx - rr0, x1: cx + rr0, y0: cy - rr0, y1: cy + rr0 }; });
     pts.forEach(function (p) { p.cx = lx(p.yrs); p.cy = ly(p.r); });
+    for (var it = 0; it < 40; it++) {          // 원끼리 겹치면 조금씩 밀어 낸다 (가까운 회사 두 곳 — 루안·냅 등)
+      var moved = false;
+      for (var i1 = 0; i1 < pts.length; i1++) for (var i2 = i1 + 1; i2 < pts.length; i2++) {
+        var A = pts[i1], Bq = pts[i2], dx = Bq.cx - A.cx, dy = Bq.cy - A.cy, d = Math.sqrt(dx * dx + dy * dy) || 0.01, need = 2 * rr0 + 6;
+        if (d < need) { var m = (need - d) / 2 + 0.5, ux = dx / d, uy = dy / d; A.cx -= ux * m; A.cy -= uy * m; Bq.cx += ux * m; Bq.cy += uy * m; moved = true; }
+      }
+      if (!moved) break;
+    }
+    boxes = pts.map(function (p) { return { x0: p.cx - rr0, x1: p.cx + rr0, y0: p.cy - rr0, y1: p.cy + rr0 }; });
     pts.forEach(function (p) {   // 원
+      if (p.av) { avatar(X, p.cx, p.cy, rr0, p.av, '#CFE8DA'); return; }
       X.fillStyle = o.c || '#2E9E6B'; X.beginPath(); X.arc(p.cx, p.cy, rr0, 0, 7); X.fill();
       X.fillStyle = '#ffffff'; X.font = font(900, 17); X.textAlign = 'center'; X.fillText(p.e, p.cx, p.cy + 1);
     });
     var hit = function (b) { return boxes.some(function (q) { return !(b.x1 < q.x0 || b.x0 > q.x1 || b.y1 < q.y0 || b.y0 > q.y1); }) || b.x0 < x0 + 4 || b.x1 > R + 20 || b.y0 < top - 40 || b.y1 > bot; };
-    pts.slice().sort(function (a, b) { return b.r - a.r; }).forEach(function (p) {   // 이름표: 오른쪽 → 왼쪽 → 위 → 아래, 겹치지 않는 자리
-      X.font = font(800, 21); var w1 = X.measureText(p.n).width; X.font = font(700, 18); var sub = p.r + '% · ' + p.yrs + '년', w2 = X.measureText(sub).width, w = Math.max(w1, w2), h = 46;
+    var cross = function (p, b) {             // 이름표까지 잇는 선이 다른 원을 지나가나
+      var tx = Math.max(b.x0, Math.min(p.cx, b.x1)), ty = b.y0 > p.cy ? b.y0 : b.y1;
+      return pts.some(function (q) { if (q === p) return false; var vx = tx - p.cx, vy = ty - p.cy, L2 = vx * vx + vy * vy || 1, t = Math.max(0, Math.min(1, ((q.cx - p.cx) * vx + (q.cy - p.cy) * vy) / L2));
+        var ex = p.cx + vx * t - q.cx, ey = p.cy + vy * t - q.cy; return ex * ex + ey * ey < (rr0 + 3) * (rr0 + 3); }) ||
+        labs.some(function (q) { for (var k = 1; k < 20; k++) { var px = p.cx + (tx - p.cx) * k / 20, py = p.cy + (ty - p.cy) * k / 20; if (px > q.x0 && px < q.x1 && py > q.y0 && py < q.y1) return true; } return false; });   /* 다른 이름표도 지나가지 않게 */
+    }, labs = [];
+    var base0 = boxes.slice();
+    function place(order) {                    // 이름표 자리 정하기 (그리지 않고) — 차례를 바꿔 가며 가장 좋은 배치를 고른다
+      boxes = base0.slice(); labs = []; var res = [], fail = 0, far = 0;
+      order.forEach(function (p) {
+        X.font = font(800, 21); var w1 = X.measureText(p.n).width; X.font = font(700, 18); var sub = p.r + '% · ' + p.yrs + '년', w2 = X.measureText(sub).width, w = Math.max(w1, w2), h = 46;
       var cand = [[p.cx + rr0 + 8, p.cy - h / 2, 'left'], [p.cx - rr0 - 8 - w, p.cy - h / 2, 'left'], [p.cx - w / 2, p.cy - rr0 - 6 - h, 'left'], [p.cx - w / 2, p.cy + rr0 + 6, 'left'],
-        [p.cx + rr0 + 8, p.cy - h - 4, 'left'], [p.cx + rr0 + 8, p.cy + 4, 'left'], [p.cx - rr0 - 8 - w, p.cy - h - 4, 'left'], [p.cx - rr0 - 8 - w, p.cy + 4, 'left']];
-      for (var i = 0; i < cand.length; i++) { var c = cand[i], b = { x0: c[0], x1: c[0] + w, y0: c[1], y1: c[1] + h };
-        if (!hit(b)) { boxes.push(b); X.textAlign = 'left'; X.fillStyle = T.ink; X.font = font(800, 21); X.fillText(p.n, c[0], c[1] + 12); X.fillStyle = o.c || '#2E9E6B'; X.font = font(700, 18); X.fillText(sub, c[0], c[1] + 36); return; } }
+        [p.cx + rr0 + 8, p.cy - h - 4, 'left'], [p.cx + rr0 + 8, p.cy + 4, 'left'], [p.cx - rr0 - 8 - w, p.cy - h - 4, 'left'], [p.cx - rr0 - 8 - w, p.cy + 4, 'left'], [p.cx - w / 2, p.cy + rr0 + 6 + h, 'left'], [p.cx - w / 2, p.cy - rr0 - 12 - 2 * h, 'left'], [p.cx + rr0 + 8, p.cy + h, 'left'], [p.cx - rr0 - 8 - w, p.cy + h, 'left'], [p.cx + rr0 + 8, p.cy - 2 * h, 'left'], [p.cx - rr0 - 8 - w, p.cy - 2 * h, 'left']];
+      for (var dd = 1; dd <= 3; dd++) for (var ang = 0; ang < 16; ang++) { var th = ang / 16 * 2 * Math.PI, dist = rr0 + 14 + dd * 34; cand.push([p.cx + Math.cos(th) * dist - (Math.cos(th) < -0.3 ? w : Math.cos(th) > 0.3 ? 0 : w / 2), p.cy + Math.sin(th) * dist - h / 2, 'left']); }   // 그래도 없으면 둘레를 돌며 더 멀리
+        for (var i = 0; i < cand.length; i++) { var c = cand[i], b = { x0: c[0] - 10, x1: c[0] + w + 10, y0: c[1] - 1, y1: c[1] + h + 1 };
+          if (!hit(b) && !(i >= 8 && cross(p, b))) { boxes.push(b); labs.push(b); res.push([p, c, b, i >= 8, sub]); if (i >= 8) far++; return; } }
+        fail++;
+      });
+      return { res: res, score: fail * 1000 + far };
+    }
+    var orders = [pts.slice().sort(function (a, b) { return b.r - a.r; }), pts.slice().sort(function (a, b) { return a.r - b.r; }), pts.slice().sort(function (a, b) { return a.yrs - b.yrs; }), pts.slice().sort(function (a, b) { return b.yrs - a.yrs; })];
+    var seed = 7; for (var k = 0; k < 60; k++) { var o2 = pts.slice(); for (var m = o2.length - 1; m > 0; m--) { seed = (seed * 9301 + 49297) % 233280; var jj = Math.floor(seed / 233280 * (m + 1)), tmp = o2[m]; o2[m] = o2[jj]; o2[jj] = tmp; } orders.push(o2); }
+    var best = null; orders.forEach(function (od) { var r1 = place(od); if (!best || r1.score < best.score) best = r1; });
+    best.res.forEach(function (e) {
+      var p = e[0], c = e[1], b = e[2];
+      if (e[3]) { X.strokeStyle = T.soft; X.lineWidth = 1.2; var tx2 = Math.max(b.x0, Math.min(p.cx, b.x1)), ty2 = b.y0 > p.cy ? b.y0 : b.y1, vl = Math.sqrt((tx2 - p.cx) * (tx2 - p.cx) + (ty2 - p.cy) * (ty2 - p.cy)) || 1;
+        X.beginPath(); X.moveTo(p.cx + (tx2 - p.cx) / vl * (rr0 + 2), p.cy + (ty2 - p.cy) / vl * (rr0 + 2)); X.lineTo(tx2, ty2); X.stroke(); }
+      X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillStyle = T.ink; X.font = font(800, 21); X.fillText(p.n, c[0], c[1] + 12); X.fillStyle = o.c || '#2E9E6B'; X.font = font(700, 18); X.fillText(e[4], c[0], c[1] + 36);
     });
     X.textBaseline = 'alphabetic'; foot(X, o.src);
   }
