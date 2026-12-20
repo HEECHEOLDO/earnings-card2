@@ -1,32 +1,7 @@
 {
- "checked": "2026-12-20 21:14",
- "rerun": [
-  {
-   "workflow": "catalog.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-20 09:13 UTC 예정)",
-   "reruns_today": 1,
-   "last": "2026-12-20T05:36:39Z",
-   "last_ok": "2026-12-20T05:36:39Z"
-  },
-  {
-   "workflow": "collect_cash.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-20 09:13 UTC 예정)",
-   "reruns_today": 1,
-   "last": "2026-12-20T02:20:47Z",
-   "last_ok": "2026-12-20T02:20:47Z"
-  }
- ],
+ "checked": "2026-12-20 23:37",
+ "rerun": [],
  "gave_up": [
-  {
-   "workflow": "collect_coins.yml",
-   "status": "gave_up",
-   "why": "예약 실행 빠짐 (12-20 09:17 UTC 예정)",
-   "reruns_today": 3,
-   "last": "2026-12-20T05:11:19Z",
-   "last_ok": "2026-12-20T05:11:19Z"
-  },
   {
    "workflow": "collect_prices.yml",
    "status": "gave_up",
