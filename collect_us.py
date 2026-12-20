@@ -57,6 +57,7 @@ INDEX_SOURCES = [
 CIK_OVERRIDE = {
     "XOM": "34088",
     "BLK": "2012383 1364742",
+    "SYY": "2134688 96021",       # 시스코 지주사 전환(2026) — 새 법인 + 옛 법인(Sysco Corp) 자료
 }
 
 BANK_REV = "zzBankTotalRevenue"
