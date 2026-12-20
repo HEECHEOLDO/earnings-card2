@@ -234,7 +234,7 @@
         y += 46;
       }
       g.items.forEach(function (it, i) {
-        var nl = g.items.length % cols, lastRow = Math.floor(i / cols) === Math.floor((g.items.length - 1) / cols) && nl, cx = L + cw * (i % cols) + cw / 2 + (lastRow ? (cols - nl) * cw / 2 : 0), cy = y + Math.floor(i / cols) * rh + lr + 6;   // 덜 찬 마지막 줄은 가운데로
+        var nl = g.items.length % cols, lastRow = Math.floor(i / cols) === Math.floor((g.items.length - 1) / cols) && nl, cx = L + cw * (i % cols) + cw / 2 + (lastRow && !o.left ? (cols - nl) * cw / 2 : 0), cy = y + Math.floor(i / cols) * rh + lr + 6;   // 덜 찬 마지막 줄은 가운데로
         var tw = cw - 14, th = Math.min(tw * 0.5, rh - (sub ? nf0 * 2 + 18 : nf0 + 14) - 8); if (o.tiles) cy = y + Math.floor(i / cols) * rh + th / 2 + 4;   // 네모 아래에 이름이 들어갈 자리를 먼저 남긴다
         X.globalAlpha = it.exit ? 0.55 : 1;
         if (o.tiles) {   // 가로로 긴 로고(워드마크)·로고 없는 회사 — 둥근 네모 안에 로고, 없으면 이름

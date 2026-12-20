@@ -3,7 +3,7 @@
 
 자료는 투자사 공식 홈페이지 포트폴리오 화면만 쓴다 (로그인·유료 사이트는 안 씀).
  - 매쉬업벤처스: 회사 카드마다 이름 + 로고 그림 (홈페이지에 올린 로고를 그대로 받는다)
- - 프라이머: 포트폴리오 노트 제목 + 회사 홈페이지 주소 → 그 홈페이지의 아이콘(apple-touch-icon·큰 favicon)
+ - 프라이머: 포트폴리오 노트 제목 + 노트 대표 그림(프라이머가 올린 회사 로고). 없으면 회사 홈페이지 아이콘
  - 알토스벤처스: 회사 이름(현재·회수). 로고는 회사 줄을 눌러 펼치면 나오는 알토스가 올린 로고 그림
    (화면을 실제로 열어야 보여서 브라우저(playwright)로 하나씩 펼쳐 읽는다). 못 받으면 사이트에 있는 같은 회사 로고(이름 대조표)
 로고를 못 받은 회사는 이름만 (틀린 그림을 붙이지 않는다).
@@ -69,14 +69,15 @@ def primer():
         return None
     t = t.replace('\\"', '"')
     out, seen = [], set()
-    for m in re.finditer(r'"type":"note","channel":null,"post":null,"note":\{"id":"[^"]+".{0,200}?"title":"(.*?)","visibility".{0,1500}?"customField":(\{[^{}]*\})', t, re.S):
+    for m in re.finditer(r'"type":"note","channel":null,"post":null,"note":\{"id":"[^"]+".{0,200}?"title":"(.*?)","visibility".{0,1500}?"customField":(\{[^{}]*\})(.{0,400}?"representativeImage":\{"blockId":"[^"]*","path":"([^"]+)")?', t, re.S):
         title = html.unescape(m.group(1)).strip()
         site = re.findall(r'"(https?://[^"]+)"', m.group(2))
         nm = re.sub(r"\s*\(.*?\)\s*$", "", title).strip()
         if not nm or nm in seen or re.search(r'["\\{}]|^primer', nm, re.I) or len(nm) > 30:   # 회사 이름이 아닌 노트(소개 글 등)는 뺀다
             continue
         seen.add(nm)
-        out.append({"n": nm, "exit": bool(re.search(r"매각|상장|인수|IPO|exit", title, re.I)), "site": site[0] if site else None})
+        img = m.group(4).replace("\\u0026", "&") if m.group(4) else None     # 프라이머가 노트에 올린 회사 로고 그림
+        out.append({"n": nm, "exit": bool(re.search(r"매각|상장|인수|IPO|exit", title, re.I)), "site": site[0] if site else None, "img": img})
     return out
 
 
@@ -195,8 +196,8 @@ def main():
         cos = []
         for i, c in enumerate(p):
             path = "logo/vc/primer/%03d.png" % i
-            ok = False
-            if c["site"]:
+            ok = bool(c.get("img")) and save_logo(get(c["img"], binary=True) or b"", path, min_px=96)
+            if not ok and c["site"]:
                 ic = site_icon(c["site"])
                 ok = bool(ic) and save_logo(get(ic, binary=True) or b"", path, min_px=96)
             cos.append({"n": c["n"], "logo": path[5:-4] if ok else None, "exit": c["exit"]})
