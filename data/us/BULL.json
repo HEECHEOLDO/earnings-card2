@@ -1,0 +1,86 @@
+{
+ "name": "BULL",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Webull Corporation",
+ "code": "BULL",
+ "cik": [
+  "0001866364"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 388.3,
+   "op": 65.7,
+   "ni": 50.1,
+   "assets": null,
+   "liab": null,
+   "equity": -1452.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 389.6,
+   "op": 20.2,
+   "ni": 6.1,
+   "assets": 1260.1,
+   "liab": 695.9,
+   "equity": -1762.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 390.2,
+   "op": -12.1,
+   "ni": -22.7,
+   "assets": 2068.7,
+   "liab": 1461.9,
+   "equity": -2255.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 571.0,
+   "op": 45.2,
+   "ni": 24.8,
+   "assets": 3880.9,
+   "liab": 2864.4,
+   "equity": 1016.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 89.9,
+   "op": -10.3,
+   "ni": -11.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 131.5,
+   "op": -21.4,
+   "ni": -28.3
+  }
+ ]
+}

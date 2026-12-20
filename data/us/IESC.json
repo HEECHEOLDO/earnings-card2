@@ -1,0 +1,220 @@
+{
+ "name": "IESC",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "IES Holdings, Inc.",
+ "code": "IESC",
+ "cik": [
+  "0001048268"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 810.7,
+   "op": 20.3,
+   "ni": 13.4,
+   "assets": 424.5,
+   "liab": 184.5,
+   "equity": 236.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 876.8,
+   "op": 26.0,
+   "ni": -14.2,
+   "assets": 422.0,
+   "liab": 198.4,
+   "equity": 220.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1077.0,
+   "op": 41.9,
+   "ni": 33.2,
+   "assets": 445.3,
+   "liab": 195.7,
+   "equity": 246.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1190.9,
+   "op": 50.1,
+   "ni": 41.6,
+   "assets": 560.5,
+   "liab": 275.4,
+   "equity": 283.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1536.5,
+   "op": 85.6,
+   "ni": 66.7,
+   "assets": 766.6,
+   "liab": 396.1,
+   "equity": 346.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2166.8,
+   "op": 56.0,
+   "ni": 34.8,
+   "assets": 934.7,
+   "liab": 544.2,
+   "equity": 361.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2377.2,
+   "op": 159.8,
+   "ni": 108.3,
+   "assets": 981.6,
+   "liab": 481.7,
+   "equity": 450.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2884.4,
+   "op": 300.9,
+   "ni": 219.1,
+   "assets": 1244.0,
+   "liab": 591.9,
+   "equity": 611.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3371.5,
+   "op": 383.5,
+   "ni": 306.0,
+   "assets": 1595.7,
+   "liab": 707.7,
+   "equity": 884.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 4477.9,
+   "op": 605.7,
+   "ni": 536.6,
+   "assets": 2721.9,
+   "liab": 1306.6,
+   "equity": 1409.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 768.4,
+   "op": 90.2,
+   "ni": 66.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 775.8,
+   "op": 75.0,
+   "ni": null
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 749.5,
+   "op": 74.6,
+   "ni": 57.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 834.0,
+   "op": 92.7,
+   "ni": 72.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 890.2,
+   "op": 111.9,
+   "ni": 79.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 897.8,
+   "op": 104.3,
+   "ni": 102.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 871.0,
+   "op": 97.7,
+   "ni": 91.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 974.3,
+   "op": 112.3,
+   "ni": 110.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1242.7,
+   "op": 178.5,
+   "ni": 153.5
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1390.0,
+   "op": 217.2,
+   "ni": 182.8
+  }
+ ]
+}

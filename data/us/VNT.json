@@ -1,0 +1,194 @@
+{
+ "name": "VNT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Vontier Corporation",
+ "code": "VNT",
+ "cik": [
+  "0001786842"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 2665.9,
+   "op": 499.6,
+   "ni": 385.5,
+   "assets": null,
+   "liab": null,
+   "equity": 1792.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2772.1,
+   "op": 563.1,
+   "ni": 436.5,
+   "assets": 2828.9,
+   "liab": null,
+   "equity": 1799.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2704.6,
+   "op": 468.2,
+   "ni": 342.0,
+   "assets": 3073.0,
+   "liab": null,
+   "equity": 191.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2990.7,
+   "op": 582.2,
+   "ni": 413.0,
+   "assets": 4349.8,
+   "liab": 3776.1,
+   "equity": 573.7,
+   "dps": 0.025,
+   "payout": 3.1,
+   "yield": null,
+   "dps_adj": 0.025
+  },
+  {
+   "p": 2022,
+   "rev": 3184.4,
+   "op": 577.9,
+   "ni": 401.3,
+   "assets": 4343.3,
+   "liab": 3763.8,
+   "equity": 579.5,
+   "dps": 0.025,
+   "payout": 4.0,
+   "yield": null,
+   "dps_adj": 0.025
+  },
+  {
+   "p": 2023,
+   "rev": 3095.2,
+   "op": 543.4,
+   "ni": 376.9,
+   "assets": 4294.0,
+   "liab": 3398.4,
+   "equity": 895.6,
+   "dps": 0.025,
+   "payout": 4.1,
+   "yield": null,
+   "dps_adj": 0.025
+  },
+  {
+   "p": 2024,
+   "rev": 2979.0,
+   "op": 537.0,
+   "ni": 422.2,
+   "assets": 4310.5,
+   "liab": 3250.6,
+   "equity": 1059.9,
+   "dps": 0.025,
+   "payout": 3.6,
+   "yield": null,
+   "dps_adj": 0.025
+  },
+  {
+   "p": 2025,
+   "rev": 3075.6,
+   "op": 561.6,
+   "ni": 406.1,
+   "assets": 4368.8,
+   "liab": 3117.6,
+   "equity": 1251.2,
+   "dps": 0.1,
+   "payout": 3.6,
+   "yield": null,
+   "dps_adj": 0.1
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 696.4,
+   "op": 114.1,
+   "ni": 70.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 750.0,
+   "op": 131.5,
+   "ni": 91.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 776.8,
+   "op": 149.3,
+   "ni": 123.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 741.1,
+   "op": 130.1,
+   "ni": 87.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 773.5,
+   "op": 136.4,
+   "ni": 91.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 752.5,
+   "op": 142.4,
+   "ni": 102.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 808.5,
+   "op": 152.7,
+   "ni": 123.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 750.6,
+   "op": 134.8,
+   "ni": 94.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 756.7,
+   "op": 146.7,
+   "ni": 27.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 736.9,
+   "op": 158.4,
+   "ni": 99.0
+  }
+ ]
+}

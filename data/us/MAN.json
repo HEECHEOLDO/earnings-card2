@@ -1,0 +1,220 @@
+{
+ "name": "MAN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MANPOWERGROUP INC.",
+ "code": "MAN",
+ "cik": [
+  "0000871763"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 19654.1,
+   "op": 745.5,
+   "ni": 443.7,
+   "assets": 7574.2,
+   "liab": null,
+   "equity": 2446.4,
+   "dps": 1.72,
+   "payout": 26.7,
+   "yield": null,
+   "dps_adj": 1.72
+  },
+  {
+   "p": 2017,
+   "rev": 21034.3,
+   "op": 789.2,
+   "ni": 545.4,
+   "assets": 8883.6,
+   "liab": null,
+   "equity": 2857.6,
+   "dps": 1.86,
+   "payout": 22.7,
+   "yield": null,
+   "dps_adj": 1.86
+  },
+  {
+   "p": 2018,
+   "rev": 21991.2,
+   "op": 796.7,
+   "ni": 556.7,
+   "assets": 8519.8,
+   "liab": null,
+   "equity": 2698.5,
+   "dps": 2.02,
+   "payout": 22.9,
+   "yield": null,
+   "dps_adj": 2.02
+  },
+  {
+   "p": 2019,
+   "rev": 20863.5,
+   "op": 644.9,
+   "ni": 465.7,
+   "assets": 9223.8,
+   "liab": null,
+   "equity": 2761.5,
+   "dps": 2.18,
+   "payout": 27.8,
+   "yield": null,
+   "dps_adj": 2.18
+  },
+  {
+   "p": 2020,
+   "rev": 18001.0,
+   "op": 187.6,
+   "ni": 23.8,
+   "assets": 9328.2,
+   "liab": null,
+   "equity": 2453.6,
+   "dps": 2.26,
+   "payout": 542.4,
+   "yield": null,
+   "dps_adj": 2.26
+  },
+  {
+   "p": 2021,
+   "rev": 20724.4,
+   "op": 585.4,
+   "ni": 382.4,
+   "assets": 9828.9,
+   "liab": null,
+   "equity": 2531.7,
+   "dps": 2.52,
+   "payout": 35.7,
+   "yield": null,
+   "dps_adj": 2.52
+  },
+  {
+   "p": 2022,
+   "rev": 19827.5,
+   "op": 581.7,
+   "ni": 373.8,
+   "assets": 9130.4,
+   "liab": null,
+   "equity": 2458.1,
+   "dps": 2.72,
+   "payout": 37.4,
+   "yield": null,
+   "dps_adj": 2.72
+  },
+  {
+   "p": 2023,
+   "rev": 18914.5,
+   "op": 255.8,
+   "ni": 88.8,
+   "assets": 8830.2,
+   "liab": null,
+   "equity": 2234.1,
+   "dps": 2.94,
+   "payout": 162.5,
+   "yield": null,
+   "dps_adj": 2.94
+  },
+  {
+   "p": 2024,
+   "rev": 17853.9,
+   "op": 306.0,
+   "ni": 145.1,
+   "assets": 8201.0,
+   "liab": null,
+   "equity": 2126.9,
+   "dps": 3.08,
+   "payout": 100.5,
+   "yield": null,
+   "dps_adj": 3.08
+  },
+  {
+   "p": 2025,
+   "rev": 17957.1,
+   "op": 150.1,
+   "ni": -13.3,
+   "assets": 9160.1,
+   "liab": null,
+   "equity": 2060.3,
+   "dps": 1.44,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.44
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 4520.7,
+   "op": 101.1,
+   "ni": 60.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 4530.2,
+   "op": 70.8,
+   "ni": 22.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4399.7,
+   "op": 68.2,
+   "ni": 22.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 4090.3,
+   "op": 28.2,
+   "ni": 5.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 4519.3,
+   "op": -25.3,
+   "ni": -67.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 4634.4,
+   "op": 66.6,
+   "ni": 18.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 4713.1,
+   "op": 80.6,
+   "ni": 30.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 4510.4,
+   "op": 28.3,
+   "ni": 2.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4860.2,
+   "op": 112.0,
+   "ni": 53.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 4840.0,
+   "op": 82.3,
+   "ni": 34.1
+  }
+ ]
+}

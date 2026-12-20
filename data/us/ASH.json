@@ -1,0 +1,220 @@
+{
+ "name": "ASH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ASHLAND INC.",
+ "code": "ASH",
+ "cik": [
+  "0001674862"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 2309.0,
+   "op": 49.0,
+   "ni": 28.0,
+   "assets": 8618.0,
+   "liab": null,
+   "equity": 3406.0,
+   "dps": 1.23,
+   "payout": 275.0,
+   "yield": null,
+   "dps_adj": 1.23
+  },
+  {
+   "p": 2018,
+   "rev": 2589.0,
+   "op": 102.0,
+   "ni": 114.0,
+   "assets": 8259.0,
+   "liab": null,
+   "equity": 3406.0,
+   "dps": 0.95,
+   "payout": 52.6,
+   "yield": null,
+   "dps_adj": 0.95
+  },
+  {
+   "p": 2019,
+   "rev": 2148.0,
+   "op": 86.0,
+   "ni": 505.0,
+   "assets": 7251.0,
+   "liab": null,
+   "equity": 3571.0,
+   "dps": 1.05,
+   "payout": 12.7,
+   "yield": null,
+   "dps_adj": 1.05
+  },
+  {
+   "p": 2020,
+   "rev": 2016.0,
+   "op": -461.0,
+   "ni": -508.0,
+   "assets": 6877.0,
+   "liab": null,
+   "equity": 3036.0,
+   "dps": 1.1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.1
+  },
+  {
+   "p": 2021,
+   "rev": 2111.0,
+   "op": 192.0,
+   "ni": 220.0,
+   "assets": 6612.0,
+   "liab": null,
+   "equity": 2752.0,
+   "dps": 1.15,
+   "payout": 31.8,
+   "yield": null,
+   "dps_adj": 1.15
+  },
+  {
+   "p": 2022,
+   "rev": 2391.0,
+   "op": 333.0,
+   "ni": 927.0,
+   "assets": 6213.0,
+   "liab": null,
+   "equity": 3220.0,
+   "dps": 1.27,
+   "payout": 7.6,
+   "yield": null,
+   "dps_adj": 1.27
+  },
+  {
+   "p": 2023,
+   "rev": 2191.0,
+   "op": 172.0,
+   "ni": 178.0,
+   "assets": 5939.0,
+   "liab": null,
+   "equity": 3097.0,
+   "dps": 1.44,
+   "payout": 42.7,
+   "yield": null,
+   "dps_adj": 1.44
+  },
+  {
+   "p": 2024,
+   "rev": 2113.0,
+   "op": -26.0,
+   "ni": 169.0,
+   "assets": 5645.0,
+   "liab": null,
+   "equity": 2868.0,
+   "dps": 1.58,
+   "payout": 46.2,
+   "yield": null,
+   "dps_adj": 1.58
+  },
+  {
+   "p": 2025,
+   "rev": 1824.0,
+   "op": -775.0,
+   "ni": -845.0,
+   "assets": 4611.0,
+   "liab": null,
+   "equity": 1904.0,
+   "dps": 1.64,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.64
+  },
+  {
+   "p": 2026,
+   "rev": 1863.0,
+   "op": 105.0,
+   "ni": 4.0,
+   "assets": 4527.0,
+   "liab": null,
+   "equity": 1848.0,
+   "dps": 1.67,
+   "payout": 1900.0,
+   "yield": null,
+   "dps_adj": 1.67
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 544.0,
+   "op": -61.0,
+   "ni": 6.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 521.0,
+   "op": 32.0,
+   "ni": 17.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 405.0,
+   "op": -179.0,
+   "ni": -165.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 479.0,
+   "op": 51.0,
+   "ni": 31.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 463.0,
+   "op": -708.0,
+   "ni": -742.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 477.0,
+   "op": 61.0,
+   "ni": 31.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 386.0,
+   "op": -6.0,
+   "ni": -12.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 482.0,
+   "op": 39.0,
+   "ni": 16.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 497.0,
+   "op": 43.0,
+   "ni": 16.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 498.0,
+   "op": 29.0,
+   "ni": -16.0
+  }
+ ]
+}

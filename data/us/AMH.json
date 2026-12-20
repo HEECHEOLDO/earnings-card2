@@ -1,0 +1,220 @@
+{
+ "name": "AMH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AMERICAN HOMES 4 RENT",
+ "code": "AMH",
+ "cik": [
+  "0001562401"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 878.9,
+   "op": null,
+   "ni": 10.4,
+   "assets": 8107.2,
+   "liab": 3169.6,
+   "equity": 4937.6,
+   "dps": 0.2,
+   "payout": 461.1,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2017,
+   "rev": 960.4,
+   "op": null,
+   "ni": 76.5,
+   "assets": 8608.8,
+   "liab": 2732.9,
+   "equity": 5875.8,
+   "dps": 0.2,
+   "payout": 50.9,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2018,
+   "rev": 1072.9,
+   "op": null,
+   "ni": 112.4,
+   "assets": 9001.5,
+   "liab": 3027.7,
+   "equity": 5973.7,
+   "dps": null,
+   "payout": 51.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1143.4,
+   "op": 8.2,
+   "ni": 156.3,
+   "assets": 9100.1,
+   "liab": 3081.3,
+   "equity": 6018.8,
+   "dps": null,
+   "payout": 38.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1182.8,
+   "op": 1.7,
+   "ni": 154.8,
+   "assets": 9593.6,
+   "liab": 3121.2,
+   "equity": 6472.4,
+   "dps": null,
+   "payout": 39.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1303.9,
+   "op": 4.0,
+   "ni": 210.6,
+   "assets": 10962.4,
+   "liab": 4224.0,
+   "equity": 6738.4,
+   "dps": null,
+   "payout": 69.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1490.5,
+   "op": 6.9,
+   "ni": 310.0,
+   "assets": 12175.1,
+   "liab": 5000.4,
+   "equity": 7174.7,
+   "dps": 0.72,
+   "payout": 81.4,
+   "yield": null,
+   "dps_adj": 0.72
+  },
+  {
+   "p": 2023,
+   "rev": 1623.6,
+   "op": 9.8,
+   "ni": 432.1,
+   "assets": 12688.2,
+   "liab": 5035.3,
+   "equity": 7652.9,
+   "dps": 0.88,
+   "payout": 73.9,
+   "yield": null,
+   "dps_adj": 0.88
+  },
+  {
+   "p": 2024,
+   "rev": 1728.7,
+   "op": 22.2,
+   "ni": 468.1,
+   "assets": 13381.2,
+   "liab": 5532.5,
+   "equity": 7848.6,
+   "dps": 1.04,
+   "payout": 81.9,
+   "yield": null,
+   "dps_adj": 1.04
+  },
+  {
+   "p": 2025,
+   "rev": 1850.2,
+   "op": null,
+   "ni": 513.4,
+   "assets": 13242.1,
+   "liab": 5532.6,
+   "equity": 7709.5,
+   "dps": 1.2,
+   "payout": 86.9,
+   "yield": null,
+   "dps_adj": 1.2
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 423.5,
+   "op": null,
+   "ni": 108.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 445.1,
+   "op": null,
+   "ni": 87.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 436.6,
+   "op": null,
+   "ni": 143.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 459.3,
+   "op": null,
+   "ni": 128.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 457.5,
+   "op": null,
+   "ni": 123.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 478.5,
+   "op": null,
+   "ni": 116.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 455.0,
+   "op": null,
+   "ni": 144.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 472.0,
+   "op": null,
+   "ni": 148.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 470.1,
+   "op": null,
+   "ni": 132.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 498.1,
+   "op": null,
+   "ni": 97.3
+  }
+ ]
+}

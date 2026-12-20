@@ -1,0 +1,168 @@
+{
+ "name": "EE",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Excelerate Energy, Inc",
+ "code": "EE",
+ "cik": [
+  "0001888447"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 430.8,
+   "op": 133.3,
+   "ni": 0.0,
+   "assets": null,
+   "liab": null,
+   "equity": 771.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 888.6,
+   "op": 139.3,
+   "ni": 0.0,
+   "assets": 2500.7,
+   "liab": 1496.8,
+   "equity": 1003.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2473.0,
+   "op": 186.7,
+   "ni": 13.3,
+   "assets": 2866.8,
+   "liab": 1170.1,
+   "equity": 1696.7,
+   "dps": null,
+   "payout": 9.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1159.0,
+   "op": 210.6,
+   "ni": 30.4,
+   "assets": 2860.4,
+   "liab": 1051.0,
+   "equity": 1809.4,
+   "dps": null,
+   "payout": 8.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 851.4,
+   "op": 215.0,
+   "ni": 32.9,
+   "assets": 2883.2,
+   "liab": 994.7,
+   "equity": 1888.5,
+   "dps": null,
+   "payout": 10.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1228.3,
+   "op": 266.7,
+   "ni": 39.2,
+   "assets": 4131.5,
+   "liab": 1902.4,
+   "equity": 2229.1,
+   "dps": null,
+   "payout": 21.7,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 183.3,
+   "op": 49.9,
+   "ni": 6.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 193.4,
+   "op": 59.7,
+   "ni": 9.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 274.6,
+   "op": 60.2,
+   "ni": 10.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 315.1,
+   "op": 65.7,
+   "ni": 11.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 204.6,
+   "op": 43.4,
+   "ni": 4.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 391.0,
+   "op": 87.2,
+   "ni": 14.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 317.6,
+   "op": 70.4,
+   "ni": 9.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 433.4,
+   "op": 82.0,
+   "ni": 12.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 329.3,
+   "op": 80.9,
+   "ni": 12.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 297.2,
+   "op": 94.6,
+   "ni": 14.2
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "TTEK",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "TETRA TECH, INC.",
+ "code": "TTEK",
+ "cik": [
+  "0000831641"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 2753.4,
+   "op": 183.3,
+   "ni": 117.9,
+   "assets": 1902.7,
+   "liab": null,
+   "equity": 928.6,
+   "dps": 0.38,
+   "payout": 18.4,
+   "yield": null,
+   "dps_adj": 0.0152
+  },
+  {
+   "p": 2018,
+   "rev": 2964.1,
+   "op": 190.1,
+   "ni": 137.0,
+   "assets": 1959.4,
+   "liab": null,
+   "equity": 967.1,
+   "dps": 0.44,
+   "payout": 17.9,
+   "yield": null,
+   "dps_adj": 0.0176
+  },
+  {
+   "p": 2019,
+   "rev": 3107.3,
+   "op": 188.8,
+   "ni": 158.8,
+   "assets": 2147.4,
+   "liab": null,
+   "equity": 989.5,
+   "dps": 0.54,
+   "payout": 18.7,
+   "yield": null,
+   "dps_adj": 0.108
+  },
+  {
+   "p": 2020,
+   "rev": 2994.9,
+   "op": 241.1,
+   "ni": 173.9,
+   "assets": 2378.6,
+   "liab": null,
+   "equity": 1037.4,
+   "dps": 0.64,
+   "payout": 20.0,
+   "yield": null,
+   "dps_adj": 0.128
+  },
+  {
+   "p": 2021,
+   "rev": 3213.5,
+   "op": 278.7,
+   "ni": 232.8,
+   "assets": 2576.6,
+   "liab": null,
+   "equity": 1234.3,
+   "dps": 0.74,
+   "payout": 17.2,
+   "yield": null,
+   "dps_adj": 0.148
+  },
+  {
+   "p": 2022,
+   "rev": 3504.0,
+   "op": 340.4,
+   "ni": 263.2,
+   "assets": 2622.8,
+   "liab": null,
+   "equity": 1183.1,
+   "dps": 0.86,
+   "payout": 17.5,
+   "yield": null,
+   "dps_adj": 0.172
+  },
+  {
+   "p": 2023,
+   "rev": 4522.6,
+   "op": 358.1,
+   "ni": 273.5,
+   "assets": 3820.5,
+   "liab": null,
+   "equity": 1403.5,
+   "dps": 0.98,
+   "payout": 19.1,
+   "yield": null,
+   "dps_adj": 0.196
+  },
+  {
+   "p": 2024,
+   "rev": 5198.7,
+   "op": 500.7,
+   "ni": 333.4,
+   "assets": 4192.7,
+   "liab": null,
+   "equity": 1830.4,
+   "dps": 0.22,
+   "payout": 17.6,
+   "yield": null,
+   "dps_adj": 0.22
+  },
+  {
+   "p": 2025,
+   "rev": 5442.6,
+   "op": 408.4,
+   "ni": 247.9,
+   "assets": 4282.2,
+   "liab": null,
+   "equity": 1780.2,
+   "dps": 0.246,
+   "payout": 26.2,
+   "yield": null,
+   "dps_adj": 0.246
+  },
+  {
+   "p": 2026,
+   "rev": 5076.7,
+   "op": 618.9,
+   "ni": 440.7,
+   "assets": 4475.8,
+   "liab": null,
+   "equity": 1884.3,
+   "dps": 0.274,
+   "payout": 16.1,
+   "yield": null,
+   "dps_adj": 0.274
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1344.3,
+   "op": 128.6,
+   "ni": 85.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1260.6,
+   "op": 107.4,
+   "ni": 53.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1420.6,
+   "op": 22.5,
+   "ni": 0.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1322.1,
+   "op": 39.6,
+   "ni": 5.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1369.8,
+   "op": 165.0,
+   "ni": 113.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1330.1,
+   "op": 181.3,
+   "ni": 127.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1210.7,
+   "op": 141.0,
+   "ni": 105.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1220.2,
+   "op": 131.5,
+   "ni": 93.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1308.6,
+   "op": 157.9,
+   "ni": 109.8
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1337.4,
+   "op": 188.4,
+   "ni": 131.7
+  }
+ ]
+}

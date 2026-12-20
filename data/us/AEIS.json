@@ -1,0 +1,220 @@
+{
+ "name": "AEIS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ADVANCED ENERGY INDUSTRIES, INC.",
+ "code": "AEIS",
+ "cik": [
+  "0000927003"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 483.7,
+   "op": 126.9,
+   "ni": 127.5,
+   "assets": 571.5,
+   "liab": 179.5,
+   "equity": 392.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 671.0,
+   "op": 200.8,
+   "ni": 137.9,
+   "assets": 767.9,
+   "liab": 214.7,
+   "equity": 520.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 718.9,
+   "op": 171.6,
+   "ni": 147.0,
+   "assets": 816.5,
+   "liab": 209.2,
+   "equity": 606.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 788.9,
+   "op": 54.4,
+   "ni": 64.9,
+   "assets": 1532.4,
+   "liab": 855.1,
+   "equity": 676.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1415.8,
+   "op": 176.0,
+   "ni": 134.7,
+   "assets": 1647.7,
+   "liab": 832.3,
+   "equity": 814.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1456.0,
+   "op": 151.7,
+   "ni": 134.7,
+   "assets": 1817.3,
+   "liab": 945.8,
+   "equity": 870.9,
+   "dps": 0.1,
+   "payout": 11.4,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2022,
+   "rev": 1845.4,
+   "op": 233.1,
+   "ni": 199.7,
+   "assets": 1992.2,
+   "liab": 925.9,
+   "equity": 1066.1,
+   "dps": 0.1,
+   "payout": 7.6,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2023,
+   "rev": 1655.8,
+   "op": 113.7,
+   "ni": 128.3,
+   "assets": 2556.8,
+   "liab": 1412.6,
+   "equity": 1144.1,
+   "dps": 0.1,
+   "payout": 11.8,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2024,
+   "rev": 1482.0,
+   "op": 36.6,
+   "ni": 54.2,
+   "assets": 2261.9,
+   "liab": 1055.3,
+   "equity": 1203.1,
+   "dps": 0.1,
+   "payout": 28.4,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2025,
+   "rev": 1798.8,
+   "op": 168.0,
+   "ni": 148.4,
+   "assets": 2545.8,
+   "liab": 1175.2,
+   "equity": 1362.8,
+   "dps": 0.1,
+   "payout": 10.5,
+   "yield": null,
+   "dps_adj": 0.1
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 364.9,
+   "op": 12.9,
+   "ni": 14.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 374.2,
+   "op": -11.0,
+   "ni": -14.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 415.4,
+   "op": 33.8,
+   "ni": 48.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 404.6,
+   "op": 30.6,
+   "ni": 24.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 441.5,
+   "op": 31.6,
+   "ni": 25.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 463.3,
+   "op": 49.2,
+   "ni": 46.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 489.4,
+   "op": 56.6,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 511.0,
+   "op": 68.3,
+   "ni": 66.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 574.1,
+   "op": 95.1,
+   "ni": 54.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 696.4,
+   "op": 143.2,
+   "ni": 115.6
+  }
+ ]
+}

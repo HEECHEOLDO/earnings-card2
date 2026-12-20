@@ -1,0 +1,181 @@
+{
+ "name": "KD",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Kyndryl Holdings, Inc",
+ "code": "KD",
+ "cik": [
+  "0001867072"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 20279.0,
+   "op": -573.0,
+   "ni": -939.0,
+   "assets": null,
+   "liab": null,
+   "equity": 5994.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2020,
+   "rev": 19352.0,
+   "op": -1760.0,
+   "ni": -2007.0,
+   "assets": 11205.0,
+   "liab": 6220.0,
+   "equity": 4985.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2021,
+   "rev": 18657.0,
+   "op": -1903.0,
+   "ni": -2304.0,
+   "assets": 13213.0,
+   "liab": 10446.0,
+   "equity": 2767.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2023,
+   "rev": 17026.0,
+   "op": -851.0,
+   "ni": -1374.0,
+   "assets": 11464.0,
+   "liab": 10002.0,
+   "equity": 1462.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 16052.0,
+   "op": -168.0,
+   "ni": -340.0,
+   "assets": 10590.0,
+   "liab": 9468.0,
+   "equity": 1122.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2025,
+   "rev": 15057.0,
+   "op": 435.0,
+   "ni": 252.0,
+   "assets": 10452.0,
+   "liab": 9121.0,
+   "equity": 1340.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2026,
+   "rev": 15092.0,
+   "op": 414.0,
+   "ni": 198.0,
+   "assets": 11866.0,
+   "liab": 10689.0,
+   "equity": 1176.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3739.0,
+   "op": 64.0,
+   "ni": 11.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3774.0,
+   "op": -5.0,
+   "ni": -43.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3744.0,
+   "op": 258.0,
+   "ni": 215.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 3800.0,
+   "op": 118.0,
+   "ni": 69.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3743.0,
+   "op": 92.0,
+   "ni": 56.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3721.0,
+   "op": 98.0,
+   "ni": 68.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3859.0,
+   "op": 91.0,
+   "ni": 57.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 3769.0,
+   "op": 133.0,
+   "ni": 17.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 3618.0,
+   "op": -69.0,
+   "ni": -55.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 3651.0,
+   "op": 112.0,
+   "ni": 59.0
+  }
+ ]
+}

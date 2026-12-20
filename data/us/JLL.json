@@ -1,0 +1,220 @@
+{
+ "name": "JLL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Jones Lang LaSalle Incorporated",
+ "code": "JLL",
+ "cik": [
+  "0001037976"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 12991.2,
+   "op": 455.7,
+   "ni": 329.7,
+   "assets": 7629.4,
+   "liab": 4807.9,
+   "equity": 2888.5,
+   "dps": 0.64,
+   "payout": 8.9,
+   "yield": null,
+   "dps_adj": 0.64
+  },
+  {
+   "p": 2017,
+   "rev": 14453.2,
+   "op": 545.9,
+   "ni": 276.4,
+   "assets": 9254.4,
+   "liab": 5872.4,
+   "equity": 3378.2,
+   "dps": 0.72,
+   "payout": 12.0,
+   "yield": null,
+   "dps_adj": 0.72
+  },
+  {
+   "p": 2018,
+   "rev": 16318.4,
+   "op": 706.9,
+   "ni": 484.5,
+   "assets": 10025.5,
+   "liab": 6291.0,
+   "equity": 3734.5,
+   "dps": 0.82,
+   "payout": 7.8,
+   "yield": null,
+   "dps_adj": 0.82
+  },
+  {
+   "p": 2019,
+   "rev": 17983.2,
+   "op": 715.4,
+   "ni": 535.3,
+   "assets": 13672.6,
+   "liab": 8459.3,
+   "equity": 5204.7,
+   "dps": 0.86,
+   "payout": 8.0,
+   "yield": null,
+   "dps_adj": 0.86
+  },
+  {
+   "p": 2020,
+   "rev": 16589.9,
+   "op": 559.1,
+   "ni": 402.5,
+   "assets": 14316.5,
+   "liab": 8698.7,
+   "equity": 5610.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2021,
+   "rev": 19367.0,
+   "op": 1043.5,
+   "ni": 961.6,
+   "assets": 15505.0,
+   "liab": 9083.8,
+   "equity": 6413.4,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2022,
+   "rev": 20862.1,
+   "op": 868.1,
+   "ni": 654.5,
+   "assets": 15593.7,
+   "liab": 9444.2,
+   "equity": 6142.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 20760.8,
+   "op": 576.5,
+   "ni": 225.4,
+   "assets": 16064.8,
+   "liab": 9654.9,
+   "equity": 6409.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 23432.9,
+   "op": 868.1,
+   "ni": 546.8,
+   "assets": 16763.8,
+   "liab": 9868.7,
+   "equity": 6895.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 26115.6,
+   "op": 1098.0,
+   "ni": 792.1,
+   "assets": 17801.1,
+   "liab": 10178.1,
+   "equity": 7623.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 5628.7,
+   "op": 152.4,
+   "ni": 84.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 5868.8,
+   "op": 228.3,
+   "ni": 155.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 6810.9,
+   "op": 373.2,
+   "ni": 241.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 5746.4,
+   "op": 120.0,
+   "ni": 57.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 6250.1,
+   "op": 197.4,
+   "ni": 110.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 6510.4,
+   "op": 273.7,
+   "ni": 222.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 7608.7,
+   "op": 506.9,
+   "ni": 401.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 6386.5,
+   "op": 204.6,
+   "ni": 159.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 6927.9,
+   "op": 290.9,
+   "ni": 214.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 7281.2,
+   "op": 391.0,
+   "ni": 318.6
+  }
+ ]
+}

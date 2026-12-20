@@ -1,0 +1,220 @@
+{
+ "name": "SEB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Seaboard Corporation",
+ "code": "SEB",
+ "cik": [
+  "0000088121"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 5379.0,
+   "op": 230.0,
+   "ni": 314.0,
+   "assets": 4755.0,
+   "liab": null,
+   "equity": 3175.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 5809.0,
+   "op": 240.0,
+   "ni": 246.0,
+   "assets": 5161.0,
+   "liab": null,
+   "equity": 3408.0,
+   "dps": 6,
+   "payout": 2.8,
+   "yield": null,
+   "dps_adj": 6.0
+  },
+  {
+   "p": 2018,
+   "rev": 6583.0,
+   "op": 236.0,
+   "ni": 3.0,
+   "assets": 5307.0,
+   "liab": null,
+   "equity": 3372.0,
+   "dps": 6,
+   "payout": 233.3,
+   "yield": null,
+   "dps_adj": 6.0
+  },
+  {
+   "p": 2019,
+   "rev": 6840.0,
+   "op": 110.0,
+   "ni": 287.0,
+   "assets": 6349.0,
+   "liab": null,
+   "equity": 3601.0,
+   "dps": 9,
+   "payout": 3.5,
+   "yield": null,
+   "dps_adj": 9.0
+  },
+  {
+   "p": 2020,
+   "rev": 7126.0,
+   "op": 245.0,
+   "ni": 283.0,
+   "assets": 6399.0,
+   "liab": null,
+   "equity": 3828.0,
+   "dps": 9,
+   "payout": 3.5,
+   "yield": null,
+   "dps_adj": 9.0
+  },
+  {
+   "p": 2021,
+   "rev": 9229.0,
+   "op": 458.0,
+   "ni": 571.0,
+   "assets": 7503.0,
+   "liab": 3069.0,
+   "equity": 4434.0,
+   "dps": 9,
+   "payout": 1.8,
+   "yield": null,
+   "dps_adj": 9.0
+  },
+  {
+   "p": 2022,
+   "rev": 11243.0,
+   "op": 657.0,
+   "ni": 582.0,
+   "assets": 7902.0,
+   "liab": 2888.0,
+   "equity": 5014.0,
+   "dps": 9,
+   "payout": 1.7,
+   "yield": null,
+   "dps_adj": 9.0
+  },
+  {
+   "p": 2023,
+   "rev": 9562.0,
+   "op": -87.0,
+   "ni": 227.0,
+   "assets": 7566.0,
+   "liab": 2932.0,
+   "equity": 4634.0,
+   "dps": 9,
+   "payout": 4.4,
+   "yield": null,
+   "dps_adj": 9.0
+  },
+  {
+   "p": 2024,
+   "rev": 9100.0,
+   "op": 156.0,
+   "ni": 90.0,
+   "assets": 7665.0,
+   "liab": 2916.0,
+   "equity": 4749.0,
+   "dps": 9,
+   "payout": 10.0,
+   "yield": null,
+   "dps_adj": 9.0
+  },
+  {
+   "p": 2025,
+   "rev": 9746.0,
+   "op": 239.0,
+   "ni": 501.0,
+   "assets": 8246.0,
+   "liab": 3011.0,
+   "equity": 5235.0,
+   "dps": 9,
+   "payout": 1.8,
+   "yield": null,
+   "dps_adj": 9.0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2209.0,
+   "op": 30.0,
+   "ni": 61.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2218.0,
+   "op": 32.0,
+   "ni": -149.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2482.0,
+   "op": 114.0,
+   "ni": 156.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2316.0,
+   "op": 38.0,
+   "ni": 32.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2480.0,
+   "op": 52.0,
+   "ni": 104.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2540.0,
+   "op": 84.0,
+   "ni": 110.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2410.0,
+   "op": 65.0,
+   "ni": 255.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2400.0,
+   "op": 96.0,
+   "ni": 120.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2922.0,
+   "op": 100.0,
+   "ni": 154.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2771.0,
+   "op": 13.0,
+   "ni": 29.0
+  }
+ ]
+}

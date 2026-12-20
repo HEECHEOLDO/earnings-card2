@@ -1,0 +1,220 @@
+{
+ "name": "OSK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Oshkosh Corporation",
+ "code": "OSK",
+ "cik": [
+  "0000775158"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 6279.2,
+   "op": 364.0,
+   "ni": 216.4,
+   "assets": 4513.8,
+   "liab": null,
+   "equity": 1976.5,
+   "dps": 0.76,
+   "payout": 25.8,
+   "yield": null,
+   "dps_adj": 0.76
+  },
+  {
+   "p": 2017,
+   "rev": 6829.6,
+   "op": 470.3,
+   "ni": 285.6,
+   "assets": 5098.9,
+   "liab": null,
+   "equity": 2307.4,
+   "dps": 0.84,
+   "payout": 22.0,
+   "yield": null,
+   "dps_adj": 0.84
+  },
+  {
+   "p": 2018,
+   "rev": 7705.5,
+   "op": 656.0,
+   "ni": 471.9,
+   "assets": 5294.2,
+   "liab": null,
+   "equity": 2513.5,
+   "dps": 0.96,
+   "payout": 15.1,
+   "yield": null,
+   "dps_adj": 0.96
+  },
+  {
+   "p": 2019,
+   "rev": 8382.0,
+   "op": 797.0,
+   "ni": 579.4,
+   "assets": 5566.3,
+   "liab": null,
+   "equity": 2599.8,
+   "dps": 1.08,
+   "payout": 13.0,
+   "yield": null,
+   "dps_adj": 1.08
+  },
+  {
+   "p": 2020,
+   "rev": 6856.8,
+   "op": 484.8,
+   "ni": 321.5,
+   "assets": 6891.6,
+   "liab": null,
+   "equity": 2924.4,
+   "dps": 1.2,
+   "payout": 25.4,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2021,
+   "rev": 7737.3,
+   "op": 592.1,
+   "ni": 508.9,
+   "assets": 6849.7,
+   "liab": null,
+   "equity": 3204.3,
+   "dps": 1.32,
+   "payout": 17.8,
+   "yield": null,
+   "dps_adj": 1.32
+  },
+  {
+   "p": 2022,
+   "rev": 8282.0,
+   "op": 372.3,
+   "ni": 173.9,
+   "assets": 7729.0,
+   "liab": null,
+   "equity": 3185.7,
+   "dps": 1.48,
+   "payout": 56.0,
+   "yield": null,
+   "dps_adj": 1.48
+  },
+  {
+   "p": 2023,
+   "rev": 9657.9,
+   "op": 837.6,
+   "ni": 598.0,
+   "assets": 9129.2,
+   "liab": null,
+   "equity": 3705.3,
+   "dps": 1.64,
+   "payout": 17.9,
+   "yield": null,
+   "dps_adj": 1.64
+  },
+  {
+   "p": 2024,
+   "rev": 10730.2,
+   "op": 1010.7,
+   "ni": 681.4,
+   "assets": 9423.1,
+   "liab": null,
+   "equity": 4152.1,
+   "dps": 1.84,
+   "payout": 17.6,
+   "yield": null,
+   "dps_adj": 1.84
+  },
+  {
+   "p": 2025,
+   "rev": 10422.3,
+   "op": 939.5,
+   "ni": 647.0,
+   "assets": 10072.4,
+   "liab": null,
+   "equity": 4530.5,
+   "dps": 2.04,
+   "payout": 20.2,
+   "yield": null,
+   "dps_adj": 2.04
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2846.9,
+   "op": 260.9,
+   "ni": 168.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2741.4,
+   "op": 266.2,
+   "ni": 180.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2598.1,
+   "op": 223.9,
+   "ni": 153.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2312.8,
+   "op": 175.4,
+   "ni": 112.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2732.1,
+   "op": 291.7,
+   "ni": 204.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2688.6,
+   "op": 260.4,
+   "ni": 196.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2688.8,
+   "op": 212.0,
+   "ni": 133.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2317.8,
+   "op": 82.0,
+   "ni": 43.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2915.1,
+   "op": 243.2,
+   "ni": 183.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2841.6,
+   "op": 197.1,
+   "ni": 138.4
+  }
+ ]
+}

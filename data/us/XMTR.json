@@ -1,0 +1,181 @@
+{
+ "name": "XMTR",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "XOMETRY, INC.",
+ "code": "XMTR",
+ "cik": [
+  "0001657573"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 80.2,
+   "op": -30.5,
+   "ni": -31.0,
+   "assets": null,
+   "liab": null,
+   "equity": -73.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 141.4,
+   "op": -29.2,
+   "ni": -31.1,
+   "assets": 89.0,
+   "liab": 39.5,
+   "equity": -111.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 218.3,
+   "op": -58.7,
+   "ni": -61.4,
+   "assets": 502.6,
+   "liab": 77.1,
+   "equity": 425.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 380.9,
+   "op": -77.1,
+   "ni": -79.0,
+   "assets": 734.1,
+   "liab": 362.3,
+   "equity": 371.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 463.4,
+   "op": -73.6,
+   "ni": -67.5,
+   "assets": 707.4,
+   "liab": 377.0,
+   "equity": 330.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 545.5,
+   "op": -56.1,
+   "ni": -50.4,
+   "assets": 680.1,
+   "liab": 364.5,
+   "equity": 315.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 686.6,
+   "op": -45.5,
+   "ni": -61.7,
+   "assets": 703.7,
+   "liab": 427.0,
+   "equity": 276.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 132.6,
+   "op": -15.3,
+   "ni": -13.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 141.7,
+   "op": -11.5,
+   "ni": -10.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 148.5,
+   "op": -11.5,
+   "ni": -9.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 151.0,
+   "op": -15.4,
+   "ni": -15.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 162.5,
+   "op": -10.3,
+   "ni": -26.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 180.7,
+   "op": -11.1,
+   "ni": -11.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 192.4,
+   "op": -8.8,
+   "ni": -8.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 205.1,
+   "op": -5.2,
+   "ni": -5.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 229.3,
+   "op": -5.5,
+   "ni": -5.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 252.4,
+   "op": 0.1,
+   "ni": 1.9
+  }
+ ]
+}

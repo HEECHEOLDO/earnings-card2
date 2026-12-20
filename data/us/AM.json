@@ -1,0 +1,220 @@
+{
+ "name": "AM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ANTERO MIDSTREAM CORPORATION",
+ "code": "AM",
+ "cik": [
+  "0001623925"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 16.9,
+   "op": 16.1,
+   "ni": 9.7,
+   "assets": 17.4,
+   "liab": 7.1,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 69.7,
+   "op": -41.1,
+   "ni": 2.3,
+   "assets": 29.8,
+   "liab": 14.2,
+   "equity": null,
+   "dps": null,
+   "payout": 688.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 142.9,
+   "op": -43.9,
+   "ni": 66.6,
+   "assets": 47.7,
+   "liab": 16.8,
+   "equity": 30.9,
+   "dps": null,
+   "payout": 126.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 792.6,
+   "op": -398.5,
+   "ni": -355.1,
+   "assets": 6282.9,
+   "liab": 3139.5,
+   "equity": 3143.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 900.7,
+   "op": -117.6,
+   "ni": -122.5,
+   "assets": 5610.9,
+   "liab": 3192.6,
+   "equity": 2418.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 898.2,
+   "op": 555.3,
+   "ni": 331.6,
+   "assets": 5544.0,
+   "liab": 3257.3,
+   "equity": 2286.7,
+   "dps": null,
+   "payout": 142.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 920.0,
+   "op": 539.5,
+   "ni": 326.2,
+   "assets": 5791.3,
+   "liab": 3599.0,
+   "equity": 2192.3,
+   "dps": null,
+   "payout": 132.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1041.8,
+   "op": 611.9,
+   "ni": 371.8,
+   "assets": 5737.6,
+   "liab": 3585.9,
+   "equity": 2151.7,
+   "dps": null,
+   "payout": 117.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1106.2,
+   "op": 659.2,
+   "ni": 400.9,
+   "assets": 5761.7,
+   "liab": 3646.6,
+   "equity": 2115.2,
+   "dps": null,
+   "payout": 109.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1188.4,
+   "op": 644.7,
+   "ni": 413.2,
+   "assets": 5884.1,
+   "liab": 3912.1,
+   "equity": 1972.0,
+   "dps": null,
+   "payout": 106.4,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 269.8,
+   "op": 152.8,
+   "ni": 86.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 269.9,
+   "op": 162.4,
+   "ni": 99.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 287.5,
+   "op": 177.7,
+   "ni": 111.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 291.1,
+   "op": 177.2,
+   "ni": 120.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 305.5,
+   "op": 186.4,
+   "ni": 124.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 294.8,
+   "op": 180.5,
+   "ni": 116.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 297.0,
+   "op": 100.5,
+   "ni": 51.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 314.2,
+   "op": 188.6,
+   "ni": 118.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 327.2,
+   "op": 181.9,
+   "ni": 113.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": null,
+   "op": 557.2,
+   "ni": 392.7
+  }
+ ]
+}

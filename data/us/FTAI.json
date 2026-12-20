@@ -1,0 +1,220 @@
+{
+ "name": "FTAI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "FTAI AVIATION LTD.",
+ "code": "FTAI",
+ "cik": [
+  "0001590364"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 148.7,
+   "op": -40.3,
+   "ni": -40.6,
+   "assets": 1547.3,
+   "liab": 381.6,
+   "equity": 1165.7,
+   "dps": 1.32,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.32
+  },
+  {
+   "p": 2017,
+   "rev": 185.1,
+   "op": -20.5,
+   "ni": -23.2,
+   "assets": 1955.8,
+   "liab": 920.7,
+   "equity": 1035.1,
+   "dps": 1.32,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.32
+  },
+  {
+   "p": 2018,
+   "rev": 342.1,
+   "op": -17.7,
+   "ni": -15.7,
+   "assets": 2638.8,
+   "liab": 1585.0,
+   "equity": 1053.8,
+   "dps": 1.32,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.32
+  },
+  {
+   "p": 2019,
+   "rev": 578.8,
+   "op": 152.1,
+   "ni": 207.8,
+   "assets": 3236.9,
+   "liab": 1898.1,
+   "equity": 1338.9,
+   "dps": 1.32,
+   "payout": 54.6,
+   "yield": null,
+   "dps_adj": 1.32
+  },
+  {
+   "p": 2020,
+   "rev": 297.9,
+   "op": -43.4,
+   "ni": -103.7,
+   "assets": 3388.0,
+   "liab": 2288.7,
+   "equity": 1099.3,
+   "dps": 1.32,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.32
+  },
+  {
+   "p": 2021,
+   "rev": 335.6,
+   "op": -39.7,
+   "ni": -130.7,
+   "assets": 4863.9,
+   "liab": 3739.8,
+   "equity": 1124.1,
+   "dps": 1.32,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.32
+  },
+  {
+   "p": 2022,
+   "rev": 708.4,
+   "op": -105.3,
+   "ni": -212.0,
+   "assets": 2429.6,
+   "liab": 2410.2,
+   "equity": 19.4,
+   "dps": 1.26,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.26
+  },
+  {
+   "p": 2023,
+   "rev": 1170.9,
+   "op": 184.0,
+   "ni": 243.8,
+   "assets": 2964.7,
+   "liab": 2788.8,
+   "equity": 175.9,
+   "dps": 1.2,
+   "payout": 49.2,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2024,
+   "rev": 1734.9,
+   "op": 14.2,
+   "ni": 8.7,
+   "assets": 4038.0,
+   "liab": 3956.6,
+   "equity": 81.4,
+   "dps": 1.2,
+   "payout": 1400.3,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2025,
+   "rev": 2507.4,
+   "op": 606.7,
+   "ni": 501.1,
+   "assets": 4373.8,
+   "liab": 4039.6,
+   "equity": 334.2,
+   "dps": 1.35,
+   "payout": 25.6,
+   "yield": null,
+   "dps_adj": 1.35
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 443.6,
+   "op": -232.9,
+   "ni": -219.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 465.8,
+   "op": 93.8,
+   "ni": 86.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 498.8,
+   "op": 108.1,
+   "ni": 102.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 502.1,
+   "op": 125.2,
+   "ni": 102.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 676.2,
+   "op": 203.3,
+   "ni": 165.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 667.1,
+   "op": 144.0,
+   "ni": 117.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 662.0,
+   "op": 134.1,
+   "ni": 115.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 830.7,
+   "op": 169.4,
+   "ni": 137.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 953.1,
+   "op": 150.7,
+   "ni": 125.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 977.7,
+   "op": 172.8,
+   "ni": 150.6
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "THC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TENET HEALTHCARE CORP",
+ "code": "THC",
+ "cik": [
+  "0000070318"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-21",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 21070.0,
+   "op": 1247.0,
+   "ni": 176.0,
+   "assets": 24701.0,
+   "liab": 21226.0,
+   "equity": 1082.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 20613.0,
+   "op": 1113.0,
+   "ni": -320.0,
+   "assets": 23385.0,
+   "liab": 20980.0,
+   "equity": 483.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 18313.0,
+   "op": 1637.0,
+   "ni": 459.0,
+   "assets": 22430.0,
+   "liab": 20302.0,
+   "equity": 624.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 18479.0,
+   "op": 1537.0,
+   "ni": 171.0,
+   "assets": 23365.0,
+   "liab": 21422.0,
+   "equity": 437.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 17640.0,
+   "op": 1989.0,
+   "ni": 768.0,
+   "assets": 27106.0,
+   "liab": 24217.0,
+   "equity": 937.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 19485.0,
+   "op": 2871.0,
+   "ni": 1476.0,
+   "assets": 27579.0,
+   "liab": 23322.0,
+   "equity": 2054.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 19174.0,
+   "op": 2333.0,
+   "ni": 1001.0,
+   "assets": 27156.0,
+   "liab": 22548.0,
+   "equity": 2459.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 20564.0,
+   "op": 2510.0,
+   "ni": 1311.0,
+   "assets": 28312.0,
+   "liab": 22804.0,
+   "equity": 3117.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 20675.0,
+   "op": 5956.0,
+   "ni": 4064.0,
+   "assets": 28936.0,
+   "liab": 20389.0,
+   "equity": 5820.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 21310.0,
+   "op": 3508.0,
+   "ni": 2367.0,
+   "assets": 29677.0,
+   "liab": 20704.0,
+   "equity": 6017.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 5108.0,
+   "op": 761.0,
+   "ni": 477.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 5126.0,
+   "op": 1089.0,
+   "ni": 681.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 5073.0,
+   "op": 821.0,
+   "ni": 572.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 5223.0,
+   "op": 943.0,
+   "ni": 622.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 5271.0,
+   "op": 823.0,
+   "ni": 522.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 5289.0,
+   "op": 889.0,
+   "ni": 579.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 5527.0,
+   "op": 853.0,
+   "ni": 644.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 5368.0,
+   "op": 1296.0,
+   "ni": 906.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 5628.0,
+   "op": 1501.0,
+   "ni": 1045.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 5631.0,
+   "op": 1750.0,
+   "ni": 1219.0
+  }
+ ]
+}
