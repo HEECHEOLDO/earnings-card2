@@ -303,44 +303,6 @@
   base.yrbars = yrbars;
 
 
-  /* 캐릭터 얼굴 (사진 아님 · 직접 그린 캐리커처) — a: {hair, top:'side'|'swept'|'full'|'thin'|'bald', glass:0|'thin'|'thick'|'round', beard:0|'short', brow, face:'round'|'long'|'square', tie, old:0|1, smile:0|1} */
-  var avatar = function (X, cx, cy, r, a, bg) { (window.CardTheme ? window.CardTheme.raw(avatar0) : avatar0)(X, cx, cy, r, a, bg); };   // 캐릭터 색은 어두운 화면에서도 그대로 (흰머리가 검게 바뀌지 않게)
-  function avatar0(X, cx, cy, r, a, bg) {
-    X.save(); X.beginPath(); X.arc(cx, cy, r, 0, 7); X.clip();
-    X.fillStyle = bg; X.fillRect(cx - r, cy - r, 2 * r, 2 * r);
-    var HC = { white: '#F1F0EC', gray: '#9EA3A9', silver: '#C9CCCF', dark: '#3E352F', sandy: '#B8A27E' }[a.hair] || '#9EA3A9', skin = '#F0C7A3', line = '#7A5440', s = r / 24;
-    var fw = a.face === 'long' ? 9.5 : a.face === 'square' ? 11 : 11.5, fh = a.face === 'long' ? 13.5 : a.face === 'round' ? 12 : 12.5;
-    X.fillStyle = '#26303D'; X.beginPath(); X.ellipse(cx, cy + 26 * s, 21 * s, 12 * s, 0, 0, 7); X.fill();                      // 양복
-    X.fillStyle = '#FFFFFF'; X.beginPath(); X.moveTo(cx - 6 * s, cy + 12 * s); X.lineTo(cx + 6 * s, cy + 12 * s); X.lineTo(cx, cy + 22 * s); X.closePath(); X.fill();
-    if (a.tie) { X.fillStyle = a.tie; X.beginPath(); X.moveTo(cx - 1.6 * s, cy + 13 * s); X.lineTo(cx + 1.6 * s, cy + 13 * s); X.lineTo(cx + 2.2 * s, cy + 22 * s); X.lineTo(cx - 2.2 * s, cy + 22 * s); X.closePath(); X.fill(); }
-    X.fillStyle = skin; X.fillRect(cx - 3.5 * s, cy + 8 * s, 7 * s, 6 * s);                                                        // 목
-    X.beginPath(); X.ellipse(cx - fw, cy, 2.2 * s, 3.2 * s, 0, 0, 7); X.ellipse(cx + fw, cy, 2.2 * s, 3.2 * s, 0, 0, 7); X.fill();   // 귀
-    X.beginPath(); if (a.face === 'square') { rr(X, cx - fw * s, cy - fh * s, 2 * fw * s, 2 * fh * s, 6 * s); } else X.ellipse(cx, cy, fw * s, fh * s, 0, 0, 7); X.fill();   // 얼굴
-    X.fillStyle = HC; var T0 = cy - fh * s;
-    if (a.top === 'bald') { X.fillRect(cx - (fw + 0.5) * s, cy - 6 * s, 3 * s, 7 * s); X.fillRect(cx + (fw - 2.5) * s, cy - 6 * s, 3 * s, 7 * s); X.fillStyle = 'rgba(255,255,255,0.35)'; X.beginPath(); X.ellipse(cx - 3 * s, T0 + 3 * s, 3 * s, 1.5 * s, -0.3, 0, 7); X.fill(); }
-    else if (a.top === 'thin') { X.beginPath(); X.ellipse(cx, T0 + 1.5 * s, (fw - 1) * s, 3 * s, 0, Math.PI, 0); X.fill(); X.fillRect(cx - (fw + 0.5) * s, cy - 8 * s, 3 * s, 8 * s); X.fillRect(cx + (fw - 2.5) * s, cy - 8 * s, 3 * s, 8 * s); }
-    else if (a.top === 'side') {   // 옆 가르마로 빗어 넘김 (버핏)
-      X.beginPath(); X.moveTo(cx - (fw + 1) * s, cy - 3 * s); X.quadraticCurveTo(cx - (fw + 2) * s, T0 - 5 * s, cx - 2 * s, T0 - 4.5 * s); X.quadraticCurveTo(cx + (fw + 3) * s, T0 - 5 * s, cx + (fw + 1) * s, cy - 3 * s);
-      X.lineTo(cx + (fw - 1.5) * s, cy - 6 * s); X.quadraticCurveTo(cx + 2 * s, T0 + 1 * s, cx - 4 * s, T0 + 2.5 * s); X.quadraticCurveTo(cx - (fw - 1) * s, T0 + 3 * s, cx - (fw - 1.5) * s, cy - 6 * s); X.closePath(); X.fill();
-      X.strokeStyle = 'rgba(0,0,0,0.18)'; X.lineWidth = 0.8 * s; X.beginPath(); X.moveTo(cx - 4 * s, T0 - 3.5 * s); X.lineTo(cx - 3 * s, T0 + 3 * s); X.stroke(); }
-    else if (a.top === 'swept') {  // 뒤로 넘긴 풍성한 머리 (린치·애크먼)
-      X.beginPath(); X.moveTo(cx - (fw + 1) * s, cy - 1 * s); X.quadraticCurveTo(cx - (fw + 1) * s, T0 - 7 * s, cx, T0 - 7 * s); X.quadraticCurveTo(cx + (fw + 1) * s, T0 - 7 * s, cx + (fw + 1) * s, cy - 1 * s);
-      X.lineTo(cx + (fw - 1) * s, cy - 2 * s); X.quadraticCurveTo(cx, T0 - 1 * s, cx - (fw - 1) * s, cy - 2 * s); X.closePath(); X.fill(); }
-    else { X.beginPath(); X.ellipse(cx, T0 + 2 * s, (fw + 1) * s, 6 * s, 0, Math.PI, 0); X.fill(); X.fillRect(cx - (fw + 1) * s, T0 + 2 * s, 3 * s, 8 * s); X.fillRect(cx + (fw - 2) * s, T0 + 2 * s, 3 * s, 8 * s); }
-    X.strokeStyle = a.brow || HC; X.lineWidth = 1.5 * s; X.lineCap = 'round'; X.beginPath(); X.moveTo(cx - 6.5 * s, cy - 5 * s); X.lineTo(cx - 2 * s, cy - 5.6 * s); X.moveTo(cx + 2 * s, cy - 5.6 * s); X.lineTo(cx + 6.5 * s, cy - 5 * s); X.stroke();   // 눈썹
-    X.fillStyle = '#2A2A2A'; X.beginPath(); X.arc(cx - 4 * s, cy - 1.5 * s, 1.1 * s, 0, 7); X.arc(cx + 4 * s, cy - 1.5 * s, 1.1 * s, 0, 7); X.fill();   // 눈
-    X.strokeStyle = line; X.lineWidth = 0.9 * s; X.beginPath(); X.moveTo(cx, cy - 1 * s); X.lineTo(cx - 1.2 * s, cy + 3 * s); X.lineTo(cx + 0.5 * s, cy + 3.2 * s); X.stroke();   // 코
-    if (a.old) { X.strokeStyle = 'rgba(122,84,64,0.45)'; X.beginPath(); X.moveTo(cx - 6 * s, cy + 3 * s); X.quadraticCurveTo(cx - 6.5 * s, cy + 6 * s, cx - 4.5 * s, cy + 8 * s); X.moveTo(cx + 6 * s, cy + 3 * s); X.quadraticCurveTo(cx + 6.5 * s, cy + 6 * s, cx + 4.5 * s, cy + 8 * s); X.stroke(); }
-    if (a.beard) { X.fillStyle = HC; X.beginPath(); X.moveTo(cx - (fw - 0.5) * s, cy + 1 * s); X.quadraticCurveTo(cx - fw * s, cy + (fh + 1) * s, cx, cy + (fh + 1.5) * s); X.quadraticCurveTo(cx + fw * s, cy + (fh + 1) * s, cx + (fw - 0.5) * s, cy + 1 * s);
-      X.quadraticCurveTo(cx + 4 * s, cy + 3.5 * s, cx, cy + 3.8 * s); X.quadraticCurveTo(cx - 4 * s, cy + 3.5 * s, cx - (fw - 0.5) * s, cy + 1 * s); X.closePath(); X.fill(); }
-    X.strokeStyle = a.beard ? '#5A3E30' : line; X.lineWidth = 1 * s; X.beginPath();
-    if (a.smile) X.arc(cx, cy + 4.5 * s, 3.4 * s, 0.15 * Math.PI, 0.85 * Math.PI); else { X.moveTo(cx - 2.8 * s, cy + 7 * s); X.lineTo(cx + 2.8 * s, cy + 7 * s); } X.stroke();   // 입
-    if (a.glass) { X.strokeStyle = '#151515'; X.lineWidth = (a.glass === 'thick' ? 1.9 : a.glass === 'round' ? 1.6 : 0.8) * s; X.beginPath();
-      if (a.glass === 'round') { X.arc(cx - 4 * s, cy - 1.5 * s, 3.6 * s, 0, 7); X.moveTo(cx + 7.6 * s, cy - 1.5 * s); X.arc(cx + 4 * s, cy - 1.5 * s, 3.6 * s, 0, 7); }
-      else { X.stroke(); rr(X, cx - 8 * s, cy - 4.5 * s, 7 * s, 5.5 * s, 1.5 * s); X.stroke(); rr(X, cx + 1 * s, cy - 4.5 * s, 7 * s, 5.5 * s, 1.5 * s); X.stroke(); X.beginPath(); }
-      X.moveTo(cx - 1 * s, cy - 2.2 * s); X.lineTo(cx + 1 * s, cy - 2.2 * s); X.stroke(); }
-    X.restore();
-  }
   /* 전설적 투자자 — 가로: 운용 기간(년, 로그) · 세로: 연평균 수익률. 사진 대신 영문 머리글자 원. o: {pts:[{n, e, r, yrs}], c} */
   function legendmap(X, o) {
     var R = X.__cardR || R0; head(X, o);
@@ -352,7 +314,7 @@
     [15, 20, 30, 40, 50, 70].filter(function (t) { return t >= ylo && t <= yhi; }).forEach(function (t) { var yy = ly(t); X.strokeStyle = T.rule; X.beginPath(); X.moveTo(x0, yy); X.lineTo(x1, yy); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'right'; X.fillText(t + '%', x0 - 10, yy); });
     [10, 20, 30, 40, 60].forEach(function (v) { var xx = lx(v); X.strokeStyle = T.rule; X.beginPath(); X.moveTo(xx, top); X.lineTo(xx, bot); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'center'; X.fillText(v + '년', xx, bot + 24); });
     X.fillStyle = T.ink; X.font = font(800, 21); X.textAlign = 'left'; X.fillText('↑ 연평균 수익률', x0, top - 22); X.textAlign = 'right'; X.fillText('운용한 기간 →', x1, bot + 54);
-    var rr0 = o.big ? 31 : 24, boxes = pts.map(function (p) { var cx = lx(p.yrs), cy = ly(p.r); return { x0: cx - rr0, x1: cx + rr0, y0: cy - rr0, y1: cy + rr0 }; });
+    var rr0 = 33, boxes = pts.map(function (p) { var cx = lx(p.yrs), cy = ly(p.r); return { x0: cx - rr0, x1: cx + rr0, y0: cy - rr0, y1: cy + rr0 }; });
     pts.forEach(function (p) { p.cx = lx(p.yrs); p.cy = ly(p.r); });
     for (var it = 0; it < 40; it++) {          // 원끼리 겹치면 조금씩 밀어 낸다 (가까운 회사 두 곳 — 루안·냅 등)
       var moved = false;
@@ -364,7 +326,7 @@
     }
     boxes = pts.map(function (p) { return { x0: p.cx - rr0, x1: p.cx + rr0, y0: p.cy - rr0, y1: p.cy + rr0 }; });
     pts.forEach(function (p) {   // 원
-      if (p.av) { avatar(X, p.cx, p.cy, rr0, p.av, '#CFE8DA'); return; }
+      if (p.face) { X.save(); X.beginPath(); X.arc(p.cx, p.cy, rr0, 0, 7); X.clip(); X.drawImage(p.face, p.cx - rr0, p.cy - rr0, 2 * rr0, 2 * rr0); X.restore(); return; }   /* 직접 그린 캐릭터 얼굴 (img/legends) */
       X.fillStyle = o.c || '#2E9E6B'; X.beginPath(); X.arc(p.cx, p.cy, rr0, 0, 7); X.fill();
       X.fillStyle = '#ffffff'; X.font = font(900, 17); X.textAlign = 'center'; X.fillText(p.e, p.cx, p.cy + 1);
     });
@@ -377,20 +339,20 @@
     }, labs = [];
     var base0 = boxes.slice();
     function place(order) {                    // 이름표 자리 정하기 (그리지 않고) — 차례를 바꿔 가며 가장 좋은 배치를 고른다
-      boxes = base0.slice(); labs = []; var res = [], fail = 0, far = 0;
+      boxes = base0.slice(); labs = []; var res = [], fail = 0, far = 0, dsum = 0;
       order.forEach(function (p) {
         X.font = font(800, 21); var w1 = X.measureText(p.n).width; X.font = font(700, 18); var sub = p.r + '% · ' + p.yrs + '년', w2 = X.measureText(sub).width, w = Math.max(w1, w2), h = 46;
       var cand = [[p.cx + rr0 + 8, p.cy - h / 2, 'left'], [p.cx - rr0 - 8 - w, p.cy - h / 2, 'left'], [p.cx - w / 2, p.cy - rr0 - 6 - h, 'left'], [p.cx - w / 2, p.cy + rr0 + 6, 'left'],
         [p.cx + rr0 + 8, p.cy - h - 4, 'left'], [p.cx + rr0 + 8, p.cy + 4, 'left'], [p.cx - rr0 - 8 - w, p.cy - h - 4, 'left'], [p.cx - rr0 - 8 - w, p.cy + 4, 'left'], [p.cx - w / 2, p.cy + rr0 + 6 + h, 'left'], [p.cx - w / 2, p.cy - rr0 - 12 - 2 * h, 'left'], [p.cx + rr0 + 8, p.cy + h, 'left'], [p.cx - rr0 - 8 - w, p.cy + h, 'left'], [p.cx + rr0 + 8, p.cy - 2 * h, 'left'], [p.cx - rr0 - 8 - w, p.cy - 2 * h, 'left']];
       for (var dd = 1; dd <= 3; dd++) for (var ang = 0; ang < 16; ang++) { var th = ang / 16 * 2 * Math.PI, dist = rr0 + 14 + dd * 34; cand.push([p.cx + Math.cos(th) * dist - (Math.cos(th) < -0.3 ? w : Math.cos(th) > 0.3 ? 0 : w / 2), p.cy + Math.sin(th) * dist - h / 2, 'left']); }   // 그래도 없으면 둘레를 돌며 더 멀리
         for (var i = 0; i < cand.length; i++) { var c = cand[i], b = { x0: c[0] - 10, x1: c[0] + w + 10, y0: c[1] - 1, y1: c[1] + h + 1 };
-          if (!hit(b) && !(i >= 8 && cross(p, b))) { boxes.push(b); labs.push(b); res.push([p, c, b, i >= 8, sub]); if (i >= 8) far++; return; } }
+          if (!hit(b) && !(i >= 8 && cross(p, b))) { boxes.push(b); labs.push(b); res.push([p, c, b, i >= 8, sub]); if (i >= 8) far++; var gx = Math.max(b.x0 - p.cx, 0, p.cx - b.x1), gy = Math.max(b.y0 - p.cy, 0, p.cy - b.y1); dsum += Math.sqrt(gx * gx + gy * gy); return; } }
         fail++;
       });
-      return { res: res, score: fail * 1000 + far };
+      return { res: res, score: fail * 100000 + far * 300 + dsum };   /* 다 놓고 · 선 적게 · 원 가까이 */
     }
     var orders = [pts.slice().sort(function (a, b) { return b.r - a.r; }), pts.slice().sort(function (a, b) { return a.r - b.r; }), pts.slice().sort(function (a, b) { return a.yrs - b.yrs; }), pts.slice().sort(function (a, b) { return b.yrs - a.yrs; })];
-    var seed = 7; for (var k = 0; k < 60; k++) { var o2 = pts.slice(); for (var m = o2.length - 1; m > 0; m--) { seed = (seed * 9301 + 49297) % 233280; var jj = Math.floor(seed / 233280 * (m + 1)), tmp = o2[m]; o2[m] = o2[jj]; o2[jj] = tmp; } orders.push(o2); }
+    var seed = 7; for (var k = 0; k < 200; k++) { var o2 = pts.slice(); for (var m = o2.length - 1; m > 0; m--) { seed = (seed * 9301 + 49297) % 233280; var jj = Math.floor(seed / 233280 * (m + 1)), tmp = o2[m]; o2[m] = o2[jj]; o2[jj] = tmp; } orders.push(o2); }
     var best = null; orders.forEach(function (od) { var r1 = place(od); if (!best || r1.score < best.score) best = r1; });
     best.res.forEach(function (e) {
       var p = e[0], c = e[1], b = e[2];

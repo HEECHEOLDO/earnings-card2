@@ -2166,7 +2166,9 @@
     { id: 'legends', name: '전설적 투자자 수익률', icon: '🏆', draft: true, build: function () {   // 출처는 data/legends.json (공개 자료로 확인한 값만 · 수수료 뒤가 있으면 그 값)
       return JJ('./data/legends.json').then(function (j) {
         if (!j || !j.items || !j.items.length) throw new Error('자료를 모으는 중이에요');
-        return { fn: 'legendmap', o: { h1: '전설적 투자자들 / 얼마나 오래, 얼마나 벌었나', pts: j.items.map(function (x) { return { n: x.n.replace(/ \(.*\)/, ''), e: x.e, r: x.r, yrs: x.yrs, av: x.av }; }), c: '#2E9E6B', big: j.items.some(function (x) { return x.av; }) },
+        return Promise.all(j.items.map(function (x) { return img('./img/legends/' + x.e + '.png'); })).then(function (F) { j.items.forEach(function (x, i) { x.face = F[i]; }); return j; });
+      }).then(function (j) {
+        return { fn: 'legendmap', o: { h1: '전설적 투자자들 / 얼마나 오래, 얼마나 벌었나', pts: j.items.map(function (x) { return { n: x.n.replace(/ \(.*\)/, ''), e: x.e, r: x.r, yrs: x.yrs, face: x.face }; }), c: '#2E9E6B' },
           src: '', noSrc: true };   // 이 카드는 왼쪽 아래 날짜를 쓰지 않는다 (사용자 요청)
       });
     } },
