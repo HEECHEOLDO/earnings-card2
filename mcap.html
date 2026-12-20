@@ -498,7 +498,7 @@
 
   var LOGO = {};
   // 같은 종목코드라도 그때 이름에 따라 다른 로고 (옛 회사 → 합병 후 이름). 없으면 이름 원
-  var ERA = { '002860|하나은행': '007360', '029890|현대반도체': '029890h', '003600|유공': '' };
+  var ERA = { '002860|하나은행': '007360', '029890|현대반도체': '029890h', '003600|유공': '', '033630|하나로텔레콤': '033630h', '033630|SK브로드밴드': '017670' };
   function logoAt(code, name) { var k = code + '|' + name; return ERA[k] === undefined ? logo(code) : ERA[k] ? logo(ERA[k]) : null; }
   function logo(code) {
     if (LOGO[code] !== undefined) return LOGO[code];
