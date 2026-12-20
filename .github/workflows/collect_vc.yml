@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install pillow
+      - run: pip install pillow playwright && python -m playwright install --with-deps chromium
       - name: 투자사 공식 홈페이지 포트폴리오 읽기 (검증 실패면 저장 안 함)
         run: python3 collect_vc.py
       - name: 저장

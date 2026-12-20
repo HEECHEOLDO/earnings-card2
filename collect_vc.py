@@ -4,7 +4,8 @@
 자료는 투자사 공식 홈페이지 포트폴리오 화면만 쓴다 (로그인·유료 사이트는 안 씀).
  - 매쉬업벤처스: 회사 카드마다 이름 + 로고 그림 (홈페이지에 올린 로고를 그대로 받는다)
  - 프라이머: 포트폴리오 노트 제목 + 회사 홈페이지 주소 → 그 홈페이지의 아이콘(apple-touch-icon·큰 favicon)
- - 알토스벤처스: 회사 이름(현재·회수) — 로고 그림이 없어서, 사이트에 이미 있는 같은 회사 로고만 붙인다(이름 대조표)
+ - 알토스벤처스: 회사 이름(현재·회수). 로고는 회사 줄을 눌러 펼치면 나오는 알토스가 올린 로고 그림
+   (화면을 실제로 열어야 보여서 브라우저(playwright)로 하나씩 펼쳐 읽는다). 못 받으면 사이트에 있는 같은 회사 로고(이름 대조표)
 로고를 못 받은 회사는 이름만 (틀린 그림을 붙이지 않는다).
 """
 import io, json, os, re, sys, time, html, urllib.request, urllib.parse
@@ -130,6 +131,49 @@ def altos():
     return out
 
 
+def altos_logos(names):
+    """{영문 이름: 로고 그림 주소} — 알토스 홈페이지에서 회사 줄을 하나씩 펼쳐 'Logo' 칸의 그림을 읽는다"""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("playwright 없음 — 알토스 로고는 대조표만")
+        return {}
+    JS = """(n) => {
+      const ps = [...document.querySelectorAll('[data-framer-name="Company"] p')].filter(p => p.textContent.trim() === n && p.offsetParent);
+      const p = ps[0]; if (!p) return null;
+      let box = p; while (box && !/^Accordion/.test(box.getAttribute('data-framer-name') || '')) box = box.parentElement;
+      const im = box && box.querySelector('[data-framer-name="Logo"] img');
+      return im ? im.src : '';
+    }"""
+    out = {}
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page(viewport={"width": 1400, "height": 1000}, user_agent=UA["User-Agent"])
+        pg.goto("https://altos.vc", timeout=90000, wait_until="networkidle")
+        pg.wait_for_timeout(3000)
+        for n in names:
+            try:
+                h = pg.evaluate_handle("""(n) => [...document.querySelectorAll('[data-framer-name="Company"] p')].find(p => p.textContent.trim() === n && p.offsetParent) || null""", n)
+                el = h.as_element()
+                if not el:
+                    continue
+                el.scroll_into_view_if_needed(); el.click()
+                src = None
+                for _ in range(20):
+                    pg.wait_for_timeout(200)
+                    src = pg.evaluate(JS, n)
+                    if src:
+                        break
+                if src:
+                    out[n] = src.split("?")[0]
+                el.click(); pg.wait_for_timeout(250)     # 다시 접는다
+            except Exception as e:                       # noqa: BLE001
+                print("  알토스 펼치기 실패", n, str(e)[:80])
+        b.close()
+    print("알토스 로고 그림 %d / %d" % (len(out), len(names)))
+    return out
+
+
 def main():
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     old = json.load(open(OUT)) if os.path.exists(OUT) else {"vcs": []}
@@ -163,6 +207,13 @@ def main():
         vcs.append(oldv["primer"])
     a = altos()
     if a:
+        srcs = altos_logos([c["en"] for c in a])
+        for i, c in enumerate(a):
+            u = srcs.get(c["en"])
+            path = "logo/vc/altos/%03d.png" % i
+            if u and save_logo(get(u, binary=True) or b"", path):
+                c["logo"] = path[5:-4]
+                c["wide"] = True
         vcs.append({"id": "altos", "n": "알토스벤처스", "src": "altos.vc", "cos": a})
         print("알토스 %d곳 · 로고 %d · 회수 %d" % (len(a), sum(1 for c in a if c["logo"]), sum(1 for c in a if c["exit"])))
     elif "altos" in oldv:
