@@ -1,0 +1,47 @@
+{
+ "name": "LFTO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Liftoff Mobile, Inc.",
+ "code": "LFTO",
+ "cik": [
+  "0001850351"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 162.1,
+   "op": 0.0,
+   "ni": -23.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 179.5,
+   "op": 47.8,
+   "ni": -5.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 219.5,
+   "op": 77.4,
+   "ni": -4.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 237.5,
+   "op": 103.8,
+   "ni": 86.7
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "SNUS-PH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Santander Holdings USA, Inc.",
+ "code": "SNUS-PH",
+ "cik": [
+  "0000811830"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 9320.4,
+   "op": 954.5,
+   "ni": 362.9,
+   "assets": 138360.3,
+   "liab": 115981.5,
+   "equity": 22378.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 9325.2,
+   "op": 800.9,
+   "ni": 552.4,
+   "assets": 128276.4,
+   "liab": 104582.3,
+   "equity": 23690.8,
+   "dps": null,
+   "payout": 1.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 9589.2,
+   "op": 1416.9,
+   "ni": 707.4,
+   "assets": 135634.3,
+   "liab": 111787.1,
+   "equity": 23847.2,
+   "dps": null,
+   "payout": 58.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 10171.9,
+   "op": 1514.0,
+   "ni": 753.2,
+   "assets": 149499.5,
+   "liab": 125100.6,
+   "equity": 24398.8,
+   "dps": null,
+   "payout": 53.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 10309.5,
+   "op": -766.9,
+   "ni": -840.4,
+   "assets": 149432.7,
+   "liab": 128170.0,
+   "equity": 21262.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 10641.7,
+   "op": 4704.9,
+   "ni": 2982.4,
+   "assets": 159821.2,
+   "liab": 135353.9,
+   "equity": 24467.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 9903.7,
+   "op": 1748.1,
+   "ni": 1405.0,
+   "assets": 168194.3,
+   "liab": 150264.6,
+   "equity": 17429.7,
+   "dps": null,
+   "payout": 338.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 9340.2,
+   "op": 786.8,
+   "ni": 932.9,
+   "assets": 164972.6,
+   "liab": 147471.7,
+   "equity": 15500.9,
+   "dps": null,
+   "payout": 331.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 9182.2,
+   "op": 970.6,
+   "ni": 1077.4,
+   "assets": 165248.8,
+   "liab": 147573.2,
+   "equity": 15675.5,
+   "dps": null,
+   "payout": 120.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 9433.9,
+   "op": 1841.5,
+   "ni": 1645.2,
+   "assets": 164572.0,
+   "liab": 146627.0,
+   "equity": 16057.0,
+   "dps": null,
+   "payout": 93.1,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2399.1,
+   "op": 364.8,
+   "ni": 414.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2188.1,
+   "op": 161.1,
+   "ni": 193.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2279.8,
+   "op": 93.8,
+   "ni": 126.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2336.1,
+   "op": 382.8,
+   "ni": 365.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2352.2,
+   "op": 535.7,
+   "ni": 497.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2393.0,
+   "op": 546.0,
+   "ni": 456.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2352.6,
+   "op": 377.0,
+   "ni": 325.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2299.1,
+   "op": 482.8,
+   "ni": 414.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2327.3,
+   "op": 759.0,
+   "ni": 584.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2589.0,
+   "op": 307.0,
+   "ni": 245.0
+  }
+ ]
+}

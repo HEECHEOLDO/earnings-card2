@@ -1,0 +1,220 @@
+{
+ "name": "RDN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Radian Group Inc",
+ "code": "RDN",
+ "cik": [
+  "0000890926"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1238.5,
+   "op": 483.7,
+   "ni": 308.3,
+   "assets": 5863.2,
+   "liab": 2990.9,
+   "equity": 2872.3,
+   "dps": 0.01,
+   "payout": 0.7,
+   "yield": null,
+   "dps_adj": 0.01
+  },
+  {
+   "p": 2017,
+   "rev": 1221.6,
+   "op": 346.7,
+   "ni": 121.1,
+   "assets": 5900.9,
+   "liab": 2900.8,
+   "equity": 3000.0,
+   "dps": 0.01,
+   "payout": 1.8,
+   "yield": null,
+   "dps_adj": 0.01
+  },
+  {
+   "p": 2018,
+   "rev": 1273.0,
+   "op": 684.2,
+   "ni": 606.0,
+   "assets": 6314.7,
+   "liab": 2825.9,
+   "equity": 3488.7,
+   "dps": null,
+   "payout": 0.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1527.0,
+   "op": 849.0,
+   "ni": 672.3,
+   "assets": 6808.3,
+   "liab": 2759.6,
+   "equity": 4048.7,
+   "dps": null,
+   "payout": 0.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1438.6,
+   "op": 479.4,
+   "ni": 393.6,
+   "assets": 7948.0,
+   "liab": 3663.7,
+   "equity": 4284.4,
+   "dps": null,
+   "payout": 24.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1329.9,
+   "op": 764.8,
+   "ni": 600.7,
+   "assets": 7839.2,
+   "liab": 3580.4,
+   "equity": 4258.8,
+   "dps": 0.545,
+   "payout": 17.2,
+   "yield": null,
+   "dps_adj": 0.545
+  },
+  {
+   "p": 2022,
+   "rev": 1190.7,
+   "op": 952.8,
+   "ni": 742.9,
+   "assets": 7063.7,
+   "liab": 3144.4,
+   "equity": 3919.3,
+   "dps": 0.8,
+   "payout": 18.2,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2023,
+   "rev": 1177.3,
+   "op": 863.9,
+   "ni": 603.1,
+   "assets": 7593.9,
+   "liab": 3196.1,
+   "equity": 4397.8,
+   "dps": 0.9,
+   "payout": 24.2,
+   "yield": null,
+   "dps_adj": 0.9
+  },
+  {
+   "p": 2024,
+   "rev": 1206.3,
+   "op": 845.6,
+   "ni": 604.4,
+   "assets": 8689.5,
+   "liab": 4065.7,
+   "equity": 4623.9,
+   "dps": 0.98,
+   "payout": 25.1,
+   "yield": null,
+   "dps_adj": 0.98
+  },
+  {
+   "p": 2025,
+   "rev": 1197.1,
+   "op": 791.2,
+   "ni": 582.6,
+   "assets": 8122.4,
+   "liab": 3340.9,
+   "equity": 4781.5,
+   "dps": 1.02,
+   "payout": 25.0,
+   "yield": null,
+   "dps_adj": 1.02
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 298.6,
+   "op": 188.1,
+   "ni": 151.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 313.4,
+   "op": 214.3,
+   "ni": 151.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 292.7,
+   "op": null,
+   "ni": 148.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 294.8,
+   "op": 198.7,
+   "ni": 144.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 298.6,
+   "op": 192.8,
+   "ni": 141.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 303.2,
+   "op": 198.7,
+   "ni": 141.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 300.5,
+   "op": null,
+   "ni": 154.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 466.3,
+   "op": 173.7,
+   "ni": 124.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 575.0,
+   "op": 150.7,
+   "ni": 115.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 624.1,
+   "op": 228.3,
+   "ni": 163.7
+  }
+ ]
+}

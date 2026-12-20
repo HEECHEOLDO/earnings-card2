@@ -1,0 +1,168 @@
+{
+ "name": "CRBG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Corebridge Financial, Inc.",
+ "code": "CRBG",
+ "cik": [
+  "0001889539"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 15062.0,
+   "op": 851.0,
+   "ni": 642.0,
+   "assets": 422435.0,
+   "liab": 383760.0,
+   "equity": 38624.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 23257.0,
+   "op": 11254.0,
+   "ni": 8243.0,
+   "assets": 425431.0,
+   "liab": 396359.0,
+   "equity": 28989.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 24697.0,
+   "op": 10491.0,
+   "ni": 8159.0,
+   "assets": 360322.0,
+   "liab": 350003.0,
+   "equity": 10319.0,
+   "dps": null,
+   "payout": 10.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 18800.0,
+   "op": 940.0,
+   "ni": 1104.0,
+   "assets": 379270.0,
+   "liab": 366635.0,
+   "equity": 12635.0,
+   "dps": null,
+   "payout": 156.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 18707.0,
+   "op": 2803.0,
+   "ni": 2230.0,
+   "assets": 389397.0,
+   "liab": 377071.0,
+   "equity": 12326.0,
+   "dps": null,
+   "payout": 24.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 18481.0,
+   "op": -541.0,
+   "ni": -366.0,
+   "assets": 413547.0,
+   "liab": 399587.0,
+   "equity": 13960.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3710.0,
+   "op": 456.0,
+   "ni": 365.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2599.0,
+   "op": -1594.0,
+   "ni": -1184.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 6562.0,
+   "op": 2925.0,
+   "ni": 2171.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3572.0,
+   "op": -862.0,
+   "ni": -664.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2726.0,
+   "op": -608.0,
+   "ni": -660.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 5416.0,
+   "op": -42.0,
+   "ni": 144.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 6767.0,
+   "op": 971.0,
+   "ni": 814.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3964.0,
+   "op": 97.0,
+   "ni": -53.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3914.0,
+   "op": 52.0,
+   "ni": 2.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 6164.0,
+   "op": 2324.0,
+   "ni": 1440.0
+  }
+ ]
+}

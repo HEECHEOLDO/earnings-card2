@@ -1,0 +1,47 @@
+{
+ "name": "SCE-PG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "EDISON INTERNATIONAL",
+ "code": "SCE-PG",
+ "cik": [
+  "0000092103"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2013,
+   "q": 2,
+   "rev": 3046.0,
+   "op": -71.0,
+   "ni": -94.0
+  },
+  {
+   "y": 2014,
+   "q": 2,
+   "rev": 3016.0,
+   "op": 575.0,
+   "ni": 536.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 4543.0,
+   "op": 775.0,
+   "ni": 343.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4357.0,
+   "op": 1092.0,
+   "ni": 534.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "HAE",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "HAEMONETICS CORPORATION",
+ "code": "HAE",
+ "cik": [
+  "0000313143"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 886.1,
+   "op": -19.4,
+   "ni": -26.3,
+   "assets": 1238.7,
+   "liab": null,
+   "equity": 739.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 903.9,
+   "op": 56.2,
+   "ni": 45.6,
+   "assets": 1237.3,
+   "liab": null,
+   "equity": 752.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 967.6,
+   "op": 83.5,
+   "ni": 55.0,
+   "assets": 1274.8,
+   "liab": null,
+   "equity": 667.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 988.5,
+   "op": 103.4,
+   "ni": 76.5,
+   "assets": 1267.1,
+   "liab": null,
+   "equity": 587.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 870.5,
+   "op": 89.7,
+   "ni": 79.5,
+   "assets": 1819.9,
+   "liab": null,
+   "equity": 731.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 993.2,
+   "op": 80.8,
+   "ni": 43.4,
+   "assets": 1859.7,
+   "liab": null,
+   "equity": 749.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1168.7,
+   "op": 156.0,
+   "ni": 115.4,
+   "assets": 1934.8,
+   "liab": null,
+   "equity": 818.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1309.1,
+   "op": 164.9,
+   "ni": 117.6,
+   "assets": 2195.6,
+   "liab": null,
+   "equity": 960.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1360.8,
+   "op": 221.8,
+   "ni": 167.7,
+   "assets": 2450.9,
+   "liab": null,
+   "equity": 849.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1334.0,
+   "op": 156.7,
+   "ni": 97.3,
+   "assets": 2410.6,
+   "liab": null,
+   "equity": 898.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 336.2,
+   "op": 39.8,
+   "ni": 38.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 345.5,
+   "op": 51.7,
+   "ni": 33.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 348.5,
+   "op": 59.0,
+   "ni": 37.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 330.6,
+   "op": 71.3,
+   "ni": 58.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 321.4,
+   "op": 53.9,
+   "ni": 34.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 327.3,
+   "op": 58.5,
+   "ni": 38.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 339.0,
+   "op": 67.4,
+   "ni": 44.7
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 346.4,
+   "op": -23.0,
+   "ni": -20.1
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 339.4,
+   "op": 57.5,
+   "ni": 33.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 357.8,
+   "op": 75.1,
+   "ni": 46.3
+  }
+ ]
+}

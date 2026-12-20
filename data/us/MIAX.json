@@ -1,0 +1,115 @@
+{
+ "name": "MIAX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Miami International Holdings, Inc.",
+ "code": "MIAX",
+ "cik": [
+  "0001438472"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 1041.0,
+   "op": -2.9,
+   "ni": -20.9,
+   "assets": null,
+   "liab": null,
+   "equity": 163.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1140.1,
+   "op": -2.8,
+   "ni": 102.1,
+   "assets": 973.7,
+   "liab": 606.0,
+   "equity": 367.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1364.1,
+   "op": 92.0,
+   "ni": -70.0,
+   "assets": 1259.4,
+   "liab": 378.4,
+   "equity": 881.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 276.7,
+   "op": -1.2,
+   "ni": -3.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 327.1,
+   "op": 22.3,
+   "ni": -21.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 327.8,
+   "op": 27.3,
+   "ni": 23.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 339.8,
+   "op": -0.3,
+   "ni": -102.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 369.4,
+   "op": 42.7,
+   "ni": 29.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 369.7,
+   "op": 46.0,
+   "ni": 170.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 387.6,
+   "op": 27.8,
+   "ni": 44.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 376.2,
+   "op": 47.2,
+   "ni": 52.5
+  }
+ ]
+}

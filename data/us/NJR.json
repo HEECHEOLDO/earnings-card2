@@ -1,0 +1,220 @@
+{
+ "name": "NJR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "NEW JERSEY RESOURCES CORPORATION",
+ "code": "NJR",
+ "cik": [
+  "0000356309"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 2268.6,
+   "op": 171.2,
+   "ni": 132.1,
+   "assets": 3928.5,
+   "liab": null,
+   "equity": 1114.8,
+   "dps": 1.0375,
+   "payout": 66.6,
+   "yield": null,
+   "dps_adj": 1.0375
+  },
+  {
+   "p": 2018,
+   "rev": 2915.1,
+   "op": 209.0,
+   "ni": 231.0,
+   "assets": 3986.3,
+   "liab": null,
+   "equity": 1294.7,
+   "dps": 1.11,
+   "payout": 41.5,
+   "yield": null,
+   "dps_adj": 1.11
+  },
+  {
+   "p": 2019,
+   "rev": 2592.0,
+   "op": 164.6,
+   "ni": 123.9,
+   "assets": 4157.9,
+   "liab": null,
+   "equity": 1381.8,
+   "dps": 1.19,
+   "payout": 84.0,
+   "yield": null,
+   "dps_adj": 1.19
+  },
+  {
+   "p": 2020,
+   "rev": 1953.7,
+   "op": 228.9,
+   "ni": 163.0,
+   "assets": 5316.5,
+   "liab": null,
+   "equity": 1643.9,
+   "dps": 1.27,
+   "payout": 72.3,
+   "yield": null,
+   "dps_adj": 1.27
+  },
+  {
+   "p": 2021,
+   "rev": 2156.6,
+   "op": 288.4,
+   "ni": 117.9,
+   "assets": 5722.3,
+   "liab": null,
+   "equity": 1630.9,
+   "dps": 1.36,
+   "payout": 99.2,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2022,
+   "rev": 2906.0,
+   "op": 406.5,
+   "ni": 274.9,
+   "assets": 6261.4,
+   "liab": null,
+   "equity": 1817.2,
+   "dps": 1.4775,
+   "payout": 46.5,
+   "yield": null,
+   "dps_adj": 1.4775
+  },
+  {
+   "p": 2023,
+   "rev": 1963.0,
+   "op": 407.0,
+   "ni": 264.7,
+   "assets": 6537.5,
+   "liab": null,
+   "equity": 1990.7,
+   "dps": 1.59,
+   "payout": 57.0,
+   "yield": null,
+   "dps_adj": 1.59
+  },
+  {
+   "p": 2024,
+   "rev": 1796.5,
+   "op": 458.1,
+   "ni": 289.8,
+   "assets": 6981.6,
+   "liab": null,
+   "equity": 2200.4,
+   "dps": 1.71,
+   "payout": 57.0,
+   "yield": null,
+   "dps_adj": 1.71
+  },
+  {
+   "p": 2025,
+   "rev": 2036.4,
+   "op": 508.9,
+   "ni": 335.6,
+   "assets": 7578.8,
+   "liab": null,
+   "equity": 2391.7,
+   "dps": 1.825,
+   "payout": 53.7,
+   "yield": null,
+   "dps_adj": 1.825
+  },
+  {
+   "p": 2026,
+   "rev": 2267.8,
+   "op": 559.4,
+   "ni": 368.4,
+   "assets": 8213.8,
+   "liab": null,
+   "equity": 2623.4,
+   "dps": 1.925,
+   "payout": 52.0,
+   "yield": null,
+   "dps_adj": 1.925
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 275.6,
+   "op": 5.9,
+   "ni": -11.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 395.8,
+   "op": 146.1,
+   "ni": 91.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 488.4,
+   "op": 189.6,
+   "ni": 131.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 913.0,
+   "op": 279.9,
+   "ni": 204.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 298.9,
+   "op": -1.1,
+   "ni": -15.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 336.1,
+   "op": 40.4,
+   "ni": 15.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 604.9,
+   "op": 179.2,
+   "ni": 122.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 939.4,
+   "op": 301.0,
+   "ni": 218.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 349.2,
+   "op": 31.9,
+   "ni": 9.7
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 374.4,
+   "op": 47.2,
+   "ni": 17.3
+  }
+ ]
+}

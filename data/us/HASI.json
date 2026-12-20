@@ -1,0 +1,220 @@
+{
+ "name": "HASI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "HA Sustainable Infrastructure Capital, Inc.",
+ "code": "HASI",
+ "cik": [
+  "0001561894"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 81.2,
+   "op": 14.9,
+   "ni": 14.8,
+   "assets": 1745.9,
+   "liab": 1171.5,
+   "equity": 574.3,
+   "dps": null,
+   "payout": 335.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 106.0,
+   "op": 31.9,
+   "ni": 31.0,
+   "assets": 2250.2,
+   "liab": 1607.4,
+   "equity": 642.8,
+   "dps": null,
+   "payout": 219.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 139.4,
+   "op": 43.9,
+   "ni": 41.8,
+   "assets": 2154.9,
+   "liab": 1350.4,
+   "equity": 804.5,
+   "dps": null,
+   "payout": 169.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 141.6,
+   "op": 90.0,
+   "ni": 81.9,
+   "assets": 2387.3,
+   "liab": 1447.4,
+   "equity": 939.9,
+   "dps": null,
+   "payout": 105.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 186.9,
+   "op": 80.0,
+   "ni": 82.8,
+   "assets": 3459.1,
+   "liab": 2248.9,
+   "equity": 1210.1,
+   "dps": null,
+   "payout": 120.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 213.2,
+   "op": 144.5,
+   "ni": 127.3,
+   "assets": 4148.3,
+   "liab": 2581.8,
+   "equity": 1566.5,
+   "dps": null,
+   "payout": 89.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 239.7,
+   "op": 49.3,
+   "ni": 41.9,
+   "assets": 4760.1,
+   "liab": 3095.4,
+   "equity": 1664.7,
+   "dps": null,
+   "payout": 315.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 319.9,
+   "op": 182.4,
+   "ni": 150.8,
+   "assets": 6552.4,
+   "liab": 4410.7,
+   "equity": 2141.6,
+   "dps": null,
+   "payout": 106.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 383.6,
+   "op": 273.8,
+   "ni": 203.6,
+   "assets": 7080.2,
+   "liab": 4675.2,
+   "equity": 2405.1,
+   "dps": null,
+   "payout": 94.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 400.5,
+   "op": 273.5,
+   "ni": 188.2,
+   "assets": 8188.0,
+   "liab": 5530.1,
+   "equity": 2657.9,
+   "dps": null,
+   "payout": 111.4,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 94.5,
+   "op": 37.3,
+   "ni": 26.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 82.0,
+   "op": -26.3,
+   "ni": -19.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 101.3,
+   "op": 92.1,
+   "ni": 71.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 96.9,
+   "op": 82.1,
+   "ni": 58.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": null,
+   "op": 138.0,
+   "ni": 99.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": null,
+   "op": 119.4,
+   "ni": 84.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 114.8,
+   "op": -66.0,
+   "ni": -54.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 124.2,
+   "op": -104.5,
+   "ni": -73.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": null,
+   "op": 188.8,
+   "ni": 131.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": null,
+   "op": 190.6,
+   "ni": 142.2
+  }
+ ]
+}

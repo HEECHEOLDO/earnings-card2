@@ -1,0 +1,142 @@
+{
+ "name": "ECG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Everus Construction Group, Inc.",
+ "code": "ECG",
+ "cik": [
+  "0002015845"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 2699.2,
+   "op": 164.6,
+   "ni": 124.8,
+   "assets": null,
+   "liab": null,
+   "equity": 382.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2854.4,
+   "op": 190.5,
+   "ni": 137.2,
+   "assets": 1052.5,
+   "liab": 603.6,
+   "equity": 448.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2849.7,
+   "op": 189.9,
+   "ni": 143.4,
+   "assets": 1288.5,
+   "liab": 865.9,
+   "equity": 422.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3746.4,
+   "op": 264.8,
+   "ni": 201.8,
+   "assets": 1728.7,
+   "liab": 1098.9,
+   "equity": 629.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 703.4,
+   "op": 51.3,
+   "ni": 39.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 761.0,
+   "op": 53.7,
+   "ni": 41.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 759.6,
+   "op": 46.0,
+   "ni": 34.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 826.6,
+   "op": 51.0,
+   "ni": 36.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 921.5,
+   "op": 72.5,
+   "ni": 52.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 986.8,
+   "op": 72.4,
+   "ni": 57.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1011.5,
+   "op": 68.9,
+   "ni": 55.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1037.0,
+   "op": 77.7,
+   "ni": 58.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1231.5,
+   "op": 111.8,
+   "ni": 83.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1384.2,
+   "op": 122.4,
+   "ni": 91.9
+  }
+ ]
+}

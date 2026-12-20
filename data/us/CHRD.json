@@ -1,0 +1,207 @@
+{
+ "name": "CHRD",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Chord Energy Corporation",
+ "code": "CHRD",
+ "cik": [
+  "0001486159"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 704.7,
+   "op": -130.8,
+   "ni": -243.0,
+   "assets": 6178.6,
+   "liab": 3255.5,
+   "equity": 2923.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1293.7,
+   "op": 144.0,
+   "ni": 123.8,
+   "assets": 6622.9,
+   "liab": 3109.3,
+   "equity": 3375.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2321.9,
+   "op": 119.0,
+   "ni": -35.3,
+   "assets": 7626.1,
+   "liab": 3707.3,
+   "equity": 3734.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1930.8,
+   "op": -90.2,
+   "ni": -128.2,
+   "assets": 7499.3,
+   "liab": 3662.2,
+   "equity": 3636.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1579.9,
+   "op": 809.4,
+   "ni": 319.6,
+   "assets": 3026.8,
+   "liab": 1805.2,
+   "equity": 1032.9,
+   "dps": null,
+   "payout": 35.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3646.8,
+   "op": 1583.8,
+   "ni": 1856.2,
+   "assets": 6631.1,
+   "liab": 1951.3,
+   "equity": 4679.8,
+   "dps": 27.03,
+   "payout": 35.3,
+   "yield": null,
+   "dps_adj": 27.03
+  },
+  {
+   "p": 2023,
+   "rev": 3896.6,
+   "op": 1273.2,
+   "ni": 1023.8,
+   "assets": 6926.1,
+   "liab": 1849.5,
+   "equity": 5076.6,
+   "dps": 11.88,
+   "payout": 48.9,
+   "yield": null,
+   "dps_adj": 11.88
+  },
+  {
+   "p": 2024,
+   "rev": 5251.1,
+   "op": 1100.1,
+   "ni": 848.6,
+   "assets": 13032.0,
+   "liab": 4329.7,
+   "equity": 8702.3,
+   "dps": 10.15,
+   "payout": 62.4,
+   "yield": null,
+   "dps_adj": 10.15
+  },
+  {
+   "p": 2025,
+   "rev": 4877.1,
+   "op": 197.4,
+   "ni": 44.5,
+   "assets": 13074.3,
+   "liab": 4994.3,
+   "equity": 8080.0,
+   "dps": 5.2,
+   "payout": 714.7,
+   "yield": null,
+   "dps_adj": 5.2
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1260.7,
+   "op": 289.0,
+   "ni": 213.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1450.5,
+   "op": 272.9,
+   "ni": 225.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1454.7,
+   "op": 265.2,
+   "ni": 210.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1215.0,
+   "op": 338.0,
+   "ni": 219.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1180.6,
+   "op": -403.2,
+   "ni": -389.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1312.1,
+   "op": 170.8,
+   "ni": 130.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1169.4,
+   "op": 91.9,
+   "ni": 84.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1665.6,
+   "op": 333.2,
+   "ni": 108.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2172.7,
+   "op": 602.7,
+   "ni": 525.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1705.9,
+   "op": 505.0,
+   "ni": 181.6
+  }
+ ]
+}

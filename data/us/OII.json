@@ -1,0 +1,220 @@
+{
+ "name": "OII",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "OCEANEERING INTERNATIONAL INC",
+ "code": "OII",
+ "cik": [
+  "0000073756"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2271.6,
+   "op": 70.8,
+   "ni": 24.6,
+   "assets": 3130.3,
+   "liab": null,
+   "equity": 1516.6,
+   "dps": 0.96,
+   "payout": 382.8,
+   "yield": null,
+   "dps_adj": 0.96
+  },
+  {
+   "p": 2017,
+   "rev": 1921.5,
+   "op": 10.7,
+   "ni": 166.4,
+   "assets": 3023.9,
+   "liab": null,
+   "equity": 1664.5,
+   "dps": 0.45,
+   "payout": 26.6,
+   "yield": null,
+   "dps_adj": 0.45
+  },
+  {
+   "p": 2018,
+   "rev": 1909.5,
+   "op": -145.5,
+   "ni": -212.3,
+   "assets": 2825.0,
+   "liab": null,
+   "equity": 1415.3,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2019,
+   "rev": 2048.1,
+   "op": -290.7,
+   "ni": -348.4,
+   "assets": 2740.7,
+   "liab": null,
+   "equity": 1075.4,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2020,
+   "rev": 1827.9,
+   "op": -446.1,
+   "ni": -496.8,
+   "assets": 2045.8,
+   "liab": null,
+   "equity": 558.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1869.3,
+   "op": 39.8,
+   "ni": -49.3,
+   "assets": 1962.9,
+   "liab": null,
+   "equity": 511.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2066.1,
+   "op": 110.9,
+   "ni": 25.9,
+   "assets": 2031.7,
+   "liab": null,
+   "equity": 525.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2424.7,
+   "op": 181.3,
+   "ni": 97.4,
+   "assets": 2239.0,
+   "liab": null,
+   "equity": 634.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2661.2,
+   "op": 246.3,
+   "ni": 147.5,
+   "assets": 2336.3,
+   "liab": null,
+   "equity": 720.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2784.2,
+   "op": 304.6,
+   "ni": 353.8,
+   "assets": 2667.3,
+   "liab": null,
+   "equity": 1076.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 668.8,
+   "op": 60.4,
+   "ni": 35.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 679.8,
+   "op": 71.3,
+   "ni": 41.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 713.5,
+   "op": 77.9,
+   "ni": 56.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 674.5,
+   "op": 73.5,
+   "ni": 50.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 698.2,
+   "op": 79.2,
+   "ni": 54.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 742.9,
+   "op": 86.5,
+   "ni": 71.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 668.6,
+   "op": 65.4,
+   "ni": 177.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 692.4,
+   "op": 57.8,
+   "ni": 36.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 768.2,
+   "op": 88.2,
+   "ni": 63.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 784.6,
+   "op": 92.2,
+   "ni": 52.6
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "P",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Everpure, Inc.",
+ "code": "P",
+ "cik": [
+  "0001474432"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 739.2,
+   "op": -221.3,
+   "ni": -221.5,
+   "assets": 899.7,
+   "liab": 421.3,
+   "equity": 537.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1024.8,
+   "op": -167.4,
+   "ni": -159.9,
+   "assets": 1124.0,
+   "liab": 549.6,
+   "equity": 574.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1359.8,
+   "op": -169.3,
+   "ni": -178.4,
+   "assets": 1973.0,
+   "liab": 1235.2,
+   "equity": 737.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1643.4,
+   "op": -191.3,
+   "ni": -201.0,
+   "assets": 2364.2,
+   "liab": 1534.1,
+   "equity": 830.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1684.2,
+   "op": -261.0,
+   "ni": -282.1,
+   "assets": 2819.4,
+   "liab": 2069.4,
+   "equity": 750.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2180.8,
+   "op": -98.4,
+   "ni": -143.3,
+   "assets": 3135.3,
+   "liab": 2381.0,
+   "equity": 754.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2753.4,
+   "op": 83.5,
+   "ni": 73.1,
+   "assets": 3543.5,
+   "liab": 2602.2,
+   "equity": 941.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2830.6,
+   "op": 53.6,
+   "ni": 61.3,
+   "assets": 3655.8,
+   "liab": 2385.7,
+   "equity": 1270.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3168.2,
+   "op": 85.3,
+   "ni": 106.7,
+   "assets": 3963.9,
+   "liab": 2657.5,
+   "equity": 1402.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 3662.8,
+   "op": 114.8,
+   "ni": 188.2,
+   "assets": 5707.5,
+   "liab": 4012.4,
+   "equity": 1695.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 763.8,
+   "op": 24.9,
+   "ni": 35.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 831.1,
+   "op": 59.7,
+   "ni": 63.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 879.8,
+   "op": 42.5,
+   "ni": 42.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 778.5,
+   "op": -31.2,
+   "ni": -14.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 861.0,
+   "op": 4.9,
+   "ni": 47.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 964.5,
+   "op": 53.9,
+   "ni": 54.8
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1058.9,
+   "op": 87.2,
+   "ni": 100.3
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1052.9,
+   "op": 19.9,
+   "ni": 24.1
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 1185.9,
+   "op": 63.2,
+   "ni": 74.1
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 1459.8,
+   "op": 150.1,
+   "ni": 100.4
+  }
+ ]
+}

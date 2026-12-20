@@ -1,0 +1,220 @@
+{
+ "name": "DRH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "DIAMONDROCK HOSPITALITY CO",
+ "code": "DRH",
+ "cik": [
+  "0001298946"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 896.6,
+   "op": 127.2,
+   "ni": 114.8,
+   "assets": 3050.9,
+   "liab": 1214.1,
+   "equity": 1836.8,
+   "dps": 0.5,
+   "payout": 87.8,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2017,
+   "rev": 870.0,
+   "op": 102.1,
+   "ni": 91.9,
+   "assets": 3100.9,
+   "liab": 1267.2,
+   "equity": 1833.6,
+   "dps": 0.5,
+   "payout": 109.4,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2018,
+   "rev": 863.7,
+   "op": 90.9,
+   "ni": 87.8,
+   "assets": 3197.6,
+   "liab": 1307.0,
+   "equity": 1890.6,
+   "dps": 0.5,
+   "payout": 117.0,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2019,
+   "rev": 938.1,
+   "op": 206.2,
+   "ni": 183.5,
+   "assets": 3425.8,
+   "liab": 1504.7,
+   "equity": 1921.1,
+   "dps": 0.5,
+   "payout": 55.6,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2020,
+   "rev": 299.5,
+   "op": -422.5,
+   "ni": -394.4,
+   "assets": 3146.8,
+   "liab": 1427.8,
+   "equity": 1718.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 567.1,
+   "op": -192.1,
+   "ni": -194.6,
+   "assets": 2965.3,
+   "liab": 1444.3,
+   "equity": 1521.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1001.5,
+   "op": 112.3,
+   "ni": 109.3,
+   "assets": 3207.5,
+   "liab": 1611.4,
+   "equity": 1596.2,
+   "dps": 0.09,
+   "payout": 5.9,
+   "yield": null,
+   "dps_adj": 0.09
+  },
+  {
+   "p": 2023,
+   "rev": 1074.9,
+   "op": 87.0,
+   "ni": 86.3,
+   "assets": 3238.7,
+   "liab": 1589.7,
+   "equity": 1649.0,
+   "dps": 0.12,
+   "payout": 37.0,
+   "yield": null,
+   "dps_adj": 0.12
+  },
+  {
+   "p": 2024,
+   "rev": 1129.9,
+   "op": 49.8,
+   "ni": 48.0,
+   "assets": 3172.3,
+   "liab": 1573.3,
+   "equity": 1598.9,
+   "dps": 0.32,
+   "payout": 53.3,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2025,
+   "rev": 1120.5,
+   "op": 100.7,
+   "ni": 101.4,
+   "assets": 3003.7,
+   "liab": 1546.6,
+   "equity": 1457.1,
+   "dps": 0.36,
+   "payout": 96.9,
+   "yield": null,
+   "dps_adj": 0.36
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 309.3,
+   "op": 26.0,
+   "ni": 24.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 285.1,
+   "op": 27.0,
+   "ni": 26.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 279.1,
+   "op": -10.5,
+   "ni": -11.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 254.9,
+   "op": 11.1,
+   "ni": 11.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 305.7,
+   "op": 42.0,
+   "ni": 40.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 285.4,
+   "op": 23.1,
+   "ni": 22.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 274.5,
+   "op": 24.5,
+   "ni": 26.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 258.2,
+   "op": 14.6,
+   "ni": 14.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 318.3,
+   "op": 92.4,
+   "ni": 90.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 297.6,
+   "op": 37.5,
+   "ni": 33.3
+  }
+ ]
+}

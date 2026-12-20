@@ -1,0 +1,220 @@
+{
+ "name": "ELAN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Elanco Animal Health Incorporated",
+ "code": "ELAN",
+ "cik": [
+  "0001739104"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2913.5,
+   "op": -22.4,
+   "ni": -47.9,
+   "assets": null,
+   "liab": null,
+   "equity": 7017.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2889.0,
+   "op": -232.6,
+   "ni": -310.7,
+   "assets": 8940.3,
+   "liab": 1160.0,
+   "equity": 7780.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3066.8,
+   "op": 114.1,
+   "ni": 86.5,
+   "assets": 8956.7,
+   "liab": 3759.2,
+   "equity": 5197.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3071.0,
+   "op": 78.0,
+   "ni": 68.0,
+   "assets": 8985.8,
+   "liab": 3438.9,
+   "equity": 5543.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3273.0,
+   "op": -677.0,
+   "ni": -574.0,
+   "assets": 17693.0,
+   "liab": 9217.0,
+   "equity": 8457.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 4764.0,
+   "op": -571.0,
+   "ni": -483.0,
+   "assets": 16478.0,
+   "liab": 8970.0,
+   "equity": 7508.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4411.0,
+   "op": -72.0,
+   "ni": -78.0,
+   "assets": 15491.0,
+   "liab": 8202.0,
+   "equity": 7289.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4417.0,
+   "op": -1195.0,
+   "ni": -1231.0,
+   "assets": 14362.0,
+   "liab": 8139.0,
+   "equity": 6223.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4439.0,
+   "op": 488.0,
+   "ni": 338.0,
+   "assets": 12614.0,
+   "liab": 6518.0,
+   "equity": 6096.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4715.0,
+   "op": -224.0,
+   "ni": -232.0,
+   "assets": 13358.0,
+   "liab": 6811.0,
+   "equity": 6547.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1184.0,
+   "op": -32.0,
+   "ni": -50.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1030.0,
+   "op": 559.0,
+   "ni": 364.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1020.0,
+   "op": -51.0,
+   "ni": -8.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1193.0,
+   "op": 60.0,
+   "ni": 67.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1241.0,
+   "op": 25.0,
+   "ni": 11.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1137.0,
+   "op": -50.0,
+   "ni": -34.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1144.0,
+   "op": -259.0,
+   "ni": -276.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1371.0,
+   "op": 87.0,
+   "ni": 57.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1368.0,
+   "op": 56.0,
+   "ni": 54.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1265.0,
+   "op": 24.0,
+   "ni": 18.0
+  }
+ ]
+}

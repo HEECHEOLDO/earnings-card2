@@ -1,0 +1,181 @@
+{
+ "name": "ALGM",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "ALLEGRO MICROSYSTEMS, INC.",
+ "code": "ALGM",
+ "cik": [
+  "0000866291"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 650.1,
+   "op": 52.8,
+   "ni": 37.0,
+   "assets": 817.8,
+   "liab": 183.7,
+   "equity": 634.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 591.2,
+   "op": 12.2,
+   "ni": 18.0,
+   "assets": 747.7,
+   "liab": 160.8,
+   "equity": 586.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 768.7,
+   "op": 136.7,
+   "ni": 119.4,
+   "assets": 892.6,
+   "liab": 157.3,
+   "equity": 735.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 973.7,
+   "op": 203.3,
+   "ni": 187.4,
+   "assets": 1181.2,
+   "liab": 214.3,
+   "equity": 966.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1049.4,
+   "op": 196.2,
+   "ni": 152.7,
+   "assets": 1530.6,
+   "liab": 398.9,
+   "equity": 1131.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 725.0,
+   "op": -19.8,
+   "ni": -73.0,
+   "assets": 1421.0,
+   "liab": 489.9,
+   "equity": 945.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 890.1,
+   "op": 18.5,
+   "ni": -14.9,
+   "assets": 1447.1,
+   "liab": 443.2,
+   "equity": 1003.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 166.9,
+   "op": -10.6,
+   "ni": -17.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 187.4,
+   "op": 4.1,
+   "ni": -33.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 177.9,
+   "op": -0.0,
+   "ni": -6.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 192.8,
+   "op": null,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 203.4,
+   "op": -2.7,
+   "ni": -13.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 214.3,
+   "op": 6.2,
+   "ni": 6.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 229.2,
+   "op": 9.6,
+   "ni": 8.3
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 243.2,
+   "op": 5.4,
+   "ni": -16.5
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 259.2,
+   "op": 25.5,
+   "ni": 15.9
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 276.9,
+   "op": 35.4,
+   "ni": 23.3
+  }
+ ]
+}

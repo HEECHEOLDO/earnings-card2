@@ -1,0 +1,168 @@
+{
+ "name": "ESAB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ESAB Corporation",
+ "code": "ESAB",
+ "cik": [
+  "0001877322"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 1950.1,
+   "op": 202.1,
+   "ni": 159.9,
+   "assets": null,
+   "liab": null,
+   "equity": 2544.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2428.1,
+   "op": 306.2,
+   "ni": 238.7,
+   "assets": 3461.3,
+   "liab": 959.5,
+   "equity": 2501.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2593.5,
+   "op": 329.1,
+   "ni": 228.0,
+   "assets": 3754.0,
+   "liab": 2365.6,
+   "equity": 1388.5,
+   "dps": 0.15,
+   "payout": 2.7,
+   "yield": null,
+   "dps_adj": 0.15
+  },
+  {
+   "p": 2023,
+   "rev": 2774.8,
+   "op": 404.2,
+   "ni": 211.0,
+   "assets": 3828.6,
+   "liab": 2181.0,
+   "equity": 1647.7,
+   "dps": 0.23,
+   "payout": 6.3,
+   "yield": null,
+   "dps_adj": 0.23
+  },
+  {
+   "p": 2024,
+   "rev": 2740.8,
+   "op": 447.4,
+   "ni": 270.7,
+   "assets": 4034.0,
+   "liab": 2225.7,
+   "equity": 1808.2,
+   "dps": 0.3,
+   "payout": 6.3,
+   "yield": null,
+   "dps_adj": 0.3
+  },
+  {
+   "p": 2025,
+   "rev": 2842.6,
+   "op": 412.2,
+   "ni": 233.2,
+   "assets": 4766.1,
+   "liab": 2554.6,
+   "equity": 2211.5,
+   "dps": 0.38,
+   "payout": 9.4,
+   "yield": null,
+   "dps_adj": 0.38
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 707.1,
+   "op": 119.4,
+   "ni": 84.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 673.2,
+   "op": 106.0,
+   "ni": 69.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 670.8,
+   "op": 111.4,
+   "ni": 55.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 678.1,
+   "op": 109.8,
+   "ni": 69.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 715.6,
+   "op": 109.1,
+   "ni": 68.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 727.8,
+   "op": 106.6,
+   "ni": 56.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 721.0,
+   "op": 86.6,
+   "ni": 38.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 745.6,
+   "op": 90.5,
+   "ni": 49.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 807.6,
+   "op": 78.7,
+   "ni": 34.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 824.5,
+   "op": 91.9,
+   "ni": 40.3
+  }
+ ]
+}

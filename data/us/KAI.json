@@ -1,0 +1,220 @@
+{
+ "name": "KAI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "KADANT INC",
+ "code": "KAI",
+ "cik": [
+  "0000886346"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 414.1,
+   "op": 46.6,
+   "ni": 32.1,
+   "assets": 470.7,
+   "liab": null,
+   "equity": 284.3,
+   "dps": 0.76,
+   "payout": 25.1,
+   "yield": null,
+   "dps_adj": 0.76
+  },
+  {
+   "p": 2017,
+   "rev": 515.0,
+   "op": 61.6,
+   "ni": 31.1,
+   "assets": 761.1,
+   "liab": null,
+   "equity": 332.5,
+   "dps": 0.84,
+   "payout": 29.0,
+   "yield": null,
+   "dps_adj": 0.84
+  },
+  {
+   "p": 2018,
+   "rev": 633.8,
+   "op": 88.6,
+   "ni": 60.4,
+   "assets": 725.7,
+   "liab": null,
+   "equity": 374.6,
+   "dps": 0.88,
+   "payout": 16.0,
+   "yield": null,
+   "dps_adj": 0.88
+  },
+  {
+   "p": 2019,
+   "rev": 704.6,
+   "op": 87.8,
+   "ni": 52.1,
+   "assets": 939.4,
+   "liab": null,
+   "equity": 427.1,
+   "dps": 0.92,
+   "payout": 19.6,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2020,
+   "rev": 635.0,
+   "op": 81.1,
+   "ni": 55.2,
+   "assets": 927.6,
+   "liab": null,
+   "equity": 496.9,
+   "dps": 0.96,
+   "payout": 19.8,
+   "yield": null,
+   "dps_adj": 0.96
+  },
+  {
+   "p": 2021,
+   "rev": 786.6,
+   "op": 116.7,
+   "ni": 84.0,
+   "assets": 1132.2,
+   "liab": null,
+   "equity": 565.6,
+   "dps": 1,
+   "payout": 13.6,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2022,
+   "rev": 904.7,
+   "op": 171.3,
+   "ni": 120.9,
+   "assets": 1149.9,
+   "liab": null,
+   "equity": 655.6,
+   "dps": 1.04,
+   "payout": 9.9,
+   "yield": null,
+   "dps_adj": 1.04
+  },
+  {
+   "p": 2023,
+   "rev": 957.7,
+   "op": 165.8,
+   "ni": 116.1,
+   "assets": 1175.7,
+   "liab": null,
+   "equity": 776.2,
+   "dps": 1.16,
+   "payout": 11.4,
+   "yield": null,
+   "dps_adj": 1.16
+  },
+  {
+   "p": 2024,
+   "rev": 1053.4,
+   "op": 171.3,
+   "ni": 111.6,
+   "assets": 1430.3,
+   "liab": null,
+   "equity": 858.1,
+   "dps": 1.28,
+   "payout": 13.1,
+   "yield": null,
+   "dps_adj": 1.28
+  },
+  {
+   "p": 2025,
+   "rev": 1052.2,
+   "op": 157.3,
+   "ni": 102.0,
+   "assets": 1712.2,
+   "liab": null,
+   "equity": 991.1,
+   "dps": 1.36,
+   "payout": 15.5,
+   "yield": null,
+   "dps_adj": 1.36
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 274.8,
+   "op": 48.4,
+   "ni": 31.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 271.6,
+   "op": 49.0,
+   "ni": 31.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 258.0,
+   "op": 36.9,
+   "ni": 24.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 239.2,
+   "op": 35.6,
+   "ni": 24.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 255.3,
+   "op": 39.4,
+   "ni": 26.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 271.6,
+   "op": 42.6,
+   "ni": 27.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 286.2,
+   "op": 39.7,
+   "ni": 24.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 281.5,
+   "op": 40.1,
+   "ni": 25.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 312.9,
+   "op": 50.9,
+   "ni": 32.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 313.2,
+   "op": 53.6,
+   "ni": 35.1
+  }
+ ]
+}

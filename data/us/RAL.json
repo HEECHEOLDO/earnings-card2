@@ -1,0 +1,122 @@
+{
+ "name": "RAL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Ralliant Corporation",
+ "code": "RAL",
+ "cik": [
+  "0002041385"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 2155.7,
+   "op": 511.8,
+   "ni": 416.8,
+   "assets": null,
+   "liab": null,
+   "equity": 2260.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2154.7,
+   "op": 459.6,
+   "ni": 354.6,
+   "assets": 4719.4,
+   "liab": 956.6,
+   "equity": 3762.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2068.8,
+   "op": -1183.0,
+   "ni": -1222.5,
+   "assets": 3821.6,
+   "liab": 2187.3,
+   "equity": 1634.3,
+   "dps": 0.1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.1
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 533.7,
+   "op": 105.2,
+   "ni": 64.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 531.7,
+   "op": 111.2,
+   "ni": 90.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 481.8,
+   "op": 73.8,
+   "ni": 63.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 503.3,
+   "op": 58.9,
+   "ni": 47.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 529.1,
+   "op": 52.0,
+   "ni": 39.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 554.6,
+   "op": -1367.7,
+   "ni": -1373.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 534.6,
+   "op": 68.1,
+   "ni": 44.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 567.8,
+   "op": 82.2,
+   "ni": 57.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 620.1,
+   "op": 117.5,
+   "ni": 86.1
+  }
+ ]
+}

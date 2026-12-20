@@ -1,0 +1,88 @@
+{
+ "name": "INFQ",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Infleqtion, Inc.",
+ "code": "INFQ",
+ "cik": [
+  "0002007825"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2024,
+   "rev": 28.1,
+   "op": -55.0,
+   "ni": -55.7,
+   "assets": 0.2,
+   "liab": 0.2,
+   "equity": -185.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 31.1,
+   "op": -35.7,
+   "ni": -32.2,
+   "assets": 113.2,
+   "liab": 27.1,
+   "equity": -210.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 8.3,
+   "op": -7.0,
+   "ni": -6.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 5.3,
+   "op": -10.4,
+   "ni": -9.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 7.3,
+   "op": -6.7,
+   "ni": -6.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 9.9,
+   "op": -33.0,
+   "ni": -29.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 13.5,
+   "op": -29.9,
+   "ni": -24.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 9.1,
+   "op": -34.5,
+   "ni": -19.7
+  }
+ ]
+}

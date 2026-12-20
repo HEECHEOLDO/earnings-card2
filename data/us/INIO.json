@@ -1,0 +1,47 @@
+{
+ "name": "INIO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "INNIO N.V.",
+ "code": "INIO",
+ "cik": [
+  "0002109150"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 659.5,
+   "op": 101.1,
+   "ni": 62.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 742.7,
+   "op": 92.6,
+   "ni": 40.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 937.7,
+   "op": 45.1,
+   "ni": -15.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1167.9,
+   "op": 193.6,
+   "ni": 111.0
+  }
+ ]
+}

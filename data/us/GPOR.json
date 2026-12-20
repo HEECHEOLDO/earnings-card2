@@ -1,0 +1,220 @@
+{
+ "name": "GPOR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Gulfport Energy Corp",
+ "code": "GPOR",
+ "cik": [
+  "0000874499"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2015,
+   "rev": 709.0,
+   "op": -1334.7,
+   "ni": -1224.9,
+   "assets": 3334.7,
+   "liab": 1295.9,
+   "equity": 2038.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2016,
+   "rev": 385.9,
+   "op": -868.1,
+   "ni": -979.7,
+   "assets": 4223.1,
+   "liab": 2039.3,
+   "equity": 2183.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1320.3,
+   "op": 555.8,
+   "ni": 435.2,
+   "assets": 5807.8,
+   "liab": 2706.1,
+   "equity": 3101.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1551.7,
+   "op": 399.0,
+   "ni": 430.6,
+   "assets": 6051.0,
+   "liab": 2723.3,
+   "equity": 3327.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1563.1,
+   "op": -1703.7,
+   "ni": -2002.4,
+   "assets": 3882.8,
+   "liab": 2568.2,
+   "equity": 1314.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 866.5,
+   "op": -1362.6,
+   "ni": -1625.1,
+   "assets": 2539.9,
+   "liab": 2840.4,
+   "equity": -300.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1331.1,
+   "op": 543.1,
+   "ni": 494.7,
+   "assets": 2534.5,
+   "liab": 1653.3,
+   "equity": 828.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1791.7,
+   "op": 974.8,
+   "ni": 1470.9,
+   "assets": 3267.6,
+   "liab": 1061.7,
+   "equity": 2161.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 958.1,
+   "op": -236.8,
+   "ni": -261.4,
+   "assets": 2865.7,
+   "liab": 1117.0,
+   "equity": 1711.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1422.6,
+   "op": 600.4,
+   "ni": 427.8,
+   "assets": 3029.5,
+   "liab": 1194.8,
+   "equity": 1834.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 181.1,
+   "op": -18.1,
+   "ni": -26.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 253.9,
+   "op": 14.6,
+   "ni": -14.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 239.9,
+   "op": -315.0,
+   "ni": -273.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 197.0,
+   "op": 12.0,
+   "ni": -0.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 447.6,
+   "op": 250.8,
+   "ni": 184.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 379.7,
+   "op": 159.0,
+   "ni": 111.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 398.2,
+   "op": 178.7,
+   "ni": 132.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 437.5,
+   "op": 227.6,
+   "ni": 165.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 323.2,
+   "op": 127.1,
+   "ni": 87.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 362.5,
+   "op": 140.8,
+   "ni": 96.4
+  }
+ ]
+}

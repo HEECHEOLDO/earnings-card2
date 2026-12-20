@@ -1,0 +1,220 @@
+{
+ "name": "GRBK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Green Brick Partners, Inc.",
+ "code": "GRBK",
+ "cik": [
+  "0001373670"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 391.0,
+   "op": 50.6,
+   "ni": 35.2,
+   "assets": 541.0,
+   "liab": 139.5,
+   "equity": 401.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 458.2,
+   "op": 64.2,
+   "ni": 25.2,
+   "assets": 611.0,
+   "liab": 178.0,
+   "equity": 433.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 623.6,
+   "op": 81.7,
+   "ni": 64.5,
+   "assets": 784.0,
+   "liab": 289.9,
+   "equity": 485.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 791.7,
+   "op": 84.3,
+   "ni": 64.3,
+   "assets": 875.5,
+   "liab": 325.5,
+   "equity": 536.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 976.0,
+   "op": 142.8,
+   "ni": 117.8,
+   "assets": 988.8,
+   "liab": 325.9,
+   "equity": 649.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1402.9,
+   "op": 257.0,
+   "ni": 204.4,
+   "assets": 1421.9,
+   "liab": 511.3,
+   "equity": 888.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1757.8,
+   "op": 396.5,
+   "ni": 314.0,
+   "assets": 1655.7,
+   "liab": 543.6,
+   "equity": 1082.8,
+   "dps": null,
+   "payout": 0.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1749.3,
+   "op": 391.3,
+   "ni": 306.7,
+   "assets": 1902.8,
+   "liab": 548.7,
+   "equity": 1318.0,
+   "dps": null,
+   "payout": 0.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2061.5,
+   "op": 511.9,
+   "ni": 417.2,
+   "assets": 2250.0,
+   "liab": 551.8,
+   "equity": 1653.5,
+   "dps": null,
+   "payout": 0.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2040.0,
+   "op": 438.2,
+   "ni": 343.5,
+   "assets": 2534.8,
+   "liab": 601.8,
+   "equity": 1880.7,
+   "dps": null,
+   "payout": 0.8,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 552.5,
+   "op": 139.2,
+   "ni": 115.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 514.3,
+   "op": 119.0,
+   "ni": 95.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 555.5,
+   "op": 138.1,
+   "ni": 115.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 489.3,
+   "op": 106.1,
+   "ni": 83.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 540.9,
+   "op": 112.3,
+   "ni": 89.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 491.6,
+   "op": 106.6,
+   "ni": 83.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 518.2,
+   "op": 113.1,
+   "ni": 86.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 465.5,
+   "op": 84.3,
+   "ni": 65.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 493.8,
+   "op": 99.5,
+   "ni": 78.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 448.2,
+   "op": 78.0,
+   "ni": 61.4
+  }
+ ]
+}

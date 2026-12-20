@@ -1,0 +1,220 @@
+{
+ "name": "IONS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Ionis Pharmaceuticals, Inc.",
+ "code": "IONS",
+ "cik": [
+  "0000874015"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 372.8,
+   "op": -20.2,
+   "ni": -60.4,
+   "assets": 912.5,
+   "liab": 812.9,
+   "equity": 99.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 514.2,
+   "op": 31.0,
+   "ni": 0.3,
+   "assets": 1322.8,
+   "liab": 957.5,
+   "equity": 281.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 599.7,
+   "op": -61.4,
+   "ni": 273.7,
+   "assets": 2667.8,
+   "liab": 1480.6,
+   "equity": 1048.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1122.6,
+   "op": 365.9,
+   "ni": 278.1,
+   "assets": 3233.1,
+   "liab": 1548.6,
+   "equity": 1471.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 729.3,
+   "op": -172.1,
+   "ni": -444.3,
+   "assets": 2389.8,
+   "liab": 1646.5,
+   "equity": 743.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 810.5,
+   "op": -30.2,
+   "ni": -28.6,
+   "assets": 2611.7,
+   "liab": 1840.0,
+   "equity": 771.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 587.4,
+   "op": -410.2,
+   "ni": -269.7,
+   "assets": 2533.9,
+   "liab": 1961.0,
+   "equity": 572.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 787.6,
+   "op": -353.7,
+   "ni": -366.3,
+   "assets": 2990.1,
+   "liab": 2603.4,
+   "equity": 386.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 705.1,
+   "op": -475.1,
+   "ni": -453.9,
+   "assets": 3003.7,
+   "liab": 2415.3,
+   "equity": 588.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 943.7,
+   "op": -381.7,
+   "ni": -381.4,
+   "assets": 3523.8,
+   "liab": 3034.7,
+   "equity": 489.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 225.2,
+   "op": -66.1,
+   "ni": -66.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 133.8,
+   "op": -148.7,
+   "ni": -140.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 226.6,
+   "op": -110.8,
+   "ni": -104.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 131.6,
+   "op": -146.9,
+   "ni": -146.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 452.0,
+   "op": 139.8,
+   "ni": 123.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 156.7,
+   "op": -160.2,
+   "ni": -128.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 203.3,
+   "op": -214.5,
+   "ni": -229.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 246.1,
+   "op": -117.4,
+   "ni": -92.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 267.9,
+   "op": -102.3,
+   "ni": -114.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 242.7,
+   "op": -130.7,
+   "ni": -110.0
+  }
+ ]
+}

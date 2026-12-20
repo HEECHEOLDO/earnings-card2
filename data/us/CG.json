@@ -1,0 +1,220 @@
+{
+ "name": "CG",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Carlyle Group Inc.",
+ "code": "CG",
+ "cik": [
+  "0001527166"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2274.3,
+   "op": 45.3,
+   "ni": 15.3,
+   "assets": 9973.0,
+   "liab": 8519.0,
+   "equity": null,
+   "dps": 1.68,
+   "payout": 920.9,
+   "yield": null,
+   "dps_adj": 1.68
+  },
+  {
+   "p": 2017,
+   "rev": 3676.2,
+   "op": 1132.3,
+   "ni": 1007.4,
+   "assets": 12280.6,
+   "liab": 9331.6,
+   "equity": null,
+   "dps": 1.24,
+   "payout": 11.7,
+   "yield": null,
+   "dps_adj": 0.4133
+  },
+  {
+   "p": 2018,
+   "rev": 2427.2,
+   "op": 360.2,
+   "ni": 328.9,
+   "assets": 12914.2,
+   "liab": 10077.9,
+   "equity": 2836.3,
+   "dps": null,
+   "payout": 39.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3377.0,
+   "op": 1233.4,
+   "ni": 1184.4,
+   "assets": 13808.8,
+   "liab": 10839.2,
+   "equity": 2969.6,
+   "dps": null,
+   "payout": 13.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2934.6,
+   "op": 580.0,
+   "ni": 382.8,
+   "assets": 15644.8,
+   "liab": 12714.6,
+   "equity": 2930.2,
+   "dps": null,
+   "payout": 91.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 8782.1,
+   "op": 4027.5,
+   "ni": 3045.2,
+   "assets": 21250.4,
+   "liab": 15544.2,
+   "equity": 5706.2,
+   "dps": null,
+   "payout": 11.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4438.7,
+   "op": 1572.5,
+   "ni": 1284.7,
+   "assets": 21403.0,
+   "liab": 14581.7,
+   "equity": 6821.3,
+   "dps": null,
+   "payout": 34.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2963.9,
+   "op": -600.9,
+   "ni": -496.7,
+   "assets": 21176.0,
+   "liab": 15391.5,
+   "equity": 5784.5,
+   "dps": 1.4,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.4
+  },
+  {
+   "p": 2024,
+   "rev": 5425.8,
+   "op": 1393.7,
+   "ni": 1091.1,
+   "assets": 23103.5,
+   "liab": 16755.9,
+   "equity": 6347.6,
+   "dps": 1.4,
+   "payout": 46.1,
+   "yield": null,
+   "dps_adj": 1.4
+  },
+  {
+   "p": 2025,
+   "rev": 4779.8,
+   "op": 1159.2,
+   "ni": 944.7,
+   "assets": 29116.0,
+   "liab": 22058.9,
+   "equity": 7057.1,
+   "dps": 1.4,
+   "payout": 53.5,
+   "yield": null,
+   "dps_adj": 1.4
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1069.7,
+   "op": 218.8,
+   "ni": 149.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2635.2,
+   "op": 788.8,
+   "ni": 615.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1032.5,
+   "op": 265.4,
+   "ni": 227.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 973.1,
+   "op": 171.0,
+   "ni": 158.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1572.9,
+   "op": 440.6,
+   "ni": 328.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 332.7,
+   "op": 85.8,
+   "ni": 112.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1901.1,
+   "op": 461.8,
+   "ni": 345.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 254.0,
+   "op": -179.0,
+   "ni": -141.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1123.5,
+   "op": 273.8,
+   "ni": 224.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 334.1,
+   "op": -76.9,
+   "ni": -76.8
+  }
+ ]
+}

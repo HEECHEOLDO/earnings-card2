@@ -1,0 +1,47 @@
+{
+ "name": "OKLO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Oklo Inc.",
+ "code": "OKLO",
+ "cik": [
+  "0001849056"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 0.0,
+   "op": -28.0,
+   "ni": -24.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.0,
+   "op": -36.3,
+   "ni": -29.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1.2,
+   "op": -73.2,
+   "ni": -48.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1.9,
+   "op": -71.0,
+   "ni": -41.7
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "name": "BILL",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "BILL HOLDINGS, INC.",
+ "code": "BILL",
+ "cik": [
+  "0001786352"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 64.9,
+   "op": -7.8,
+   "ni": -7.2,
+   "assets": null,
+   "liab": null,
+   "equity": -101.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 108.4,
+   "op": -9.8,
+   "ni": -7.3,
+   "assets": 1526.3,
+   "liab": 1352.6,
+   "equity": -102.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 157.6,
+   "op": -34.2,
+   "ni": -31.1,
+   "assets": 2404.0,
+   "liab": 1693.3,
+   "equity": 710.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 238.3,
+   "op": -114.0,
+   "ni": -98.7,
+   "assets": 5969.2,
+   "liab": 3439.6,
+   "equity": 2529.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 642.0,
+   "op": -316.8,
+   "ni": -326.4,
+   "assets": 9256.0,
+   "liab": 5212.3,
+   "equity": 4043.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1058.5,
+   "op": -295.8,
+   "ni": -223.7,
+   "assets": 9636.0,
+   "liab": 5550.0,
+   "equity": 4086.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1290.2,
+   "op": -174.2,
+   "ni": -28.9,
+   "assets": 9178.8,
+   "liab": 5044.6,
+   "equity": 4134.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1462.6,
+   "op": -80.6,
+   "ni": 23.8,
+   "assets": 10064.0,
+   "liab": 6149.9,
+   "equity": 3882.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1653.2,
+   "op": -73.4,
+   "ni": -11.2,
+   "assets": 9691.7,
+   "liab": 6392.1,
+   "equity": 3299.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 343.7,
+   "op": -22.2,
+   "ni": 7.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 358.4,
+   "op": -7.7,
+   "ni": 8.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 362.6,
+   "op": -21.7,
+   "ni": 33.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 358.2,
+   "op": -28.9,
+   "ni": -11.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 383.3,
+   "op": -22.2,
+   "ni": -7.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 314.4,
+   "op": -20.7,
+   "ni": -3.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 414.7,
+   "op": -18.1,
+   "ni": -2.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 406.6,
+   "op": -0.4,
+   "ni": 12.8
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 517.5,
+   "op": -34.3,
+   "ni": -18.5
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 353.8,
+   "op": 51.2,
+   "ni": 60.3
+  }
+ ]
+}

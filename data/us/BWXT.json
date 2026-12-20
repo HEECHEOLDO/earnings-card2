@@ -1,0 +1,220 @@
+{
+ "name": "BWXT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BWX TECHNOLOGIES, INC.",
+ "code": "BWXT",
+ "cik": [
+  "0001486957"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1550.6,
+   "op": 234.4,
+   "ni": 183.1,
+   "assets": 1579.8,
+   "liab": null,
+   "equity": 150.4,
+   "dps": 0.36,
+   "payout": 20.4,
+   "yield": null,
+   "dps_adj": 0.36
+  },
+  {
+   "p": 2017,
+   "rev": 1687.7,
+   "op": 292.2,
+   "ni": 147.8,
+   "assets": 1712.3,
+   "liab": null,
+   "equity": 285.8,
+   "dps": 0.42,
+   "payout": 28.4,
+   "yield": null,
+   "dps_adj": 0.42
+  },
+  {
+   "p": 2018,
+   "rev": 1799.9,
+   "op": 305.0,
+   "ni": 227.0,
+   "assets": 1655.1,
+   "liab": null,
+   "equity": 235.7,
+   "dps": 0.64,
+   "payout": 28.1,
+   "yield": null,
+   "dps_adj": 0.64
+  },
+  {
+   "p": 2019,
+   "rev": 1894.9,
+   "op": 325.5,
+   "ni": 244.1,
+   "assets": 1908.9,
+   "liab": null,
+   "equity": 404.1,
+   "dps": 0.68,
+   "payout": 26.8,
+   "yield": null,
+   "dps_adj": 0.68
+  },
+  {
+   "p": 2020,
+   "rev": 2123.5,
+   "op": 358.6,
+   "ni": 278.7,
+   "assets": 2293.5,
+   "liab": null,
+   "equity": 617.8,
+   "dps": 0.76,
+   "payout": 26.2,
+   "yield": null,
+   "dps_adj": 0.76
+  },
+  {
+   "p": 2021,
+   "rev": 2124.1,
+   "op": 345.8,
+   "ni": 305.9,
+   "assets": 2501.4,
+   "liab": null,
+   "equity": 637.2,
+   "dps": 0.84,
+   "payout": 26.0,
+   "yield": null,
+   "dps_adj": 0.84
+  },
+  {
+   "p": 2022,
+   "rev": 2232.8,
+   "op": 348.6,
+   "ni": 238.2,
+   "assets": 2618.9,
+   "liab": null,
+   "equity": 748.4,
+   "dps": 0.88,
+   "payout": 34.0,
+   "yield": null,
+   "dps_adj": 0.88
+  },
+  {
+   "p": 2023,
+   "rev": 2496.3,
+   "op": 383.1,
+   "ni": 245.8,
+   "assets": 2747.1,
+   "liab": null,
+   "equity": 933.3,
+   "dps": 0.92,
+   "payout": 34.6,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2024,
+   "rev": 2703.7,
+   "op": 380.6,
+   "ni": 281.9,
+   "assets": 2869.9,
+   "liab": 1789.5,
+   "equity": 1080.4,
+   "dps": 0.96,
+   "payout": 31.3,
+   "yield": null,
+   "dps_adj": 0.96
+  },
+  {
+   "p": 2025,
+   "rev": 3198.4,
+   "op": 404.5,
+   "ni": 328.9,
+   "assets": 4271.5,
+   "liab": 3038.5,
+   "equity": 1233.0,
+   "dps": 0.96,
+   "payout": 28.1,
+   "yield": null,
+   "dps_adj": 0.96
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 681.5,
+   "op": 98.8,
+   "ni": 73.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 672.0,
+   "op": 96.6,
+   "ni": 69.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 746.3,
+   "op": 92.3,
+   "ni": 71.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 682.3,
+   "op": 96.6,
+   "ni": 75.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 764.0,
+   "op": 102.4,
+   "ni": 78.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 866.3,
+   "op": 113.3,
+   "ni": 82.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 885.8,
+   "op": 92.1,
+   "ni": 93.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 860.2,
+   "op": 106.7,
+   "ni": 91.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 901.6,
+   "op": 114.1,
+   "ni": 89.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 953.0,
+   "op": 132.1,
+   "ni": 101.7
+  }
+ ]
+}

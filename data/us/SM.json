@@ -1,0 +1,220 @@
+{
+ "name": "SM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SM ENERGY CO",
+ "code": "SM",
+ "cik": [
+  "0000893538"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1217.5,
+   "op": -1057.0,
+   "ni": -757.7,
+   "assets": 6393.5,
+   "liab": null,
+   "equity": 2497.1,
+   "dps": 0.1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2017,
+   "rev": 1129.4,
+   "op": -163.7,
+   "ni": -160.8,
+   "assets": 6176.8,
+   "liab": null,
+   "equity": 2394.6,
+   "dps": 0.1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2018,
+   "rev": 2067.1,
+   "op": 836.3,
+   "ni": 508.4,
+   "assets": 6352.9,
+   "liab": null,
+   "equity": 2920.3,
+   "dps": 0.1,
+   "payout": 2.2,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2019,
+   "rev": 1590.1,
+   "op": -70.0,
+   "ni": -187.0,
+   "assets": 6292.2,
+   "liab": null,
+   "equity": 2749.0,
+   "dps": 0.1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2020,
+   "rev": 1126.7,
+   "op": -1069.0,
+   "ni": -764.6,
+   "assets": 4976.4,
+   "liab": null,
+   "equity": 2016.2,
+   "dps": 0.02,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.02
+  },
+  {
+   "p": 2021,
+   "rev": 2622.9,
+   "op": 209.1,
+   "ni": 36.2,
+   "assets": 5234.0,
+   "liab": null,
+   "equity": 2063.1,
+   "dps": 0.02,
+   "payout": 6.6,
+   "yield": null,
+   "dps_adj": 0.02
+  },
+  {
+   "p": 2022,
+   "rev": 3358.6,
+   "op": 1579.5,
+   "ni": 1112.0,
+   "assets": 5716.0,
+   "liab": null,
+   "equity": 3085.0,
+   "dps": 0.155,
+   "payout": 1.8,
+   "yield": null,
+   "dps_adj": 0.155
+  },
+  {
+   "p": 2023,
+   "rev": 2374.0,
+   "op": 987.0,
+   "ni": 818.0,
+   "assets": 6380.0,
+   "liab": null,
+   "equity": 3616.0,
+   "dps": 0.63,
+   "payout": 8.8,
+   "yield": null,
+   "dps_adj": 0.63
+  },
+  {
+   "p": 2024,
+   "rev": 2690.0,
+   "op": 1076.0,
+   "ni": 770.0,
+   "assets": 8577.0,
+   "liab": null,
+   "equity": 4237.0,
+   "dps": 0.76,
+   "payout": 11.0,
+   "yield": null,
+   "dps_adj": 0.76
+  },
+  {
+   "p": 2025,
+   "rev": 3154.0,
+   "op": 1000.0,
+   "ni": 648.0,
+   "assets": 9253.0,
+   "liab": null,
+   "equity": 4810.0,
+   "dps": 0.8,
+   "payout": 14.2,
+   "yield": null,
+   "dps_adj": 0.8
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 634.6,
+   "op": 279.4,
+   "ni": 210.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 643.6,
+   "op": 331.0,
+   "ni": 240.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 852.0,
+   "op": 287.3,
+   "ni": 188.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 845.0,
+   "op": 276.0,
+   "ni": 182.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 793.0,
+   "op": 295.0,
+   "ni": 202.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 812.0,
+   "op": 246.0,
+   "ni": 155.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 704.0,
+   "op": 183.0,
+   "ni": 109.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1479.0,
+   "op": -298.0,
+   "ni": -335.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2500.0,
+   "op": 1496.0,
+   "ni": 1071.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2170.0,
+   "op": 236.0,
+   "ni": 93.0
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "name": "REYN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "REYNOLDS CONSUMER PRODUCTS INC.",
+ "code": "REYN",
+ "cik": [
+  "0001786431"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 2981.0,
+   "op": 233.0,
+   "ni": 176.0,
+   "assets": 6421.0,
+   "liab": null,
+   "equity": -1027.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2883.0,
+   "op": 301.0,
+   "ni": 225.0,
+   "assets": 4160.0,
+   "liab": 4978.0,
+   "equity": -818.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3147.0,
+   "op": 516.0,
+   "ni": 363.0,
+   "assets": 4722.0,
+   "liab": 3107.0,
+   "equity": 1615.0,
+   "dps": 0.59,
+   "payout": 34.2,
+   "yield": null,
+   "dps_adj": 0.59
+  },
+  {
+   "p": 2021,
+   "rev": 3445.0,
+   "op": 430.0,
+   "ni": 324.0,
+   "assets": 4812.0,
+   "liab": 3056.0,
+   "equity": 1756.0,
+   "dps": 0.92,
+   "payout": 59.3,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2022,
+   "rev": 3817.0,
+   "op": 338.0,
+   "ni": 258.0,
+   "assets": 4929.0,
+   "liab": 3061.0,
+   "equity": 1868.0,
+   "dps": 0.92,
+   "payout": 74.4,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2023,
+   "rev": 3756.0,
+   "op": 393.0,
+   "ni": 298.0,
+   "assets": 4780.0,
+   "liab": 2797.0,
+   "equity": 1983.0,
+   "dps": 0.92,
+   "payout": 64.4,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2024,
+   "rev": 3695.0,
+   "op": 451.0,
+   "ni": 352.0,
+   "assets": 4873.0,
+   "liab": 2731.0,
+   "equity": 2142.0,
+   "dps": 0.92,
+   "payout": 54.5,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2025,
+   "rev": 3721.0,
+   "op": 393.0,
+   "ni": 301.0,
+   "assets": 4936.0,
+   "liab": 2683.0,
+   "equity": 2253.0,
+   "dps": 0.92,
+   "payout": 63.8,
+   "yield": null,
+   "dps_adj": 0.92
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 930.0,
+   "op": 115.0,
+   "ni": 97.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 910.0,
+   "op": 113.0,
+   "ni": 86.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1022.0,
+   "op": 158.0,
+   "ni": 120.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 818.0,
+   "op": 42.0,
+   "ni": 31.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 938.0,
+   "op": 96.0,
+   "ni": 73.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 931.0,
+   "op": 102.0,
+   "ni": 79.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1034.0,
+   "op": 153.0,
+   "ni": 118.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 877.0,
+   "op": 77.0,
+   "ni": 59.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 944.0,
+   "op": 116.0,
+   "ni": 89.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 944.0,
+   "op": 76.0,
+   "ni": 58.0
+  }
+ ]
+}

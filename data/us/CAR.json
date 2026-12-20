@@ -1,0 +1,220 @@
+{
+ "name": "CAR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AVIS BUDGET GROUP, INC.",
+ "code": "CAR",
+ "cik": [
+  "0000723612"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 8659.0,
+   "op": 279.0,
+   "ni": 163.0,
+   "assets": 17643.0,
+   "liab": null,
+   "equity": 221.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 8848.0,
+   "op": 211.0,
+   "ni": 361.0,
+   "assets": 17699.0,
+   "liab": null,
+   "equity": 573.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 9124.0,
+   "op": 267.0,
+   "ni": 165.0,
+   "assets": 19149.0,
+   "liab": null,
+   "equity": 414.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 9172.0,
+   "op": 287.0,
+   "ni": 302.0,
+   "assets": 23126.0,
+   "liab": null,
+   "equity": 656.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 5402.0,
+   "op": -956.0,
+   "ni": -684.0,
+   "assets": 17538.0,
+   "liab": null,
+   "equity": -155.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 9313.0,
+   "op": 1708.0,
+   "ni": 1283.0,
+   "assets": 22600.0,
+   "liab": null,
+   "equity": -209.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 11994.0,
+   "op": 3636.0,
+   "ni": 2756.0,
+   "assets": 25927.0,
+   "liab": null,
+   "equity": -700.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 12008.0,
+   "op": 1914.0,
+   "ni": 1635.0,
+   "assets": 32569.0,
+   "liab": null,
+   "equity": -343.0,
+   "dps": 10,
+   "payout": 21.7,
+   "yield": null,
+   "dps_adj": 10.0
+  },
+  {
+   "p": 2024,
+   "rev": 11789.0,
+   "op": -2627.0,
+   "ni": -1817.0,
+   "assets": 29041.0,
+   "liab": null,
+   "equity": -2317.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 11652.0,
+   "op": -929.0,
+   "ni": -995.0,
+   "assets": 31257.0,
+   "liab": null,
+   "equity": -3116.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3048.0,
+   "op": 27.0,
+   "ni": 15.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3480.0,
+   "op": 329.0,
+   "ni": 238.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2710.0,
+   "op": -2841.0,
+   "ni": -1957.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2430.0,
+   "op": -677.0,
+   "ni": -504.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3039.0,
+   "op": 15.0,
+   "ni": 5.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3519.0,
+   "op": 473.0,
+   "ni": 360.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2664.0,
+   "op": -740.0,
+   "ni": -856.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2530.0,
+   "op": -340.0,
+   "ni": -234.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2998.0,
+   "op": 73.0,
+   "ni": 63.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3436.0,
+   "op": 309.0,
+   "ni": 199.0
+  }
+ ]
+}

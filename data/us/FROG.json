@@ -1,0 +1,194 @@
+{
+ "name": "FROG",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "JFrog Ltd.",
+ "code": "FROG",
+ "cik": [
+  "0001800667"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 63.5,
+   "op": -26.9,
+   "ni": -26.0,
+   "assets": null,
+   "liab": null,
+   "equity": -38.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 104.7,
+   "op": -6.9,
+   "ni": -5.4,
+   "assets": 238.0,
+   "liab": 95.6,
+   "equity": -33.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 150.8,
+   "op": -14.2,
+   "ni": -9.4,
+   "assets": 689.2,
+   "liab": 135.3,
+   "equity": 553.9,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2021,
+   "rev": 206.7,
+   "op": -68.4,
+   "ni": -64.2,
+   "assets": 852.5,
+   "liab": 213.9,
+   "equity": 638.6,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2022,
+   "rev": 280.0,
+   "op": -89.8,
+   "ni": -90.2,
+   "assets": 871.2,
+   "liab": 246.4,
+   "equity": 624.8,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2023,
+   "rev": 349.9,
+   "op": -75.5,
+   "ni": -61.3,
+   "assets": 972.6,
+   "liab": 293.4,
+   "equity": 679.1,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 428.5,
+   "op": -91.1,
+   "ni": -69.2,
+   "assets": 1129.9,
+   "liab": 356.4,
+   "equity": 773.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2025,
+   "rev": 531.8,
+   "op": -91.9,
+   "ni": -71.8,
+   "assets": 1341.4,
+   "liab": 453.9,
+   "equity": 887.4,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 103.0,
+   "op": -19.1,
+   "ni": -14.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 109.1,
+   "op": -29.9,
+   "ni": -22.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 116.1,
+   "op": -25.4,
+   "ni": -23.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 122.4,
+   "op": -23.0,
+   "ni": -18.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 127.2,
+   "op": -26.0,
+   "ni": -21.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 136.9,
+   "op": -21.6,
+   "ni": -16.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 145.3,
+   "op": -21.3,
+   "ni": -15.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 154.0,
+   "op": -12.9,
+   "ni": -8.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 163.8,
+   "op": -13.2,
+   "ni": -4.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 179.2,
+   "op": -1.8,
+   "ni": 6.6
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "EEFT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "EURONET WORLDWIDE, INC.",
+ "code": "EEFT",
+ "cik": [
+  "0001029199"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1958.6,
+   "op": 249.8,
+   "ni": 174.4,
+   "assets": 2712.9,
+   "liab": 1812.3,
+   "equity": 900.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2252.4,
+   "op": 266.0,
+   "ni": 156.8,
+   "assets": 3140.0,
+   "liab": 1940.6,
+   "equity": 1199.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2536.6,
+   "op": 357.9,
+   "ni": 232.9,
+   "assets": 3321.2,
+   "liab": 2088.3,
+   "equity": 1232.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2750.1,
+   "op": 475.2,
+   "ni": 346.7,
+   "assets": 4657.7,
+   "liab": 3078.3,
+   "equity": 1579.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2482.7,
+   "op": 46.6,
+   "ni": -3.4,
+   "assets": 4926.7,
+   "liab": 3480.8,
+   "equity": 1446.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2995.5,
+   "op": 184.0,
+   "ni": 70.7,
+   "assets": 4744.3,
+   "liab": 3488.8,
+   "equity": 1255.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3358.8,
+   "op": 385.4,
+   "ni": 231.0,
+   "assets": 5403.6,
+   "liab": 4159.2,
+   "equity": 1244.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3688.0,
+   "op": 432.6,
+   "ni": 279.7,
+   "assets": 5894.4,
+   "liab": 4644.7,
+   "equity": 1249.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3989.8,
+   "op": 503.2,
+   "ni": 306.0,
+   "assets": 5834.5,
+   "liab": 4605.3,
+   "equity": 1229.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4244.2,
+   "op": 529.8,
+   "ni": 309.5,
+   "assets": 6488.7,
+   "liab": 5166.2,
+   "equity": 1322.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 986.2,
+   "op": 134.3,
+   "ni": 83.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1099.3,
+   "op": 182.2,
+   "ni": 151.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1047.3,
+   "op": 122.7,
+   "ni": 45.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 915.5,
+   "op": 75.2,
+   "ni": 38.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1074.3,
+   "op": 158.6,
+   "ni": 97.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1145.7,
+   "op": 195.0,
+   "ni": 122.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1108.7,
+   "op": 101.0,
+   "ni": 51.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1011.8,
+   "op": 72.0,
+   "ni": 37.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1108.4,
+   "op": 137.1,
+   "ni": 77.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1161.1,
+   "op": 171.6,
+   "ni": 113.6
+  }
+ ]
+}

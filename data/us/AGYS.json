@@ -1,0 +1,220 @@
+{
+ "name": "AGYS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AGILYSYS, INC.",
+ "code": "AGYS",
+ "cik": [
+  "0000078749"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 127.7,
+   "op": -11.4,
+   "ni": -11.7,
+   "assets": 167.3,
+   "liab": null,
+   "equity": 113.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 127.4,
+   "op": -12.1,
+   "ni": -8.3,
+   "assets": 157.2,
+   "liab": null,
+   "equity": 108.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 140.8,
+   "op": -13.1,
+   "ni": -13.2,
+   "assets": 163.6,
+   "liab": null,
+   "equity": 100.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 160.8,
+   "op": -34.1,
+   "ni": -34.1,
+   "assets": 154.6,
+   "liab": null,
+   "equity": 71.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 137.2,
+   "op": -21.0,
+   "ni": -21.0,
+   "assets": 189.9,
+   "liab": null,
+   "equity": 79.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 162.6,
+   "op": 6.3,
+   "ni": 6.5,
+   "assets": 214.2,
+   "liab": null,
+   "equity": 97.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 198.1,
+   "op": 12.9,
+   "ni": 14.6,
+   "assets": 243.0,
+   "liab": null,
+   "equity": 109.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 237.5,
+   "op": 15.8,
+   "ni": 86.2,
+   "assets": 350.4,
+   "liab": null,
+   "equity": 236.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 275.6,
+   "op": 22.6,
+   "ni": 23.2,
+   "assets": 434.4,
+   "liab": null,
+   "equity": 296.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 319.3,
+   "op": 43.0,
+   "ni": 38.8,
+   "assets": 495.5,
+   "liab": null,
+   "equity": 357.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 63.5,
+   "op": 5.7,
+   "ni": 14.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 68.3,
+   "op": 4.1,
+   "ni": 1.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 69.6,
+   "op": 7.4,
+   "ni": 3.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 74.3,
+   "op": 5.3,
+   "ni": 3.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 76.7,
+   "op": 4.5,
+   "ni": 4.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 79.3,
+   "op": 14.1,
+   "ni": 11.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 80.4,
+   "op": 11.7,
+   "ni": 9.9
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 82.9,
+   "op": 12.6,
+   "ni": 12.3
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 87.7,
+   "op": 9.7,
+   "ni": 9.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 93.4,
+   "op": 15.2,
+   "ni": 13.2
+  }
+ ]
+}

@@ -1,0 +1,222 @@
+{
+ "name": "CRC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "California Resources Corp",
+ "code": "CRC",
+ "cik": [
+  "0001609253"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2015,
+   "rev": 2403.0,
+   "op": -5142.0,
+   "ni": -3554.0,
+   "assets": 7053.0,
+   "liab": null,
+   "equity": -916.0,
+   "dps": 0.3,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.3
+  },
+  {
+   "p": 2016,
+   "rev": 1547.0,
+   "op": -293.0,
+   "ni": 279.0,
+   "assets": 6354.0,
+   "liab": null,
+   "equity": -557.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2006.0,
+   "op": 73.0,
+   "ni": -266.0,
+   "assets": 6207.0,
+   "liab": null,
+   "equity": -720.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3064.0,
+   "op": 769.0,
+   "ni": 328.0,
+   "assets": 7158.0,
+   "liab": null,
+   "equity": -247.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2634.0,
+   "op": 429.0,
+   "ni": -28.0,
+   "assets": 6958.0,
+   "liab": null,
+   "equity": -296.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1889.0,
+   "op": 293.0,
+   "ni": 612.0,
+   "assets": 3846.0,
+   "liab": null,
+   "equity": 1688.0,
+   "dps": 0.17,
+   "payout": 2.3,
+   "yield": null,
+   "dps_adj": 0.17
+  },
+  {
+   "p": 2022,
+   "rev": 2707.0,
+   "op": 812.0,
+   "ni": 524.0,
+   "assets": 3967.0,
+   "liab": null,
+   "equity": 1864.0,
+   "dps": 0.7925,
+   "payout": 11.3,
+   "yield": null,
+   "dps_adj": 0.7925
+  },
+  {
+   "p": 2023,
+   "rev": 2801.0,
+   "op": 808.0,
+   "ni": 564.0,
+   "assets": 3998.0,
+   "liab": null,
+   "equity": 2219.0,
+   "dps": 1.1575,
+   "payout": 14.4,
+   "yield": null,
+   "dps_adj": 1.1575
+  },
+  {
+   "p": 2024,
+   "rev": 3198.0,
+   "op": 620.0,
+   "ni": 376.0,
+   "assets": 7135.0,
+   "liab": null,
+   "equity": 3501.0,
+   "dps": 1.395,
+   "payout": 30.1,
+   "yield": null,
+   "dps_adj": 1.395
+  },
+  {
+   "p": 2025,
+   "rev": 3669.0,
+   "op": 598.0,
+   "ni": 363.0,
+   "assets": 7403.0,
+   "liab": null,
+   "equity": 3674.0,
+   "dps": 1.5675,
+   "payout": 37.5,
+   "yield": null,
+   "dps_adj": 1.5675
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 514.0,
+   "op": 38.0,
+   "ni": 8.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1353.0,
+   "op": 518.0,
+   "ni": 345.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 877.0,
+   "op": 68.0,
+   "ni": 33.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 912.0,
+   "op": 186.0,
+   "ni": 115.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 978.0,
+   "op": 267.0,
+   "ni": 172.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 855.0,
+   "op": 98.0,
+   "ni": 64.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 924.0,
+   "op": 47.0,
+   "ni": 12.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 905.0,
+   "op": -711.0,
+   "ni": -711.0,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1297.0,
+   "op": 511.0,
+   "ni": 514.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1002.0,
+   "op": -407.0,
+   "ni": -315.0,
+   "restated": true
+  }
+ ]
+}

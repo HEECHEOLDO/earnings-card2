@@ -1,0 +1,220 @@
+{
+ "name": "HQY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "HEALTHEQUITY, INC.",
+ "code": "HQY",
+ "cik": [
+  "0001428336"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 1,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 178.4,
+   "op": 41.2,
+   "ni": 26.4,
+   "assets": 279.1,
+   "liab": 17.2,
+   "equity": 261.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 229.5,
+   "op": 54.4,
+   "ni": 47.4,
+   "assets": 369.2,
+   "liab": 22.9,
+   "equity": 346.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 287.2,
+   "op": 77.7,
+   "ni": 73.9,
+   "assets": 510.0,
+   "liab": 32.9,
+   "equity": 477.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 532.0,
+   "op": 77.0,
+   "ni": 39.7,
+   "assets": 2565.0,
+   "liab": 1534.7,
+   "equity": 1030.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 733.6,
+   "op": 34.0,
+   "ni": 8.8,
+   "assets": 2710.4,
+   "liab": 1331.7,
+   "equity": 1378.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 756.6,
+   "op": -24.2,
+   "ni": -44.3,
+   "assets": 3107.1,
+   "liab": 1254.5,
+   "equity": 1852.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 861.7,
+   "op": 9.1,
+   "ni": -26.1,
+   "assets": 3088.9,
+   "liab": 1193.3,
+   "equity": 1895.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 999.6,
+   "op": 117.7,
+   "ni": 55.7,
+   "assets": 3163.8,
+   "liab": 1128.8,
+   "equity": 2035.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1199.8,
+   "op": 162.3,
+   "ni": 96.7,
+   "assets": 3448.6,
+   "liab": 1333.6,
+   "equity": 2134.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1313.4,
+   "op": 322.5,
+   "ni": 215.2,
+   "assets": 3273.4,
+   "liab": 1319.1,
+   "equity": 1954.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 299.9,
+   "op": 58.9,
+   "ni": 35.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 300.4,
+   "op": 19.6,
+   "ni": 5.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 311.8,
+   "op": 42.1,
+   "ni": 26.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 330.8,
+   "op": 83.1,
+   "ni": 53.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 325.8,
+   "op": 89.6,
+   "ni": 59.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 322.2,
+   "op": 78.7,
+   "ni": 51.7
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 334.6,
+   "op": 71.1,
+   "ni": 49.7
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 354.6,
+   "op": 103.0,
+   "ni": 69.4
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 350.7,
+   "op": 98.7,
+   "ni": 65.6
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 350.2,
+   "op": 106.4,
+   "ni": 71.3
+  }
+ ]
+}

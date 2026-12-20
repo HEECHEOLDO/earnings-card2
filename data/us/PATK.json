@@ -1,0 +1,220 @@
+{
+ "name": "PATK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PATRICK INDUSTRIES, INC.",
+ "code": "PATK",
+ "cik": [
+  "0000076605"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1221.9,
+   "op": 90.8,
+   "ni": 55.6,
+   "assets": 535.0,
+   "liab": 349.5,
+   "equity": 185.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1635.7,
+   "op": 121.9,
+   "ni": 85.7,
+   "assets": 866.6,
+   "liab": 496.0,
+   "equity": 370.7,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2018,
+   "rev": 2263.1,
+   "op": 178.4,
+   "ni": 119.8,
+   "assets": 1231.2,
+   "liab": 822.5,
+   "equity": 408.8,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2019,
+   "rev": 2337.1,
+   "op": 154.4,
+   "ni": 89.6,
+   "assets": 1471.0,
+   "liab": 973.5,
+   "equity": 497.5,
+   "dps": 0.25,
+   "payout": 6.5,
+   "yield": null,
+   "dps_adj": 0.25
+  },
+  {
+   "p": 2020,
+   "rev": 2486.6,
+   "op": 173.4,
+   "ni": 97.1,
+   "assets": 1753.4,
+   "liab": 1194.0,
+   "equity": 559.4,
+   "dps": 1.03,
+   "payout": 24.3,
+   "yield": null,
+   "dps_adj": 1.03
+  },
+  {
+   "p": 2021,
+   "rev": 4078.1,
+   "op": 351.7,
+   "ni": 224.9,
+   "assets": 2650.7,
+   "liab": 1883.2,
+   "equity": 767.6,
+   "dps": 1.17,
+   "payout": 12.0,
+   "yield": null,
+   "dps_adj": 1.17
+  },
+  {
+   "p": 2022,
+   "rev": 4881.9,
+   "op": 496.2,
+   "ni": 328.2,
+   "assets": 2782.5,
+   "liab": 1827.3,
+   "equity": 955.2,
+   "dps": 1.44,
+   "payout": 10.0,
+   "yield": null,
+   "dps_adj": 1.44
+  },
+  {
+   "p": 2023,
+   "rev": 3468.0,
+   "op": 260.2,
+   "ni": 142.9,
+   "assets": 2562.4,
+   "liab": 1517.1,
+   "equity": 1045.3,
+   "dps": 1.9,
+   "payout": 29.5,
+   "yield": null,
+   "dps_adj": 1.9
+  },
+  {
+   "p": 2024,
+   "rev": 3715.7,
+   "op": 258.0,
+   "ni": 138.4,
+   "assets": 3021.0,
+   "liab": 1892.6,
+   "equity": 1128.4,
+   "dps": null,
+   "payout": 36.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3950.8,
+   "op": 276.0,
+   "ni": 135.1,
+   "assets": 3076.2,
+   "liab": 1891.9,
+   "equity": 1184.3,
+   "dps": null,
+   "payout": 40.9,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1016.6,
+   "op": 84.7,
+   "ni": 47.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 919.4,
+   "op": 74.4,
+   "ni": 40.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 846.1,
+   "op": 39.6,
+   "ni": 14.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1003.4,
+   "op": 65.6,
+   "ni": 38.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1047.6,
+   "op": 86.7,
+   "ni": 32.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 975.6,
+   "op": 66.3,
+   "ni": 35.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 924.2,
+   "op": 57.4,
+   "ni": 29.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 997.2,
+   "op": 64.7,
+   "ni": 39.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1041.7,
+   "op": 77.0,
+   "ni": 43.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 975.3,
+   "op": 49.8,
+   "ni": 21.1
+  }
+ ]
+}

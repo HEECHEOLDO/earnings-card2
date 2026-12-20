@@ -1,0 +1,220 @@
+{
+ "name": "ACHC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Acadia Healthcare Company, Inc.",
+ "code": "ACHC",
+ "cik": [
+  "0001520697"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2810.9,
+   "op": 33.0,
+   "ni": 6.1,
+   "assets": 6024.7,
+   "liab": 3839.2,
+   "equity": 2167.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2836.3,
+   "op": 236.8,
+   "ni": 199.8,
+   "assets": 6424.5,
+   "liab": 3829.2,
+   "equity": 2572.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1904.7,
+   "op": 67.4,
+   "ni": -175.8,
+   "assets": 6172.5,
+   "liab": 3810.4,
+   "equity": 2333.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2008.4,
+   "op": 78.4,
+   "ni": 108.9,
+   "assets": 6879.1,
+   "liab": 4340.6,
+   "equity": 2505.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2089.9,
+   "op": 183.8,
+   "ni": -672.1,
+   "assets": 6499.4,
+   "liab": 4544.6,
+   "equity": 1899.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2314.4,
+   "op": 275.8,
+   "ni": 190.6,
+   "assets": 4768.1,
+   "liab": 2185.2,
+   "equity": 2517.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2610.4,
+   "op": 374.1,
+   "ni": 273.1,
+   "assets": 4987.9,
+   "liab": 2086.9,
+   "equity": 2812.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2928.7,
+   "op": -25.4,
+   "ni": -21.7,
+   "assets": 5358.8,
+   "liab": 2471.2,
+   "equity": 2782.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3154.0,
+   "op": 341.9,
+   "ni": 255.6,
+   "assets": 5956.9,
+   "liab": 2766.1,
+   "equity": 3073.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3312.8,
+   "op": -1065.9,
+   "ni": -1102.8,
+   "assets": 5527.4,
+   "liab": 3386.9,
+   "equity": 1949.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 796.0,
+   "op": 106.5,
+   "ni": 78.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 815.6,
+   "op": 98.6,
+   "ni": 68.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 774.2,
+   "op": 38.0,
+   "ni": 32.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 770.5,
+   "op": 13.5,
+   "ni": 8.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 869.2,
+   "op": 50.0,
+   "ni": 30.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 851.6,
+   "op": 40.0,
+   "ni": 36.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 821.5,
+   "op": -1169.4,
+   "ni": -1177.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 828.8,
+   "op": 11.0,
+   "ni": 4.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 865.8,
+   "op": 22.0,
+   "ni": 10.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 895.3,
+   "op": 56.5,
+   "ni": 34.5
+  }
+ ]
+}

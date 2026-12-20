@@ -1,0 +1,220 @@
+{
+ "name": "FLR",
+ "split_adjusted": false,
+ "restated_from": 2019,
+ "legal_name": "FLUOR CORPORATION",
+ "code": "FLR",
+ "cik": [
+  "0001124198"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 19036.5,
+   "op": null,
+   "ni": 327.4,
+   "assets": 9216.4,
+   "liab": null,
+   "equity": 3191.8,
+   "dps": 0.84,
+   "payout": 36.0,
+   "yield": null,
+   "dps_adj": 0.84
+  },
+  {
+   "p": 2017,
+   "rev": 14806.5,
+   "op": 213.2,
+   "ni": 226.8,
+   "assets": 9327.7,
+   "liab": null,
+   "equity": 3403.4,
+   "dps": 0.84,
+   "payout": 52.0,
+   "yield": null,
+   "dps_adj": 0.84
+  },
+  {
+   "p": 2018,
+   "rev": 18851.0,
+   "op": 510.0,
+   "ni": 232.9,
+   "assets": 8882.6,
+   "liab": null,
+   "equity": 2980.3,
+   "dps": 0.84,
+   "payout": 51.0,
+   "yield": null,
+   "dps_adj": 0.84
+  },
+  {
+   "p": 2019,
+   "rev": 15454.5,
+   "op": -828.3,
+   "ni": -1553.1,
+   "assets": 7966.7,
+   "liab": null,
+   "equity": 1584.0,
+   "dps": 0.73,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.73
+  },
+  {
+   "p": 2020,
+   "rev": 15788.0,
+   "op": -232.0,
+   "ni": -367.0,
+   "assets": 7309.8,
+   "liab": null,
+   "equity": 1263.0,
+   "dps": 0.2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2021,
+   "rev": 14156.0,
+   "op": -273.0,
+   "ni": -401.0,
+   "assets": 7089.0,
+   "liab": null,
+   "equity": 1567.0,
+   "dps": 16.25,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 16.25
+  },
+  {
+   "p": 2022,
+   "rev": 13744.0,
+   "op": 209.0,
+   "ni": 73.0,
+   "assets": 6827.0,
+   "liab": null,
+   "equity": 1996.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 15474.0,
+   "op": 147.0,
+   "ni": 79.0,
+   "assets": 6973.0,
+   "liab": null,
+   "equity": 2052.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 16315.0,
+   "op": 463.0,
+   "ni": 2084.0,
+   "assets": 9143.0,
+   "liab": null,
+   "equity": 3992.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 15503.0,
+   "op": -378.0,
+   "ni": -62.0,
+   "assets": 8236.0,
+   "liab": null,
+   "equity": 3277.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 4227.0,
+   "op": 176.0,
+   "ni": 153.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 4094.0,
+   "op": 49.0,
+   "ni": 25.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4260.0,
+   "op": 186.0,
+   "ni": 1866.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3982.0,
+   "op": 91.0,
+   "ni": -232.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3978.0,
+   "op": -26.0,
+   "ni": 2438.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3368.0,
+   "op": -496.0,
+   "ni": -707.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 4175.0,
+   "op": 53.0,
+   "ni": -1561.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3663.0,
+   "op": 92.0,
+   "ni": 165.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4329.0,
+   "op": 135.0,
+   "ni": 123.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3720.0,
+   "op": 225.0,
+   "ni": 186.0
+  }
+ ]
+}

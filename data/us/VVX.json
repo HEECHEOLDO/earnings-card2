@@ -1,0 +1,220 @@
+{
+ "name": "VVX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "V2X, Inc.",
+ "code": "VVX",
+ "cik": [
+  "0001601548"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1190.5,
+   "op": 42.8,
+   "ni": 23.7,
+   "assets": 465.3,
+   "liab": 347.9,
+   "equity": 117.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1114.8,
+   "op": 41.2,
+   "ni": 59.5,
+   "assets": 495.6,
+   "liab": 312.2,
+   "equity": 182.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1279.0,
+   "op": 48.1,
+   "ni": 35.1,
+   "assets": 572.2,
+   "liab": 350.9,
+   "equity": 220.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1382.5,
+   "op": 49.6,
+   "ni": 33.2,
+   "assets": 636.4,
+   "liab": 377.5,
+   "equity": 258.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1395.5,
+   "op": 43.5,
+   "ni": 37.0,
+   "assets": 843.8,
+   "liab": 538.9,
+   "equity": 304.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1783.7,
+   "op": 62.0,
+   "ni": 45.7,
+   "assets": 889.5,
+   "liab": 539.4,
+   "equity": 350.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2890.9,
+   "op": 55.8,
+   "ni": -14.3,
+   "assets": 3233.1,
+   "liab": 2236.0,
+   "equity": 997.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3963.1,
+   "op": 124.4,
+   "ni": -22.6,
+   "assets": 3081.9,
+   "liab": 2091.1,
+   "equity": 990.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4322.2,
+   "op": 159.2,
+   "ni": 34.7,
+   "assets": 3228.8,
+   "liab": 2202.7,
+   "equity": 1026.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4480.0,
+   "op": 194.3,
+   "ni": 77.9,
+   "assets": 3272.2,
+   "liab": 2187.5,
+   "equity": 1084.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1072.2,
+   "op": 27.4,
+   "ni": -6.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1081.7,
+   "op": 49.9,
+   "ni": 15.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1157.8,
+   "op": 51.6,
+   "ni": 25.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1015.9,
+   "op": 34.3,
+   "ni": 8.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1078.3,
+   "op": 52.9,
+   "ni": 22.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1167.1,
+   "op": 55.7,
+   "ni": 24.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1218.6,
+   "op": 51.4,
+   "ni": 22.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1254.1,
+   "op": 44.1,
+   "ni": 18.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1256.6,
+   "op": 53.8,
+   "ni": 25.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1271.5,
+   "op": 59.5,
+   "ni": 32.0
+  }
+ ]
+}

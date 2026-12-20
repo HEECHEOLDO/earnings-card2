@@ -1,0 +1,220 @@
+{
+ "name": "CWT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CALIFORNIA WATER SERVICE GROUP",
+ "code": "CWT",
+ "cik": [
+  "0001035201"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 589.5,
+   "op": 82.6,
+   "ni": 48.7,
+   "assets": 2411.7,
+   "liab": null,
+   "equity": 659.5,
+   "dps": 0.69,
+   "payout": 68.0,
+   "yield": null,
+   "dps_adj": 0.69
+  },
+  {
+   "p": 2017,
+   "rev": 622.5,
+   "op": 107.1,
+   "ni": 72.9,
+   "assets": 2744.7,
+   "liab": null,
+   "equity": 699.2,
+   "dps": 0.72,
+   "payout": 47.4,
+   "yield": null,
+   "dps_adj": 0.72
+  },
+  {
+   "p": 2018,
+   "rev": 674.7,
+   "op": 110.5,
+   "ni": 65.6,
+   "assets": 2837.7,
+   "liab": null,
+   "equity": 730.2,
+   "dps": 0.75,
+   "payout": 55.0,
+   "yield": null,
+   "dps_adj": 0.75
+  },
+  {
+   "p": 2019,
+   "rev": 664.4,
+   "op": 99.4,
+   "ni": 63.1,
+   "assets": 3111.3,
+   "liab": null,
+   "equity": 779.9,
+   "dps": 0.79,
+   "payout": 60.2,
+   "yield": null,
+   "dps_adj": 0.79
+  },
+  {
+   "p": 2020,
+   "rev": 697.6,
+   "op": 136.7,
+   "ni": 96.8,
+   "assets": 3394.2,
+   "liab": null,
+   "equity": 921.3,
+   "dps": 0.85,
+   "payout": 43.1,
+   "yield": null,
+   "dps_adj": 0.85
+  },
+  {
+   "p": 2021,
+   "rev": 765.7,
+   "op": 126.8,
+   "ni": 101.1,
+   "assets": 3623.3,
+   "liab": null,
+   "equity": 929.8,
+   "dps": 0.92,
+   "payout": 46.9,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2022,
+   "rev": 772.6,
+   "op": 127.7,
+   "ni": 96.0,
+   "assets": 4264.8,
+   "liab": null,
+   "equity": 1322.4,
+   "dps": 1,
+   "payout": 56.4,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2023,
+   "rev": 790.3,
+   "op": 77.1,
+   "ni": 51.9,
+   "assets": 4595.5,
+   "liab": null,
+   "equity": 1430.3,
+   "dps": 1.04,
+   "payout": 113.7,
+   "yield": null,
+   "dps_adj": 1.04
+  },
+  {
+   "p": 2024,
+   "rev": 905.6,
+   "op": 225.1,
+   "ni": 190.8,
+   "assets": 5180.3,
+   "liab": null,
+   "equity": 1638.3,
+   "dps": 1.12,
+   "payout": 34.3,
+   "yield": null,
+   "dps_adj": 1.12
+  },
+  {
+   "p": 2025,
+   "rev": 963.7,
+   "op": 170.4,
+   "ni": 128.2,
+   "assets": 5671.2,
+   "liab": null,
+   "equity": 1692.0,
+   "dps": 1.24,
+   "payout": 57.6,
+   "yield": null,
+   "dps_adj": 1.24
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 226.7,
+   "op": 48.2,
+   "ni": 40.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 306.2,
+   "op": 66.7,
+   "ni": 60.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 217.8,
+   "op": 32.2,
+   "ni": 19.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 182.7,
+   "op": 22.3,
+   "ni": 13.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 256.2,
+   "op": 51.8,
+   "ni": 42.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 314.1,
+   "op": 70.6,
+   "ni": 61.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 210.7,
+   "op": 25.6,
+   "ni": 11.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 197.3,
+   "op": 18.2,
+   "ni": 4.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 278.0,
+   "op": 70.9,
+   "ni": 56.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 331.2,
+   "op": 82.7,
+   "ni": 65.4
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "VCYT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "VERACYTE, INC.",
+ "code": "VCYT",
+ "cik": [
+  "0001384101"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 65.1,
+   "op": -28.8,
+   "ni": -31.4,
+   "assets": 101.0,
+   "liab": 41.5,
+   "equity": 59.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 72.0,
+   "op": -26.5,
+   "ni": -31.0,
+   "assets": 78.7,
+   "liab": 41.4,
+   "equity": 37.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 92.0,
+   "op": -22.2,
+   "ni": -23.0,
+   "assets": 120.6,
+   "liab": 40.9,
+   "equity": 79.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 120.4,
+   "op": -15.1,
+   "ni": -12.6,
+   "assets": 275.2,
+   "liab": 35.8,
+   "equity": 239.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 117.5,
+   "op": -35.4,
+   "ni": -34.9,
+   "assets": 457.2,
+   "liab": 35.9,
+   "equity": 421.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 219.5,
+   "op": -81.9,
+   "ni": -75.6,
+   "assets": 1187.8,
+   "liab": 91.3,
+   "equity": 1096.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 296.5,
+   "op": -41.1,
+   "ni": -36.6,
+   "assets": 1156.4,
+   "liab": 81.2,
+   "equity": 1075.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 361.1,
+   "op": -85.8,
+   "ni": -74.4,
+   "assets": 1114.9,
+   "liab": 70.8,
+   "equity": 1044.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 445.8,
+   "op": 16.1,
+   "ni": 24.1,
+   "assets": 1300.0,
+   "liab": 124.1,
+   "equity": 1176.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 517.1,
+   "op": 57.8,
+   "ni": 66.4,
+   "assets": 1406.0,
+   "liab": 96.4,
+   "equity": 1309.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 114.4,
+   "op": 4.6,
+   "ni": 5.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 115.9,
+   "op": 12.0,
+   "ni": 15.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 118.6,
+   "op": 4.2,
+   "ni": 5.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 114.5,
+   "op": 2.9,
+   "ni": 7.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 130.2,
+   "op": -5.3,
+   "ni": -1.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 131.9,
+   "op": 22.9,
+   "ni": 19.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 140.6,
+   "op": 37.2,
+   "ni": 41.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 139.1,
+   "op": 22.6,
+   "ni": 28.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 150.3,
+   "op": 23.0,
+   "ni": 25.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 151.8,
+   "op": 16.6,
+   "ni": 31.5
+  }
+ ]
+}

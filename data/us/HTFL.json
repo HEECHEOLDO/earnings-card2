@@ -1,0 +1,122 @@
+{
+ "name": "HTFL",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Heartflow, Inc.",
+ "code": "HTFL",
+ "cik": [
+  "0001464521"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 87.2,
+   "op": -72.9,
+   "ni": -95.7,
+   "assets": null,
+   "liab": null,
+   "equity": -777.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 125.8,
+   "op": -61.2,
+   "ni": -96.4,
+   "assets": 118.7,
+   "liab": 209.6,
+   "equity": -859.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 176.0,
+   "op": -64.1,
+   "ni": -116.8,
+   "assets": 359.5,
+   "liab": 58.8,
+   "equity": 300.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 31.1,
+   "op": -14.2,
+   "ni": -23.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 32.9,
+   "op": -14.9,
+   "ni": -19.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 37.2,
+   "op": -17.5,
+   "ni": -32.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 43.4,
+   "op": -13.7,
+   "ni": -9.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 46.3,
+   "op": -15.1,
+   "ni": -50.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 49.1,
+   "op": -17.8,
+   "ni": -24.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 52.6,
+   "op": -29.5,
+   "ni": -27.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 64.1,
+   "op": -17.9,
+   "ni": -15.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 72.9,
+   "op": -13.8,
+   "ni": -11.5
+  }
+ ]
+}

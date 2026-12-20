@@ -1,0 +1,220 @@
+{
+ "name": "NTRA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Natera, Inc.",
+ "code": "NTRA",
+ "cik": [
+  "0001604821"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 212.5,
+   "op": -101.0,
+   "ni": -100.3,
+   "assets": 210.7,
+   "liab": 104.2,
+   "equity": 143.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 209.6,
+   "op": -135.3,
+   "ni": -137.6,
+   "assets": 214.6,
+   "liab": 189.2,
+   "equity": 25.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 257.7,
+   "op": -114.6,
+   "ni": -128.2,
+   "assets": 268.2,
+   "liab": 236.0,
+   "equity": 32.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 302.3,
+   "op": -116.3,
+   "ni": -124.8,
+   "assets": 582.7,
+   "liab": 303.9,
+   "equity": 278.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 391.0,
+   "op": -216.3,
+   "ni": -229.7,
+   "assets": 932.2,
+   "liab": 445.9,
+   "equity": 486.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 625.5,
+   "op": -468.2,
+   "ni": -471.7,
+   "assets": 1236.5,
+   "liab": 583.2,
+   "equity": 653.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 820.2,
+   "op": -541.0,
+   "ni": -547.8,
+   "assets": 1394.5,
+   "liab": 688.7,
+   "equity": 705.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1082.6,
+   "op": -446.2,
+   "ni": -434.8,
+   "assets": 1441.7,
+   "liab": 676.4,
+   "equity": 765.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1696.9,
+   "op": -222.3,
+   "ni": -190.4,
+   "assets": 1660.7,
+   "liab": 465.3,
+   "equity": 1195.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2306.1,
+   "op": -309.9,
+   "ni": -208.2,
+   "assets": 2398.3,
+   "liab": 685.9,
+   "equity": 1712.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 413.4,
+   "op": -43.9,
+   "ni": -37.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 439.8,
+   "op": -39.3,
+   "ni": -31.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 476.1,
+   "op": -64.7,
+   "ni": -53.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 501.8,
+   "op": -79.2,
+   "ni": -66.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 546.6,
+   "op": -110.4,
+   "ni": -100.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 592.2,
+   "op": -97.6,
+   "ni": -87.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 665.5,
+   "op": -22.8,
+   "ni": 47.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 696.6,
+   "op": -93.5,
+   "ni": -85.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 752.8,
+   "op": -75.8,
+   "ni": -67.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 794.0,
+   "op": -68.3,
+   "ni": -59.9
+  }
+ ]
+}

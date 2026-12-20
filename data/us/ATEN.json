@@ -1,0 +1,220 @@
+{
+ "name": "ATEN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "A10 Networks, Inc.",
+ "code": "ATEN",
+ "cik": [
+  "0001580808"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 227.3,
+   "op": -20.6,
+   "ni": -22.4,
+   "assets": 216.7,
+   "liab": 134.0,
+   "equity": 82.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 235.4,
+   "op": -10.4,
+   "ni": -10.8,
+   "assets": 224.9,
+   "liab": 126.5,
+   "equity": 98.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 232.2,
+   "op": -27.7,
+   "ni": -27.6,
+   "assets": 235.9,
+   "liab": 132.0,
+   "equity": 103.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 212.6,
+   "op": -17.1,
+   "ni": -17.8,
+   "assets": 274.1,
+   "liab": 165.3,
+   "equity": 108.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 225.5,
+   "op": 17.7,
+   "ni": 17.8,
+   "assets": 290.8,
+   "liab": 174.8,
+   "equity": 116.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 250.0,
+   "op": 33.4,
+   "ni": 94.9,
+   "assets": 393.1,
+   "liab": 184.2,
+   "equity": 208.9,
+   "dps": 0.05,
+   "payout": 4.1,
+   "yield": null,
+   "dps_adj": 0.05
+  },
+  {
+   "p": 2022,
+   "rev": 280.3,
+   "op": 53.1,
+   "ni": 46.9,
+   "assets": 369.1,
+   "liab": 188.1,
+   "equity": 181.0,
+   "dps": 0.24,
+   "payout": 33.9,
+   "yield": null,
+   "dps_adj": 0.24
+  },
+  {
+   "p": 2023,
+   "rev": 251.7,
+   "op": 38.6,
+   "ni": 40.0,
+   "assets": 389.8,
+   "liab": 181.9,
+   "equity": 207.9,
+   "dps": 0.24,
+   "payout": 44.6,
+   "yield": null,
+   "dps_adj": 0.24
+  },
+  {
+   "p": 2024,
+   "rev": 261.7,
+   "op": 44.0,
+   "ni": 50.1,
+   "assets": 432.8,
+   "liab": 201.0,
+   "equity": 231.8,
+   "dps": 0.24,
+   "payout": 35.5,
+   "yield": null,
+   "dps_adj": 0.24
+  },
+  {
+   "p": 2025,
+   "rev": 290.6,
+   "op": 47.1,
+   "ni": 42.1,
+   "assets": 629.8,
+   "liab": 418.3,
+   "equity": 211.5,
+   "dps": 0.24,
+   "payout": 41.2,
+   "yield": null,
+   "dps_adj": 0.24
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 60.1,
+   "op": 7.9,
+   "ni": 9.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 66.7,
+   "op": 10.4,
+   "ni": 12.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 74.2,
+   "op": 18.4,
+   "ni": 18.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 66.1,
+   "op": 8.8,
+   "ni": 9.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 69.4,
+   "op": 10.3,
+   "ni": 10.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 74.7,
+   "op": 13.0,
+   "ni": 12.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 80.4,
+   "op": 15.1,
+   "ni": 9.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 75.0,
+   "op": 13.0,
+   "ni": 12.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 80.1,
+   "op": 9.0,
+   "ni": 8.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 91.5,
+   "op": 18.3,
+   "ni": 17.2
+  }
+ ]
+}

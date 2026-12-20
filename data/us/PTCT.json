@@ -1,0 +1,220 @@
+{
+ "name": "PTCT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PTC Therapeutics, Inc.",
+ "code": "PTCT",
+ "cik": [
+  "0001070081"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 82.7,
+   "op": -132.1,
+   "ni": -142.1,
+   "assets": 269.3,
+   "liab": 149.8,
+   "equity": 119.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 194.4,
+   "op": -64.3,
+   "ni": -79.0,
+   "assets": 391.7,
+   "liab": 235.2,
+   "equity": 156.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 264.7,
+   "op": -115.7,
+   "ni": -128.1,
+   "assets": 1119.2,
+   "liab": 768.5,
+   "equity": 350.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 307.0,
+   "op": -241.2,
+   "ni": -251.6,
+   "assets": 1623.8,
+   "liab": 1029.5,
+   "equity": 594.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 380.8,
+   "op": -431.8,
+   "ni": -438.2,
+   "assets": 2208.3,
+   "liab": 1726.3,
+   "equity": 482.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 538.6,
+   "op": -374.4,
+   "ni": -523.9,
+   "assets": 1938.1,
+   "liab": 1936.6,
+   "equity": 1.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 698.8,
+   "op": -447.4,
+   "ni": -559.0,
+   "assets": 1705.6,
+   "liab": 2052.7,
+   "equity": -347.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 937.8,
+   "op": -439.5,
+   "ni": -626.6,
+   "assets": 1895.7,
+   "liab": 2714.3,
+   "equity": -818.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 806.8,
+   "op": -302.6,
+   "ni": -363.3,
+   "assets": 1705.0,
+   "liab": 2803.1,
+   "equity": -1098.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1730.7,
+   "op": 866.9,
+   "ni": 682.6,
+   "assets": 2898.8,
+   "liab": 3104.1,
+   "equity": -205.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 186.7,
+   "op": -40.2,
+   "ni": -99.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 196.8,
+   "op": -54.5,
+   "ni": -106.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 213.2,
+   "op": -162.4,
+   "ni": -65.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1176.1,
+   "op": 970.2,
+   "ni": 866.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 178.9,
+   "op": -35.0,
+   "ni": -64.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 211.0,
+   "op": 3.0,
+   "ni": 15.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 164.7,
+   "op": -71.3,
+   "ni": -135.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 272.6,
+   "op": 45.0,
+   "ni": -2.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 360.5,
+   "op": 149.0,
+   "ni": 83.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 357.8,
+   "op": 25.1,
+   "ni": -51.7
+  }
+ ]
+}

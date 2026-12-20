@@ -1,0 +1,209 @@
+{
+ "name": "KTB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "KONTOOR BRANDS, INC.",
+ "code": "KTB",
+ "cik": [
+  "0001760965"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 2830.1,
+   "op": 357.4,
+   "ni": 116.2,
+   "assets": null,
+   "liab": null,
+   "equity": 1357.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2764.0,
+   "op": 333.0,
+   "ni": 263.1,
+   "assets": 2458.5,
+   "liab": 735.0,
+   "equity": 1723.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2019,
+   "rev": 2548.8,
+   "op": 168.3,
+   "ni": 96.7,
+   "assets": 1517.2,
+   "liab": 1447.9,
+   "equity": 69.3,
+   "dps": 1.12,
+   "payout": 65.8,
+   "yield": null,
+   "dps_adj": 1.12
+  },
+  {
+   "p": 2020,
+   "rev": 2097.8,
+   "op": 123.8,
+   "ni": 67.9,
+   "assets": 1545.8,
+   "liab": 1461.2,
+   "equity": 84.6,
+   "dps": 0.96,
+   "payout": 80.6,
+   "yield": null,
+   "dps_adj": 0.96
+  },
+  {
+   "p": 2021,
+   "rev": 2475.9,
+   "op": 283.0,
+   "ni": 195.4,
+   "assets": 1533.0,
+   "liab": 1384.9,
+   "equity": 148.1,
+   "dps": 1.66,
+   "payout": 48.7,
+   "yield": null,
+   "dps_adj": 1.66
+  },
+  {
+   "p": 2022,
+   "rev": 2631.4,
+   "op": 356.7,
+   "ni": 245.5,
+   "assets": 1582.3,
+   "liab": 1331.5,
+   "equity": 250.8,
+   "dps": 1.86,
+   "payout": 42.2,
+   "yield": null,
+   "dps_adj": 1.86
+  },
+  {
+   "p": 2023,
+   "rev": 2607.5,
+   "op": 319.3,
+   "ni": 231.0,
+   "assets": 1645.4,
+   "liab": 1273.5,
+   "equity": 371.9,
+   "dps": 1.94,
+   "payout": 47.0,
+   "yield": null,
+   "dps_adj": 1.94
+  },
+  {
+   "p": 2024,
+   "rev": 2607.6,
+   "op": 342.3,
+   "ni": 245.8,
+   "assets": 1650.5,
+   "liab": 1250.5,
+   "equity": 400.1,
+   "dps": 2.02,
+   "payout": 45.6,
+   "yield": null,
+   "dps_adj": 2.02
+  },
+  {
+   "p": 2025,
+   "rev": 3152.5,
+   "op": 336.8,
+   "ni": 227.5,
+   "assets": 2582.7,
+   "liab": 2017.8,
+   "equity": 564.9,
+   "dps": 2.09,
+   "payout": 51.0,
+   "yield": null,
+   "dps_adj": 2.09
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 606.9,
+   "op": 75.2,
+   "ni": 51.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 670.2,
+   "op": 98.3,
+   "ni": 70.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 699.3,
+   "op": 84.3,
+   "ni": 64.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 423.0,
+   "op": 31.4,
+   "ni": 42.9,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 492.6,
+   "op": 56.9,
+   "ni": 73.9,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 666.5,
+   "op": 37.4,
+   "ni": 36.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1570.4,
+   "op": 211.1,
+   "ni": 73.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 613.3,
+   "op": 90.1,
+   "ni": 92.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 584.3,
+   "op": 90.5,
+   "ni": 64.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 685.3,
+   "op": 77.1,
+   "ni": -29.5
+  }
+ ]
+}

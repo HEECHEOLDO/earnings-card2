@@ -1,0 +1,220 @@
+{
+ "name": "MYRG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MYR GROUP INC.",
+ "code": "MYRG",
+ "cik": [
+  "0000700923"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1142.5,
+   "op": 38.8,
+   "ni": 21.4,
+   "assets": 573.5,
+   "liab": 310.3,
+   "equity": 263.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1403.3,
+   "op": 29.6,
+   "ni": 21.2,
+   "assets": 603.8,
+   "liab": 316.7,
+   "equity": 287.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1531.2,
+   "op": 50.3,
+   "ni": 31.1,
+   "assets": 748.8,
+   "liab": 424.3,
+   "equity": 324.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2071.2,
+   "op": 57.2,
+   "ni": 37.7,
+   "assets": 1007.9,
+   "liab": 643.4,
+   "equity": 364.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2247.4,
+   "op": 86.5,
+   "ni": 58.8,
+   "assets": 995.9,
+   "liab": 566.6,
+   "equity": 429.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2498.3,
+   "op": 118.6,
+   "ni": 85.0,
+   "assets": 1121.1,
+   "liab": 602.0,
+   "equity": 519.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3008.5,
+   "op": 114.9,
+   "ni": 83.4,
+   "assets": 1398.9,
+   "liab": 838.7,
+   "equity": 560.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3643.9,
+   "op": 129.1,
+   "ni": 91.0,
+   "assets": 1578.7,
+   "liab": 927.5,
+   "equity": 651.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3362.3,
+   "op": 54.1,
+   "ni": 30.3,
+   "assets": 1488.8,
+   "liab": 888.4,
+   "equity": 600.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3657.9,
+   "op": 166.9,
+   "ni": 118.4,
+   "assets": 1644.1,
+   "liab": 983.7,
+   "equity": 660.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 828.9,
+   "op": -20.7,
+   "ni": -15.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 888.0,
+   "op": 20.4,
+   "ni": 10.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 829.8,
+   "op": 30.2,
+   "ni": 16.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 833.6,
+   "op": 34.3,
+   "ni": 23.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 900.3,
+   "op": 39.8,
+   "ni": 26.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 950.4,
+   "op": 46.3,
+   "ni": 32.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 973.5,
+   "op": 46.5,
+   "ni": 36.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1000.4,
+   "op": 64.7,
+   "ni": 46.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1081.7,
+   "op": 67.9,
+   "ni": 49.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1259.0,
+   "op": 85.1,
+   "ni": 60.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "LEA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "LEAR CORP",
+ "code": "LEA",
+ "cik": [
+  "0000842162"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 18557.6,
+   "op": 1461.4,
+   "ni": 975.1,
+   "assets": 9900.6,
+   "liab": null,
+   "equity": 3192.9,
+   "dps": 0.3,
+   "payout": 9.1,
+   "yield": null,
+   "dps_adj": 0.3
+  },
+  {
+   "p": 2017,
+   "rev": 20467.0,
+   "op": 1608.3,
+   "ni": 1313.4,
+   "assets": 11945.9,
+   "liab": null,
+   "equity": 4292.6,
+   "dps": 0.5,
+   "payout": 10.5,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2018,
+   "rev": 21148.5,
+   "op": 1654.1,
+   "ni": 1149.8,
+   "assets": 11600.7,
+   "liab": null,
+   "equity": 4360.6,
+   "dps": 0.7,
+   "payout": 16.2,
+   "yield": null,
+   "dps_adj": 0.7
+  },
+  {
+   "p": 2019,
+   "rev": 19810.3,
+   "op": 1070.2,
+   "ni": 753.6,
+   "assets": 12680.7,
+   "liab": null,
+   "equity": 4501.1,
+   "dps": 0.75,
+   "payout": 24.7,
+   "yield": null,
+   "dps_adj": 0.75
+  },
+  {
+   "p": 2020,
+   "rev": 17045.5,
+   "op": 454.1,
+   "ni": 158.5,
+   "assets": 13198.6,
+   "liab": null,
+   "equity": 4614.9,
+   "dps": null,
+   "payout": 42.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 19263.1,
+   "op": 675.4,
+   "ni": 373.9,
+   "assets": 13352.4,
+   "liab": null,
+   "equity": 4808.4,
+   "dps": null,
+   "payout": 28.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 20891.5,
+   "op": 654.3,
+   "ni": 327.7,
+   "assets": 13763.0,
+   "liab": null,
+   "equity": 4830.3,
+   "dps": 0.77,
+   "payout": 56.6,
+   "yield": null,
+   "dps_adj": 0.77
+  },
+  {
+   "p": 2023,
+   "rev": 23466.9,
+   "op": 933.2,
+   "ni": 572.5,
+   "assets": 14695.5,
+   "liab": null,
+   "equity": 5060.6,
+   "dps": 0.77,
+   "payout": 31.8,
+   "yield": null,
+   "dps_adj": 0.77
+  },
+  {
+   "p": 2024,
+   "rev": 23306.0,
+   "op": 887.7,
+   "ni": 506.6,
+   "assets": 14027.5,
+   "liab": null,
+   "equity": 4601.0,
+   "dps": 0.77,
+   "payout": 34.3,
+   "yield": null,
+   "dps_adj": 0.77
+  },
+  {
+   "p": 2025,
+   "rev": 23259.1,
+   "op": 777.3,
+   "ni": 436.8,
+   "assets": 14843.1,
+   "liab": null,
+   "equity": 5201.0,
+   "dps": 0.77,
+   "payout": 37.7,
+   "yield": null,
+   "dps_adj": 0.77
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 6012.4,
+   "op": 260.8,
+   "ni": 173.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 5584.4,
+   "op": 220.5,
+   "ni": 135.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 5714.6,
+   "op": 209.9,
+   "ni": 88.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 5560.3,
+   "op": 181.6,
+   "ni": 80.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 6030.4,
+   "op": 248.1,
+   "ni": 165.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 5679.8,
+   "op": 192.5,
+   "ni": 108.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 5988.6,
+   "op": 155.1,
+   "ni": 82.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 5822.8,
+   "op": 255.0,
+   "ni": 172.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 6209.4,
+   "op": 267.9,
+   "ni": 192.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 5773.0,
+   "op": 197.0,
+   "ni": 136.6
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "EAT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BRINKER INTERNATIONAL, INC.",
+ "code": "EAT",
+ "cik": [
+  "0000703351"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 3150.8,
+   "op": 256.2,
+   "ni": 150.8,
+   "assets": 1403.6,
+   "liab": null,
+   "equity": -493.6,
+   "dps": 1.36,
+   "payout": 46.9,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2018,
+   "rev": 3135.4,
+   "op": 226.1,
+   "ni": 125.9,
+   "assets": 1347.3,
+   "liab": null,
+   "equity": -718.3,
+   "dps": 1.52,
+   "payout": 55.6,
+   "yield": null,
+   "dps_adj": 1.52
+  },
+  {
+   "p": 2019,
+   "rev": 3217.9,
+   "op": 230.7,
+   "ni": 154.9,
+   "assets": 1258.3,
+   "liab": null,
+   "equity": -778.2,
+   "dps": 1.52,
+   "payout": 38.9,
+   "yield": null,
+   "dps_adj": 1.52
+  },
+  {
+   "p": 2020,
+   "rev": 3078.5,
+   "op": 62.6,
+   "ni": 24.4,
+   "assets": 2356.0,
+   "liab": null,
+   "equity": -479.1,
+   "dps": 1.14,
+   "payout": 235.2,
+   "yield": null,
+   "dps_adj": 1.14
+  },
+  {
+   "p": 2021,
+   "rev": 3337.8,
+   "op": 199.3,
+   "ni": 131.6,
+   "assets": 2274.9,
+   "liab": null,
+   "equity": -303.3,
+   "dps": null,
+   "payout": 1.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3804.1,
+   "op": 159.5,
+   "ni": 117.6,
+   "assets": 2484.4,
+   "liab": null,
+   "equity": -268.1,
+   "dps": null,
+   "payout": 0.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4133.2,
+   "op": 144.4,
+   "ni": 102.6,
+   "assets": 2487.0,
+   "liab": null,
+   "equity": -144.3,
+   "dps": null,
+   "payout": 0.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4415.1,
+   "op": 229.6,
+   "ni": 155.3,
+   "assets": 2593.1,
+   "liab": null,
+   "equity": 39.4,
+   "dps": null,
+   "payout": 0.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 5384.2,
+   "op": 512.0,
+   "ni": 383.1,
+   "assets": 2712.0,
+   "liab": null,
+   "equity": 343.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 5807.4,
+   "op": 619.9,
+   "ni": 487.0,
+   "assets": 2776.7,
+   "liab": null,
+   "equity": 399.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1208.2,
+   "op": 73.1,
+   "ni": 57.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1139.0,
+   "op": 56.4,
+   "ni": 38.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1358.2,
+   "op": 156.0,
+   "ni": 118.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1425.1,
+   "op": 156.9,
+   "ni": 119.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1461.9,
+   "op": 142.7,
+   "ni": 107.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1349.2,
+   "op": 117.9,
+   "ni": 99.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1452.2,
+   "op": 168.4,
+   "ni": 128.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1470.2,
+   "op": 166.6,
+   "ni": 127.9
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1535.8,
+   "op": 167.0,
+   "ni": 131.1
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1475.6,
+   "op": 151.0,
+   "ni": 113.3
+  }
+ ]
+}

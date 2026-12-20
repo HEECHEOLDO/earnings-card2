@@ -1,0 +1,220 @@
+{
+ "name": "PECO",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "PHILLIPS EDISON & COMPANY, INC.",
+ "code": "PECO",
+ "cik": [
+  "0001476204"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 257.7,
+   "op": null,
+   "ni": 8.9,
+   "assets": 2380.2,
+   "liab": 1155.4,
+   "equity": 1224.8,
+   "dps": 0.67,
+   "payout": 719.5,
+   "yield": null,
+   "dps_adj": 2.01
+  },
+  {
+   "p": 2017,
+   "rev": 311.5,
+   "op": null,
+   "ni": -38.4,
+   "assets": 3526.1,
+   "liab": 2047.4,
+   "equity": 1478.7,
+   "dps": 0.67,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 2.01
+  },
+  {
+   "p": 2018,
+   "rev": 430.4,
+   "op": null,
+   "ni": 39.1,
+   "assets": 5163.5,
+   "liab": 2750.6,
+   "equity": 2412.4,
+   "dps": 2.01,
+   "payout": 206.3,
+   "yield": null,
+   "dps_adj": 2.01
+  },
+  {
+   "p": 2019,
+   "rev": 536.7,
+   "op": null,
+   "ni": -63.5,
+   "assets": 4828.2,
+   "liab": 2659.4,
+   "equity": 2168.8,
+   "dps": 2.01,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 2.01
+  },
+  {
+   "p": 2020,
+   "rev": 498.0,
+   "op": null,
+   "ni": 4.8,
+   "assets": 4678.6,
+   "liab": 2662.6,
+   "equity": 2015.9,
+   "dps": 0.588,
+   "payout": 1033.8,
+   "yield": null,
+   "dps_adj": 0.588
+  },
+  {
+   "p": 2021,
+   "rev": 532.8,
+   "op": null,
+   "ni": 15.1,
+   "assets": 4668.8,
+   "liab": 2192.4,
+   "equity": 2476.3,
+   "dps": 1.035,
+   "payout": 705.6,
+   "yield": null,
+   "dps_adj": 1.035
+  },
+  {
+   "p": 2022,
+   "rev": 575.4,
+   "op": null,
+   "ni": 48.3,
+   "assets": 4735.5,
+   "liab": 2138.1,
+   "equity": 2597.4,
+   "dps": 1.0932,
+   "payout": 263.0,
+   "yield": null,
+   "dps_adj": 1.0932
+  },
+  {
+   "p": 2023,
+   "rev": 610.1,
+   "op": null,
+   "ni": 56.8,
+   "assets": 4865.7,
+   "liab": 2212.3,
+   "equity": 2653.4,
+   "dps": 1.1364,
+   "payout": 238.8,
+   "yield": null,
+   "dps_adj": 1.1364
+  },
+  {
+   "p": 2024,
+   "rev": 661.4,
+   "op": null,
+   "ni": 62.7,
+   "assets": 5046.2,
+   "liab": 2412.2,
+   "equity": 2634.0,
+   "dps": 1.19,
+   "payout": 213.8,
+   "yield": null,
+   "dps_adj": 1.19
+  },
+  {
+   "p": 2025,
+   "rev": 726.6,
+   "op": null,
+   "ni": 111.3,
+   "assets": 5286.4,
+   "liab": 2697.1,
+   "equity": 2589.4,
+   "dps": 1.2532,
+   "payout": 141.3,
+   "yield": null,
+   "dps_adj": 1.2532
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 161.5,
+   "op": null,
+   "ni": 15.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 165.5,
+   "op": null,
+   "ni": 11.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 173.0,
+   "op": null,
+   "ni": 18.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 178.3,
+   "op": null,
+   "ni": 26.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 177.8,
+   "op": null,
+   "ni": 12.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 182.7,
+   "op": null,
+   "ni": 24.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 187.9,
+   "op": null,
+   "ni": 47.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 190.7,
+   "op": null,
+   "ni": 30.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 189.6,
+   "op": null,
+   "ni": 41.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 193.1,
+   "op": null,
+   "ni": 62.7
+  }
+ ]
+}

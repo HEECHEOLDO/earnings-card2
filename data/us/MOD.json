@@ -1,0 +1,220 @@
+{
+ "name": "MOD",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MODINE MANUFACTURING CO",
+ "code": "MOD",
+ "cik": [
+  "0000067347"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1503.0,
+   "op": 42.3,
+   "ni": 14.2,
+   "assets": 1449.5,
+   "liab": 1028.3,
+   "equity": 421.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2103.1,
+   "op": 92.2,
+   "ni": 22.2,
+   "assets": 1573.4,
+   "liab": 1074.9,
+   "equity": 498.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2212.7,
+   "op": 109.7,
+   "ni": 84.8,
+   "assets": 1538.0,
+   "liab": 996.9,
+   "equity": 541.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1975.5,
+   "op": 37.9,
+   "ni": -2.2,
+   "assets": 1536.1,
+   "liab": 1042.5,
+   "equity": 493.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1808.4,
+   "op": -97.7,
+   "ni": -210.7,
+   "assets": 1276.7,
+   "liab": 920.6,
+   "equity": 356.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2050.1,
+   "op": 119.2,
+   "ni": 85.2,
+   "assets": 1427.0,
+   "liab": 968.9,
+   "equity": 458.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2297.9,
+   "op": 150.4,
+   "ni": 153.1,
+   "assets": 1565.9,
+   "liab": 966.3,
+   "equity": 599.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2407.8,
+   "op": 240.7,
+   "ni": 161.5,
+   "assets": 1851.5,
+   "liab": 1096.0,
+   "equity": 755.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2583.5,
+   "op": 283.5,
+   "ni": 184.0,
+   "assets": 1917.6,
+   "liab": 999.4,
+   "equity": 1061.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 3181.1,
+   "op": 342.4,
+   "ni": 121.5,
+   "assets": 3105.7,
+   "liab": 1867.1,
+   "equity": 1238.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 661.5,
+   "op": 74.4,
+   "ni": 47.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 658.0,
+   "op": 75.3,
+   "ni": 46.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 616.8,
+   "op": 59.3,
+   "ni": 41.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 647.2,
+   "op": 74.5,
+   "ni": 49.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 682.8,
+   "op": 75.7,
+   "ni": 51.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 738.9,
+   "op": 73.5,
+   "ni": 44.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 805.0,
+   "op": 89.3,
+   "ni": -47.4
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 954.4,
+   "op": 103.9,
+   "ni": 73.3
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 874.1,
+   "op": 74.8,
+   "ni": 73.9
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 994.4,
+   "op": 97.8,
+   "ni": 30.0
+  }
+ ]
+}

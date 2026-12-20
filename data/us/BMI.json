@@ -1,0 +1,220 @@
+{
+ "name": "BMI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BADGER METER, INC.",
+ "code": "BMI",
+ "cik": [
+  "0000009092"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 393.8,
+   "op": 52.7,
+   "ni": 32.3,
+   "assets": 349.7,
+   "liab": null,
+   "equity": 256.2,
+   "dps": 0.43,
+   "payout": 38.6,
+   "yield": null,
+   "dps_adj": 0.43
+  },
+  {
+   "p": 2017,
+   "rev": 402.4,
+   "op": 56.6,
+   "ni": 34.6,
+   "assets": 391.7,
+   "liab": null,
+   "equity": 277.5,
+   "dps": 0.49,
+   "payout": 41.1,
+   "yield": null,
+   "dps_adj": 0.49
+  },
+  {
+   "p": 2018,
+   "rev": 433.7,
+   "op": 56.9,
+   "ni": 27.8,
+   "assets": 392.7,
+   "liab": null,
+   "equity": 303.5,
+   "dps": 0.56,
+   "payout": 58.5,
+   "yield": null,
+   "dps_adj": 0.56
+  },
+  {
+   "p": 2019,
+   "rev": 424.6,
+   "op": 62.1,
+   "ni": 47.2,
+   "assets": 421.9,
+   "liab": null,
+   "equity": 331.1,
+   "dps": 0.64,
+   "payout": 39.4,
+   "yield": null,
+   "dps_adj": 0.64
+  },
+  {
+   "p": 2020,
+   "rev": 425.5,
+   "op": 65.2,
+   "ni": 49.3,
+   "assets": 471.2,
+   "liab": null,
+   "equity": 361.3,
+   "dps": 0.7,
+   "payout": 41.2,
+   "yield": null,
+   "dps_adj": 0.7
+  },
+  {
+   "p": 2021,
+   "rev": 505.2,
+   "op": 78.7,
+   "ni": 60.9,
+   "assets": 530.8,
+   "liab": null,
+   "equity": 403.1,
+   "dps": 0.76,
+   "payout": 36.4,
+   "yield": null,
+   "dps_adj": 0.76
+  },
+  {
+   "p": 2022,
+   "rev": 565.6,
+   "op": 87.3,
+   "ni": 66.5,
+   "assets": 603.0,
+   "liab": null,
+   "equity": 442.4,
+   "dps": 0.85,
+   "payout": 37.4,
+   "yield": null,
+   "dps_adj": 0.85
+  },
+  {
+   "p": 2023,
+   "rev": 703.6,
+   "op": 118.0,
+   "ni": 92.6,
+   "assets": 716.9,
+   "liab": null,
+   "equity": 516.5,
+   "dps": 0.99,
+   "payout": 31.4,
+   "yield": null,
+   "dps_adj": 0.99
+  },
+  {
+   "p": 2024,
+   "rev": 826.6,
+   "op": 157.9,
+   "ni": 124.9,
+   "assets": 816.4,
+   "liab": null,
+   "equity": 606.2,
+   "dps": 1.22,
+   "payout": 28.7,
+   "yield": null,
+   "dps_adj": 1.22
+  },
+  {
+   "p": 2025,
+   "rev": 916.7,
+   "op": 183.4,
+   "ni": 141.6,
+   "assets": 973.6,
+   "liab": null,
+   "equity": 713.3,
+   "dps": 1.48,
+   "payout": 30.7,
+   "yield": null,
+   "dps_adj": 1.48
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 216.7,
+   "op": 41.5,
+   "ni": 33.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 208.4,
+   "op": 40.6,
+   "ni": 32.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 205.2,
+   "op": null,
+   "ni": 30.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 222.2,
+   "op": 49.4,
+   "ni": 38.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 238.1,
+   "op": 44.9,
+   "ni": 34.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 235.7,
+   "op": 46.1,
+   "ni": 35.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 220.7,
+   "op": null,
+   "ni": 33.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 202.3,
+   "op": 35.2,
+   "ni": 27.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 222.3,
+   "op": 39.4,
+   "ni": 29.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 235.9,
+   "op": 47.7,
+   "ni": 35.9
+  }
+ ]
+}

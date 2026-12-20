@@ -1,0 +1,220 @@
+{
+ "name": "PCTY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Paylocity Holding Corporation",
+ "code": "PCTY",
+ "cik": [
+  "0001591698"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 300.0,
+   "op": 7.3,
+   "ni": 6.7,
+   "assets": 1137.4,
+   "liab": 989.8,
+   "equity": 147.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 377.5,
+   "op": 15.9,
+   "ni": 38.6,
+   "assets": 1507.6,
+   "liab": 1294.8,
+   "equity": 212.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 467.6,
+   "op": 56.2,
+   "ni": 53.8,
+   "assets": 1803.9,
+   "liab": 1496.0,
+   "equity": 308.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 561.3,
+   "op": 66.2,
+   "ni": 64.5,
+   "assets": 1985.6,
+   "liab": 1592.7,
+   "equity": 392.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 635.6,
+   "op": 58.0,
+   "ni": 70.8,
+   "assets": 2414.9,
+   "liab": 1938.0,
+   "equity": 476.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 852.7,
+   "op": 84.6,
+   "ni": 90.8,
+   "assets": 4809.0,
+   "liab": 4195.6,
+   "equity": 613.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1174.6,
+   "op": 155.0,
+   "ni": 140.8,
+   "assets": 3695.7,
+   "liab": 2852.8,
+   "equity": 842.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1402.5,
+   "op": 260.1,
+   "ni": 206.8,
+   "assets": 4245.5,
+   "liab": 3212.4,
+   "equity": 1033.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1595.2,
+   "op": 304.0,
+   "ni": 227.1,
+   "assets": 4389.4,
+   "liab": 3155.7,
+   "equity": 1103.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1771.3,
+   "op": 386.0,
+   "ni": 269.7,
+   "assets": 4545.6,
+   "liab": 3396.1,
+   "equity": 1149.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 357.3,
+   "op": 62.9,
+   "ni": 48.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 363.0,
+   "op": 64.1,
+   "ni": 49.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 377.0,
+   "op": 46.6,
+   "ni": 37.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 454.5,
+   "op": 127.0,
+   "ni": 91.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 400.7,
+   "op": 66.2,
+   "ni": 48.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 408.2,
+   "op": 74.2,
+   "ni": 48.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 416.1,
+   "op": 70.4,
+   "ni": 50.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 502.3,
+   "op": 157.0,
+   "ni": 111.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 444.7,
+   "op": 84.4,
+   "ni": 60.3
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 451.7,
+   "op": 82.2,
+   "ni": 57.6
+  }
+ ]
+}

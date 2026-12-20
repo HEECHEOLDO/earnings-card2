@@ -1,0 +1,220 @@
+{
+ "name": "ALSN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ALLISON TRANSMISSION HOLDINGS, INC.",
+ "code": "ALSN",
+ "cik": [
+  "0001411207"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1840.0,
+   "op": 452.0,
+   "ni": 215.0,
+   "assets": 4219.0,
+   "liab": 3138.0,
+   "equity": 1081.0,
+   "dps": 0.6,
+   "payout": 46.5,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2017,
+   "rev": 2262.0,
+   "op": 652.0,
+   "ni": 504.0,
+   "assets": 4205.0,
+   "liab": 3516.0,
+   "equity": 689.0,
+   "dps": 0.6,
+   "payout": 17.7,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2018,
+   "rev": 2713.0,
+   "op": 923.0,
+   "ni": 639.0,
+   "assets": 4237.0,
+   "liab": 3578.0,
+   "equity": 659.0,
+   "dps": 0.6,
+   "payout": 12.5,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2019,
+   "rev": 2698.0,
+   "op": 892.0,
+   "ni": 604.0,
+   "assets": 4450.0,
+   "liab": 3669.0,
+   "equity": 781.0,
+   "dps": null,
+   "payout": 12.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2081.0,
+   "op": 534.0,
+   "ni": 299.0,
+   "assets": 4477.0,
+   "liab": 3721.0,
+   "equity": 756.0,
+   "dps": null,
+   "payout": 26.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2402.0,
+   "op": 669.0,
+   "ni": 442.0,
+   "assets": 4457.0,
+   "liab": 3823.0,
+   "equity": 634.0,
+   "dps": null,
+   "payout": 18.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2769.0,
+   "op": 784.0,
+   "ni": 531.0,
+   "assets": 4671.0,
+   "liab": 3797.0,
+   "equity": 874.0,
+   "dps": 0.84,
+   "payout": 15.1,
+   "yield": null,
+   "dps_adj": 0.84
+  },
+  {
+   "p": 2023,
+   "rev": 3035.0,
+   "op": 919.0,
+   "ni": 673.0,
+   "assets": 5025.0,
+   "liab": 3792.0,
+   "equity": 1233.0,
+   "dps": 0.92,
+   "payout": 12.3,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2024,
+   "rev": 3225.0,
+   "op": 992.0,
+   "ni": 731.0,
+   "assets": 5336.0,
+   "liab": 3685.0,
+   "equity": 1651.0,
+   "dps": 1,
+   "payout": 11.9,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2025,
+   "rev": 3010.0,
+   "op": 880.0,
+   "ni": 623.0,
+   "assets": 6082.0,
+   "liab": 4215.0,
+   "equity": 1867.0,
+   "dps": 1.08,
+   "payout": 14.6,
+   "yield": null,
+   "dps_adj": 1.08
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 816.0,
+   "op": 263.0,
+   "ni": 187.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 824.0,
+   "op": 260.0,
+   "ni": 200.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 796.0,
+   "op": 235.0,
+   "ni": 175.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 766.0,
+   "op": 249.0,
+   "ni": 192.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 814.0,
+   "op": 256.0,
+   "ni": 195.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 693.0,
+   "op": 204.0,
+   "ni": 137.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 737.0,
+   "op": 171.0,
+   "ni": 99.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1406.0,
+   "op": 195.0,
+   "ni": 112.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1566.0,
+   "op": 291.0,
+   "ni": 181.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1534.0,
+   "op": 304.0,
+   "ni": 191.0
+  }
+ ]
+}

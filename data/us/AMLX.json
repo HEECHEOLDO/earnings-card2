@@ -1,0 +1,155 @@
+{
+ "name": "AMLX",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Amylyx Pharmaceuticals, Inc.",
+ "code": "AMLX",
+ "cik": [
+  "0001658551"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 0.3,
+   "op": -82.7,
+   "ni": -87.9,
+   "assets": 105.6,
+   "liab": 17.4,
+   "equity": -151.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 22.2,
+   "op": -201.3,
+   "ni": -198.4,
+   "assets": 391.5,
+   "liab": 50.8,
+   "equity": 340.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 380.8,
+   "op": 38.8,
+   "ni": 49.3,
+   "assets": 517.5,
+   "liab": 84.0,
+   "equity": 433.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 87.4,
+   "op": -314.7,
+   "ni": -301.7,
+   "assets": 193.6,
+   "liab": 28.9,
+   "equity": 164.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 0.0,
+   "op": -153.3,
+   "ni": -144.7,
+   "assets": 332.6,
+   "liab": 27.4,
+   "equity": 305.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2023,
+   "q": 3,
+   "rev": 102.7,
+   "op": 18.7,
+   "ni": 20.9
+  },
+  {
+   "y": 2023,
+   "q": 4,
+   "rev": 108.4,
+   "op": 1.9,
+   "ni": 4.7
+  },
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 88.6,
+   "op": -122.1,
+   "ni": -118.8
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": -1.0,
+   "op": -76.3,
+   "ni": -72.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 0.4,
+   "op": -75.7,
+   "ni": -72.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": -0.7,
+   "op": -40.7,
+   "ni": -37.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 0.0,
+   "op": -37.8,
+   "ni": -35.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 0.0,
+   "op": -42.9,
+   "ni": -41.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.0,
+   "op": -36.0,
+   "ni": -34.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 0.0,
+   "op": -36.6,
+   "ni": -33.0
+  }
+ ]
+}

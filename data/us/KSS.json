@@ -1,0 +1,220 @@
+{
+ "name": "KSS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "KOHL’S CORP",
+ "code": "KSS",
+ "cik": [
+  "0000885639"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 18686.0,
+   "op": 1183.0,
+   "ni": 556.0,
+   "assets": 13947.0,
+   "liab": null,
+   "equity": 5170.0,
+   "dps": 2,
+   "payout": 64.4,
+   "yield": null,
+   "dps_adj": 2.0
+  },
+  {
+   "p": 2018,
+   "rev": 19095.0,
+   "op": 1416.0,
+   "ni": 859.0,
+   "assets": 14118.0,
+   "liab": null,
+   "equity": 5419.0,
+   "dps": 2.2,
+   "payout": 42.8,
+   "yield": null,
+   "dps_adj": 2.2
+  },
+  {
+   "p": 2019,
+   "rev": 20229.0,
+   "op": 1361.0,
+   "ni": 801.0,
+   "assets": 15739.0,
+   "liab": null,
+   "equity": 5527.0,
+   "dps": 2.44,
+   "payout": 49.9,
+   "yield": null,
+   "dps_adj": 2.44
+  },
+  {
+   "p": 2020,
+   "rev": 19974.0,
+   "op": 1099.0,
+   "ni": 691.0,
+   "assets": 15444.0,
+   "liab": null,
+   "equity": 5450.0,
+   "dps": 2.68,
+   "payout": 61.2,
+   "yield": null,
+   "dps_adj": 2.68
+  },
+  {
+   "p": 2021,
+   "rev": 15955.0,
+   "op": -262.0,
+   "ni": -163.0,
+   "assets": 15951.0,
+   "liab": null,
+   "equity": 5196.0,
+   "dps": 0.704,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.704
+  },
+  {
+   "p": 2022,
+   "rev": 19433.0,
+   "op": 1680.0,
+   "ni": 938.0,
+   "assets": 16234.0,
+   "liab": null,
+   "equity": 4661.0,
+   "dps": 1,
+   "payout": 15.7,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2023,
+   "rev": 18098.0,
+   "op": 246.0,
+   "ni": -19.0,
+   "assets": 15467.0,
+   "liab": null,
+   "equity": 3763.0,
+   "dps": 2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 2.0
+  },
+  {
+   "p": 2024,
+   "rev": 17476.0,
+   "op": 717.0,
+   "ni": 317.0,
+   "assets": 15054.0,
+   "liab": null,
+   "equity": 3893.0,
+   "dps": 2,
+   "payout": 69.4,
+   "yield": null,
+   "dps_adj": 2.0
+  },
+  {
+   "p": 2025,
+   "rev": 16221.0,
+   "op": 433.0,
+   "ni": 109.0,
+   "assets": 14144.0,
+   "liab": null,
+   "equity": 3930.0,
+   "dps": 2,
+   "payout": 203.7,
+   "yield": null,
+   "dps_adj": 2.0
+  },
+  {
+   "p": 2026,
+   "rev": 15527.0,
+   "op": 624.0,
+   "ni": 272.0,
+   "assets": 14133.0,
+   "liab": null,
+   "equity": 4376.0,
+   "dps": 0.5,
+   "payout": 20.6,
+   "yield": null,
+   "dps_adj": 0.5
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3732.0,
+   "op": 166.0,
+   "ni": 66.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3710.0,
+   "op": 98.0,
+   "ni": 22.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 5397.0,
+   "op": 126.0,
+   "ni": 48.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3233.0,
+   "op": 60.0,
+   "ni": -15.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3546.0,
+   "op": 279.0,
+   "ni": 153.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3575.0,
+   "op": 73.0,
+   "ni": 8.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 5173.0,
+   "op": 212.0,
+   "ni": 126.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 3167.0,
+   "op": 46.0,
+   "ni": -14.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 3515.0,
+   "op": 261.0,
+   "ni": 151.0
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 3638.0,
+   "op": 217.0,
+   "ni": 254.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "CVSA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Covista Inc.",
+ "code": "CVSA",
+ "cik": [
+  "0000730464"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1207.9,
+   "op": null,
+   "ni": 123.3,
+   "assets": 2315.0,
+   "liab": 684.2,
+   "equity": 1669.0,
+   "dps": 0.18,
+   "payout": 9.3,
+   "yield": null,
+   "dps_adj": 0.18
+  },
+  {
+   "p": 2018,
+   "rev": 960.3,
+   "op": null,
+   "ni": 34.3,
+   "assets": 2345.0,
+   "liab": 683.9,
+   "equity": 1519.3,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2019,
+   "rev": 1013.8,
+   "op": 155.8,
+   "ni": 95.6,
+   "assets": 2242.7,
+   "liab": 1092.6,
+   "equity": 1391.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2020,
+   "rev": 866.4,
+   "op": 110.1,
+   "ni": -85.8,
+   "assets": 2258.1,
+   "liab": 958.5,
+   "equity": 1309.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 899.2,
+   "op": 110.4,
+   "ni": 69.6,
+   "assets": 3659.8,
+   "liab": 2370.1,
+   "equity": 1293.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1381.8,
+   "op": 76.7,
+   "ni": 311.0,
+   "assets": 2843.9,
+   "liab": 1334.7,
+   "equity": 1491.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1450.8,
+   "op": 168.2,
+   "ni": 93.4,
+   "assets": 2810.5,
+   "liab": 1353.2,
+   "equity": 1457.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1584.7,
+   "op": 217.1,
+   "ni": 136.8,
+   "assets": 2741.4,
+   "liab": 1372.3,
+   "equity": 1369.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1788.3,
+   "op": 341.5,
+   "ni": 237.1,
+   "assets": 2752.4,
+   "liab": 1318.7,
+   "equity": 1457.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1954.1,
+   "op": 383.4,
+   "ni": 251.6,
+   "assets": 2928.3,
+   "liab": 1506.6,
+   "equity": 1421.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 409.9,
+   "op": 68.5,
+   "ni": null
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 417.4,
+   "op": 70.2,
+   "ni": 46.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 447.7,
+   "op": 103.9,
+   "ni": 75.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 466.1,
+   "op": 90.5,
+   "ni": 60.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 457.1,
+   "op": 76.9,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 462.3,
+   "op": 85.5,
+   "ni": 61.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 503.4,
+   "op": 111.1,
+   "ni": 76.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 487.0,
+   "op": 91.3,
+   "ni": 41.6
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 501.4,
+   "op": 95.4,
+   "ni": null
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 511.5,
+   "op": 98.0,
+   "ni": 67.4
+  }
+ ]
+}

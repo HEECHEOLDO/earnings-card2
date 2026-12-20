@@ -1,0 +1,181 @@
+{
+ "name": "SDRL",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "SEADRILL LIMITED",
+ "code": "SDRL",
+ "cik": [
+  "0001737706"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1888.0,
+   "op": -728.0,
+   "ni": -3102.0,
+   "assets": 17982.0,
+   "liab": null,
+   "equity": 6959.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 863.0,
+   "op": -296.0,
+   "ni": -1222.0,
+   "assets": 9279.0,
+   "liab": null,
+   "equity": 1650.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 961.0,
+   "op": -4481.0,
+   "ni": -4663.0,
+   "assets": 3978.0,
+   "liab": null,
+   "equity": -3140.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 663.0,
+   "op": -156.0,
+   "ni": -587.0,
+   "assets": 3897.0,
+   "liab": null,
+   "equity": -3716.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1154.0,
+   "op": 329.0,
+   "ni": 300.0,
+   "assets": 4218.0,
+   "liab": null,
+   "equity": 2983.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1009.0,
+   "op": 412.0,
+   "ni": 446.0,
+   "assets": 4156.0,
+   "liab": null,
+   "equity": 2918.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1089.0,
+   "op": 47.0,
+   "ni": -77.0,
+   "assets": 3947.0,
+   "liab": null,
+   "equity": 2858.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": null,
+   "op": 288.0,
+   "ni": 253.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 263.0,
+   "op": 47.0,
+   "ni": 32.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 204.0,
+   "op": -3.0,
+   "ni": null
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 248.0,
+   "op": 18.0,
+   "ni": -14.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 288.0,
+   "op": 6.0,
+   "ni": -42.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 280.0,
+   "op": 26.0,
+   "ni": -11.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 273.0,
+   "op": -3.0,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 277.0,
+   "op": 24.0,
+   "ni": -7.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 355.0,
+   "op": 72.0,
+   "ni": 29.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 329.0,
+   "op": 44.0,
+   "ni": -30.0
+  }
+ ]
+}

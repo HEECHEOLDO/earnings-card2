@@ -1,0 +1,220 @@
+{
+ "name": "JOE",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "The St. Joe Company",
+ "code": "JOE",
+ "cik": [
+  "0000745308"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 96.9,
+   "op": 3.1,
+   "ni": 15.9,
+   "assets": 1027.9,
+   "liab": 341.1,
+   "equity": 686.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 100.0,
+   "op": 3.6,
+   "ni": 59.6,
+   "assets": 921.0,
+   "liab": 328.4,
+   "equity": 592.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 110.3,
+   "op": 29.4,
+   "ni": 32.4,
+   "assets": 871.0,
+   "liab": 337.9,
+   "equity": 533.1,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2019,
+   "rev": 127.1,
+   "op": 31.3,
+   "ni": 26.8,
+   "assets": 909.2,
+   "liab": 379.6,
+   "equity": 529.7,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2020,
+   "rev": 160.6,
+   "op": 47.1,
+   "ni": 45.2,
+   "assets": 1037.3,
+   "liab": 469.2,
+   "equity": 568.2,
+   "dps": 0.07,
+   "payout": 9.1,
+   "yield": null,
+   "dps_adj": 0.07
+  },
+  {
+   "p": 2021,
+   "rev": 267.0,
+   "op": 94.5,
+   "ni": 74.6,
+   "assets": 1208.2,
+   "liab": 582.1,
+   "equity": 626.1,
+   "dps": 0.32,
+   "payout": 25.3,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2022,
+   "rev": 252.3,
+   "op": 61.5,
+   "ni": 70.9,
+   "assets": 1430.8,
+   "liab": 779.7,
+   "equity": 651.1,
+   "dps": 0.4,
+   "payout": 33.1,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2023,
+   "rev": 389.3,
+   "op": 90.7,
+   "ni": 77.7,
+   "assets": 1523.5,
+   "liab": 825.0,
+   "equity": 698.5,
+   "dps": 0.44,
+   "payout": 33.0,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2024,
+   "rev": 402.7,
+   "op": 95.6,
+   "ni": 74.2,
+   "assets": 1538.6,
+   "liab": 801.8,
+   "equity": 736.7,
+   "dps": 0.52,
+   "payout": 40.9,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2025,
+   "rev": 513.2,
+   "op": 146.2,
+   "ni": 115.6,
+   "assets": 1518.4,
+   "liab": 742.8,
+   "equity": 775.6,
+   "dps": 0.58,
+   "payout": 29.1,
+   "yield": null,
+   "dps_adj": 0.58
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 111.6,
+   "op": 32.6,
+   "ni": 24.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 99.0,
+   "op": 21.3,
+   "ni": 16.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 104.3,
+   "op": 25.7,
+   "ni": 18.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 94.2,
+   "op": 16.9,
+   "ni": 17.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 129.1,
+   "op": 37.0,
+   "ni": 29.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 161.1,
+   "op": 52.9,
+   "ni": 38.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 128.9,
+   "op": 39.4,
+   "ni": 29.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 99.0,
+   "op": 18.2,
+   "ni": 13.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 158.8,
+   "op": 54.8,
+   "ni": 40.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 156.2,
+   "op": 61.5,
+   "ni": 36.9
+  }
+ ]
+}

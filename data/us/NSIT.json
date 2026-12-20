@@ -1,0 +1,220 @@
+{
+ "name": "NSIT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "INSIGHT ENTERPRISES, INC.",
+ "code": "NSIT",
+ "cik": [
+  "0000932696"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 5485.5,
+   "op": 148.8,
+   "ni": 84.7,
+   "assets": 2219.3,
+   "liab": 1505.9,
+   "equity": 713.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 6703.6,
+   "op": 179.3,
+   "ni": 90.7,
+   "assets": 2685.7,
+   "liab": 1842.2,
+   "equity": 843.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 7080.1,
+   "op": 233.5,
+   "ni": 163.7,
+   "assets": 2775.9,
+   "liab": 1789.0,
+   "equity": 987.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 7731.2,
+   "op": 240.6,
+   "ni": 159.4,
+   "assets": 4178.2,
+   "liab": 3017.9,
+   "equity": 1160.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 8340.6,
+   "op": 271.6,
+   "ni": 172.6,
+   "assets": 4310.7,
+   "liab": 2968.3,
+   "equity": 1342.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 9436.1,
+   "op": 332.1,
+   "ni": 219.3,
+   "assets": 4689.1,
+   "liab": 3179.9,
+   "equity": 1509.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 10431.2,
+   "op": 413.7,
+   "ni": 280.6,
+   "assets": 5112.6,
+   "liab": 3474.5,
+   "equity": 1638.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 9175.8,
+   "op": 419.8,
+   "ni": 281.3,
+   "assets": 6286.4,
+   "liab": 4550.6,
+   "equity": 1735.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 8701.7,
+   "op": 388.6,
+   "ni": 249.7,
+   "assets": 7448.6,
+   "liab": 5678.0,
+   "equity": 1770.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 8247.2,
+   "op": 334.9,
+   "ni": 157.3,
+   "assets": 9087.4,
+   "liab": 7438.5,
+   "equity": 1648.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2161.7,
+   "op": 131.1,
+   "ni": 87.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2087.9,
+   "op": 92.9,
+   "ni": 58.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2072.7,
+   "op": 64.7,
+   "ni": 37.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2103.6,
+   "op": 60.1,
+   "ni": 7.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2091.5,
+   "op": 86.5,
+   "ni": 46.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2003.8,
+   "op": 93.1,
+   "ni": 50.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2048.3,
+   "op": 95.2,
+   "ni": 52.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2128.0,
+   "op": 71.7,
+   "ni": 30.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2399.5,
+   "op": 131.0,
+   "ni": 77.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2441.5,
+   "op": 68.7,
+   "ni": 22.2
+  }
+ ]
+}

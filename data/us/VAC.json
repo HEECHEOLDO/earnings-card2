@@ -1,0 +1,220 @@
+{
+ "name": "VAC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Marriott Vacations Worldwide Corp",
+ "code": "VAC",
+ "cik": [
+  "0001524358"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2000.0,
+   "op": 198.0,
+   "ni": 122.0,
+   "assets": 2320.0,
+   "liab": 1425.0,
+   "equity": 895.0,
+   "dps": 1.25,
+   "payout": 27.9,
+   "yield": null,
+   "dps_adj": 1.25
+  },
+  {
+   "p": 2017,
+   "rev": 2183.0,
+   "op": 240.0,
+   "ni": 235.0,
+   "assets": 2845.0,
+   "liab": 1804.0,
+   "equity": 1041.0,
+   "dps": 1.45,
+   "payout": 16.2,
+   "yield": null,
+   "dps_adj": 1.45
+  },
+  {
+   "p": 2018,
+   "rev": 2968.0,
+   "op": 103.0,
+   "ni": 55.0,
+   "assets": 9018.0,
+   "liab": 5552.0,
+   "equity": 3458.0,
+   "dps": 1.65,
+   "payout": 92.7,
+   "yield": null,
+   "dps_adj": 1.65
+  },
+  {
+   "p": 2019,
+   "rev": 4259.0,
+   "op": 225.0,
+   "ni": 138.0,
+   "assets": 9214.0,
+   "liab": 6183.0,
+   "equity": 3031.0,
+   "dps": 1.89,
+   "payout": 58.7,
+   "yield": null,
+   "dps_adj": 1.89
+  },
+  {
+   "p": 2020,
+   "rev": 2886.0,
+   "op": -340.0,
+   "ni": -275.0,
+   "assets": 8898.0,
+   "liab": 6216.0,
+   "equity": 2682.0,
+   "dps": 1.08,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.08
+  },
+  {
+   "p": 2021,
+   "rev": 3890.0,
+   "op": 127.0,
+   "ni": 49.0,
+   "assets": 9613.0,
+   "liab": 6627.0,
+   "equity": 2986.0,
+   "dps": 0.54,
+   "payout": 46.9,
+   "yield": null,
+   "dps_adj": 0.54
+  },
+  {
+   "p": 2022,
+   "rev": 4656.0,
+   "op": 582.0,
+   "ni": 391.0,
+   "assets": 9639.0,
+   "liab": 7141.0,
+   "equity": 2498.0,
+   "dps": 2.58,
+   "payout": 25.3,
+   "yield": null,
+   "dps_adj": 2.58
+  },
+  {
+   "p": 2023,
+   "rev": 4727.0,
+   "op": 398.0,
+   "ni": 254.0,
+   "assets": 9680.0,
+   "liab": 7298.0,
+   "equity": 2382.0,
+   "dps": 2.92,
+   "payout": 41.7,
+   "yield": null,
+   "dps_adj": 2.92
+  },
+  {
+   "p": 2024,
+   "rev": 4967.0,
+   "op": 306.0,
+   "ni": 218.0,
+   "assets": 9808.0,
+   "liab": 7367.0,
+   "equity": 2441.0,
+   "dps": 3.07,
+   "payout": 49.1,
+   "yield": null,
+   "dps_adj": 3.07
+  },
+  {
+   "p": 2025,
+   "rev": 5032.0,
+   "op": -299.0,
+   "ni": -308.0,
+   "assets": 9757.0,
+   "liab": 7764.0,
+   "equity": 1993.0,
+   "dps": 3.17,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 3.17
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1140.0,
+   "op": null,
+   "ni": 37.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1305.0,
+   "op": null,
+   "ni": 84.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1327.0,
+   "op": null,
+   "ni": 50.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1200.0,
+   "op": null,
+   "ni": 56.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1246.0,
+   "op": null,
+   "ni": 69.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1263.0,
+   "op": null,
+   "ni": -2.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1323.0,
+   "op": null,
+   "ni": -431.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1257.0,
+   "op": null,
+   "ni": 22.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1320.0,
+   "op": null,
+   "ni": 77.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1367.0,
+   "op": null,
+   "ni": 82.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "GATX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "GATX CORP",
+ "code": "GATX",
+ "cik": [
+  "0000040211"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1418.3,
+   "op": 305.4,
+   "ni": 257.1,
+   "assets": 7105.4,
+   "liab": 5758.2,
+   "equity": 1347.2,
+   "dps": 1.6,
+   "payout": 26.2,
+   "yield": null,
+   "dps_adj": 1.6
+  },
+  {
+   "p": 2017,
+   "rev": 1376.9,
+   "op": 214.4,
+   "ni": 502.0,
+   "assets": 7422.4,
+   "liab": 5629.7,
+   "equity": 1792.7,
+   "dps": 1.68,
+   "payout": 13.6,
+   "yield": null,
+   "dps_adj": 1.68
+  },
+  {
+   "p": 2018,
+   "rev": 1175.1,
+   "op": 170.7,
+   "ni": 211.3,
+   "assets": 7318.9,
+   "liab": 5828.6,
+   "equity": 1788.1,
+   "dps": 1.76,
+   "payout": 32.8,
+   "yield": null,
+   "dps_adj": 1.76
+  },
+  {
+   "p": 2019,
+   "rev": 1202.1,
+   "op": 145.2,
+   "ni": 211.2,
+   "assets": 7994.0,
+   "liab": 6450.0,
+   "equity": 1835.1,
+   "dps": null,
+   "payout": 32.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1209.2,
+   "op": 125.3,
+   "ni": 151.3,
+   "assets": 8937.6,
+   "liab": 6980.2,
+   "equity": 1957.4,
+   "dps": null,
+   "payout": 46.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1257.4,
+   "op": 195.1,
+   "ni": 143.1,
+   "assets": 9541.7,
+   "liab": 7522.5,
+   "equity": 2019.2,
+   "dps": null,
+   "payout": 51.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1273.0,
+   "op": 177.1,
+   "ni": 155.9,
+   "assets": 10072.0,
+   "liab": 8042.4,
+   "equity": 2029.6,
+   "dps": null,
+   "payout": 49.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1410.9,
+   "op": 245.5,
+   "ni": 259.2,
+   "assets": 11326.0,
+   "liab": 9053.0,
+   "equity": 2273.0,
+   "dps": 2.2,
+   "payout": 31.1,
+   "yield": null,
+   "dps_adj": 2.2
+  },
+  {
+   "p": 2024,
+   "rev": 1585.5,
+   "op": 261.4,
+   "ni": 284.2,
+   "assets": 12296.5,
+   "liab": 9857.6,
+   "equity": 2438.9,
+   "dps": 2.32,
+   "payout": 29.8,
+   "yield": null,
+   "dps_adj": 2.32
+  },
+  {
+   "p": 2025,
+   "rev": 1740.4,
+   "op": 279.1,
+   "ni": 333.3,
+   "assets": 17999.5,
+   "liab": 14364.4,
+   "equity": 2750.5,
+   "dps": 2.44,
+   "payout": 26.9,
+   "yield": null,
+   "dps_adj": 2.44
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 386.7,
+   "op": 42.2,
+   "ni": 44.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 405.4,
+   "op": 85.5,
+   "ni": 89.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 413.5,
+   "op": 60.5,
+   "ni": 76.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 421.6,
+   "op": 70.1,
+   "ni": 78.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 430.5,
+   "op": 80.5,
+   "ni": 75.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 439.3,
+   "op": 58.6,
+   "ni": 82.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 449.0,
+   "op": 69.9,
+   "ni": 97.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 583.7,
+   "op": 79.5,
+   "ni": 85.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 580.1,
+   "op": 99.8,
+   "ni": 103.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 598.0,
+   "op": 101.0,
+   "ni": 105.2
+  }
+ ]
+}

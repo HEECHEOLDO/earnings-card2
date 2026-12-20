@@ -1,0 +1,220 @@
+{
+ "name": "OHI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "OMEGA HEALTHCARE INVESTORS, INC.",
+ "code": "OHI",
+ "cik": [
+  "0000888491"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 900.8,
+   "op": 560.0,
+   "ni": 383.4,
+   "assets": 8949.3,
+   "liab": 4737.3,
+   "equity": 4212.0,
+   "dps": 2.36,
+   "payout": 118.2,
+   "yield": null,
+   "dps_adj": 2.36
+  },
+  {
+   "p": 2017,
+   "rev": 908.4,
+   "op": 315.2,
+   "ni": 104.9,
+   "assets": 8773.3,
+   "liab": 4885.0,
+   "equity": 3888.3,
+   "dps": 2.54,
+   "payout": 479.1,
+   "yield": null,
+   "dps_adj": 2.54
+  },
+  {
+   "p": 2018,
+   "rev": 881.7,
+   "op": 497.6,
+   "ni": 293.9,
+   "assets": 8590.9,
+   "liab": 4826.4,
+   "equity": 3764.5,
+   "dps": 2.64,
+   "payout": 179.9,
+   "yield": null,
+   "dps_adj": 2.64
+  },
+  {
+   "p": 2019,
+   "rev": 928.8,
+   "op": 551.7,
+   "ni": 351.9,
+   "assets": 9796.1,
+   "liab": 5459.5,
+   "equity": 4336.6,
+   "dps": 2.65,
+   "payout": 160.3,
+   "yield": null,
+   "dps_adj": 2.65
+  },
+  {
+   "p": 2020,
+   "rev": 892.4,
+   "op": null,
+   "ni": 163.5,
+   "assets": 9497.4,
+   "liab": 5460.8,
+   "equity": 4036.6,
+   "dps": 2.68,
+   "payout": 374.4,
+   "yield": null,
+   "dps_adj": 2.68
+  },
+  {
+   "p": 2021,
+   "rev": 1062.8,
+   "op": null,
+   "ni": 428.3,
+   "assets": 9638.5,
+   "liab": 5530.3,
+   "equity": 4108.2,
+   "dps": 2.68,
+   "payout": 148.9,
+   "yield": null,
+   "dps_adj": 2.68
+  },
+  {
+   "p": 2022,
+   "rev": 878.2,
+   "op": null,
+   "ni": 438.8,
+   "assets": 9405.2,
+   "liab": 5601.9,
+   "equity": 3803.3,
+   "dps": 2.68,
+   "payout": 144.2,
+   "yield": null,
+   "dps_adj": 2.68
+  },
+  {
+   "p": 2023,
+   "rev": 949.7,
+   "op": null,
+   "ni": 248.8,
+   "assets": 9117.4,
+   "liab": 5355.1,
+   "equity": 3762.3,
+   "dps": 2.68,
+   "payout": 258.8,
+   "yield": null,
+   "dps_adj": 2.68
+  },
+  {
+   "p": 2024,
+   "rev": 1051.4,
+   "op": null,
+   "ni": 417.8,
+   "assets": 9897.9,
+   "liab": 5167.1,
+   "equity": 4730.8,
+   "dps": 2.68,
+   "payout": 164.1,
+   "yield": null,
+   "dps_adj": 2.68
+  },
+  {
+   "p": 2025,
+   "rev": 1190.1,
+   "op": null,
+   "ni": 609.5,
+   "assets": 10049.1,
+   "liab": 4608.6,
+   "equity": 5440.5,
+   "dps": 2.68,
+   "payout": 128.0,
+   "yield": null,
+   "dps_adj": 2.68
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 252.7,
+   "op": null,
+   "ni": 117.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 276.0,
+   "op": null,
+   "ni": 114.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 279.3,
+   "op": null,
+   "ni": 116.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 276.8,
+   "op": null,
+   "ni": 112.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 282.5,
+   "op": 281.2,
+   "ni": 140.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 311.6,
+   "op": 310.3,
+   "ni": 185.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 319.2,
+   "op": null,
+   "ni": 172.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 323.0,
+   "op": null,
+   "ni": 158.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 328.2,
+   "op": 330.9,
+   "ni": 379.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 340.6,
+   "op": 331.7,
+   "ni": 86.8
+  }
+ ]
+}

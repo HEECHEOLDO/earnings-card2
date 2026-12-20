@@ -1,0 +1,220 @@
+{
+ "name": "PAYC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Paycom Software, Inc.",
+ "code": "PAYC",
+ "cik": [
+  "0001590955"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 329.1,
+   "op": 101.7,
+   "ni": 70.4,
+   "assets": 1078.6,
+   "liab": null,
+   "equity": 205.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 433.0,
+   "op": 129.7,
+   "ni": 123.5,
+   "assets": 1550.1,
+   "liab": 1268.9,
+   "equity": 281.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 566.3,
+   "op": 173.7,
+   "ni": 137.1,
+   "assets": 1521.9,
+   "liab": 1187.2,
+   "equity": 334.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 737.7,
+   "op": 226.2,
+   "ni": 180.6,
+   "assets": 2486.9,
+   "liab": 1960.3,
+   "equity": 526.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 841.4,
+   "op": 186.1,
+   "ni": 143.5,
+   "assets": 2607.9,
+   "liab": 1952.3,
+   "equity": 655.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1055.5,
+   "op": 253.6,
+   "ni": 196.0,
+   "assets": 3215.1,
+   "liab": 2321.4,
+   "equity": 893.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1375.2,
+   "op": 378.7,
+   "ni": 281.4,
+   "assets": 3902.5,
+   "liab": 2719.9,
+   "equity": 1182.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1693.7,
+   "op": 451.3,
+   "ni": 340.8,
+   "assets": 4197.5,
+   "liab": 2894.5,
+   "equity": 1303.0,
+   "dps": 0.375,
+   "payout": 19.0,
+   "yield": null,
+   "dps_adj": 0.375
+  },
+  {
+   "p": 2024,
+   "rev": 1883.2,
+   "op": 634.3,
+   "ni": 502.0,
+   "assets": 5859.9,
+   "liab": 4284.0,
+   "equity": 1575.9,
+   "dps": 0.375,
+   "payout": 16.9,
+   "yield": null,
+   "dps_adj": 0.375
+  },
+  {
+   "p": 2025,
+   "rev": 2051.7,
+   "op": 567.2,
+   "ni": 453.4,
+   "assets": 7598.7,
+   "liab": 5867.2,
+   "equity": 1731.5,
+   "dps": 0.375,
+   "payout": 18.7,
+   "yield": null,
+   "dps_adj": 0.375
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 437.5,
+   "op": 95.1,
+   "ni": 68.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 451.9,
+   "op": 104.9,
+   "ni": 73.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 493.9,
+   "op": 148.5,
+   "ni": 113.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 530.5,
+   "op": 185.1,
+   "ni": 139.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 483.6,
+   "op": 112.3,
+   "ni": 89.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 493.3,
+   "op": 112.6,
+   "ni": 110.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 544.3,
+   "op": 157.2,
+   "ni": 113.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 571.9,
+   "op": 210.2,
+   "ni": 155.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 531.2,
+   "op": 168.5,
+   "ni": 107.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 543.8,
+   "op": 195.8,
+   "ni": 133.2
+  }
+ ]
+}

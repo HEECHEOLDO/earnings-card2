@@ -1,0 +1,220 @@
+{
+ "name": "PAGP",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PLAINS GP HOLDINGS LP",
+ "code": "PAGP",
+ "cik": [
+  "0001581990"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 20182.0,
+   "op": 990.0,
+   "ni": 94.0,
+   "assets": 26103.0,
+   "liab": null,
+   "equity": -1009.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 26223.0,
+   "op": 1147.0,
+   "ni": -731.0,
+   "assets": 26753.0,
+   "liab": null,
+   "equity": -753.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 34055.0,
+   "op": 2272.0,
+   "ni": 334.0,
+   "assets": 26830.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 33669.0,
+   "op": 1980.0,
+   "ni": 331.0,
+   "assets": 29969.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 23290.0,
+   "op": -2383.0,
+   "ni": -568.0,
+   "assets": 25951.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 42078.0,
+   "op": 842.0,
+   "ni": 60.0,
+   "assets": 29978.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 57342.0,
+   "op": 1284.0,
+   "ni": 168.0,
+   "assets": 29207.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 47336.0,
+   "op": 1249.0,
+   "ni": 198.0,
+   "assets": 28597.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 48889.0,
+   "op": 862.0,
+   "ni": 103.0,
+   "assets": 27756.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 44262.0,
+   "op": 1428.0,
+   "ni": 260.0,
+   "assets": 31276.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 12757.0,
+   "op": 330.0,
+   "ni": 39.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 12456.0,
+   "op": 195.0,
+   "ni": 33.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 12035.0,
+   "op": -17.0,
+   "ni": -11.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 11477.0,
+   "op": 355.0,
+   "ni": 84.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 10642.0,
+   "op": 237.0,
+   "ni": 30.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 11578.0,
+   "op": 483.0,
+   "ni": 83.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 10565.0,
+   "op": 354.0,
+   "ni": 62.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 12470.0,
+   "op": 403.0,
+   "ni": 20.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 17693.0,
+   "op": 397.0,
+   "ni": 389.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 15173.0,
+   "op": 515.0,
+   "ni": 68.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "WH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Wyndham Hotels & Resorts, Inc.",
+ "code": "WH",
+ "cik": [
+  "0001722684"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1269.0,
+   "op": 295.0,
+   "ni": 176.0,
+   "assets": 1998.0,
+   "liab": null,
+   "equity": 1086.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1280.0,
+   "op": 249.0,
+   "ni": 230.0,
+   "assets": 2137.0,
+   "liab": 875.0,
+   "equity": 1262.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1868.0,
+   "op": 283.0,
+   "ni": 162.0,
+   "assets": 4976.0,
+   "liab": 3558.0,
+   "equity": 1418.0,
+   "dps": 0.75,
+   "payout": 47.5,
+   "yield": null,
+   "dps_adj": 0.75
+  },
+  {
+   "p": 2019,
+   "rev": 1430.0,
+   "op": 307.0,
+   "ni": 157.0,
+   "assets": 4533.0,
+   "liab": 3321.0,
+   "equity": 1212.0,
+   "dps": 1.16,
+   "payout": 71.3,
+   "yield": null,
+   "dps_adj": 1.16
+  },
+  {
+   "p": 2020,
+   "rev": 950.0,
+   "op": -46.0,
+   "ni": -132.0,
+   "assets": 4644.0,
+   "liab": 3681.0,
+   "equity": 963.0,
+   "dps": 0.56,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.56
+  },
+  {
+   "p": 2021,
+   "rev": 1245.0,
+   "op": 446.0,
+   "ni": 244.0,
+   "assets": 4269.0,
+   "liab": 3180.0,
+   "equity": 1089.0,
+   "dps": 0.88,
+   "payout": 33.6,
+   "yield": null,
+   "dps_adj": 0.88
+  },
+  {
+   "p": 2022,
+   "rev": 1354.0,
+   "op": 558.0,
+   "ni": 355.0,
+   "assets": 4123.0,
+   "liab": 3161.0,
+   "equity": 962.0,
+   "dps": 1.28,
+   "payout": 32.7,
+   "yield": null,
+   "dps_adj": 1.28
+  },
+  {
+   "p": 2023,
+   "rev": 1384.0,
+   "op": 503.0,
+   "ni": 289.0,
+   "assets": 4033.0,
+   "liab": 3287.0,
+   "equity": 746.0,
+   "dps": 1.4,
+   "payout": 40.8,
+   "yield": null,
+   "dps_adj": 1.4
+  },
+  {
+   "p": 2024,
+   "rev": 1404.0,
+   "op": 495.0,
+   "ni": 289.0,
+   "assets": 4223.0,
+   "liab": 3573.0,
+   "equity": 650.0,
+   "dps": 1.52,
+   "payout": 42.2,
+   "yield": null,
+   "dps_adj": 1.52
+  },
+  {
+   "p": 2025,
+   "rev": 1429.0,
+   "op": 402.0,
+   "ni": 193.0,
+   "assets": 4182.0,
+   "liab": 3714.0,
+   "equity": 468.0,
+   "dps": 1.64,
+   "payout": 65.8,
+   "yield": null,
+   "dps_adj": 1.64
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 367.0,
+   "op": 145.0,
+   "ni": 86.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 396.0,
+   "op": 171.0,
+   "ni": 102.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 336.0,
+   "op": 129.0,
+   "ni": 85.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 316.0,
+   "op": 112.0,
+   "ni": 61.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 397.0,
+   "op": 150.0,
+   "ni": 87.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 382.0,
+   "op": 178.0,
+   "ni": 105.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 334.0,
+   "op": -38.0,
+   "ni": -60.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 327.0,
+   "op": 114.0,
+   "ni": 61.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 375.0,
+   "op": 174.0,
+   "ni": 102.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 410.0,
+   "op": 172.0,
+   "ni": 99.0
+  }
+ ]
+}

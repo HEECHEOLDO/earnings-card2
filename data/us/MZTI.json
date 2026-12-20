@@ -1,0 +1,220 @@
+{
+ "name": "MZTI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "The Marzetti Company",
+ "code": "MZTI",
+ "cik": [
+  "0000057515"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1201.8,
+   "op": 174.4,
+   "ni": 115.3,
+   "assets": 716.4,
+   "liab": null,
+   "equity": 576.0,
+   "dps": 2.15,
+   "payout": 51.1,
+   "yield": null,
+   "dps_adj": 2.15
+  },
+  {
+   "p": 2018,
+   "rev": 1222.9,
+   "op": 171.5,
+   "ni": 135.3,
+   "assets": 804.5,
+   "liab": null,
+   "equity": 652.3,
+   "dps": 2.35,
+   "payout": 47.7,
+   "yield": null,
+   "dps_adj": 2.35
+  },
+  {
+   "p": 2019,
+   "rev": 1307.8,
+   "op": 190.9,
+   "ni": 150.5,
+   "assets": 905.4,
+   "liab": null,
+   "equity": 726.9,
+   "dps": 2.55,
+   "payout": 46.6,
+   "yield": null,
+   "dps_adj": 2.55
+  },
+  {
+   "p": 2020,
+   "rev": 1334.4,
+   "op": 175.9,
+   "ni": 137.0,
+   "assets": 993.4,
+   "liab": null,
+   "equity": 783.3,
+   "dps": 2.75,
+   "payout": 55.2,
+   "yield": null,
+   "dps_adj": 2.75
+  },
+  {
+   "p": 2021,
+   "rev": 1467.1,
+   "op": 185.9,
+   "ni": 142.3,
+   "assets": 1101.3,
+   "liab": null,
+   "equity": 843.1,
+   "dps": 2.95,
+   "payout": 57.1,
+   "yield": null,
+   "dps_adj": 2.95
+  },
+  {
+   "p": 2022,
+   "rev": 1676.4,
+   "op": 111.9,
+   "ni": 89.6,
+   "assets": 1090.4,
+   "liab": null,
+   "equity": 844.7,
+   "dps": 3.15,
+   "payout": 96.8,
+   "yield": null,
+   "dps_adj": 3.15
+  },
+  {
+   "p": 2023,
+   "rev": 1822.5,
+   "op": 141.5,
+   "ni": 111.3,
+   "assets": 1113.0,
+   "liab": null,
+   "equity": 862.3,
+   "dps": 3.35,
+   "payout": 83.0,
+   "yield": null,
+   "dps_adj": 3.35
+  },
+  {
+   "p": 2024,
+   "rev": 1871.8,
+   "op": 199.4,
+   "ni": 158.6,
+   "assets": 1206.9,
+   "liab": null,
+   "equity": 925.8,
+   "dps": 3.55,
+   "payout": 61.7,
+   "yield": null,
+   "dps_adj": 3.55
+  },
+  {
+   "p": 2025,
+   "rev": 1909.1,
+   "op": 220.3,
+   "ni": 167.3,
+   "assets": 1274.7,
+   "liab": null,
+   "equity": 1018.8,
+   "dps": 3.75,
+   "payout": 61.8,
+   "yield": null,
+   "dps_adj": 3.75
+  },
+  {
+   "p": 2026,
+   "rev": 1929.8,
+   "op": 238.7,
+   "ni": 191.6,
+   "assets": 1624.1,
+   "liab": null,
+   "equity": 1051.6,
+   "dps": 3.95,
+   "payout": 56.8,
+   "yield": null,
+   "dps_adj": 3.95
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 452.8,
+   "op": 41.7,
+   "ni": 34.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 466.6,
+   "op": 55.9,
+   "ni": 44.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 509.3,
+   "op": 75.7,
+   "ni": 49.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 457.8,
+   "op": 49.9,
+   "ni": 41.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 475.4,
+   "op": 38.9,
+   "ni": 32.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 493.5,
+   "op": 59.3,
+   "ni": 47.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 518.0,
+   "op": 75.2,
+   "ni": 59.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 453.4,
+   "op": 46.6,
+   "ni": 37.1
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 465.0,
+   "op": 57.7,
+   "ni": 48.3
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 481.5,
+   "op": 41.4,
+   "ni": 29.3
+  }
+ ]
+}

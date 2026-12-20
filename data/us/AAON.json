@@ -1,0 +1,220 @@
+{
+ "name": "AAON",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "AAON, INC.",
+ "code": "AAON",
+ "cik": [
+  "0000824142"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 384.0,
+   "op": 79.6,
+   "ni": 53.4,
+   "assets": 256.5,
+   "liab": null,
+   "equity": 208.4,
+   "dps": 0.24,
+   "payout": 23.7,
+   "yield": null,
+   "dps_adj": 0.04
+  },
+  {
+   "p": 2017,
+   "rev": 405.2,
+   "op": 74.2,
+   "ni": 53.8,
+   "assets": 296.8,
+   "liab": null,
+   "equity": 238.9,
+   "dps": 0.26,
+   "payout": 25.4,
+   "yield": null,
+   "dps_adj": 0.0433
+  },
+  {
+   "p": 2018,
+   "rev": 433.9,
+   "op": 55.4,
+   "ni": 42.3,
+   "assets": 308.0,
+   "liab": null,
+   "equity": 249.4,
+   "dps": 0.32,
+   "payout": 39.5,
+   "yield": null,
+   "dps_adj": 0.0533
+  },
+  {
+   "p": 2019,
+   "rev": 469.3,
+   "op": 67.0,
+   "ni": 53.7,
+   "assets": 371.4,
+   "liab": null,
+   "equity": 290.1,
+   "dps": 0.32,
+   "payout": 31.0,
+   "yield": null,
+   "dps_adj": 0.0533
+  },
+  {
+   "p": 2020,
+   "rev": 514.6,
+   "op": 101.8,
+   "ni": 79.0,
+   "assets": 449.0,
+   "liab": null,
+   "equity": 350.9,
+   "dps": 0.38,
+   "payout": 25.1,
+   "yield": null,
+   "dps_adj": 0.0633
+  },
+  {
+   "p": 2021,
+   "rev": 534.5,
+   "op": 69.3,
+   "ni": 58.8,
+   "assets": 650.2,
+   "liab": null,
+   "equity": 466.2,
+   "dps": 0.25,
+   "payout": 33.9,
+   "yield": null,
+   "dps_adj": 0.0625
+  },
+  {
+   "p": 2022,
+   "rev": 888.8,
+   "op": 126.8,
+   "ni": 100.4,
+   "assets": 813.9,
+   "liab": null,
+   "equity": 560.7,
+   "dps": 0.29,
+   "payout": 22.8,
+   "yield": null,
+   "dps_adj": 0.0725
+  },
+  {
+   "p": 2023,
+   "rev": 1168.5,
+   "op": 227.5,
+   "ni": 177.6,
+   "assets": 941.4,
+   "liab": null,
+   "equity": 735.2,
+   "dps": 0.32,
+   "payout": 14.9,
+   "yield": null,
+   "dps_adj": 0.08
+  },
+  {
+   "p": 2024,
+   "rev": 1200.6,
+   "op": 209.1,
+   "ni": 168.6,
+   "assets": 1175.2,
+   "liab": null,
+   "equity": 824.6,
+   "dps": 0.32,
+   "payout": 15.5,
+   "yield": null,
+   "dps_adj": 0.08
+  },
+  {
+   "p": 2025,
+   "rev": 1442.1,
+   "op": 146.2,
+   "ni": 107.6,
+   "assets": 1686.5,
+   "liab": null,
+   "equity": 895.0,
+   "dps": 0.4,
+   "payout": 30.3,
+   "yield": null,
+   "dps_adj": 0.1
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 313.6,
+   "op": 67.2,
+   "ni": 52.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 327.3,
+   "op": 65.5,
+   "ni": 52.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 297.7,
+   "op": 29.4,
+   "ni": 24.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 322.1,
+   "op": 35.1,
+   "ni": 29.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 311.6,
+   "op": 23.6,
+   "ni": 15.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 384.2,
+   "op": 43.6,
+   "ni": 30.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 424.2,
+   "op": 44.0,
+   "ni": 32.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 492.5,
+   "op": 52.3,
+   "ni": 36.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 642.1,
+   "op": 81.7,
+   "ni": 67.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 707.4,
+   "op": 100.0,
+   "ni": 69.0
+  }
+ ]
+}

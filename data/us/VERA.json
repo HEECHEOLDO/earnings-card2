@@ -1,0 +1,33 @@
+{
+ "name": "VERA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Vera Therapeutics, Inc.",
+ "code": "VERA",
+ "cik": [
+  "0001831828"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.0,
+   "op": -83.9,
+   "ni": -80.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 10.3,
+   "op": -95.7,
+   "ni": -93.7
+  }
+ ]
+}

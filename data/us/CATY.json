@@ -1,0 +1,228 @@
+{
+ "name": "CATY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Cathay General Bancorp",
+ "code": "CATY",
+ "cik": [
+  "0000861842"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 451.2,
+   "op": 242.2,
+   "ni": 175.1,
+   "assets": 14520.8,
+   "liab": 12692.2,
+   "equity": 1828.5,
+   "dps": 0.75,
+   "payout": 33.9,
+   "yield": null,
+   "dps_adj": 0.75
+  },
+  {
+   "p": 2017,
+   "rev": 532.0,
+   "op": 298.3,
+   "ni": 176.0,
+   "assets": 15640.2,
+   "liab": 13666.9,
+   "equity": 1973.3,
+   "dps": 0.87,
+   "payout": 39.7,
+   "yield": null,
+   "dps_adj": 0.87
+  },
+  {
+   "p": 2018,
+   "rev": 597.6,
+   "op": 337.7,
+   "ni": 271.9,
+   "assets": 16784.7,
+   "liab": 14662.9,
+   "equity": 2121.9,
+   "dps": 1.03,
+   "payout": 30.7,
+   "yield": null,
+   "dps_adj": 1.03
+  },
+  {
+   "p": 2019,
+   "rev": 619.7,
+   "op": 349.4,
+   "ni": 279.1,
+   "assets": 18094.1,
+   "liab": 15799.9,
+   "equity": 2294.3,
+   "dps": 1.24,
+   "payout": 35.5,
+   "yield": null,
+   "dps_adj": 1.24
+  },
+  {
+   "p": 2020,
+   "rev": 594.9,
+   "op": 254.0,
+   "ni": 228.9,
+   "assets": 19043.1,
+   "liab": 16625.0,
+   "equity": 2418.1,
+   "dps": 1.24,
+   "payout": 43.1,
+   "yield": null,
+   "dps_adj": 1.24
+  },
+  {
+   "p": 2021,
+   "rev": 652.4,
+   "op": 381.8,
+   "ni": 298.3,
+   "assets": 20886.7,
+   "liab": 18440.5,
+   "equity": 2446.3,
+   "dps": 1.27,
+   "payout": 33.3,
+   "yield": null,
+   "dps_adj": 1.27
+  },
+  {
+   "p": 2022,
+   "rev": 790.5,
+   "op": 472.5,
+   "ni": 360.6,
+   "assets": 21948.0,
+   "liab": 19473.9,
+   "equity": 2474.0,
+   "dps": 1.36,
+   "payout": 28.0,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2023,
+   "rev": 810.0,
+   "op": 403.6,
+   "ni": 354.1,
+   "assets": 23081.5,
+   "liab": 20345.0,
+   "equity": 2736.6,
+   "dps": 1.36,
+   "payout": 27.9,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2024,
+   "rev": 729.7,
+   "op": 317.5,
+   "ni": 286.0,
+   "assets": 23054.7,
+   "liab": 20209.0,
+   "equity": 2845.7,
+   "dps": 1.36,
+   "payout": 34.3,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2025,
+   "rev": 817.9,
+   "op": 390.2,
+   "ni": 315.1,
+   "assets": 24229.6,
+   "liab": 21304.2,
+   "equity": 2925.4,
+   "dps": 1.36,
+   "payout": 29.8,
+   "yield": null,
+   "dps_adj": 1.36
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 178.5,
+   "op": 72.6,
+   "ni": 71.4,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 189.5,
+   "op": 78.2,
+   "ni": 66.8,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 186.5,
+   "op": 86.8,
+   "ni": 76.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 187.8,
+   "op": 86.7,
+   "ni": 69.5,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 196.6,
+   "op": 96.3,
+   "ni": 77.5,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 210.6,
+   "op": 93.8,
+   "ni": 77.7,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 222.8,
+   "op": 113.5,
+   "ni": 90.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 214.8,
+   "op": 110.0,
+   "ni": 86.9,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 222.3,
+   "op": 118.7,
+   "ni": 92.2,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 254.6,
+   "op": 122.7,
+   "ni": 95.2,
+   "restated": true
+  }
+ ]
+}

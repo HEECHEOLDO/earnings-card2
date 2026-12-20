@@ -1,0 +1,220 @@
+{
+ "name": "HGV",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Hilton Grand Vacations Inc.",
+ "code": "HGV",
+ "cik": [
+  "0001674168"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1583.0,
+   "op": 293.0,
+   "ni": 167.6,
+   "assets": 2180.0,
+   "liab": 2013.0,
+   "equity": 167.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1711.0,
+   "op": 311.0,
+   "ni": 326.8,
+   "assets": 2384.0,
+   "liab": 1866.0,
+   "equity": 518.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1999.0,
+   "op": 403.0,
+   "ni": 298.1,
+   "assets": 2753.0,
+   "liab": 2137.0,
+   "equity": 616.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1838.0,
+   "op": 273.0,
+   "ni": 215.7,
+   "assets": 3079.0,
+   "liab": 2509.0,
+   "equity": 570.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 894.0,
+   "op": -280.0,
+   "ni": -201.0,
+   "assets": 3134.0,
+   "liab": 2760.0,
+   "equity": 374.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2335.0,
+   "op": 269.0,
+   "ni": 176.0,
+   "assets": 8008.0,
+   "liab": 6020.0,
+   "equity": 1988.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3835.0,
+   "op": 481.0,
+   "ni": 352.0,
+   "assets": 8004.0,
+   "liab": 5853.0,
+   "equity": 2151.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3978.0,
+   "op": 449.0,
+   "ni": 313.0,
+   "assets": 8685.0,
+   "liab": 6570.0,
+   "equity": 2115.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4981.0,
+   "op": 136.0,
+   "ni": 47.0,
+   "assets": 11442.0,
+   "liab": 9547.0,
+   "equity": 1752.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 5047.0,
+   "op": 175.0,
+   "ni": 81.0,
+   "assets": 11537.0,
+   "liab": 10097.0,
+   "equity": 1289.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1235.0,
+   "op": 7.0,
+   "ni": 2.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1306.0,
+   "op": 93.0,
+   "ni": 29.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1284.0,
+   "op": 49.0,
+   "ni": 20.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1148.0,
+   "op": -6.0,
+   "ni": -17.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1266.0,
+   "op": 43.0,
+   "ni": 25.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1300.0,
+   "op": 45.0,
+   "ni": 25.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1333.0,
+   "op": 93.0,
+   "ni": 48.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1285.0,
+   "op": 74.0,
+   "ni": 66.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1358.0,
+   "op": 23.0,
+   "ni": 12.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1961.0,
+   "op": 414.0,
+   "ni": 291.0
+  }
+ ]
+}

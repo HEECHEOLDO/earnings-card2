@@ -1,0 +1,220 @@
+{
+ "name": "COLD",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "AMERICOLD REALTY TRUST, INC.",
+ "code": "COLD",
+ "cik": [
+  "0001455863"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1469.4,
+   "op": 132.1,
+   "ni": 4.9,
+   "assets": null,
+   "liab": null,
+   "equity": -149.5,
+   "dps": 0.29,
+   "payout": 409.9,
+   "yield": null,
+   "dps_adj": 0.145
+  },
+  {
+   "p": 2017,
+   "rev": 1522.3,
+   "op": 137.0,
+   "ni": -0.6,
+   "assets": 2394.9,
+   "liab": 2209.0,
+   "equity": -186.9,
+   "dps": 0.29,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.145
+  },
+  {
+   "p": 2018,
+   "rev": 1582.1,
+   "op": 180.0,
+   "ni": 48.0,
+   "assets": 2532.4,
+   "liab": 1825.7,
+   "equity": 706.8,
+   "dps": 0.74,
+   "payout": 159.5,
+   "yield": null,
+   "dps_adj": 0.74
+  },
+  {
+   "p": 2019,
+   "rev": 1761.7,
+   "op": 131.5,
+   "ni": 48.2,
+   "assets": 4170.7,
+   "liab": 2337.7,
+   "equity": 1833.0,
+   "dps": 0.82,
+   "payout": 281.2,
+   "yield": null,
+   "dps_adj": 0.82
+  },
+  {
+   "p": 2020,
+   "rev": 1962.0,
+   "op": 168.5,
+   "ni": 24.5,
+   "assets": 7831.2,
+   "liab": 4038.3,
+   "equity": 3792.8,
+   "dps": null,
+   "payout": 680.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2676.2,
+   "op": 73.0,
+   "ni": -30.5,
+   "assets": 8216.2,
+   "liab": 4187.1,
+   "equity": 4029.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2870.3,
+   "op": 87.9,
+   "ni": -19.4,
+   "assets": 8104.6,
+   "liab": 4316.7,
+   "equity": 3787.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2621.2,
+   "op": -108.3,
+   "ni": -336.2,
+   "assets": 7869.3,
+   "liab": 4234.7,
+   "equity": 3634.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2604.7,
+   "op": 124.0,
+   "ni": -94.3,
+   "assets": 7736.0,
+   "liab": 4428.9,
+   "equity": 3307.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2540.9,
+   "op": 7.2,
+   "ni": -114.5,
+   "assets": 8121.6,
+   "liab": 5199.6,
+   "equity": 2922.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 645.6,
+   "op": 63.4,
+   "ni": -64.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 660.4,
+   "op": 27.2,
+   "ni": -3.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 647.4,
+   "op": -8.4,
+   "ni": -36.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 613.7,
+   "op": 22.2,
+   "ni": -16.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 635.1,
+   "op": 37.6,
+   "ni": 1.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 649.0,
+   "op": 16.8,
+   "ni": -11.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 643.1,
+   "op": -69.3,
+   "ni": -88.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 615.2,
+   "op": 14.3,
+   "ni": -13.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 647.8,
+   "op": -287.8,
+   "ni": -342.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": null,
+   "op": 742.7,
+   "ni": 683.4
+  }
+ ]
+}

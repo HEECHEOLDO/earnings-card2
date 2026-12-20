@@ -1,0 +1,220 @@
+{
+ "name": "STAG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "STAG Industrial, Inc.",
+ "code": "STAG",
+ "cik": [
+  "0001479094"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 250.2,
+   "op": 35.6,
+   "ni": 34.5,
+   "assets": 2186.2,
+   "liab": 1119.2,
+   "equity": 1066.9,
+   "dps": null,
+   "payout": 340.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 301.1,
+   "op": 32.2,
+   "ni": 31.3,
+   "assets": 2680.7,
+   "liab": 1270.4,
+   "equity": 1410.3,
+   "dps": null,
+   "payout": 451.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 351.0,
+   "op": 96.2,
+   "ni": 92.9,
+   "assets": 3102.5,
+   "liab": 1432.9,
+   "equity": 1669.6,
+   "dps": 1.419996,
+   "payout": 171.0,
+   "yield": null,
+   "dps_adj": 1.42
+  },
+  {
+   "p": 2019,
+   "rev": 405.9,
+   "op": null,
+   "ni": 49.3,
+   "assets": 4164.6,
+   "liab": 1800.8,
+   "equity": 2363.9,
+   "dps": 1.430004,
+   "payout": 384.7,
+   "yield": null,
+   "dps_adj": 1.43
+  },
+  {
+   "p": 2020,
+   "rev": 483.4,
+   "op": null,
+   "ni": 202.1,
+   "assets": 4692.6,
+   "liab": 1921.6,
+   "equity": 2771.1,
+   "dps": 1.44,
+   "payout": 111.0,
+   "yield": null,
+   "dps_adj": 1.44
+  },
+  {
+   "p": 2021,
+   "rev": 562.2,
+   "op": null,
+   "ni": 192.3,
+   "assets": 5833.2,
+   "liab": 2439.7,
+   "equity": 3393.6,
+   "dps": 1.449996,
+   "payout": 127.8,
+   "yield": null,
+   "dps_adj": 1.45
+  },
+  {
+   "p": 2022,
+   "rev": 657.3,
+   "op": null,
+   "ni": 178.3,
+   "assets": 6185.0,
+   "liab": 2726.8,
+   "equity": 3458.2,
+   "dps": null,
+   "payout": 149.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 707.8,
+   "op": null,
+   "ni": 192.8,
+   "assets": 6283.5,
+   "liab": 2837.6,
+   "equity": 3445.8,
+   "dps": 1.47,
+   "payout": 138.7,
+   "yield": null,
+   "dps_adj": 1.47
+  },
+  {
+   "p": 2024,
+   "rev": 767.4,
+   "op": null,
+   "ni": 189.2,
+   "assets": 6833.3,
+   "liab": 3304.2,
+   "equity": 3529.1,
+   "dps": 1.48,
+   "payout": 145.3,
+   "yield": null,
+   "dps_adj": 1.48
+  },
+  {
+   "p": 2025,
+   "rev": 845.2,
+   "op": null,
+   "ni": 273.5,
+   "assets": 7208.1,
+   "liab": 3537.0,
+   "equity": 3671.0,
+   "dps": 1.49,
+   "payout": 103.8,
+   "yield": null,
+   "dps_adj": 1.49
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 189.8,
+   "op": null,
+   "ni": 59.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 190.7,
+   "op": null,
+   "ni": 41.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 199.3,
+   "op": null,
+   "ni": 51.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 205.6,
+   "op": null,
+   "ni": 91.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 207.6,
+   "op": null,
+   "ni": 50.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 211.1,
+   "op": null,
+   "ni": 48.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 220.9,
+   "op": null,
+   "ni": 83.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 224.2,
+   "op": null,
+   "ni": 62.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 224.4,
+   "op": null,
+   "ni": 52.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 231.0,
+   "op": null,
+   "ni": 70.7
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "AN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AUTONATION, INC.",
+ "code": "AN",
+ "cik": [
+  "0000350698"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 21609.0,
+   "op": 889.5,
+   "ni": 430.5,
+   "assets": 10060.0,
+   "liab": null,
+   "equity": 2310.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 21534.6,
+   "op": 843.4,
+   "ni": 434.6,
+   "assets": 10271.5,
+   "liab": null,
+   "equity": 2369.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 21412.8,
+   "op": 777.9,
+   "ni": 396.0,
+   "assets": 10665.1,
+   "liab": null,
+   "equity": 2716.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 21335.7,
+   "op": 823.6,
+   "ni": 450.0,
+   "assets": 10543.3,
+   "liab": null,
+   "equity": 3162.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 20390.0,
+   "op": 563.2,
+   "ni": 381.6,
+   "assets": 9887.2,
+   "liab": null,
+   "equity": 3235.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 25844.0,
+   "op": 1902.8,
+   "ni": 1373.0,
+   "assets": 8943.6,
+   "liab": null,
+   "equity": 2377.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 26985.0,
+   "op": 2024.5,
+   "ni": 1377.4,
+   "assets": 10059.7,
+   "liab": null,
+   "equity": 2047.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 26948.9,
+   "op": 1651.9,
+   "ni": 1021.1,
+   "assets": 11980.0,
+   "liab": null,
+   "equity": 2211.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 26765.4,
+   "op": 1305.5,
+   "ni": 692.2,
+   "assets": 13001.7,
+   "liab": null,
+   "equity": 2457.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 27631.4,
+   "op": 1239.9,
+   "ni": 649.1,
+   "assets": 14392.2,
+   "liab": null,
+   "equity": 2341.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 6480.4,
+   "op": 275.0,
+   "ni": 130.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 6586.1,
+   "op": 350.7,
+   "ni": 185.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 7213.2,
+   "op": 339.5,
+   "ni": 186.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 6690.4,
+   "op": 336.0,
+   "ni": 175.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 6974.4,
+   "op": 217.6,
+   "ni": 86.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 7037.4,
+   "op": 372.4,
+   "ni": 215.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 6929.2,
+   "op": 313.9,
+   "ni": 172.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 6552.1,
+   "op": 314.3,
+   "ni": 205.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 6929.8,
+   "op": 319.0,
+   "ni": 182.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 7010.3,
+   "op": 314.6,
+   "ni": 162.3
+  }
+ ]
+}

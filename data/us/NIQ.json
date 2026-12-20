@@ -1,0 +1,122 @@
+{
+ "name": "NIQ",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "NIQ Global Intelligence plc",
+ "code": "NIQ",
+ "cik": [
+  "0002054696"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 3341.3,
+   "op": -108.7,
+   "ni": -577.4,
+   "assets": null,
+   "liab": null,
+   "equity": 1216.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3972.6,
+   "op": -99.8,
+   "ni": -798.0,
+   "assets": 6372.8,
+   "liab": 6074.2,
+   "equity": 298.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4198.4,
+   "op": 85.4,
+   "ni": -353.3,
+   "assets": 6802.0,
+   "liab": 5576.4,
+   "equity": 1225.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 985.8,
+   "op": -27.3,
+   "ni": -189.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 982.1,
+   "op": -15.9,
+   "ni": -214.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 965.9,
+   "op": 15.7,
+   "ni": -119.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1040.8,
+   "op": 39.4,
+   "ni": -2.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1052.6,
+   "op": -34.7,
+   "ni": -198.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1139.1,
+   "op": 65.0,
+   "ni": -32.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1072.7,
+   "op": -10.2,
+   "ni": -90.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1124.2,
+   "op": 65.3,
+   "ni": -30.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1119.1,
+   "op": 106.4,
+   "ni": 35.8
+  }
+ ]
+}

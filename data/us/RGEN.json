@@ -1,0 +1,220 @@
+{
+ "name": "RGEN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "REPLIGEN CORP",
+ "code": "RGEN",
+ "cik": [
+  "0000730272"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 104.5,
+   "op": 16.0,
+   "ni": 11.7,
+   "assets": 288.9,
+   "liab": null,
+   "equity": 168.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 141.2,
+   "op": 14.0,
+   "ni": 28.4,
+   "assets": 743.5,
+   "liab": 152.0,
+   "equity": 591.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 194.0,
+   "op": 26.0,
+   "ni": 16.6,
+   "assets": 774.6,
+   "liab": 159.1,
+   "equity": 615.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 270.2,
+   "op": 36.1,
+   "ni": 21.4,
+   "assets": 1400.1,
+   "liab": 340.3,
+   "equity": 1059.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 366.3,
+   "op": 69.8,
+   "ni": 59.9,
+   "assets": 1902.9,
+   "liab": 373.7,
+   "equity": 1529.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 670.5,
+   "op": 167.2,
+   "ni": 128.3,
+   "assets": 2358.4,
+   "liab": 608.3,
+   "equity": 1750.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 801.5,
+   "op": 224.7,
+   "ni": 186.0,
+   "assets": 2531.6,
+   "liab": 620.9,
+   "equity": 1910.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 632.4,
+   "op": 47.7,
+   "ni": 35.6,
+   "assets": 2831.2,
+   "liab": 866.3,
+   "equity": 1964.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 634.4,
+   "op": -35.1,
+   "ni": -25.5,
+   "assets": 2829.7,
+   "liab": 856.9,
+   "equity": 1972.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 738.3,
+   "op": 55.2,
+   "ni": 48.9,
+   "assets": 2949.7,
+   "liab": 843.6,
+   "equity": 2106.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 158.8,
+   "op": 5.5,
+   "ni": 5.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 154.9,
+   "op": -7.8,
+   "ni": -0.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 167.5,
+   "op": -36.5,
+   "ni": -33.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 169.2,
+   "op": 6.6,
+   "ni": 5.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 182.4,
+   "op": 13.9,
+   "ni": 14.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 188.8,
+   "op": 16.8,
+   "ni": 14.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 197.9,
+   "op": 17.9,
+   "ni": 13.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 194.3,
+   "op": 15.9,
+   "ni": 8.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 204.1,
+   "op": 14.0,
+   "ni": 5.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 209.3,
+   "op": -29.5,
+   "ni": -38.4
+  }
+ ]
+}

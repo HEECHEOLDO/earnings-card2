@@ -1,0 +1,220 @@
+{
+ "name": "PENG",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "PENGUIN SOLUTIONS, INC.",
+ "code": "PENG",
+ "cik": [
+  "0001616533"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 8,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 761.3,
+   "op": 53.9,
+   "ni": -7.8,
+   "assets": 480.0,
+   "liab": 397.6,
+   "equity": 82.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1288.8,
+   "op": 170.2,
+   "ni": 119.5,
+   "assets": 672.8,
+   "liab": 485.6,
+   "equity": 187.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1212.0,
+   "op": 89.1,
+   "ni": 51.3,
+   "assets": 704.1,
+   "liab": 430.7,
+   "equity": 273.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1122.4,
+   "op": 41.3,
+   "ni": -1.1,
+   "assets": 786.6,
+   "liab": 504.5,
+   "equity": 282.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1055.5,
+   "op": -15.7,
+   "ni": 21.3,
+   "assets": 1344.8,
+   "liab": 1025.9,
+   "equity": 318.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1395.9,
+   "op": 67.2,
+   "ni": 66.6,
+   "assets": 1572.1,
+   "liab": 1193.5,
+   "equity": 378.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1441.2,
+   "op": 8.7,
+   "ni": -187.5,
+   "assets": 1506.0,
+   "liab": 1276.7,
+   "equity": 229.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1170.8,
+   "op": 18.3,
+   "ni": -52.5,
+   "assets": 1474.5,
+   "liab": 1075.3,
+   "equity": 399.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1368.8,
+   "op": 58.1,
+   "ni": 25.4,
+   "assets": 1617.2,
+   "liab": 1009.0,
+   "equity": 405.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1731.5,
+   "op": 165.6,
+   "ni": 180.6,
+   "assets": 2778.1,
+   "liab": 2038.2,
+   "equity": 537.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 300.6,
+   "op": 11.5,
+   "ni": 5.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 311.1,
+   "op": 8.8,
+   "ni": null
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 341.1,
+   "op": 17.4,
+   "ni": 5.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 365.5,
+   "op": 18.5,
+   "ni": 8.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 324.3,
+   "op": 9.8,
+   "ni": 2.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 337.9,
+   "op": 12.4,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 343.1,
+   "op": 19.6,
+   "ni": 5.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 343.0,
+   "op": 25.7,
+   "ni": 37.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 478.7,
+   "op": 50.9,
+   "ni": 44.7
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 566.7,
+   "op": 69.5,
+   "ni": null
+  }
+ ]
+}

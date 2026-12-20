@@ -1,0 +1,115 @@
+{
+ "name": "SOLS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Solstice Advanced Materials Inc.",
+ "code": "SOLS",
+ "cik": [
+  "0002064953"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 3649.0,
+   "op": 814.0,
+   "ni": 621.0,
+   "assets": null,
+   "liab": null,
+   "equity": 3028.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3770.0,
+   "op": 797.0,
+   "ni": 594.0,
+   "assets": 5004.0,
+   "liab": 1822.0,
+   "equity": 3182.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3886.0,
+   "op": 647.0,
+   "ni": 237.0,
+   "assets": 5673.0,
+   "liab": 4296.0,
+   "equity": 1377.0,
+   "dps": null,
+   "payout": 632.9,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 907.0,
+   "op": 197.0,
+   "ni": 152.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 897.0,
+   "op": 188.0,
+   "ni": 134.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1033.0,
+   "op": 199.0,
+   "ni": 97.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 969.0,
+   "op": 173.0,
+   "ni": -35.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 987.0,
+   "op": 87.0,
+   "ni": 41.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 991.0,
+   "op": 136.0,
+   "ni": 85.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1148.0,
+   "op": 176.0,
+   "ni": 119.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1046.0,
+   "op": 112.0,
+   "ni": 80.0
+  }
+ ]
+}

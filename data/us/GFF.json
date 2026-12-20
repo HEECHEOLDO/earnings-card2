@@ -1,0 +1,209 @@
+{
+ "name": "GFF",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "GRIFFON CORP",
+ "code": "GFF",
+ "cik": [
+  "0000050725"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1525.0,
+   "op": 67.0,
+   "ni": 14.9,
+   "assets": 1873.5,
+   "liab": 1474.7,
+   "equity": 398.8,
+   "dps": 0.24,
+   "payout": 69.2,
+   "yield": null,
+   "dps_adj": 0.24
+  },
+  {
+   "p": 2018,
+   "rev": 1977.9,
+   "op": 92.8,
+   "ni": 125.7,
+   "assets": 2085.9,
+   "liab": 1617.2,
+   "equity": 474.4,
+   "dps": 1.12,
+   "payout": 39.6,
+   "yield": null,
+   "dps_adj": 1.12
+  },
+  {
+   "p": 2019,
+   "rev": 1874.2,
+   "op": 108.5,
+   "ni": 37.3,
+   "assets": 2074.9,
+   "liab": 1597.2,
+   "equity": 477.8,
+   "dps": 0.29,
+   "payout": 36.7,
+   "yield": null,
+   "dps_adj": 0.29
+  },
+  {
+   "p": 2020,
+   "rev": 2066.5,
+   "op": 139.5,
+   "ni": 53.4,
+   "assets": 2448.6,
+   "liab": 1748.4,
+   "equity": 700.2,
+   "dps": 0.3,
+   "payout": 27.2,
+   "yield": null,
+   "dps_adj": 0.3
+  },
+  {
+   "p": 2021,
+   "rev": 2270.6,
+   "op": 170.6,
+   "ni": 79.2,
+   "assets": 2604.7,
+   "liab": 1797.5,
+   "equity": 807.2,
+   "dps": 0.32,
+   "payout": 21.6,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2022,
+   "rev": 2848.5,
+   "op": -189.1,
+   "ni": -191.6,
+   "assets": 2816.5,
+   "liab": 2338.9,
+   "equity": 477.6,
+   "dps": 0.36,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.36
+  },
+  {
+   "p": 2023,
+   "rev": 2685.2,
+   "op": 196.9,
+   "ni": 77.6,
+   "assets": 2418.9,
+   "liab": 2103.6,
+   "equity": 315.2,
+   "dps": 0.45,
+   "payout": 172.4,
+   "yield": null,
+   "dps_adj": 0.45
+  },
+  {
+   "p": 2025,
+   "rev": 1795.4,
+   "op": 173.9,
+   "ni": 51.1,
+   "assets": 2076.0,
+   "liab": 2002.1,
+   "equity": 74.0,
+   "dps": 0.72,
+   "payout": 77.7,
+   "yield": null,
+   "dps_adj": 0.72
+  },
+  {
+   "p": 2026,
+   "rev": 1848.4,
+   "op": 419.8,
+   "ni": 321.2,
+   "assets": 1719.1,
+   "liab": 1412.3,
+   "equity": 306.8,
+   "dps": null,
+   "payout": 12.6,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 672.9,
+   "op": 113.4,
+   "ni": 64.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 647.8,
+   "op": 89.3,
+   "ni": 41.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 632.4,
+   "op": 112.1,
+   "ni": 70.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 426.7,
+   "op": 90.9,
+   "ni": 56.8,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 449.7,
+   "op": -132.1,
+   "ni": -120.1,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 286.6,
+   "op": 102.9,
+   "ni": 43.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 649.1,
+   "op": 113.4,
+   "ni": 64.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 421.9,
+   "op": 87.3,
+   "ni": 19.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 481.4,
+   "op": 115.5,
+   "ni": 51.6
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 296.1,
+   "op": 103.6,
+   "ni": 185.9
+  }
+ ]
+}

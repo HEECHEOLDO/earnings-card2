@@ -1,0 +1,181 @@
+{
+ "name": "LQDA",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "LIQUIDIA CORPORATION",
+ "code": "LQDA",
+ "cik": [
+  "0001819576"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 8.1,
+   "op": -46.8,
+   "ni": -47.6,
+   "assets": 68.8,
+   "liab": 33.9,
+   "equity": 34.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 0.7,
+   "op": -59.1,
+   "ni": -59.8,
+   "assets": 99.5,
+   "liab": 28.4,
+   "equity": 71.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 12.9,
+   "op": -33.8,
+   "ni": -34.6,
+   "assets": 93.7,
+   "liab": 28.5,
+   "equity": 65.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 15.9,
+   "op": -38.8,
+   "ni": -41.0,
+   "assets": 129.2,
+   "liab": 38.8,
+   "equity": 90.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 17.5,
+   "op": -73.4,
+   "ni": -78.5,
+   "assets": 118.3,
+   "liab": 71.0,
+   "equity": 47.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 14.0,
+   "op": -121.3,
+   "ni": -128.3,
+   "assets": 230.3,
+   "liab": 150.9,
+   "equity": 79.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 158.3,
+   "op": -51.4,
+   "ni": -68.9,
+   "assets": 327.9,
+   "liab": 283.2,
+   "equity": 44.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3.7,
+   "op": -27.2,
+   "ni": -28.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 4.4,
+   "op": -29.2,
+   "ni": -31.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2.9,
+   "op": -36.1,
+   "ni": -38.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3.1,
+   "op": -35.4,
+   "ni": -38.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 8.8,
+   "op": -37.5,
+   "ni": -41.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 54.3,
+   "op": 1.8,
+   "ni": -3.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 92.0,
+   "op": 19.8,
+   "ni": 14.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 132.9,
+   "op": 61.5,
+   "ni": 52.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 171.7,
+   "op": 85.5,
+   "ni": 74.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 225.3,
+   "op": -263.5,
+   "ni": -236.3
+  }
+ ]
+}

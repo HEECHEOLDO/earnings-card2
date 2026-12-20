@@ -1,0 +1,220 @@
+{
+ "name": "ECPG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ENCORE CAPITAL GROUP, INC.",
+ "code": "ECPG",
+ "cik": [
+  "0001084961"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1113.4,
+   "op": 241.5,
+   "ni": 76.6,
+   "assets": 3670.5,
+   "liab": 3070.0,
+   "equity": 551.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1145.8,
+   "op": 324.5,
+   "ni": 83.2,
+   "assets": 4490.7,
+   "liab": 3766.8,
+   "equity": 571.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1320.6,
+   "op": 405.3,
+   "ni": 115.9,
+   "assets": 4631.9,
+   "liab": 3812.2,
+   "equity": 819.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1405.8,
+   "op": 446.3,
+   "ni": 167.9,
+   "assets": 4909.9,
+   "liab": 3884.5,
+   "equity": 1025.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1501.4,
+   "op": 533.6,
+   "ni": 211.8,
+   "assets": 4864.5,
+   "liab": 3644.4,
+   "equity": 1220.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1614.5,
+   "op": 633.3,
+   "ni": 350.8,
+   "assets": 4608.1,
+   "liab": 3422.9,
+   "equity": 1185.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1398.3,
+   "op": 462.2,
+   "ni": 194.6,
+   "assets": 4508.4,
+   "liab": 3328.7,
+   "equity": 1179.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1222.7,
+   "op": 16.5,
+   "ni": -206.5,
+   "assets": 4630.5,
+   "liab": 3693.9,
+   "equity": 936.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1316.4,
+   "op": 157.3,
+   "ni": -139.2,
+   "assets": 4789.7,
+   "liab": 4022.4,
+   "equity": 767.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1768.8,
+   "op": 626.6,
+   "ni": 256.8,
+   "assets": 5339.8,
+   "liab": 4363.1,
+   "equity": 976.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 355.3,
+   "op": 101.8,
+   "ni": 32.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 367.1,
+   "op": 106.1,
+   "ni": 30.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 265.6,
+   "op": -134.2,
+   "ni": -225.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 392.8,
+   "op": 129.3,
+   "ni": 46.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 442.1,
+   "op": 150.7,
+   "ni": 58.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 460.4,
+   "op": 173.2,
+   "ni": 74.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 473.6,
+   "op": 173.4,
+   "ni": 76.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 475.4,
+   "op": 184.0,
+   "ni": 86.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 491.9,
+   "op": 186.9,
+   "ni": 64.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 544.5,
+   "op": 230.6,
+   "ni": 124.0
+  }
+ ]
+}

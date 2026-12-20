@@ -1,0 +1,220 @@
+{
+ "name": "EXLS",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "EXLSERVICE HOLDINGS, INC.",
+ "code": "EXLS",
+ "cik": [
+  "0001297989"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 686.0,
+   "op": 64.5,
+   "ni": 61.7,
+   "assets": 706.5,
+   "liab": 174.3,
+   "equity": 532.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 762.3,
+   "op": 72.7,
+   "ni": 48.9,
+   "assets": 825.5,
+   "liab": 225.4,
+   "equity": 600.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 883.1,
+   "op": 49.8,
+   "ni": 56.7,
+   "assets": 1061.9,
+   "liab": 443.6,
+   "equity": 618.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 991.3,
+   "op": 76.5,
+   "ni": 67.7,
+   "assets": 1183.1,
+   "liab": 513.1,
+   "equity": 670.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 958.4,
+   "op": 110.0,
+   "ni": 89.5,
+   "assets": 1247.9,
+   "liab": 528.7,
+   "equity": 719.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1122.3,
+   "op": 155.9,
+   "ni": 114.8,
+   "assets": 1282.9,
+   "liab": 589.7,
+   "equity": 693.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1412.0,
+   "op": 192.2,
+   "ni": 143.0,
+   "assets": 1346.1,
+   "liab": 587.9,
+   "equity": 758.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1630.7,
+   "op": 238.8,
+   "ni": 184.6,
+   "assets": 1442.0,
+   "liab": 552.5,
+   "equity": 889.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1838.4,
+   "op": 263.6,
+   "ni": 198.3,
+   "assets": 1618.4,
+   "liab": 688.5,
+   "equity": 929.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2087.7,
+   "op": 313.8,
+   "ni": 251.0,
+   "assets": 1702.2,
+   "liab": 789.5,
+   "equity": 912.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 448.4,
+   "op": 61.4,
+   "ni": 45.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 472.1,
+   "op": 69.4,
+   "ni": 53.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 481.4,
+   "op": 71.2,
+   "ni": 50.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 501.0,
+   "op": 78.4,
+   "ni": 66.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 514.5,
+   "op": 81.1,
+   "ni": 66.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 529.6,
+   "op": 76.2,
+   "ni": 58.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 542.6,
+   "op": 78.0,
+   "ni": 60.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 570.4,
+   "op": 91.8,
+   "ni": 67.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 594.8,
+   "op": 87.3,
+   "ni": 64.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 634.0,
+   "op": 88.9,
+   "ni": 68.8
+  }
+ ]
+}

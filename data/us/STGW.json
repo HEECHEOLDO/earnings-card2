@@ -1,0 +1,220 @@
+{
+ "name": "STGW",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Stagwell Inc",
+ "code": "STGW",
+ "cik": [
+  "0000876883"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1385.8,
+   "op": 48.4,
+   "ni": -45.8,
+   "assets": 1577.4,
+   "liab": 2026.7,
+   "equity": -513.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1513.8,
+   "op": 130.9,
+   "ni": 241.1,
+   "assets": 1698.9,
+   "liab": 1791.5,
+   "equity": -159.9,
+   "dps": null,
+   "payout": 0.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1475.1,
+   "op": 1.4,
+   "ni": -130.0,
+   "assets": 1601.0,
+   "liab": 1807.0,
+   "equity": -257.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1415.8,
+   "op": 79.5,
+   "ni": -5.3,
+   "assets": 1828.3,
+   "liab": 1981.9,
+   "equity": 348.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 888.0,
+   "op": 83.7,
+   "ni": 56.4,
+   "assets": 1013.9,
+   "liab": 614.7,
+   "equity": 398.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1469.4,
+   "op": 44.7,
+   "ni": 21.0,
+   "assets": 4055.6,
+   "liab": 3133.2,
+   "equity": 879.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2687.8,
+   "op": 159.2,
+   "ni": 19.9,
+   "assets": 3996.6,
+   "liab": 3028.7,
+   "equity": 928.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2527.2,
+   "op": 90.5,
+   "ni": 0.1,
+   "assets": 3767.0,
+   "liab": 2931.0,
+   "equity": 825.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2841.2,
+   "op": 133.1,
+   "ni": 2.3,
+   "assets": 3908.2,
+   "liab": 3122.9,
+   "equity": 776.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2909.0,
+   "op": 159.0,
+   "ni": 29.1,
+   "assets": 4214.5,
+   "liab": 3413.2,
+   "equity": 776.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 671.2,
+   "op": 21.9,
+   "ni": -3.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 711.3,
+   "op": 41.8,
+   "ni": 3.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 788.7,
+   "op": 43.5,
+   "ni": 3.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 651.7,
+   "op": 18.3,
+   "ni": -2.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 706.8,
+   "op": 23.2,
+   "ni": -5.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 743.0,
+   "op": 60.9,
+   "ni": 24.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 807.4,
+   "op": 56.6,
+   "ni": 12.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 704.1,
+   "op": 9.6,
+   "ni": -13.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 786.3,
+   "op": 11.5,
+   "ni": -8.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 816.0,
+   "op": 48.1,
+   "ni": 18.1
+  }
+ ]
+}

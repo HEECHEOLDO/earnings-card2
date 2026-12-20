@@ -1,0 +1,220 @@
+{
+ "name": "HCC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Warrior Met Coal, Inc.",
+ "code": "HCC",
+ "cik": [
+  "0001691303"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 297.6,
+   "op": null,
+   "ni": -49.7,
+   "assets": 947.6,
+   "liab": 194.7,
+   "equity": 753.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1169.1,
+   "op": 423.4,
+   "ni": 455.0,
+   "assets": 993.3,
+   "liab": 580.3,
+   "equity": 413.0,
+   "dps": 14.92,
+   "payout": 175.1,
+   "yield": null,
+   "dps_adj": 14.92
+  },
+  {
+   "p": 2018,
+   "rev": 1378.0,
+   "op": 508.3,
+   "ni": 696.8,
+   "assets": 1395.0,
+   "liab": 682.4,
+   "equity": 712.6,
+   "dps": 6.73,
+   "payout": 51.8,
+   "yield": null,
+   "dps_adj": 6.73
+  },
+  {
+   "p": 2019,
+   "rev": 1268.3,
+   "op": 383.4,
+   "ni": 301.7,
+   "assets": 1344.3,
+   "liab": 578.7,
+   "equity": 765.6,
+   "dps": 4.61,
+   "payout": 79.7,
+   "yield": null,
+   "dps_adj": 4.61
+  },
+  {
+   "p": 2020,
+   "rev": 782.7,
+   "op": -27.1,
+   "ni": -35.8,
+   "assets": 1393.9,
+   "liab": 668.7,
+   "equity": 725.2,
+   "dps": 0.2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2021,
+   "rev": 1059.2,
+   "op": 243.8,
+   "ni": 150.9,
+   "assets": 1464.2,
+   "liab": 592.2,
+   "equity": 872.0,
+   "dps": 0.2,
+   "payout": 6.9,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2022,
+   "rev": 1738.7,
+   "op": 801.4,
+   "ni": 641.3,
+   "assets": 2028.1,
+   "liab": 580.6,
+   "equity": 1447.5,
+   "dps": 1.54,
+   "payout": 12.4,
+   "yield": null,
+   "dps_adj": 1.54
+  },
+  {
+   "p": 2023,
+   "rev": 1676.6,
+   "op": 541.4,
+   "ni": 478.6,
+   "assets": 2357.1,
+   "liab": 482.6,
+   "equity": 1874.4,
+   "dps": 1.16,
+   "payout": 12.8,
+   "yield": null,
+   "dps_adj": 1.16
+  },
+  {
+   "p": 2024,
+   "rev": 1525.2,
+   "op": 254.9,
+   "ni": 250.6,
+   "assets": 2591.5,
+   "liab": 500.7,
+   "equity": 2090.8,
+   "dps": 0.82,
+   "payout": 17.5,
+   "yield": null,
+   "dps_adj": 0.82
+  },
+  {
+   "p": 2025,
+   "rev": 1310.0,
+   "op": 45.7,
+   "ni": 57.0,
+   "assets": 2783.8,
+   "liab": 642.4,
+   "equity": 2141.4,
+   "dps": 0.32,
+   "payout": 31.3,
+   "yield": null,
+   "dps_adj": 0.32
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 396.5,
+   "op": 70.9,
+   "ni": 70.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 327.7,
+   "op": 39.1,
+   "ni": 41.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 297.5,
+   "op": -4.2,
+   "ni": 1.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 299.9,
+   "op": -17.4,
+   "ni": -8.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 297.5,
+   "op": 7.7,
+   "ni": 5.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 328.6,
+   "op": 20.7,
+   "ni": 36.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 384.0,
+   "op": 34.6,
+   "ni": 23.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 458.6,
+   "op": 79.4,
+   "ni": 72.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 509.7,
+   "op": 94.5,
+   "ni": 87.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 507.9,
+   "op": 50.8,
+   "ni": 49.3
+  }
+ ]
+}

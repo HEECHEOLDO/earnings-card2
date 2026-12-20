@@ -1,0 +1,220 @@
+{
+ "name": "CCK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CROWN HOLDINGS, INC.",
+ "code": "CCK",
+ "cik": [
+  "0001219601"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 8284.0,
+   "op": 997.0,
+   "ni": 496.0,
+   "assets": 9599.0,
+   "liab": null,
+   "equity": 668.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 8698.0,
+   "op": 1024.0,
+   "ni": 323.0,
+   "assets": 10663.0,
+   "liab": null,
+   "equity": 923.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 11151.0,
+   "op": 1096.0,
+   "ni": 439.0,
+   "assets": 15262.0,
+   "liab": null,
+   "equity": 1286.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 9559.0,
+   "op": 1027.0,
+   "ni": 510.0,
+   "assets": 12718.0,
+   "liab": null,
+   "equity": 2092.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 9392.0,
+   "op": 1048.0,
+   "ni": 579.0,
+   "assets": 16691.0,
+   "liab": null,
+   "equity": 2604.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 11394.0,
+   "op": 1363.0,
+   "ni": -560.0,
+   "assets": 13858.0,
+   "liab": null,
+   "equity": 2330.0,
+   "dps": 0.8,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2022,
+   "rev": 12943.0,
+   "op": 1336.0,
+   "ni": 727.0,
+   "assets": 14301.0,
+   "liab": null,
+   "equity": 2287.0,
+   "dps": 0.88,
+   "payout": 14.6,
+   "yield": null,
+   "dps_adj": 0.88
+  },
+  {
+   "p": 2023,
+   "rev": 12010.0,
+   "op": 1269.0,
+   "ni": 450.0,
+   "assets": 15034.0,
+   "liab": null,
+   "equity": 2864.0,
+   "dps": 0.96,
+   "payout": 25.6,
+   "yield": null,
+   "dps_adj": 0.96
+  },
+  {
+   "p": 2024,
+   "rev": 11801.0,
+   "op": 1419.0,
+   "ni": 424.0,
+   "assets": 13848.0,
+   "liab": null,
+   "equity": 3228.0,
+   "dps": 1,
+   "payout": 28.1,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2025,
+   "rev": 12365.0,
+   "op": 1553.0,
+   "ni": 738.0,
+   "assets": 14272.0,
+   "liab": null,
+   "equity": 3480.0,
+   "dps": 1.04,
+   "payout": 16.3,
+   "yield": null,
+   "dps_adj": 1.04
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3040.0,
+   "op": 379.0,
+   "ni": 174.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3074.0,
+   "op": 444.0,
+   "ni": -175.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2903.0,
+   "op": 351.0,
+   "ni": 358.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2887.0,
+   "op": 365.0,
+   "ni": 193.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3149.0,
+   "op": 391.0,
+   "ni": 181.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3202.0,
+   "op": 423.0,
+   "ni": 214.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 3127.0,
+   "op": 374.0,
+   "ni": 150.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3259.0,
+   "op": 365.0,
+   "ni": 175.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3668.0,
+   "op": 464.0,
+   "ni": 245.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3711.0,
+   "op": 442.0,
+   "ni": 225.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "SYBT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "STOCK YARDS BANCORP, INC.",
+ "code": "SYBT",
+ "cik": [
+  "0000835324"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 140.2,
+   "op": 56.3,
+   "ni": 41.0,
+   "assets": 3039.5,
+   "liab": 2725.6,
+   "equity": 313.9,
+   "dps": 0.72,
+   "payout": 39.2,
+   "yield": null,
+   "dps_adj": 0.72
+  },
+  {
+   "p": 2017,
+   "rev": 148.2,
+   "op": 55.2,
+   "ni": 38.0,
+   "assets": 3239.6,
+   "liab": 2906.0,
+   "equity": 333.6,
+   "dps": 0.8,
+   "payout": 47.5,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2018,
+   "rev": 159.6,
+   "op": 67.5,
+   "ni": 55.5,
+   "assets": 3302.9,
+   "liab": 2936.4,
+   "equity": 366.5,
+   "dps": null,
+   "payout": 39.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 174.8,
+   "op": 75.7,
+   "ni": 66.1,
+   "assets": 3724.2,
+   "liab": 3317.9,
+   "equity": 406.3,
+   "dps": null,
+   "payout": 35.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 187.8,
+   "op": 67.7,
+   "ni": 58.9,
+   "assets": 4608.6,
+   "liab": 4167.9,
+   "equity": 440.7,
+   "dps": null,
+   "payout": 41.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 236.9,
+   "op": 95.4,
+   "ni": 74.6,
+   "assets": 6646.0,
+   "liab": 5970.2,
+   "equity": 675.9,
+   "dps": null,
+   "payout": 37.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 322.5,
+   "op": 120.5,
+   "ni": 93.3,
+   "assets": 7496.3,
+   "liab": 6735.8,
+   "equity": 760.4,
+   "dps": 1.14,
+   "payout": 35.7,
+   "yield": null,
+   "dps_adj": 1.14
+  },
+  {
+   "p": 2023,
+   "rev": 339.6,
+   "op": 137.9,
+   "ni": 107.7,
+   "assets": 8170.1,
+   "liab": 7312.0,
+   "equity": 858.1,
+   "dps": 1.18,
+   "payout": 32.1,
+   "yield": null,
+   "dps_adj": 1.18
+  },
+  {
+   "p": 2024,
+   "rev": 352.3,
+   "op": 144.4,
+   "ni": 114.5,
+   "assets": 8863.4,
+   "liab": 7922.9,
+   "equity": 940.5,
+   "dps": 1.22,
+   "payout": 31.3,
+   "yield": null,
+   "dps_adj": 1.22
+  },
+  {
+   "p": 2025,
+   "rev": 397.3,
+   "op": 178.2,
+   "ni": 140.2,
+   "assets": 9536.1,
+   "liab": 8460.4,
+   "equity": 1075.7,
+   "dps": 1.26,
+   "payout": 26.5,
+   "yield": null,
+   "dps_adj": 1.26
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 85.7,
+   "op": 35.3,
+   "ni": 27.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 89.8,
+   "op": 37.0,
+   "ni": 29.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 93.5,
+   "op": 39.1,
+   "ni": 31.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 93.5,
+   "op": 41.6,
+   "ni": 33.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 97.8,
+   "op": 42.9,
+   "ni": 34.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 101.5,
+   "op": 45.7,
+   "ni": 36.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 104.4,
+   "op": 47.9,
+   "ni": 36.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 103.0,
+   "op": 46.1,
+   "ni": 36.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 114.6,
+   "op": 50.8,
+   "ni": 40.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 120.2,
+   "op": 55.2,
+   "ni": 43.5
+  }
+ ]
+}

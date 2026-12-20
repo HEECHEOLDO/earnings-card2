@@ -1,0 +1,208 @@
+{
+ "name": "PBI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PITNEY BOWES INC",
+ "code": "PBI",
+ "cik": [
+  "0000078814"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2981.3,
+   "op": 94.8,
+   "ni": 92.8,
+   "assets": 5837.1,
+   "liab": 5940.8,
+   "equity": -103.7,
+   "dps": 0.75,
+   "payout": 151.5,
+   "yield": null,
+   "dps_adj": 0.75
+  },
+  {
+   "p": 2017,
+   "rev": 2784.0,
+   "op": 221.4,
+   "ni": 243.5,
+   "assets": 6634.6,
+   "liab": 6498.9,
+   "equity": 30.6,
+   "dps": 0.75,
+   "payout": 57.3,
+   "yield": null,
+   "dps_adj": 0.75
+  },
+  {
+   "p": 2018,
+   "rev": 3211.5,
+   "op": 181.7,
+   "ni": 241.8,
+   "assets": 5938.4,
+   "liab": 5836.6,
+   "equity": 101.8,
+   "dps": 0.75,
+   "payout": 58.1,
+   "yield": null,
+   "dps_adj": 0.75
+  },
+  {
+   "p": 2019,
+   "rev": 3205.1,
+   "op": 40.1,
+   "ni": 194.3,
+   "assets": 5470.0,
+   "liab": 5180.8,
+   "equity": 289.2,
+   "dps": 0.2,
+   "payout": 18.2,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2020,
+   "rev": 3554.1,
+   "op": -190.5,
+   "ni": -180.4,
+   "assets": 5224.4,
+   "liab": 5153.7,
+   "equity": 70.6,
+   "dps": 0.2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2021,
+   "rev": 3673.6,
+   "op": 3.5,
+   "ni": -1.4,
+   "assets": 4958.9,
+   "liab": 4846.2,
+   "equity": 112.6,
+   "dps": 0.2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2023,
+   "rev": 2078.9,
+   "op": -61.3,
+   "ni": -385.6,
+   "assets": 4272.2,
+   "liab": 4640.8,
+   "equity": -368.6,
+   "dps": 0.2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2024,
+   "rev": 2026.6,
+   "op": 102.5,
+   "ni": -203.6,
+   "assets": 3397.5,
+   "liab": 3975.9,
+   "equity": -578.4,
+   "dps": 0.2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2025,
+   "rev": 1892.6,
+   "op": 192.5,
+   "ni": 144.7,
+   "assets": 3169.0,
+   "liab": 3971.3,
+   "equity": -802.4,
+   "dps": 0.3,
+   "payout": 35.3,
+   "yield": null,
+   "dps_adj": 0.3
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 489.7,
+   "op": -10.1,
+   "ni": -24.9,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 499.5,
+   "op": 122.6,
+   "ni": -138.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 516.1,
+   "op": -42.1,
+   "ni": -37.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 493.4,
+   "op": 46.7,
+   "ni": 35.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 461.9,
+   "op": 39.3,
+   "ni": 30.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 459.7,
+   "op": 68.1,
+   "ni": 52.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 477.6,
+   "op": 38.4,
+   "ni": 27.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 477.4,
+   "op": 80.5,
+   "ni": 58.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 451.5,
+   "op": 65.5,
+   "ni": 49.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 456.2,
+   "op": 70.1,
+   "ni": 52.7
+  }
+ ]
+}

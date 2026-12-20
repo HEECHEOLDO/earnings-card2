@@ -1,0 +1,228 @@
+{
+ "name": "FULT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "FULTON FINANCIAL CORP",
+ "code": "FULT",
+ "cik": [
+  "0000700564"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 711.0,
+   "op": 208.2,
+   "ni": 161.6,
+   "assets": 18944.2,
+   "liab": 16823.1,
+   "equity": 2121.1,
+   "dps": 0.41,
+   "payout": 42.9,
+   "yield": null,
+   "dps_adj": 0.41
+  },
+  {
+   "p": 2017,
+   "rev": 783.3,
+   "op": 234.5,
+   "ni": 171.8,
+   "assets": 20036.9,
+   "liab": 17807.0,
+   "equity": 2229.9,
+   "dps": 0.47,
+   "payout": 46.8,
+   "yield": null,
+   "dps_adj": 0.47
+  },
+  {
+   "p": 2018,
+   "rev": 826.0,
+   "op": 233.0,
+   "ni": 208.4,
+   "assets": 20682.2,
+   "liab": 18434.6,
+   "equity": 2247.6,
+   "dps": 0.52,
+   "payout": 43.0,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2019,
+   "rev": 864.5,
+   "op": 264.0,
+   "ni": 226.3,
+   "assets": 21886.0,
+   "liab": 19543.9,
+   "equity": 2342.2,
+   "dps": 0.56,
+   "payout": 40.8,
+   "yield": null,
+   "dps_adj": 0.56
+  },
+  {
+   "p": 2020,
+   "rev": 858.6,
+   "op": 202.2,
+   "ni": 178.0,
+   "assets": 25906.7,
+   "liab": 23289.9,
+   "equity": 2616.8,
+   "dps": 0.56,
+   "payout": 51.1,
+   "yield": null,
+   "dps_adj": 0.56
+  },
+  {
+   "p": 2021,
+   "rev": 937.5,
+   "op": 334.2,
+   "ni": 275.5,
+   "assets": 25796.4,
+   "liab": 23083.7,
+   "equity": 2712.7,
+   "dps": 0.64,
+   "payout": 40.7,
+   "yield": null,
+   "dps_adj": 0.64
+  },
+  {
+   "p": 2022,
+   "rev": 1008.8,
+   "op": 347.0,
+   "ni": 287.0,
+   "assets": 26931.7,
+   "liab": 24351.9,
+   "equity": 2579.8,
+   "dps": 0.66,
+   "payout": 40.4,
+   "yield": null,
+   "dps_adj": 0.66
+  },
+  {
+   "p": 2023,
+   "rev": 1082.0,
+   "op": 348.7,
+   "ni": 284.3,
+   "assets": 27571.9,
+   "liab": 24811.8,
+   "equity": 2760.1,
+   "dps": 0.64,
+   "payout": 40.7,
+   "yield": null,
+   "dps_adj": 0.64
+  },
+  {
+   "p": 2024,
+   "rev": 1236.1,
+   "op": 344.6,
+   "ni": 288.7,
+   "assets": 32071.8,
+   "liab": 28874.5,
+   "equity": 3197.3,
+   "dps": 0.69,
+   "payout": 45.6,
+   "yield": null,
+   "dps_adj": 0.69
+  },
+  {
+   "p": 2025,
+   "rev": 1313.1,
+   "op": 485.6,
+   "ni": 391.6,
+   "assets": 32118.4,
+   "liab": 28628.0,
+   "equity": 3490.4,
+   "dps": 0.73,
+   "payout": 36.1,
+   "yield": null,
+   "dps_adj": 0.73
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 334.7,
+   "op": 103.2,
+   "ni": 95.0,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 317.7,
+   "op": 79.7,
+   "ni": 63.2,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 319.6,
+   "op": 86.2,
+   "ni": 68.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 318.4,
+   "op": 115.1,
+   "ni": 93.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 324.1,
+   "op": 122.7,
+   "ni": 99.2,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 334.6,
+   "op": 127.8,
+   "ni": 100.5,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 336.0,
+   "op": 120.1,
+   "ni": 99.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 331.9,
+   "op": 117.1,
+   "ni": 94.8,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 363.6,
+   "op": 127.7,
+   "ni": 102.4,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 367.3,
+   "op": 144.7,
+   "ni": 116.7,
+   "restated": true
+  }
+ ]
+}

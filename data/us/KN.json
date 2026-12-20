@@ -1,0 +1,208 @@
+{
+ "name": "KN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Knowles Corporation",
+ "code": "KN",
+ "cik": [
+  "0001587523"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 755.7,
+   "op": 45.0,
+   "ni": -42.3,
+   "assets": 1515.0,
+   "liab": null,
+   "equity": 1008.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 744.2,
+   "op": 39.9,
+   "ni": 68.3,
+   "assets": 1549.8,
+   "liab": null,
+   "equity": 1132.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 826.9,
+   "op": 77.8,
+   "ni": 67.7,
+   "assets": 1547.9,
+   "liab": null,
+   "equity": 1211.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 854.8,
+   "op": 81.2,
+   "ni": 49.1,
+   "assets": 1654.6,
+   "liab": null,
+   "equity": 1288.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 764.3,
+   "op": 29.2,
+   "ni": 6.6,
+   "assets": 1654.9,
+   "liab": null,
+   "equity": 1303.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 868.1,
+   "op": 115.8,
+   "ni": 150.4,
+   "assets": 1731.6,
+   "liab": null,
+   "equity": 1459.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 456.8,
+   "op": 43.4,
+   "ni": 72.4,
+   "assets": 1462.8,
+   "liab": null,
+   "equity": 1034.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 553.5,
+   "op": 51.8,
+   "ni": -237.8,
+   "assets": 1118.2,
+   "liab": null,
+   "equity": 756.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 593.2,
+   "op": 70.3,
+   "ni": 44.2,
+   "assets": 1051.1,
+   "liab": null,
+   "equity": 775.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 133.3,
+   "op": 5.0,
+   "ni": 2.5,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 204.7,
+   "op": 12.7,
+   "ni": -259.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 142.5,
+   "op": 18.7,
+   "ni": 0.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 132.2,
+   "op": 4.0,
+   "ni": -2.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 145.9,
+   "op": 14.7,
+   "ni": 7.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 152.9,
+   "op": 25.8,
+   "ni": 17.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 162.2,
+   "op": 25.8,
+   "ni": 21.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 153.1,
+   "op": 15.9,
+   "ni": 9.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 166.8,
+   "op": 24.7,
+   "ni": 19.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 184.0,
+   "op": 30.7,
+   "ni": 21.6
+  }
+ ]
+}

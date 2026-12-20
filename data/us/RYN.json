@@ -1,0 +1,209 @@
+{
+ "name": "RYN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "RAYONIER INC.",
+ "code": "RYN",
+ "cik": [
+  "0000052827"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 815.9,
+   "op": 255.8,
+   "ni": 217.8,
+   "assets": 2685.8,
+   "liab": null,
+   "equity": 1496.8,
+   "dps": 1,
+   "payout": 56.4,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2017,
+   "rev": 819.6,
+   "op": 215.5,
+   "ni": 161.6,
+   "assets": 2858.5,
+   "liab": null,
+   "equity": 1692.9,
+   "dps": 1,
+   "payout": 78.6,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2018,
+   "rev": 816.1,
+   "op": 170.1,
+   "ni": 117.3,
+   "assets": 2780.7,
+   "liab": null,
+   "equity": 1654.5,
+   "dps": 1.06,
+   "payout": 116.6,
+   "yield": null,
+   "dps_adj": 1.06
+  },
+  {
+   "p": 2019,
+   "rev": 711.6,
+   "op": 107.0,
+   "ni": 67.7,
+   "assets": 2861.0,
+   "liab": null,
+   "equity": 1537.6,
+   "dps": 1.08,
+   "payout": 208.4,
+   "yield": null,
+   "dps_adj": 1.08
+  },
+  {
+   "p": 2020,
+   "rev": 858.5,
+   "op": 74.4,
+   "ni": 29.8,
+   "assets": 3728.7,
+   "liab": null,
+   "equity": 1862.6,
+   "dps": 1.08,
+   "payout": 491.4,
+   "yield": null,
+   "dps_adj": 1.08
+  },
+  {
+   "p": 2021,
+   "rev": 1108.4,
+   "op": 269.8,
+   "ni": 210.5,
+   "assets": 3636.4,
+   "liab": null,
+   "equity": 1815.6,
+   "dps": 1.08,
+   "payout": 72.9,
+   "yield": null,
+   "dps_adj": 1.08
+  },
+  {
+   "p": 2023,
+   "rev": 787.0,
+   "op": 184.7,
+   "ni": 178.5,
+   "assets": 3647.6,
+   "liab": null,
+   "equity": 1877.6,
+   "dps": 1.34,
+   "payout": 95.2,
+   "yield": null,
+   "dps_adj": 1.34
+  },
+  {
+   "p": 2024,
+   "rev": 986.4,
+   "op": 364.1,
+   "ni": 369.0,
+   "assets": 3474.4,
+   "liab": null,
+   "equity": 1780.5,
+   "dps": 2.94,
+   "payout": 54.4,
+   "yield": null,
+   "dps_adj": 2.94
+  },
+  {
+   "p": 2025,
+   "rev": 483.0,
+   "op": 83.3,
+   "ni": 480.4,
+   "assets": 3404.7,
+   "liab": null,
+   "equity": 2209.7,
+   "dps": 2.49,
+   "payout": 60.8,
+   "yield": null,
+   "dps_adj": 2.49
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 99.3,
+   "op": 4.5,
+   "ni": 3.0,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 123.6,
+   "op": 18.8,
+   "ni": 30.4,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 650.1,
+   "op": 332.1,
+   "ni": 333.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 82.6,
+   "op": 0.1,
+   "ni": -3.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 106.2,
+   "op": 14.5,
+   "ni": 413.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 177.1,
+   "op": 41.7,
+   "ni": 43.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 117.2,
+   "op": 27.0,
+   "ni": 26.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 276.5,
+   "op": -45.7,
+   "ni": -12.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 396.1,
+   "op": 34.6,
+   "ni": 19.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 565.1,
+   "op": 146.9,
+   "ni": 123.9
+  }
+ ]
+}

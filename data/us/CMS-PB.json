@@ -1,0 +1,33 @@
+{
+ "name": "CMS-PB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CMS ENERGY CORPORATION",
+ "code": "CMS-PB",
+ "cik": [
+  "0000201533"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1975.0,
+   "op": 481.0,
+   "ni": 277.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2170.0,
+   "op": 47.0,
+   "ni": 123.0
+  }
+ ]
+}

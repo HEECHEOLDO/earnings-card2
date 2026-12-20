@@ -1,0 +1,220 @@
+{
+ "name": "PFGC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Performance Food Group Company",
+ "code": "PFGC",
+ "cik": [
+  "0001618673"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 16761.8,
+   "op": 211.0,
+   "ni": 96.3,
+   "assets": 3804.1,
+   "liab": 2878.6,
+   "equity": 925.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 17619.9,
+   "op": 253.5,
+   "ni": 198.7,
+   "assets": 4000.9,
+   "liab": 2865.6,
+   "equity": 1135.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 19743.5,
+   "op": 283.3,
+   "ni": 166.8,
+   "assets": 4653.5,
+   "liab": 3355.3,
+   "equity": 1298.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 25086.3,
+   "op": -99.0,
+   "ni": -114.1,
+   "assets": 7719.7,
+   "liab": 5709.1,
+   "equity": 2010.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 30398.9,
+   "op": 200.7,
+   "ni": 40.7,
+   "assets": 7845.7,
+   "liab": 5739.6,
+   "equity": 2106.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 50894.1,
+   "op": 327.4,
+   "ni": 112.5,
+   "assets": 12378.0,
+   "liab": 9078.5,
+   "equity": 3299.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 57254.7,
+   "op": 765.8,
+   "ni": 397.2,
+   "assets": 12499.0,
+   "liab": 8753.5,
+   "equity": 3745.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 58281.2,
+   "op": 826.4,
+   "ni": 435.9,
+   "assets": 13392.9,
+   "liab": 9266.0,
+   "equity": 4126.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 63298.9,
+   "op": 816.3,
+   "ni": 340.2,
+   "assets": 17881.2,
+   "liab": 13408.8,
+   "equity": 4573.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 67839.5,
+   "op": 887.5,
+   "ni": 359.3,
+   "assets": 18899.8,
+   "liab": 13845.9,
+   "equity": 5053.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 15189.2,
+   "op": 281.4,
+   "ni": 166.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 15415.5,
+   "op": 215.3,
+   "ni": 108.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 15638.2,
+   "op": 158.8,
+   "ni": 42.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 15306.3,
+   "op": 174.4,
+   "ni": 58.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 16938.9,
+   "op": 267.8,
+   "ni": 131.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 17075.9,
+   "op": 224.7,
+   "ni": 93.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 16444.7,
+   "op": 190.1,
+   "ni": 61.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 16290.0,
+   "op": 148.9,
+   "ni": 41.7
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 18028.9,
+   "op": 323.8,
+   "ni": 162.3
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 18018.4,
+   "op": 272.2,
+   "ni": 129.5
+  }
+ ]
+}

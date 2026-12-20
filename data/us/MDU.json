@@ -1,0 +1,196 @@
+{
+ "name": "MDU",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MDU RESOURCES GROUP, INC.",
+ "code": "MDU",
+ "cik": [
+  "0000067716"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 4128.8,
+   "op": 408.9,
+   "ni": -67.3,
+   "assets": 6284.5,
+   "liab": null,
+   "equity": 2316.2,
+   "dps": 0.755,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.755
+  },
+  {
+   "p": 2017,
+   "rev": 4443.4,
+   "op": 424.0,
+   "ni": 281.2,
+   "assets": 6334.7,
+   "liab": null,
+   "equity": 2429.0,
+   "dps": 0.775,
+   "payout": 53.6,
+   "yield": null,
+   "dps_adj": 0.775
+  },
+  {
+   "p": 2018,
+   "rev": 4531.6,
+   "op": 401.7,
+   "ni": 272.3,
+   "assets": 6988.1,
+   "liab": null,
+   "equity": 2566.8,
+   "dps": 0.795,
+   "payout": 56.8,
+   "yield": null,
+   "dps_adj": 0.795
+  },
+  {
+   "p": 2019,
+   "rev": 5336.8,
+   "op": 481.2,
+   "ni": 335.5,
+   "assets": 7683.1,
+   "liab": null,
+   "equity": 2847.2,
+   "dps": 0.815,
+   "payout": 47.8,
+   "yield": null,
+   "dps_adj": 0.815
+  },
+  {
+   "p": 2020,
+   "rev": 5532.8,
+   "op": 544.9,
+   "ni": 390.2,
+   "assets": 8053.4,
+   "liab": null,
+   "equity": 3079.1,
+   "dps": 0.835,
+   "payout": 42.6,
+   "yield": null,
+   "dps_adj": 0.835
+  },
+  {
+   "p": 2021,
+   "rev": 3454.4,
+   "op": 331.1,
+   "ni": 378.1,
+   "assets": 8910.4,
+   "liab": null,
+   "equity": 3382.9,
+   "dps": 0.855,
+   "payout": 45.3,
+   "yield": null,
+   "dps_adj": 0.855
+  },
+  {
+   "p": 2024,
+   "rev": 1758.0,
+   "op": 265.6,
+   "ni": 281.1,
+   "assets": 7038.8,
+   "liab": null,
+   "equity": 2690.6,
+   "dps": 0.51,
+   "payout": 36.6,
+   "yield": null,
+   "dps_adj": 0.51
+  },
+  {
+   "p": 2025,
+   "rev": 1875.1,
+   "op": 290.4,
+   "ni": 190.4,
+   "assets": 7622.2,
+   "liab": null,
+   "equity": 2772.9,
+   "dps": 0.54,
+   "payout": 56.9,
+   "yield": null,
+   "dps_adj": 0.54
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 344.5,
+   "op": 39.6,
+   "ni": 60.4,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 289.7,
+   "op": 34.8,
+   "ni": 64.6,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 535.5,
+   "op": 94.6,
+   "ni": 55.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 674.8,
+   "op": 112.9,
+   "ni": 82.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 351.2,
+   "op": 30.3,
+   "ni": 13.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 315.0,
+   "op": 39.8,
+   "ni": 18.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 534.0,
+   "op": 107.3,
+   "ni": 76.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 606.0,
+   "op": 115.7,
+   "ni": 80.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 375.3,
+   "op": 47.9,
+   "ni": 21.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 347.7,
+   "op": 47.6,
+   "ni": 14.1
+  }
+ ]
+}

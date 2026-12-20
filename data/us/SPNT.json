@@ -1,0 +1,220 @@
+{
+ "name": "SPNT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SIRIUSPOINT LTD.",
+ "code": "SPNT",
+ "cik": [
+  "0001576018"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 689.0,
+   "op": 34.5,
+   "ni": 27.6,
+   "assets": 3895.6,
+   "liab": 2445.9,
+   "equity": 1449.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 939.0,
+   "op": 293.7,
+   "ni": 277.8,
+   "assets": 4671.8,
+   "liab": 2902.1,
+   "equity": 1661.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 370.0,
+   "op": -321.5,
+   "ni": -317.7,
+   "assets": 3086.2,
+   "liab": 1881.7,
+   "equity": 1204.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 982.6,
+   "op": 201.3,
+   "ni": 200.6,
+   "assets": 3245.7,
+   "liab": 1831.6,
+   "equity": 1414.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 889.7,
+   "op": 151.9,
+   "ni": 143.5,
+   "assets": 3535.2,
+   "liab": 1969.9,
+   "equity": 1565.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2180.7,
+   "op": 45.1,
+   "ni": 58.1,
+   "assets": 10618.3,
+   "liab": 8115.0,
+   "equity": 2503.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2105.6,
+   "op": -422.7,
+   "ni": -386.8,
+   "assets": 11036.3,
+   "liab": 8953.7,
+   "equity": 2082.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2737.3,
+   "op": 318.7,
+   "ni": 354.8,
+   "assets": 12871.5,
+   "liab": 10340.9,
+   "equity": 2530.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2603.8,
+   "op": 233.1,
+   "ni": 199.9,
+   "assets": 12524.9,
+   "liab": 10586.1,
+   "equity": 1938.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3205.1,
+   "op": 541.3,
+   "ni": 459.6,
+   "assets": 12569.6,
+   "liab": 10098.7,
+   "equity": 2470.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 743.3,
+   "op": 129.0,
+   "ni": 113.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 562.2,
+   "op": 11.1,
+   "ni": 8.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 612.8,
+   "op": -12.6,
+   "ni": -17.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 727.3,
+   "op": 75.3,
+   "ni": 61.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 748.2,
+   "op": 74.9,
+   "ni": 63.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 755.9,
+   "op": 110.9,
+   "ni": 90.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 973.7,
+   "op": 280.2,
+   "ni": 244.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 774.6,
+   "op": 121.5,
+   "ni": 102.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 744.1,
+   "op": 84.3,
+   "ni": 68.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 867.6,
+   "op": 103.7,
+   "ni": 86.8
+  }
+ ]
+}

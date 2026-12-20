@@ -1,0 +1,220 @@
+{
+ "name": "WSC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "WILLSCOT HOLDINGS CORPORATION",
+ "code": "WSC",
+ "cik": [
+  "0001647088"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 426.6,
+   "op": -3.2,
+   "ni": -30.9,
+   "assets": 1699.5,
+   "liab": 1676.3,
+   "equity": 23.1,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2017,
+   "rev": 445.9,
+   "op": -58.3,
+   "ni": -147.7,
+   "assets": 1410.7,
+   "liab": 926.2,
+   "equity": 435.6,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2018,
+   "rev": 751.4,
+   "op": 6.3,
+   "ni": -25.2,
+   "assets": 2752.5,
+   "liab": 2050.3,
+   "equity": 638.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1063.7,
+   "op": 117.5,
+   "ni": -11.1,
+   "assets": 2897.6,
+   "liab": 2342.4,
+   "equity": 490.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1273.0,
+   "op": 161.8,
+   "ni": 74.0,
+   "assets": 5572.2,
+   "liab": 3508.3,
+   "equity": 2063.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1673.0,
+   "op": 300.4,
+   "ni": 160.1,
+   "assets": 5773.6,
+   "liab": 3776.8,
+   "equity": 1996.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2142.6,
+   "op": 511.5,
+   "ni": 339.5,
+   "assets": 5827.7,
+   "liab": 4262.4,
+   "equity": 1565.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2364.8,
+   "op": 673.5,
+   "ni": 476.5,
+   "assets": 6137.9,
+   "liab": 4876.7,
+   "equity": 1261.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2395.7,
+   "op": 263.9,
+   "ni": 28.1,
+   "assets": 6034.9,
+   "liab": 5016.3,
+   "equity": 1018.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2281.4,
+   "op": 181.5,
+   "ni": -53.0,
+   "assets": 5816.2,
+   "liab": 4959.9,
+   "equity": 856.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 604.6,
+   "op": -5.2,
+   "ni": -46.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 601.4,
+   "op": -35.2,
+   "ni": -70.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 602.5,
+   "op": 174.4,
+   "ni": 89.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 559.6,
+   "op": 119.4,
+   "ni": 43.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 589.1,
+   "op": 126.9,
+   "ni": 47.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 566.8,
+   "op": 118.8,
+   "ni": 43.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 566.0,
+   "op": -183.7,
+   "ni": -187.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 548.6,
+   "op": 96.7,
+   "ni": 28.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 612.2,
+   "op": 117.5,
+   "ni": 47.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 601.3,
+   "op": 126.2,
+   "ni": 51.6
+  }
+ ]
+}

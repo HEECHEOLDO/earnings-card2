@@ -1,0 +1,220 @@
+{
+ "name": "PK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Park Hotels & Resorts Inc.",
+ "code": "PK",
+ "cik": [
+  "0001617406"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2727.0,
+   "op": 419.0,
+   "ni": 133.0,
+   "assets": 9834.0,
+   "liab": 6011.0,
+   "equity": 3823.0,
+   "dps": null,
+   "payout": 135.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2791.0,
+   "op": 371.0,
+   "ni": 2625.0,
+   "assets": 9714.0,
+   "liab": 3752.0,
+   "equity": 5962.0,
+   "dps": 1.84,
+   "payout": 14.7,
+   "yield": null,
+   "dps_adj": 1.84
+  },
+  {
+   "p": 2018,
+   "rev": 2737.0,
+   "op": 504.0,
+   "ni": 472.0,
+   "assets": 9363.0,
+   "liab": 3777.0,
+   "equity": 5586.0,
+   "dps": 1.99,
+   "payout": 98.3,
+   "yield": null,
+   "dps_adj": 1.99
+  },
+  {
+   "p": 2019,
+   "rev": 2844.0,
+   "op": 426.0,
+   "ni": 306.0,
+   "assets": 11290.0,
+   "liab": 4839.0,
+   "equity": 6451.0,
+   "dps": 1.9,
+   "payout": 161.4,
+   "yield": null,
+   "dps_adj": 1.9
+  },
+  {
+   "p": 2020,
+   "rev": 852.0,
+   "op": -1202.0,
+   "ni": -1440.0,
+   "assets": 10587.0,
+   "liab": 5744.0,
+   "equity": 4843.0,
+   "dps": 0.45,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.45
+  },
+  {
+   "p": 2021,
+   "rev": 1362.0,
+   "op": -179.0,
+   "ni": -459.0,
+   "assets": 9743.0,
+   "liab": 5340.0,
+   "equity": 4403.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2501.0,
+   "op": 296.0,
+   "ni": 162.0,
+   "assets": 9731.0,
+   "liab": 5440.0,
+   "equity": 4291.0,
+   "dps": 0.28,
+   "payout": 4.3,
+   "yield": null,
+   "dps_adj": 0.28
+  },
+  {
+   "p": 2023,
+   "rev": 2698.0,
+   "op": 343.0,
+   "ni": 97.0,
+   "assets": 9419.0,
+   "liab": 5651.0,
+   "equity": 3768.0,
+   "dps": 2.15,
+   "payout": 156.7,
+   "yield": null,
+   "dps_adj": 2.15
+  },
+  {
+   "p": 2024,
+   "rev": 2599.0,
+   "op": 391.0,
+   "ni": 212.0,
+   "assets": 9161.0,
+   "liab": 5567.0,
+   "equity": 3594.0,
+   "dps": 1.4,
+   "payout": 241.5,
+   "yield": null,
+   "dps_adj": 1.4
+  },
+  {
+   "p": 2025,
+   "rev": 2541.0,
+   "op": -33.0,
+   "ni": -283.0,
+   "assets": 7700.0,
+   "liab": 4624.0,
+   "equity": 3076.0,
+   "dps": 1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 686.0,
+   "op": 121.0,
+   "ni": 64.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 649.0,
+   "op": 95.0,
+   "ni": 54.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 625.0,
+   "op": 83.0,
+   "ni": 66.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 630.0,
+   "op": 7.0,
+   "ni": -57.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 672.0,
+   "op": 65.0,
+   "ni": -5.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 610.0,
+   "op": 59.0,
+   "ni": -16.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 629.0,
+   "op": -164.0,
+   "ni": -205.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 622.0,
+   "op": 62.0,
+   "ni": 11.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 680.0,
+   "op": 95.0,
+   "ni": 47.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 602.0,
+   "op": 38.0,
+   "ni": -18.0
+  }
+ ]
+}

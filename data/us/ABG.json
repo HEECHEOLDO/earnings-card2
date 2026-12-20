@@ -1,0 +1,220 @@
+{
+ "name": "ABG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ASBURY AUTOMOTIVE GROUP, INC.",
+ "code": "ABG",
+ "cik": [
+  "0001144980"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 6527.8,
+   "op": 297.8,
+   "ni": 167.2,
+   "assets": 2336.1,
+   "liab": null,
+   "equity": 279.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 6456.5,
+   "op": 287.7,
+   "ni": 139.1,
+   "assets": 2356.7,
+   "liab": null,
+   "equity": 394.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 6874.4,
+   "op": 310.9,
+   "ni": 168.0,
+   "assets": 2695.4,
+   "liab": null,
+   "equity": 473.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 7210.3,
+   "op": 325.0,
+   "ni": 184.4,
+   "assets": 2911.3,
+   "liab": null,
+   "equity": 646.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 7131.8,
+   "op": 370.8,
+   "ni": 254.4,
+   "assets": 3676.3,
+   "liab": null,
+   "equity": 905.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 9837.7,
+   "op": 791.8,
+   "ni": 532.4,
+   "assets": 8002.6,
+   "liab": null,
+   "equity": 2115.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 15433.8,
+   "op": 1272.6,
+   "ni": 997.3,
+   "assets": 8021.4,
+   "liab": null,
+   "equity": 2903.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 14802.7,
+   "op": 953.5,
+   "ni": 602.5,
+   "assets": 10159.4,
+   "liab": null,
+   "equity": 3244.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 17188.6,
+   "op": 835.6,
+   "ni": 430.3,
+   "assets": 10337.0,
+   "liab": null,
+   "equity": 3502.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 17999.0,
+   "op": 860.6,
+   "ni": 492.0,
+   "assets": 11618.2,
+   "liab": null,
+   "equity": 3891.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 4246.2,
+   "op": 100.5,
+   "ni": 28.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 4236.7,
+   "op": 232.7,
+   "ni": 126.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4504.5,
+   "op": 239.6,
+   "ni": 128.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 4148.5,
+   "op": 234.3,
+   "ni": 132.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 4373.1,
+   "op": 257.4,
+   "ni": 152.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 4800.9,
+   "op": 242.6,
+   "ni": 147.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 4676.5,
+   "op": 126.3,
+   "ni": 60.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 4113.0,
+   "op": 193.9,
+   "ni": 187.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4384.6,
+   "op": 219.5,
+   "ni": 114.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 4413.6,
+   "op": 206.6,
+   "ni": 105.1
+  }
+ ]
+}

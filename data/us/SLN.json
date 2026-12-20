@@ -1,0 +1,142 @@
+{
+ "name": "SLN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Silence Therapeutics plc",
+ "code": "SLN",
+ "cik": [
+  "0001479615"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 21.7,
+   "op": -61.0,
+   "ni": -50.3,
+   "assets": null,
+   "liab": null,
+   "equity": 27.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 31.6,
+   "op": -64.4,
+   "ni": -54.2,
+   "assets": 119.4,
+   "liab": 97.5,
+   "equity": 22.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 43.3,
+   "op": -63.3,
+   "ni": -45.3,
+   "assets": 202.6,
+   "liab": 68.6,
+   "equity": 134.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 0.6,
+   "op": -91.1,
+   "ni": -88.6,
+   "assets": 131.4,
+   "liab": 69.1,
+   "equity": 62.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 0.8,
+   "op": -23.4,
+   "ni": -19.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1.5,
+   "op": -30.0,
+   "ni": -35.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 25.3,
+   "op": -4.4,
+   "ni": 12.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 0.1,
+   "op": -28.4,
+   "ni": -28.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 0.2,
+   "op": -24.0,
+   "ni": -27.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.2,
+   "op": -26.2,
+   "ni": -21.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 0.0,
+   "op": -12.5,
+   "ni": -11.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.4,
+   "op": -15.7,
+   "ni": -15.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.0,
+   "op": -13.9,
+   "ni": -12.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.0,
+   "op": -14.2,
+   "ni": -12.4
+  }
+ ]
+}

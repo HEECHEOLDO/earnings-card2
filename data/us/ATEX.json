@@ -1,0 +1,220 @@
+{
+ "name": "ATEX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Anterix Inc.",
+ "code": "ATEX",
+ "cik": [
+  "0001304492"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 4.8,
+   "op": -32.8,
+   "ni": -39.2,
+   "assets": 227.3,
+   "liab": 11.9,
+   "equity": 227.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 6.4,
+   "op": -31.7,
+   "ni": -24.6,
+   "assets": 220.3,
+   "liab": 11.8,
+   "equity": 209.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 6.5,
+   "op": -42.7,
+   "ni": -42.0,
+   "assets": 196.8,
+   "liab": 16.0,
+   "equity": 180.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1.6,
+   "op": -37.5,
+   "ni": -37.6,
+   "assets": 267.4,
+   "liab": 22.3,
+   "equity": 245.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 0.9,
+   "op": -54.8,
+   "ni": -54.4,
+   "assets": 253.1,
+   "liab": 40.5,
+   "equity": 212.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1.1,
+   "op": -36.8,
+   "ni": -37.5,
+   "assets": 278.0,
+   "liab": 91.7,
+   "equity": 186.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1.9,
+   "op": -16.5,
+   "ni": -16.3,
+   "assets": 278.6,
+   "liab": 98.8,
+   "equity": 179.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4.2,
+   "op": -10.1,
+   "ni": -9.1,
+   "assets": 324.9,
+   "liab": 163.9,
+   "equity": 161.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6.0,
+   "op": -11.7,
+   "ni": -11.4,
+   "assets": 333.1,
+   "liab": 176.5,
+   "equity": 240.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": null,
+   "op": 93.9,
+   "ni": 90.6,
+   "assets": 497.9,
+   "liab": 210.8,
+   "equity": 287.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1.5,
+   "op": -15.0,
+   "ni": -15.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1.6,
+   "op": -13.1,
+   "ni": -12.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": null,
+   "op": 7.0,
+   "ni": 7.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": null,
+   "op": 9.4,
+   "ni": 9.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": null,
+   "op": 22.5,
+   "ni": 25.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": null,
+   "op": 60.7,
+   "ni": 53.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1.6,
+   "op": -9.1,
+   "ni": -6.6
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": null,
+   "op": 19.8,
+   "ni": 18.5
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 2.0,
+   "op": -0.2,
+   "ni": 0.2
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 2.0,
+   "op": -5.7,
+   "ni": -5.0
+  }
+ ]
+}

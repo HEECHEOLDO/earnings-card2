@@ -1,0 +1,220 @@
+{
+ "name": "ITRI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Itron, Inc.",
+ "code": "ITRI",
+ "cik": [
+  "0000780571"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2013.2,
+   "op": 101.0,
+   "ni": 31.8,
+   "assets": 1577.8,
+   "liab": 927.5,
+   "equity": 650.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2018.2,
+   "op": 154.9,
+   "ni": 57.3,
+   "assets": 2106.1,
+   "liab": 1300.5,
+   "equity": 805.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2376.1,
+   "op": -49.7,
+   "ni": -99.2,
+   "assets": 2609.0,
+   "liab": 1874.9,
+   "equity": 734.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2502.5,
+   "op": 132.7,
+   "ni": 49.0,
+   "assets": 2707.8,
+   "liab": 1907.0,
+   "equity": 800.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2173.3,
+   "op": -10.4,
+   "ni": -58.0,
+   "assets": 2607.0,
+   "liab": 1766.8,
+   "equity": 840.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1981.6,
+   "op": -79.3,
+   "ni": -81.3,
+   "assets": 2393.8,
+   "liab": 1251.0,
+   "equity": 1142.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1795.6,
+   "op": -7.4,
+   "ni": -9.7,
+   "assets": 2378.1,
+   "liab": 1186.5,
+   "equity": 1191.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2173.6,
+   "op": 128.9,
+   "ni": 96.9,
+   "assets": 2604.3,
+   "liab": 1272.8,
+   "equity": 1331.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2440.8,
+   "op": 264.1,
+   "ni": 239.1,
+   "assets": 3407.6,
+   "liab": 1996.2,
+   "equity": 1411.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2367.2,
+   "op": 313.1,
+   "ni": 301.1,
+   "assets": 3720.7,
+   "liab": 1982.5,
+   "equity": 1738.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 609.1,
+   "op": 64.6,
+   "ni": 51.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 615.5,
+   "op": 73.9,
+   "ni": 78.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 612.9,
+   "op": 62.7,
+   "ni": 58.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 607.2,
+   "op": 76.2,
+   "ni": 65.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 606.8,
+   "op": 76.4,
+   "ni": 68.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 581.6,
+   "op": 81.8,
+   "ni": 65.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 571.7,
+   "op": 78.7,
+   "ni": 101.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 587.0,
+   "op": 67.6,
+   "ni": 53.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 562.9,
+   "op": 76.1,
+   "ni": 53.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 599.3,
+   "op": 95.5,
+   "ni": 71.4
+  }
+ ]
+}

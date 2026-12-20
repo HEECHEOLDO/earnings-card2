@@ -1,0 +1,220 @@
+{
+ "name": "MOH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MOLINA HEALTHCARE, INC.",
+ "code": "MOH",
+ "cik": [
+  "0001179929"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 17782.0,
+   "op": 306.0,
+   "ni": 52.0,
+   "assets": 7449.0,
+   "liab": 5800.0,
+   "equity": 1649.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 19883.0,
+   "op": -555.0,
+   "ni": -512.0,
+   "assets": 8471.0,
+   "liab": 7134.0,
+   "equity": 1337.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 18890.0,
+   "op": 1131.0,
+   "ni": 707.0,
+   "assets": 7154.0,
+   "liab": 5507.0,
+   "equity": 1647.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 16829.0,
+   "op": 1044.0,
+   "ni": 737.0,
+   "assets": 6787.0,
+   "liab": 4827.0,
+   "equity": 1960.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 19423.0,
+   "op": 1078.0,
+   "ni": 673.0,
+   "assets": 9532.0,
+   "liab": 7436.0,
+   "equity": 2096.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 27771.0,
+   "op": 1020.0,
+   "ni": 659.0,
+   "assets": 12209.0,
+   "liab": 9579.0,
+   "equity": 2630.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 31974.0,
+   "op": 1173.0,
+   "ni": 792.0,
+   "assets": 12314.0,
+   "liab": 9350.0,
+   "equity": 2964.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 34072.0,
+   "op": 1573.0,
+   "ni": 1091.0,
+   "assets": 14892.0,
+   "liab": 10677.0,
+   "equity": 4215.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 40650.0,
+   "op": 1707.0,
+   "ni": 1179.0,
+   "assets": 15630.0,
+   "liab": 11134.0,
+   "equity": 4496.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 45426.0,
+   "op": 781.0,
+   "ni": 472.0,
+   "assets": 15564.0,
+   "liab": 11495.0,
+   "equity": 4069.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 9880.0,
+   "op": 434.0,
+   "ni": 301.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 10340.0,
+   "op": 467.0,
+   "ni": 326.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 10499.0,
+   "op": 380.0,
+   "ni": 251.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 11147.0,
+   "op": 433.0,
+   "ni": 298.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 11427.0,
+   "op": 373.0,
+   "ni": 255.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 11477.0,
+   "op": 137.0,
+   "ni": 79.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 11375.0,
+   "op": -162.0,
+   "ni": -160.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 10796.0,
+   "op": 83.0,
+   "ni": 14.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 10874.0,
+   "op": 145.0,
+   "ni": 60.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 11082.0,
+   "op": 106.0,
+   "ni": 38.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "MTDR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Matador Resources Company",
+ "code": "MTDR",
+ "cik": [
+  "0001520006"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 264.4,
+   "op": -177.2,
+   "ni": -97.4,
+   "assets": 1464.7,
+   "liab": null,
+   "equity": 691.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 544.3,
+   "op": 160.8,
+   "ni": 125.9,
+   "assets": 2145.7,
+   "liab": null,
+   "equity": 1257.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 899.6,
+   "op": 363.3,
+   "ni": 274.2,
+   "assets": 3455.5,
+   "liab": null,
+   "equity": 1779.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 983.7,
+   "op": 235.5,
+   "ni": 87.8,
+   "assets": 4069.7,
+   "liab": null,
+   "equity": 1969.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 862.1,
+   "op": -521.5,
+   "ni": -593.2,
+   "assets": 3687.3,
+   "liab": null,
+   "equity": 1513.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1663.0,
+   "op": 793.1,
+   "ni": 585.0,
+   "assets": 4262.2,
+   "liab": null,
+   "equity": 2127.4,
+   "dps": 0.125,
+   "payout": 2.5,
+   "yield": null,
+   "dps_adj": 0.125
+  },
+  {
+   "p": 2022,
+   "rev": 3058.0,
+   "op": 1759.3,
+   "ni": 1214.2,
+   "assets": 5554.5,
+   "liab": null,
+   "equity": 3317.1,
+   "dps": 0.3,
+   "payout": 2.9,
+   "yield": null,
+   "dps_adj": 0.3
+  },
+  {
+   "p": 2023,
+   "rev": 2806.8,
+   "op": 1209.3,
+   "ni": 846.1,
+   "assets": 7727.0,
+   "liab": null,
+   "equity": 4127.7,
+   "dps": 0.65,
+   "payout": 9.1,
+   "yield": null,
+   "dps_adj": 0.65
+  },
+  {
+   "p": 2024,
+   "rev": 3505.0,
+   "op": 1434.7,
+   "ni": 885.3,
+   "assets": 10850.1,
+   "liab": null,
+   "equity": 5457.4,
+   "dps": 0.85,
+   "payout": 11.8,
+   "yield": null,
+   "dps_adj": 0.85
+  },
+  {
+   "p": 2025,
+   "rev": 3696.3,
+   "op": 1226.5,
+   "ni": 759.2,
+   "assets": 11710.6,
+   "liab": null,
+   "equity": 5996.7,
+   "dps": 1.3125,
+   "payout": 21.5,
+   "yield": null,
+   "dps_adj": 1.3125
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 847.1,
+   "op": 363.6,
+   "ni": 228.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 899.8,
+   "op": 392.1,
+   "ni": 248.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 970.4,
+   "op": 360.1,
+   "ni": 214.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1014.0,
+   "op": 389.2,
+   "ni": 240.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 895.3,
+   "op": 288.7,
+   "ni": 150.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 939.0,
+   "op": 306.0,
+   "ni": 176.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 848.0,
+   "op": 242.7,
+   "ni": 192.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 671.6,
+   "op": 46.8,
+   "ni": -35.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1186.4,
+   "op": 577.3,
+   "ni": 390.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1162.6,
+   "op": 353.9,
+   "ni": 172.1
+  }
+ ]
+}

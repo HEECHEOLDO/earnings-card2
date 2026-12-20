@@ -1,0 +1,61 @@
+{
+ "name": "PS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Pershing Square Inc.",
+ "code": "PS",
+ "cik": [
+  "0002026053"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 52.3,
+   "op": 10.4,
+   "ni": 19.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 53.2,
+   "op": 20.1,
+   "ni": 23.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 66.2,
+   "op": 24.2,
+   "ni": 155.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 57.5,
+   "op": 5.1,
+   "ni": -147.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 54.2,
+   "op": -90.1,
+   "ni": -42.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 56.6,
+   "op": -20.1,
+   "ni": -19.9
+  }
+ ]
+}

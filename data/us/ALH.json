@@ -1,0 +1,115 @@
+{
+ "name": "ALH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ALLIANCE LAUNDRY HOLDINGS INC.",
+ "code": "ALH",
+ "cik": [
+  "0001317685"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 1365.2,
+   "op": 235.7,
+   "ni": 88.2,
+   "assets": null,
+   "liab": null,
+   "equity": 550.9,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 1508.4,
+   "op": 284.0,
+   "ni": 98.3,
+   "assets": 2832.1,
+   "liab": 3109.4,
+   "equity": -277.3,
+   "dps": 5.28,
+   "payout": 270.5,
+   "yield": null,
+   "dps_adj": 5.28
+  },
+  {
+   "p": 2025,
+   "rev": 1709.2,
+   "op": 317.4,
+   "ni": 101.8,
+   "assets": 2885.9,
+   "liab": 2493.8,
+   "equity": 392.1,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 384.3,
+   "op": 71.9,
+   "ni": -6.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 389.6,
+   "op": 74.5,
+   "ni": 17.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 447.2,
+   "op": 93.8,
+   "ni": 31.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 437.6,
+   "op": 85.5,
+   "ni": 32.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 434.9,
+   "op": 63.5,
+   "ni": 20.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 426.9,
+   "op": 83.8,
+   "ni": 56.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 476.8,
+   "op": 105.6,
+   "ni": 68.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 460.9,
+   "op": 99.8,
+   "ni": 65.1
+  }
+ ]
+}

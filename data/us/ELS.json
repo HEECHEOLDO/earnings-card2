@@ -1,0 +1,220 @@
+{
+ "name": "ELS",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "EQUITY LIFESTYLE PROPERTIES, INC.",
+ "code": "ELS",
+ "cik": [
+  "0000895417"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 870.4,
+   "op": 315.2,
+   "ni": 187.1,
+   "assets": 3479.0,
+   "liab": 2397.1,
+   "equity": 1081.8,
+   "dps": null,
+   "payout": 74.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 925.3,
+   "op": 336.7,
+   "ni": 210.4,
+   "assets": 3610.0,
+   "liab": 2510.0,
+   "equity": 1100.0,
+   "dps": null,
+   "payout": 77.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 986.7,
+   "op": 355.6,
+   "ni": 226.4,
+   "assets": 3925.8,
+   "liab": 2732.5,
+   "equity": 1193.3,
+   "dps": 0.974,
+   "payout": 84.0,
+   "yield": null,
+   "dps_adj": 0.487
+  },
+  {
+   "p": 2019,
+   "rev": 1037.3,
+   "op": null,
+   "ni": 295.9,
+   "assets": 4151.3,
+   "liab": 2829.4,
+   "equity": 1321.9,
+   "dps": null,
+   "payout": 73.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1118.8,
+   "op": null,
+   "ni": 241.4,
+   "assets": 4419.0,
+   "liab": 3114.2,
+   "equity": 1304.8,
+   "dps": null,
+   "payout": 100.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1316.4,
+   "op": 272.2,
+   "ni": 276.0,
+   "assets": 5307.9,
+   "liab": 3821.7,
+   "equity": 1486.2,
+   "dps": null,
+   "payout": 94.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1447.1,
+   "op": 295.5,
+   "ni": 298.8,
+   "assets": 5492.5,
+   "liab": 3975.0,
+   "equity": 1517.5,
+   "dps": null,
+   "payout": 99.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1489.4,
+   "op": 320.1,
+   "ni": 329.7,
+   "assets": 5613.7,
+   "liab": 4115.1,
+   "equity": 1498.6,
+   "dps": null,
+   "payout": 99.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1526.2,
+   "op": 380.7,
+   "ni": 384.8,
+   "assets": 5645.7,
+   "liab": 3821.9,
+   "equity": 1823.8,
+   "dps": 1.91,
+   "payout": 91.1,
+   "yield": null,
+   "dps_adj": 1.91
+  },
+  {
+   "p": 2025,
+   "rev": 1531.4,
+   "op": 391.3,
+   "ni": 402.1,
+   "assets": 5745.4,
+   "liab": 3930.6,
+   "equity": 1814.8,
+   "dps": 2.06,
+   "payout": 96.5,
+   "yield": null,
+   "dps_adj": 2.06
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 380.0,
+   "op": 81.5,
+   "ni": 82.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 387.3,
+   "op": 82.8,
+   "ni": 86.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 372.3,
+   "op": 101.4,
+   "ni": 100.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 387.3,
+   "op": 109.5,
+   "ni": 114.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 376.9,
+   "op": 84.2,
+   "ni": 83.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 393.3,
+   "op": 98.1,
+   "ni": 100.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 373.9,
+   "op": 99.5,
+   "ni": 103.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 397.6,
+   "op": 112.4,
+   "ni": 111.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 397.8,
+   "op": 99.4,
+   "ni": 99.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 409.9,
+   "op": 100.7,
+   "ni": 89.2
+  }
+ ]
+}

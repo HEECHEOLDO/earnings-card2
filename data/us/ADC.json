@@ -1,0 +1,220 @@
+{
+ "name": "ADC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AGREE REALTY CORPORATION",
+ "code": "ADC",
+ "cik": [
+  "0000917251"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 91.5,
+   "op": 51.7,
+   "ni": 45.1,
+   "assets": 1142.0,
+   "liab": 456.5,
+   "equity": 685.5,
+   "dps": null,
+   "payout": 93.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 111.5,
+   "op": 63.0,
+   "ni": 58.1,
+   "assets": 1494.6,
+   "liab": 583.4,
+   "equity": 911.2,
+   "dps": null,
+   "payout": 94.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 137.1,
+   "op": 73.0,
+   "ni": 58.2,
+   "assets": 2028.2,
+   "liab": 789.7,
+   "equity": 1238.5,
+   "dps": null,
+   "payout": 116.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 187.5,
+   "op": 114.4,
+   "ni": 80.1,
+   "assets": 2664.5,
+   "liab": 973.0,
+   "equity": 1691.6,
+   "dps": null,
+   "payout": 112.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 248.6,
+   "op": 133.1,
+   "ni": 91.4,
+   "assets": 3886.2,
+   "liab": 1359.9,
+   "equity": 2526.2,
+   "dps": null,
+   "payout": 127.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 339.3,
+   "op": 190.3,
+   "ni": 122.3,
+   "assets": 5226.9,
+   "liab": 1807.6,
+   "equity": 3419.3,
+   "dps": 2.4056,
+   "payout": 158.9,
+   "yield": null,
+   "dps_adj": 2.4056
+  },
+  {
+   "p": 2022,
+   "rev": 429.8,
+   "op": 218.1,
+   "ni": 152.4,
+   "assets": 6713.2,
+   "liab": 2082.8,
+   "equity": 4630.4,
+   "dps": 2.805,
+   "payout": 144.5,
+   "yield": null,
+   "dps_adj": 2.805
+  },
+  {
+   "p": 2023,
+   "rev": 537.5,
+   "op": 254.4,
+   "ni": 170.0,
+   "assets": 7774.8,
+   "liab": 2574.7,
+   "equity": 5200.2,
+   "dps": 2.919,
+   "payout": 163.4,
+   "yield": null,
+   "dps_adj": 2.919
+  },
+  {
+   "p": 2024,
+   "rev": 617.1,
+   "op": 302.2,
+   "ni": 189.2,
+   "assets": 8486.4,
+   "liab": 2975.8,
+   "equity": 5510.7,
+   "dps": 3,
+   "payout": 160.5,
+   "yield": null,
+   "dps_adj": 3.0
+  },
+  {
+   "p": 2025,
+   "rev": 718.4,
+   "op": 340.4,
+   "ni": 204.3,
+   "assets": 9797.6,
+   "liab": 3526.5,
+   "equity": 6271.2,
+   "dps": 3.081,
+   "payout": 166.7,
+   "yield": null,
+   "dps_adj": 3.081
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 152.6,
+   "op": 82.0,
+   "ni": 54.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 154.3,
+   "op": 74.4,
+   "ni": 44.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 160.7,
+   "op": 75.3,
+   "ni": 45.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 169.2,
+   "op": 78.7,
+   "ni": 47.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 175.5,
+   "op": 82.0,
+   "ni": 49.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 183.2,
+   "op": 87.3,
+   "ni": 52.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 190.5,
+   "op": 92.4,
+   "ni": 56.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 200.8,
+   "op": 98.6,
+   "ni": 62.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 205.1,
+   "op": 95.3,
+   "ni": 54.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 213.9,
+   "op": 109.6,
+   "ni": 68.4
+  }
+ ]
+}

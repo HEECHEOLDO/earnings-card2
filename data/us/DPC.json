@@ -1,0 +1,47 @@
+{
+ "name": "DPC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "DPC Holdings PLC",
+ "code": "DPC",
+ "cik": [
+  "0002107018"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 200.9,
+   "op": -33.4,
+   "ni": -49.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 221.4,
+   "op": -58.0,
+   "ni": -42.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 268.7,
+   "op": -144.4,
+   "ni": -131.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 308.1,
+   "op": -17.4,
+   "ni": 31.8
+  }
+ ]
+}

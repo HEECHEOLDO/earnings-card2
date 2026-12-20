@@ -1,0 +1,168 @@
+{
+ "name": "MIRM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Mirum Pharmaceuticals, Inc.",
+ "code": "MIRM",
+ "cik": [
+  "0001759425"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 0.0,
+   "op": -104.3,
+   "ni": -103.3,
+   "assets": 240.9,
+   "liab": 68.8,
+   "equity": 172.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 19.1,
+   "op": -173.4,
+   "ni": -84.0,
+   "assets": 294.7,
+   "liab": 174.4,
+   "equity": 120.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 77.1,
+   "op": -131.2,
+   "ni": -135.7,
+   "assets": 352.9,
+   "liab": 210.9,
+   "equity": 142.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 186.4,
+   "op": -109.2,
+   "ni": -163.4,
+   "assets": 646.6,
+   "liab": 398.0,
+   "equity": 248.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 336.9,
+   "op": -87.6,
+   "ni": -87.9,
+   "assets": 670.8,
+   "liab": 445.1,
+   "equity": 225.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 521.3,
+   "op": -22.1,
+   "ni": -23.4,
+   "assets": 842.8,
+   "liab": 528.1,
+   "equity": 314.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 77.9,
+   "op": -24.2,
+   "ni": -24.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 90.4,
+   "op": -12.7,
+   "ni": -14.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 99.4,
+   "op": -24.2,
+   "ni": -23.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 111.6,
+   "op": -15.2,
+   "ni": -14.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 127.8,
+   "op": -5.0,
+   "ni": -5.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 133.0,
+   "op": 2.6,
+   "ni": 2.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 148.9,
+   "op": -4.6,
+   "ni": -5.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 159.9,
+   "op": -789.5,
+   "ni": -790.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 176.2,
+   "op": -42.5,
+   "ni": -67.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 185.7,
+   "op": -59.7,
+   "ni": -40.8
+  }
+ ]
+}

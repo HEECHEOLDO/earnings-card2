@@ -1,0 +1,220 @@
+{
+ "name": "BHC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Bausch Health Companies Inc.",
+ "code": "BHC",
+ "cik": [
+  "0000885590"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 9674.0,
+   "op": -566.0,
+   "ni": -2408.0,
+   "assets": 43529.0,
+   "liab": 40271.0,
+   "equity": 3258.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 8724.0,
+   "op": 102.0,
+   "ni": 2404.0,
+   "assets": 37497.0,
+   "liab": 31553.0,
+   "equity": 5944.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 8380.0,
+   "op": -2384.0,
+   "ni": -4144.0,
+   "assets": 32492.0,
+   "liab": 29677.0,
+   "equity": 2815.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 8601.0,
+   "op": -203.0,
+   "ni": -1783.0,
+   "assets": 33863.0,
+   "liab": 32727.0,
+   "equity": 1136.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 8027.0,
+   "op": 676.0,
+   "ni": -559.0,
+   "assets": 31199.0,
+   "liab": 30594.0,
+   "equity": 605.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 8434.0,
+   "op": 450.0,
+   "ni": -937.0,
+   "assets": 29202.0,
+   "liab": 29236.0,
+   "equity": -34.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 8124.0,
+   "op": 454.0,
+   "ni": -212.0,
+   "assets": 25686.0,
+   "liab": 25426.0,
+   "equity": 260.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 8757.0,
+   "op": 963.0,
+   "ni": -611.0,
+   "assets": 27350.0,
+   "liab": 27432.0,
+   "equity": -82.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 9625.0,
+   "op": 1546.0,
+   "ni": -72.0,
+   "assets": 26523.0,
+   "liab": 26845.0,
+   "equity": -322.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 10266.0,
+   "op": 1813.0,
+   "ni": 120.0,
+   "assets": 26366.0,
+   "liab": 25989.0,
+   "equity": 377.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2403.0,
+   "op": 389.0,
+   "ni": -1.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2510.0,
+   "op": 318.0,
+   "ni": -92.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2559.0,
+   "op": 558.0,
+   "ni": 98.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2259.0,
+   "op": 276.0,
+   "ni": -86.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2530.0,
+   "op": 444.0,
+   "ni": 128.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2681.0,
+   "op": 619.0,
+   "ni": 181.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2796.0,
+   "op": 474.0,
+   "ni": -103.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2524.0,
+   "op": -950.0,
+   "ni": -1431.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2852.0,
+   "op": 740.0,
+   "ni": 260.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2941.0,
+   "op": 983.0,
+   "ni": 446.0
+  }
+ ]
+}

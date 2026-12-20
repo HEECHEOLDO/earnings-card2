@@ -1,0 +1,142 @@
+{
+ "name": "PRAX",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "PRAXIS PRECISION MEDICINES, INC.",
+ "code": "PRAX",
+ "cik": [
+  "0001689548"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 0.0,
+   "op": -215.0,
+   "ni": -214.0,
+   "assets": 115.1,
+   "liab": 39.0,
+   "equity": 76.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2.4,
+   "op": -126.4,
+   "ni": -123.3,
+   "assets": 87.9,
+   "liab": 18.3,
+   "equity": 69.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 8.6,
+   "op": -200.2,
+   "ni": -182.8,
+   "assets": 483.1,
+   "liab": 37.7,
+   "equity": 445.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 0.0,
+   "op": -326.2,
+   "ni": -303.3,
+   "assets": 937.9,
+   "liab": 59.8,
+   "equity": 878.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2023,
+   "q": 3,
+   "rev": 0.5,
+   "op": -25.5,
+   "ni": -24.6
+  },
+  {
+   "y": 2023,
+   "q": 4,
+   "rev": 0.5,
+   "op": -27.8,
+   "ni": -26.9
+  },
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 0.4,
+   "op": -41.9,
+   "ni": -39.6
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 0.4,
+   "op": -37.5,
+   "ni": -32.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 0.3,
+   "op": -56.8,
+   "ni": -51.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 7.5,
+   "op": -64.0,
+   "ni": -58.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 0.0,
+   "op": -74.7,
+   "ni": -69.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 0.0,
+   "op": -76.1,
+   "ni": -71.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.0,
+   "op": -78.4,
+   "ni": -73.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 0.0,
+   "op": -97.0,
+   "ni": -88.9
+  }
+ ]
+}

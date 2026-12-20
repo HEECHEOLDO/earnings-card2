@@ -1,0 +1,142 @@
+{
+ "name": "NAMS",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "NewAmsterdam Pharma Company N.V.",
+ "code": "NAMS",
+ "cik": [
+  "0001936258"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 102.7,
+   "op": -3.6,
+   "ni": -22.6,
+   "assets": 478.5,
+   "liab": 48.4,
+   "equity": 430.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 14.1,
+   "op": -183.0,
+   "ni": -176.9,
+   "assets": 347.1,
+   "liab": 58.7,
+   "equity": 288.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 45.6,
+   "op": -176.3,
+   "ni": -241.6,
+   "assets": 864.6,
+   "liab": 107.1,
+   "equity": 757.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 22.5,
+   "op": -225.7,
+   "ni": -203.8,
+   "assets": 769.3,
+   "liab": 85.9,
+   "equity": 683.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2.3,
+   "op": -52.6,
+   "ni": -39.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 29.1,
+   "op": -25.0,
+   "ni": -16.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 12.8,
+   "op": -43.2,
+   "ni": -92.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3.0,
+   "op": -68.9,
+   "ni": -39.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 19.1,
+   "op": -35.6,
+   "ni": -17.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.3,
+   "op": -55.1,
+   "ni": -72.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 0.0,
+   "op": -66.0,
+   "ni": -74.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3.0,
+   "op": -58.4,
+   "ni": -48.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3.7,
+   "op": -64.9,
+   "ni": -64.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 19.2,
+   "op": -44.2,
+   "ni": -17.4
+  }
+ ]
+}

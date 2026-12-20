@@ -1,0 +1,220 @@
+{
+ "name": "IDA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "IDACORP, Inc.",
+ "code": "IDA",
+ "cik": [
+  "0001057877"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1216.8,
+   "op": 283.6,
+   "ni": 198.3,
+   "assets": 6289.9,
+   "liab": null,
+   "equity": 2157.9,
+   "dps": 2.08,
+   "payout": 52.9,
+   "yield": null,
+   "dps_adj": 2.08
+  },
+  {
+   "p": 2017,
+   "rev": 1320.0,
+   "op": 315.5,
+   "ni": 212.4,
+   "assets": 6045.4,
+   "liab": null,
+   "equity": 2256.1,
+   "dps": 2.24,
+   "payout": 53.3,
+   "yield": null,
+   "dps_adj": 2.24
+  },
+  {
+   "p": 2018,
+   "rev": 1312.1,
+   "op": 296.9,
+   "ni": 226.8,
+   "assets": 6382.8,
+   "liab": null,
+   "equity": 2375.8,
+   "dps": 2.4,
+   "payout": 53.5,
+   "yield": null,
+   "dps_adj": 2.4
+  },
+  {
+   "p": 2019,
+   "rev": 1285.3,
+   "op": 298.3,
+   "ni": 232.9,
+   "assets": 6641.2,
+   "liab": null,
+   "equity": 2470.6,
+   "dps": 2.56,
+   "payout": 55.7,
+   "yield": null,
+   "dps_adj": 2.56
+  },
+  {
+   "p": 2020,
+   "rev": 1286.6,
+   "op": 309.5,
+   "ni": 237.4,
+   "assets": 7095.2,
+   "liab": null,
+   "equity": 2566.5,
+   "dps": 2.72,
+   "payout": 58.0,
+   "yield": null,
+   "dps_adj": 2.72
+  },
+  {
+   "p": 2021,
+   "rev": 1382.7,
+   "op": 329.7,
+   "ni": 245.6,
+   "assets": 7210.5,
+   "liab": null,
+   "equity": 2675.2,
+   "dps": 2.88,
+   "payout": 59.5,
+   "yield": null,
+   "dps_adj": 2.88
+  },
+  {
+   "p": 2022,
+   "rev": 1558.0,
+   "op": 327.2,
+   "ni": 259.0,
+   "assets": 7543.3,
+   "liab": null,
+   "equity": 2814.6,
+   "dps": 3.04,
+   "payout": 59.6,
+   "yield": null,
+   "dps_adj": 3.04
+  },
+  {
+   "p": 2023,
+   "rev": 1639.6,
+   "op": 313.5,
+   "ni": 261.2,
+   "assets": 8475.9,
+   "liab": null,
+   "equity": 2914.7,
+   "dps": 3.2,
+   "payout": 62.6,
+   "yield": null,
+   "dps_adj": 3.2
+  },
+  {
+   "p": 2024,
+   "rev": 1768.9,
+   "op": 327.8,
+   "ni": 289.2,
+   "assets": 9239.4,
+   "liab": null,
+   "equity": 3338.0,
+   "dps": 3.35,
+   "payout": 61.1,
+   "yield": null,
+   "dps_adj": 3.35
+  },
+  {
+   "p": 2025,
+   "rev": 1747.0,
+   "op": 354.0,
+   "ni": 323.5,
+   "assets": 10225.4,
+   "liab": null,
+   "equity": 3578.7,
+   "dps": 3.46,
+   "payout": 58.3,
+   "yield": null,
+   "dps_adj": 3.46
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 442.6,
+   "op": 103.3,
+   "ni": 89.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 532.5,
+   "op": 133.7,
+   "ni": 113.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 375.9,
+   "op": 41.3,
+   "ni": 37.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 411.1,
+   "op": 54.9,
+   "ni": 59.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 449.3,
+   "op": 100.6,
+   "ni": 95.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 526.4,
+   "op": 144.8,
+   "ni": 124.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 360.1,
+   "op": 53.7,
+   "ni": 43.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 383.6,
+   "op": 81.2,
+   "ni": 68.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 468.2,
+   "op": 130.5,
+   "ni": 102.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 614.8,
+   "op": 178.7,
+   "ni": 160.2
+  }
+ ]
+}

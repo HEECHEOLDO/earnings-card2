@@ -1,0 +1,129 @@
+{
+ "name": "CGON",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CG Oncology, Inc.",
+ "code": "CGON",
+ "cik": [
+  "0001991792"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 0.2,
+   "op": -55.4,
+   "ni": -48.6,
+   "assets": 199.3,
+   "liab": 14.5,
+   "equity": -123.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1.1,
+   "op": -114.7,
+   "ni": -88.0,
+   "assets": 754.8,
+   "liab": 21.4,
+   "equity": 733.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4.0,
+   "op": -190.8,
+   "ni": -161.0,
+   "assets": 791.6,
+   "liab": 39.0,
+   "equity": 752.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 0.1,
+   "op": -25.9,
+   "ni": -18.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 0.0,
+   "op": -28.3,
+   "ni": -20.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 0.5,
+   "op": -38.0,
+   "ni": -31.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 0.1,
+   "op": -42.2,
+   "ni": -34.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 0.0,
+   "op": -48.7,
+   "ni": -41.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1.7,
+   "op": -51.1,
+   "ni": -43.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2.3,
+   "op": -48.7,
+   "ni": -41.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1.1,
+   "op": -66.4,
+   "ni": -60.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1.2,
+   "op": -86.4,
+   "ni": -79.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1.6,
+   "op": -63.2,
+   "ni": -56.9
+  }
+ ]
+}

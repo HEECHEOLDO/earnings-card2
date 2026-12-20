@@ -1,0 +1,181 @@
+{
+ "name": "HAYW",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Hayward Holdings, Inc.",
+ "code": "HAYW",
+ "cik": [
+  "0001834622"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 733.4,
+   "op": 98.7,
+   "ni": 8.5,
+   "assets": null,
+   "liab": null,
+   "equity": 164.0,
+   "dps": null,
+   "payout": 2.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 875.4,
+   "op": 124.6,
+   "ni": 43.3,
+   "assets": 2607.2,
+   "liab": 1803.4,
+   "equity": 209.3,
+   "dps": null,
+   "payout": 635.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1401.8,
+   "op": 318.0,
+   "ni": 203.7,
+   "assets": 2978.5,
+   "liab": 1609.0,
+   "equity": 1369.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2022,
+   "rev": 1314.1,
+   "op": 285.6,
+   "ni": 179.3,
+   "assets": 2875.0,
+   "liab": 1652.0,
+   "equity": 1223.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2023,
+   "rev": 992.5,
+   "op": 175.2,
+   "ni": 80.7,
+   "assets": 2946.3,
+   "liab": 1634.8,
+   "equity": 1311.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 1051.6,
+   "op": 208.8,
+   "ni": 118.7,
+   "assets": 2990.6,
+   "liab": 1567.0,
+   "equity": 1423.6,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2025,
+   "rev": 1122.2,
+   "op": 233.2,
+   "ni": 151.6,
+   "assets": 3151.0,
+   "liab": 1558.0,
+   "equity": 1593.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 284.4,
+   "op": 68.0,
+   "ni": 37.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 227.6,
+   "op": 33.4,
+   "ni": 16.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 327.1,
+   "op": 76.5,
+   "ni": 54.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 228.8,
+   "op": 33.5,
+   "ni": 14.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 299.6,
+   "op": 71.4,
+   "ni": 44.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 244.3,
+   "op": 41.1,
+   "ni": 24.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 349.4,
+   "op": 87.3,
+   "ni": 68.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 255.2,
+   "op": 42.5,
+   "ni": 23.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 318.4,
+   "op": 76.0,
+   "ni": 45.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 260.1,
+   "op": 50.2,
+   "ni": 32.4
+  }
+ ]
+}

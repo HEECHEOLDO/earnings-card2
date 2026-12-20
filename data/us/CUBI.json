@@ -1,0 +1,225 @@
+{
+ "name": "CUBI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Customers Bancorp, Inc.",
+ "code": "CUBI",
+ "cik": [
+  "0001488813"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 305.9,
+   "op": 124.6,
+   "ni": 78.7,
+   "assets": 9382.7,
+   "liab": 8526.9,
+   "equity": 855.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 346.3,
+   "op": 123.9,
+   "ni": 78.8,
+   "assets": 9839.6,
+   "liab": 8918.6,
+   "equity": 921.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 316.9,
+   "op": 91.1,
+   "ni": 71.7,
+   "assets": 9833.4,
+   "liab": 8876.6,
+   "equity": 956.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 312.6,
+   "op": 107.8,
+   "ni": 79.3,
+   "assets": 11520.7,
+   "liab": 10467.9,
+   "equity": 1052.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 467.5,
+   "op": 189.8,
+   "ni": 132.6,
+   "assets": 18439.2,
+   "liab": 17322.2,
+   "equity": 1117.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 762.9,
+   "op": 441.2,
+   "ni": 314.6,
+   "assets": 19575.0,
+   "liab": 18208.8,
+   "equity": 1366.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 656.0,
+   "op": 291.3,
+   "ni": 228.0,
+   "assets": 20896.1,
+   "liab": 19493.2,
+   "equity": 1403.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 758.0,
+   "op": 330.7,
+   "ni": 250.1,
+   "assets": 21316.3,
+   "liab": 19677.9,
+   "equity": 1638.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 714.8,
+   "op": 224.4,
+   "ni": 181.5,
+   "assets": 22308.2,
+   "liab": 20471.6,
+   "equity": 1836.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 818.3,
+   "op": 288.4,
+   "ni": 224.1,
+   "assets": 24895.9,
+   "liab": 22780.4,
+   "equity": 2115.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 198.7,
+   "op": 77.1,
+   "ni": 58.1,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 167.1,
+   "op": 46.0,
+   "ni": 46.7,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 167.4,
+   "op": 35.9,
+   "ni": 26.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 143.0,
+   "op": 11.9,
+   "ni": 12.9,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 206.3,
+   "op": 78.9,
+   "ni": 60.9,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 232.1,
+   "op": 100.3,
+   "ni": 75.7,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 236.9,
+   "op": 97.3,
+   "ni": 74.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 225.7,
+   "op": 90.3,
+   "ni": 69.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 227.4,
+   "op": 89.5,
+   "ni": 71.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 239.4,
+   "op": 100.6,
+   "ni": 78.4
+  }
+ ]
+}

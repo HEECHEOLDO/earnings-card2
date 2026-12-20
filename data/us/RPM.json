@@ -1,0 +1,220 @@
+{
+ "name": "RPM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "RPM International Inc.",
+ "code": "RPM",
+ "cik": [
+  "0000110621"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 5,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 4958.2,
+   "op": 244.3,
+   "ni": 181.8,
+   "assets": 5090.4,
+   "liab": null,
+   "equity": 1438.7,
+   "dps": 1.175,
+   "payout": 86.2,
+   "yield": null,
+   "dps_adj": 1.175
+  },
+  {
+   "p": 2018,
+   "rev": 5321.6,
+   "op": 417.0,
+   "ni": 337.8,
+   "assets": 5271.8,
+   "liab": null,
+   "equity": 1633.5,
+   "dps": 1.26,
+   "payout": 49.6,
+   "yield": null,
+   "dps_adj": 1.26
+  },
+  {
+   "p": 2019,
+   "rev": 5564.6,
+   "op": 339.8,
+   "ni": 266.6,
+   "assets": 5441.4,
+   "liab": null,
+   "equity": 1408.6,
+   "dps": null,
+   "payout": 68.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 5507.0,
+   "op": 407.8,
+   "ni": 304.4,
+   "assets": 5631.0,
+   "liab": null,
+   "equity": 1264.7,
+   "dps": null,
+   "payout": 60.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 6106.3,
+   "op": 668.4,
+   "ni": 502.6,
+   "assets": 6253.0,
+   "liab": null,
+   "equity": 1743.0,
+   "dps": null,
+   "payout": 38.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 6707.7,
+   "op": 606.8,
+   "ni": 491.5,
+   "assets": 6707.7,
+   "liab": null,
+   "equity": 1983.8,
+   "dps": null,
+   "payout": 41.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 7256.4,
+   "op": 649.4,
+   "ni": 478.7,
+   "assets": 6782.0,
+   "liab": null,
+   "equity": 2143.0,
+   "dps": null,
+   "payout": 44.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 7335.3,
+   "op": 787.8,
+   "ni": 588.4,
+   "assets": 6586.5,
+   "liab": null,
+   "equity": 2512.2,
+   "dps": null,
+   "payout": 39.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 7372.6,
+   "op": 792.8,
+   "ni": 688.7,
+   "assets": 7775.9,
+   "liab": null,
+   "equity": 3056.6,
+   "dps": null,
+   "payout": 37.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 7863.4,
+   "op": 870.3,
+   "ni": 661.4,
+   "assets": 8230.6,
+   "liab": null,
+   "equity": 3480.3,
+   "dps": null,
+   "payout": 41.1,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2008.2,
+   "op": 239.3,
+   "ni": 180.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1968.8,
+   "op": 290.5,
+   "ni": 227.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1845.3,
+   "op": 213.0,
+   "ni": 183.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1476.6,
+   "op": 41.0,
+   "ni": 52.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2082.0,
+   "op": 248.4,
+   "ni": 225.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2113.7,
+   "op": 298.0,
+   "ni": 227.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1909.9,
+   "op": 211.0,
+   "ni": 161.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1607.9,
+   "op": 69.3,
+   "ni": 51.4
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 2231.8,
+   "op": 292.0,
+   "ni": 221.2
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 2215.6,
+   "op": 337.1,
+   "ni": 256.4
+  }
+ ]
+}

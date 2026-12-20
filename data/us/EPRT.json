@@ -1,0 +1,207 @@
+{
+ "name": "EPRT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ESSENTIAL PROPERTIES REALTY TRUST, INC.",
+ "code": "EPRT",
+ "cik": [
+  "0001728951"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 54.4,
+   "op": 6.4,
+   "ni": 6.3,
+   "assets": 942.2,
+   "liab": 760.8,
+   "equity": 181.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 96.2,
+   "op": 50.1,
+   "ni": 15.6,
+   "assets": 1380.9,
+   "liab": 569.9,
+   "equity": 811.0,
+   "dps": 0.434,
+   "payout": 90.1,
+   "yield": null,
+   "dps_adj": 0.434
+  },
+  {
+   "p": 2019,
+   "rev": 139.4,
+   "op": 79.8,
+   "ni": 41.8,
+   "assets": 1975.4,
+   "liab": 773.3,
+   "equity": 1202.1,
+   "dps": 0.88,
+   "payout": 152.7,
+   "yield": null,
+   "dps_adj": 0.88
+  },
+  {
+   "p": 2020,
+   "rev": 164.0,
+   "op": 72.8,
+   "ni": 42.3,
+   "assets": 2488.8,
+   "liab": 906.9,
+   "equity": 1581.9,
+   "dps": null,
+   "payout": 204.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 230.2,
+   "op": 134.4,
+   "ni": 95.7,
+   "assets": 3298.8,
+   "liab": 1255.0,
+   "equity": 2043.8,
+   "dps": null,
+   "payout": 117.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 286.5,
+   "op": 175.4,
+   "ni": 134.1,
+   "assets": 4000.0,
+   "liab": 1503.3,
+   "equity": 2496.8,
+   "dps": null,
+   "payout": 105.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 359.6,
+   "op": 242.8,
+   "ni": 190.7,
+   "assets": 4768.3,
+   "liab": 1781.3,
+   "equity": 2987.0,
+   "dps": null,
+   "payout": 88.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 449.6,
+   "op": 278.2,
+   "ni": 203.0,
+   "assets": 5798.7,
+   "liab": 2226.6,
+   "equity": 3572.1,
+   "dps": null,
+   "payout": 98.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 561.2,
+   "op": 359.9,
+   "ni": 253.0,
+   "assets": 6863.0,
+   "liab": 2655.1,
+   "equity": 4207.9,
+   "dps": null,
+   "payout": 92.5,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 109.3,
+   "op": 66.8,
+   "ni": 51.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 117.1,
+   "op": 69.9,
+   "ni": 49.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 119.7,
+   "op": 79.1,
+   "ni": 55.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 129.4,
+   "op": 79.6,
+   "ni": 56.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 137.1,
+   "op": 87.8,
+   "ni": 63.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 144.9,
+   "op": 93.7,
+   "ni": 65.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 149.9,
+   "op": 98.8,
+   "ni": 68.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 158.8,
+   "op": 89.6,
+   "ni": 59.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 161.9,
+   "op": 104.4,
+   "ni": 74.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 168.7,
+   "op": 94.5,
+   "ni": 60.2
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "LNTH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "LANTHEUS HOLDINGS, INC.",
+ "code": "LNTH",
+ "cik": [
+  "0001521036"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 301.9,
+   "op": 56.6,
+   "ni": 26.8,
+   "assets": 255.9,
+   "liab": 362.4,
+   "equity": -106.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 331.4,
+   "op": 51.9,
+   "ni": 123.4,
+   "assets": 383.9,
+   "liab": 360.6,
+   "equity": 23.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 343.4,
+   "op": 64.5,
+   "ni": 40.5,
+   "assets": 439.8,
+   "liab": 368.8,
+   "equity": 71.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 347.3,
+   "op": 51.7,
+   "ni": 31.7,
+   "assets": 405.9,
+   "liab": 291.3,
+   "equity": 114.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 339.4,
+   "op": -4.2,
+   "ni": -13.5,
+   "assets": 869.8,
+   "liab": 355.6,
+   "equity": 514.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 425.2,
+   "op": -60.8,
+   "ni": -71.3,
+   "assets": 863.8,
+   "liab": 399.3,
+   "equity": 464.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 935.1,
+   "op": 36.2,
+   "ni": 28.1,
+   "assets": 1321.3,
+   "liab": 874.1,
+   "equity": 447.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1296.4,
+   "op": 364.6,
+   "ni": 326.7,
+   "assets": 1651.1,
+   "liab": 835.3,
+   "equity": 815.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1533.9,
+   "op": 457.0,
+   "ni": 312.4,
+   "assets": 1980.3,
+   "liab": 892.3,
+   "equity": 1088.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1541.6,
+   "op": 310.8,
+   "ni": 233.6,
+   "assets": 2227.4,
+   "liab": 1137.6,
+   "equity": 1089.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 394.1,
+   "op": 102.7,
+   "ni": 62.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 378.7,
+   "op": 133.7,
+   "ni": 131.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 391.1,
+   "op": 113.9,
+   "ni": -11.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 372.8,
+   "op": 102.1,
+   "ni": 72.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 378.0,
+   "op": 88.0,
+   "ni": 78.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 384.0,
+   "op": 43.6,
+   "ni": 27.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 406.8,
+   "op": 77.2,
+   "ni": 54.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 377.3,
+   "op": 81.3,
+   "ni": 118.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 388.2,
+   "op": 100.2,
+   "ni": 75.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 389.9,
+   "op": 32.2,
+   "ni": 22.4
+  }
+ ]
+}

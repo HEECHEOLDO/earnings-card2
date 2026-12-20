@@ -1,0 +1,129 @@
+{
+ "name": "SAIL",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "SailPoint, Inc.",
+ "code": "SAIL",
+ "cik": [
+  "0002030781"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 1,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2024,
+   "rev": 699.6,
+   "op": -332.7,
+   "ni": -395.4,
+   "assets": null,
+   "liab": null,
+   "equity": -541.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 861.6,
+   "op": -188.7,
+   "ni": -315.8,
+   "assets": 7411.9,
+   "liab": 1804.2,
+   "equity": 6829.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1071.4,
+   "op": -307.5,
+   "ni": -270.1,
+   "assets": 7624.7,
+   "liab": 734.0,
+   "equity": 6890.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 198.6,
+   "op": -65.8,
+   "ni": -87.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 235.3,
+   "op": -24.5,
+   "ni": -59.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 240.1,
+   "op": -30.2,
+   "ni": -80.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 230.5,
+   "op": -185.0,
+   "ni": -187.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 264.4,
+   "op": -40.8,
+   "ni": -10.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 281.9,
+   "op": -41.6,
+   "ni": -36.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 294.6,
+   "op": -40.1,
+   "ni": -36.2
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 280.1,
+   "op": -79.8,
+   "ni": -74.7
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 308.8,
+   "op": -59.0,
+   "ni": -50.4
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 328.6,
+   "op": -58.2,
+   "ni": -50.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "VRNS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "VARONIS SYSTEMS INC",
+ "code": "VRNS",
+ "cik": [
+  "0001361113"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 165.9,
+   "op": -12.0,
+   "ni": -14.2,
+   "assets": 181.8,
+   "liab": null,
+   "equity": 96.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 215.4,
+   "op": -13.4,
+   "ni": -13.8,
+   "assets": 245.6,
+   "liab": null,
+   "equity": 114.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 270.3,
+   "op": -29.1,
+   "ni": -28.6,
+   "assets": 285.0,
+   "liab": null,
+   "equity": 125.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 254.2,
+   "op": -76.0,
+   "ni": -78.8,
+   "assets": 318.3,
+   "liab": null,
+   "equity": 93.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 292.7,
+   "op": -78.4,
+   "ni": -94.0,
+   "assets": 555.5,
+   "liab": null,
+   "equity": 94.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 390.1,
+   "op": -98.7,
+   "ni": -116.9,
+   "assets": 1108.5,
+   "liab": null,
+   "equity": 596.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 473.6,
+   "op": -121.2,
+   "ni": -124.5,
+   "assets": 1043.7,
+   "liab": null,
+   "equity": 502.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 499.2,
+   "op": -117.2,
+   "ni": -100.9,
+   "assets": 1103.9,
+   "liab": null,
+   "equity": 489.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 551.0,
+   "op": -117.7,
+   "ni": -95.8,
+   "assets": 1664.3,
+   "liab": null,
+   "equity": 455.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 623.5,
+   "op": -146.5,
+   "ni": -129.3,
+   "assets": 1791.6,
+   "liab": null,
+   "equity": 598.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 130.3,
+   "op": -28.8,
+   "ni": -23.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 148.1,
+   "op": -23.6,
+   "ni": -18.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 158.5,
+   "op": -17.6,
+   "ni": -13.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 136.4,
+   "op": -43.8,
+   "ni": -35.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 152.2,
+   "op": -36.6,
+   "ni": -35.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 161.6,
+   "op": -35.9,
+   "ni": -29.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 173.4,
+   "op": -30.3,
+   "ni": -27.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 173.1,
+   "op": -44.5,
+   "ni": -36.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 180.0,
+   "op": -40.6,
+   "ni": -46.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 189.5,
+   "op": -47.7,
+   "ni": -41.6
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "name": "IMVT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Immunovant, Inc.",
+ "code": "IMVT",
+ "cik": [
+  "0001764013"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 0.0,
+   "op": -156.8,
+   "ni": -156.7,
+   "assets": 515.6,
+   "liab": 45.7,
+   "equity": 469.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 7.6,
+   "op": -211.0,
+   "ni": -211.0,
+   "assets": 405.8,
+   "liab": 43.3,
+   "equity": 362.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 24.9,
+   "op": -258.8,
+   "ni": -259.3,
+   "assets": 666.4,
+   "liab": 48.6,
+   "equity": 617.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2022,
+   "q": 2,
+   "rev": 0.0,
+   "op": -37.7,
+   "ni": -37.7
+  },
+  {
+   "y": 2022,
+   "q": 3,
+   "rev": 0.0,
+   "op": -41.4,
+   "ni": -41.4
+  },
+  {
+   "y": 2023,
+   "q": 1,
+   "rev": 0.0,
+   "op": -40.0,
+   "ni": -40.4
+  },
+  {
+   "y": 2023,
+   "q": 2,
+   "rev": 1.2,
+   "op": -47.7,
+   "ni": -47.9
+  },
+  {
+   "y": 2023,
+   "q": 3,
+   "rev": 2.9,
+   "op": -62.8,
+   "ni": -63.2
+  },
+  {
+   "y": 2023,
+   "q": 4,
+   "rev": 3.5,
+   "op": -60.4,
+   "ni": -59.4
+  },
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 4.1,
+   "op": -73.9,
+   "ni": -73.9
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3.6,
+   "op": -58.2,
+   "ni": -58.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 8.9,
+   "op": -51.5,
+   "ni": -51.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 8.4,
+   "op": -75.1,
+   "ni": -75.3
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "name": "SLS",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "SELLAS Life Sciences Group, Inc.",
+ "code": "SLS",
+ "cik": [
+  "0001390478"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2011,
+   "rev": 0.0,
+   "op": -12.5,
+   "ni": -11.5,
+   "assets": 31.0,
+   "liab": 20.9,
+   "equity": 10.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2012,
+   "rev": 0.0,
+   "op": -21.2,
+   "ni": -35.0,
+   "assets": 55.0,
+   "liab": 27.2,
+   "equity": 27.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2013,
+   "rev": 2.5,
+   "op": -28.5,
+   "ni": -76.7,
+   "assets": 88.0,
+   "liab": 82.1,
+   "equity": 5.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2014,
+   "rev": 9.3,
+   "op": -43.9,
+   "ni": -36.6,
+   "assets": 80.5,
+   "liab": 43.4,
+   "equity": 37.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 0.0,
+   "op": -20.0,
+   "ni": -19.3,
+   "assets": 16.6,
+   "liab": 10.5,
+   "equity": 6.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1.9,
+   "op": -17.0,
+   "ni": -16.8,
+   "assets": 46.0,
+   "liab": 18.1,
+   "equity": 28.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 7.6,
+   "op": -25.3,
+   "ni": -20.7,
+   "assets": 26.3,
+   "liab": 5.9,
+   "equity": 20.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1.0,
+   "op": -42.0,
+   "ni": -41.3,
+   "assets": 20.9,
+   "liab": 16.1,
+   "equity": 4.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 0.0,
+   "op": -37.9,
+   "ni": -37.3,
+   "assets": 6.2,
+   "liab": 14.2,
+   "equity": -8.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2021,
+   "q": 3,
+   "rev": 0.0,
+   "op": -7.0,
+   "ni": -7.1
+  },
+  {
+   "y": 2021,
+   "q": 4,
+   "rev": 0.0,
+   "op": -11.6,
+   "ni": -6.6
+  },
+  {
+   "y": 2022,
+   "q": 1,
+   "rev": 1.0,
+   "op": -16.7,
+   "ni": -16.7
+  },
+  {
+   "y": 2022,
+   "q": 2,
+   "rev": 0.0,
+   "op": -8.6,
+   "ni": -8.4
+  },
+  {
+   "y": 2022,
+   "q": 3,
+   "rev": 0.0,
+   "op": -7.1,
+   "ni": -7.0
+  },
+  {
+   "y": 2022,
+   "q": 4,
+   "rev": 0.0,
+   "op": -9.4,
+   "ni": -9.1
+  },
+  {
+   "y": 2023,
+   "q": 1,
+   "rev": 0.0,
+   "op": -11.3,
+   "ni": -11.1
+  },
+  {
+   "y": 2023,
+   "q": 2,
+   "rev": 0.0,
+   "op": -9.1,
+   "ni": -8.8
+  },
+  {
+   "y": 2023,
+   "q": 3,
+   "rev": 0.0,
+   "op": -9.4,
+   "ni": -9.3
+  },
+  {
+   "y": 2023,
+   "q": 4,
+   "rev": 0.0,
+   "op": -8.2,
+   "ni": -8.1
+  }
+ ]
+}

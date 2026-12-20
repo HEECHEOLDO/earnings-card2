@@ -1,0 +1,181 @@
+{
+ "name": "SHC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SOTERA HEALTH COMPANY",
+ "code": "SHC",
+ "cik": [
+  "0001822479"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 778.3,
+   "op": -0.9,
+   "ni": -20.9,
+   "assets": null,
+   "liab": null,
+   "equity": -641.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 818.2,
+   "op": -38.9,
+   "ni": -38.6,
+   "assets": 2761.3,
+   "liab": 2306.7,
+   "equity": 452.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 931.5,
+   "op": 175.7,
+   "ni": 116.9,
+   "assets": 2789.5,
+   "liab": 2203.4,
+   "equity": 586.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1003.7,
+   "op": -243.1,
+   "ni": -233.6,
+   "assets": 3117.7,
+   "liab": 2767.5,
+   "equity": 350.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1049.3,
+   "op": 106.0,
+   "ni": 51.4,
+   "assets": 3130.4,
+   "liab": 2686.7,
+   "equity": 443.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1100.4,
+   "op": 113.9,
+   "ni": 44.4,
+   "assets": 3071.6,
+   "liab": 2666.7,
+   "equity": 404.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1163.6,
+   "op": 147.5,
+   "ni": 77.9,
+   "assets": 3263.2,
+   "liab": 2657.2,
+   "equity": 606.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 276.6,
+   "op": 15.1,
+   "ni": 8.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 285.5,
+   "op": 42.8,
+   "ni": 17.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 290.2,
+   "op": 45.0,
+   "ni": null
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 254.5,
+   "op": -14.8,
+   "ni": -13.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 294.3,
+   "op": 18.9,
+   "ni": 8.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 311.3,
+   "op": 72.9,
+   "ni": 48.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 303.4,
+   "op": 70.5,
+   "ni": 34.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 280.0,
+   "op": 42.6,
+   "ni": 26.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 321.4,
+   "op": 78.1,
+   "ni": 53.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 324.9,
+   "op": 83.7,
+   "ni": 58.4
+  }
+ ]
+}

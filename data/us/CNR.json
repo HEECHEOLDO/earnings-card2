@@ -1,0 +1,220 @@
+{
+ "name": "CNR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Core Natural Resources, Inc.",
+ "code": "CNR",
+ "cik": [
+  "0001710366"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1143.5,
+   "op": null,
+   "ni": 41.5,
+   "assets": 2687.4,
+   "liab": 1887.3,
+   "equity": 657.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1321.4,
+   "op": null,
+   "ni": 67.6,
+   "assets": 2707.1,
+   "liab": 2363.5,
+   "equity": 204.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1472.8,
+   "op": null,
+   "ni": 153.0,
+   "assets": 2760.7,
+   "liab": 2209.1,
+   "equity": 409.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1375.6,
+   "op": null,
+   "ni": 76.0,
+   "assets": 2693.8,
+   "liab": 2121.4,
+   "equity": 435.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 879.5,
+   "op": null,
+   "ni": -9.8,
+   "assets": 2523.4,
+   "liab": 1969.8,
+   "equity": 553.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2021,
+   "rev": 1261.0,
+   "op": null,
+   "ni": 34.1,
+   "assets": 2573.5,
+   "liab": 1900.7,
+   "equity": 672.8,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2022,
+   "rev": 2280.0,
+   "op": null,
+   "ni": 467.0,
+   "assets": 2704.4,
+   "liab": 1538.6,
+   "equity": 1165.8,
+   "dps": 2.05,
+   "payout": 15.3,
+   "yield": null,
+   "dps_adj": 2.05
+  },
+  {
+   "p": 2023,
+   "rev": 2506.6,
+   "op": 803.3,
+   "ni": 655.9,
+   "assets": 2675.0,
+   "liab": 1331.6,
+   "equity": 1343.4,
+   "dps": 2.2,
+   "payout": 11.5,
+   "yield": null,
+   "dps_adj": 2.2
+  },
+  {
+   "p": 2024,
+   "rev": 2164.4,
+   "op": 351.0,
+   "ni": 286.4,
+   "assets": 2879.5,
+   "liab": 1311.3,
+   "equity": 1568.2,
+   "dps": 0.5,
+   "payout": 5.5,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2025,
+   "rev": 4164.8,
+   "op": -182.1,
+   "ni": -153.2,
+   "assets": 6130.1,
+   "liab": 2451.8,
+   "equity": 3678.2,
+   "dps": 0.4,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.4
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 490.7,
+   "op": 71.9,
+   "ni": 58.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 553.4,
+   "op": 117.2,
+   "ni": 95.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 573.6,
+   "op": 37.9,
+   "ni": 30.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1017.4,
+   "op": -53.9,
+   "ni": -69.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1102.4,
+   "op": -19.3,
+   "ni": -36.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1002.5,
+   "op": -11.8,
+   "ni": 31.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1042.5,
+   "op": -97.1,
+   "ni": -79.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1084.3,
+   "op": 32.7,
+   "ni": 21.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1141.0,
+   "op": 155.8,
+   "ni": 126.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1145.1,
+   "op": 6.7,
+   "ni": 9.0
+  }
+ ]
+}

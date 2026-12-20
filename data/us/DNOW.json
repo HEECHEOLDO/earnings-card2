@@ -1,0 +1,220 @@
+{
+ "name": "DNOW",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "DNOW INC.",
+ "code": "DNOW",
+ "cik": [
+  "0001599617"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2107.0,
+   "op": -222.0,
+   "ni": -234.0,
+   "assets": 1603.0,
+   "liab": 420.0,
+   "equity": 1183.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2648.0,
+   "op": -41.0,
+   "ni": -52.0,
+   "assets": 1749.0,
+   "liab": 564.0,
+   "equity": 1185.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3127.0,
+   "op": 73.0,
+   "ni": 52.0,
+   "assets": 1795.0,
+   "liab": 581.0,
+   "equity": 1214.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2951.0,
+   "op": -83.0,
+   "ni": -97.0,
+   "assets": 1591.0,
+   "liab": 447.0,
+   "equity": 1144.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1619.0,
+   "op": -420.0,
+   "ni": -427.0,
+   "assets": 1008.0,
+   "liab": 309.0,
+   "equity": 699.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1632.0,
+   "op": 9.0,
+   "ni": 5.0,
+   "assets": 1104.0,
+   "liab": 392.0,
+   "equity": 712.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2136.0,
+   "op": 131.0,
+   "ni": 128.0,
+   "assets": 1320.0,
+   "liab": 476.0,
+   "equity": 844.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2321.0,
+   "op": 144.0,
+   "ni": 250.0,
+   "assets": 1532.0,
+   "liab": 466.0,
+   "equity": 1066.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2373.0,
+   "op": 109.0,
+   "ni": 78.0,
+   "assets": 1621.0,
+   "liab": 493.0,
+   "equity": 1128.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2820.0,
+   "op": -93.0,
+   "ni": -89.0,
+   "assets": 3924.0,
+   "liab": 1686.0,
+   "equity": 2238.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 633.0,
+   "op": 33.0,
+   "ni": 24.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 606.0,
+   "op": 23.0,
+   "ni": 13.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 571.0,
+   "op": 29.0,
+   "ni": 23.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 599.0,
+   "op": 29.0,
+   "ni": 21.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 628.0,
+   "op": 17.0,
+   "ni": 14.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 634.0,
+   "op": 31.0,
+   "ni": 23.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 959.0,
+   "op": -170.0,
+   "ni": -147.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1183.0,
+   "op": -50.0,
+   "ni": -44.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1307.0,
+   "op": 1.0,
+   "ni": -21.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1337.0,
+   "op": 33.0,
+   "ni": 26.0
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "name": "HUT",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Hut 8 Corp.",
+ "code": "HUT",
+ "cik": [
+  "0001964789"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 73.7,
+   "op": -19.8,
+   "ni": -31.8,
+   "assets": 274.2,
+   "liab": 264.6,
+   "equity": 9.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 96.0,
+   "op": 9.4,
+   "ni": 21.9,
+   "assets": 740.8,
+   "liab": 253.2,
+   "equity": 487.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": null,
+   "op": 460.5,
+   "ni": 331.9,
+   "assets": 1518.9,
+   "liab": 538.3,
+   "equity": 980.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 235.1,
+   "op": -322.0,
+   "ni": -226.1,
+   "assets": 2753.7,
+   "liab": 1064.2,
+   "equity": 1689.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 35.2,
+   "op": -86.7,
+   "ni": -71.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 43.7,
+   "op": -1.6,
+   "ni": 0.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": null,
+   "op": 281.9,
+   "ni": 152.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 21.8,
+   "op": -147.7,
+   "ni": -133.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": null,
+   "op": 187.9,
+   "ni": 137.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 83.5,
+   "op": 72.7,
+   "ni": 50.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 88.5,
+   "op": -434.9,
+   "ni": -279.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 71.0,
+   "op": -370.4,
+   "ni": -219.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 74.9,
+   "op": -206.3,
+   "ni": -150.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": null,
+   "op": 318.2,
+   "ni": 131.1
+  }
+ ]
+}

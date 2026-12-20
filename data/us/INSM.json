@@ -1,0 +1,220 @@
+{
+ "name": "INSM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Insmed Incorporated",
+ "code": "INSM",
+ "cik": [
+  "0001104506"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 0.0,
+   "op": -173.4,
+   "ni": -176.3,
+   "assets": 238.0,
+   "liab": 83.5,
+   "equity": 154.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 0.0,
+   "op": -188.9,
+   "ni": -192.6,
+   "assets": 462.0,
+   "liab": 101.0,
+   "equity": 361.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 9.8,
+   "op": -307.3,
+   "ni": -324.3,
+   "assets": 604.6,
+   "liab": 396.3,
+   "equity": 208.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 136.5,
+   "op": -235.2,
+   "ni": -254.3,
+   "assets": 742.3,
+   "liab": 480.6,
+   "equity": 261.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 164.4,
+   "op": -265.2,
+   "ni": -294.1,
+   "assets": 796.2,
+   "liab": 520.3,
+   "equity": 275.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 188.5,
+   "op": -375.1,
+   "ni": -434.7,
+   "assets": 1243.5,
+   "liab": 833.0,
+   "equity": 410.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 245.4,
+   "op": -457.3,
+   "ni": -481.5,
+   "assets": 1656.4,
+   "liab": 1568.5,
+   "equity": 88.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 305.2,
+   "op": -709.6,
+   "ni": -749.6,
+   "assets": 1329.8,
+   "liab": 1661.8,
+   "equity": -331.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 363.7,
+   "op": -878.3,
+   "ni": -913.8,
+   "assets": 2025.2,
+   "liab": 1739.9,
+   "equity": 285.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 606.4,
+   "op": -1246.8,
+   "ni": -1276.8,
+   "assets": 2264.6,
+   "liab": 1525.6,
+   "equity": 739.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 90.3,
+   "op": -288.9,
+   "ni": -300.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 93.4,
+   "op": -213.4,
+   "ni": -220.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 104.4,
+   "op": -230.4,
+   "ni": -235.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 92.8,
+   "op": -248.1,
+   "ni": -256.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 107.4,
+   "op": -312.9,
+   "ni": -321.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 142.3,
+   "op": -366.0,
+   "ni": -370.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 263.8,
+   "op": -319.7,
+   "ni": -328.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 306.0,
+   "op": -153.3,
+   "ni": -163.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 425.5,
+   "op": -1.5,
+   "ni": -13.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 524.4,
+   "op": -89.4,
+   "ni": -100.3
+  }
+ ]
+}

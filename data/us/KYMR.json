@@ -1,0 +1,181 @@
+{
+ "name": "KYMR",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Kymera Therapeutics, Inc.",
+ "code": "KYMR",
+ "cik": [
+  "0001815442"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 2.9,
+   "op": -42.2,
+   "ni": -41.2,
+   "assets": 116.7,
+   "liab": 82.0,
+   "equity": -74.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 34.0,
+   "op": -46.3,
+   "ni": -45.6,
+   "assets": 487.2,
+   "liab": 203.3,
+   "equity": 283.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 72.8,
+   "op": -100.5,
+   "ni": -100.2,
+   "assets": 605.9,
+   "liab": 146.3,
+   "equity": 459.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 46.8,
+   "op": -161.3,
+   "ni": -154.8,
+   "assets": 603.1,
+   "liab": 113.0,
+   "equity": 490.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 78.6,
+   "op": -165.5,
+   "ni": -147.0,
+   "assets": 575.8,
+   "liab": 180.8,
+   "equity": 395.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 47.1,
+   "op": -261.6,
+   "ni": -223.9,
+   "assets": 978.0,
+   "liab": 142.4,
+   "equity": 835.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 39.2,
+   "op": -349.4,
+   "ni": -311.4,
+   "assets": 1742.8,
+   "liab": 163.1,
+   "equity": 1579.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 25.6,
+   "op": -50.9,
+   "ni": -42.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3.7,
+   "op": -72.1,
+   "ni": -62.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 7.4,
+   "op": -80.8,
+   "ni": -70.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 22.1,
+   "op": -74.4,
+   "ni": -65.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 11.5,
+   "op": -84.6,
+   "ni": -76.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2.8,
+   "op": -92.5,
+   "ni": -82.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2.9,
+   "op": -97.9,
+   "ni": -87.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 34.4,
+   "op": -84.2,
+   "ni": -69.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 65.0,
+   "op": -75.6,
+   "ni": -61.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.0,
+   "op": -147.2,
+   "ni": -132.0
+  }
+ ]
+}

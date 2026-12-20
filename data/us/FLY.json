@@ -1,0 +1,122 @@
+{
+ "name": "FLY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Firefly Aerospace Inc.",
+ "code": "FLY",
+ "cik": [
+  "0001860160"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 55.2,
+   "op": -131.9,
+   "ni": -135.5,
+   "assets": null,
+   "liab": null,
+   "equity": -504.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 60.8,
+   "op": -209.5,
+   "ni": -231.1,
+   "assets": 407.3,
+   "liab": 415.4,
+   "equity": -767.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 159.9,
+   "op": -260.7,
+   "ni": -298.3,
+   "assets": 1824.9,
+   "liab": 635.0,
+   "equity": 1189.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 21.1,
+   "op": -48.9,
+   "ni": -53.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 22.4,
+   "op": -34.2,
+   "ni": -40.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 55.9,
+   "op": -58.5,
+   "ni": -60.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 15.5,
+   "op": -54.4,
+   "ni": -63.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 30.8,
+   "op": -62.2,
+   "ni": -133.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 57.7,
+   "op": -85.6,
+   "ni": -41.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 80.9,
+   "op": -95.7,
+   "ni": -96.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 117.7,
+   "op": -95.2,
+   "ni": -92.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 110.7,
+   "op": -101.6,
+   "ni": -94.2
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "name": "HESM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Hess Midstream LP",
+ "code": "HESM",
+ "cik": [
+  "0001789832"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 579.5,
+   "op": 263.1,
+   "ni": 41.2,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 712.0,
+   "op": 378.2,
+   "ni": 70.8,
+   "assets": 2991.2,
+   "liab": 1115.1,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 847.6,
+   "op": 376.6,
+   "ni": 70.1,
+   "assets": 3277.7,
+   "liab": 1945.6,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1091.6,
+   "op": 576.5,
+   "ni": 24.0,
+   "assets": 3374.5,
+   "liab": 2048.5,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1203.8,
+   "op": 727.2,
+   "ni": 46.4,
+   "assets": 3485.6,
+   "liab": 2732.5,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1273.2,
+   "op": 791.2,
+   "ni": 83.9,
+   "assets": 3588.2,
+   "liab": 3059.2,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1346.1,
+   "op": 816.9,
+   "ni": 118.6,
+   "assets": 3789.5,
+   "liab": 3426.3,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1491.9,
+   "op": 919.0,
+   "ni": 223.1,
+   "assets": 4151.0,
+   "liab": 3685.7,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1617.2,
+   "op": 1008.1,
+   "ni": 352.9,
+   "assets": 4388.3,
+   "liab": 3950.4,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 364.6,
+   "op": 222.3,
+   "ni": 49.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 377.6,
+   "op": 231.7,
+   "ni": 58.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 395.0,
+   "op": 243.0,
+   "ni": 70.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 381.0,
+   "op": 237.4,
+   "ni": 71.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 413.5,
+   "op": 260.2,
+   "ni": 90.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 419.6,
+   "op": 258.9,
+   "ni": 97.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 403.1,
+   "op": 251.6,
+   "ni": 93.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 388.7,
+   "op": 238.1,
+   "ni": 87.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 397.7,
+   "op": 253.2,
+   "ni": 96.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 408.7,
+   "op": 262.4,
+   "ni": 99.4
+  }
+ ]
+}

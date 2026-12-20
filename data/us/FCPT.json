@@ -1,0 +1,220 @@
+{
+ "name": "FCPT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Four Corners Property Trust, Inc.",
+ "code": "FCPT",
+ "cik": [
+  "0001650132"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 124.0,
+   "op": 76.5,
+   "ni": 156.8,
+   "assets": 937.2,
+   "liab": 467.0,
+   "equity": 470.1,
+   "dps": 1.94,
+   "payout": 77.5,
+   "yield": null,
+   "dps_adj": 1.94
+  },
+  {
+   "p": 2017,
+   "rev": 133.2,
+   "op": 71.9,
+   "ni": 71.4,
+   "assets": 1068.7,
+   "liab": 546.4,
+   "equity": 522.3,
+   "dps": 1.0025,
+   "payout": 82.2,
+   "yield": null,
+   "dps_adj": 1.0025
+  },
+  {
+   "p": 2018,
+   "rev": 143.6,
+   "op": 83.2,
+   "ni": 82.4,
+   "assets": 1343.1,
+   "liab": 644.1,
+   "equity": 699.0,
+   "dps": 1.1125,
+   "payout": 84.3,
+   "yield": null,
+   "dps_adj": 1.1125
+  },
+  {
+   "p": 2019,
+   "rev": 160.2,
+   "op": null,
+   "ni": 72.6,
+   "assets": 1446.1,
+   "liab": 719.3,
+   "equity": 726.7,
+   "dps": 1.1675,
+   "payout": 108.1,
+   "yield": null,
+   "dps_adj": 1.1675
+  },
+  {
+   "p": 2020,
+   "rev": 170.9,
+   "op": null,
+   "ni": 77.3,
+   "assets": 1668.2,
+   "liab": 823.7,
+   "equity": 844.5,
+   "dps": 1.2325,
+   "payout": 111.6,
+   "yield": null,
+   "dps_adj": 1.2325
+  },
+  {
+   "p": 2021,
+   "rev": 199.4,
+   "op": null,
+   "ni": 85.6,
+   "assets": 1903.0,
+   "liab": 939.1,
+   "equity": 963.9,
+   "dps": 1.285,
+   "payout": 113.2,
+   "yield": null,
+   "dps_adj": 1.285
+  },
+  {
+   "p": 2022,
+   "rev": 223.2,
+   "op": null,
+   "ni": 97.8,
+   "assets": 2198.6,
+   "liab": 1060.3,
+   "equity": 1138.3,
+   "dps": 1.3375,
+   "payout": 110.0,
+   "yield": null,
+   "dps_adj": 1.3375
+  },
+  {
+   "p": 2023,
+   "rev": 250.6,
+   "op": null,
+   "ni": 95.3,
+   "assets": 2451.6,
+   "liab": 1191.8,
+   "equity": 1259.9,
+   "dps": 1.365,
+   "payout": 125.6,
+   "yield": null,
+   "dps_adj": 1.365
+  },
+  {
+   "p": 2024,
+   "rev": 268.1,
+   "op": null,
+   "ni": 100.5,
+   "assets": 2653.0,
+   "liab": 1202.2,
+   "equity": 1450.8,
+   "dps": 1.39,
+   "payout": 127.5,
+   "yield": null,
+   "dps_adj": 1.39
+  },
+  {
+   "p": 2025,
+   "rev": 294.1,
+   "op": null,
+   "ni": 112.4,
+   "assets": 2920.7,
+   "liab": 1290.9,
+   "equity": 1629.8,
+   "dps": 1.4315,
+   "payout": 128.1,
+   "yield": null,
+   "dps_adj": 1.4315
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 66.5,
+   "op": null,
+   "ni": 24.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 66.8,
+   "op": null,
+   "ni": 25.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 68.3,
+   "op": null,
+   "ni": 26.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 71.5,
+   "op": null,
+   "ni": 26.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 72.8,
+   "op": null,
+   "ni": 27.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 74.1,
+   "op": null,
+   "ni": 28.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 75.7,
+   "op": null,
+   "ni": 29.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 78.2,
+   "op": null,
+   "ni": 30.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 78.4,
+   "op": null,
+   "ni": 30.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 83.7,
+   "op": null,
+   "ni": 28.8
+  }
+ ]
+}

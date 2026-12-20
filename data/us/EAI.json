@@ -1,0 +1,47 @@
+{
+ "name": "EAI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ENTERGY CORPORATION",
+ "code": "EAI",
+ "cik": [
+  "0000007323"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3328.8,
+   "op": 837.4,
+   "ni": 472.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3812.0,
+   "op": 1119.0,
+   "ni": 693.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3523.6,
+   "op": 850.1,
+   "ni": 487.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 4365.2,
+   "op": 1481.2,
+   "ni": 940.3
+  }
+ ]
+}

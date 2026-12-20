@@ -1,0 +1,220 @@
+{
+ "name": "JAZZ",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Jazz Pharmaceuticals plc",
+ "code": "JAZZ",
+ "cik": [
+  "0001232524"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1488.0,
+   "op": 591.7,
+   "ni": 396.8,
+   "assets": 4800.2,
+   "liab": null,
+   "equity": 1877.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1618.7,
+   "op": 528.8,
+   "ni": 487.8,
+   "assets": 5123.7,
+   "liab": null,
+   "equity": 2713.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1890.9,
+   "op": 614.8,
+   "ni": 447.1,
+   "assets": 5203.5,
+   "liab": null,
+   "equity": 2757.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2161.8,
+   "op": 532.4,
+   "ni": 523.4,
+   "assets": 5538.9,
+   "liab": null,
+   "equity": 3111.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2363.6,
+   "op": 378.1,
+   "ni": 238.6,
+   "assets": 6535.9,
+   "liab": null,
+   "equity": 3659.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3094.2,
+   "op": 170.3,
+   "ni": -329.7,
+   "assets": 12298.6,
+   "liab": null,
+   "equity": 3965.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3659.4,
+   "op": -65.5,
+   "ni": -224.1,
+   "assets": 10835.3,
+   "liab": null,
+   "equity": 3085.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3834.2,
+   "op": 578.6,
+   "ni": 414.8,
+   "assets": 11393.4,
+   "liab": null,
+   "equity": 3737.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4068.9,
+   "op": 716.6,
+   "ni": 560.1,
+   "assets": 12012.3,
+   "liab": null,
+   "equity": 4093.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4267.6,
+   "op": -430.2,
+   "ni": -356.1,
+   "assets": 11659.3,
+   "liab": null,
+   "equity": 4318.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1023.8,
+   "op": 199.4,
+   "ni": 168.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1055.0,
+   "op": 260.2,
+   "ni": 215.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1088.2,
+   "op": 190.8,
+   "ni": 191.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 897.8,
+   "op": -55.9,
+   "ni": -92.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1045.7,
+   "op": -686.4,
+   "ni": -718.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1126.1,
+   "op": 57.5,
+   "ni": 251.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1198.0,
+   "op": 254.6,
+   "ni": 203.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1068.9,
+   "op": 336.6,
+   "ni": 293.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1208.3,
+   "op": 248.2,
+   "ni": 192.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1243.0,
+   "op": -413.4,
+   "ni": -483.4
+  }
+ ]
+}

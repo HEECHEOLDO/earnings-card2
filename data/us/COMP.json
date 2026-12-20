@@ -1,0 +1,181 @@
+{
+ "name": "COMP",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "COMPASS, INC.",
+ "code": "COMP",
+ "cik": [
+  "0001563190"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 2386.0,
+   "op": -401.8,
+   "ni": -388.0,
+   "assets": null,
+   "liab": null,
+   "equity": -681.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3720.8,
+   "op": -273.3,
+   "ni": -270.2,
+   "assets": 1365.1,
+   "liab": 741.3,
+   "equity": -862.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 6421.0,
+   "op": -493.0,
+   "ni": -494.1,
+   "assets": 1800.6,
+   "liab": 953.0,
+   "equity": 847.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 6018.0,
+   "op": -589.4,
+   "ni": -601.5,
+   "assets": 1533.1,
+   "liab": 1012.4,
+   "equity": 520.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4885.0,
+   "op": -314.9,
+   "ni": -321.3,
+   "assets": 1160.3,
+   "liab": 728.3,
+   "equity": 432.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 5629.1,
+   "op": -154.8,
+   "ni": -154.4,
+   "assets": 1178.0,
+   "liab": 765.6,
+   "equity": 413.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6961.6,
+   "op": -63.4,
+   "ni": -58.5,
+   "assets": 1540.0,
+   "liab": 753.0,
+   "equity": 787.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1700.6,
+   "op": 21.3,
+   "ni": 20.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1494.0,
+   "op": -3.4,
+   "ni": -1.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1380.4,
+   "op": -40.6,
+   "ni": -40.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1356.0,
+   "op": -54.0,
+   "ni": -51.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2060.0,
+   "op": 39.0,
+   "ni": 39.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1846.0,
+   "op": -6.0,
+   "ni": -4.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1699.6,
+   "op": -42.4,
+   "ni": -42.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2704.0,
+   "op": -351.0,
+   "ni": 22.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4306.0,
+   "op": 124.0,
+   "ni": 92.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3897.0,
+   "op": 87.0,
+   "ni": 62.0
+  }
+ ]
+}

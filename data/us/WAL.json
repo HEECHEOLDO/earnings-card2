@@ -1,0 +1,225 @@
+{
+ "name": "WAL",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "WESTERN ALLIANCE BANCORPORATION",
+ "code": "WAL",
+ "cik": [
+  "0001212545"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 700.1,
+   "op": 361.2,
+   "ni": 259.8,
+   "assets": 17200.8,
+   "liab": 15309.3,
+   "equity": 1892.1,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2017,
+   "rev": 830.0,
+   "op": 451.8,
+   "ni": 325.5,
+   "assets": 20329.1,
+   "liab": 18099.4,
+   "equity": 2613.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 959.0,
+   "op": 510.3,
+   "ni": 435.8,
+   "assets": 23109.5,
+   "liab": 20495.8,
+   "equity": 2613.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1105.5,
+   "op": 604.2,
+   "ni": 499.2,
+   "assets": 26821.9,
+   "liab": 23805.2,
+   "equity": 2991.8,
+   "dps": 0.5,
+   "payout": 10.3,
+   "yield": null,
+   "dps_adj": 0.25
+  },
+  {
+   "p": 2020,
+   "rev": 1237.7,
+   "op": 622.5,
+   "ni": 506.6,
+   "assets": 36461.0,
+   "liab": 33047.5,
+   "equity": 3413.5,
+   "dps": 1.0,
+   "payout": 20.0,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2021,
+   "rev": 1953.0,
+   "op": 1123.0,
+   "ni": 899.2,
+   "assets": 55983.0,
+   "liab": 51020.0,
+   "equity": 4962.6,
+   "dps": 1.2,
+   "payout": 14.2,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2022,
+   "rev": 2540.9,
+   "op": 1316.1,
+   "ni": 1057.3,
+   "assets": 67734.0,
+   "liab": 62378.0,
+   "equity": 5356.0,
+   "dps": 1.42,
+   "payout": 15.7,
+   "yield": null,
+   "dps_adj": 1.42
+  },
+  {
+   "p": 2023,
+   "rev": 2619.6,
+   "op": 933.6,
+   "ni": 722.4,
+   "assets": 70862.0,
+   "liab": 64784.0,
+   "equity": 6078.4,
+   "dps": 1.45,
+   "payout": 23.7,
+   "yield": null,
+   "dps_adj": 1.45
+  },
+  {
+   "p": 2024,
+   "rev": 3162.1,
+   "op": 991.2,
+   "ni": 787.7,
+   "assets": 80934.0,
+   "liab": 74227.0,
+   "equity": 6707.0,
+   "dps": 1.49,
+   "payout": 22.4,
+   "yield": null,
+   "dps_adj": 1.49
+  },
+  {
+   "p": 2025,
+   "rev": 3543.0,
+   "op": 1207.2,
+   "ni": 969.0,
+   "assets": 92774.0,
+   "liab": 84828.0,
+   "equity": 7653.0,
+   "dps": 1.56,
+   "payout": 17.6,
+   "yield": null,
+   "dps_adj": 1.56
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 771.8,
+   "op": 247.9,
+   "ni": 193.6,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 823.1,
+   "op": 252.1,
+   "ni": 199.8,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 838.4,
+   "op": 259.4,
+   "ni": 216.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 778.0,
+   "op": 246.4,
+   "ni": 199.1,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 845.9,
+   "op": 291.3,
+   "ni": 230.4,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 938.2,
+   "op": 313.8,
+   "ni": 253.4,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 980.9,
+   "op": 355.7,
+   "ni": 286.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1018.9,
+   "op": 231.3,
+   "ni": 182.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 995.7,
+   "op": 332.0,
+   "ni": 261.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1014.2,
+   "op": 339.1,
+   "ni": 270.1
+  }
+ ]
+}

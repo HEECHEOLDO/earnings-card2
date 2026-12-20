@@ -1,0 +1,220 @@
+{
+ "name": "HTO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "H2O AMERICA",
+ "code": "HTO",
+ "cik": [
+  "0000766829"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 328.2,
+   "op": 97.4,
+   "ni": 52.8,
+   "assets": 1443.4,
+   "liab": null,
+   "equity": 421.6,
+   "dps": 0.81,
+   "payout": 31.3,
+   "yield": null,
+   "dps_adj": 0.81
+  },
+  {
+   "p": 2017,
+   "rev": 381.8,
+   "op": 101.9,
+   "ni": 59.2,
+   "assets": 1956.4,
+   "liab": null,
+   "equity": 463.2,
+   "dps": 1.04,
+   "payout": 36.0,
+   "yield": null,
+   "dps_adj": 1.04
+  },
+  {
+   "p": 2018,
+   "rev": 389.3,
+   "op": 73.4,
+   "ni": 38.8,
+   "assets": 2003.7,
+   "liab": null,
+   "equity": 889.3,
+   "dps": 1.12,
+   "payout": 59.5,
+   "yield": null,
+   "dps_adj": 1.12
+  },
+  {
+   "p": 2019,
+   "rev": 447.7,
+   "op": 57.5,
+   "ni": 23.4,
+   "assets": 3132.5,
+   "liab": null,
+   "equity": 890.0,
+   "dps": 1.2,
+   "payout": 145.9,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2020,
+   "rev": 549.3,
+   "op": 117.7,
+   "ni": 61.5,
+   "assets": 3311.5,
+   "liab": null,
+   "equity": 917.2,
+   "dps": 1.28,
+   "payout": 59.3,
+   "yield": null,
+   "dps_adj": 1.28
+  },
+  {
+   "p": 2021,
+   "rev": 559.6,
+   "op": 111.2,
+   "ni": 60.5,
+   "assets": 3492.4,
+   "liab": null,
+   "equity": 1034.5,
+   "dps": 1.36,
+   "payout": 66.4,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2022,
+   "rev": 586.9,
+   "op": 131.0,
+   "ni": 73.8,
+   "assets": 3755.1,
+   "liab": null,
+   "equity": 1110.9,
+   "dps": 1.44,
+   "payout": 59.0,
+   "yield": null,
+   "dps_adj": 1.44
+  },
+  {
+   "p": 2023,
+   "rev": 678.2,
+   "op": 149.4,
+   "ni": 85.0,
+   "assets": 4345.1,
+   "liab": null,
+   "equity": 1233.4,
+   "dps": 1.52,
+   "payout": 56.4,
+   "yield": null,
+   "dps_adj": 1.52
+  },
+  {
+   "p": 2024,
+   "rev": 736.3,
+   "op": 170.5,
+   "ni": 94.0,
+   "assets": 4658.3,
+   "liab": null,
+   "equity": 1367.0,
+   "dps": 1.6,
+   "payout": 55.5,
+   "yield": null,
+   "dps_adj": 1.6
+  },
+  {
+   "p": 2025,
+   "rev": 805.6,
+   "op": 177.5,
+   "ni": 102.6,
+   "assets": 5149.6,
+   "liab": null,
+   "equity": 1540.8,
+   "dps": 1.68,
+   "payout": 57.2,
+   "yield": null,
+   "dps_adj": 1.68
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 173.1,
+   "op": 40.6,
+   "ni": 20.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 216.7,
+   "op": 58.4,
+   "ni": 38.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 196.5,
+   "op": 43.7,
+   "ni": 22.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 164.9,
+   "op": 35.9,
+   "ni": 16.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 197.8,
+   "op": 43.9,
+   "ni": 24.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 243.5,
+   "op": 64.6,
+   "ni": 45.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 199.4,
+   "op": 33.1,
+   "ni": 16.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 179.3,
+   "op": 37.4,
+   "ni": 19.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 207.9,
+   "op": 42.8,
+   "ni": 26.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 253.2,
+   "op": 60.5,
+   "ni": 43.0
+  }
+ ]
+}

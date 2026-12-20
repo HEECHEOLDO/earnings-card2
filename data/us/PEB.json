@@ -1,0 +1,220 @@
+{
+ "name": "PEB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PEBBLEBROOK HOTEL TRUST",
+ "code": "PEB",
+ "cik": [
+  "0001474098"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 816.4,
+   "op": 180.0,
+   "ni": 73.7,
+   "assets": 2809.3,
+   "liab": 1200.1,
+   "equity": 1609.1,
+   "dps": null,
+   "payout": 142.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 769.3,
+   "op": 135.4,
+   "ni": 99.9,
+   "assets": 2590.9,
+   "liab": 1087.3,
+   "equity": 1503.5,
+   "dps": null,
+   "payout": 107.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 828.7,
+   "op": 67.0,
+   "ni": 13.4,
+   "assets": 6978.3,
+   "liab": 3208.4,
+   "equity": 3769.9,
+   "dps": null,
+   "payout": 789.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1612.2,
+   "op": 229.3,
+   "ni": 115.4,
+   "assets": 6498.6,
+   "liab": 2866.6,
+   "equity": 3631.9,
+   "dps": null,
+   "payout": 160.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 442.9,
+   "op": -292.7,
+   "ni": -391.7,
+   "assets": 6076.4,
+   "liab": 2812.0,
+   "equity": 3264.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 733.0,
+   "op": -89.8,
+   "ni": -184.9,
+   "assets": 6261.2,
+   "liab": 3097.3,
+   "equity": 3163.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1391.9,
+   "op": 14.7,
+   "ni": -87.2,
+   "assets": 6133.5,
+   "liab": 3049.0,
+   "equity": 3084.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1419.9,
+   "op": 37.8,
+   "ni": -78.0,
+   "assets": 5825.0,
+   "liab": 2974.6,
+   "equity": 2850.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1453.3,
+   "op": 84.0,
+   "ni": -4.2,
+   "assets": 5693.3,
+   "liab": 2905.5,
+   "equity": 2787.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1475.5,
+   "op": 43.8,
+   "ni": -65.8,
+   "assets": 5348.2,
+   "liab": 2785.4,
+   "equity": 2562.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 397.1,
+   "op": 61.0,
+   "ni": 30.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 404.5,
+   "op": 47.1,
+   "ni": 43.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 337.6,
+   "op": -22.6,
+   "ni": -50.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 320.3,
+   "op": -7.2,
+   "ni": -32.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 407.5,
+   "op": 52.4,
+   "ni": 18.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 398.7,
+   "op": -10.2,
+   "ni": -33.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 349.0,
+   "op": 8.9,
+   "ni": -17.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 345.7,
+   "op": 8.1,
+   "ni": -19.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 407.1,
+   "op": 57.2,
+   "ni": 23.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 402.7,
+   "op": -27.6,
+   "ni": -55.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "GVA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "GRANITE CONSTRUCTION INC",
+ "code": "GVA",
+ "cik": [
+  "0000861459"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2514.6,
+   "op": 92.4,
+   "ni": 57.1,
+   "assets": 1733.5,
+   "liab": null,
+   "equity": 884.3,
+   "dps": 0.52,
+   "payout": 36.0,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2017,
+   "rev": 2958.4,
+   "op": 62.5,
+   "ni": 34.1,
+   "assets": 1872.0,
+   "liab": null,
+   "equity": 921.1,
+   "dps": 0.52,
+   "payout": 60.6,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2018,
+   "rev": 3287.0,
+   "op": 8.2,
+   "ni": 0.6,
+   "assets": 2427.2,
+   "liab": null,
+   "equity": 1289.4,
+   "dps": 0.52,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2019,
+   "rev": 2914.9,
+   "op": -41.7,
+   "ni": -60.2,
+   "assets": 2502.1,
+   "liab": null,
+   "equity": 1178.4,
+   "dps": 0.52,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2020,
+   "rev": 3562.5,
+   "op": -158.3,
+   "ni": -145.1,
+   "assets": 2380.0,
+   "liab": null,
+   "equity": 991.6,
+   "dps": 0.52,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2021,
+   "rev": 3501.9,
+   "op": 24.7,
+   "ni": 10.1,
+   "assets": 2494.9,
+   "liab": null,
+   "equity": 995.6,
+   "dps": 0.52,
+   "payout": 235.8,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2022,
+   "rev": 3301.3,
+   "op": 85.4,
+   "ni": 83.3,
+   "assets": 2167.9,
+   "liab": null,
+   "equity": 985.1,
+   "dps": 0.52,
+   "payout": 27.9,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2023,
+   "rev": 3509.1,
+   "op": 80.1,
+   "ni": 43.6,
+   "assets": 2813.5,
+   "liab": null,
+   "equity": 1027.0,
+   "dps": 0.52,
+   "payout": 52.3,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2024,
+   "rev": 4007.6,
+   "op": 207.4,
+   "ni": 126.3,
+   "assets": 3025.7,
+   "liab": null,
+   "equity": 1079.4,
+   "dps": 0.52,
+   "payout": 18.1,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2025,
+   "rev": 4424.4,
+   "op": 282.4,
+   "ni": 193.0,
+   "assets": 4030.4,
+   "liab": null,
+   "equity": 1221.5,
+   "dps": 0.52,
+   "payout": 11.8,
+   "yield": null,
+   "dps_adj": 0.52
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1082.5,
+   "op": 85.8,
+   "ni": 36.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1275.5,
+   "op": 104.3,
+   "ni": 79.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 977.3,
+   "op": 60.5,
+   "ni": 41.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 699.5,
+   "op": -39.8,
+   "ni": -33.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1126.0,
+   "op": 103.6,
+   "ni": 71.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1433.5,
+   "op": 143.7,
+   "ni": 102.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1165.4,
+   "op": 75.0,
+   "ni": 52.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 912.5,
+   "op": -31.1,
+   "ni": -41.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1455.9,
+   "op": 126.8,
+   "ni": -278.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1766.3,
+   "op": 224.3,
+   "ni": 3.2
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "PAA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PLAINS ALL AMERICAN PIPELINE LP",
+ "code": "PAA",
+ "cik": [
+  "0001070423"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 20182.0,
+   "op": 994.0,
+   "ni": 726.0,
+   "assets": 24210.0,
+   "liab": null,
+   "equity": -1009.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 26223.0,
+   "op": 1153.0,
+   "ni": 856.0,
+   "assets": 25351.0,
+   "liab": null,
+   "equity": -753.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 34055.0,
+   "op": 2277.0,
+   "ni": 2216.0,
+   "assets": 25511.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 33669.0,
+   "op": 1988.0,
+   "ni": 2171.0,
+   "assets": 28677.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 23290.0,
+   "op": -2375.0,
+   "ni": -2590.0,
+   "assets": 24497.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 42078.0,
+   "op": 851.0,
+   "ni": 593.0,
+   "assets": 28609.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 57342.0,
+   "op": 1292.0,
+   "ni": 1037.0,
+   "assets": 27892.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 47336.0,
+   "op": 1258.0,
+   "ni": 1230.0,
+   "assets": 27355.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 48889.0,
+   "op": 868.0,
+   "ni": 772.0,
+   "assets": 26562.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 44262.0,
+   "op": 1434.0,
+   "ni": 1435.0,
+   "assets": 30169.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 12757.0,
+   "op": 332.0,
+   "ni": 250.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 12456.0,
+   "op": 196.0,
+   "ni": 220.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 12035.0,
+   "op": -16.0,
+   "ni": 36.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 11477.0,
+   "op": 356.0,
+   "ni": 443.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 10642.0,
+   "op": 239.0,
+   "ni": 210.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 11578.0,
+   "op": 484.0,
+   "ni": 441.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 10565.0,
+   "op": 355.0,
+   "ni": 342.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 12470.0,
+   "op": 405.0,
+   "ni": 152.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 17693.0,
+   "op": 398.0,
+   "ni": 1830.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 15173.0,
+   "op": 516.0,
+   "ni": 363.0
+  }
+ ]
+}

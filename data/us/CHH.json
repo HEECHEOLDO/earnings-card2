@@ -1,0 +1,220 @@
+{
+ "name": "CHH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CHOICE HOTELS INTERNATIONAL INC /DE",
+ "code": "CHH",
+ "cik": [
+  "0001046311"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 807.9,
+   "op": 187.1,
+   "ni": 106.7,
+   "assets": 908.5,
+   "liab": 1163.8,
+   "equity": -365.3,
+   "dps": null,
+   "payout": 43.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 941.3,
+   "op": 289.7,
+   "ni": 122.3,
+   "assets": 995.2,
+   "liab": 1253.8,
+   "equity": -258.6,
+   "dps": null,
+   "payout": 39.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1041.3,
+   "op": 318.5,
+   "ni": 216.4,
+   "assets": 1138.4,
+   "liab": 1322.1,
+   "equity": -183.8,
+   "dps": 0.86,
+   "payout": 22.5,
+   "yield": null,
+   "dps_adj": 0.86
+  },
+  {
+   "p": 2019,
+   "rev": 1114.8,
+   "op": 318.5,
+   "ni": 222.9,
+   "assets": 1386.7,
+   "liab": 1410.2,
+   "equity": -23.5,
+   "dps": 0.86,
+   "payout": 21.6,
+   "yield": null,
+   "dps_adj": 0.86
+  },
+  {
+   "p": 2020,
+   "rev": 774.1,
+   "op": 121.7,
+   "ni": 75.4,
+   "assets": 1587.3,
+   "liab": 1593.1,
+   "equity": -5.8,
+   "dps": null,
+   "payout": 33.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1069.3,
+   "op": 428.9,
+   "ni": 289.0,
+   "assets": 1931.8,
+   "liab": 1665.9,
+   "equity": 265.9,
+   "dps": null,
+   "payout": 8.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1401.9,
+   "op": 478.6,
+   "ni": 332.2,
+   "assets": 2102.2,
+   "liab": 1947.5,
+   "equity": 154.7,
+   "dps": 0.95,
+   "payout": 15.8,
+   "yield": null,
+   "dps_adj": 0.95
+  },
+  {
+   "p": 2023,
+   "rev": 1544.2,
+   "op": 375.0,
+   "ni": 258.5,
+   "assets": 2394.8,
+   "liab": 2359.2,
+   "equity": 35.6,
+   "dps": 1.15,
+   "payout": 21.8,
+   "yield": null,
+   "dps_adj": 1.15
+  },
+  {
+   "p": 2024,
+   "rev": 1584.8,
+   "op": 463.8,
+   "ni": 299.7,
+   "assets": 2530.5,
+   "liab": 2575.8,
+   "equity": -45.3,
+   "dps": 1.15,
+   "payout": 18.5,
+   "yield": null,
+   "dps_adj": 1.15
+  },
+  {
+   "p": 2025,
+   "rev": 1596.8,
+   "op": 448.4,
+   "ni": 369.9,
+   "assets": 2918.2,
+   "liab": 2737.0,
+   "equity": 181.2,
+   "dps": 1.15,
+   "payout": 14.5,
+   "yield": null,
+   "dps_adj": 1.15
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 435.2,
+   "op": 132.6,
+   "ni": 87.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 428.0,
+   "op": 151.8,
+   "ni": 105.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 389.8,
+   "op": 119.2,
+   "ni": 75.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 332.9,
+   "op": 79.9,
+   "ni": 44.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 426.4,
+   "op": 124.6,
+   "ni": 81.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 447.3,
+   "op": 142.4,
+   "ni": 180.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 390.1,
+   "op": 101.5,
+   "ni": 63.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 340.6,
+   "op": 60.0,
+   "ni": 20.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 440.8,
+   "op": 104.1,
+   "ni": 64.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 458.3,
+   "op": 106.5,
+   "ni": 57.9
+  }
+ ]
+}

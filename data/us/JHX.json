@@ -1,0 +1,178 @@
+{
+ "name": "JHX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "JAMES HARDIE INDUSTRIES plc",
+ "code": "JHX",
+ "cik": [
+  "0001159152"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1921.6,
+   "op": 393.2,
+   "ni": 276.5,
+   "assets": 2012.7,
+   "liab": 2224.9,
+   "equity": -212.2,
+   "dps": null,
+   "payout": 63.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2054.5,
+   "op": 229.2,
+   "ni": 146.1,
+   "assets": 2351.0,
+   "liab": 2572.5,
+   "equity": -221.5,
+   "dps": null,
+   "payout": 121.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2506.6,
+   "op": 351.6,
+   "ni": 228.8,
+   "assets": 4032.6,
+   "liab": 3058.2,
+   "equity": 974.4,
+   "dps": null,
+   "payout": 75.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2606.8,
+   "op": 342.5,
+   "ni": 241.5,
+   "assets": 4028.3,
+   "liab": 2993.0,
+   "equity": 1035.3,
+   "dps": null,
+   "payout": 65.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2908.7,
+   "op": 472.8,
+   "ni": 262.8,
+   "assets": 4089.0,
+   "liab": 3028.2,
+   "equity": 1060.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3614.7,
+   "op": 682.6,
+   "ni": 459.1,
+   "assets": 4243.2,
+   "liab": 2910.3,
+   "equity": 1332.9,
+   "dps": null,
+   "payout": 105.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3777.1,
+   "op": 741.4,
+   "ni": 512.0,
+   "assets": 4479.1,
+   "liab": 2867.7,
+   "equity": 1611.4,
+   "dps": null,
+   "payout": 25.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3936.3,
+   "op": 767.4,
+   "ni": 510.2,
+   "assets": 4912.6,
+   "liab": 3053.7,
+   "equity": 1858.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3877.5,
+   "op": 655.9,
+   "ni": 424.0,
+   "assets": 5229.9,
+   "liab": 3068.4,
+   "equity": 6322.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 4835.8,
+   "op": 447.6,
+   "ni": 104.0,
+   "assets": 13400.4,
+   "liab": 6674.2,
+   "equity": 6726.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 899.9,
+   "op": 138.6,
+   "ni": 62.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1154.7,
+   "op": 12.5,
+   "ni": -55.8
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1474.6,
+   "op": 217.7,
+   "ni": 104.3
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 1428.2,
+   "op": 263.3,
+   "ni": 151.0
+  }
+ ]
+}

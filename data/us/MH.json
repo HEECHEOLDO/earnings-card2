@@ -1,0 +1,129 @@
+{
+ "name": "MH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MCGRAW HILL, INC.",
+ "code": "MH",
+ "cik": [
+  "0001951070"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2024,
+   "rev": 1960.5,
+   "op": 155.3,
+   "ni": -193.0,
+   "assets": null,
+   "liab": null,
+   "equity": 368.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2101.3,
+   "op": 306.8,
+   "ni": -85.8,
+   "assets": 5757.8,
+   "liab": 5477.5,
+   "equity": 794.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 2102.8,
+   "op": 276.8,
+   "ni": 35.3,
+   "assets": 5709.9,
+   "liab": 4832.8,
+   "equity": 877.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 523.0,
+   "op": 75.8,
+   "ni": -9.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 688.6,
+   "op": 179.1,
+   "ni": 133.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 416.5,
+   "op": 24.2,
+   "ni": -52.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 473.3,
+   "op": 27.8,
+   "ni": -156.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 535.7,
+   "op": 96.2,
+   "ni": 0.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 669.2,
+   "op": 156.5,
+   "ni": 105.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 434.2,
+   "op": 30.4,
+   "ni": -20.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 463.7,
+   "op": -6.4,
+   "ni": -50.3
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 549.9,
+   "op": 114.3,
+   "ni": 57.9
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 632.2,
+   "op": 141.1,
+   "ni": 86.4
+  }
+ ]
+}

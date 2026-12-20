@@ -1,0 +1,194 @@
+{
+ "name": "FOUR",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "SHIFT4 PAYMENTS, INC.",
+ "code": "FOUR",
+ "cik": [
+  "0001794669"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 560.6,
+   "op": -13.1,
+   "ni": -55.4,
+   "assets": null,
+   "liab": null,
+   "equity": 35.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 731.4,
+   "op": -4.4,
+   "ni": -56.6,
+   "assets": 784.0,
+   "liab": 773.9,
+   "equity": -32.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 766.9,
+   "op": -57.6,
+   "ni": -111.4,
+   "assets": 1779.3,
+   "liab": 1109.3,
+   "equity": 670.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1367.5,
+   "op": -49.2,
+   "ni": -74.0,
+   "assets": 2342.6,
+   "liab": 1942.9,
+   "equity": 399.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1993.6,
+   "op": 94.7,
+   "ni": 86.7,
+   "assets": 2554.0,
+   "liab": 2073.4,
+   "equity": 481.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2565.0,
+   "op": 115.0,
+   "ni": 123.0,
+   "assets": 3387.8,
+   "liab": 2519.4,
+   "equity": 869.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3331.0,
+   "op": 247.0,
+   "ni": 295.0,
+   "assets": 5041.0,
+   "liab": 4023.0,
+   "equity": 1018.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4180.0,
+   "op": 351.0,
+   "ni": 147.0,
+   "assets": 8713.0,
+   "liab": 6756.0,
+   "equity": 1947.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 827.0,
+   "op": 59.2,
+   "ni": 54.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 909.2,
+   "op": 80.4,
+   "ni": 72.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 887.0,
+   "op": 86.0,
+   "ni": 139.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 848.0,
+   "op": 25.0,
+   "ni": 20.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 966.0,
+   "op": 83.0,
+   "ni": 41.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1177.0,
+   "op": 115.0,
+   "ni": 33.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1189.0,
+   "op": 128.0,
+   "ni": 53.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1121.0,
+   "op": 50.0,
+   "ni": 12.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1295.0,
+   "op": 95.0,
+   "ni": 24.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1319.0,
+   "op": 130.0,
+   "ni": 40.0
+  }
+ ]
+}

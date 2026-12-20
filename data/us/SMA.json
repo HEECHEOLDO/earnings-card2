@@ -1,0 +1,220 @@
+{
+ "name": "SMA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SmartStop Self Storage REIT, Inc.",
+ "code": "SMA",
+ "cik": [
+  "0001585389"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 45.2,
+   "op": -14.9,
+   "ni": -26.1,
+   "assets": 752.6,
+   "liab": 331.2,
+   "equity": 410.6,
+   "dps": 0.6,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2017,
+   "rev": 76.1,
+   "op": 3.6,
+   "ni": -15.0,
+   "assets": 817.5,
+   "liab": 410.1,
+   "equity": 382.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 80.4,
+   "op": 16.2,
+   "ni": -3.7,
+   "assets": 796.4,
+   "liab": 418.9,
+   "equity": 345.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 109.5,
+   "op": 11.6,
+   "ni": -25.1,
+   "assets": 1311.4,
+   "liab": 775.8,
+   "equity": 345.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 124.0,
+   "op": -21.1,
+   "ni": -51.2,
+   "assets": 1282.2,
+   "liab": 785.3,
+   "equity": 243.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 168.8,
+   "op": 16.5,
+   "ni": -19.6,
+   "assets": 1618.3,
+   "liab": 943.2,
+   "equity": 407.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 212.6,
+   "op": 65.9,
+   "ni": 21.7,
+   "assets": 1947.2,
+   "liab": 1112.5,
+   "equity": 561.8,
+   "dps": null,
+   "payout": 227.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 233.0,
+   "op": 70.6,
+   "ni": 11.6,
+   "assets": 1895.6,
+   "liab": 1132.1,
+   "equity": 495.9,
+   "dps": null,
+   "payout": 348.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 237.0,
+   "op": 69.2,
+   "ni": -5.9,
+   "assets": 2042.1,
+   "liab": 1371.1,
+   "equity": 412.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 281.1,
+   "op": 59.1,
+   "ni": -1.7,
+   "assets": 2432.2,
+   "liab": 1152.2,
+   "equity": 1279.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 59.2,
+   "op": 17.7,
+   "ni": -0.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 60.2,
+   "op": 17.7,
+   "ni": -3.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 60.6,
+   "op": 17.8,
+   "ni": -0.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 65.4,
+   "op": 17.2,
+   "ni": -5.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 66.8,
+   "op": 10.3,
+   "ni": -4.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 70.4,
+   "op": 12.8,
+   "ni": 5.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 78.4,
+   "op": 18.8,
+   "ni": 3.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 78.3,
+   "op": 16.2,
+   "ni": 10.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 79.3,
+   "op": 17.9,
+   "ni": 12.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 81.8,
+   "op": 19.9,
+   "ni": 9.6
+  }
+ ]
+}

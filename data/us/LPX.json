@@ -1,0 +1,220 @@
+{
+ "name": "LPX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "LOUISIANA-PACIFIC CORPORATION",
+ "code": "LPX",
+ "cik": [
+  "0000060519"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2233.4,
+   "op": 210.2,
+   "ni": 149.8,
+   "assets": 2031.2,
+   "liab": null,
+   "equity": 1195.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2733.9,
+   "op": 533.0,
+   "ni": 390.0,
+   "assets": 2448.5,
+   "liab": null,
+   "equity": 1605.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2828.0,
+   "op": 526.0,
+   "ni": 395.0,
+   "assets": 2514.0,
+   "liab": 814.0,
+   "equity": 1700.0,
+   "dps": 0.13,
+   "payout": 18.7,
+   "yield": null,
+   "dps_adj": 0.13
+  },
+  {
+   "p": 2019,
+   "rev": 2310.0,
+   "op": -20.0,
+   "ni": -5.0,
+   "assets": 1835.0,
+   "liab": 834.0,
+   "equity": 991.0,
+   "dps": 0.135,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.135
+  },
+  {
+   "p": 2020,
+   "rev": 2399.0,
+   "op": 615.0,
+   "ni": 499.0,
+   "assets": 2086.0,
+   "liab": 842.0,
+   "equity": 1234.0,
+   "dps": 0.145,
+   "payout": 13.0,
+   "yield": null,
+   "dps_adj": 0.145
+  },
+  {
+   "p": 2021,
+   "rev": 3915.0,
+   "op": 1734.0,
+   "ni": 1377.0,
+   "assets": 2194.0,
+   "liab": 955.0,
+   "equity": 1235.0,
+   "dps": null,
+   "payout": 4.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3854.0,
+   "op": 1250.0,
+   "ni": 1086.0,
+   "assets": 2350.0,
+   "liab": 916.0,
+   "equity": 1433.0,
+   "dps": 0.22,
+   "payout": 6.4,
+   "yield": null,
+   "dps_adj": 0.22
+  },
+  {
+   "p": 2023,
+   "rev": 2581.0,
+   "op": 287.0,
+   "ni": 178.0,
+   "assets": 2437.0,
+   "liab": 880.0,
+   "equity": 1557.0,
+   "dps": 0.24,
+   "payout": 38.8,
+   "yield": null,
+   "dps_adj": 0.24
+  },
+  {
+   "p": 2024,
+   "rev": 2941.0,
+   "op": 530.0,
+   "ni": 420.0,
+   "assets": 2556.0,
+   "liab": 885.0,
+   "equity": 1671.0,
+   "dps": 0.26,
+   "payout": 17.6,
+   "yield": null,
+   "dps_adj": 0.26
+  },
+  {
+   "p": 2025,
+   "rev": 2708.0,
+   "op": 209.0,
+   "ni": 146.0,
+   "assets": 2627.0,
+   "liab": 896.0,
+   "equity": 1731.0,
+   "dps": 0.28,
+   "payout": 53.4,
+   "yield": null,
+   "dps_adj": 0.28
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 814.0,
+   "op": 194.0,
+   "ni": 160.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 722.0,
+   "op": 116.0,
+   "ni": 90.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 681.0,
+   "op": 75.0,
+   "ni": 62.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 724.0,
+   "op": 120.0,
+   "ni": 91.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 755.0,
+   "op": 80.0,
+   "ni": 54.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 663.0,
+   "op": 18.0,
+   "ni": 9.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 566.0,
+   "op": -9.0,
+   "ni": -8.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 574.0,
+   "op": 34.0,
+   "ni": 27.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 664.0,
+   "op": 31.0,
+   "ni": 26.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 691.0,
+   "op": 29.0,
+   "ni": 23.0
+  }
+ ]
+}

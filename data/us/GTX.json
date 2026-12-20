@@ -1,0 +1,220 @@
+{
+ "name": "GTX",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Garrett Motion Inc.",
+ "code": "GTX",
+ "cik": [
+  "0001735707"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2997.0,
+   "op": 250.0,
+   "ni": 199.0,
+   "assets": null,
+   "liab": null,
+   "equity": -1221.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 3096.0,
+   "op": 366.0,
+   "ni": -983.0,
+   "assets": 2997.0,
+   "liab": 5192.0,
+   "equity": -2195.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3375.0,
+   "op": 396.0,
+   "ni": 1206.0,
+   "assets": 2124.0,
+   "liab": 4641.0,
+   "equity": -2517.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3248.0,
+   "op": 346.0,
+   "ni": 313.0,
+   "assets": 2275.0,
+   "liab": 4408.0,
+   "equity": -2133.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3034.0,
+   "op": 119.0,
+   "ni": 80.0,
+   "assets": 3017.0,
+   "liab": 5325.0,
+   "equity": -2308.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3633.0,
+   "op": 538.0,
+   "ni": 495.0,
+   "assets": 2706.0,
+   "liab": 3174.0,
+   "equity": -468.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3603.0,
+   "op": 496.0,
+   "ni": 390.0,
+   "assets": 2637.0,
+   "liab": 2753.0,
+   "equity": -116.0,
+   "dps": null,
+   "payout": 21.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3886.0,
+   "op": 347.0,
+   "ni": 261.0,
+   "assets": 2527.0,
+   "liab": 3262.0,
+   "equity": -735.0,
+   "dps": null,
+   "payout": 16.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3475.0,
+   "op": 343.0,
+   "ni": 282.0,
+   "assets": 2276.0,
+   "liab": 2949.0,
+   "equity": -673.0,
+   "dps": 0.06,
+   "payout": 4.8,
+   "yield": null,
+   "dps_adj": 0.06
+  },
+  {
+   "p": 2025,
+   "rev": 3584.0,
+   "op": 392.0,
+   "ni": 310.0,
+   "assets": 2367.0,
+   "liab": 3169.0,
+   "equity": -802.0,
+   "dps": null,
+   "payout": 16.8,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 890.0,
+   "op": 87.0,
+   "ni": 64.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 826.0,
+   "op": 76.0,
+   "ni": 52.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 844.0,
+   "op": null,
+   "ni": 100.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 878.0,
+   "op": 85.0,
+   "ni": 62.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 913.0,
+   "op": 102.0,
+   "ni": 87.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 902.0,
+   "op": 102.0,
+   "ni": 77.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 891.0,
+   "op": null,
+   "ni": 84.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 985.0,
+   "op": 118.0,
+   "ni": 95.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 976.0,
+   "op": 126.0,
+   "ni": 101.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 930.0,
+   "op": 119.0,
+   "ni": 97.0
+  }
+ ]
+}

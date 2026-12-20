@@ -1,0 +1,181 @@
+{
+ "name": "BBIO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BridgeBio Pharma, Inc.",
+ "code": "BBIO",
+ "cik": [
+  "0001743881"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 40.6,
+   "op": -266.2,
+   "ni": -288.6,
+   "assets": 631.7,
+   "liab": 155.7,
+   "equity": 473.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 8.2,
+   "op": -474.5,
+   "ni": -505.5,
+   "assets": 703.6,
+   "liab": 595.7,
+   "equity": 106.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 69.7,
+   "op": -576.6,
+   "ni": -586.5,
+   "assets": 1012.8,
+   "liab": 1878.4,
+   "equity": -867.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 77.6,
+   "op": -512.2,
+   "ni": -484.7,
+   "assets": 623.0,
+   "liab": 1868.0,
+   "equity": -1243.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 9.3,
+   "op": -607.4,
+   "ni": -653.3,
+   "assets": 546.4,
+   "liab": 1888.9,
+   "equity": -1343.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 221.9,
+   "op": -593.0,
+   "ni": -543.3,
+   "assets": 919.3,
+   "liab": 2376.9,
+   "equity": -1457.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 502.1,
+   "op": -523.4,
+   "ni": -732.9,
+   "assets": 936.0,
+   "liab": 3012.6,
+   "equity": -2076.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2.2,
+   "op": -175.5,
+   "ni": -75.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2.7,
+   "op": -191.8,
+   "ni": -164.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 5.9,
+   "op": -226.0,
+   "ni": -267.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 116.6,
+   "op": -104.4,
+   "ni": -169.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 110.6,
+   "op": -134.3,
+   "ni": -183.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 120.7,
+   "op": -145.2,
+   "ni": -184.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 154.2,
+   "op": -139.6,
+   "ni": -194.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 194.5,
+   "op": -106.0,
+   "ni": -166.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 243.7,
+   "op": -107.1,
+   "ni": -155.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 353.2,
+   "op": -11.6,
+   "ni": -60.5
+  }
+ ]
+}

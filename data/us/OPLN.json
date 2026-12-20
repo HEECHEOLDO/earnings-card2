@@ -1,0 +1,220 @@
+{
+ "name": "OPLN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "OPENLANE, Inc.",
+ "code": "OPLN",
+ "cik": [
+  "0001395942"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3150.1,
+   "op": 499.0,
+   "ni": 222.4,
+   "assets": 6557.6,
+   "liab": null,
+   "equity": 1397.3,
+   "dps": 1.19,
+   "payout": 70.6,
+   "yield": null,
+   "dps_adj": 1.19
+  },
+  {
+   "p": 2017,
+   "rev": 2238.8,
+   "op": 326.5,
+   "ni": 362.0,
+   "assets": 6984.3,
+   "liab": null,
+   "equity": 1484.9,
+   "dps": 1.31,
+   "payout": 48.3,
+   "yield": null,
+   "dps_adj": 1.31
+  },
+  {
+   "p": 2018,
+   "rev": 2442.8,
+   "op": 340.1,
+   "ni": 328.0,
+   "assets": 7206.2,
+   "liab": null,
+   "equity": 1464.2,
+   "dps": 1.4,
+   "payout": 57.4,
+   "yield": null,
+   "dps_adj": 1.4
+  },
+  {
+   "p": 2019,
+   "rev": 2781.9,
+   "op": 314.1,
+   "ni": 188.5,
+   "assets": 6581.2,
+   "liab": null,
+   "equity": 1650.2,
+   "dps": 1.08,
+   "payout": 87.2,
+   "yield": null,
+   "dps_adj": 1.08
+  },
+  {
+   "p": 2020,
+   "rev": 1326.9,
+   "op": 69.2,
+   "ni": 0.5,
+   "assets": 6798.2,
+   "liab": null,
+   "equity": 1615.8,
+   "dps": 0.38,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.38
+  },
+  {
+   "p": 2021,
+   "rev": 1450.6,
+   "op": 127.5,
+   "ni": 66.5,
+   "assets": 7450.7,
+   "liab": null,
+   "equity": 1513.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2022,
+   "rev": 1529.2,
+   "op": 94.7,
+   "ni": 241.2,
+   "assets": 5119.8,
+   "liab": null,
+   "equity": 1518.3,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2023,
+   "rev": 1695.7,
+   "op": -135.8,
+   "ni": -154.1,
+   "assets": 4726.3,
+   "liab": null,
+   "equity": 1327.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1788.5,
+   "op": 182.2,
+   "ni": 109.9,
+   "assets": 4622.3,
+   "liab": null,
+   "equity": 1342.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1934.5,
+   "op": 196.6,
+   "ni": 177.7,
+   "assets": 4724.3,
+   "liab": null,
+   "equity": 1240.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 443.8,
+   "op": 23.9,
+   "ni": 10.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 459.8,
+   "op": 42.5,
+   "ni": 28.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 455.0,
+   "op": 79.0,
+   "ni": null
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 460.1,
+   "op": 51.7,
+   "ni": 36.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 481.7,
+   "op": 47.4,
+   "ni": 33.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 498.4,
+   "op": 55.0,
+   "ni": 47.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 494.3,
+   "op": 42.5,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 527.9,
+   "op": 73.8,
+   "ni": 48.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 554.6,
+   "op": 67.5,
+   "ni": 44.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 561.2,
+   "op": 70.4,
+   "ni": 44.7
+  }
+ ]
+}

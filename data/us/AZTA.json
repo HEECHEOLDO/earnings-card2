@@ -1,0 +1,220 @@
+{
+ "name": "AZTA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AZENTA, INC.",
+ "code": "AZTA",
+ "cik": [
+  "0000933974"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 527.5,
+   "op": 14.3,
+   "ni": 62.6,
+   "assets": 766.6,
+   "liab": 159.0,
+   "equity": 607.6,
+   "dps": 0.4,
+   "payout": 44.6,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2018,
+   "rev": 631.6,
+   "op": 31.4,
+   "ni": 116.6,
+   "assets": 1095.3,
+   "liab": 377.4,
+   "equity": 717.8,
+   "dps": 0.4,
+   "payout": 24.3,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2019,
+   "rev": 334.2,
+   "op": -47.4,
+   "ni": 437.4,
+   "assets": 1516.0,
+   "liab": 377.0,
+   "equity": 1139.0,
+   "dps": 0.4,
+   "payout": 6.6,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2020,
+   "rev": 388.5,
+   "op": -36.6,
+   "ni": 64.9,
+   "assets": 1559.3,
+   "liab": 345.7,
+   "equity": 1213.6,
+   "dps": 0.4,
+   "payout": 45.5,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2021,
+   "rev": 513.7,
+   "op": -31.1,
+   "ni": 110.7,
+   "assets": 1819.5,
+   "liab": 494.2,
+   "equity": 1325.3,
+   "dps": 0.4,
+   "payout": 26.8,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2022,
+   "rev": 555.5,
+   "op": -24.7,
+   "ni": 2132.9,
+   "assets": 3716.1,
+   "liab": 352.7,
+   "equity": 3363.4,
+   "dps": 0.1,
+   "payout": 0.4,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2023,
+   "rev": 551.5,
+   "op": -61.2,
+   "ni": -14.6,
+   "assets": 2885.3,
+   "liab": 351.2,
+   "equity": 2534.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 573.4,
+   "op": -51.3,
+   "ni": -164.9,
+   "assets": 2100.3,
+   "liab": 322.6,
+   "equity": 1767.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 593.8,
+   "op": -26.8,
+   "ni": -55.8,
+   "assets": 2059.6,
+   "liab": 332.6,
+   "equity": 1727.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 621.7,
+   "op": -174.7,
+   "ni": -167.0,
+   "assets": 1708.4,
+   "liab": 311.2,
+   "equity": 1397.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 144.3,
+   "op": -7.1,
+   "ni": -6.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 150.6,
+   "op": -4.6,
+   "ni": -6.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 147.4,
+   "op": -8.7,
+   "ni": -11.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 143.3,
+   "op": -18.2,
+   "ni": -47.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 143.9,
+   "op": -1.9,
+   "ni": -48.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 159.2,
+   "op": 1.9,
+   "ni": 50.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 148.6,
+   "op": -7.2,
+   "ni": -15.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 144.8,
+   "op": -165.8,
+   "ni": -160.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 161.2,
+   "op": -4.2,
+   "ni": 2.5
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 167.1,
+   "op": 2.5,
+   "ni": 6.8
+  }
+ ]
+}

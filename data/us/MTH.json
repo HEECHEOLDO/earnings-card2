@@ -1,0 +1,207 @@
+{
+ "name": "MTH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Meritage Homes Corporation",
+ "code": "MTH",
+ "cik": [
+  "0000833079"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2009,
+   "rev": 970.3,
+   "op": -154.8,
+   "ni": -66.5,
+   "assets": null,
+   "liab": null,
+   "equity": 485.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2010,
+   "rev": 941.7,
+   "op": 2.5,
+   "ni": 7.2,
+   "assets": 1224.9,
+   "liab": 724.9,
+   "equity": 500.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2011,
+   "rev": 861.2,
+   "op": -20.4,
+   "ni": -21.1,
+   "assets": 1221.4,
+   "liab": 732.5,
+   "equity": 488.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2012,
+   "rev": 1193.7,
+   "op": 28.9,
+   "ni": 105.2,
+   "assets": 1575.6,
+   "liab": 881.4,
+   "equity": 694.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2013,
+   "rev": 1814.7,
+   "op": 177.7,
+   "ni": 124.5,
+   "assets": 2003.4,
+   "liab": 1162.0,
+   "equity": 841.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2014,
+   "rev": 2169.6,
+   "op": 208.4,
+   "ni": 142.2,
+   "assets": 2316.1,
+   "liab": 1206.6,
+   "equity": 1109.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2015,
+   "rev": 2568.1,
+   "op": 189.5,
+   "ni": 128.7,
+   "assets": 2679.8,
+   "liab": 1420.8,
+   "equity": 1258.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2016,
+   "rev": 3029.2,
+   "op": 218.1,
+   "ni": 149.5,
+   "assets": 2888.7,
+   "liab": 1467.2,
+   "equity": 1421.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 3226.8,
+   "op": 247.5,
+   "ni": 143.3,
+   "assets": 3251.3,
+   "liab": 1674.4,
+   "equity": 1576.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2016,
+   "q": 3,
+   "rev": 752.9,
+   "op": 53.8,
+   "ni": 36.9
+  },
+  {
+   "y": 2016,
+   "q": 4,
+   "rev": 880.7,
+   "op": 76.3,
+   "ni": 51.8
+  },
+  {
+   "y": 2017,
+   "q": 1,
+   "rev": 672.8,
+   "op": 36.8,
+   "ni": 23.6
+  },
+  {
+   "y": 2017,
+   "q": 2,
+   "rev": 802.0,
+   "op": 63.2,
+   "ni": 41.6
+  },
+  {
+   "y": 2017,
+   "q": 3,
+   "rev": 805.6,
+   "op": 63.5,
+   "ni": 42.5
+  },
+  {
+   "y": 2017,
+   "q": 4,
+   "rev": 946.4,
+   "op": 84.1,
+   "ni": 35.6
+  },
+  {
+   "y": 2018,
+   "q": 1,
+   "rev": 742.6,
+   "op": 48.9,
+   "ni": 43.9
+  },
+  {
+   "y": 2018,
+   "q": 2,
+   "rev": 877.5,
+   "op": 71.2,
+   "ni": 53.8
+  },
+  {
+   "y": 2021,
+   "q": 2,
+   "rev": 1277.6,
+   "op": 215.7,
+   "ni": 167.4
+  },
+  {
+   "y": 2022,
+   "q": 2,
+   "rev": 1412.4,
+   "op": 331.7,
+   "ni": 250.1
+  }
+ ]
+}

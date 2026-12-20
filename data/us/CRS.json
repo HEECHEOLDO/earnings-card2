@@ -1,0 +1,220 @@
+{
+ "name": "CRS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CARPENTER TECHNOLOGY CORPORATION",
+ "code": "CRS",
+ "cik": [
+  "0000017843"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1797.6,
+   "op": 121.5,
+   "ni": 47.0,
+   "assets": 2878.1,
+   "liab": 1679.5,
+   "equity": 1198.6,
+   "dps": 0.72,
+   "payout": 72.6,
+   "yield": null,
+   "dps_adj": 0.72
+  },
+  {
+   "p": 2018,
+   "rev": 2157.7,
+   "op": 189.3,
+   "ni": 188.5,
+   "assets": 3007.0,
+   "liab": 1521.1,
+   "equity": 1485.9,
+   "dps": 0.72,
+   "payout": 18.2,
+   "yield": null,
+   "dps_adj": 0.72
+  },
+  {
+   "p": 2019,
+   "rev": 2380.2,
+   "op": 241.4,
+   "ni": 167.0,
+   "assets": 3187.8,
+   "liab": 1667.7,
+   "equity": 1520.1,
+   "dps": 0.8,
+   "payout": 23.1,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2020,
+   "rev": 2181.1,
+   "op": 25.3,
+   "ni": 1.5,
+   "assets": 3227.2,
+   "liab": 1781.5,
+   "equity": 1445.7,
+   "dps": 0.8,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2021,
+   "rev": 1475.6,
+   "op": -248.6,
+   "ni": -229.6,
+   "assets": 2971.2,
+   "liab": 1578.9,
+   "equity": 1392.3,
+   "dps": 0.8,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2022,
+   "rev": 1836.3,
+   "op": -24.9,
+   "ni": -49.1,
+   "assets": 2932.3,
+   "liab": 1601.8,
+   "equity": 1330.5,
+   "dps": 0.8,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2023,
+   "rev": 2550.3,
+   "op": 133.1,
+   "ni": 56.4,
+   "assets": 3053.9,
+   "liab": 1657.8,
+   "equity": 1396.1,
+   "dps": 0.8,
+   "payout": 69.9,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2024,
+   "rev": 2759.7,
+   "op": 323.1,
+   "ni": 186.5,
+   "assets": 3291.7,
+   "liab": 1662.9,
+   "equity": 1628.8,
+   "dps": 0.8,
+   "payout": 21.4,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2025,
+   "rev": 2877.1,
+   "op": 521.8,
+   "ni": 376.0,
+   "assets": 3486.8,
+   "liab": 1599.8,
+   "equity": 1911.2,
+   "dps": 0.8,
+   "payout": 10.7,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2026,
+   "rev": 3124.2,
+   "op": 702.0,
+   "ni": 529.8,
+   "assets": 3744.7,
+   "liab": 1561.9,
+   "equity": 2182.8,
+   "dps": 0.8,
+   "payout": 7.6,
+   "yield": null,
+   "dps_adj": 0.8
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 798.7,
+   "op": 108.4,
+   "ni": 93.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 717.6,
+   "op": 113.6,
+   "ni": 84.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 676.9,
+   "op": 118.9,
+   "ni": 84.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 727.0,
+   "op": 137.8,
+   "ni": 95.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 755.6,
+   "op": 151.4,
+   "ni": 111.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 733.7,
+   "op": 153.3,
+   "ni": 122.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 728.0,
+   "op": 155.2,
+   "ni": 105.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 811.5,
+   "op": 186.5,
+   "ni": 139.6
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 851.0,
+   "op": 206.9,
+   "ni": 162.4
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 798.2,
+   "op": 196.4,
+   "ni": 162.5
+  }
+ ]
+}

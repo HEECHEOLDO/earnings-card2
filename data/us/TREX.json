@@ -1,0 +1,220 @@
+{
+ "name": "TREX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Trex Company, Inc.",
+ "code": "TREX",
+ "cik": [
+  "0001069878"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 479.6,
+   "op": 104.0,
+   "ni": 67.8,
+   "assets": 221.4,
+   "liab": 87.3,
+   "equity": 134.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 565.2,
+   "op": 142.4,
+   "ni": 95.1,
+   "assets": 326.2,
+   "liab": 95.0,
+   "equity": 231.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 684.2,
+   "op": 176.7,
+   "ni": 134.6,
+   "assets": 465.1,
+   "liab": 122.2,
+   "equity": 343.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 745.3,
+   "op": 188.2,
+   "ni": 144.7,
+   "assets": 592.2,
+   "liab": 143.1,
+   "equity": 449.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 880.8,
+   "op": 233.6,
+   "ni": 175.6,
+   "assets": 770.5,
+   "liab": 182.0,
+   "equity": 588.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1197.0,
+   "op": 275.4,
+   "ni": 208.7,
+   "assets": 920.3,
+   "liab": 195.3,
+   "equity": 725.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1106.0,
+   "op": 246.7,
+   "ni": 184.6,
+   "assets": 933.7,
+   "liab": 415.4,
+   "equity": 544.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1094.8,
+   "op": 274.6,
+   "ni": 204.1,
+   "assets": 932.9,
+   "liab": 216.2,
+   "equity": 741.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1151.4,
+   "op": 321.9,
+   "ni": 238.4,
+   "assets": 1374.0,
+   "liab": 486.8,
+   "equity": 850.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1174.3,
+   "op": 258.0,
+   "ni": 190.4,
+   "assets": 1453.4,
+   "liab": 419.2,
+   "equity": 1034.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 376.5,
+   "op": 116.9,
+   "ni": 87.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 233.7,
+   "op": 54.3,
+   "ni": 40.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 167.6,
+   "op": 31.7,
+   "ni": 21.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 340.0,
+   "op": 81.7,
+   "ni": 60.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 387.8,
+   "op": 102.4,
+   "ni": 75.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 285.3,
+   "op": 70.4,
+   "ni": 51.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 161.1,
+   "op": 3.5,
+   "ni": 2.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 343.4,
+   "op": 83.5,
+   "ni": 61.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 418.0,
+   "op": 86.2,
+   "ni": 61.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 359.5,
+   "op": 72.5,
+   "ni": 52.5
+  }
+ ]
+}

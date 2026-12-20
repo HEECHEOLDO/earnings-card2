@@ -1,0 +1,220 @@
+{
+ "name": "SBRA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SABRA HEALTH CARE REIT, INC.",
+ "code": "SBRA",
+ "cik": [
+  "0001492298"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 260.5,
+   "op": 70.2,
+   "ni": 70.3,
+   "assets": 2265.9,
+   "liab": 1250.3,
+   "equity": 1015.6,
+   "dps": 1.67,
+   "payout": 169.7,
+   "yield": null,
+   "dps_adj": 1.67
+  },
+  {
+   "p": 2017,
+   "rev": 408.3,
+   "op": 158.4,
+   "ni": 158.4,
+   "assets": 7032.3,
+   "liab": 3595.0,
+   "equity": 3432.8,
+   "dps": 1.73,
+   "payout": 115.0,
+   "yield": null,
+   "dps_adj": 1.73
+  },
+  {
+   "p": 2018,
+   "rev": 623.4,
+   "op": 279.1,
+   "ni": 279.1,
+   "assets": 6665.3,
+   "liab": 3410.6,
+   "equity": 3250.4,
+   "dps": 1.8,
+   "payout": 116.5,
+   "yield": null,
+   "dps_adj": 1.8
+  },
+  {
+   "p": 2019,
+   "rev": 661.7,
+   "op": 69.0,
+   "ni": 69.0,
+   "assets": 6069.3,
+   "liab": 2580.8,
+   "equity": 3488.5,
+   "dps": 1.8,
+   "payout": 486.2,
+   "yield": null,
+   "dps_adj": 1.8
+  },
+  {
+   "p": 2020,
+   "rev": 598.6,
+   "op": 138.4,
+   "ni": 138.4,
+   "assets": 5985.6,
+   "liab": 2576.4,
+   "equity": 3409.2,
+   "dps": 1.35,
+   "payout": 201.1,
+   "yield": null,
+   "dps_adj": 1.35
+  },
+  {
+   "p": 2021,
+   "rev": 569.5,
+   "op": 80.7,
+   "ni": -113.3,
+   "assets": 5966.7,
+   "liab": 2587.2,
+   "equity": 3379.5,
+   "dps": 1.2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2022,
+   "rev": 624.8,
+   "op": 21.7,
+   "ni": -77.6,
+   "assets": 5747.7,
+   "liab": 2691.3,
+   "equity": 3056.4,
+   "dps": 1.2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2023,
+   "rev": 647.5,
+   "op": 18.7,
+   "ni": 13.8,
+   "assets": 5386.1,
+   "liab": 2583.6,
+   "equity": 2802.5,
+   "dps": 1.2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2024,
+   "rev": 703.2,
+   "op": 128.1,
+   "ni": 126.7,
+   "assets": 5303.7,
+   "liab": 2562.4,
+   "equity": 2741.3,
+   "dps": 1.2,
+   "payout": 221.1,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2025,
+   "rev": 774.6,
+   "op": 153.4,
+   "ni": 155.6,
+   "assets": 5493.4,
+   "liab": 2669.6,
+   "equity": 2821.8,
+   "dps": 1.2,
+   "payout": 186.0,
+   "yield": null,
+   "dps_adj": 1.2
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 176.1,
+   "op": 24.3,
+   "ni": 24.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 178.0,
+   "op": 29.3,
+   "ni": 29.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 182.3,
+   "op": 47.2,
+   "ni": 46.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 183.5,
+   "op": 40.5,
+   "ni": 40.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 189.2,
+   "op": 65.2,
+   "ni": 65.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 190.0,
+   "op": 21.7,
+   "ni": 22.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 211.9,
+   "op": 26.0,
+   "ni": 27.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 221.8,
+   "op": 39.4,
+   "ni": 40.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 235.9,
+   "op": -26.8,
+   "ni": -25.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 249.6,
+   "op": 26.4,
+   "ni": 28.6
+  }
+ ]
+}

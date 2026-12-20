@@ -1,0 +1,220 @@
+{
+ "name": "IEP",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ICAHN ENTERPRISES L.P.",
+ "code": "IEP",
+ "cik": [
+  "0000813762"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 15511.0,
+   "op": -2373.0,
+   "ni": -1128.0,
+   "assets": 33371.0,
+   "liab": 25354.0,
+   "equity": 8017.0,
+   "dps": 6,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 6.0
+  },
+  {
+   "p": 2017,
+   "rev": 12619.0,
+   "op": 1866.0,
+   "ni": 2454.0,
+   "assets": 31801.0,
+   "liab": 20433.0,
+   "equity": 11486.0,
+   "dps": 6,
+   "payout": 3.3,
+   "yield": null,
+   "dps_adj": 6.0
+  },
+  {
+   "p": 2018,
+   "rev": 11777.0,
+   "op": 223.0,
+   "ni": 1482.0,
+   "assets": 23489.0,
+   "liab": 10509.0,
+   "equity": 12980.0,
+   "dps": null,
+   "payout": 6.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 8994.0,
+   "op": -1739.0,
+   "ni": -1098.0,
+   "assets": 24639.0,
+   "liab": 13697.0,
+   "equity": 11446.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 6123.0,
+   "op": -2584.0,
+   "ni": -1653.0,
+   "assets": 24989.0,
+   "liab": 15731.0,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 11338.0,
+   "op": -578.0,
+   "ni": -518.0,
+   "assets": 27746.0,
+   "liab": 18403.0,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 14196.0,
+   "op": 9.0,
+   "ni": -183.0,
+   "assets": 27914.0,
+   "liab": 18356.0,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 10934.0,
+   "op": -922.0,
+   "ni": -684.0,
+   "assets": 20858.0,
+   "liab": 14785.0,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 10020.0,
+   "op": -567.0,
+   "ni": -445.0,
+   "assets": 16279.0,
+   "liab": 11658.0,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 9658.0,
+   "op": -345.0,
+   "ni": -299.0,
+   "assets": 14215.0,
+   "liab": 10789.0,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2201.0,
+   "op": -482.0,
+   "ni": -331.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2791.0,
+   "op": 67.0,
+   "ni": 22.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2558.0,
+   "op": -133.0,
+   "ni": -98.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1867.0,
+   "op": -654.0,
+   "ni": -422.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2369.0,
+   "op": -246.0,
+   "ni": -165.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2725.0,
+   "op": 538.0,
+   "ni": 287.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2697.0,
+   "op": 17.0,
+   "ni": 1.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2206.0,
+   "op": -612.0,
+   "ni": -459.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2975.0,
+   "op": -386.0,
+   "ni": -355.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3171.0,
+   "op": -114.0,
+   "ni": -225.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "ALNY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ALNYLAM PHARMACEUTICALS, INC.",
+ "code": "ALNY",
+ "cik": [
+  "0001178670"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 47.2,
+   "op": -424.6,
+   "ni": -410.1,
+   "assets": 1262.8,
+   "liab": 342.6,
+   "equity": 920.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 89.9,
+   "op": -500.1,
+   "ni": -490.9,
+   "assets": 1994.7,
+   "liab": 228.3,
+   "equity": 1766.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 74.9,
+   "op": -814.7,
+   "ni": -761.5,
+   "assets": 1574.8,
+   "liab": 272.8,
+   "equity": 1302.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 219.8,
+   "op": -939.4,
+   "ni": -886.1,
+   "assets": 2395.1,
+   "liab": 956.4,
+   "equity": 1438.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 492.9,
+   "op": -828.4,
+   "ni": -858.3,
+   "assets": 3407.1,
+   "liab": 2390.8,
+   "equity": 1016.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 844.3,
+   "op": -708.7,
+   "ni": -852.8,
+   "assets": 3643.3,
+   "liab": 3055.1,
+   "equity": 588.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1037.4,
+   "op": -785.1,
+   "ni": -1131.2,
+   "assets": 3546.4,
+   "liab": 3704.6,
+   "equity": -158.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1828.3,
+   "op": -282.2,
+   "ni": -440.2,
+   "assets": 3829.9,
+   "liab": 4050.5,
+   "equity": -220.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2248.2,
+   "op": -176.9,
+   "ni": -278.2,
+   "assets": 4240.0,
+   "liab": 4172.9,
+   "equity": 67.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3713.9,
+   "op": 501.6,
+   "ni": 313.7,
+   "assets": 4966.3,
+   "liab": 4177.2,
+   "equity": 789.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 494.3,
+   "op": -43.4,
+   "ni": -65.9
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 659.8,
+   "op": 48.6,
+   "ni": -16.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 500.9,
+   "op": -76.9,
+   "ni": -111.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 593.2,
+   "op": -105.2,
+   "ni": -83.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 594.2,
+   "op": 18.1,
+   "ni": -18.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 773.7,
+   "op": -16.2,
+   "ni": -72.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1249.0,
+   "op": 368.0,
+   "ni": 292.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1097.0,
+   "op": 131.7,
+   "ni": 111.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1290.9,
+   "op": 231.4,
+   "ni": 164.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1458.1,
+   "op": 345.8,
+   "ni": 2167.3
+  }
+ ]
+}

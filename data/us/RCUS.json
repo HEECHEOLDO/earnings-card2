@@ -1,0 +1,212 @@
+{
+ "name": "RCUS",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Arcus Biosciences, Inc.",
+ "code": "RCUS",
+ "cik": [
+  "0001724521"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1.4,
+   "op": -53.4,
+   "ni": -53.1,
+   "assets": 190.5,
+   "liab": 36.6,
+   "equity": -72.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 8.4,
+   "op": -54.9,
+   "ni": -49.6,
+   "assets": 274.9,
+   "liab": 40.0,
+   "equity": 234.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 15.0,
+   "op": -88.7,
+   "ni": -84.7,
+   "assets": 203.1,
+   "liab": 39.3,
+   "equity": 164.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 78.0,
+   "op": -124.0,
+   "ni": -123.0,
+   "assets": 772.3,
+   "liab": 270.0,
+   "equity": 502.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 383.0,
+   "op": 54.0,
+   "ni": 53.0,
+   "assets": 1592.0,
+   "liab": 750.4,
+   "equity": 842.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 112.0,
+   "op": -280.0,
+   "ni": -267.0,
+   "assets": 1345.0,
+   "liab": 695.1,
+   "equity": 657.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 117.0,
+   "op": -340.0,
+   "ni": -307.0,
+   "assets": 1095.0,
+   "liab": null,
+   "equity": 462.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 258.0,
+   "op": -330.0,
+   "ni": -283.0,
+   "assets": 1150.0,
+   "liab": null,
+   "equity": 485.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 247.0,
+   "op": -386.0,
+   "ni": -353.0,
+   "assets": 1139.0,
+   "liab": null,
+   "equity": 631.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 39.0,
+   "op": -106.0,
+   "ni": -93.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 48.0,
+   "op": -105.0,
+   "ni": -92.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 26.0,
+   "op": -103.0,
+   "ni": -94.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 28.0,
+   "op": -122.0,
+   "ni": -112.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 160.0,
+   "op": -8.0,
+   "ni": 0.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 26.0,
+   "op": -142.0,
+   "ni": -135.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 33.0,
+   "op": -114.0,
+   "ni": -106.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 17.0,
+   "op": -134.0,
+   "ni": -128.0,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 33.0,
+   "op": -96.0,
+   "ni": -91.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 9.0,
+   "op": -131.0,
+   "ni": -128.0,
+   "restated": true
+  }
+ ]
+}

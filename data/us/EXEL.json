@@ -1,0 +1,220 @@
+{
+ "name": "EXEL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "EXELIXIS, INC.",
+ "code": "EXEL",
+ "cik": [
+  "0000939767"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 191.5,
+   "op": -28.1,
+   "ni": -70.2,
+   "assets": 595.7,
+   "liab": 506.4,
+   "equity": 89.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 452.5,
+   "op": 165.9,
+   "ni": 154.2,
+   "assets": 655.3,
+   "liab": 370.3,
+   "equity": 285.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 853.8,
+   "op": 438.9,
+   "ni": 690.1,
+   "assets": 1422.3,
+   "liab": 134.8,
+   "equity": 1287.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 967.8,
+   "op": 369.5,
+   "ni": 321.0,
+   "assets": 1885.7,
+   "liab": 199.7,
+   "equity": 1686.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 987.5,
+   "op": 110.1,
+   "ni": 111.8,
+   "assets": 2137.3,
+   "liab": 258.2,
+   "equity": 1879.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1435.0,
+   "op": 286.7,
+   "ni": 231.1,
+   "assets": 2616.2,
+   "liab": 405.6,
+   "equity": 2210.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1611.1,
+   "op": 201.5,
+   "ni": 182.3,
+   "assets": 3071.5,
+   "liab": 583.1,
+   "equity": 2488.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1830.2,
+   "op": 170.9,
+   "ni": 207.8,
+   "assets": 2942.4,
+   "liab": 678.4,
+   "equity": 2263.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2168.7,
+   "op": 604.6,
+   "ni": 521.3,
+   "assets": 2947.7,
+   "liab": 703.5,
+   "equity": 2244.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2320.1,
+   "op": 872.2,
+   "ni": 782.6,
+   "assets": 2844.4,
+   "liab": 683.1,
+   "equity": 2161.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 637.2,
+   "op": 275.9,
+   "ni": 226.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 539.5,
+   "op": 136.1,
+   "ni": 118.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 566.8,
+   "op": 163.2,
+   "ni": 139.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 555.4,
+   "op": 186.9,
+   "ni": 159.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 568.3,
+   "op": 213.6,
+   "ni": 184.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 597.8,
+   "op": 236.5,
+   "ni": 193.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 598.7,
+   "op": 235.2,
+   "ni": 244.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 610.8,
+   "op": 251.3,
+   "ni": 210.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 628.7,
+   "op": 248.4,
+   "ni": 212.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 658.7,
+   "op": 268.4,
+   "ni": 218.1
+  }
+ ]
+}

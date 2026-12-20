@@ -1,0 +1,155 @@
+{
+ "name": "FTRE",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Fortrea Holdings Inc.",
+ "code": "FTRE",
+ "cik": [
+  "0001965040"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 3057.5,
+   "op": 114.3,
+   "ni": 98.0,
+   "assets": null,
+   "liab": null,
+   "equity": 3261.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2837.0,
+   "op": 187.1,
+   "ni": 186.2,
+   "assets": 4287.9,
+   "liab": 945.3,
+   "equity": 3340.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2842.5,
+   "op": 32.0,
+   "ni": -25.2,
+   "assets": 4332.6,
+   "liab": 2618.5,
+   "equity": 1714.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2696.4,
+   "op": -161.9,
+   "ni": -328.5,
+   "assets": 3579.2,
+   "liab": 2216.8,
+   "equity": 1362.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2723.4,
+   "op": -872.6,
+   "ni": -986.2,
+   "assets": 2715.7,
+   "liab": 2152.2,
+   "equity": 563.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 662.4,
+   "op": -50.9,
+   "ni": -138.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 674.9,
+   "op": -18.0,
+   "ni": -27.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 697.0,
+   "op": -55.6,
+   "ni": -61.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 651.3,
+   "op": -520.1,
+   "ni": -562.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 710.3,
+   "op": -330.3,
+   "ni": -374.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 701.3,
+   "op": -8.6,
+   "ni": -15.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 660.5,
+   "op": -13.6,
+   "ni": -32.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 636.5,
+   "op": -3.4,
+   "ni": -23.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 678.2,
+   "op": 14.8,
+   "ni": -13.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 691.5,
+   "op": 15.0,
+   "ni": 0.6
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "name": "AMRZ",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Amrize Ltd",
+ "code": "AMRZ",
+ "cik": [
+  "0002035989"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 11677.0,
+   "op": 1888.0,
+   "ni": 955.0,
+   "assets": null,
+   "liab": null,
+   "equity": 9203.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 11704.0,
+   "op": 2195.0,
+   "ni": 1273.0,
+   "assets": 23805.0,
+   "liab": 13891.0,
+   "equity": 9779.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 11815.0,
+   "op": 1906.0,
+   "ni": 1191.0,
+   "assets": 24209.0,
+   "liab": 11088.0,
+   "equity": 13121.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3243.0,
+   "op": 754.0,
+   "ni": 473.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3446.0,
+   "op": 844.0,
+   "ni": 552.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2089.0,
+   "op": -5.0,
+   "ni": -94.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3218.0,
+   "op": 657.0,
+   "ni": 416.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3690.0,
+   "op": 783.0,
+   "ni": 540.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2818.0,
+   "op": 471.0,
+   "ni": 320.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2181.0,
+   "op": -72.0,
+   "ni": -107.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3494.0,
+   "op": 711.0,
+   "ni": 476.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3771.0,
+   "op": 793.0,
+   "ni": 558.0
+  }
+ ]
+}

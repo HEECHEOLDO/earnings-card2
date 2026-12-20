@@ -1,0 +1,220 @@
+{
+ "name": "AMRX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Amneal Pharmaceuticals, Inc.",
+ "code": "AMRX",
+ "cik": [
+  "0001723128"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1018.2,
+   "op": 284.9,
+   "ni": 209.4,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": 95.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1033.7,
+   "op": 245.1,
+   "ni": 169.3,
+   "assets": 1341.9,
+   "liab": 0.0,
+   "equity": 0.0,
+   "dps": null,
+   "payout": 221.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1663.0,
+   "op": -19.7,
+   "ni": -201.3,
+   "assets": 4352.7,
+   "liab": 0.0,
+   "equity": 896.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1626.4,
+   "op": -248.7,
+   "ni": -603.6,
+   "assets": 3665.9,
+   "liab": null,
+   "equity": 346.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1992.5,
+   "op": 91.2,
+   "ni": 68.6,
+   "assets": 4006.0,
+   "liab": null,
+   "equity": 344.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2093.7,
+   "op": 152.7,
+   "ni": 20.2,
+   "assets": 3939.7,
+   "liab": null,
+   "equity": 367.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2212.3,
+   "op": -94.9,
+   "ni": -254.8,
+   "assets": 3799.3,
+   "liab": null,
+   "equity": 184.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2393.6,
+   "op": 204.4,
+   "ni": -48.7,
+   "assets": 3472.6,
+   "liab": null,
+   "equity": 20.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2794.0,
+   "op": 249.3,
+   "ni": -73.9,
+   "assets": 3501.4,
+   "liab": null,
+   "equity": -109.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3018.8,
+   "op": 394.1,
+   "ni": 127.9,
+   "assets": 3678.3,
+   "liab": null,
+   "equity": -71.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 701.8,
+   "op": 95.5,
+   "ni": 16.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 702.5,
+   "op": 88.8,
+   "ni": 11.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 730.5,
+   "op": 75.8,
+   "ni": -20.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 695.4,
+   "op": 100.3,
+   "ni": 24.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 724.5,
+   "op": 111.4,
+   "ni": 35.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 784.5,
+   "op": 70.3,
+   "ni": 18.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 814.3,
+   "op": 112.0,
+   "ni": 49.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 722.5,
+   "op": 141.8,
+   "ni": 78.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 796.2,
+   "op": 129.8,
+   "ni": 69.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 862.7,
+   "op": 95.4,
+   "ni": 12.3
+  }
+ ]
+}

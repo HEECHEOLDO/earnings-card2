@@ -1,0 +1,220 @@
+{
+ "name": "VECO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "VEECO INSTRUMENTS INC.",
+ "code": "VECO",
+ "cik": [
+  "0000103145"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 331.7,
+   "op": -120.2,
+   "ni": -122.0,
+   "assets": 758.5,
+   "liab": 163.9,
+   "equity": 601.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 475.7,
+   "op": -71.9,
+   "ni": -51.4,
+   "assets": 1387.5,
+   "liab": 547.4,
+   "equity": 840.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 542.1,
+   "op": -415.5,
+   "ni": -407.1,
+   "assets": 900.8,
+   "liab": 463.0,
+   "equity": 437.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 419.3,
+   "op": -39.6,
+   "ni": -78.7,
+   "assets": 818.1,
+   "liab": 443.6,
+   "equity": 374.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 454.2,
+   "op": 22.6,
+   "ni": -8.4,
+   "assets": 898.1,
+   "liab": 489.7,
+   "equity": 408.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 583.3,
+   "op": 56.7,
+   "ni": 26.0,
+   "assets": 899.0,
+   "liab": 461.3,
+   "equity": 437.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 646.1,
+   "op": 60.3,
+   "ni": 166.9,
+   "assets": 1128.2,
+   "liab": 550.4,
+   "equity": 577.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 666.4,
+   "op": 69.9,
+   "ni": -30.4,
+   "assets": 1229.0,
+   "liab": 556.6,
+   "equity": 672.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 717.3,
+   "op": 67.0,
+   "ni": 73.7,
+   "assets": 1251.6,
+   "liab": 480.8,
+   "equity": 770.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 664.3,
+   "op": 35.7,
+   "ni": 35.4,
+   "assets": 1325.8,
+   "liab": 440.3,
+   "equity": 885.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 175.9,
+   "op": 16.7,
+   "ni": 14.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 184.8,
+   "op": 24.3,
+   "ni": 22.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 182.1,
+   "op": 3.9,
+   "ni": null
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 167.3,
+   "op": 14.1,
+   "ni": 11.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 166.1,
+   "op": 12.4,
+   "ni": 11.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 165.9,
+   "op": 10.6,
+   "ni": 10.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 165.0,
+   "op": -1.4,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 158.3,
+   "op": -2.7,
+   "ni": -0.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 193.5,
+   "op": 11.9,
+   "ni": 11.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 209.4,
+   "op": 14.1,
+   "ni": 13.6
+  }
+ ]
+}

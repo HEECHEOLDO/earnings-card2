@@ -1,0 +1,220 @@
+{
+ "name": "GH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "GUARDANT HEALTH, INC.",
+ "code": "GH",
+ "cik": [
+  "0001576280"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 25.2,
+   "op": -43.8,
+   "ni": -46.1,
+   "assets": null,
+   "liab": null,
+   "equity": 79.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 49.8,
+   "op": -76.6,
+   "ni": -83.2,
+   "assets": 342.9,
+   "liab": 34.3,
+   "equity": 308.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 90.6,
+   "op": -92.9,
+   "ni": -84.3,
+   "assets": 587.4,
+   "liab": 62.5,
+   "equity": 483.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 214.4,
+   "op": -82.4,
+   "ni": -67.9,
+   "assets": 962.5,
+   "liab": 114.5,
+   "equity": 798.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 286.7,
+   "op": -254.9,
+   "ni": -246.3,
+   "assets": 2271.8,
+   "liab": 916.2,
+   "equity": 1298.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 373.7,
+   "op": -411.0,
+   "ni": -384.8,
+   "assets": 2204.5,
+   "liab": 1559.5,
+   "equity": 645.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 449.5,
+   "op": -544.4,
+   "ni": -654.6,
+   "assets": 1610.0,
+   "liab": 1549.8,
+   "equity": 60.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 563.9,
+   "op": -564.7,
+   "ni": -479.4,
+   "assets": 1786.4,
+   "liab": 1627.7,
+   "equity": 158.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 739.0,
+   "op": -443.6,
+   "ni": -436.4,
+   "assets": 1485.6,
+   "liab": 1625.3,
+   "equity": -139.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 982.0,
+   "op": -437.2,
+   "ni": -416.3,
+   "assets": 2013.7,
+   "liab": 2113.0,
+   "equity": -99.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 177.2,
+   "op": -100.6,
+   "ni": -102.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 191.5,
+   "op": -117.3,
+   "ni": -107.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 201.8,
+   "op": -126.0,
+   "ni": -111.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 203.5,
+   "op": -111.0,
+   "ni": -95.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 232.1,
+   "op": -106.4,
+   "ni": -99.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 265.2,
+   "op": -99.0,
+   "ni": -92.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 281.3,
+   "op": -120.8,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 301.7,
+   "op": -121.3,
+   "ni": -112.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 335.0,
+   "op": -129.1,
+   "ni": -120.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 361.0,
+   "op": -132.8,
+   "ni": -124.4
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "NVT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "nVent Electric plc",
+ "code": "NVT",
+ "cik": [
+  "0001720635"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2116.0,
+   "op": 332.8,
+   "ni": 259.1,
+   "assets": 4493.8,
+   "liab": null,
+   "equity": 3485.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2097.9,
+   "op": 316.1,
+   "ni": 361.7,
+   "assets": 4725.0,
+   "liab": 933.7,
+   "equity": 3791.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2213.6,
+   "op": 310.8,
+   "ni": 230.8,
+   "assets": 4552.7,
+   "liab": 1865.6,
+   "equity": 2687.1,
+   "dps": 0.35,
+   "payout": 27.3,
+   "yield": null,
+   "dps_adj": 0.35
+  },
+  {
+   "p": 2019,
+   "rev": 2204.0,
+   "op": 333.1,
+   "ni": 222.7,
+   "assets": 4640.3,
+   "liab": 2047.8,
+   "equity": 2592.5,
+   "dps": 0.7,
+   "payout": 54.2,
+   "yield": null,
+   "dps_adj": 0.7
+  },
+  {
+   "p": 2020,
+   "rev": 1998.6,
+   "op": 38.4,
+   "ni": -47.2,
+   "assets": 4366.1,
+   "liab": 1956.3,
+   "equity": 2409.8,
+   "dps": 0.7,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.7
+  },
+  {
+   "p": 2021,
+   "rev": 2462.0,
+   "op": 355.4,
+   "ni": 272.9,
+   "assets": 4674.2,
+   "liab": 2178.1,
+   "equity": 2496.1,
+   "dps": 0.7,
+   "payout": 43.1,
+   "yield": null,
+   "dps_adj": 0.7
+  },
+  {
+   "p": 2022,
+   "rev": 2295.1,
+   "op": 309.0,
+   "ni": 399.8,
+   "assets": 4902.2,
+   "liab": 2170.5,
+   "equity": 2731.7,
+   "dps": 0.7,
+   "payout": 29.3,
+   "yield": null,
+   "dps_adj": 0.7
+  },
+  {
+   "p": 2023,
+   "rev": 2668.9,
+   "op": 462.7,
+   "ni": 567.1,
+   "assets": 6161.7,
+   "liab": 3019.6,
+   "equity": 3142.1,
+   "dps": 0.7,
+   "payout": 20.6,
+   "yield": null,
+   "dps_adj": 0.7
+  },
+  {
+   "p": 2024,
+   "rev": 3006.1,
+   "op": 527.1,
+   "ni": 331.8,
+   "assets": 6734.9,
+   "liab": 3497.3,
+   "equity": 3237.6,
+   "dps": 0.76,
+   "payout": 38.2,
+   "yield": null,
+   "dps_adj": 0.76
+  },
+  {
+   "p": 2025,
+   "rev": 3893.1,
+   "op": 616.8,
+   "ni": 710.2,
+   "assets": 6851.9,
+   "liab": 3121.7,
+   "equity": 3730.2,
+   "dps": 0.8,
+   "payout": 18.4,
+   "yield": null,
+   "dps_adj": 0.8
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 739.8,
+   "op": 144.9,
+   "ni": 111.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 782.0,
+   "op": 133.2,
+   "ni": 105.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 752.2,
+   "op": 117.1,
+   "ni": 10.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 809.3,
+   "op": 130.0,
+   "ni": 360.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 963.1,
+   "op": 156.7,
+   "ni": 109.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1054.0,
+   "op": 166.3,
+   "ni": 121.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1066.7,
+   "op": 163.8,
+   "ni": 118.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1242.0,
+   "op": 195.7,
+   "ni": 142.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1471.3,
+   "op": 300.7,
+   "ni": 215.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1514.9,
+   "op": 282.3,
+   "ni": 202.4
+  }
+ ]
+}

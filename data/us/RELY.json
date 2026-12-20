@@ -1,0 +1,181 @@
+{
+ "name": "RELY",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Remitly Global, Inc.",
+ "code": "RELY",
+ "cik": [
+  "0001782170"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 126.6,
+   "op": -50.6,
+   "ni": -51.4,
+   "assets": null,
+   "liab": null,
+   "equity": -186.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 257.0,
+   "op": -29.2,
+   "ni": -32.6,
+   "assets": 363.0,
+   "liab": 186.6,
+   "equity": -211.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 458.6,
+   "op": -39.7,
+   "ni": -38.8,
+   "assets": 625.7,
+   "liab": 145.3,
+   "equity": 480.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 653.6,
+   "op": -121.0,
+   "ni": -114.0,
+   "assets": 696.0,
+   "liab": 215.9,
+   "equity": 480.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 944.3,
+   "op": -114.2,
+   "ni": -117.8,
+   "assets": 1036.3,
+   "liab": 507.0,
+   "equity": 529.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1264.0,
+   "op": -39.1,
+   "ni": -37.0,
+   "assets": 1012.9,
+   "liab": 347.4,
+   "equity": 665.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1635.1,
+   "op": 77.5,
+   "ni": 67.9,
+   "assets": 1458.7,
+   "liab": 589.9,
+   "equity": 868.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 306.4,
+   "op": -15.8,
+   "ni": -12.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 336.5,
+   "op": 0.4,
+   "ni": 1.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 351.9,
+   "op": -3.7,
+   "ni": -5.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 361.6,
+   "op": 12.2,
+   "ni": 11.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 411.9,
+   "op": 14.6,
+   "ni": 6.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 419.5,
+   "op": 11.8,
+   "ni": 8.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 442.2,
+   "op": 38.8,
+   "ni": 41.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 452.8,
+   "op": 53.7,
+   "ni": 49.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 495.2,
+   "op": 66.7,
+   "ni": 205.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 509.8,
+   "op": 69.4,
+   "ni": 67.6
+  }
+ ]
+}

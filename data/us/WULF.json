@@ -1,0 +1,223 @@
+{
+ "name": "WULF",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "TERAWULF INC.",
+ "code": "WULF",
+ "cik": [
+  "0001083301"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2015,
+   "rev": 17.6,
+   "op": 0.2,
+   "ni": 0.1,
+   "assets": 15.0,
+   "liab": 1.5,
+   "equity": 13.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2016,
+   "rev": 17.6,
+   "op": -0.0,
+   "ni": -0.1,
+   "assets": 18.3,
+   "liab": 4.8,
+   "equity": 13.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 17.2,
+   "op": -0.5,
+   "ni": -0.2,
+   "assets": 16.9,
+   "liab": 4.0,
+   "equity": 13.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 18.2,
+   "op": 0.2,
+   "ni": 0.1,
+   "assets": 17.4,
+   "liab": 4.3,
+   "equity": 13.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 17.6,
+   "op": -1.0,
+   "ni": -0.8,
+   "assets": 16.9,
+   "liab": 4.6,
+   "equity": 12.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 13.4,
+   "op": -1.8,
+   "ni": -0.4,
+   "assets": 15.4,
+   "liab": 3.6,
+   "equity": 11.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 15.0,
+   "op": -43.7,
+   "ni": -90.8,
+   "assets": 317.7,
+   "liab": 199.9,
+   "equity": 117.8,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2023,
+   "rev": 69.2,
+   "op": -29.4,
+   "ni": -73.4,
+   "assets": 378.1,
+   "liab": 155.6,
+   "equity": 222.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 140.1,
+   "op": -76.2,
+   "ni": -72.4,
+   "assets": 787.5,
+   "liab": 543.1,
+   "equity": 244.4,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2025,
+   "rev": 151.6,
+   "op": -186.2,
+   "ni": -661.4,
+   "assets": 6558.2,
+   "liab": 6417.7,
+   "equity": 140.4,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 35.6,
+   "op": -6.8,
+   "ni": -10.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 27.1,
+   "op": -15.7,
+   "ni": -22.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 35.0,
+   "op": -51.4,
+   "ni": -29.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 34.4,
+   "op": -59.6,
+   "ni": -61.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 47.6,
+   "op": -15.6,
+   "ni": -18.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 43.4,
+   "op": -24.7,
+   "ni": -455.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 26.1,
+   "op": -86.3,
+   "ni": -126.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 34.0,
+   "op": -162.1,
+   "ni": -427.6,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 44.8,
+   "op": -140.4,
+   "ni": -939.9,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 76.2,
+   "op": -88.2,
+   "ni": 709.9,
+   "restated": true
+  }
+ ]
+}

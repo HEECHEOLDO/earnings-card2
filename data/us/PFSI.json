@@ -1,0 +1,228 @@
+{
+ "name": "PFSI",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "PennyMac Financial Services, Inc.",
+ "code": "PFSI",
+ "cik": [
+  "0001745916"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 931.9,
+   "op": 383.1,
+   "ni": 66.1,
+   "assets": null,
+   "liab": null,
+   "equity": 1399.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 955.5,
+   "op": 335.9,
+   "ni": 100.8,
+   "assets": 7368.1,
+   "liab": 5648.4,
+   "equity": 1719.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 984.6,
+   "op": 267.7,
+   "ni": 87.7,
+   "assets": 7478.6,
+   "liab": 5824.8,
+   "equity": 1653.8,
+   "dps": 0.4,
+   "payout": 11.5,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2019,
+   "rev": 1477.4,
+   "op": 529.4,
+   "ni": 393.0,
+   "assets": 10204.0,
+   "liab": 8142.5,
+   "equity": 2061.5,
+   "dps": null,
+   "payout": 2.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3705.6,
+   "op": 2240.6,
+   "ni": 1646.9,
+   "assets": 31597.8,
+   "liab": 28208.4,
+   "equity": 3389.4,
+   "dps": null,
+   "payout": 1.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3167.4,
+   "op": 1359.2,
+   "ni": 1003.5,
+   "assets": 18776.6,
+   "liab": 15358.3,
+   "equity": 3418.3,
+   "dps": null,
+   "payout": 5.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1985.8,
+   "op": 665.2,
+   "ni": 475.5,
+   "assets": 16822.6,
+   "liab": 13351.5,
+   "equity": 3471.0,
+   "dps": 0.8,
+   "payout": 11.5,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2023,
+   "rev": 1401.7,
+   "op": 183.6,
+   "ni": 144.7,
+   "assets": 18844.6,
+   "liab": 15306.0,
+   "equity": 3538.6,
+   "dps": 0.8,
+   "payout": 28.7,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2024,
+   "rev": 1593.7,
+   "op": 401.0,
+   "ni": 311.4,
+   "assets": 26086.9,
+   "liab": 22257.2,
+   "equity": 3829.7,
+   "dps": 1,
+   "payout": 16.7,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2025,
+   "rev": 2046.5,
+   "op": 551.4,
+   "ni": 501.1,
+   "assets": 29388.7,
+   "liab": 25079.7,
+   "equity": 4309.0,
+   "dps": 1.2,
+   "payout": 12.5,
+   "yield": null,
+   "dps_adj": 1.2
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 406.1,
+   "op": 133.9,
+   "ni": 98.3,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 411.8,
+   "op": 93.9,
+   "ni": 69.4,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 470.1,
+   "op": 129.4,
+   "ni": 104.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 430.9,
+   "op": 104.2,
+   "ni": 76.3,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 444.7,
+   "op": 76.4,
+   "ni": 136.5,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 632.9,
+   "op": 236.4,
+   "ni": 181.5,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 538.0,
+   "op": 134.4,
+   "ni": 106.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 545.0,
+   "op": 104.7,
+   "ni": 82.3,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 497.0,
+   "op": 31.5,
+   "ni": 21.7,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 468.8,
+   "op": 42.5,
+   "ni": 28.7,
+   "restated": true
+  }
+ ]
+}

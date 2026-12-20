@@ -1,0 +1,220 @@
+{
+ "name": "MXL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MaxLinear, Inc.",
+ "code": "MXL",
+ "cik": [
+  "0001288469"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 387.8,
+   "op": 63.1,
+   "ni": 61.3,
+   "assets": 422.7,
+   "liab": 70.2,
+   "equity": 352.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 420.3,
+   "op": -21.7,
+   "ni": -9.2,
+   "assets": 824.9,
+   "liab": 437.4,
+   "equity": 387.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 385.0,
+   "op": -19.1,
+   "ni": -26.2,
+   "assets": 743.6,
+   "liab": 343.7,
+   "equity": 399.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 317.2,
+   "op": -22.1,
+   "ni": -19.9,
+   "assets": 705.8,
+   "liab": 290.9,
+   "equity": 414.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 478.6,
+   "op": -101.1,
+   "ni": -98.6,
+   "assets": 1022.4,
+   "liab": 631.3,
+   "equity": 391.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 892.4,
+   "op": 65.2,
+   "ni": 42.0,
+   "assets": 1050.4,
+   "liab": 561.2,
+   "equity": 489.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1120.3,
+   "op": 180.2,
+   "ni": 125.0,
+   "assets": 1180.0,
+   "liab": 503.6,
+   "equity": 676.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 693.3,
+   "op": -38.2,
+   "ni": -73.1,
+   "assets": 1080.3,
+   "liab": 394.0,
+   "equity": 686.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 360.5,
+   "op": -223.4,
+   "ni": -245.2,
+   "assets": 864.6,
+   "liab": 348.4,
+   "equity": 516.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 467.6,
+   "op": -126.9,
+   "ni": -136.7,
+   "assets": 796.4,
+   "liab": 344.5,
+   "equity": 451.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 92.0,
+   "op": -40.8,
+   "ni": -39.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 81.1,
+   "op": -66.7,
+   "ni": -75.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 92.2,
+   "op": -41.2,
+   "ni": -57.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 95.9,
+   "op": -46.1,
+   "ni": -49.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 108.8,
+   "op": -24.6,
+   "ni": -26.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 126.5,
+   "op": -41.3,
+   "ni": -45.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 136.4,
+   "op": -14.9,
+   "ni": -14.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 137.2,
+   "op": -17.2,
+   "ni": -45.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 168.8,
+   "op": -4.2,
+   "ni": 1.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 218.1,
+   "op": 30.2,
+   "ni": 28.9
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "CSW",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CSW INDUSTRIALS, INC.",
+ "code": "CSW",
+ "cik": [
+  "0001624794"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 287.5,
+   "op": 32.0,
+   "ni": 11.1,
+   "assets": 398.4,
+   "liab": 126.0,
+   "equity": 272.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 326.2,
+   "op": 49.7,
+   "ni": -11.9,
+   "assets": 340.8,
+   "liab": 75.1,
+   "equity": 265.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 350.2,
+   "op": 60.4,
+   "ni": 45.6,
+   "assets": 352.6,
+   "liab": 88.9,
+   "equity": 267.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 385.9,
+   "op": 65.9,
+   "ni": 45.7,
+   "assets": 374.1,
+   "liab": 92.5,
+   "equity": 402.7,
+   "dps": null,
+   "payout": 17.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 419.2,
+   "op": 59.2,
+   "ni": 40.1,
+   "assets": 879.5,
+   "liab": 464.1,
+   "equity": 415.4,
+   "dps": null,
+   "payout": 20.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 626.4,
+   "op": 97.4,
+   "ni": 66.4,
+   "assets": 995.4,
+   "liab": 510.9,
+   "equity": 469.1,
+   "dps": null,
+   "payout": 14.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 757.9,
+   "op": 139.1,
+   "ni": 96.4,
+   "assets": 1043.5,
+   "liab": 499.3,
+   "equity": 525.7,
+   "dps": null,
+   "payout": 10.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 792.8,
+   "op": 159.1,
+   "ni": 101.6,
+   "assets": 1043.3,
+   "liab": 408.2,
+   "equity": 615.7,
+   "dps": null,
+   "payout": 11.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 878.3,
+   "op": 181.2,
+   "ni": 136.7,
+   "assets": 1379.1,
+   "liab": 286.6,
+   "equity": 1130.0,
+   "dps": null,
+   "payout": 10.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1082.5,
+   "op": 168.5,
+   "ni": 112.0,
+   "assets": 2328.9,
+   "liab": 1191.9,
+   "equity": 1117.5,
+   "dps": null,
+   "payout": 16.1,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 226.2,
+   "op": 55.1,
+   "ni": 38.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 227.9,
+   "op": 51.5,
+   "ni": 36.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 193.6,
+   "op": 29.6,
+   "ni": 26.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 230.5,
+   "op": 45.0,
+   "ni": 35.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 263.6,
+   "op": 54.9,
+   "ni": 40.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 277.0,
+   "op": 56.8,
+   "ni": 40.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 233.0,
+   "op": 17.3,
+   "ni": 10.3
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 309.0,
+   "op": 39.5,
+   "ni": 20.2
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 350.6,
+   "op": 79.9,
+   "ni": 49.8
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 361.4,
+   "op": 75.5,
+   "ni": 47.3
+  }
+ ]
+}

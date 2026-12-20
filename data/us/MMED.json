@@ -1,0 +1,108 @@
+{
+ "name": "MMED",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MiniMed Group, Inc.",
+ "code": "MMED",
+ "cik": [
+  "0002062583"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 4,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2024,
+   "rev": 2469.0,
+   "op": -69.0,
+   "ni": -112.0,
+   "assets": null,
+   "liab": null,
+   "equity": 3448.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2715.0,
+   "op": -146.0,
+   "ni": -213.0,
+   "assets": 4201.0,
+   "liab": 871.0,
+   "equity": 3537.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 3102.0,
+   "op": -190.0,
+   "ni": -333.0,
+   "assets": 4718.0,
+   "liab": 1098.0,
+   "equity": 3620.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 687.0,
+   "op": 21.0,
+   "ni": -10.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 723.0,
+   "op": -13.0,
+   "ni": -19.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 752.0,
+   "op": 16.0,
+   "ni": -10.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 790.0,
+   "op": -100.0,
+   "ni": -119.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 837.0,
+   "op": -93.0,
+   "ni": -185.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 843.0,
+   "op": 5.0,
+   "ni": 0.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 822.0,
+   "op": 53.0,
+   "ni": 22.0
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "name": "PHIN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PHINIA INC.",
+ "code": "PHIN",
+ "cik": [
+  "0001968915"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 3227.0,
+   "op": 174.0,
+   "ni": 152.0,
+   "assets": 4182.0,
+   "liab": null,
+   "equity": 1712.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3348.0,
+   "op": 318.0,
+   "ni": 262.0,
+   "assets": 4074.0,
+   "liab": 2431.0,
+   "equity": 1643.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3500.0,
+   "op": 241.0,
+   "ni": 102.0,
+   "assets": 4041.0,
+   "liab": 2154.0,
+   "equity": 1887.0,
+   "dps": 0.5,
+   "payout": 22.5,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2024,
+   "rev": 3403.0,
+   "op": 259.0,
+   "ni": 79.0,
+   "assets": 3768.0,
+   "liab": 2194.0,
+   "equity": 1574.0,
+   "dps": 1,
+   "payout": 55.7,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2025,
+   "rev": 3483.0,
+   "op": 254.0,
+   "ni": 130.0,
+   "assets": 3817.0,
+   "liab": 2230.0,
+   "equity": 1587.0,
+   "dps": 1.08,
+   "payout": 32.3,
+   "yield": null,
+   "dps_adj": 1.08
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 868.0,
+   "op": 71.0,
+   "ni": 14.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 839.0,
+   "op": 66.0,
+   "ni": 31.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 833.0,
+   "op": 51.0,
+   "ni": 5.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 796.0,
+   "op": 62.0,
+   "ni": 26.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 890.0,
+   "op": 89.0,
+   "ni": 46.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 908.0,
+   "op": 34.0,
+   "ni": 13.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 889.0,
+   "op": 69.0,
+   "ni": 45.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 878.0,
+   "op": 69.0,
+   "ni": 37.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 940.0,
+   "op": 80.0,
+   "ni": 40.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 912.0,
+   "op": 84.0,
+   "ni": 67.0
+  }
+ ]
+}

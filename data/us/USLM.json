@@ -1,0 +1,220 @@
+{
+ "name": "USLM",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "UNITED STATES LIME & MINERALS INC",
+ "code": "USLM",
+ "cik": [
+  "0000082020"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 139.3,
+   "op": 23.5,
+   "ni": 17.8,
+   "assets": 210.2,
+   "liab": 30.5,
+   "equity": 179.6,
+   "dps": 0.5,
+   "payout": 15.7,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2017,
+   "rev": 144.8,
+   "op": 24.2,
+   "ni": 27.1,
+   "assets": 228.4,
+   "liab": 23.2,
+   "equity": 205.3,
+   "dps": 0.54,
+   "payout": 11.1,
+   "yield": null,
+   "dps_adj": 0.108
+  },
+  {
+   "p": 2018,
+   "rev": 144.4,
+   "op": 20.0,
+   "ni": 19.7,
+   "assets": 244.7,
+   "liab": 21.7,
+   "equity": 223.0,
+   "dps": 0.54,
+   "payout": 15.4,
+   "yield": null,
+   "dps_adj": 0.108
+  },
+  {
+   "p": 2019,
+   "rev": 158.3,
+   "op": 29.2,
+   "ni": 26.1,
+   "assets": 247.0,
+   "liab": 29.9,
+   "equity": 217.1,
+   "dps": 5.89,
+   "payout": 126.9,
+   "yield": null,
+   "dps_adj": 1.178
+  },
+  {
+   "p": 2020,
+   "rev": 160.7,
+   "op": 33.9,
+   "ni": 28.2,
+   "assets": 279.1,
+   "liab": 35.9,
+   "equity": 243.2,
+   "dps": 0.64,
+   "payout": 12.8,
+   "yield": null,
+   "dps_adj": 0.128
+  },
+  {
+   "p": 2021,
+   "rev": 189.3,
+   "op": 46.4,
+   "ni": 37.0,
+   "assets": 316.2,
+   "liab": 38.0,
+   "equity": 278.2,
+   "dps": 0.64,
+   "payout": 9.8,
+   "yield": null,
+   "dps_adj": 0.128
+  },
+  {
+   "p": 2022,
+   "rev": 236.2,
+   "op": 54.8,
+   "ni": 45.4,
+   "assets": 367.8,
+   "liab": 46.7,
+   "equity": 321.1,
+   "dps": 0.16,
+   "payout": 10.0,
+   "yield": null,
+   "dps_adj": 0.16
+  },
+  {
+   "p": 2023,
+   "rev": 281.3,
+   "op": 85.4,
+   "ni": 74.5,
+   "assets": 440.6,
+   "liab": 47.5,
+   "equity": 393.1,
+   "dps": 0.16,
+   "payout": 6.1,
+   "yield": null,
+   "dps_adj": 0.16
+  },
+  {
+   "p": 2024,
+   "rev": 317.7,
+   "op": 124.9,
+   "ni": 108.8,
+   "assets": 543.2,
+   "liab": 45.4,
+   "equity": 497.7,
+   "dps": 0.2,
+   "payout": 5.3,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2025,
+   "rev": 372.7,
+   "op": 157.9,
+   "ni": 134.3,
+   "assets": 681.0,
+   "liab": 50.3,
+   "equity": 630.8,
+   "dps": 0.24,
+   "payout": 5.1,
+   "yield": null,
+   "dps_adj": 0.24
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 76.5,
+   "op": 29.9,
+   "ni": 26.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 89.4,
+   "op": 38.1,
+   "ni": 33.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 80.1,
+   "op": 31.1,
+   "ni": 27.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 91.3,
+   "op": 39.9,
+   "ni": 34.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 91.5,
+   "op": 35.7,
+   "ni": 30.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 102.0,
+   "op": 46.3,
+   "ni": 38.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 87.9,
+   "op": 36.0,
+   "ni": 30.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 87.8,
+   "op": 35.8,
+   "ni": 30.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 99.1,
+   "op": 40.7,
+   "ni": 34.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 106.2,
+   "op": 44.7,
+   "ni": 38.0
+  }
+ ]
+}

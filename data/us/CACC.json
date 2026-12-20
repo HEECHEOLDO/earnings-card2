@@ -1,0 +1,220 @@
+{
+ "name": "CACC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CREDIT ACCEPTANCE CORP",
+ "code": "CACC",
+ "cik": [
+  "0000885550"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 969.2,
+   "op": 531.2,
+   "ni": 332.8,
+   "assets": 4218.0,
+   "liab": 3044.3,
+   "equity": 1173.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1110.0,
+   "op": 583.8,
+   "ni": 470.2,
+   "assets": 4985.6,
+   "liab": 3449.8,
+   "equity": 1535.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1285.8,
+   "op": 755.1,
+   "ni": 574.0,
+   "assets": 6237.4,
+   "liab": 4246.5,
+   "equity": 1990.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1489.0,
+   "op": 855.9,
+   "ni": 656.1,
+   "assets": 7423.2,
+   "liab": 5067.9,
+   "equity": 2355.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1669.3,
+   "op": 549.5,
+   "ni": 421.0,
+   "assets": 7489.0,
+   "liab": 5186.5,
+   "equity": 2302.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1856.0,
+   "op": 1260.9,
+   "ni": 958.3,
+   "assets": 7050.9,
+   "liab": 5226.7,
+   "equity": 1824.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1832.4,
+   "op": 711.7,
+   "ni": 535.8,
+   "assets": 6904.7,
+   "liab": 5280.7,
+   "equity": 1624.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1901.9,
+   "op": 367.6,
+   "ni": 286.1,
+   "assets": 7610.2,
+   "liab": 5856.5,
+   "equity": 1753.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2162.4,
+   "op": 329.5,
+   "ni": 247.9,
+   "assets": 8854.6,
+   "liab": 7105.0,
+   "equity": 1749.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2317.2,
+   "op": 565.4,
+   "ni": 423.9,
+   "assets": 8631.7,
+   "liab": 7108.1,
+   "equity": 1523.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 538.2,
+   "op": -55.3,
+   "ni": -47.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 550.3,
+   "op": 106.5,
+   "ni": 78.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 565.9,
+   "op": 191.9,
+   "ni": 151.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 571.1,
+   "op": 141.7,
+   "ni": 106.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 583.8,
+   "op": 117.8,
+   "ni": 87.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 582.4,
+   "op": 148.9,
+   "ni": 108.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 579.9,
+   "op": 157.0,
+   "ni": 122.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 580.0,
+   "op": 175.0,
+   "ni": 135.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 587.4,
+   "op": 168.6,
+   "ni": 135.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 594.6,
+   "op": -73.5,
+   "ni": -56.6
+  }
+ ]
+}

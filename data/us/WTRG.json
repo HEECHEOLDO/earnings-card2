@@ -1,0 +1,220 @@
+{
+ "name": "WTRG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Essential Utilities, Inc.",
+ "code": "WTRG",
+ "cik": [
+  "0000078128"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 819.9,
+   "op": 333.3,
+   "ni": 234.2,
+   "assets": 6159.0,
+   "liab": null,
+   "equity": 1850.1,
+   "dps": 0.7386,
+   "payout": 55.9,
+   "yield": null,
+   "dps_adj": 0.7386
+  },
+  {
+   "p": 2017,
+   "rev": 809.5,
+   "op": 333.9,
+   "ni": 239.7,
+   "assets": 6332.5,
+   "liab": null,
+   "equity": 1957.6,
+   "dps": 0.792,
+   "payout": 58.7,
+   "yield": null,
+   "dps_adj": 0.792
+  },
+  {
+   "p": 2018,
+   "rev": 838.1,
+   "op": 323.2,
+   "ni": 192.0,
+   "assets": 6964.5,
+   "liab": null,
+   "equity": 2009.4,
+   "dps": 0.8474,
+   "payout": 78.5,
+   "yield": null,
+   "dps_adj": 0.8474
+  },
+  {
+   "p": 2019,
+   "rev": 889.7,
+   "op": 340.2,
+   "ni": 224.5,
+   "assets": 9362.0,
+   "liab": null,
+   "equity": 3880.9,
+   "dps": 0.9066,
+   "payout": 84.0,
+   "yield": null,
+   "dps_adj": 0.9066
+  },
+  {
+   "p": 2020,
+   "rev": 1462.7,
+   "op": 434.7,
+   "ni": 284.8,
+   "assets": 13705.3,
+   "liab": null,
+   "equity": 4683.9,
+   "dps": 0.97,
+   "payout": 81.6,
+   "yield": null,
+   "dps_adj": 0.97
+  },
+  {
+   "p": 2021,
+   "rev": 1878.1,
+   "op": 602.7,
+   "ni": 431.6,
+   "assets": 14658.3,
+   "liab": null,
+   "equity": 5184.4,
+   "dps": 1.0378,
+   "payout": 59.9,
+   "yield": null,
+   "dps_adj": 1.0378
+  },
+  {
+   "p": 2022,
+   "rev": 2288.0,
+   "op": 661.2,
+   "ni": 465.2,
+   "assets": 15719.1,
+   "liab": null,
+   "equity": 7693.0,
+   "dps": 1.148,
+   "payout": 62.0,
+   "yield": null,
+   "dps_adj": 1.148
+  },
+  {
+   "p": 2023,
+   "rev": 4217.0,
+   "op": 1504.0,
+   "ni": 944.0,
+   "assets": 30298.0,
+   "liab": null,
+   "equity": 9797.0,
+   "dps": 2.83,
+   "payout": 56.4,
+   "yield": null,
+   "dps_adj": 2.83
+  },
+  {
+   "p": 2024,
+   "rev": 4653.0,
+   "op": 1718.0,
+   "ni": 1051.0,
+   "assets": 32830.0,
+   "liab": null,
+   "equity": 6198.8,
+   "dps": 3.06,
+   "payout": 55.7,
+   "yield": null,
+   "dps_adj": 3.06
+  },
+  {
+   "p": 2025,
+   "rev": 5121.0,
+   "op": 1879.0,
+   "ni": 1111.0,
+   "assets": 19464.8,
+   "liab": null,
+   "equity": 6857.5,
+   "dps": 3.31,
+   "payout": 57.0,
+   "yield": null,
+   "dps_adj": 3.31
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 434.4,
+   "op": 145.3,
+   "ni": 75.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 435.3,
+   "op": 155.1,
+   "ni": 69.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 604.4,
+   "op": 226.6,
+   "ni": 184.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 783.6,
+   "op": 338.9,
+   "ni": 283.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 514.9,
+   "op": 185.3,
+   "ni": 107.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 477.0,
+   "op": 169.8,
+   "ni": 92.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 699.1,
+   "op": 227.0,
+   "ni": 132.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 861.8,
+   "op": 310.6,
+   "ni": 224.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 530.9,
+   "op": 193.3,
+   "ni": 105.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 508.3,
+   "op": 192.7,
+   "ni": 103.8
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "ZWS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ZURN ELKAY WATER SOLUTIONS CORPORATION",
+ "code": "ZWS",
+ "cik": [
+  "0001439288"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1923.8,
+   "op": 174.3,
+   "ni": 67.9,
+   "assets": 3354.8,
+   "liab": 2766.8,
+   "equity": 588.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1712.5,
+   "op": 203.2,
+   "ni": 74.1,
+   "assets": 3539.3,
+   "liab": 2468.7,
+   "equity": 1070.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1851.6,
+   "op": 266.4,
+   "ni": 75.9,
+   "assets": 3423.7,
+   "liab": 2210.9,
+   "equity": 1212.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2050.9,
+   "op": 305.6,
+   "ni": 34.3,
+   "assets": 3259.7,
+   "liab": 2028.7,
+   "equity": 1228.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 562.7,
+   "op": 107.7,
+   "ni": 146.7,
+   "assets": 3401.1,
+   "liab": 1961.8,
+   "equity": 1439.3,
+   "dps": 0.32,
+   "payout": 26.3,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2021,
+   "rev": 910.9,
+   "op": 107.0,
+   "ni": 120.9,
+   "assets": 1077.7,
+   "liab": 951.3,
+   "equity": 126.4,
+   "dps": 0.3,
+   "payout": 30.1,
+   "yield": null,
+   "dps_adj": 0.3
+  },
+  {
+   "p": 2022,
+   "rev": 1281.8,
+   "op": 107.1,
+   "ni": 61.7,
+   "assets": 2864.0,
+   "liab": 1249.0,
+   "equity": 1615.0,
+   "dps": 0.2,
+   "payout": 52.7,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2023,
+   "rev": 1530.5,
+   "op": 191.4,
+   "ni": 112.7,
+   "assets": 2667.0,
+   "liab": 1064.2,
+   "equity": 1602.8,
+   "dps": 0.29,
+   "payout": 44.7,
+   "yield": null,
+   "dps_adj": 0.29
+  },
+  {
+   "p": 2024,
+   "rev": 1566.5,
+   "op": 244.6,
+   "ni": 160.2,
+   "assets": 2648.5,
+   "liab": 1061.7,
+   "equity": 1586.8,
+   "dps": 0.33,
+   "payout": 35.3,
+   "yield": null,
+   "dps_adj": 0.33
+  },
+  {
+   "p": 2025,
+   "rev": 1695.9,
+   "op": 278.9,
+   "ni": 198.0,
+   "assets": 2679.4,
+   "liab": 1076.1,
+   "equity": 1603.3,
+   "dps": 0.38,
+   "payout": 32.3,
+   "yield": null,
+   "dps_adj": 0.38
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 412.0,
+   "op": 71.9,
+   "ni": 46.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 410.0,
+   "op": 70.2,
+   "ni": 43.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 370.7,
+   "op": 49.3,
+   "ni": 36.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 388.8,
+   "op": 63.4,
+   "ni": 43.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 444.5,
+   "op": 77.6,
+   "ni": 50.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 455.4,
+   "op": 77.5,
+   "ni": 61.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 407.2,
+   "op": 60.4,
+   "ni": 42.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 433.0,
+   "op": 82.1,
+   "ni": 58.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 491.0,
+   "op": 152.3,
+   "ni": 113.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 495.1,
+   "op": 108.2,
+   "ni": 76.3
+  }
+ ]
+}

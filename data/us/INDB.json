@@ -1,0 +1,220 @@
+{
+ "name": "INDB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Independent Bank Corp.",
+ "code": "INDB",
+ "cik": [
+  "0000776901"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 310.3,
+   "op": 112.1,
+   "ni": 76.6,
+   "assets": 7709.4,
+   "liab": 6844.7,
+   "equity": 864.7,
+   "dps": null,
+   "payout": 38.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 341.9,
+   "op": 134.5,
+   "ni": 87.2,
+   "assets": 8082.0,
+   "liab": 7138.2,
+   "equity": 943.8,
+   "dps": null,
+   "payout": 39.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 386.7,
+   "op": 155.9,
+   "ni": 121.6,
+   "assets": 8851.6,
+   "liab": 7778.1,
+   "equity": 1073.5,
+   "dps": null,
+   "payout": 33.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 508.4,
+   "op": 218.1,
+   "ni": 165.2,
+   "assets": 11395.2,
+   "liab": 9687.0,
+   "equity": 1708.1,
+   "dps": null,
+   "payout": 32.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 479.2,
+   "op": 152.8,
+   "ni": 121.2,
+   "assets": 13204.3,
+   "liab": 11501.6,
+   "equity": 1702.7,
+   "dps": null,
+   "payout": 50.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 507.4,
+   "op": 156.7,
+   "ni": 121.0,
+   "assets": 20423.4,
+   "liab": 17405.0,
+   "equity": 3018.4,
+   "dps": null,
+   "payout": 51.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 727.9,
+   "op": 347.8,
+   "ni": 263.8,
+   "assets": 19294.2,
+   "liab": 16407.5,
+   "equity": 2886.7,
+   "dps": 2.08,
+   "payout": 35.5,
+   "yield": null,
+   "dps_adj": 2.08
+  },
+  {
+   "p": 2023,
+   "rev": 731.1,
+   "op": 315.1,
+   "ni": 239.5,
+   "assets": 19347.4,
+   "liab": 16452.1,
+   "equity": 2895.3,
+   "dps": 2.2,
+   "payout": 40.9,
+   "yield": null,
+   "dps_adj": 2.2
+  },
+  {
+   "p": 2024,
+   "rev": 689.7,
+   "op": 247.1,
+   "ni": 192.1,
+   "assets": 19373.6,
+   "liab": 16380.4,
+   "equity": 2993.1,
+   "dps": 2.28,
+   "payout": 50.1,
+   "yield": null,
+   "dps_adj": 2.28
+  },
+  {
+   "p": 2025,
+   "rev": 857.5,
+   "op": 262.2,
+   "ni": 205.1,
+   "assets": 24912.9,
+   "liab": 21347.2,
+   "equity": 3565.7,
+   "dps": 2.36,
+   "payout": 50.7,
+   "yield": null,
+   "dps_adj": 2.36
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 170.3,
+   "op": 66.4,
+   "ni": 51.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 175.3,
+   "op": 55.3,
+   "ni": 42.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 176.9,
+   "op": null,
+   "ni": 50.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 178.0,
+   "op": 57.2,
+   "ni": 44.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 181.8,
+   "op": 65.8,
+   "ni": 51.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 243.7,
+   "op": 44.4,
+   "ni": 34.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 253.9,
+   "op": null,
+   "ni": 75.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 252.7,
+   "op": 104.3,
+   "ni": 79.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 253.3,
+   "op": 106.8,
+   "ni": 81.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 261.9,
+   "op": 117.0,
+   "ni": 89.7
+  }
+ ]
+}

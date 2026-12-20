@@ -1,0 +1,220 @@
+{
+ "name": "TALO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Talos Energy Inc.",
+ "code": "TALO",
+ "cik": [
+  "0001724965"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 258.8,
+   "op": -80.7,
+   "ni": -208.1,
+   "assets": 1212.3,
+   "liab": 1205.3,
+   "equity": 7.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 412.8,
+   "op": 45.3,
+   "ni": -62.9,
+   "assets": 1239.3,
+   "liab": 1293.4,
+   "equity": -54.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 891.3,
+   "op": 253.1,
+   "ni": 221.5,
+   "assets": 2480.0,
+   "liab": 1472.5,
+   "equity": 1007.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 908.1,
+   "op": 213.1,
+   "ni": 58.7,
+   "assets": 2589.5,
+   "liab": 1511.2,
+   "equity": 1078.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 575.9,
+   "op": -421.3,
+   "ni": -465.6,
+   "assets": 2834.5,
+   "liab": 1907.9,
+   "equity": 926.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1244.5,
+   "op": 374.6,
+   "ni": -183.0,
+   "assets": 2766.8,
+   "liab": 2006.2,
+   "equity": 760.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1652.0,
+   "op": 736.1,
+   "ni": 381.9,
+   "assets": 3058.6,
+   "liab": 1893.0,
+   "equity": 1165.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1457.9,
+   "op": 209.8,
+   "ni": 187.3,
+   "assets": 4816.3,
+   "liab": 2661.2,
+   "equity": 2155.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1973.6,
+   "op": 172.9,
+   "ni": -76.4,
+   "assets": 6191.8,
+   "liab": 3432.1,
+   "equity": 2759.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1780.1,
+   "op": -560.3,
+   "ni": -494.3,
+   "assets": 5552.1,
+   "liab": 3383.9,
+   "equity": 2168.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 549.2,
+   "op": 54.4,
+   "ni": 12.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 509.3,
+   "op": 23.5,
+   "ni": 88.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 485.2,
+   "op": 27.2,
+   "ni": -64.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 513.1,
+   "op": 43.5,
+   "ni": -9.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 424.7,
+   "op": -273.6,
+   "ni": -185.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 450.1,
+   "op": -86.2,
+   "ni": -95.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 392.2,
+   "op": -244.0,
+   "ni": -202.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 472.3,
+   "op": -119.4,
+   "ni": -256.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 664.8,
+   "op": 198.2,
+   "ni": 149.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 596.0,
+   "op": 156.9,
+   "ni": -81.2
+  }
+ ]
+}

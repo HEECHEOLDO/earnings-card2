@@ -1,0 +1,194 @@
+{
+ "name": "MGY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Magnolia Oil & Gas Corp",
+ "code": "MGY",
+ "cik": [
+  "0001698990"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 403.2,
+   "op": 190.0,
+   "ni": 178.9,
+   "assets": 653.9,
+   "liab": 24.6,
+   "equity": 5.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 942.2,
+   "op": 127.5,
+   "ni": 85.0,
+   "assets": 3466.4,
+   "liab": null,
+   "equity": 2728.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 541.3,
+   "op": -1925.7,
+   "ni": -1869.0,
+   "assets": 1453.4,
+   "liab": null,
+   "equity": 839.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1078.4,
+   "op": 602.6,
+   "ni": 559.7,
+   "assets": 1746.7,
+   "liab": null,
+   "equity": 1045.2,
+   "dps": 0.08,
+   "payout": 2.5,
+   "yield": null,
+   "dps_adj": 0.08
+  },
+  {
+   "p": 2022,
+   "rev": 1694.5,
+   "op": 1073.8,
+   "ni": 1050.2,
+   "assets": 2572.6,
+   "liab": null,
+   "equity": 1740.2,
+   "dps": 0.4,
+   "payout": 7.2,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2023,
+   "rev": 1227.0,
+   "op": 534.5,
+   "ni": 442.6,
+   "assets": 2756.2,
+   "liab": null,
+   "equity": 1882.7,
+   "dps": 0.46,
+   "payout": 19.9,
+   "yield": null,
+   "dps_adj": 0.46
+  },
+  {
+   "p": 2024,
+   "rev": 1315.9,
+   "op": 512.0,
+   "ni": 397.3,
+   "assets": 2820.8,
+   "liab": null,
+   "equity": 1967.3,
+   "dps": 0.52,
+   "payout": 24.6,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2025,
+   "rev": 1311.8,
+   "op": 439.2,
+   "ni": 337.3,
+   "assets": 2903.1,
+   "liab": null,
+   "equity": 1999.2,
+   "dps": 0.6,
+   "payout": 33.5,
+   "yield": null,
+   "dps_adj": 0.6
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 336.7,
+   "op": 134.4,
+   "ni": 105.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 333.1,
+   "op": 129.0,
+   "ni": 105.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 326.6,
+   "op": 124.1,
+   "ni": 88.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 350.3,
+   "op": 135.8,
+   "ni": 106.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 319.0,
+   "op": 107.8,
+   "ni": 81.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 324.9,
+   "op": 101.5,
+   "ni": 78.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 317.6,
+   "op": 94.1,
+   "ni": 71.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 358.5,
+   "op": 127.8,
+   "ni": 100.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 478.8,
+   "op": 239.5,
+   "ni": 181.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 513.9,
+   "op": 154.6,
+   "ni": 80.5
+  }
+ ]
+}

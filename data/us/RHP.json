@@ -1,0 +1,220 @@
+{
+ "name": "RHP",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "RYMAN HOSPITALITY PROPERTIES, INC.",
+ "code": "RHP",
+ "cik": [
+  "0001040829"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1149.2,
+   "op": 215.4,
+   "ni": 159.4,
+   "assets": 2405.8,
+   "liab": null,
+   "equity": 368.0,
+   "dps": 3,
+   "payout": 94.9,
+   "yield": null,
+   "dps_adj": 3.0
+  },
+  {
+   "p": 2017,
+   "rev": 1184.7,
+   "op": 185.9,
+   "ni": 176.1,
+   "assets": 2524.2,
+   "liab": null,
+   "equity": 378.2,
+   "dps": 3.2,
+   "payout": 91.8,
+   "yield": null,
+   "dps_adj": 3.2
+  },
+  {
+   "p": 2018,
+   "rev": 1275.1,
+   "op": 214.3,
+   "ni": 264.7,
+   "assets": 3853.9,
+   "liab": null,
+   "equity": 469.6,
+   "dps": 3.4,
+   "payout": 65.1,
+   "yield": null,
+   "dps_adj": 3.4
+  },
+  {
+   "p": 2019,
+   "rev": 1604.6,
+   "op": 267.5,
+   "ni": 128.3,
+   "assets": 4088.5,
+   "liab": 3222.2,
+   "equity": 644.7,
+   "dps": 3.6,
+   "payout": 142.9,
+   "yield": null,
+   "dps_adj": 3.6
+  },
+  {
+   "p": 2020,
+   "rev": 524.5,
+   "op": -303.8,
+   "ni": -460.8,
+   "assets": 3556.5,
+   "liab": 3235.7,
+   "equity": 219.8,
+   "dps": 1.9,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.9
+  },
+  {
+   "p": 2021,
+   "rev": 939.4,
+   "op": -58.7,
+   "ni": -194.8,
+   "assets": 3580.5,
+   "liab": 3602.9,
+   "equity": -22.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1806.0,
+   "op": 327.1,
+   "ni": 134.9,
+   "assets": 4040.6,
+   "liab": 3632.9,
+   "equity": 95.9,
+   "dps": 0.35,
+   "payout": 4.3,
+   "yield": null,
+   "dps_adj": 0.35
+  },
+  {
+   "p": 2023,
+   "rev": 2158.1,
+   "op": 453.7,
+   "ni": 311.2,
+   "assets": 5188.5,
+   "liab": 4270.6,
+   "equity": 572.8,
+   "dps": 3.85,
+   "payout": 56.6,
+   "yield": null,
+   "dps_adj": 3.85
+  },
+  {
+   "p": 2024,
+   "rev": 2339.2,
+   "op": 490.8,
+   "ni": 271.6,
+   "assets": 5217.6,
+   "liab": 4283.0,
+   "equity": 552.6,
+   "dps": 4.45,
+   "payout": 98.0,
+   "yield": null,
+   "dps_adj": 4.45
+  },
+  {
+   "p": 2025,
+   "rev": 2577.1,
+   "op": 487.0,
+   "ni": 243.4,
+   "assets": 6181.2,
+   "liab": 4969.4,
+   "equity": 789.1,
+   "dps": 4.65,
+   "payout": 117.3,
+   "yield": null,
+   "dps_adj": 4.65
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 613.3,
+   "op": 168.1,
+   "ni": 100.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 550.0,
+   "op": 105.9,
+   "ni": 59.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 647.6,
+   "op": 120.5,
+   "ni": null
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 587.3,
+   "op": 116.1,
+   "ni": 63.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 659.5,
+   "op": 139.4,
+   "ni": 71.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 592.5,
+   "op": 88.6,
+   "ni": 34.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 737.8,
+   "op": 142.9,
+   "ni": 73.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 664.6,
+   "op": 137.8,
+   "ni": 70.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 749.0,
+   "op": 174.5,
+   "ni": 92.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 655.8,
+   "op": 94.3,
+   "ni": 40.2
+  }
+ ]
+}

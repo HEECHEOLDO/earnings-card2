@@ -1,0 +1,155 @@
+{
+ "name": "CART",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MAPLEBEAR INC.",
+ "code": "CART",
+ "cik": [
+  "0001579091"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 1834.0,
+   "op": -86.0,
+   "ni": -73.0,
+   "assets": null,
+   "liab": null,
+   "equity": -573.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2551.0,
+   "op": 62.0,
+   "ni": 428.0,
+   "assets": 3669.0,
+   "liab": 911.0,
+   "equity": -64.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3042.0,
+   "op": -2142.0,
+   "ni": -1622.0,
+   "assets": 4727.0,
+   "liab": 800.0,
+   "equity": 3750.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3378.0,
+   "op": 489.0,
+   "ni": 457.0,
+   "assets": 4115.0,
+   "liab": 836.0,
+   "equity": 3093.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3742.0,
+   "op": 498.0,
+   "ni": 447.0,
+   "assets": 3687.0,
+   "liab": 974.0,
+   "equity": 2518.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 823.0,
+   "op": 52.0,
+   "ni": 61.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 852.0,
+   "op": 138.0,
+   "ni": 118.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 883.0,
+   "op": 155.0,
+   "ni": 148.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 897.0,
+   "op": 110.0,
+   "ni": 106.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 914.0,
+   "op": 124.0,
+   "ni": 116.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 939.0,
+   "op": 166.0,
+   "ni": 144.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 992.0,
+   "op": 98.0,
+   "ni": 81.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1019.0,
+   "op": 182.0,
+   "ni": 144.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1043.0,
+   "op": 143.0,
+   "ni": 111.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1095.0,
+   "op": 174.0,
+   "ni": 147.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "CE",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CELANESE CORPORATION",
+ "code": "CE",
+ "cik": [
+  "0001306830"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 5389.0,
+   "op": 934.0,
+   "ni": 900.0,
+   "assets": 8357.0,
+   "liab": null,
+   "equity": 3021.0,
+   "dps": null,
+   "payout": 22.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 6140.0,
+   "op": 857.0,
+   "ni": 843.0,
+   "assets": 9538.0,
+   "liab": null,
+   "equity": 3299.0,
+   "dps": null,
+   "payout": 28.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 7155.0,
+   "op": 1334.0,
+   "ni": 1207.0,
+   "assets": 9313.0,
+   "liab": null,
+   "equity": 3379.0,
+   "dps": null,
+   "payout": 23.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 6297.0,
+   "op": 834.0,
+   "ni": 852.0,
+   "assets": 9476.0,
+   "liab": null,
+   "equity": 2898.0,
+   "dps": null,
+   "payout": 35.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 5655.0,
+   "op": 664.0,
+   "ni": 1985.0,
+   "assets": 10909.0,
+   "liab": null,
+   "equity": 3895.0,
+   "dps": null,
+   "payout": 14.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 8537.0,
+   "op": 1946.0,
+   "ni": 1890.0,
+   "assets": 11975.0,
+   "liab": null,
+   "equity": 4537.0,
+   "dps": null,
+   "payout": 16.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 9673.0,
+   "op": 1378.0,
+   "ni": 1894.0,
+   "assets": 26272.0,
+   "liab": null,
+   "equity": 6105.0,
+   "dps": null,
+   "payout": 15.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 10926.0,
+   "op": 1665.0,
+   "ni": 1943.0,
+   "assets": 26597.0,
+   "liab": null,
+   "equity": 7526.0,
+   "dps": null,
+   "payout": 15.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 10268.0,
+   "op": -720.0,
+   "ni": -1542.0,
+   "assets": 22838.0,
+   "liab": null,
+   "equity": 5563.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 9544.0,
+   "op": -786.0,
+   "ni": -1165.0,
+   "assets": 21695.0,
+   "liab": null,
+   "equity": 4472.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2651.0,
+   "op": 250.0,
+   "ni": 155.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2648.0,
+   "op": 245.0,
+   "ni": 113.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2370.0,
+   "op": -1402.0,
+   "ni": -1911.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2389.0,
+   "op": 165.0,
+   "ni": -24.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2532.0,
+   "op": 231.0,
+   "ni": 197.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2419.0,
+   "op": -1275.0,
+   "ni": -1357.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2204.0,
+   "op": 93.0,
+   "ni": 19.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2337.0,
+   "op": 214.0,
+   "ni": 44.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2752.0,
+   "op": 276.0,
+   "ni": 125.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2556.0,
+   "op": 198.0,
+   "ni": 74.0
+  }
+ ]
+}

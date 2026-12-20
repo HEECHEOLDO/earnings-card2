@@ -1,0 +1,220 @@
+{
+ "name": "MGEE",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MGE Energy, Inc.",
+ "code": "MGEE",
+ "cik": [
+  "0001161728"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 544.7,
+   "op": 123.9,
+   "ni": 75.6,
+   "assets": 1801.1,
+   "liab": null,
+   "equity": 724.1,
+   "dps": 1.21,
+   "payout": 55.3,
+   "yield": null,
+   "dps_adj": 1.21
+  },
+  {
+   "p": 2017,
+   "rev": 563.1,
+   "op": 124.6,
+   "ni": 97.6,
+   "assets": 1855.2,
+   "liab": null,
+   "equity": 778.2,
+   "dps": 1.26,
+   "payout": 44.8,
+   "yield": null,
+   "dps_adj": 1.26
+  },
+  {
+   "p": 2018,
+   "rev": 559.8,
+   "op": 114.2,
+   "ni": 84.2,
+   "assets": 1988.6,
+   "liab": null,
+   "equity": 816.6,
+   "dps": 1.32,
+   "payout": 54.3,
+   "yield": null,
+   "dps_adj": 1.32
+  },
+  {
+   "p": 2019,
+   "rev": 568.9,
+   "op": 110.9,
+   "ni": 86.9,
+   "assets": 2081.7,
+   "liab": null,
+   "equity": 855.7,
+   "dps": 1.38,
+   "payout": 55.1,
+   "yield": null,
+   "dps_adj": 1.38
+  },
+  {
+   "p": 2020,
+   "rev": 538.6,
+   "op": 110.0,
+   "ni": 92.4,
+   "assets": 2253.7,
+   "liab": null,
+   "equity": 976.0,
+   "dps": 1.45,
+   "payout": 56.0,
+   "yield": null,
+   "dps_adj": 1.45
+  },
+  {
+   "p": 2021,
+   "rev": 606.6,
+   "op": 117.3,
+   "ni": 105.8,
+   "assets": 2371.9,
+   "liab": null,
+   "equity": 1027.5,
+   "dps": 1.52,
+   "payout": 51.8,
+   "yield": null,
+   "dps_adj": 1.52
+  },
+  {
+   "p": 2022,
+   "rev": 714.5,
+   "op": 137.7,
+   "ni": 111.0,
+   "assets": 2517.6,
+   "liab": null,
+   "equity": 1081.7,
+   "dps": 1.59,
+   "payout": 51.8,
+   "yield": null,
+   "dps_adj": 1.59
+  },
+  {
+   "p": 2023,
+   "rev": 690.4,
+   "op": 146.4,
+   "ni": 117.7,
+   "assets": 2675.5,
+   "liab": null,
+   "equity": 1140.1,
+   "dps": 1.67,
+   "payout": 51.3,
+   "yield": null,
+   "dps_adj": 1.67
+  },
+  {
+   "p": 2024,
+   "rev": 676.9,
+   "op": 146.3,
+   "ni": 120.6,
+   "assets": 2828.0,
+   "liab": null,
+   "equity": 1230.1,
+   "dps": 1.76,
+   "payout": 52.7,
+   "yield": null,
+   "dps_adj": 1.76
+  },
+  {
+   "p": 2025,
+   "rev": 743.7,
+   "op": 170.7,
+   "ni": 135.9,
+   "assets": 3155.4,
+   "liab": null,
+   "equity": 1303.9,
+   "dps": 1.85,
+   "payout": 49.7,
+   "yield": null,
+   "dps_adj": 1.85
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 145.7,
+   "op": 29.7,
+   "ni": 23.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 168.5,
+   "op": 48.1,
+   "ni": 40.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 171.4,
+   "op": 27.6,
+   "ni": 22.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 219.0,
+   "op": 52.9,
+   "ni": 41.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 159.5,
+   "op": 34.2,
+   "ni": 26.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 175.7,
+   "op": 51.1,
+   "ni": 44.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 189.6,
+   "op": 32.5,
+   "ni": 23.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 242.7,
+   "op": 53.2,
+   "ni": 48.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 161.2,
+   "op": 32.6,
+   "ni": 33.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 190.4,
+   "op": 58.1,
+   "ni": 56.4
+  }
+ ]
+}

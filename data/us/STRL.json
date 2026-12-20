@@ -1,0 +1,220 @@
+{
+ "name": "STRL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "STERLING INFRASTRUCTURE, INC.",
+ "code": "STRL",
+ "cik": [
+  "0000874238"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 690.1,
+   "op": -4.7,
+   "ni": -7.4,
+   "assets": 301.8,
+   "liab": null,
+   "equity": 108.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 958.0,
+   "op": 26.2,
+   "ni": 15.8,
+   "assets": 463.3,
+   "liab": null,
+   "equity": 146.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1037.7,
+   "op": 42.6,
+   "ni": 29.5,
+   "assets": 482.6,
+   "liab": 310.3,
+   "equity": 172.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1126.3,
+   "op": 37.8,
+   "ni": 40.7,
+   "assets": 934.7,
+   "liab": 713.5,
+   "equity": 221.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1226.7,
+   "op": 92.6,
+   "ni": 42.9,
+   "assets": 952.7,
+   "liab": 684.0,
+   "equity": 268.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1414.4,
+   "op": 107.0,
+   "ni": 65.1,
+   "assets": 1234.8,
+   "liab": 874.5,
+   "equity": 360.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1769.4,
+   "op": 159.9,
+   "ni": 108.2,
+   "assets": 1441.6,
+   "liab": 963.8,
+   "equity": 477.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1972.2,
+   "op": 205.8,
+   "ni": 142.8,
+   "assets": 1777.2,
+   "liab": 1153.3,
+   "equity": 623.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2115.8,
+   "op": 264.6,
+   "ni": 270.9,
+   "assets": 2016.8,
+   "liab": 1190.3,
+   "equity": 826.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2490.0,
+   "op": 405.9,
+   "ni": 309.7,
+   "assets": 2633.8,
+   "liab": 1527.4,
+   "equity": 1106.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 582.8,
+   "op": 72.7,
+   "ni": 54.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 593.7,
+   "op": 87.5,
+   "ni": 65.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 498.8,
+   "op": 62.3,
+   "ni": 117.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 430.9,
+   "op": 56.1,
+   "ni": 42.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 614.5,
+   "op": 104.6,
+   "ni": 79.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 689.0,
+   "op": 125.3,
+   "ni": 96.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 755.6,
+   "op": 120.0,
+   "ni": 91.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 825.7,
+   "op": 137.8,
+   "ni": 103.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1168.2,
+   "op": 219.3,
+   "ni": 168.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1563.9,
+   "op": 306.8,
+   "ni": 229.7
+  }
+ ]
+}

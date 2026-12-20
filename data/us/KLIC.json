@@ -1,0 +1,220 @@
+{
+ "name": "KLIC",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "KULICKE AND SOFFA INDUSTRIES, INC.",
+ "code": "KLIC",
+ "cik": [
+  "0000056978"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 809.0,
+   "op": 113.1,
+   "ni": 126.1,
+   "assets": 1171.1,
+   "liab": 251.1,
+   "equity": 920.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2018,
+   "rev": 889.1,
+   "op": 166.6,
+   "ni": 56.7,
+   "assets": 1185.7,
+   "liab": 305.5,
+   "equity": 880.2,
+   "dps": 0.24,
+   "payout": 14.4,
+   "yield": null,
+   "dps_adj": 0.06
+  },
+  {
+   "p": 2019,
+   "rev": 540.1,
+   "op": 21.6,
+   "ni": 11.7,
+   "assets": 1079.6,
+   "liab": 310.6,
+   "equity": 769.1,
+   "dps": 0.48,
+   "payout": 270.9,
+   "yield": null,
+   "dps_adj": 0.12
+  },
+  {
+   "p": 2020,
+   "rev": 623.2,
+   "op": 58.5,
+   "ni": 52.3,
+   "assets": 1054.6,
+   "liab": 296.6,
+   "equity": 758.0,
+   "dps": 0.48,
+   "payout": 57.8,
+   "yield": null,
+   "dps_adj": 0.12
+  },
+  {
+   "p": 2021,
+   "rev": 1517.7,
+   "op": 412.4,
+   "ni": 367.2,
+   "assets": 1601.6,
+   "liab": 506.4,
+   "equity": 1095.2,
+   "dps": 0.56,
+   "payout": 9.1,
+   "yield": null,
+   "dps_adj": 0.14
+  },
+  {
+   "p": 2022,
+   "rev": 1503.6,
+   "op": 470.1,
+   "ni": 433.5,
+   "assets": 1588.6,
+   "liab": 393.9,
+   "equity": 1194.7,
+   "dps": 0.17,
+   "payout": 9.1,
+   "yield": null,
+   "dps_adj": 0.17
+  },
+  {
+   "p": 2023,
+   "rev": 742.5,
+   "op": 39.4,
+   "ni": 57.1,
+   "assets": 1499.8,
+   "liab": 325.2,
+   "equity": 1174.6,
+   "dps": 0.19,
+   "payout": 73.6,
+   "yield": null,
+   "dps_adj": 0.19
+  },
+  {
+   "p": 2024,
+   "rev": 706.2,
+   "op": -92.5,
+   "ni": -69.0,
+   "assets": 1240.2,
+   "liab": 296.2,
+   "equity": 944.0,
+   "dps": 0.8,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2025,
+   "rev": 654.1,
+   "op": -3.2,
+   "ni": 0.2,
+   "assets": 1104.3,
+   "liab": 282.9,
+   "equity": 821.5,
+   "dps": 0.82,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.82
+  },
+  {
+   "p": 2026,
+   "rev": 1182.9,
+   "op": 211.8,
+   "ni": 182.6,
+   "assets": 1444.3,
+   "liab": 462.3,
+   "equity": 982.0,
+   "dps": 0.82,
+   "payout": 17.6,
+   "yield": null,
+   "dps_adj": 0.82
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 181.7,
+   "op": 8.3,
+   "ni": 12.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 181.3,
+   "op": 2.7,
+   "ni": 12.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 166.1,
+   "op": 86.6,
+   "ni": 81.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 162.0,
+   "op": -84.7,
+   "ni": -84.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 148.4,
+   "op": -6.1,
+   "ni": -3.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 177.6,
+   "op": 0.9,
+   "ni": 6.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 199.6,
+   "op": 17.8,
+   "ni": 16.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 242.6,
+   "op": 38.6,
+   "ni": 35.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 330.4,
+   "op": 68.3,
+   "ni": 57.4
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 410.3,
+   "op": 87.2,
+   "ni": 73.2
+  }
+ ]
+}

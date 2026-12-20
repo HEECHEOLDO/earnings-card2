@@ -1,0 +1,220 @@
+{
+ "name": "UEC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "URANIUM ENERGY CORP",
+ "code": "UEC",
+ "cik": [
+  "0001334933"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 7,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 0.0,
+   "op": -15.2,
+   "ni": -18.0,
+   "assets": 72.2,
+   "liab": 26.0,
+   "equity": 46.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 0.0,
+   "op": -16.3,
+   "ni": -17.8,
+   "assets": 89.6,
+   "liab": 26.4,
+   "equity": 63.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 0.0,
+   "op": -14.3,
+   "ni": -17.2,
+   "assets": 101.0,
+   "liab": 26.8,
+   "equity": 74.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 0.0,
+   "op": -14.3,
+   "ni": -14.6,
+   "assets": 91.4,
+   "liab": 27.0,
+   "equity": 64.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 0.0,
+   "op": -17.5,
+   "ni": -14.8,
+   "assets": 169.5,
+   "liab": 18.1,
+   "equity": 151.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 23.2,
+   "op": -22.7,
+   "ni": 5.3,
+   "assets": 354.2,
+   "liab": 27.3,
+   "equity": 326.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 164.4,
+   "op": 8.9,
+   "ni": -3.3,
+   "assets": 737.6,
+   "liab": 105.8,
+   "equity": 631.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 0.2,
+   "op": -56.4,
+   "ni": -29.2,
+   "assets": 917.8,
+   "liab": 111.7,
+   "equity": 778.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 66.8,
+   "op": -73.3,
+   "ni": -87.7,
+   "assets": 1107.7,
+   "liab": 123.8,
+   "equity": 1312.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 37.2,
+   "op": -133.1,
+   "ni": -137.3,
+   "assets": 1443.0,
+   "liab": 121.7,
+   "equity": 1321.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 0.0,
+   "op": -13.8,
+   "ni": -19.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 0.0,
+   "op": -19.1,
+   "ni": -15.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 17.1,
+   "op": -13.2,
+   "ni": -20.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 49.8,
+   "op": -3.6,
+   "ni": -10.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.0,
+   "op": -23.5,
+   "ni": -30.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 0.0,
+   "op": -33.0,
+   "ni": -27.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.0,
+   "op": -29.8,
+   "ni": -10.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 20.2,
+   "op": -23.6,
+   "ni": -13.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.0,
+   "op": -40.8,
+   "ni": -52.3
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 17.1,
+   "op": -39.0,
+   "ni": -60.7
+  }
+ ]
+}

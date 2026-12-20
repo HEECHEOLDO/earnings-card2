@@ -1,0 +1,114 @@
+{
+ "name": "SUNB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Sunbelt Rentals Holdings, Inc.",
+ "code": "SUNB",
+ "cik": [
+  "0002083785"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 4,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2024,
+   "rev": 10859.0,
+   "op": 2511.0,
+   "ni": 1572.0,
+   "assets": null,
+   "liab": null,
+   "equity": 7060.0,
+   "dps": 1.01,
+   "payout": 27.7,
+   "yield": null,
+   "dps_adj": 1.01
+  },
+  {
+   "p": 2025,
+   "rev": 10791.0,
+   "op": 2499.0,
+   "ni": 1553.0,
+   "assets": 22268.0,
+   "liab": 14171.0,
+   "equity": 7564.0,
+   "dps": 1.25,
+   "payout": 35.0,
+   "yield": null,
+   "dps_adj": 1.25
+  },
+  {
+   "p": 2026,
+   "rev": 11154.0,
+   "op": 2181.0,
+   "ni": 1325.0,
+   "assets": 24751.0,
+   "liab": 16918.0,
+   "equity": 7833.0,
+   "dps": 1.1,
+   "payout": 35.0,
+   "yield": null,
+   "dps_adj": 1.1
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2567.0,
+   "op": 532.0,
+   "ni": 325.0,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2801.0,
+   "op": 596.0,
+   "ni": 373.0,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2962.0,
+   "op": 683.0,
+   "ni": 436.0,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2637.0,
+   "op": 492.0,
+   "ni": 290.0,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 2754.0,
+   "op": 410.0,
+   "ni": 226.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 3115.0,
+   "op": 691.0,
+   "ni": 438.0,
+   "restated": true
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 3341.0,
+   "op": 788.0,
+   "ni": 503.0,
+   "restated": true
+  }
+ ]
+}

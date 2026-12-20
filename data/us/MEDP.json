@@ -1,0 +1,220 @@
+{
+ "name": "MEDP",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Medpace Holdings, Inc.",
+ "code": "MEDP",
+ "cik": [
+  "0001668397"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 421.6,
+   "op": 52.5,
+   "ni": 13.4,
+   "assets": 979.1,
+   "liab": 368.4,
+   "equity": 610.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 436.2,
+   "op": 64.9,
+   "ni": 39.1,
+   "assets": 950.7,
+   "liab": 447.2,
+   "equity": 509.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 704.6,
+   "op": 101.0,
+   "ni": 73.2,
+   "assets": 1004.8,
+   "liab": 405.9,
+   "equity": 598.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 861.0,
+   "op": 127.3,
+   "ni": 100.4,
+   "assets": 1143.1,
+   "liab": 416.8,
+   "equity": 726.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 925.9,
+   "op": 167.0,
+   "ni": 145.4,
+   "assets": 1390.7,
+   "liab": 584.9,
+   "equity": 805.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1142.4,
+   "op": 198.6,
+   "ni": 181.8,
+   "assets": 1659.9,
+   "liab": 707.0,
+   "equity": 952.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1460.0,
+   "op": 278.7,
+   "ni": 245.4,
+   "assets": 1352.5,
+   "liab": 966.1,
+   "equity": 386.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1885.8,
+   "op": 336.8,
+   "ni": 282.8,
+   "assets": 1656.8,
+   "liab": 1097.9,
+   "equity": 559.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2109.1,
+   "op": 446.9,
+   "ni": 404.4,
+   "assets": 2100.9,
+   "liab": 1275.3,
+   "equity": 825.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2530.2,
+   "op": 534.9,
+   "ni": 451.1,
+   "assets": 1975.5,
+   "liab": 1516.4,
+   "equity": 459.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 528.1,
+   "op": 105.2,
+   "ni": 88.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 533.3,
+   "op": 112.3,
+   "ni": 96.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 536.6,
+   "op": 125.4,
+   "ni": 117.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 558.6,
+   "op": 113.5,
+   "ni": 114.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 603.3,
+   "op": 126.3,
+   "ni": 90.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 659.9,
+   "op": 141.8,
+   "ni": 111.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 708.5,
+   "op": 153.3,
+   "ni": 135.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 706.6,
+   "op": 141.5,
+   "ni": 123.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 707.3,
+   "op": 146.8,
+   "ni": 121.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 716.0,
+   "op": 165.5,
+   "ni": 137.5
+  }
+ ]
+}

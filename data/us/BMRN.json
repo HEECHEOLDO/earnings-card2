@@ -1,0 +1,220 @@
+{
+ "name": "BMRN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BioMarin Pharmaceutical Inc",
+ "code": "BMRN",
+ "cik": [
+  "0001048477"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1116.9,
+   "op": -803.4,
+   "ni": -630.2,
+   "assets": 4023.7,
+   "liab": 1257.4,
+   "equity": 2766.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1313.6,
+   "op": -14.7,
+   "ni": -117.0,
+   "assets": 4633.1,
+   "liab": 1824.5,
+   "equity": 2808.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1491.2,
+   "op": -123.5,
+   "ni": -77.2,
+   "assets": 4427.1,
+   "liab": 1459.2,
+   "equity": 2967.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1704.0,
+   "op": -100.5,
+   "ni": -23.8,
+   "assets": 4690.0,
+   "liab": 1567.7,
+   "equity": 3122.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1860.5,
+   "op": -43.4,
+   "ni": 854.0,
+   "assets": 5848.0,
+   "liab": 1742.0,
+   "equity": 4100.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1846.3,
+   "op": -82.3,
+   "ni": -64.1,
+   "assets": 6004.8,
+   "liab": 1739.1,
+   "equity": 4265.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2096.0,
+   "op": 161.0,
+   "ni": 141.6,
+   "assets": 6375.1,
+   "liab": 1771.9,
+   "equity": 4603.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2419.2,
+   "op": 185.8,
+   "ni": 167.6,
+   "assets": 6841.6,
+   "liab": 1890.1,
+   "equity": 4951.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2853.9,
+   "op": 484.2,
+   "ni": 426.9,
+   "assets": 6988.9,
+   "liab": 1331.0,
+   "equity": 5658.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3221.3,
+   "op": 409.5,
+   "ni": 348.9,
+   "assets": 7594.0,
+   "liab": 1507.0,
+   "equity": 6087.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 712.0,
+   "op": 120.5,
+   "ni": 107.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 745.7,
+   "op": 113.9,
+   "ni": 106.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 747.3,
+   "op": 161.4,
+   "ni": 124.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 745.1,
+   "op": 223.9,
+   "ni": 185.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 825.4,
+   "op": 276.9,
+   "ni": 240.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 776.1,
+   "op": -46.7,
+   "ni": -30.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 874.6,
+   "op": -44.6,
+   "ni": -46.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 766.2,
+   "op": 129.6,
+   "ni": 105.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 989.7,
+   "op": 110.9,
+   "ni": 44.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1024.6,
+   "op": -82.1,
+   "ni": -122.8
+  }
+ ]
+}

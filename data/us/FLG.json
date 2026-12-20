@@ -1,0 +1,220 @@
+{
+ "name": "FLG",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "FLAGSTAR BANK, NATIONAL ASSOCIATION",
+ "code": "FLG",
+ "cik": [
+  "0000910073"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1433.0,
+   "op": 777.1,
+   "ni": 495.4,
+   "assets": 48926.6,
+   "liab": 42802.6,
+   "equity": 6124.0,
+   "dps": null,
+   "payout": 66.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1346.9,
+   "op": 668.2,
+   "ni": 466.2,
+   "assets": 49124.2,
+   "liab": 42328.8,
+   "equity": 6795.4,
+   "dps": null,
+   "payout": 71.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1122.6,
+   "op": 557.7,
+   "ni": 422.4,
+   "assets": 51899.4,
+   "liab": 45244.1,
+   "equity": 6655.0,
+   "dps": null,
+   "payout": 78.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1041.0,
+   "op": 523.0,
+   "ni": 395.0,
+   "assets": 53640.8,
+   "liab": 46929.1,
+   "equity": 6712.0,
+   "dps": null,
+   "payout": 80.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1161.0,
+   "op": 588.0,
+   "ni": 511.0,
+   "assets": 56306.0,
+   "liab": 49464.0,
+   "equity": 6842.0,
+   "dps": null,
+   "payout": 61.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1350.0,
+   "op": 806.0,
+   "ni": 596.0,
+   "assets": 59527.0,
+   "liab": 52483.0,
+   "equity": 7044.0,
+   "dps": 0.68,
+   "payout": 53.0,
+   "yield": null,
+   "dps_adj": 2.04
+  },
+  {
+   "p": 2022,
+   "rev": 1643.0,
+   "op": 826.0,
+   "ni": 650.0,
+   "assets": 90144.0,
+   "liab": 81320.0,
+   "equity": 8824.0,
+   "dps": 2.04,
+   "payout": 48.8,
+   "yield": null,
+   "dps_adj": 2.04
+  },
+  {
+   "p": 2023,
+   "rev": 5764.0,
+   "op": -50.0,
+   "ni": -79.0,
+   "assets": 114057.0,
+   "liab": 105690.0,
+   "equity": 8367.0,
+   "dps": 2.04,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 2.04
+  },
+  {
+   "p": 2024,
+   "rev": 2552.0,
+   "op": -1378.0,
+   "ni": -1118.0,
+   "assets": 100160.0,
+   "liab": 91992.0,
+   "equity": 8167.0,
+   "dps": 0.2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2025,
+   "rev": 2062.0,
+   "op": -198.0,
+   "ni": -177.0,
+   "assets": 87512.0,
+   "liab": 79368.0,
+   "equity": 8143.0,
+   "dps": 0.04,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.04
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 671.0,
+   "op": -424.0,
+   "ni": -323.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 623.0,
+   "op": -335.0,
+   "ni": -280.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 625.0,
+   "op": -238.0,
+   "ni": -188.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 490.0,
+   "op": -121.0,
+   "ni": -100.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 496.0,
+   "op": -81.0,
+   "ni": -70.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 519.0,
+   "op": -41.0,
+   "ni": -36.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 557.0,
+   "op": 45.0,
+   "ni": 29.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 498.0,
+   "op": 32.0,
+   "ni": 21.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 516.0,
+   "op": 48.0,
+   "ni": 34.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 530.0,
+   "op": -10.0,
+   "ni": 12.0
+  }
+ ]
+}

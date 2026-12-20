@@ -1,0 +1,220 @@
+{
+ "name": "LSTR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "LANDSTAR SYSTEM, INC.",
+ "code": "LSTR",
+ "cik": [
+  "0000853816"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3167.6,
+   "op": 223.3,
+   "ni": 137.3,
+   "assets": 1096.6,
+   "liab": null,
+   "equity": 542.6,
+   "dps": 0.34,
+   "payout": 10.4,
+   "yield": null,
+   "dps_adj": 0.34
+  },
+  {
+   "p": 2017,
+   "rev": 3646.4,
+   "op": 244.0,
+   "ni": 177.1,
+   "assets": 1352.5,
+   "liab": null,
+   "equity": 653.9,
+   "dps": 1.88,
+   "payout": 9.0,
+   "yield": null,
+   "dps_adj": 1.88
+  },
+  {
+   "p": 2018,
+   "rev": 4615.1,
+   "op": 331.7,
+   "ni": 255.3,
+   "assets": 1380.6,
+   "liab": null,
+   "equity": 689.1,
+   "dps": 0.63,
+   "payout": 34.8,
+   "yield": null,
+   "dps_adj": 0.63
+  },
+  {
+   "p": 2019,
+   "rev": 4084.6,
+   "op": 298.9,
+   "ni": 227.7,
+   "assets": 1427.7,
+   "liab": null,
+   "equity": 721.5,
+   "dps": 0.675,
+   "payout": 12.2,
+   "yield": null,
+   "dps_adj": 0.675
+  },
+  {
+   "p": 2020,
+   "rev": 4133.0,
+   "op": 252.9,
+   "ni": 192.1,
+   "assets": 1653.8,
+   "liab": null,
+   "equity": 691.8,
+   "dps": 2.79,
+   "payout": 57.0,
+   "yield": null,
+   "dps_adj": 2.79
+  },
+  {
+   "p": 2021,
+   "rev": 6537.6,
+   "op": 505.7,
+   "ni": 381.5,
+   "assets": 2045.5,
+   "liab": null,
+   "equity": 862.0,
+   "dps": 2.92,
+   "payout": 29.3,
+   "yield": null,
+   "dps_adj": 2.92
+  },
+  {
+   "p": 2022,
+   "rev": 7436.6,
+   "op": 571.1,
+   "ni": 430.9,
+   "assets": 1931.9,
+   "liab": null,
+   "equity": 887.2,
+   "dps": 3.1,
+   "payout": 26.8,
+   "yield": null,
+   "dps_adj": 3.1
+  },
+  {
+   "p": 2023,
+   "rev": 5303.3,
+   "op": 344.1,
+   "ni": 264.4,
+   "assets": 1801.8,
+   "liab": null,
+   "equity": 983.9,
+   "dps": 3.26,
+   "payout": 44.3,
+   "yield": null,
+   "dps_adj": 3.26
+  },
+  {
+   "p": 2024,
+   "rev": 4819.2,
+   "op": 248.9,
+   "ni": 195.9,
+   "assets": 1813.3,
+   "liab": null,
+   "equity": 972.4,
+   "dps": 3.38,
+   "payout": 61.5,
+   "yield": null,
+   "dps_adj": 3.38
+  },
+  {
+   "p": 2025,
+   "rev": 4743.8,
+   "op": 151.6,
+   "ni": 115.0,
+   "assets": 1635.9,
+   "liab": null,
+   "equity": 795.7,
+   "dps": 3.56,
+   "payout": 108.5,
+   "yield": null,
+   "dps_adj": 3.56
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1225.0,
+   "op": 68.1,
+   "ni": 52.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1213.9,
+   "op": 63.1,
+   "ni": 50.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1209.3,
+   "op": 57.8,
+   "ni": 46.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1152.5,
+   "op": 39.4,
+   "ni": 29.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1211.4,
+   "op": 56.3,
+   "ni": 41.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1205.4,
+   "op": 26.3,
+   "ni": 19.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1174.5,
+   "op": 29.6,
+   "ni": 23.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1171.3,
+   "op": 53.2,
+   "ni": 39.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1432.3,
+   "op": 66.2,
+   "ni": 49.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1511.8,
+   "op": 65.5,
+   "ni": 48.0
+  }
+ ]
+}

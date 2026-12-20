@@ -1,0 +1,220 @@
+{
+ "name": "TENB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TENABLE HOLDINGS, INC.",
+ "code": "TENB",
+ "cik": [
+  "0001660280"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 124.4,
+   "op": -35.8,
+   "ni": -37.2,
+   "assets": null,
+   "liab": null,
+   "equity": -301.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 187.7,
+   "op": -40.8,
+   "ni": -41.0,
+   "assets": 164.3,
+   "liab": 258.3,
+   "equity": -371.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 267.4,
+   "op": -72.6,
+   "ni": -73.5,
+   "assets": 460.6,
+   "liab": 338.8,
+   "equity": 121.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 354.6,
+   "op": -90.8,
+   "ni": -99.0,
+   "assets": 558.6,
+   "liab": 459.7,
+   "equity": 98.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 440.2,
+   "op": -36.4,
+   "ni": -42.7,
+   "assets": 690.6,
+   "liab": 539.9,
+   "equity": 150.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 541.1,
+   "op": -41.8,
+   "ni": -46.7,
+   "assets": 1248.8,
+   "liab": 1033.5,
+   "equity": 215.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 683.2,
+   "op": -67.8,
+   "ni": -92.2,
+   "assets": 1439.5,
+   "liab": 1168.7,
+   "equity": 270.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 798.7,
+   "op": -52.2,
+   "ni": -78.3,
+   "assets": 1606.9,
+   "liab": 1260.5,
+   "equity": 346.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 900.0,
+   "op": -6.9,
+   "ni": -36.3,
+   "assets": 1742.1,
+   "liab": 1342.2,
+   "equity": 400.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 999.4,
+   "op": -9.2,
+   "ni": -36.1,
+   "assets": 1747.7,
+   "liab": 1421.3,
+   "equity": 326.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 221.2,
+   "op": -8.8,
+   "ni": -14.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 227.1,
+   "op": -2.1,
+   "ni": -9.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 235.7,
+   "op": 13.0,
+   "ni": 1.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 239.1,
+   "op": -17.7,
+   "ni": -22.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 247.3,
+   "op": -7.4,
+   "ni": -14.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 252.4,
+   "op": 7.1,
+   "ni": 2.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 260.5,
+   "op": 8.9,
+   "ni": -0.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 262.1,
+   "op": 8.8,
+   "ni": 1.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 268.5,
+   "op": 12.4,
+   "ni": 3.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 276.4,
+   "op": 16.7,
+   "ni": 11.3
+  }
+ ]
+}

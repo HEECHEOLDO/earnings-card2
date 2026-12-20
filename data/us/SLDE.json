@@ -1,0 +1,109 @@
+{
+ "name": "SLDE",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Slide Insurance Holdings, Inc.",
+ "code": "SLDE",
+ "cik": [
+  "0001886428"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2024,
+   "rev": 846.8,
+   "op": 270.0,
+   "ni": 201.1,
+   "assets": 1931.9,
+   "liab": 1498.8,
+   "equity": 433.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1155.9,
+   "op": 589.2,
+   "ni": 444.0,
+   "assets": 2918.5,
+   "liab": 1805.2,
+   "equity": 1113.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 209.1,
+   "op": 71.4,
+   "ni": 53.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 200.1,
+   "op": 24.4,
+   "ni": 17.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 281.6,
+   "op": 123.9,
+   "ni": 92.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 261.6,
+   "op": 96.3,
+   "ni": 70.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 265.7,
+   "op": 147.0,
+   "ni": 111.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 347.0,
+   "op": 222.0,
+   "ni": 170.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 389.3,
+   "op": 185.7,
+   "ni": 139.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 386.8,
+   "op": 178.5,
+   "ni": 134.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 361.1,
+   "op": 161.7,
+   "ni": 138.2
+  }
+ ]
+}

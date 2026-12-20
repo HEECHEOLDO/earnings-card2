@@ -1,0 +1,220 @@
+{
+ "name": "RRX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "REGAL REXNORD CORP",
+ "code": "RRX",
+ "cik": [
+  "0000082811"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3224.5,
+   "op": 322.5,
+   "ni": 203.4,
+   "assets": 4358.5,
+   "liab": null,
+   "equity": 2078.2,
+   "dps": 0.95,
+   "payout": 20.7,
+   "yield": null,
+   "dps_adj": 0.95
+  },
+  {
+   "p": 2017,
+   "rev": 3360.3,
+   "op": 331.1,
+   "ni": 213.0,
+   "assets": 4388.2,
+   "liab": null,
+   "equity": 2354.7,
+   "dps": 1.02,
+   "payout": 20.9,
+   "yield": null,
+   "dps_adj": 1.02
+  },
+  {
+   "p": 2018,
+   "rev": 3645.6,
+   "op": 347.0,
+   "ni": 231.2,
+   "assets": 4623.8,
+   "liab": null,
+   "equity": 2338.5,
+   "dps": 1.1,
+   "payout": 20.4,
+   "yield": null,
+   "dps_adj": 1.1
+  },
+  {
+   "p": 2019,
+   "rev": 3238.0,
+   "op": 351.1,
+   "ni": 238.9,
+   "assets": 4430.7,
+   "liab": null,
+   "equity": 2420.4,
+   "dps": 1.18,
+   "payout": 20.5,
+   "yield": null,
+   "dps_adj": 1.18
+  },
+  {
+   "p": 2020,
+   "rev": 2907.0,
+   "op": 278.0,
+   "ni": 187.7,
+   "assets": 4589.0,
+   "liab": null,
+   "equity": 2615.4,
+   "dps": 1.2,
+   "payout": 25.9,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2021,
+   "rev": 3810.3,
+   "op": 358.3,
+   "ni": 229.6,
+   "assets": 10367.4,
+   "liab": null,
+   "equity": 6408.2,
+   "dps": 8.28,
+   "payout": 146.2,
+   "yield": null,
+   "dps_adj": 8.28
+  },
+  {
+   "p": 2022,
+   "rev": 5217.9,
+   "op": 690.4,
+   "ni": 488.9,
+   "assets": 10268.9,
+   "liab": null,
+   "equity": 6422.6,
+   "dps": 1.38,
+   "payout": 18.6,
+   "yield": null,
+   "dps_adj": 1.38
+  },
+  {
+   "p": 2023,
+   "rev": 6250.7,
+   "op": 377.1,
+   "ni": -57.4,
+   "assets": 15431.4,
+   "liab": null,
+   "equity": 6365.1,
+   "dps": 1.38,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.38
+  },
+  {
+   "p": 2024,
+   "rev": 6033.8,
+   "op": 630.0,
+   "ni": 196.2,
+   "assets": 14033.7,
+   "liab": null,
+   "equity": 6267.2,
+   "dps": 1.4,
+   "payout": 47.4,
+   "yield": null,
+   "dps_adj": 1.4
+  },
+  {
+   "p": 2025,
+   "rev": 5934.5,
+   "op": 680.8,
+   "ni": 279.5,
+   "assets": 13921.0,
+   "liab": null,
+   "equity": 6853.3,
+   "dps": 1.4,
+   "payout": 33.3,
+   "yield": null,
+   "dps_adj": 1.4
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 1547.7,
+   "op": 133.9,
+   "ni": 19.8
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1547.6,
+   "op": 193.9,
+   "ni": 62.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1477.4,
+   "op": 174.1,
+   "ni": 72.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1418.1,
+   "op": 159.7,
+   "ni": 57.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1496.1,
+   "op": 182.3,
+   "ni": 79.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1497.0,
+   "op": 174.4,
+   "ni": 79.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1523.3,
+   "op": 164.4,
+   "ni": 63.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1479.1,
+   "op": 152.7,
+   "ni": 64.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1558.4,
+   "op": 215.2,
+   "ni": 116.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1588.0,
+   "op": 81.4,
+   "ni": -12.5
+  }
+ ]
+}

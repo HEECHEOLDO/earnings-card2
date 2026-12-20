@@ -1,0 +1,220 @@
+{
+ "name": "CENX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Century Aluminum Company",
+ "code": "CENX",
+ "cik": [
+  "0000949157"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1319.1,
+   "op": -227.9,
+   "ni": -252.4,
+   "assets": 1540.3,
+   "liab": null,
+   "equity": 756.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1589.1,
+   "op": 97.2,
+   "ni": 48.6,
+   "assets": 1581.6,
+   "liab": null,
+   "equity": 829.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1893.2,
+   "op": -59.0,
+   "ni": -66.2,
+   "assets": 1537.5,
+   "liab": null,
+   "equity": 762.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1836.6,
+   "op": -72.1,
+   "ni": -80.8,
+   "assets": 1499.7,
+   "liab": null,
+   "equity": 675.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1605.1,
+   "op": -80.5,
+   "ni": -123.3,
+   "assets": 1399.6,
+   "liab": null,
+   "equity": 546.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2212.5,
+   "op": 66.0,
+   "ni": -167.1,
+   "assets": 1569.9,
+   "liab": null,
+   "equity": 421.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2777.3,
+   "op": -150.2,
+   "ni": -14.1,
+   "assets": 1472.0,
+   "liab": null,
+   "equity": 399.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2185.4,
+   "op": 27.5,
+   "ni": -43.1,
+   "assets": 2028.8,
+   "liab": 1502.4,
+   "equity": 355.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2220.3,
+   "op": 108.4,
+   "ni": 336.8,
+   "assets": 2120.0,
+   "liab": 1222.3,
+   "equity": 694.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2527.9,
+   "op": 158.1,
+   "ni": 41.8,
+   "assets": 2269.3,
+   "liab": null,
+   "equity": 805.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 560.8,
+   "op": 1.5,
+   "ni": -2.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 539.1,
+   "op": 58.9,
+   "ni": 47.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 630.9,
+   "op": 62.6,
+   "ni": 45.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 633.9,
+   "op": 42.8,
+   "ni": 29.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 628.1,
+   "op": 18.1,
+   "ni": -4.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 632.2,
+   "op": 55.9,
+   "ni": 14.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 633.7,
+   "op": 41.3,
+   "ni": 1.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 649.2,
+   "op": 374.0,
+   "ni": 337.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 752.1,
+   "op": 211.6,
+   "ni": 249.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 961.2,
+   "op": 292.3,
+   "ni": 302.6
+  }
+ ]
+}

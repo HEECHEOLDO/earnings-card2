@@ -1,0 +1,220 @@
+{
+ "name": "ESNT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ESSENT GROUP LTD.",
+ "code": "ESNT",
+ "cik": [
+  "0001448893"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 458.3,
+   "op": 311.9,
+   "ni": 222.6,
+   "assets": 1883.0,
+   "liab": 539.2,
+   "equity": 1343.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 576.5,
+   "op": 398.6,
+   "ni": 379.7,
+   "assets": 2674.4,
+   "liab": 733.9,
+   "equity": 1940.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 719.4,
+   "op": 546.7,
+   "ni": 467.4,
+   "assets": 3150.0,
+   "liab": 784.3,
+   "equity": 2365.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 867.6,
+   "op": 659.1,
+   "ni": 555.7,
+   "assets": 3873.4,
+   "liab": 888.6,
+   "equity": 2984.8,
+   "dps": 0.3,
+   "payout": 5.3,
+   "yield": null,
+   "dps_adj": 0.3
+  },
+  {
+   "p": 2020,
+   "rev": 955.2,
+   "op": 490.1,
+   "ni": 413.0,
+   "assets": 5202.7,
+   "liab": 1340.1,
+   "equity": 3862.6,
+   "dps": 0.64,
+   "payout": 16.8,
+   "yield": null,
+   "dps_adj": 0.64
+  },
+  {
+   "p": 2021,
+   "rev": 1028.5,
+   "op": 822.3,
+   "ni": 681.8,
+   "assets": 5722.2,
+   "liab": 1486.1,
+   "equity": 4236.1,
+   "dps": 0.7,
+   "payout": 11.4,
+   "yield": null,
+   "dps_adj": 0.7
+  },
+  {
+   "p": 2022,
+   "rev": 1000.8,
+   "op": 988.2,
+   "ni": 831.4,
+   "assets": 5723.8,
+   "liab": 1261.5,
+   "equity": 4462.3,
+   "dps": 0.86,
+   "payout": 11.1,
+   "yield": null,
+   "dps_adj": 0.86
+  },
+  {
+   "p": 2023,
+   "rev": 1109.8,
+   "op": 823.0,
+   "ni": 696.4,
+   "assets": 6426.7,
+   "liab": 1324.1,
+   "equity": 5102.6,
+   "dps": 1,
+   "payout": 15.3,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2024,
+   "rev": 1242.9,
+   "op": 855.5,
+   "ni": 729.4,
+   "assets": 7111.6,
+   "liab": 1508.0,
+   "equity": 5603.7,
+   "dps": 1.12,
+   "payout": 16.2,
+   "yield": null,
+   "dps_adj": 1.12
+  },
+  {
+   "p": 2025,
+   "rev": 1260.9,
+   "op": 821.9,
+   "ni": 690.0,
+   "assets": 7441.0,
+   "liab": 1684.3,
+   "equity": 5756.7,
+   "dps": 1.24,
+   "payout": 17.7,
+   "yield": null,
+   "dps_adj": 1.24
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 312.9,
+   "op": 239.2,
+   "ni": 203.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 316.6,
+   "op": 207.6,
+   "ni": 176.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 315.0,
+   "op": 194.9,
+   "ni": 167.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 317.6,
+   "op": 207.0,
+   "ni": 175.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 319.1,
+   "op": 231.2,
+   "ni": 195.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 311.8,
+   "op": 199.2,
+   "ni": 164.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 312.4,
+   "op": 184.5,
+   "ni": 155.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 336.1,
+   "op": 206.7,
+   "ni": 171.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 362.7,
+   "op": 230.3,
+   "ni": 189.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 374.2,
+   "op": 199.0,
+   "ni": 163.4
+  }
+ ]
+}

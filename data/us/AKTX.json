@@ -1,0 +1,60 @@
+{
+ "name": "AKTX",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Akari Therapeutics, Plc",
+ "code": "AKTX",
+ "cik": [
+  "0001541157"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 0.6,
+   "op": -11.8,
+   "ni": -13.1,
+   "assets": 7.5,
+   "liab": 15.6,
+   "equity": 1.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 0.4,
+   "op": -16.8,
+   "ni": -10.0,
+   "assets": 4.4,
+   "liab": 4.6,
+   "equity": -0.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2023,
+   "q": 2,
+   "rev": 0.0,
+   "op": -2.7,
+   "ni": -4.0
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 0.0,
+   "op": -7.4,
+   "ni": -7.6
+  }
+ ]
+}

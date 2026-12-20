@@ -1,0 +1,220 @@
+{
+ "name": "COLB",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "COLUMBIA BANKING SYSTEM, INC.",
+ "code": "COLB",
+ "cik": [
+  "0000887343"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 421.7,
+   "op": 149.8,
+   "ni": 104.9,
+   "assets": 9509.6,
+   "liab": 8258.6,
+   "equity": 1251.0,
+   "dps": 1.53,
+   "payout": 84.6,
+   "yield": null,
+   "dps_adj": 0.765
+  },
+  {
+   "p": 2017,
+   "rev": 477.6,
+   "op": 178.0,
+   "ni": 112.8,
+   "assets": 12716.9,
+   "liab": 10767.0,
+   "equity": 1949.9,
+   "dps": 0.88,
+   "payout": 45.5,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2018,
+   "rev": 567.1,
+   "op": 211.8,
+   "ni": 172.9,
+   "assets": 13095.1,
+   "liab": 11061.5,
+   "equity": 2033.6,
+   "dps": 1.14,
+   "payout": 48.3,
+   "yield": null,
+   "dps_adj": 0.57
+  },
+  {
+   "p": 2019,
+   "rev": 590.6,
+   "op": 241.6,
+   "ni": 194.5,
+   "assets": 14079.5,
+   "liab": 11919.6,
+   "equity": 2160.0,
+   "dps": 1.4,
+   "payout": 52.4,
+   "yield": null,
+   "dps_adj": 0.7
+  },
+  {
+   "p": 2020,
+   "rev": 604.6,
+   "op": 192.4,
+   "ni": 154.2,
+   "assets": 16584.8,
+   "liab": 14237.2,
+   "equity": 2347.6,
+   "dps": 1.34,
+   "payout": 61.9,
+   "yield": null,
+   "dps_adj": 0.67
+  },
+  {
+   "p": 2021,
+   "rev": 1276.0,
+   "op": 256.5,
+   "ni": 420.3,
+   "assets": 20945.3,
+   "liab": 18356.6,
+   "equity": 2588.7,
+   "dps": 1.4,
+   "payout": 43.7,
+   "yield": null,
+   "dps_adj": 1.4
+  },
+  {
+   "p": 2022,
+   "rev": 1269.5,
+   "op": 317.6,
+   "ni": 336.8,
+   "assets": 31848.6,
+   "liab": 29368.8,
+   "equity": 2479.8,
+   "dps": 1.4,
+   "payout": 54.1,
+   "yield": null,
+   "dps_adj": 1.4
+  },
+  {
+   "p": 2023,
+   "rev": 1997.0,
+   "op": null,
+   "ni": 349.0,
+   "assets": 52173.6,
+   "liab": 47178.6,
+   "equity": 4995.0,
+   "dps": 1.43,
+   "payout": 77.4,
+   "yield": null,
+   "dps_adj": 1.43
+  },
+  {
+   "p": 2024,
+   "rev": 1929.0,
+   "op": null,
+   "ni": 534.0,
+   "assets": 51576.0,
+   "liab": 46458.0,
+   "equity": 5118.0,
+   "dps": 1.44,
+   "payout": 56.2,
+   "yield": null,
+   "dps_adj": 1.44
+  },
+  {
+   "p": 2025,
+   "rev": 2301.0,
+   "op": null,
+   "ni": 550.0,
+   "assets": 66832.0,
+   "liab": 58992.0,
+   "equity": 7840.0,
+   "dps": 1.45,
+   "payout": 60.9,
+   "yield": null,
+   "dps_adj": 1.45
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 472.2,
+   "op": null,
+   "ni": 121.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 496.0,
+   "op": null,
+   "ni": 146.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 487.1,
+   "op": null,
+   "ni": 143.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 491.0,
+   "op": null,
+   "ni": 87.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 511.0,
+   "op": null,
+   "ni": 152.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 582.0,
+   "op": null,
+   "ni": 96.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 717.0,
+   "op": null,
+   "ni": 215.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 677.0,
+   "op": null,
+   "ni": 192.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 677.0,
+   "op": null,
+   "ni": 208.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 695.0,
+   "op": null,
+   "ni": 220.0
+  }
+ ]
+}

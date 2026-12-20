@@ -1,0 +1,181 @@
+{
+ "name": "HRMY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "HARMONY BIOSCIENCES HOLDINGS, INC.",
+ "code": "HRMY",
+ "cik": [
+  "0001802665"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 6.0,
+   "op": -145.9,
+   "ni": -152.0,
+   "assets": 106.7,
+   "liab": 118.3,
+   "equity": -422.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 159.7,
+   "op": 17.0,
+   "ni": -36.9,
+   "assets": 427.1,
+   "liab": 329.9,
+   "equity": 97.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 305.4,
+   "op": 87.5,
+   "ni": 34.6,
+   "assets": 433.4,
+   "liab": 246.9,
+   "equity": 186.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 437.9,
+   "op": 120.2,
+   "ni": 181.5,
+   "assets": 673.9,
+   "liab": 271.0,
+   "equity": 402.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 582.0,
+   "op": 192.0,
+   "ni": 128.9,
+   "assets": 811.4,
+   "liab": 344.5,
+   "equity": 467.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 714.7,
+   "op": 190.8,
+   "ni": 145.5,
+   "assets": 999.2,
+   "liab": 340.0,
+   "equity": 659.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 868.5,
+   "op": 208.5,
+   "ni": 158.7,
+   "assets": 1271.6,
+   "liab": 401.4,
+   "equity": 870.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 172.8,
+   "op": 21.4,
+   "ni": 11.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 186.0,
+   "op": 61.7,
+   "ni": 46.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 201.3,
+   "op": 55.7,
+   "ni": 49.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 184.7,
+   "op": 56.2,
+   "ni": 45.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 200.5,
+   "op": 48.2,
+   "ni": 39.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 239.5,
+   "op": 65.5,
+   "ni": 50.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 243.8,
+   "op": 38.6,
+   "ni": 22.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 215.4,
+   "op": 37.3,
+   "ni": 32.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 261.3,
+   "op": 89.3,
+   "ni": 75.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 268.9,
+   "op": 54.2,
+   "ni": 48.2
+  }
+ ]
+}

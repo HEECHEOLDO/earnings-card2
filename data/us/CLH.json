@@ -1,0 +1,220 @@
+{
+ "name": "CLH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CLEAN HARBORS, INC",
+ "code": "CLH",
+ "cik": [
+  "0000822818"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2755.2,
+   "op": 69.2,
+   "ni": -39.9,
+   "assets": 3681.9,
+   "liab": 2597.7,
+   "equity": 1084.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2945.0,
+   "op": 127.8,
+   "ni": 100.7,
+   "assets": 3706.6,
+   "liab": 2518.4,
+   "equity": 1188.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3300.3,
+   "op": 182.6,
+   "ni": 65.6,
+   "assets": 3738.3,
+   "liab": 2568.6,
+   "equity": 1169.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3412.2,
+   "op": 229.5,
+   "ni": 97.7,
+   "assets": 4108.9,
+   "liab": 2710.1,
+   "equity": 1269.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3144.1,
+   "op": 251.3,
+   "ni": 134.8,
+   "assets": 4131.5,
+   "liab": null,
+   "equity": 1341.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3805.6,
+   "op": 347.9,
+   "ni": 203.2,
+   "assets": 5653.7,
+   "liab": null,
+   "equity": 1513.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 5166.6,
+   "op": 634.7,
+   "ni": 411.7,
+   "assets": 6129.7,
+   "liab": null,
+   "equity": 1922.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 5409.2,
+   "op": 612.4,
+   "ni": 377.9,
+   "assets": 6382.9,
+   "liab": null,
+   "equity": 2247.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 5890.0,
+   "op": 670.2,
+   "ni": 402.3,
+   "assets": 7377.3,
+   "liab": null,
+   "equity": 2573.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6030.8,
+   "op": 673.4,
+   "ni": 391.0,
+   "assets": 7624.1,
+   "liab": null,
+   "equity": 2745.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1552.7,
+   "op": 215.5,
+   "ni": 133.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1529.4,
+   "op": 192.3,
+   "ni": 115.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1431.1,
+   "op": 137.0,
+   "ni": 84.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1432.0,
+   "op": 111.6,
+   "ni": 58.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1549.9,
+   "op": 210.3,
+   "ni": 126.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1549.3,
+   "op": 193.0,
+   "ni": 118.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1499.7,
+   "op": 158.4,
+   "ni": 86.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1459.5,
+   "op": 118.9,
+   "ni": 63.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1735.0,
+   "op": 268.9,
+   "ni": 170.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1869.4,
+   "op": 318.1,
+   "ni": 208.1
+  }
+ ]
+}

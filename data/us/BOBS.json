@@ -1,0 +1,61 @@
+{
+ "name": "BOBS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Bob's Discount Furniture, Inc.",
+ "code": "BOBS",
+ "cik": [
+  "0002085187"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 532.8,
+   "op": 17.7,
+   "ni": 13.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 569.5,
+   "op": 48.6,
+   "ni": 35.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 616.9,
+   "op": 44.7,
+   "ni": 32.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 578.1,
+   "op": 17.3,
+   "ni": 2.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 619.6,
+   "op": 78.5,
+   "ni": 57.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 680.4,
+   "op": 59.1,
+   "ni": 41.6
+  }
+ ]
+}

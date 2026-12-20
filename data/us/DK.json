@@ -1,0 +1,220 @@
+{
+ "name": "DK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "DELEK US HOLDINGS, INC.",
+ "code": "DK",
+ "cik": [
+  "0001694426"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 4197.9,
+   "op": -49.2,
+   "ni": -153.7,
+   "assets": 2979.8,
+   "liab": null,
+   "equity": 1182.5,
+   "dps": 0.6,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2017,
+   "rev": 7267.1,
+   "op": 180.3,
+   "ni": 288.8,
+   "assets": 5935.2,
+   "liab": null,
+   "equity": 1964.2,
+   "dps": 0.6,
+   "payout": 15.2,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2018,
+   "rev": 10233.1,
+   "op": 611.9,
+   "ni": 340.1,
+   "assets": 5760.6,
+   "liab": null,
+   "equity": 1808.1,
+   "dps": 0.96,
+   "payout": 23.6,
+   "yield": null,
+   "dps_adj": 0.96
+  },
+  {
+   "p": 2019,
+   "rev": 9298.2,
+   "op": 492.3,
+   "ni": 310.6,
+   "assets": 7016.3,
+   "liab": null,
+   "equity": 1835.3,
+   "dps": 1.14,
+   "payout": 27.9,
+   "yield": null,
+   "dps_adj": 1.14
+  },
+  {
+   "p": 2020,
+   "rev": 7301.8,
+   "op": -732.3,
+   "ni": -611.4,
+   "assets": 6134.1,
+   "liab": null,
+   "equity": 1116.4,
+   "dps": 0.93,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.93
+  },
+  {
+   "p": 2021,
+   "rev": 10648.2,
+   "op": -34.7,
+   "ni": -128.3,
+   "assets": 6812.6,
+   "liab": null,
+   "equity": 1014.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2022,
+   "rev": 19801.0,
+   "op": 457.5,
+   "ni": 257.1,
+   "assets": 8192.8,
+   "liab": null,
+   "equity": 1069.5,
+   "dps": 0.61,
+   "payout": 16.6,
+   "yield": null,
+   "dps_adj": 0.61
+  },
+  {
+   "p": 2023,
+   "rev": 16467.2,
+   "op": 244.7,
+   "ni": 19.8,
+   "assets": 7171.8,
+   "liab": null,
+   "equity": 959.7,
+   "dps": 0.925,
+   "payout": 304.5,
+   "yield": null,
+   "dps_adj": 0.925
+  },
+  {
+   "p": 2024,
+   "rev": 11852.2,
+   "op": -491.5,
+   "ni": -560.4,
+   "assets": 6665.8,
+   "liab": null,
+   "equity": 575.2,
+   "dps": 1.005,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.005
+  },
+  {
+   "p": 2025,
+   "rev": 10722.9,
+   "op": 301.0,
+   "ni": -22.8,
+   "assets": 6847.7,
+   "liab": null,
+   "equity": 547.3,
+   "dps": 1.02,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.02
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3308.1,
+   "op": 4.6,
+   "ni": -37.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3042.4,
+   "op": -121.9,
+   "ni": -76.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2373.7,
+   "op": -403.4,
+   "ni": -413.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2641.9,
+   "op": -125.8,
+   "ni": -172.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2764.6,
+   "op": -33.5,
+   "ni": -106.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2887.0,
+   "op": 295.7,
+   "ni": 178.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2429.4,
+   "op": 164.6,
+   "ni": 78.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2653.1,
+   "op": -179.3,
+   "ni": -201.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4087.0,
+   "op": 302.4,
+   "ni": 169.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 4392.1,
+   "op": 1518.9,
+   "ni": 1133.8
+  }
+ ]
+}

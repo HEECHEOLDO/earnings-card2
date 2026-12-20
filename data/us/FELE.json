@@ -1,0 +1,220 @@
+{
+ "name": "FELE",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "FRANKLIN ELECTRIC CO., INC.",
+ "code": "FELE",
+ "cik": [
+  "0000038725"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 949.9,
+   "op": 112.1,
+   "ni": 78.7,
+   "assets": 1039.9,
+   "liab": null,
+   "equity": 615.1,
+   "dps": 0.3975,
+   "payout": 24.3,
+   "yield": null,
+   "dps_adj": 0.3975
+  },
+  {
+   "p": 2017,
+   "rev": 1124.9,
+   "op": 107.2,
+   "ni": 78.2,
+   "assets": 1185.4,
+   "liab": null,
+   "equity": 702.6,
+   "dps": 0.4225,
+   "payout": 26.0,
+   "yield": null,
+   "dps_adj": 0.4225
+  },
+  {
+   "p": 2018,
+   "rev": 1298.1,
+   "op": 132.0,
+   "ni": 105.9,
+   "assets": 1182.4,
+   "liab": null,
+   "equity": 735.8,
+   "dps": 0.4675,
+   "payout": 21.4,
+   "yield": null,
+   "dps_adj": 0.4675
+  },
+  {
+   "p": 2019,
+   "rev": 1314.6,
+   "op": 127.1,
+   "ni": 95.5,
+   "assets": 1194.7,
+   "liab": null,
+   "equity": 798.7,
+   "dps": 0.58,
+   "payout": 29.0,
+   "yield": null,
+   "dps_adj": 0.58
+  },
+  {
+   "p": 2020,
+   "rev": 1247.3,
+   "op": 130.5,
+   "ni": 100.5,
+   "assets": 1272.3,
+   "liab": null,
+   "equity": 849.9,
+   "dps": null,
+   "payout": 29.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1661.9,
+   "op": 189.2,
+   "ni": 153.9,
+   "assets": 1575.2,
+   "liab": null,
+   "equity": 948.7,
+   "dps": null,
+   "payout": 21.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2043.7,
+   "op": 257.2,
+   "ni": 187.3,
+   "assets": 1694.2,
+   "liab": null,
+   "equity": 1070.1,
+   "dps": null,
+   "payout": 19.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2065.1,
+   "op": 262.4,
+   "ni": 193.3,
+   "assets": 1728.1,
+   "liab": null,
+   "equity": 1209.1,
+   "dps": null,
+   "payout": 21.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2021.3,
+   "op": 243.6,
+   "ni": 180.3,
+   "assets": 1820.6,
+   "liab": null,
+   "equity": 1268.6,
+   "dps": null,
+   "payout": 26.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2131.2,
+   "op": 269.0,
+   "ni": 147.1,
+   "assets": 1944.4,
+   "liab": null,
+   "equity": 1325.4,
+   "dps": null,
+   "payout": 34.0,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 543.3,
+   "op": 79.1,
+   "ni": 59.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 531.4,
+   "op": 73.5,
+   "ni": 54.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 485.7,
+   "op": 43.0,
+   "ni": 33.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 455.2,
+   "op": 44.1,
+   "ni": 31.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 587.4,
+   "op": 88.1,
+   "ni": 60.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 581.7,
+   "op": 85.1,
+   "ni": 16.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 506.9,
+   "op": 51.6,
+   "ni": 39.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 500.4,
+   "op": 48.1,
+   "ni": 34.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 622.9,
+   "op": 93.6,
+   "ni": 65.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 633.6,
+   "op": 86.5,
+   "ni": 60.6
+  }
+ ]
+}

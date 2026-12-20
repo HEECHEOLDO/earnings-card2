@@ -1,0 +1,220 @@
+{
+ "name": "OTTR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "OTTER TAIL CORPORATION",
+ "code": "OTTR",
+ "cik": [
+  "0001466593"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 803.5,
+   "op": 116.6,
+   "ni": 62.3,
+   "assets": 1912.4,
+   "liab": null,
+   "equity": 670.1,
+   "dps": 1.25,
+   "payout": 77.7,
+   "yield": null,
+   "dps_adj": 1.25
+  },
+  {
+   "p": 2017,
+   "rev": 849.4,
+   "op": 132.3,
+   "ni": 72.4,
+   "assets": 2004.3,
+   "liab": null,
+   "equity": 696.9,
+   "dps": 1.28,
+   "payout": 69.9,
+   "yield": null,
+   "dps_adj": 1.28
+  },
+  {
+   "p": 2018,
+   "rev": 916.4,
+   "op": 129.4,
+   "ni": 82.3,
+   "assets": 2052.5,
+   "liab": null,
+   "equity": 728.9,
+   "dps": 1.34,
+   "payout": 64.6,
+   "yield": null,
+   "dps_adj": 1.34
+  },
+  {
+   "p": 2019,
+   "rev": 919.5,
+   "op": 134.9,
+   "ni": 86.8,
+   "assets": 2273.6,
+   "liab": null,
+   "equity": 781.5,
+   "dps": 1.4,
+   "payout": 64.2,
+   "yield": null,
+   "dps_adj": 1.4
+  },
+  {
+   "p": 2020,
+   "rev": 883.2,
+   "op": 147.9,
+   "ni": 95.9,
+   "assets": 2578.4,
+   "liab": null,
+   "equity": 871.0,
+   "dps": 1.48,
+   "payout": 62.9,
+   "yield": null,
+   "dps_adj": 1.48
+  },
+  {
+   "p": 2021,
+   "rev": 1197.6,
+   "op": 249.7,
+   "ni": 176.8,
+   "assets": 2754.8,
+   "liab": null,
+   "equity": 990.8,
+   "dps": 1.56,
+   "payout": 36.7,
+   "yield": null,
+   "dps_adj": 1.56
+  },
+  {
+   "p": 2022,
+   "rev": 1469.5,
+   "op": 390.4,
+   "ni": 284.2,
+   "assets": 2901.7,
+   "liab": null,
+   "equity": 1217.3,
+   "dps": 1.65,
+   "payout": 24.2,
+   "yield": null,
+   "dps_adj": 1.65
+  },
+  {
+   "p": 2023,
+   "rev": 1353.5,
+   "op": 377.9,
+   "ni": 294.2,
+   "assets": 3242.6,
+   "liab": null,
+   "equity": 1443.0,
+   "dps": 1.75,
+   "payout": 24.8,
+   "yield": null,
+   "dps_adj": 1.75
+  },
+  {
+   "p": 2024,
+   "rev": 1330.0,
+   "op": 380.2,
+   "ni": 301.7,
+   "assets": 3652.1,
+   "liab": null,
+   "equity": 1668.5,
+   "dps": 1.87,
+   "payout": 25.9,
+   "yield": null,
+   "dps_adj": 1.87
+  },
+  {
+   "p": 2025,
+   "rev": 1299.6,
+   "op": 345.7,
+   "ni": 275.9,
+   "assets": 3964.3,
+   "liab": null,
+   "equity": 1861.8,
+   "dps": 2.1,
+   "payout": 31.9,
+   "yield": null,
+   "dps_adj": 2.1
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 342.4,
+   "op": 110.9,
+   "ni": 87.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 337.4,
+   "op": 107.5,
+   "ni": 85.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 302.9,
+   "op": 66.8,
+   "ni": 54.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 337.3,
+   "op": 84.0,
+   "ni": 68.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 332.4,
+   "op": 97.5,
+   "ni": 77.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 325.9,
+   "op": 96.6,
+   "ni": 78.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 304.0,
+   "op": 67.6,
+   "ni": 51.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 342.9,
+   "op": 85.2,
+   "ni": 72.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 334.7,
+   "op": -24.2,
+   "ni": -7.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 317.2,
+   "op": 68.9,
+   "ni": 59.5
+  }
+ ]
+}

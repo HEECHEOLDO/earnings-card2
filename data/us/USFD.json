@@ -1,0 +1,220 @@
+{
+ "name": "USFD",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "US FOODS HOLDING CORP.",
+ "code": "USFD",
+ "cik": [
+  "0001665918"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 22919.0,
+   "op": 419.0,
+   "ni": 210.0,
+   "assets": 8944.5,
+   "liab": 6406.8,
+   "equity": 2538.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 24147.0,
+   "op": 588.0,
+   "ni": 444.0,
+   "assets": 9037.0,
+   "liab": 6286.0,
+   "equity": 2751.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 24175.0,
+   "op": 658.0,
+   "ni": 407.0,
+   "assets": 9186.0,
+   "liab": 5957.0,
+   "equity": 3229.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 25939.0,
+   "op": 699.0,
+   "ni": 385.0,
+   "assets": 11288.0,
+   "liab": 7579.0,
+   "equity": 3709.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 22885.0,
+   "op": -77.0,
+   "ni": -226.0,
+   "assets": 12423.0,
+   "liab": 8374.0,
+   "equity": 3530.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 29487.0,
+   "op": 424.0,
+   "ni": 164.0,
+   "assets": 12521.0,
+   "liab": 8252.0,
+   "equity": 3735.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 34057.0,
+   "op": 594.0,
+   "ni": 265.0,
+   "assets": 12773.0,
+   "liab": 8278.0,
+   "equity": 3961.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 35597.0,
+   "op": 1017.0,
+   "ni": 506.0,
+   "assets": 13187.0,
+   "liab": 8438.0,
+   "equity": 4749.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 37877.0,
+   "op": 1099.0,
+   "ni": 494.0,
+   "assets": 13436.0,
+   "liab": 8908.0,
+   "equity": 4528.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 39424.0,
+   "op": 1199.0,
+   "ni": 676.0,
+   "assets": 13943.0,
+   "liab": 9636.0,
+   "equity": 4307.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 9709.0,
+   "op": 353.0,
+   "ni": 198.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 9728.0,
+   "op": 279.0,
+   "ni": 148.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 9491.0,
+   "op": 302.0,
+   "ni": 66.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 9351.0,
+   "op": 224.0,
+   "ni": 115.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 10082.0,
+   "op": 372.0,
+   "ni": 224.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 10191.0,
+   "op": 282.0,
+   "ni": 153.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 9800.0,
+   "op": 321.0,
+   "ni": 184.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 9610.0,
+   "op": 216.0,
+   "ni": 116.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 10532.0,
+   "op": 443.0,
+   "ni": 275.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 10402.0,
+   "op": 371.0,
+   "ni": 218.0
+  }
+ ]
+}

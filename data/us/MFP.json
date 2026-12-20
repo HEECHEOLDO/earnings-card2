@@ -1,0 +1,47 @@
+{
+ "name": "MFP",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MIDERA FOOD PROCESSING, INC.",
+ "code": "MFP",
+ "cik": [
+  "0002088281"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 216.7,
+   "op": 26.3,
+   "ni": 29.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 202.3,
+   "op": 21.6,
+   "ni": 14.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 245.4,
+   "op": 23.7,
+   "ni": 10.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 228.9,
+   "op": 31.4,
+   "ni": 20.9
+  }
+ ]
+}

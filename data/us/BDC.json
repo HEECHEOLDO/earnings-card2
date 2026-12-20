@@ -1,0 +1,220 @@
+{
+ "name": "BDC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BELDEN INC.",
+ "code": "BDC",
+ "cik": [
+  "0000913142"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2356.7,
+   "op": 232.1,
+   "ni": 128.0,
+   "assets": 3806.8,
+   "liab": null,
+   "equity": 1461.3,
+   "dps": 0.4,
+   "payout": 12.6,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2017,
+   "rev": 2388.6,
+   "op": 233.6,
+   "ni": 93.2,
+   "assets": 3840.6,
+   "liab": null,
+   "equity": 1434.9,
+   "dps": 0.2,
+   "payout": 46.5,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2018,
+   "rev": 2165.7,
+   "op": 314.0,
+   "ni": 160.9,
+   "assets": 3779.3,
+   "liab": null,
+   "equity": 1387.6,
+   "dps": 0.2,
+   "payout": 26.8,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2019,
+   "rev": 2131.3,
+   "op": 207.2,
+   "ni": -377.0,
+   "assets": 3406.8,
+   "liab": null,
+   "equity": 965.8,
+   "dps": 0.8,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2020,
+   "rev": 1752.2,
+   "op": 150.1,
+   "ni": -55.2,
+   "assets": 3139.7,
+   "liab": null,
+   "equity": 757.1,
+   "dps": 0.2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2021,
+   "rev": 2301.3,
+   "op": 263.7,
+   "ni": 63.9,
+   "assets": 3417.7,
+   "liab": null,
+   "equity": 956.1,
+   "dps": 0.2,
+   "payout": 14.2,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2022,
+   "rev": 2606.5,
+   "op": 363.3,
+   "ni": 254.7,
+   "assets": 3161.7,
+   "liab": null,
+   "equity": 1144.0,
+   "dps": 0.2,
+   "payout": 3.5,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2023,
+   "rev": 2512.1,
+   "op": 317.5,
+   "ni": 242.8,
+   "assets": 3240.2,
+   "liab": null,
+   "equity": 1166.3,
+   "dps": 0.2,
+   "payout": 3.5,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2024,
+   "rev": 2461.0,
+   "op": 266.5,
+   "ni": 198.4,
+   "assets": 3327.9,
+   "liab": null,
+   "equity": 1235.2,
+   "dps": 0.2,
+   "payout": 4.1,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2025,
+   "rev": 2715.2,
+   "op": 315.7,
+   "ni": 237.5,
+   "assets": 3543.6,
+   "liab": null,
+   "equity": 1264.4,
+   "dps": 0.2,
+   "payout": 3.4,
+   "yield": null,
+   "dps_adj": 0.2
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 604.3,
+   "op": 68.9,
+   "ni": 49.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 654.9,
+   "op": 75.3,
+   "ni": 53.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 666.0,
+   "op": 69.2,
+   "ni": 58.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 624.9,
+   "op": 72.6,
+   "ni": 51.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 672.0,
+   "op": 79.2,
+   "ni": 61.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 698.2,
+   "op": 76.3,
+   "ni": 56.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 720.1,
+   "op": 87.5,
+   "ni": 67.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 696.4,
+   "op": 78.0,
+   "ni": 51.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 750.2,
+   "op": 99.3,
+   "ni": 68.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 966.0,
+   "op": 16.8,
+   "ni": -11.4
+  }
+ ]
+}

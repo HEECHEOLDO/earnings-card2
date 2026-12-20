@@ -1,0 +1,220 @@
+{
+ "name": "NFG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "National Fuel Gas Company",
+ "code": "NFG",
+ "cik": [
+  "0000070145"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1579.9,
+   "op": 593.8,
+   "ni": 283.5,
+   "assets": 6103.3,
+   "liab": null,
+   "equity": 1703.7,
+   "dps": 1.64,
+   "payout": 49.1,
+   "yield": null,
+   "dps_adj": 1.64
+  },
+  {
+   "p": 2018,
+   "rev": 1592.7,
+   "op": 519.7,
+   "ni": 391.5,
+   "assets": 6036.5,
+   "liab": null,
+   "equity": 1937.3,
+   "dps": 1.68,
+   "payout": 36.6,
+   "yield": null,
+   "dps_adj": 1.68
+  },
+  {
+   "p": 2019,
+   "rev": 1693.3,
+   "op": 511.8,
+   "ni": 304.3,
+   "assets": 6462.2,
+   "liab": null,
+   "equity": 2139.0,
+   "dps": 1.72,
+   "payout": 48.4,
+   "yield": null,
+   "dps_adj": 1.72
+  },
+  {
+   "p": 2020,
+   "rev": 1546.3,
+   "op": 29.9,
+   "ni": -123.8,
+   "assets": 6964.9,
+   "liab": null,
+   "equity": 1972.0,
+   "dps": 1.76,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.76
+  },
+  {
+   "p": 2021,
+   "rev": 1742.7,
+   "op": 639.9,
+   "ni": 363.6,
+   "assets": 7464.8,
+   "liab": null,
+   "equity": 1786.2,
+   "dps": 1.8,
+   "payout": 44.8,
+   "yield": null,
+   "dps_adj": 1.8
+  },
+  {
+   "p": 2022,
+   "rev": 2186.0,
+   "op": 814.5,
+   "ni": 566.0,
+   "assets": 7896.3,
+   "liab": null,
+   "equity": 2079.9,
+   "dps": 1.86,
+   "payout": 29.7,
+   "yield": null,
+   "dps_adj": 1.86
+  },
+  {
+   "p": 2023,
+   "rev": 2173.8,
+   "op": 755.1,
+   "ni": 476.9,
+   "assets": 8280.3,
+   "liab": null,
+   "equity": 2963.4,
+   "dps": 1.94,
+   "payout": 36.9,
+   "yield": null,
+   "dps_adj": 1.94
+  },
+  {
+   "p": 2024,
+   "rev": 1944.8,
+   "op": 209.7,
+   "ni": 77.5,
+   "assets": 8319.8,
+   "liab": null,
+   "equity": 2848.3,
+   "dps": 2.02,
+   "payout": 237.1,
+   "yield": null,
+   "dps_adj": 2.02
+  },
+  {
+   "p": 2025,
+   "rev": 2277.5,
+   "op": 813.5,
+   "ni": 518.5,
+   "assets": 8719.1,
+   "liab": null,
+   "equity": 3094.6,
+   "dps": 2.1,
+   "payout": 36.3,
+   "yield": null,
+   "dps_adj": 2.1
+  },
+  {
+   "p": 2026,
+   "rev": 2515.2,
+   "op": 989.7,
+   "ni": 665.4,
+   "assets": 11029.3,
+   "liab": null,
+   "equity": 3988.0,
+   "dps": 2.18,
+   "payout": 30.5,
+   "yield": null,
+   "dps_adj": 2.18
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 417.4,
+   "op": -51.4,
+   "ni": -54.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 372.1,
+   "op": -196.6,
+   "ni": -167.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 549.5,
+   "op": 86.2,
+   "ni": 45.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 730.0,
+   "op": 317.3,
+   "ni": 216.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 531.8,
+   "op": 230.3,
+   "ni": 149.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 466.3,
+   "op": 179.8,
+   "ni": 107.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 651.5,
+   "op": 276.1,
+   "ni": 181.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 858.4,
+   "op": 347.1,
+   "ni": 247.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 537.5,
+   "op": 208.9,
+   "ni": 138.6
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 467.8,
+   "op": 157.5,
+   "ni": 97.5
+  }
+ ]
+}

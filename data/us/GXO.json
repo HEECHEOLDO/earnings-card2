@@ -1,0 +1,181 @@
+{
+ "name": "GXO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "GXO Logistics, Inc.",
+ "code": "GXO",
+ "cik": [
+  "0001852244"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 6094.0,
+   "op": 150.0,
+   "ni": 60.0,
+   "assets": null,
+   "liab": null,
+   "equity": 2697.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 6195.0,
+   "op": 16.0,
+   "ni": -31.0,
+   "assets": 6548.0,
+   "liab": null,
+   "equity": 2948.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 7940.0,
+   "op": 151.0,
+   "ni": 153.0,
+   "assets": 7271.0,
+   "liab": null,
+   "equity": 2390.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 8993.0,
+   "op": 242.0,
+   "ni": 197.0,
+   "assets": 9219.0,
+   "liab": null,
+   "equity": 2678.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 9778.0,
+   "op": 318.0,
+   "ni": 229.0,
+   "assets": 9507.0,
+   "liab": null,
+   "equity": 2946.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 11709.0,
+   "op": 218.0,
+   "ni": 134.0,
+   "assets": 11266.0,
+   "liab": null,
+   "equity": 3035.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 13178.0,
+   "op": 245.0,
+   "ni": 32.0,
+   "assets": 12262.0,
+   "liab": null,
+   "equity": 3015.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2846.0,
+   "op": 75.0,
+   "ni": 38.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3157.0,
+   "op": 81.0,
+   "ni": 33.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 3250.0,
+   "op": 101.0,
+   "ni": 100.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2977.0,
+   "op": -56.0,
+   "ni": -96.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3299.0,
+   "op": 89.0,
+   "ni": 26.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3395.0,
+   "op": 118.0,
+   "ni": 59.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 3507.0,
+   "op": 94.0,
+   "ni": 43.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3298.0,
+   "op": 39.0,
+   "ni": 4.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3441.0,
+   "op": 77.0,
+   "ni": 25.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3590.0,
+   "op": 96.0,
+   "ni": 64.0
+  }
+ ]
+}

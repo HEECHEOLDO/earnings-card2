@@ -1,0 +1,220 @@
+{
+ "name": "AGX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ARGAN INC",
+ "code": "AGX",
+ "cik": [
+  "0000100591"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 1,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 675.0,
+   "op": 112.3,
+   "ni": 70.3,
+   "assets": 644.5,
+   "liab": 351.9,
+   "equity": 292.6,
+   "dps": 1,
+   "payout": 21.7,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2018,
+   "rev": 892.8,
+   "op": 107.0,
+   "ni": 72.0,
+   "assets": 542.7,
+   "liab": 184.5,
+   "equity": 358.1,
+   "dps": 1,
+   "payout": 21.6,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2019,
+   "rev": 482.2,
+   "op": 40.2,
+   "ni": 52.0,
+   "assets": 476.6,
+   "liab": 82.3,
+   "equity": 394.4,
+   "dps": 1,
+   "payout": 29.9,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2020,
+   "rev": 239.0,
+   "op": -55.8,
+   "ni": -42.7,
+   "assets": 487.5,
+   "liab": 146.5,
+   "equity": 341.0,
+   "dps": 1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2021,
+   "rev": 392.2,
+   "op": 23.0,
+   "ni": 23.9,
+   "assets": 602.6,
+   "liab": 280.2,
+   "equity": 322.4,
+   "dps": 3,
+   "payout": 197.3,
+   "yield": null,
+   "dps_adj": 3.0
+  },
+  {
+   "p": 2022,
+   "rev": 509.4,
+   "op": 44.5,
+   "ni": 38.2,
+   "assets": 553.6,
+   "liab": 228.0,
+   "equity": 325.6,
+   "dps": 1,
+   "payout": 41.0,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2023,
+   "rev": 455.0,
+   "op": 41.7,
+   "ni": 33.1,
+   "assets": 489.5,
+   "liab": 208.6,
+   "equity": 280.9,
+   "dps": 1,
+   "payout": 42.2,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2024,
+   "rev": 573.3,
+   "op": 36.5,
+   "ni": 32.4,
+   "assets": 598.2,
+   "liab": 307.3,
+   "equity": 290.9,
+   "dps": 1.1,
+   "payout": 45.4,
+   "yield": null,
+   "dps_adj": 1.1
+  },
+  {
+   "p": 2025,
+   "rev": 874.2,
+   "op": 88.2,
+   "ni": 85.5,
+   "assets": 1050.9,
+   "liab": 484.4,
+   "equity": 351.9,
+   "dps": 1.35,
+   "payout": 21.4,
+   "yield": null,
+   "dps_adj": 1.35
+  },
+  {
+   "p": 2026,
+   "rev": 944.6,
+   "op": 134.7,
+   "ni": 137.8,
+   "assets": 1538.8,
+   "liab": 1013.4,
+   "equity": 525.4,
+   "dps": 1.75,
+   "payout": 17.6,
+   "yield": null,
+   "dps_adj": 1.75
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 227.0,
+   "op": 18.7,
+   "ni": 18.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 257.0,
+   "op": 30.3,
+   "ni": 28.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 232.5,
+   "op": 32.7,
+   "ni": 31.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 193.7,
+   "op": 24.3,
+   "ni": 22.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 237.7,
+   "op": 30.1,
+   "ni": 35.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 251.2,
+   "op": 32.6,
+   "ni": 30.7
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 262.1,
+   "op": 47.7,
+   "ni": 49.2
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 291.0,
+   "op": 45.4,
+   "ni": 46.1
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 384.0,
+   "op": 56.8,
+   "ni": 53.3
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 412.9,
+   "op": 64.5,
+   "ni": 61.4
+  }
+ ]
+}

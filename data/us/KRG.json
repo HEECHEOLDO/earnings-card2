@@ -1,0 +1,220 @@
+{
+ "name": "KRG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "KITE REALTY GROUP TRUST",
+ "code": "KRG",
+ "cik": [
+  "0001286043"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 354.1,
+   "op": 69.7,
+   "ni": 3.1,
+   "assets": 3656.4,
+   "liab": 1923.9,
+   "equity": 1643.6,
+   "dps": 1.165,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.165
+  },
+  {
+   "p": 2017,
+   "rev": 358.8,
+   "op": 79.9,
+   "ni": 13.9,
+   "assets": 3512.5,
+   "liab": 1874.3,
+   "equity": 1565.4,
+   "dps": 1.225,
+   "payout": 728.2,
+   "yield": null,
+   "dps_adj": 1.225
+  },
+  {
+   "p": 2018,
+   "rev": 354.2,
+   "op": 21.0,
+   "ni": -46.5,
+   "assets": 3172.0,
+   "liab": 1712.9,
+   "equity": 1412.7,
+   "dps": 1.27,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.27
+  },
+  {
+   "p": 2019,
+   "rev": 315.2,
+   "op": 71.8,
+   "ni": -0.0,
+   "assets": 2648.9,
+   "liab": 1306.6,
+   "equity": 1289.0,
+   "dps": 1.27,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.27
+  },
+  {
+   "p": 2020,
+   "rev": 266.6,
+   "op": 35.0,
+   "ni": -16.1,
+   "assets": 2608.5,
+   "liab": 1333.9,
+   "equity": 1230.7,
+   "dps": 0.5995,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.5995
+  },
+  {
+   "p": 2021,
+   "rev": 373.3,
+   "op": -21.5,
+   "ni": -81.7,
+   "assets": 7639.6,
+   "liab": 3657.2,
+   "equity": 3922.0,
+   "dps": 0.72,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.72
+  },
+  {
+   "p": 2022,
+   "rev": 802.0,
+   "op": 91.7,
+   "ni": -12.2,
+   "assets": 7342.0,
+   "liab": 3516.1,
+   "equity": 3766.5,
+   "dps": 0.87,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.87
+  },
+  {
+   "p": 2023,
+   "rev": 821.3,
+   "op": 152.2,
+   "ni": 48.4,
+   "assets": 6944.1,
+   "liab": 3300.2,
+   "equity": 3568.1,
+   "dps": 0.97,
+   "payout": 435.2,
+   "yield": null,
+   "dps_adj": 0.97
+  },
+  {
+   "p": 2024,
+   "rev": 837.5,
+   "op": 111.4,
+   "ni": 4.4,
+   "assets": 7091.8,
+   "liab": 3679.7,
+   "equity": 3312.1,
+   "dps": 1.03,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.03
+  },
+  {
+   "p": 2025,
+   "rev": 844.4,
+   "op": null,
+   "ni": 305.5,
+   "assets": 6664.5,
+   "liab": 3472.7,
+   "equity": 3073.6,
+   "dps": 1.245,
+   "payout": 77.4,
+   "yield": null,
+   "dps_adj": 1.245
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 212.4,
+   "op": -22.3,
+   "ni": -49.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 207.3,
+   "op": 45.0,
+   "ni": 17.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 210.4,
+   "op": 49.3,
+   "ni": 22.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 221.1,
+   "op": 53.8,
+   "ni": 24.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 213.4,
+   "op": null,
+   "ni": 112.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 205.0,
+   "op": null,
+   "ni": -16.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 204.9,
+   "op": null,
+   "ni": 185.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 200.7,
+   "op": null,
+   "ni": 11.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 196.3,
+   "op": null,
+   "ni": 165.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 190.3,
+   "op": null,
+   "ni": -13.6
+  }
+ ]
+}

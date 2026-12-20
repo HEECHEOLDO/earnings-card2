@@ -1,0 +1,220 @@
+{
+ "name": "PB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PROSPERITY BANCSHARES, INC.",
+ "code": "PB",
+ "cik": [
+  "0001068851"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 751.0,
+   "op": 408.7,
+   "ni": 274.5,
+   "assets": 22331.1,
+   "liab": 18688.8,
+   "equity": 3642.3,
+   "dps": null,
+   "payout": 31.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 733.5,
+   "op": 406.1,
+   "ni": 272.2,
+   "assets": 22587.3,
+   "liab": 18763.1,
+   "equity": 3824.2,
+   "dps": null,
+   "payout": 35.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 745.6,
+   "op": 403.0,
+   "ni": 321.8,
+   "assets": 22693.4,
+   "liab": 18640.6,
+   "equity": 4052.8,
+   "dps": null,
+   "payout": 32.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 820.0,
+   "op": 419.2,
+   "ni": 332.6,
+   "assets": 32185.7,
+   "liab": 26214.9,
+   "equity": 5970.8,
+   "dps": null,
+   "payout": 38.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1162.3,
+   "op": 645.0,
+   "ni": 528.9,
+   "assets": 34059.3,
+   "liab": 27928.6,
+   "equity": 6130.7,
+   "dps": null,
+   "payout": 32.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1133.3,
+   "op": 659.7,
+   "ni": 519.3,
+   "assets": 37834.0,
+   "liab": 31406.7,
+   "equity": 6427.2,
+   "dps": null,
+   "payout": 35.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1150.4,
+   "op": 666.2,
+   "ni": 524.5,
+   "assets": 37689.8,
+   "liab": 30990.5,
+   "equity": 6699.4,
+   "dps": null,
+   "payout": 36.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1109.7,
+   "op": 534.5,
+   "ni": 419.3,
+   "assets": 38547.9,
+   "liab": 31468.5,
+   "equity": 7079.3,
+   "dps": null,
+   "payout": 49.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1192.3,
+   "op": 612.7,
+   "ni": 479.4,
+   "assets": 39566.7,
+   "liab": 32128.2,
+   "equity": 7438.5,
+   "dps": null,
+   "payout": 44.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1249.8,
+   "op": 693.6,
+   "ni": 542.8,
+   "assets": 38463.4,
+   "liab": 30847.3,
+   "equity": 7616.1,
+   "dps": null,
+   "payout": 40.8,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 304.8,
+   "op": 142.9,
+   "ni": 111.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 302.8,
+   "op": 162.5,
+   "ni": 127.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 307.6,
+   "op": 166.1,
+   "ni": 130.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 306.7,
+   "op": 166.4,
+   "ni": 130.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 310.7,
+   "op": 172.1,
+   "ni": 135.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 314.7,
+   "op": 176.0,
+   "ni": 137.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 317.7,
+   "op": 179.0,
+   "ni": 139.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 367.6,
+   "op": 150.3,
+   "ni": 116.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 391.3,
+   "op": 215.1,
+   "ni": 168.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 495.7,
+   "op": 187.1,
+   "ni": 141.5
+  }
+ ]
+}

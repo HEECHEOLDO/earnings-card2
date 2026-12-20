@@ -1,0 +1,220 @@
+{
+ "name": "BLKB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Blackbaud, Inc.",
+ "code": "BLKB",
+ "cik": [
+  "0001280058"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 730.8,
+   "op": 68.2,
+   "ni": 45.4,
+   "assets": 1310.2,
+   "liab": 1062.7,
+   "equity": 269.1,
+   "dps": 0.48,
+   "payout": 50.2,
+   "yield": null,
+   "dps_adj": 0.48
+  },
+  {
+   "p": 2017,
+   "rev": 788.3,
+   "op": 68.2,
+   "ni": 73.6,
+   "assets": 1797.8,
+   "liab": 1461.6,
+   "equity": 336.3,
+   "dps": 0.48,
+   "payout": 31.3,
+   "yield": null,
+   "dps_adj": 0.48
+  },
+  {
+   "p": 2018,
+   "rev": 848.6,
+   "op": 59.4,
+   "ni": 44.8,
+   "assets": 1615.3,
+   "liab": 1241.5,
+   "equity": 373.8,
+   "dps": 0.48,
+   "payout": 52.0,
+   "yield": null,
+   "dps_adj": 0.48
+  },
+  {
+   "p": 2019,
+   "rev": 900.4,
+   "op": 27.1,
+   "ni": 11.9,
+   "assets": 1993.0,
+   "liab": 1596.2,
+   "equity": 396.8,
+   "dps": 0.48,
+   "payout": 198.2,
+   "yield": null,
+   "dps_adj": 0.48
+  },
+  {
+   "p": 2020,
+   "rev": 913.2,
+   "op": 37.2,
+   "ni": 7.7,
+   "assets": 2044.7,
+   "liab": 1618.6,
+   "equity": 426.1,
+   "dps": 0.12,
+   "payout": 77.2,
+   "yield": null,
+   "dps_adj": 0.12
+  },
+  {
+   "p": 2021,
+   "rev": 927.7,
+   "op": 24.9,
+   "ni": 5.7,
+   "assets": 2971.6,
+   "liab": 2254.6,
+   "equity": 717.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1058.1,
+   "op": -28.5,
+   "ni": -45.4,
+   "assets": 2992.7,
+   "liab": 2248.7,
+   "equity": 744.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1107.1,
+   "op": 46.4,
+   "ni": 3.0,
+   "assets": 2912.4,
+   "liab": 2102.5,
+   "equity": 809.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1154.6,
+   "op": -271.4,
+   "ni": -299.5,
+   "assets": 2496.0,
+   "liab": 2369.2,
+   "equity": 126.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1128.4,
+   "op": 190.8,
+   "ni": 115.0,
+   "assets": 2390.7,
+   "liab": 2305.6,
+   "equity": 85.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 287.3,
+   "op": 41.4,
+   "ni": 21.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 286.6,
+   "op": 41.1,
+   "ni": 18.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 302.1,
+   "op": -367.2,
+   "ni": -346.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 269.9,
+   "op": 19.7,
+   "ni": 4.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 282.0,
+   "op": 57.3,
+   "ni": 26.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 281.1,
+   "op": 54.6,
+   "ni": 47.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 295.3,
+   "op": 59.1,
+   "ni": 36.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 281.1,
+   "op": 51.4,
+   "ni": 31.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 290.6,
+   "op": 62.0,
+   "ni": 35.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 292.6,
+   "op": 60.0,
+   "ni": 46.1
+  }
+ ]
+}

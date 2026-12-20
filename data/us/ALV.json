@@ -1,0 +1,220 @@
+{
+ "name": "ALV",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AUTOLIV, INC.",
+ "code": "ALV",
+ "cik": [
+  "0001034670"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 7921.6,
+   "op": 831.0,
+   "ni": 567.1,
+   "assets": 8234.4,
+   "liab": null,
+   "equity": 3926.4,
+   "dps": 2.3,
+   "payout": 35.8,
+   "yield": null,
+   "dps_adj": 2.3
+  },
+  {
+   "p": 2017,
+   "rev": 8136.8,
+   "op": 859.6,
+   "ni": 427.1,
+   "assets": 8549.9,
+   "liab": null,
+   "equity": 4169.4,
+   "dps": 2.38,
+   "payout": 48.9,
+   "yield": null,
+   "dps_adj": 2.38
+  },
+  {
+   "p": 2018,
+   "rev": 8678.2,
+   "op": 686.0,
+   "ni": 190.4,
+   "assets": 6721.6,
+   "liab": null,
+   "equity": 1897.0,
+   "dps": 2.46,
+   "payout": 112.6,
+   "yield": null,
+   "dps_adj": 2.46
+  },
+  {
+   "p": 2019,
+   "rev": 8548.0,
+   "op": 726.0,
+   "ni": 462.0,
+   "assets": 6771.2,
+   "liab": null,
+   "equity": 2122.0,
+   "dps": 2.48,
+   "payout": 47.0,
+   "yield": null,
+   "dps_adj": 2.48
+  },
+  {
+   "p": 2020,
+   "rev": 7447.0,
+   "op": 382.0,
+   "ni": 187.0,
+   "assets": 8157.0,
+   "liab": null,
+   "equity": 2423.0,
+   "dps": 0.62,
+   "payout": 28.9,
+   "yield": null,
+   "dps_adj": 0.62
+  },
+  {
+   "p": 2021,
+   "rev": 8230.0,
+   "op": 675.0,
+   "ni": 435.0,
+   "assets": 7537.0,
+   "liab": null,
+   "equity": 2648.0,
+   "dps": 1.88,
+   "payout": 37.9,
+   "yield": null,
+   "dps_adj": 1.88
+  },
+  {
+   "p": 2022,
+   "rev": 8842.0,
+   "op": 659.0,
+   "ni": 423.0,
+   "assets": 7717.0,
+   "liab": null,
+   "equity": 2626.0,
+   "dps": 2.58,
+   "payout": 53.0,
+   "yield": null,
+   "dps_adj": 2.58
+  },
+  {
+   "p": 2023,
+   "rev": 10475.0,
+   "op": 690.0,
+   "ni": 488.0,
+   "assets": 8332.0,
+   "liab": null,
+   "equity": 2570.0,
+   "dps": 2.66,
+   "payout": 46.1,
+   "yield": null,
+   "dps_adj": 2.66
+  },
+  {
+   "p": 2024,
+   "rev": 10390.0,
+   "op": 979.0,
+   "ni": 646.0,
+   "assets": 7804.0,
+   "liab": null,
+   "equity": 2285.0,
+   "dps": 2.74,
+   "payout": 33.9,
+   "yield": null,
+   "dps_adj": 2.74
+  },
+  {
+   "p": 2025,
+   "rev": 10815.0,
+   "op": 1088.0,
+   "ni": 735.0,
+   "assets": 8644.0,
+   "liab": null,
+   "equity": 2582.0,
+   "dps": 3.12,
+   "payout": 32.4,
+   "yield": null,
+   "dps_adj": 3.12
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2605.0,
+   "op": 206.0,
+   "ni": 138.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2555.0,
+   "op": 226.0,
+   "ni": 138.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2615.0,
+   "op": 353.0,
+   "ni": 244.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2578.0,
+   "op": 254.0,
+   "ni": 167.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2714.0,
+   "op": 247.0,
+   "ni": 167.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2706.0,
+   "op": 267.0,
+   "ni": 175.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2817.0,
+   "op": 320.0,
+   "ni": 226.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2753.0,
+   "op": 237.0,
+   "ni": 141.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2803.0,
+   "op": 192.0,
+   "ni": 100.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2693.0,
+   "op": 254.0,
+   "ni": 155.0
+  }
+ ]
+}

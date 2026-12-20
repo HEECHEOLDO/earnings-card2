@@ -1,0 +1,142 @@
+{
+ "name": "STOK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Stoke Therapeutics, Inc.",
+ "code": "STOK",
+ "cik": [
+  "0001623526"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 12.4,
+   "op": -104.4,
+   "ni": -101.1,
+   "assets": 256.1,
+   "liab": 71.2,
+   "equity": 184.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 8.8,
+   "op": -114.8,
+   "ni": -104.7,
+   "assets": 228.3,
+   "liab": 68.8,
+   "equity": 159.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 36.6,
+   "op": -101.4,
+   "ni": -89.0,
+   "assets": 271.6,
+   "liab": 42.5,
+   "equity": 229.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 184.4,
+   "op": -20.6,
+   "ni": -6.9,
+   "assets": 418.4,
+   "liab": 66.0,
+   "equity": 352.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 4.8,
+   "op": -29.3,
+   "ni": -25.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 4.9,
+   "op": -30.0,
+   "ni": -26.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 22.6,
+   "op": -13.7,
+   "ni": -10.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 158.6,
+   "op": 111.2,
+   "ni": 112.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 13.8,
+   "op": -27.3,
+   "ni": -23.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 10.6,
+   "op": -43.1,
+   "ni": -38.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1.4,
+   "op": -61.4,
+   "ni": -57.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 6.2,
+   "op": -53.4,
+   "ni": -50.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 9.3,
+   "op": -65.4,
+   "ni": -61.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 11.3,
+   "op": -77.3,
+   "ni": -73.6
+  }
+ ]
+}

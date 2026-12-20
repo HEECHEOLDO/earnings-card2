@@ -1,0 +1,220 @@
+{
+ "name": "MKL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MARKEL GROUP INC.",
+ "code": "MKL",
+ "cik": [
+  "0001096343"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 5612.0,
+   "op": 805.2,
+   "ni": 455.7,
+   "assets": 25875.3,
+   "liab": 17334.2,
+   "equity": 8467.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 6061.7,
+   "op": 216.6,
+   "ni": 395.3,
+   "assets": 32805.0,
+   "liab": 23137.2,
+   "equity": 9501.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 6841.3,
+   "op": 39.8,
+   "ni": -128.2,
+   "assets": 33306.3,
+   "liab": 24031.9,
+   "equity": 9100.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 9526.2,
+   "op": 2477.3,
+   "ni": 1790.5,
+   "assets": 37473.8,
+   "liab": 26217.8,
+   "equity": 11078.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 9735.1,
+   "op": 1273.9,
+   "ni": 816.0,
+   "assets": 41710.1,
+   "liab": 28649.7,
+   "equity": 12814.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 12846.4,
+   "op": 3241.5,
+   "ni": 2423.1,
+   "assets": 48477.1,
+   "liab": 33275.5,
+   "equity": 14740.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 11675.3,
+   "op": -93.3,
+   "ni": -216.3,
+   "assets": 49791.3,
+   "liab": 36054.2,
+   "equity": 13213.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 14279.6,
+   "op": 2928.8,
+   "ni": 1996.1,
+   "assets": 55045.7,
+   "liab": 39519.8,
+   "equity": 15056.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 14813.5,
+   "op": 3712.6,
+   "ni": 2747.0,
+   "assets": 61898.0,
+   "liab": 44429.0,
+   "equity": 16928.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 15513.2,
+   "op": 3194.9,
+   "ni": 2107.0,
+   "assets": 68905.1,
+   "liab": 49802.9,
+   "equity": 18596.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3701.8,
+   "op": 410.0,
+   "ni": 267.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3693.7,
+   "op": 1371.3,
+   "ni": 905.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4758.5,
+   "op": 595.5,
+   "ni": 549.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3548.2,
+   "op": 282.5,
+   "ni": 121.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 4022.5,
+   "op": 1107.3,
+   "ni": 657.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3934.5,
+   "op": 1009.8,
+   "ni": 751.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 4008.0,
+   "op": 795.1,
+   "ni": 576.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3550.6,
+   "op": -273.3,
+   "ni": -212.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4018.4,
+   "op": 1560.3,
+   "ni": 1168.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 4158.2,
+   "op": 383.2,
+   "ni": 259.3
+  }
+ ]
+}

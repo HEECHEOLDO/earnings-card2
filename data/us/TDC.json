@@ -1,0 +1,220 @@
+{
+ "name": "TDC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TERADATA CORPORATION",
+ "code": "TDC",
+ "cik": [
+  "0000816761"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2322.0,
+   "op": 235.0,
+   "ni": 125.0,
+   "assets": 2413.0,
+   "liab": 1442.0,
+   "equity": 971.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2156.0,
+   "op": 68.0,
+   "ni": -67.0,
+   "assets": 2556.0,
+   "liab": 1888.0,
+   "equity": 668.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2164.0,
+   "op": 43.0,
+   "ni": 30.0,
+   "assets": 2360.0,
+   "liab": 1865.0,
+   "equity": 495.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1899.0,
+   "op": 10.0,
+   "ni": -20.0,
+   "assets": 2057.0,
+   "liab": 1795.0,
+   "equity": 262.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1836.0,
+   "op": 16.0,
+   "ni": 129.0,
+   "assets": 2193.0,
+   "liab": 1793.0,
+   "equity": 400.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1917.0,
+   "op": 231.0,
+   "ni": 147.0,
+   "assets": 2169.0,
+   "liab": 1709.0,
+   "equity": 460.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1795.0,
+   "op": 118.0,
+   "ni": 33.0,
+   "assets": 2022.0,
+   "liab": 1764.0,
+   "equity": 258.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1833.0,
+   "op": 186.0,
+   "ni": 62.0,
+   "assets": 1873.0,
+   "liab": 1738.0,
+   "equity": 135.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1750.0,
+   "op": 209.0,
+   "ni": 114.0,
+   "assets": 1704.0,
+   "liab": 1571.0,
+   "equity": 133.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1663.0,
+   "op": 205.0,
+   "ni": 130.0,
+   "assets": 1779.0,
+   "liab": 1549.0,
+   "equity": 230.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 436.0,
+   "op": 66.0,
+   "ni": 37.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 440.0,
+   "op": 56.0,
+   "ni": 32.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 409.0,
+   "op": 39.0,
+   "ni": 25.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 418.0,
+   "op": 66.0,
+   "ni": 44.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 408.0,
+   "op": 24.0,
+   "ni": 9.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 416.0,
+   "op": 61.0,
+   "ni": 40.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 421.0,
+   "op": 54.0,
+   "ni": 37.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 444.0,
+   "op": -36.0,
+   "ni": 335.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 410.0,
+   "op": 48.0,
+   "ni": 46.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 399.0,
+   "op": 54.0,
+   "ni": 38.0
+  }
+ ]
+}

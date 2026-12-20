@@ -1,0 +1,220 @@
+{
+ "name": "RYTM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "RHYTHM PHARMACEUTICALS, INC.",
+ "code": "RYTM",
+ "cik": [
+  "0001649904"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 0.0,
+   "op": -25.9,
+   "ni": -25.9,
+   "assets": 12.3,
+   "liab": 5.0,
+   "equity": -32.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 0.0,
+   "op": -32.4,
+   "ni": -33.7,
+   "assets": 151.7,
+   "liab": 6.9,
+   "equity": 144.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 0.0,
+   "op": -78.4,
+   "ni": -74.1,
+   "assets": 260.2,
+   "liab": 14.0,
+   "equity": 246.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 0.0,
+   "op": -146.0,
+   "ni": -140.7,
+   "assets": 308.5,
+   "liab": 27.5,
+   "equity": 281.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 0.0,
+   "op": -136.6,
+   "ni": -134.0,
+   "assets": 187.1,
+   "liab": 20.5,
+   "equity": 166.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3.2,
+   "op": -170.1,
+   "ni": -69.6,
+   "assets": 329.5,
+   "liab": 45.4,
+   "equity": 284.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 23.6,
+   "op": -179.2,
+   "ni": -181.1,
+   "assets": 382.5,
+   "liab": 118.2,
+   "equity": 264.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 77.4,
+   "op": -184.4,
+   "ni": -184.7,
+   "assets": 332.7,
+   "liab": 163.0,
+   "equity": 169.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 130.1,
+   "op": -265.5,
+   "ni": -260.6,
+   "assets": 392.3,
+   "liab": 227.7,
+   "equity": 21.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 189.8,
+   "op": -192.0,
+   "ni": -196.5,
+   "assets": 480.2,
+   "liab": 210.2,
+   "equity": 139.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 26.0,
+   "op": -139.9,
+   "ni": -141.4
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 29.1,
+   "op": -40.5,
+   "ni": -32.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 33.3,
+   "op": -43.9,
+   "ni": -43.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 32.7,
+   "op": -47.0,
+   "ni": -49.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 48.5,
+   "op": -45.3,
+   "ni": -46.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 51.3,
+   "op": -52.7,
+   "ni": -52.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 57.3,
+   "op": -47.1,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 60.1,
+   "op": -52.4,
+   "ni": -55.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 71.3,
+   "op": -48.6,
+   "ni": -49.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 92.1,
+   "op": -39.3,
+   "ni": -41.4
+  }
+ ]
+}

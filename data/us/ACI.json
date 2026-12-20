@@ -1,0 +1,213 @@
+{
+ "name": "ACI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Albertsons Companies, Inc.",
+ "code": "ACI",
+ "cik": [
+  "0001646972"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 59678.2,
+   "op": 607.6,
+   "ni": -373.3,
+   "assets": 23755.0,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 59924.6,
+   "op": -56.6,
+   "ni": 46.3,
+   "assets": 21812.3,
+   "liab": null,
+   "equity": 1398.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 60534.5,
+   "op": 787.3,
+   "ni": 131.1,
+   "assets": 20776.6,
+   "liab": null,
+   "equity": 1450.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 62455.1,
+   "op": 1437.1,
+   "ni": 466.4,
+   "assets": 24735.1,
+   "liab": null,
+   "equity": 2278.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 69690.4,
+   "op": 1617.5,
+   "ni": 850.2,
+   "assets": 26598.0,
+   "liab": null,
+   "equity": 1324.3,
+   "dps": 0.2,
+   "payout": 11.0,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2022,
+   "rev": 71887.0,
+   "op": 2436.9,
+   "ni": 1619.6,
+   "assets": 28123.0,
+   "liab": null,
+   "equity": 3024.6,
+   "dps": 0.44,
+   "payout": 12.8,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2023,
+   "rev": 77649.7,
+   "op": 2307.1,
+   "ni": 1513.5,
+   "assets": 26168.2,
+   "liab": null,
+   "equity": 1610.7,
+   "dps": 0.48,
+   "payout": 16.9,
+   "yield": null,
+   "dps_adj": 0.48
+  },
+  {
+   "p": 2024,
+   "rev": 79237.7,
+   "op": 2068.9,
+   "ni": 1296.0,
+   "assets": 26221.1,
+   "liab": null,
+   "equity": 2747.5,
+   "dps": 0.48,
+   "payout": 21.3,
+   "yield": null,
+   "dps_adj": 0.48
+  },
+  {
+   "p": 2025,
+   "rev": 80390.9,
+   "op": 1546.1,
+   "ni": 958.6,
+   "assets": 26755.7,
+   "liab": null,
+   "equity": 3079.5,
+   "dps": 0.51,
+   "payout": 30.8,
+   "yield": null,
+   "dps_adj": 0.51
+  },
+  {
+   "p": 2026,
+   "rev": 83172.5,
+   "op": 727.6,
+   "ni": 217.4,
+   "assets": 27223.3,
+   "liab": null,
+   "equity": 1433.0,
+   "dps": 0.6,
+   "payout": 148.4,
+   "yield": null,
+   "dps_adj": 0.6
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2023,
+   "q": 2,
+   "rev": 17919.4,
+   "op": 531.0,
+   "ni": 342.7
+  },
+  {
+   "y": 2023,
+   "q": 3,
+   "rev": 18154.9,
+   "op": 582.4,
+   "ni": 375.5
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 18290.7,
+   "op": 454.4,
+   "ni": 266.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 18557.3,
+   "op": 566.1,
+   "ni": 361.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 18551.5,
+   "op": 292.0,
+   "ni": 145.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 18774.5,
+   "op": 518.5,
+   "ni": 400.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 18915.8,
+   "op": 295.3,
+   "ni": 168.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 19123.7,
+   "op": 489.7,
+   "ni": 293.3
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 18894.7,
+   "op": 174.5,
+   "ni": 51.5
+  }
+ ]
+}

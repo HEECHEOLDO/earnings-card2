@@ -1,0 +1,221 @@
+{
+ "name": "HL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "HECLA MINING CO/DE/",
+ "code": "HL",
+ "cik": [
+  "0000719413"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 646.0,
+   "op": 109.4,
+   "ni": 61.6,
+   "assets": 2355.8,
+   "liab": 891.8,
+   "equity": 1462.2,
+   "dps": null,
+   "payout": 7.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 577.8,
+   "op": 60.1,
+   "ni": -28.5,
+   "assets": 2345.2,
+   "liab": 883.9,
+   "equity": 1461.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 567.1,
+   "op": -35.1,
+   "ni": -26.8,
+   "assets": 2703.9,
+   "liab": 1013.0,
+   "equity": 1690.4,
+   "dps": 0.01,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.01
+  },
+  {
+   "p": 2019,
+   "rev": 673.3,
+   "op": -46.7,
+   "ni": -94.9,
+   "assets": 2660.8,
+   "liab": 964.2,
+   "equity": 1696.5,
+   "dps": 0.01,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.01
+  },
+  {
+   "p": 2020,
+   "rev": 691.9,
+   "op": 67.0,
+   "ni": -9.5,
+   "assets": 2700.2,
+   "liab": 986.4,
+   "equity": 1713.8,
+   "dps": 0.01625,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.0163
+  },
+  {
+   "p": 2021,
+   "rev": 807.5,
+   "op": 83.4,
+   "ni": 35.1,
+   "assets": 2728.8,
+   "liab": 968.0,
+   "equity": 1760.8,
+   "dps": 0.0375,
+   "payout": 58.9,
+   "yield": null,
+   "dps_adj": 0.0375
+  },
+  {
+   "p": 2022,
+   "rev": 718.9,
+   "op": -12.4,
+   "ni": -37.3,
+   "assets": 2927.2,
+   "liab": 948.2,
+   "equity": 1979.0,
+   "dps": 0.0375,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.0375
+  },
+  {
+   "p": 2023,
+   "rev": 720.2,
+   "op": -44.7,
+   "ni": -84.2,
+   "assets": 3011.1,
+   "liab": 1043.0,
+   "equity": 1968.1,
+   "dps": 0.0375,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.0375
+  },
+  {
+   "p": 2024,
+   "rev": 929.9,
+   "op": 106.3,
+   "ni": 35.8,
+   "assets": 2981.1,
+   "liab": 941.5,
+   "equity": 2039.5,
+   "dps": 0.04,
+   "payout": 70.8,
+   "yield": null,
+   "dps_adj": 0.04
+  },
+  {
+   "p": 2025,
+   "rev": 1423.0,
+   "op": 514.8,
+   "ni": 321.7,
+   "assets": 3560.6,
+   "liab": 969.0,
+   "equity": 2591.6,
+   "dps": 0.04,
+   "payout": 3.2,
+   "yield": null,
+   "dps_adj": 0.04
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 245.7,
+   "op": 40.6,
+   "ni": 27.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 245.1,
+   "op": 22.5,
+   "ni": 1.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 249.7,
+   "op": 38.1,
+   "ni": 11.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 205.3,
+   "op": 47.4,
+   "ni": 28.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 219.0,
+   "op": 58.0,
+   "ni": 57.7,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 316.0,
+   "op": 111.0,
+   "ni": 100.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 682.7,
+   "op": 298.4,
+   "ni": 134.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 411.4,
+   "op": 223.1,
+   "ni": -19.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 333.9,
+   "op": 145.7,
+   "ni": 117.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 394.8,
+   "op": 157.2,
+   "ni": 149.6
+  }
+ ]
+}

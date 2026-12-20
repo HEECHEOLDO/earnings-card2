@@ -1,0 +1,220 @@
+{
+ "name": "ALKS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Alkermes plc.",
+ "code": "ALKS",
+ "cik": [
+  "0001520262"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 745.7,
+   "op": -208.7,
+   "ni": -208.4,
+   "assets": 1726.4,
+   "liab": 516.9,
+   "equity": 1209.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 903.4,
+   "op": -147.9,
+   "ni": -157.9,
+   "assets": 1797.2,
+   "liab": 594.4,
+   "equity": 1202.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1094.3,
+   "op": -99.1,
+   "ni": -139.3,
+   "assets": 1825.0,
+   "liab": 653.7,
+   "equity": 1171.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1170.9,
+   "op": -175.5,
+   "ni": -196.6,
+   "assets": 1805.4,
+   "liab": 720.0,
+   "equity": 1085.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1038.8,
+   "op": -112.4,
+   "ni": -110.9,
+   "assets": 1949.7,
+   "liab": 882.7,
+   "equity": 1067.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1173.8,
+   "op": 97.7,
+   "ni": -48.2,
+   "assets": 2024.5,
+   "liab": 911.9,
+   "equity": 1112.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1111.8,
+   "op": -6.1,
+   "ni": -158.3,
+   "assets": 1964.0,
+   "liab": 920.2,
+   "equity": 1043.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1663.4,
+   "op": 414.1,
+   "ni": 355.8,
+   "assets": 2136.2,
+   "liab": 933.5,
+   "equity": 1202.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1557.6,
+   "op": 420.6,
+   "ni": 367.1,
+   "assets": 2055.6,
+   "liab": 590.6,
+   "equity": 1465.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1475.9,
+   "op": 254.0,
+   "ni": 241.7,
+   "assets": 2487.0,
+   "liab": 667.7,
+   "equity": 1819.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 399.1,
+   "op": 109.9,
+   "ni": 91.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 378.1,
+   "op": 104.8,
+   "ni": 92.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 430.0,
+   "op": 162.7,
+   "ni": 146.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 306.5,
+   "op": 13.8,
+   "ni": 22.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 390.7,
+   "op": 93.0,
+   "ni": 87.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 394.2,
+   "op": 89.1,
+   "ni": 82.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 384.5,
+   "op": 58.1,
+   "ni": 49.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 392.9,
+   "op": -48.3,
+   "ni": -66.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 496.0,
+   "op": 18.4,
+   "ni": 0.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 480.1,
+   "op": 36.0,
+   "ni": 16.3
+  }
+ ]
+}

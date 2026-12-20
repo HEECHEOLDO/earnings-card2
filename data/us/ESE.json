@@ -1,0 +1,220 @@
+{
+ "name": "ESE",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ESCO TECHNOLOGIES INC.",
+ "code": "ESE",
+ "cik": [
+  "0000866706"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 685.7,
+   "op": null,
+   "ni": 53.7,
+   "assets": 1260.4,
+   "liab": 588.5,
+   "equity": 671.9,
+   "dps": 0.32,
+   "payout": 15.4,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2018,
+   "rev": 683.6,
+   "op": null,
+   "ni": 92.1,
+   "assets": 1265.1,
+   "liab": 505.7,
+   "equity": 759.4,
+   "dps": 0.32,
+   "payout": 9.0,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2019,
+   "rev": 726.0,
+   "op": null,
+   "ni": 81.0,
+   "assets": 1466.7,
+   "liab": 640.5,
+   "equity": 826.2,
+   "dps": 0.32,
+   "payout": 10.2,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2020,
+   "rev": 730.5,
+   "op": null,
+   "ni": 99.4,
+   "assets": 1370.2,
+   "liab": 411.2,
+   "equity": 959.0,
+   "dps": 0.32,
+   "payout": 8.4,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2021,
+   "rev": 715.4,
+   "op": null,
+   "ni": 63.5,
+   "assets": 1577.3,
+   "liab": 557.6,
+   "equity": 1019.7,
+   "dps": 0.32,
+   "payout": 13.1,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2022,
+   "rev": 857.5,
+   "op": null,
+   "ni": 82.3,
+   "assets": 1654.5,
+   "liab": 606.3,
+   "equity": 1048.2,
+   "dps": 0.32,
+   "payout": 10.0,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2023,
+   "rev": 855.8,
+   "op": 119.1,
+   "ni": 92.5,
+   "assets": 1683.2,
+   "liab": 552.1,
+   "equity": 1131.1,
+   "dps": 0.32,
+   "payout": 8.9,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2024,
+   "rev": 919.1,
+   "op": 146.2,
+   "ni": 101.9,
+   "assets": 1838.6,
+   "liab": 601.3,
+   "equity": 1237.3,
+   "dps": 0.32,
+   "payout": 8.1,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2025,
+   "rev": 1095.4,
+   "op": 170.4,
+   "ni": 299.2,
+   "assets": 2410.4,
+   "liab": 869.5,
+   "equity": 1540.9,
+   "dps": 0.32,
+   "payout": 2.8,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2026,
+   "rev": 1322.0,
+   "op": null,
+   "ni": 147.2,
+   "assets": 2420.5,
+   "liab": 743.5,
+   "equity": 1677.0,
+   "dps": 0.32,
+   "payout": 5.6,
+   "yield": null,
+   "dps_adj": 0.32
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 233.6,
+   "op": null,
+   "ni": 29.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 218.1,
+   "op": null,
+   "ni": 34.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 214.6,
+   "op": 28.1,
+   "ni": 23.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 231.8,
+   "op": null,
+   "ni": 31.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 296.3,
+   "op": null,
+   "ni": 26.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 352.7,
+   "op": null,
+   "ni": 218.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 289.7,
+   "op": 38.4,
+   "ni": 28.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 309.3,
+   "op": null,
+   "ni": 34.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 339.0,
+   "op": null,
+   "ni": 32.7
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 384.0,
+   "op": null,
+   "ni": 51.1
+  }
+ ]
+}

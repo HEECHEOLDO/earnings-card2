@@ -1,0 +1,220 @@
+{
+ "name": "THG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "HANOVER INSURANCE GROUP, INC.",
+ "code": "THG",
+ "cik": [
+  "0000944695"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 4053.9,
+   "op": 192.9,
+   "ni": 155.1,
+   "assets": 14220.4,
+   "liab": 11362.9,
+   "equity": 2857.5,
+   "dps": null,
+   "payout": 51.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 4267.9,
+   "op": 327.3,
+   "ni": 186.2,
+   "assets": 15469.6,
+   "liab": 12471.9,
+   "equity": 2997.7,
+   "dps": null,
+   "payout": 46.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 4494.3,
+   "op": 406.5,
+   "ni": 391.0,
+   "assets": 12399.7,
+   "liab": 9445.0,
+   "equity": 2954.7,
+   "dps": null,
+   "payout": 24.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 4890.7,
+   "op": 453.6,
+   "ni": 425.1,
+   "assets": 12490.5,
+   "liab": 9574.3,
+   "equity": 2916.2,
+   "dps": null,
+   "payout": 90.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 4824.8,
+   "op": 484.7,
+   "ni": 358.7,
+   "assets": 13443.7,
+   "liab": 10241.5,
+   "equity": 3202.2,
+   "dps": null,
+   "payout": 27.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 5227.8,
+   "op": 432.3,
+   "ni": 422.8,
+   "assets": 14254.3,
+   "liab": 11109.4,
+   "equity": 3136.0,
+   "dps": null,
+   "payout": 24.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 5468.6,
+   "op": 285.1,
+   "ni": 116.0,
+   "assets": 13995.1,
+   "liab": 11661.4,
+   "equity": 2333.7,
+   "dps": null,
+   "payout": 93.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 5993.5,
+   "op": 105.6,
+   "ni": 35.3,
+   "assets": 14612.6,
+   "liab": 12147.0,
+   "equity": 2465.6,
+   "dps": null,
+   "payout": 332.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 6237.4,
+   "op": 650.1,
+   "ni": 426.0,
+   "assets": 15274.5,
+   "liab": 12432.7,
+   "equity": 2841.8,
+   "dps": null,
+   "payout": 29.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6594.4,
+   "op": 933.0,
+   "ni": 662.5,
+   "assets": 16945.9,
+   "liab": 13374.4,
+   "equity": 3571.5,
+   "dps": null,
+   "payout": 19.7,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1536.7,
+   "op": 95.4,
+   "ni": 40.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1565.3,
+   "op": 150.6,
+   "ni": 102.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1584.3,
+   "op": 254.4,
+   "ni": 167.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1603.2,
+   "op": 186.4,
+   "ni": 128.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1654.4,
+   "op": 209.9,
+   "ni": 157.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1665.0,
+   "op": 247.7,
+   "ni": 178.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1671.8,
+   "op": 289.0,
+   "ni": 198.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1701.4,
+   "op": 250.2,
+   "ni": 186.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1726.2,
+   "op": 251.9,
+   "ni": 191.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1735.5,
+   "op": 244.4,
+   "ni": 172.6
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "TTC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "THE TORO COMPANY",
+ "code": "TTC",
+ "cik": [
+  "0000737758"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 10,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 2505.2,
+   "op": 355.1,
+   "ni": 267.7,
+   "assets": 1493.8,
+   "liab": null,
+   "equity": 617.1,
+   "dps": 0.7,
+   "payout": 28.3,
+   "yield": null,
+   "dps_adj": 0.7
+  },
+  {
+   "p": 2018,
+   "rev": 2618.7,
+   "op": 373.1,
+   "ni": 271.9,
+   "assets": 1571.0,
+   "liab": null,
+   "equity": 668.9,
+   "dps": 0.8,
+   "payout": 31.3,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2019,
+   "rev": 3138.1,
+   "op": 325.0,
+   "ni": 274.0,
+   "assets": 2330.5,
+   "liab": null,
+   "equity": 859.6,
+   "dps": 0.9,
+   "payout": 35.1,
+   "yield": null,
+   "dps_adj": 0.9
+  },
+  {
+   "p": 2020,
+   "rev": 3378.8,
+   "op": 426.4,
+   "ni": 329.7,
+   "assets": 2853.2,
+   "liab": null,
+   "equity": 1114.8,
+   "dps": 1,
+   "payout": 32.7,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2021,
+   "rev": 3959.6,
+   "op": 518.3,
+   "ni": 409.9,
+   "assets": 2936.1,
+   "liab": null,
+   "equity": 1151.1,
+   "dps": 1.05,
+   "payout": 27.4,
+   "yield": null,
+   "dps_adj": 1.05
+  },
+  {
+   "p": 2022,
+   "rev": 4514.7,
+   "op": 575.7,
+   "ni": 443.3,
+   "assets": 3556.0,
+   "liab": null,
+   "equity": 1351.7,
+   "dps": 1.2,
+   "payout": 28.4,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2023,
+   "rev": 4553.2,
+   "op": 430.7,
+   "ni": 329.7,
+   "assets": 3644.3,
+   "liab": null,
+   "equity": 1510.9,
+   "dps": 1.36,
+   "payout": 43.0,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2024,
+   "rev": 4583.8,
+   "op": 533.3,
+   "ni": 418.9,
+   "assets": 3582.8,
+   "liab": null,
+   "equity": 1551.9,
+   "dps": 1.44,
+   "payout": 35.7,
+   "yield": null,
+   "dps_adj": 1.44
+  },
+  {
+   "p": 2025,
+   "rev": 4510.4,
+   "op": 409.9,
+   "ni": 316.1,
+   "assets": 3438.8,
+   "liab": null,
+   "equity": 1453.3,
+   "dps": 1.52,
+   "payout": 47.8,
+   "yield": null,
+   "dps_adj": 1.52
+  },
+  {
+   "p": 2026,
+   "rev": 4850.3,
+   "op": 522.6,
+   "ni": 385.9,
+   "assets": 3504.7,
+   "liab": null,
+   "equity": 1338.0,
+   "dps": 1.56,
+   "payout": 38.7,
+   "yield": null,
+   "dps_adj": 1.56
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1156.9,
+   "op": 148.1,
+   "ni": 119.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1076.0,
+   "op": 109.0,
+   "ni": 89.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 995.0,
+   "op": 77.8,
+   "ni": 52.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1317.9,
+   "op": 174.8,
+   "ni": 136.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1131.3,
+   "op": 64.8,
+   "ni": 53.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1066.2,
+   "op": 92.5,
+   "ni": 73.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1036.3,
+   "op": 87.1,
+   "ni": 67.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1424.7,
+   "op": 195.0,
+   "ni": 145.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1225.8,
+   "op": 115.2,
+   "ni": 77.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1163.5,
+   "op": 125.3,
+   "ni": 95.6
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "POWL",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Powell Industries, Inc.",
+ "code": "POWL",
+ "cik": [
+  "0000080420"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 395.9,
+   "op": -19.3,
+   "ni": -9.5,
+   "assets": 415.0,
+   "liab": 93.7,
+   "equity": 321.3,
+   "dps": 1.04,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.3467
+  },
+  {
+   "p": 2018,
+   "rev": 448.7,
+   "op": -9.1,
+   "ni": -7.2,
+   "assets": 430.0,
+   "liab": 128.3,
+   "equity": 301.6,
+   "dps": 1.04,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.3467
+  },
+  {
+   "p": 2019,
+   "rev": 517.2,
+   "op": 11.5,
+   "ni": 9.9,
+   "assets": 467.4,
+   "liab": 168.3,
+   "equity": 299.2,
+   "dps": 1.04,
+   "payout": 121.3,
+   "yield": null,
+   "dps_adj": 0.3467
+  },
+  {
+   "p": 2020,
+   "rev": 518.5,
+   "op": 19.1,
+   "ni": 16.7,
+   "assets": 472.3,
+   "liab": 165.7,
+   "equity": 306.6,
+   "dps": 1.04,
+   "payout": 72.4,
+   "yield": null,
+   "dps_adj": 0.3467
+  },
+  {
+   "p": 2021,
+   "rev": 470.6,
+   "op": 1.0,
+   "ni": 0.6,
+   "assets": 436.2,
+   "liab": 135.0,
+   "equity": 301.2,
+   "dps": 1.04,
+   "payout": 1924.2,
+   "yield": null,
+   "dps_adj": 0.3467
+  },
+  {
+   "p": 2022,
+   "rev": 532.6,
+   "op": 7.2,
+   "ni": 13.7,
+   "assets": 493.4,
+   "liab": 196.2,
+   "equity": 297.2,
+   "dps": 1.04,
+   "payout": 89.1,
+   "yield": null,
+   "dps_adj": 0.3467
+  },
+  {
+   "p": 2023,
+   "rev": 699.3,
+   "op": 62.5,
+   "ni": 54.5,
+   "assets": 752.2,
+   "liab": 407.2,
+   "equity": 345.0,
+   "dps": 1.0475,
+   "payout": 22.8,
+   "yield": null,
+   "dps_adj": 0.3492
+  },
+  {
+   "p": 2024,
+   "rev": 1012.4,
+   "op": 178.8,
+   "ni": 149.8,
+   "assets": 928.2,
+   "liab": 445.1,
+   "equity": 483.1,
+   "dps": 0.3525,
+   "payout": 8.4,
+   "yield": null,
+   "dps_adj": 0.3525
+  },
+  {
+   "p": 2025,
+   "rev": 1104.3,
+   "op": 217.9,
+   "ni": 180.7,
+   "assets": 1109.0,
+   "liab": 468.2,
+   "equity": 640.8,
+   "dps": 0.3558,
+   "payout": 7.1,
+   "yield": null,
+   "dps_adj": 0.3558
+  },
+  {
+   "p": 2026,
+   "rev": 1256.2,
+   "op": 265.0,
+   "ni": 221.0,
+   "assets": 1658.6,
+   "liab": 821.6,
+   "equity": 836.9,
+   "dps": 0.3592,
+   "payout": 5.9,
+   "yield": null,
+   "dps_adj": 0.3592
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 288.2,
+   "op": 57.3,
+   "ni": 46.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 275.1,
+   "op": null,
+   "ni": 46.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 241.4,
+   "op": 35.6,
+   "ni": 34.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 278.6,
+   "op": 58.9,
+   "ni": 46.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 286.3,
+   "op": 60.1,
+   "ni": 48.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 298.0,
+   "op": null,
+   "ni": 51.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 251.2,
+   "op": 42.8,
+   "ni": 41.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 296.6,
+   "op": 57.6,
+   "ni": 45.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 311.7,
+   "op": 64.1,
+   "ni": 52.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 396.7,
+   "op": null,
+   "ni": 81.5
+  }
+ ]
+}

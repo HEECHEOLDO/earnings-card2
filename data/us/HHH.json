@@ -1,0 +1,155 @@
+{
+ "name": "HHH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "HOWARD HUGHES HOLDINGS INC.",
+ "code": "HHH",
+ "cik": [
+  "0001981792"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 1427.9,
+   "op": 241.9,
+   "ni": 48.9,
+   "assets": null,
+   "liab": null,
+   "equity": 3710.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1489.5,
+   "op": 424.2,
+   "ni": 184.6,
+   "assets": 9603.5,
+   "liab": 5997.4,
+   "equity": 3606.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 908.8,
+   "op": 216.2,
+   "ni": -551.5,
+   "assets": 9577.0,
+   "liab": 6518.1,
+   "equity": 3058.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1750.7,
+   "op": 559.9,
+   "ni": 197.0,
+   "assets": 9211.2,
+   "liab": 6369.5,
+   "equity": 2841.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1474.9,
+   "op": 331.5,
+   "ni": 123.8,
+   "assets": 10639.5,
+   "liab": 6797.2,
+   "equity": 3842.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 283.5,
+   "op": 88.5,
+   "ni": 21.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 327.1,
+   "op": 198.3,
+   "ni": 72.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 983.6,
+   "op": 260.5,
+   "ni": 155.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 199.3,
+   "op": 47.9,
+   "ni": 10.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 260.9,
+   "op": 67.9,
+   "ni": -12.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 390.2,
+   "op": 189.6,
+   "ni": 119.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 624.4,
+   "op": 26.2,
+   "ni": 5.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 235.9,
+   "op": 50.7,
+   "ni": 8.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1122.3,
+   "op": 239.6,
+   "ni": 157.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 636.3,
+   "op": 157.0,
+   "ni": -0.4
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "SFM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Sprouts Farmers Market, Inc.",
+ "code": "SFM",
+ "cik": [
+  "0001575515"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 4046.4,
+   "op": 212.9,
+   "ni": 124.3,
+   "assets": 1439.9,
+   "liab": 767.0,
+   "equity": 672.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 4664.6,
+   "op": 226.1,
+   "ni": 158.4,
+   "assets": 1581.6,
+   "liab": 930.9,
+   "equity": 650.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 5207.3,
+   "op": 222.9,
+   "ni": 158.5,
+   "assets": 1675.6,
+   "liab": 1086.4,
+   "equity": 589.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 5634.8,
+   "op": 217.4,
+   "ni": 149.6,
+   "assets": 2723.0,
+   "liab": 2141.0,
+   "equity": 582.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 6468.8,
+   "op": 391.7,
+   "ni": 287.4,
+   "assets": 2806.4,
+   "liab": 1925.1,
+   "equity": 881.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 6099.9,
+   "op": 334.1,
+   "ni": 244.2,
+   "assets": 2923.1,
+   "liab": 1963.2,
+   "equity": 959.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 6404.2,
+   "op": 358.4,
+   "ni": 261.2,
+   "assets": 3070.4,
+   "liab": 2023.9,
+   "equity": 1046.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 6837.4,
+   "op": 350.2,
+   "ni": 258.9,
+   "assets": 3327.4,
+   "liab": 2178.9,
+   "equity": 1148.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 7719.3,
+   "op": 504.5,
+   "ni": 380.6,
+   "assets": 3640.7,
+   "liab": 2318.8,
+   "equity": 1321.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 8806.2,
+   "op": 686.2,
+   "ni": 523.7,
+   "assets": 4158.6,
+   "liab": 2755.6,
+   "equity": 1403.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1893.5,
+   "op": 127.3,
+   "ni": 95.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1945.7,
+   "op": 122.5,
+   "ni": 91.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1996.2,
+   "op": 106.5,
+   "ni": 79.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2236.4,
+   "op": 226.3,
+   "ni": 180.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2220.6,
+   "op": 179.4,
+   "ni": 133.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2200.4,
+   "op": 157.4,
+   "ni": 120.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2148.7,
+   "op": 123.1,
+   "ni": 89.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2329.2,
+   "op": 215.3,
+   "ni": 163.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2325.8,
+   "op": 174.2,
+   "ni": 129.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2304.7,
+   "op": 152.8,
+   "ni": 113.4
+  }
+ ]
+}

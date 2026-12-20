@@ -1,0 +1,220 @@
+{
+ "name": "PPC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PILGRIM’S PRIDE CORPORATION",
+ "code": "PPC",
+ "cik": [
+  "0000802481"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 9878.6,
+   "op": 792.1,
+   "ni": 440.5,
+   "assets": 5021.9,
+   "liab": 2935.8,
+   "equity": 2086.1,
+   "dps": null,
+   "payout": 162.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 10767.9,
+   "op": 1072.3,
+   "ni": 694.6,
+   "assets": 6248.7,
+   "liab": 4393.0,
+   "equity": 1855.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 10937.8,
+   "op": 495.7,
+   "ni": 247.9,
+   "assets": 5931.2,
+   "liab": 3911.6,
+   "equity": 2019.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 11409.2,
+   "op": 690.6,
+   "ni": 455.9,
+   "assets": 7102.4,
+   "liab": 4566.3,
+   "equity": 2536.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 12091.9,
+   "op": 245.5,
+   "ni": 94.8,
+   "assets": 7474.5,
+   "liab": 4899.1,
+   "equity": 2575.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 14777.5,
+   "op": 211.2,
+   "ni": 31.0,
+   "assets": 8913.2,
+   "liab": 6324.3,
+   "equity": 2588.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 17468.4,
+   "op": 1176.6,
+   "ni": 745.9,
+   "assets": 9255.8,
+   "liab": 6402.5,
+   "equity": 2853.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 17362.2,
+   "op": 522.3,
+   "ni": 321.6,
+   "assets": 9810.4,
+   "liab": 6465.8,
+   "equity": 3344.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 17878.3,
+   "op": 1506.1,
+   "ni": 1086.4,
+   "assets": 10650.6,
+   "liab": 6397.2,
+   "equity": 4253.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 18497.6,
+   "op": 1613.5,
+   "ni": 1082.4,
+   "assets": 10343.5,
+   "liab": 6649.8,
+   "equity": 3693.7,
+   "dps": null,
+   "payout": 184.3,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 4559.3,
+   "op": 440.8,
+   "ni": 326.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 4585.0,
+   "op": 508.4,
+   "ni": 349.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4372.1,
+   "op": 306.7,
+   "ni": 235.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 4463.0,
+   "op": 404.5,
+   "ni": 296.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 4757.4,
+   "op": 512.3,
+   "ni": 355.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 4759.3,
+   "op": 492.6,
+   "ni": 342.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 4517.8,
+   "op": 204.1,
+   "ni": 88.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 4532.6,
+   "op": 162.6,
+   "ni": 101.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4626.2,
+   "op": 66.0,
+   "ni": 13.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 4653.2,
+   "op": 191.5,
+   "ni": 117.6
+  }
+ ]
+}

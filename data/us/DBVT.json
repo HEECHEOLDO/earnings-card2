@@ -1,0 +1,168 @@
+{
+ "name": "DBVT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "DBV Technologies S.A.",
+ "code": "DBVT",
+ "cik": [
+  "0001613780"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 14.7,
+   "op": -171.0,
+   "ni": -172.0,
+   "assets": 271.7,
+   "liab": 78.5,
+   "equity": 193.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 11.3,
+   "op": -158.8,
+   "ni": -159.6,
+   "assets": 272.2,
+   "liab": 66.8,
+   "equity": 205.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 5.7,
+   "op": -98.6,
+   "ni": -97.8,
+   "assets": 146.7,
+   "liab": 47.4,
+   "equity": 99.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 15.7,
+   "op": -76.4,
+   "ni": 72.7,
+   "assets": 183.0,
+   "liab": 42.8,
+   "equity": 140.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4.2,
+   "op": -116.6,
+   "ni": -113.9,
+   "assets": 65.7,
+   "liab": 38.3,
+   "equity": 27.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 5.6,
+   "op": -147.1,
+   "ni": -146.9,
+   "assets": 233.7,
+   "liab": 64.9,
+   "equity": 168.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1.2,
+   "op": -33.8,
+   "ni": -33.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1.1,
+   "op": -30.3,
+   "ni": -30.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 0.5,
+   "op": -23.9,
+   "ni": -23.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 0.8,
+   "op": -26.6,
+   "ni": -27.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1.5,
+   "op": -41.1,
+   "ni": -41.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2.8,
+   "op": -34.3,
+   "ni": -33.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 0.5,
+   "op": -45.1,
+   "ni": -44.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.9,
+   "op": -47.9,
+   "ni": -47.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.7,
+   "op": -50.6,
+   "ni": -50.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1.6,
+   "op": -64.8,
+   "ni": -64.5
+  }
+ ]
+}

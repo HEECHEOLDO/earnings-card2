@@ -1,0 +1,33 @@
+{
+ "name": "VYLR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Vylor Inc.",
+ "code": "VYLR",
+ "cik": [
+  "0002128626"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 917.0,
+   "op": -472.0,
+   "ni": -368.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 905.0,
+   "op": -638.0,
+   "ni": -475.0
+  }
+ ]
+}

@@ -1,0 +1,225 @@
+{
+ "name": "FFBC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "FIRST FINANCIAL BANCORP /OH/",
+ "code": "FFBC",
+ "cik": [
+  "0000708955"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 342.3,
+   "op": 130.7,
+   "ni": 88.5,
+   "assets": 8438.0,
+   "liab": 7572.7,
+   "equity": 865.2,
+   "dps": 0.64,
+   "payout": 44.2,
+   "yield": null,
+   "dps_adj": 0.64
+  },
+  {
+   "p": 2017,
+   "rev": 359.7,
+   "op": 116.2,
+   "ni": 96.8,
+   "assets": 8896.9,
+   "liab": 7966.3,
+   "equity": 930.7,
+   "dps": 0.68,
+   "payout": 42.5,
+   "yield": null,
+   "dps_adj": 0.68
+  },
+  {
+   "p": 2018,
+   "rev": 552.6,
+   "op": 214.2,
+   "ni": 172.6,
+   "assets": 13986.7,
+   "liab": 11908.4,
+   "equity": 2078.2,
+   "dps": 0.78,
+   "payout": 46.2,
+   "yield": null,
+   "dps_adj": 0.78
+  },
+  {
+   "p": 2019,
+   "rev": 615.6,
+   "op": 242.9,
+   "ni": 198.1,
+   "assets": 14511.6,
+   "liab": 12263.9,
+   "equity": 2247.7,
+   "dps": 0.9,
+   "payout": 45.0,
+   "yield": null,
+   "dps_adj": 0.9
+  },
+  {
+   "p": 2020,
+   "rev": 645.6,
+   "op": 184.4,
+   "ni": 155.8,
+   "assets": 15973.1,
+   "liab": 13691.1,
+   "equity": 2282.1,
+   "dps": 0.92,
+   "payout": 57.6,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2021,
+   "rev": 623.6,
+   "op": 240.9,
+   "ni": 205.2,
+   "assets": 16329.1,
+   "liab": 14070.2,
+   "equity": 2258.9,
+   "dps": 0.92,
+   "payout": 42.6,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2022,
+   "rev": 708.8,
+   "op": 241.7,
+   "ni": 217.6,
+   "assets": 17003.3,
+   "liab": 14961.9,
+   "equity": 2041.4,
+   "dps": 0.92,
+   "payout": 39.8,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2023,
+   "rev": 840.2,
+   "op": 318.6,
+   "ni": 255.9,
+   "assets": 17532.9,
+   "liab": 15264.9,
+   "equity": 2268.0,
+   "dps": 0.92,
+   "payout": 34.1,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2024,
+   "rev": 835.6,
+   "op": 268.3,
+   "ni": 228.8,
+   "assets": 18570.3,
+   "liab": 16132.2,
+   "equity": 2438.0,
+   "dps": 0.94,
+   "payout": 39.1,
+   "yield": null,
+   "dps_adj": 0.94
+  },
+  {
+   "p": 2025,
+   "rev": 899.5,
+   "op": 321.3,
+   "ni": 255.6,
+   "assets": 21129.4,
+   "liab": 18360.2,
+   "equity": 2769.2,
+   "dps": 0.98,
+   "payout": 37.0,
+   "yield": null,
+   "dps_adj": 0.98
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 214.8,
+   "op": 74.8,
+   "ni": 60.8,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 201.3,
+   "op": 64.9,
+   "ni": 52.5,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 224.3,
+   "op": null,
+   "ni": 64.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 200.4,
+   "op": 63.6,
+   "ni": 51.3,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 226.3,
+   "op": 87.9,
+   "ni": 70.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 234.0,
+   "op": 90.7,
+   "ni": 71.9,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 238.8,
+   "op": null,
+   "ni": 62.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 271.5,
+   "op": 93.6,
+   "ni": 74.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 264.2,
+   "op": 94.4,
+   "ni": 76.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 273.9,
+   "op": 99.3,
+   "ni": 81.2
+  }
+ ]
+}

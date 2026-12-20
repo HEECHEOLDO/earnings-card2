@@ -1,0 +1,220 @@
+{
+ "name": "OPCH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "OPTION CARE HEALTH, INC.",
+ "code": "OPCH",
+ "cik": [
+  "0001014739"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 935.6,
+   "op": -11.0,
+   "ni": -42.8,
+   "assets": 605.0,
+   "liab": 566.6,
+   "equity": 600.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1828.0,
+   "op": 27.3,
+   "ni": 3.9,
+   "assets": 603.1,
+   "liab": 605.8,
+   "equity": 606.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1939.8,
+   "op": 38.3,
+   "ni": -6.1,
+   "assets": 1428.2,
+   "liab": 825.4,
+   "equity": 602.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2310.4,
+   "op": -0.3,
+   "ni": -75.9,
+   "assets": 2589.5,
+   "liab": 1682.7,
+   "equity": 906.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3032.6,
+   "op": 110.8,
+   "ni": -8.1,
+   "assets": 2647.4,
+   "liab": 1631.7,
+   "equity": 1015.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3438.6,
+   "op": 190.8,
+   "ni": 139.9,
+   "assets": 2790.9,
+   "liab": 1615.0,
+   "equity": 1175.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3869.0,
+   "op": 240.2,
+   "ni": 150.6,
+   "assets": 3112.9,
+   "liab": 1726.8,
+   "equity": 1386.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4302.3,
+   "op": 314.6,
+   "ni": 267.1,
+   "assets": 3217.0,
+   "liab": 1795.4,
+   "equity": 1421.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4998.2,
+   "op": 321.8,
+   "ni": 211.8,
+   "assets": 3421.7,
+   "liab": 2017.5,
+   "equity": 1404.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 5649.5,
+   "op": 337.9,
+   "ni": 207.6,
+   "assets": 3455.8,
+   "liab": 2129.4,
+   "equity": 1326.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 1146.1,
+   "op": 69.0,
+   "ni": 44.8
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1227.2,
+   "op": 80.7,
+   "ni": 53.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1278.5,
+   "op": 85.1,
+   "ni": 53.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1259.8,
+   "op": 87.0,
+   "ni": 60.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1333.0,
+   "op": 79.2,
+   "ni": 46.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1416.1,
+   "op": 82.7,
+   "ni": 50.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1435.0,
+   "op": 84.5,
+   "ni": 51.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1350.7,
+   "op": 72.5,
+   "ni": 45.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1442.4,
+   "op": 85.1,
+   "ni": 53.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1493.5,
+   "op": 89.2,
+   "ni": 57.4
+  }
+ ]
+}

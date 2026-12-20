@@ -1,0 +1,220 @@
+{
+ "name": "ATI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ATI Inc.",
+ "code": "ATI",
+ "cik": [
+  "0001018963"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3134.6,
+   "op": -541.8,
+   "ni": -640.9,
+   "assets": 5170.0,
+   "liab": 3725.2,
+   "equity": 1444.8,
+   "dps": 0.24,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.24
+  },
+  {
+   "p": 2017,
+   "rev": 3525.1,
+   "op": 134.6,
+   "ni": -91.9,
+   "assets": 5185.4,
+   "liab": 3340.9,
+   "equity": 1844.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2018,
+   "rev": 4046.6,
+   "op": 362.1,
+   "ni": 222.4,
+   "assets": 5501.8,
+   "liab": 3510.2,
+   "equity": 1991.6,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2019,
+   "rev": 4122.5,
+   "op": 366.3,
+   "ni": 252.5,
+   "assets": 5634.6,
+   "liab": 3441.4,
+   "equity": 2193.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2982.1,
+   "op": -1302.7,
+   "ni": -1572.6,
+   "assets": 4034.9,
+   "liab": 3393.5,
+   "equity": 641.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2799.8,
+   "op": 117.6,
+   "ni": 184.6,
+   "assets": 4285.2,
+   "liab": 3452.5,
+   "equity": 832.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3836.0,
+   "op": 316.1,
+   "ni": 323.5,
+   "assets": 4445.6,
+   "liab": 3288.4,
+   "equity": 1157.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4173.7,
+   "op": 466.4,
+   "ni": 410.8,
+   "assets": 4985.1,
+   "liab": 3504.6,
+   "equity": 1480.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4362.1,
+   "op": 608.9,
+   "ni": 367.8,
+   "assets": 5230.6,
+   "liab": 3275.4,
+   "equity": 1955.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4587.4,
+   "op": 640.9,
+   "ni": 404.3,
+   "assets": 5099.6,
+   "liab": 3182.9,
+   "equity": 1916.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1095.3,
+   "op": 142.6,
+   "ni": 81.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1051.2,
+   "op": 142.2,
+   "ni": 82.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1172.7,
+   "op": 208.9,
+   "ni": 137.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1144.4,
+   "op": 146.9,
+   "ni": 97.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1140.4,
+   "op": 161.0,
+   "ni": 100.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1125.5,
+   "op": 162.4,
+   "ni": 110.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1177.1,
+   "op": 170.6,
+   "ni": 96.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1151.5,
+   "op": 163.8,
+   "ni": 118.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1261.1,
+   "op": 220.0,
+   "ni": 151.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1423.7,
+   "op": 271.9,
+   "ni": 189.8
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "CRVL",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "CORVEL CORPORATION",
+ "code": "CRVL",
+ "cik": [
+  "0000874866"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 518.7,
+   "op": 47.5,
+   "ni": 29.5,
+   "assets": 235.4,
+   "liab": 96.7,
+   "equity": 138.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 558.4,
+   "op": 47.9,
+   "ni": 35.7,
+   "assets": 274.0,
+   "liab": 102.8,
+   "equity": 171.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 595.7,
+   "op": 61.5,
+   "ni": 46.7,
+   "assets": 318.0,
+   "liab": 123.2,
+   "equity": 194.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 592.2,
+   "op": 60.7,
+   "ni": 47.4,
+   "assets": 416.3,
+   "liab": 226.5,
+   "equity": 189.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 552.6,
+   "op": 59.2,
+   "ni": 46.4,
+   "assets": 424.8,
+   "liab": 204.4,
+   "equity": 220.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 646.2,
+   "op": 84.5,
+   "ni": 66.4,
+   "assets": 415.2,
+   "liab": 202.9,
+   "equity": 212.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 718.6,
+   "op": 84.6,
+   "ni": 66.4,
+   "assets": 393.9,
+   "liab": 191.7,
+   "equity": 202.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 795.3,
+   "op": 95.1,
+   "ni": 76.3,
+   "assets": 454.7,
+   "liab": 207.0,
+   "equity": 247.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 895.6,
+   "op": 120.8,
+   "ni": 95.2,
+   "assets": 546.0,
+   "liab": 224.0,
+   "equity": 362.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 958.5,
+   "op": 143.1,
+   "ni": 110.3,
+   "assets": 713.6,
+   "liab": 283.1,
+   "equity": 430.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 211.7,
+   "op": 28.0,
+   "ni": 21.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 224.4,
+   "op": 28.7,
+   "ni": 23.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 228.0,
+   "op": 30.8,
+   "ni": 23.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 231.5,
+   "op": 33.3,
+   "ni": 26.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 234.7,
+   "op": 35.3,
+   "ni": 27.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 239.6,
+   "op": 35.9,
+   "ni": 27.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 235.6,
+   "op": 32.2,
+   "ni": 24.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 248.5,
+   "op": 39.7,
+   "ni": 31.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 259.9,
+   "op": 43.3,
+   "ni": 32.2
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 267.1,
+   "op": 45.8,
+   "ni": 34.1
+  }
+ ]
+}

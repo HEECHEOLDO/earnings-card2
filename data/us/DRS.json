@@ -1,0 +1,181 @@
+{
+ "name": "DRS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Leonardo DRS, Inc.",
+ "code": "DRS",
+ "cik": [
+  "0001833756"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 2714.0,
+   "op": 163.0,
+   "ni": 75.0,
+   "assets": null,
+   "liab": null,
+   "equity": 1019.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2778.0,
+   "op": 181.0,
+   "ni": 85.0,
+   "assets": 2956.0,
+   "liab": null,
+   "equity": 1427.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2879.0,
+   "op": 236.0,
+   "ni": 154.0,
+   "assets": 3069.0,
+   "liab": null,
+   "equity": 1593.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2693.0,
+   "op": 561.0,
+   "ni": 405.0,
+   "assets": 3677.0,
+   "liab": null,
+   "equity": 2127.0,
+   "dps": null,
+   "payout": 97.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2826.0,
+   "op": 231.0,
+   "ni": 168.0,
+   "assets": 3921.0,
+   "liab": null,
+   "equity": 2325.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3234.0,
+   "op": 293.0,
+   "ni": 213.0,
+   "assets": 4184.0,
+   "liab": null,
+   "equity": 2557.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3648.0,
+   "op": 348.0,
+   "ni": 278.0,
+   "assets": 4486.0,
+   "liab": null,
+   "equity": 2730.0,
+   "dps": 0.36,
+   "payout": 34.8,
+   "yield": null,
+   "dps_adj": 0.36
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 753.0,
+   "op": 55.0,
+   "ni": 38.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 812.0,
+   "op": 75.0,
+   "ni": 57.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 981.0,
+   "op": 120.0,
+   "ni": 89.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 799.0,
+   "op": 59.0,
+   "ni": 50.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 829.0,
+   "op": 70.0,
+   "ni": 54.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 960.0,
+   "op": 93.0,
+   "ni": 72.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1060.0,
+   "op": 126.0,
+   "ni": 102.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 846.0,
+   "op": 77.0,
+   "ni": 62.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 913.0,
+   "op": 102.0,
+   "ni": 86.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1066.0,
+   "op": 116.0,
+   "ni": 115.0
+  }
+ ]
+}

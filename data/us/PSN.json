@@ -1,0 +1,207 @@
+{
+ "name": "PSN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Parsons Corporation",
+ "code": "PSN",
+ "cik": [
+  "0000275880"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 3017.0,
+   "op": 150.7,
+   "ni": 97.3,
+   "assets": null,
+   "liab": null,
+   "equity": -1049.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3560.5,
+   "op": 205.0,
+   "ni": 222.3,
+   "assets": 2612.6,
+   "liab": 1657.3,
+   "equity": -921.1,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2019,
+   "rev": 3954.8,
+   "op": 92.1,
+   "ni": 120.5,
+   "assets": 3450.4,
+   "liab": 1789.6,
+   "equity": 1660.8,
+   "dps": null,
+   "payout": 43.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3918.9,
+   "op": 177.8,
+   "ni": 98.5,
+   "assets": 3937.7,
+   "liab": 2076.3,
+   "equity": 1861.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3660.8,
+   "op": 132.4,
+   "ni": 64.1,
+   "assets": 3830.9,
+   "liab": 1893.8,
+   "equity": 1937.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4195.3,
+   "op": 185.7,
+   "ni": 96.7,
+   "assets": 4198.1,
+   "liab": 2102.2,
+   "equity": 2095.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 5442.7,
+   "op": 288.4,
+   "ni": 161.1,
+   "assets": 4804.1,
+   "liab": 2427.3,
+   "equity": 2376.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 6750.6,
+   "op": 428.1,
+   "ni": 235.1,
+   "assets": 5488.0,
+   "liab": 2953.5,
+   "equity": 2534.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6364.2,
+   "op": 418.1,
+   "ni": 241.1,
+   "assets": 5769.5,
+   "liab": 3001.9,
+   "equity": 2767.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1670.5,
+   "op": 111.4,
+   "ni": 69.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1810.1,
+   "op": 115.0,
+   "ni": 72.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1734.3,
+   "op": 99.8,
+   "ni": 54.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1554.4,
+   "op": 109.2,
+   "ni": 66.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1584.3,
+   "op": 95.7,
+   "ni": 55.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1621.7,
+   "op": 108.0,
+   "ni": 64.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1603.8,
+   "op": 105.2,
+   "ni": 55.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1491.2,
+   "op": 95.7,
+   "ni": 52.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1575.9,
+   "op": 1.3,
+   "ni": -15.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1650.5,
+   "op": 103.8,
+   "ni": 54.2
+  }
+ ]
+}

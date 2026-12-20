@@ -1,0 +1,220 @@
+{
+ "name": "FRHC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "FREEDOM HOLDING CORP.",
+ "code": "FRHC",
+ "cik": [
+  "0000924805"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 0.0,
+   "op": -0.6,
+   "ni": -0.6,
+   "assets": 258.8,
+   "liab": 173.3,
+   "equity": 43.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 55.2,
+   "op": null,
+   "ni": 19.2,
+   "assets": 295.4,
+   "liab": 183.9,
+   "equity": 127.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 74.3,
+   "op": -8.3,
+   "ni": 7.1,
+   "assets": 350.9,
+   "liab": 233.3,
+   "equity": 117.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 83.4,
+   "op": 29.1,
+   "ni": 24.8,
+   "assets": 453.5,
+   "liab": 324.5,
+   "equity": 175.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 346.9,
+   "op": 151.8,
+   "ni": 149.7,
+   "assets": 2727.0,
+   "liab": 2135.5,
+   "equity": 592.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 689.8,
+   "op": 363.7,
+   "ni": 227.5,
+   "assets": 3230.3,
+   "liab": 2683.7,
+   "equity": 553.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 799.1,
+   "op": 235.9,
+   "ni": 205.1,
+   "assets": 5084.6,
+   "liab": 4313.8,
+   "equity": 777.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1647.3,
+   "op": 438.9,
+   "ni": 379.1,
+   "assets": 8301.9,
+   "liab": 7135.0,
+   "equity": 1163.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2004.2,
+   "op": 104.6,
+   "ni": 76.3,
+   "assets": 9915.1,
+   "liab": 8690.6,
+   "equity": 1224.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 2191.3,
+   "op": 226.0,
+   "ni": 153.3,
+   "assets": 16611.5,
+   "liab": 14596.0,
+   "equity": 2015.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 455.0,
+   "op": 41.6,
+   "ni": 34.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 586.1,
+   "op": 128.5,
+   "ni": 114.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 664.6,
+   "op": 98.3,
+   "ni": 78.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 344.8,
+   "op": -155.5,
+   "ni": -142.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 524.0,
+   "op": 47.5,
+   "ni": 37.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 503.6,
+   "op": 57.5,
+   "ni": 35.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 628.6,
+   "op": 93.9,
+   "ni": 76.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 535.0,
+   "op": 27.1,
+   "ni": 4.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 732.5,
+   "op": 40.8,
+   "ni": 31.7
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 910.1,
+   "op": 50.2,
+   "ni": 46.5
+  }
+ ]
+}

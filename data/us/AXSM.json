@@ -1,0 +1,142 @@
+{
+ "name": "AXSM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AXSOME THERAPEUTICS, INC.",
+ "code": "AXSM",
+ "cik": [
+  "0001579428"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 50.0,
+   "op": -179.8,
+   "ni": -187.1,
+   "assets": 331.5,
+   "liab": 221.9,
+   "equity": 109.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 270.6,
+   "op": -231.8,
+   "ni": -239.2,
+   "assets": 588.2,
+   "liab": 397.3,
+   "equity": 191.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 385.7,
+   "op": -280.6,
+   "ni": -287.2,
+   "assets": 568.5,
+   "liab": 511.5,
+   "equity": 57.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 638.5,
+   "op": -166.8,
+   "ni": -183.2,
+   "assets": 689.8,
+   "liab": 601.5,
+   "equity": 88.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 87.2,
+   "op": -78.0,
+   "ni": -79.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 104.8,
+   "op": -62.6,
+   "ni": -64.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 118.8,
+   "op": -72.6,
+   "ni": -74.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 121.5,
+   "op": -57.0,
+   "ni": -59.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 150.0,
+   "op": -36.7,
+   "ni": -48.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 171.0,
+   "op": -46.1,
+   "ni": -47.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 196.0,
+   "op": -27.0,
+   "ni": -28.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 191.2,
+   "op": -63.4,
+   "ni": -64.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 218.4,
+   "op": -49.6,
+   "ni": -51.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 259.7,
+   "op": -11.1,
+   "ni": -12.9
+  }
+ ]
+}

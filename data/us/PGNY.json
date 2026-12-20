@@ -1,0 +1,207 @@
+{
+ "name": "PGNY",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Progyny, Inc.",
+ "code": "PGNY",
+ "cik": [
+  "0001551306"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 48.6,
+   "op": -11.0,
+   "ni": -12.5,
+   "assets": null,
+   "liab": null,
+   "equity": -97.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 105.4,
+   "op": -3.5,
+   "ni": 0.7,
+   "assets": 41.3,
+   "liab": 30.2,
+   "equity": -95.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 229.7,
+   "op": 9.7,
+   "ni": -8.6,
+   "assets": 150.4,
+   "liab": 36.2,
+   "equity": 114.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 344.9,
+   "op": 8.3,
+   "ni": 46.5,
+   "assets": 253.9,
+   "liab": 87.0,
+   "equity": 166.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 500.6,
+   "op": 32.3,
+   "ni": 65.8,
+   "assets": 358.1,
+   "liab": 106.2,
+   "equity": 251.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 786.9,
+   "op": 23.3,
+   "ni": 30.4,
+   "assets": 543.0,
+   "liab": 166.0,
+   "equity": 377.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1088.6,
+   "op": 62.2,
+   "ni": 62.0,
+   "assets": 756.6,
+   "liab": 203.2,
+   "equity": 553.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1167.2,
+   "op": 67.5,
+   "ni": 54.3,
+   "assets": 607.1,
+   "liab": 185.0,
+   "equity": 422.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1288.7,
+   "op": 85.3,
+   "ni": 58.5,
+   "assets": 742.4,
+   "liab": 226.4,
+   "equity": 516.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 304.1,
+   "op": 20.7,
+   "ni": 16.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 286.6,
+   "op": 12.5,
+   "ni": 10.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 298.4,
+   "op": 15.8,
+   "ni": 10.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 324.0,
+   "op": 24.2,
+   "ni": 15.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 332.9,
+   "op": 24.4,
+   "ni": 17.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 313.3,
+   "op": 21.5,
+   "ni": 13.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 318.4,
+   "op": 15.2,
+   "ni": 12.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 328.5,
+   "op": 35.4,
+   "ni": 24.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 350.5,
+   "op": 40.0,
+   "ni": 28.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 341.3,
+   "op": 35.2,
+   "ni": 26.3
+  }
+ ]
+}

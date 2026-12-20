@@ -1,0 +1,168 @@
+{
+ "name": "BLCO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Bausch & Lomb Corp",
+ "code": "BLCO",
+ "cik": [
+  "0001860742"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 3412.0,
+   "op": 260.0,
+   "ni": -18.0,
+   "assets": null,
+   "liab": null,
+   "equity": 9988.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3765.0,
+   "op": 329.0,
+   "ni": 182.0,
+   "assets": 10823.0,
+   "liab": 1421.0,
+   "equity": 9402.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3768.0,
+   "op": 207.0,
+   "ni": 6.0,
+   "assets": 11144.0,
+   "liab": 4043.0,
+   "equity": 7101.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4146.0,
+   "op": 130.0,
+   "ni": -260.0,
+   "assets": 13442.0,
+   "liab": 6522.0,
+   "equity": 6920.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4791.0,
+   "op": 162.0,
+   "ni": -317.0,
+   "assets": 13469.0,
+   "liab": 6925.0,
+   "equity": 6544.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 5101.0,
+   "op": 113.0,
+   "ni": -360.0,
+   "assets": 14022.0,
+   "liab": 7503.0,
+   "equity": 6519.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1216.0,
+   "op": 26.0,
+   "ni": -151.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1196.0,
+   "op": 43.0,
+   "ni": 4.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1280.0,
+   "op": 87.0,
+   "ni": -3.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1137.0,
+   "op": -83.0,
+   "ni": -212.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1278.0,
+   "op": -11.0,
+   "ni": -62.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1281.0,
+   "op": 95.0,
+   "ni": -28.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1405.0,
+   "op": 112.0,
+   "ni": -58.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1244.0,
+   "op": 33.0,
+   "ni": -71.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1394.0,
+   "op": 83.0,
+   "ni": -14.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1375.0,
+   "op": 155.0,
+   "ni": 32.0
+  }
+ ]
+}

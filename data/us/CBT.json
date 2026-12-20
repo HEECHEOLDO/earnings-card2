@@ -1,0 +1,220 @@
+{
+ "name": "CBT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Cabot Corporation",
+ "code": "CBT",
+ "cik": [
+  "0000016040"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 2717.0,
+   "op": 338.0,
+   "ni": 248.0,
+   "assets": 3338.0,
+   "liab": null,
+   "equity": 1625.0,
+   "dps": 1.23,
+   "payout": 31.0,
+   "yield": null,
+   "dps_adj": 1.23
+  },
+  {
+   "p": 2018,
+   "rev": 3242.0,
+   "op": 144.0,
+   "ni": -113.0,
+   "assets": 3244.0,
+   "liab": null,
+   "equity": 1279.0,
+   "dps": 1.29,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.29
+  },
+  {
+   "p": 2019,
+   "rev": 3337.0,
+   "op": 306.0,
+   "ni": 157.0,
+   "assets": 3004.0,
+   "liab": null,
+   "equity": 1134.0,
+   "dps": 1.36,
+   "payout": 51.0,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2020,
+   "rev": 2614.0,
+   "op": 21.0,
+   "ni": -238.0,
+   "assets": 2781.0,
+   "liab": null,
+   "equity": 814.0,
+   "dps": 1.4,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.4
+  },
+  {
+   "p": 2021,
+   "rev": 3409.0,
+   "op": 454.0,
+   "ni": 250.0,
+   "assets": 3306.0,
+   "liab": null,
+   "equity": 1090.0,
+   "dps": 1.4,
+   "payout": 32.0,
+   "yield": null,
+   "dps_adj": 1.4
+  },
+  {
+   "p": 2022,
+   "rev": 4321.0,
+   "op": 389.0,
+   "ni": 209.0,
+   "assets": 3525.0,
+   "liab": null,
+   "equity": 1032.0,
+   "dps": 1.48,
+   "payout": 40.2,
+   "yield": null,
+   "dps_adj": 1.48
+  },
+  {
+   "p": 2023,
+   "rev": 3931.0,
+   "op": 526.0,
+   "ni": 445.0,
+   "assets": 3604.0,
+   "liab": null,
+   "equity": 1407.0,
+   "dps": 1.54,
+   "payout": 19.8,
+   "yield": null,
+   "dps_adj": 1.54
+  },
+  {
+   "p": 2024,
+   "rev": 3994.0,
+   "op": 614.0,
+   "ni": 380.0,
+   "assets": 3736.0,
+   "liab": null,
+   "equity": 1590.0,
+   "dps": 1.66,
+   "payout": 24.5,
+   "yield": null,
+   "dps_adj": 1.66
+  },
+  {
+   "p": 2025,
+   "rev": 3713.0,
+   "op": 621.0,
+   "ni": 331.0,
+   "assets": 3815.0,
+   "liab": null,
+   "equity": 1705.0,
+   "dps": 1.76,
+   "payout": 29.0,
+   "yield": null,
+   "dps_adj": 1.76
+  },
+  {
+   "p": 2026,
+   "rev": 3744.0,
+   "op": 477.0,
+   "ni": 213.0,
+   "assets": 4028.0,
+   "liab": null,
+   "equity": 1771.0,
+   "dps": 1.845,
+   "payout": 45.5,
+   "yield": null,
+   "dps_adj": 1.845
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1016.0,
+   "op": 172.0,
+   "ni": 109.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1001.0,
+   "op": 150.0,
+   "ni": 137.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 955.0,
+   "op": 155.0,
+   "ni": 93.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 936.0,
+   "op": 162.0,
+   "ni": 94.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 923.0,
+   "op": 167.0,
+   "ni": 101.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 899.0,
+   "op": 137.0,
+   "ni": 43.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 849.0,
+   "op": 129.0,
+   "ni": 73.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 904.0,
+   "op": 129.0,
+   "ni": 68.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 982.0,
+   "op": 98.0,
+   "ni": 6.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1009.0,
+   "op": 121.0,
+   "ni": 66.0
+  }
+ ]
+}

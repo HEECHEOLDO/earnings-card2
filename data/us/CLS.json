@@ -1,0 +1,142 @@
+{
+ "name": "CLS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CELESTICA INC.",
+ "code": "CLS",
+ "cik": [
+  "0001030894"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 7250.0,
+   "op": 289.3,
+   "ni": 180.1,
+   "assets": null,
+   "liab": null,
+   "equity": 1675.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 7961.0,
+   "op": 338.3,
+   "ni": 244.4,
+   "assets": 5890.5,
+   "liab": 4119.5,
+   "equity": 1771.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 9646.0,
+   "op": 599.3,
+   "ni": 428.0,
+   "assets": 5988.2,
+   "liab": 4092.2,
+   "equity": 1896.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 12390.9,
+   "op": 1040.7,
+   "ni": 832.5,
+   "assets": 7213.1,
+   "liab": 4996.8,
+   "equity": 2216.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2391.9,
+   "op": 132.9,
+   "ni": 95.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2499.5,
+   "op": 138.0,
+   "ni": 89.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2545.7,
+   "op": 202.6,
+   "ni": 151.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2648.6,
+   "op": 128.8,
+   "ni": 86.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2893.4,
+   "op": 272.5,
+   "ni": 211.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3194.0,
+   "op": 325.0,
+   "ni": 267.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 3654.9,
+   "op": 314.4,
+   "ni": 267.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 4047.0,
+   "op": 272.1,
+   "ni": 212.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4698.6,
+   "op": 458.3,
+   "ni": 368.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 5829.7,
+   "op": 460.0,
+   "ni": 397.2
+  }
+ ]
+}

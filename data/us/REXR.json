@@ -1,0 +1,220 @@
+{
+ "name": "REXR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Rexford Industrial Realty, Inc.",
+ "code": "REXR",
+ "cik": [
+  "0001571283"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 126.2,
+   "op": 25.9,
+   "ni": 25.9,
+   "assets": 1515.0,
+   "liab": 552.9,
+   "equity": 962.1,
+   "dps": null,
+   "payout": 127.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 161.4,
+   "op": null,
+   "ni": 41.7,
+   "assets": 2111.4,
+   "liab": 746.1,
+   "equity": 1365.3,
+   "dps": 0.58,
+   "payout": 96.4,
+   "yield": null,
+   "dps_adj": 0.58
+  },
+  {
+   "p": 2018,
+   "rev": 212.5,
+   "op": null,
+   "ni": 47.1,
+   "assets": 2787.7,
+   "liab": 879.3,
+   "equity": 1908.4,
+   "dps": 0.64,
+   "payout": 114.1,
+   "yield": null,
+   "dps_adj": 0.64
+  },
+  {
+   "p": 2019,
+   "rev": 267.2,
+   "op": null,
+   "ni": 64.0,
+   "assets": 3638.6,
+   "liab": 1016.2,
+   "equity": 2622.4,
+   "dps": 0.74,
+   "payout": 118.0,
+   "yield": null,
+   "dps_adj": 0.74
+  },
+  {
+   "p": 2020,
+   "rev": 330.1,
+   "op": null,
+   "ni": 80.9,
+   "assets": 4951.2,
+   "liab": 1420.6,
+   "equity": 3530.6,
+   "dps": 0.86,
+   "payout": 122.7,
+   "yield": null,
+   "dps_adj": 0.86
+  },
+  {
+   "p": 2021,
+   "rev": 452.2,
+   "op": null,
+   "ni": 136.2,
+   "assets": 6781.2,
+   "liab": 1713.5,
+   "equity": 5067.7,
+   "dps": 0.96,
+   "payout": 95.3,
+   "yield": null,
+   "dps_adj": 0.96
+  },
+  {
+   "p": 2022,
+   "rev": 631.2,
+   "op": null,
+   "ni": 177.2,
+   "assets": 9259.3,
+   "liab": 2335.9,
+   "equity": 6923.3,
+   "dps": 1.26,
+   "payout": 114.0,
+   "yield": null,
+   "dps_adj": 1.26
+  },
+  {
+   "p": 2023,
+   "rev": 797.8,
+   "op": null,
+   "ni": 249.6,
+   "assets": 10929.8,
+   "liab": 2785.9,
+   "equity": 8143.9,
+   "dps": 1.52,
+   "payout": 116.5,
+   "yield": null,
+   "dps_adj": 1.52
+  },
+  {
+   "p": 2024,
+   "rev": 936.4,
+   "op": null,
+   "ni": 285.9,
+   "assets": 12648.2,
+   "liab": 3922.2,
+   "equity": 8726.0,
+   "dps": 1.67,
+   "payout": 123.9,
+   "yield": null,
+   "dps_adj": 1.67
+  },
+  {
+   "p": 2025,
+   "rev": 1003.1,
+   "op": null,
+   "ni": 219.8,
+   "assets": 12612.7,
+   "liab": 3774.7,
+   "equity": 8838.0,
+   "dps": 1.72,
+   "payout": 180.9,
+   "yield": null,
+   "dps_adj": 1.72
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 237.6,
+   "op": null,
+   "ni": 86.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 241.8,
+   "op": null,
+   "ni": 70.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 242.9,
+   "op": null,
+   "ni": 64.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 252.3,
+   "op": null,
+   "ni": 74.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 249.5,
+   "op": null,
+   "ni": 120.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 253.2,
+   "op": null,
+   "ni": 93.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 248.1,
+   "op": null,
+   "ni": -67.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 245.1,
+   "op": null,
+   "ni": 94.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 245.5,
+   "op": null,
+   "ni": -523.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 239.1,
+   "op": null,
+   "ni": 18.1
+  }
+ ]
+}

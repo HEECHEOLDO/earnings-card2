@@ -1,0 +1,220 @@
+{
+ "name": "SANM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Sanmina Corporation",
+ "code": "SANM",
+ "cik": [
+  "0000897723"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 6868.6,
+   "op": 226.5,
+   "ni": 138.8,
+   "assets": 3847.4,
+   "liab": null,
+   "equity": 1647.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 7110.1,
+   "op": 119.4,
+   "ni": -95.5,
+   "assets": 4085.1,
+   "liab": null,
+   "equity": 1472.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 8233.9,
+   "op": 286.1,
+   "ni": 141.5,
+   "assets": 3905.5,
+   "liab": null,
+   "equity": 1647.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 6950.2,
+   "op": 219.1,
+   "ni": 133.2,
+   "assets": 3793.5,
+   "liab": null,
+   "equity": 1672.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 6738.4,
+   "op": 255.9,
+   "ni": 249.5,
+   "assets": 4504.9,
+   "liab": null,
+   "equity": 1852.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 7919.6,
+   "op": 349.5,
+   "ni": 240.4,
+   "assets": 4835.5,
+   "liab": null,
+   "equity": 1819.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 8935.0,
+   "op": 455.7,
+   "ni": 310.0,
+   "assets": 4874.0,
+   "liab": null,
+   "equity": 2318.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 7568.3,
+   "op": 335.5,
+   "ni": 222.5,
+   "assets": 4822.8,
+   "liab": null,
+   "equity": 2361.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 8128.4,
+   "op": 354.6,
+   "ni": 245.9,
+   "assets": 5858.2,
+   "liab": null,
+   "equity": 2539.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 14525.0,
+   "op": 681.5,
+   "ni": 378.0,
+   "assets": 10739.7,
+   "liab": null,
+   "equity": 2792.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1841.4,
+   "op": 82.4,
+   "ni": 51.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2017.5,
+   "op": 89.6,
+   "ni": 61.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2006.3,
+   "op": 88.6,
+   "ni": 65.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1984.1,
+   "op": 91.6,
+   "ni": 64.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2041.6,
+   "op": 95.9,
+   "ni": 68.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2096.4,
+   "op": 78.5,
+   "ni": 48.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3189.7,
+   "op": 73.6,
+   "ni": 49.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4013.3,
+   "op": 157.0,
+   "ni": 93.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3464.0,
+   "op": 221.2,
+   "ni": 117.1
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 3858.0,
+   "op": 229.7,
+   "ni": 118.0
+  }
+ ]
+}

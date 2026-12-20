@@ -1,0 +1,220 @@
+{
+ "name": "GPK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Graphic Packaging Holding Co",
+ "code": "GPK",
+ "cik": [
+  "0001408075"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 4298.1,
+   "op": 407.4,
+   "ni": 228.0,
+   "assets": 4603.4,
+   "liab": null,
+   "equity": 1056.5,
+   "dps": null,
+   "payout": 28.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 4403.7,
+   "op": 327.9,
+   "ni": 300.2,
+   "assets": 4863.0,
+   "liab": null,
+   "equity": 1291.9,
+   "dps": null,
+   "payout": 31.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 6011.9,
+   "op": 458.2,
+   "ni": 221.1,
+   "assets": 7059.2,
+   "liab": null,
+   "equity": 2017.0,
+   "dps": null,
+   "payout": 50.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 6141.0,
+   "op": 534.0,
+   "ni": 207.0,
+   "assets": 7290.0,
+   "liab": null,
+   "equity": 2057.0,
+   "dps": null,
+   "payout": 54.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 6537.0,
+   "op": 524.0,
+   "ni": 167.0,
+   "assets": 7805.0,
+   "liab": null,
+   "equity": 1840.0,
+   "dps": null,
+   "payout": 61.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 7131.0,
+   "op": 407.0,
+   "ni": 204.0,
+   "assets": 10457.0,
+   "liab": null,
+   "equity": 1893.0,
+   "dps": null,
+   "payout": 45.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 9410.0,
+   "op": 906.0,
+   "ni": 522.0,
+   "assets": 10328.0,
+   "liab": null,
+   "equity": 2150.0,
+   "dps": null,
+   "payout": 17.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 9383.0,
+   "op": 1174.0,
+   "ni": 723.0,
+   "assets": 11175.0,
+   "liab": null,
+   "equity": 2782.0,
+   "dps": null,
+   "payout": 17.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 8775.0,
+   "op": 1119.0,
+   "ni": 658.0,
+   "assets": 11144.0,
+   "liab": null,
+   "equity": 3013.0,
+   "dps": null,
+   "payout": 18.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 8581.0,
+   "op": 804.0,
+   "ni": 444.0,
+   "assets": 11775.0,
+   "liab": null,
+   "equity": 3337.0,
+   "dps": null,
+   "payout": 28.8,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2228.0,
+   "op": 324.0,
+   "ni": 190.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2206.0,
+   "op": 278.0,
+   "ni": 165.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2090.0,
+   "op": 239.0,
+   "ni": 138.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2110.0,
+   "op": 221.0,
+   "ni": 127.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2193.0,
+   "op": 193.0,
+   "ni": 104.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2183.0,
+   "op": 234.0,
+   "ni": 142.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2095.0,
+   "op": 156.0,
+   "ni": 71.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2150.0,
+   "op": 19.0,
+   "ni": -43.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2180.0,
+   "op": 95.0,
+   "ni": 24.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2189.0,
+   "op": 101.0,
+   "ni": 22.0
+  }
+ ]
+}

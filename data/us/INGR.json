@@ -1,0 +1,220 @@
+{
+ "name": "INGR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "INGREDION INCORPORATED",
+ "code": "INGR",
+ "cik": [
+  "0001046257"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 5704.0,
+   "op": 806.0,
+   "ni": 496.0,
+   "assets": 5782.0,
+   "liab": null,
+   "equity": 2595.0,
+   "dps": null,
+   "payout": 28.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 6244.0,
+   "op": 836.0,
+   "ni": 532.0,
+   "assets": 6080.0,
+   "liab": null,
+   "equity": 2917.0,
+   "dps": null,
+   "payout": 31.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 6289.0,
+   "op": 703.0,
+   "ni": 454.0,
+   "assets": 5728.0,
+   "liab": null,
+   "equity": 2408.0,
+   "dps": null,
+   "payout": 40.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 6209.0,
+   "op": 664.0,
+   "ni": 424.0,
+   "assets": 6040.0,
+   "liab": 3268.0,
+   "equity": 2741.0,
+   "dps": null,
+   "payout": 41.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 5987.0,
+   "op": 582.0,
+   "ni": 354.0,
+   "assets": 6858.0,
+   "liab": 3786.0,
+   "equity": 2972.0,
+   "dps": null,
+   "payout": 50.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 6894.0,
+   "op": 310.0,
+   "ni": 125.0,
+   "assets": 6999.0,
+   "liab": 3774.0,
+   "equity": 3118.0,
+   "dps": null,
+   "payout": 147.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 7946.0,
+   "op": 762.0,
+   "ni": 502.0,
+   "assets": 7561.0,
+   "liab": 4299.0,
+   "equity": 3163.0,
+   "dps": null,
+   "payout": 36.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 8160.0,
+   "op": 957.0,
+   "ni": 651.0,
+   "assets": 7642.0,
+   "liab": 3992.0,
+   "equity": 3552.0,
+   "dps": null,
+   "payout": 29.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 7430.0,
+   "op": 883.0,
+   "ni": 654.0,
+   "assets": 7444.0,
+   "liab": 3554.0,
+   "equity": 3823.0,
+   "dps": null,
+   "payout": 32.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 7219.0,
+   "op": 1016.0,
+   "ni": 736.0,
+   "assets": 7897.0,
+   "liab": 3531.0,
+   "equity": 4295.0,
+   "dps": null,
+   "payout": 28.7,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1878.0,
+   "op": 240.0,
+   "ni": 150.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1870.0,
+   "op": 268.0,
+   "ni": 189.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1800.0,
+   "op": null,
+   "ni": 95.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1813.0,
+   "op": 276.0,
+   "ni": 199.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1833.0,
+   "op": 271.0,
+   "ni": 198.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1816.0,
+   "op": 249.0,
+   "ni": 172.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1757.0,
+   "op": null,
+   "ni": 165.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1792.0,
+   "op": 203.0,
+   "ni": 144.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1850.0,
+   "op": 188.0,
+   "ni": 116.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1792.0,
+   "op": 201.0,
+   "ni": 142.0
+  }
+ ]
+}

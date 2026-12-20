@@ -1,0 +1,181 @@
+{
+ "name": "LTH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Life Time Group Holdings, Inc.",
+ "code": "LTH",
+ "cik": [
+  "0001869198"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 1900.4,
+   "op": 168.3,
+   "ni": 30.0,
+   "assets": null,
+   "liab": null,
+   "equity": 1750.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 948.4,
+   "op": -359.1,
+   "ni": -360.2,
+   "assets": 6017.6,
+   "liab": 4536.1,
+   "equity": 1481.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1318.1,
+   "op": -495.2,
+   "ni": -579.4,
+   "assets": 6256.7,
+   "liab": 4165.3,
+   "equity": 2091.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1822.6,
+   "op": 110.6,
+   "ni": -1.8,
+   "assets": 6625.4,
+   "liab": 4501.1,
+   "equity": 2124.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2216.6,
+   "op": 225.2,
+   "ni": 76.1,
+   "assets": 7032.1,
+   "liab": 4778.0,
+   "equity": 2254.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2621.0,
+   "op": 357.5,
+   "ni": 156.2,
+   "assets": 7152.5,
+   "liab": 4542.2,
+   "equity": 2610.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2995.3,
+   "op": 481.3,
+   "ni": 373.7,
+   "assets": 8008.0,
+   "liab": 4881.7,
+   "equity": 3126.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 667.8,
+   "op": 104.8,
+   "ni": 52.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 693.2,
+   "op": 93.7,
+   "ni": 41.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 663.3,
+   "op": 87.0,
+   "ni": 37.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 706.0,
+   "op": 107.7,
+   "ni": 76.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 761.5,
+   "op": 108.4,
+   "ni": 72.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 782.6,
+   "op": 135.6,
+   "ni": 102.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 745.1,
+   "op": 129.5,
+   "ni": 123.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 788.7,
+   "op": 134.8,
+   "ni": 88.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 866.0,
+   "op": 149.7,
+   "ni": 101.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 893.5,
+   "op": 158.0,
+   "ni": 106.5
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "name": "NATL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "NCR ATLEOS CORPORATION",
+ "code": "NATL",
+ "cik": [
+  "0001974138"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 3549.0,
+   "op": 248.0,
+   "ni": 186.0,
+   "assets": null,
+   "liab": null,
+   "equity": 2333.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4122.0,
+   "op": 258.0,
+   "ni": 99.0,
+   "assets": 5772.0,
+   "liab": 2510.0,
+   "equity": 3250.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4186.0,
+   "op": 263.0,
+   "ni": -150.0,
+   "assets": 5702.0,
+   "liab": 5480.0,
+   "equity": 222.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4305.0,
+   "op": 437.0,
+   "ni": 80.0,
+   "assets": 5535.0,
+   "liab": 5312.0,
+   "equity": 223.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4354.0,
+   "op": 478.0,
+   "ni": 162.0,
+   "assets": 5668.0,
+   "liab": 5266.0,
+   "equity": 402.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1078.0,
+   "op": 106.0,
+   "ni": 27.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1073.0,
+   "op": 114.0,
+   "ni": 21.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1108.0,
+   "op": 149.0,
+   "ni": 41.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 979.0,
+   "op": 93.0,
+   "ni": 14.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1102.0,
+   "op": 119.0,
+   "ni": 39.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1121.0,
+   "op": 110.0,
+   "ni": 26.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1152.0,
+   "op": 156.0,
+   "ni": 83.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1043.0,
+   "op": 84.0,
+   "ni": 22.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1103.0,
+   "op": 156.0,
+   "ni": 65.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1099.0,
+   "op": 183.0,
+   "ni": 97.0
+  }
+ ]
+}

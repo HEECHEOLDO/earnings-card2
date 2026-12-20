@@ -1,0 +1,142 @@
+{
+ "name": "KRMN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "KARMAN HOLDINGS INC.",
+ "code": "KRMN",
+ "cik": [
+  "0002040127"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 226.3,
+   "op": 20.4,
+   "ni": -14.1,
+   "assets": null,
+   "liab": null,
+   "equity": 177.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 280.7,
+   "op": 48.5,
+   "ni": 4.4,
+   "assets": 710.8,
+   "liab": 528.4,
+   "equity": 182.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 345.3,
+   "op": 63.6,
+   "ni": 12.7,
+   "assets": 774.0,
+   "liab": 578.0,
+   "equity": 196.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 471.5,
+   "op": 72.9,
+   "ni": 17.4,
+   "assets": 1104.1,
+   "liab": 721.4,
+   "equity": 382.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 85.0,
+   "op": 18.3,
+   "ni": 4.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 86.0,
+   "op": 17.4,
+   "ni": 4.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 91.2,
+   "op": 14.4,
+   "ni": 1.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 100.1,
+   "op": 10.0,
+   "ni": -4.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 115.1,
+   "op": 20.1,
+   "ni": 6.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 121.8,
+   "op": 21.8,
+   "ni": 7.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 134.5,
+   "op": 21.1,
+   "ni": 7.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 151.2,
+   "op": 21.5,
+   "ni": 7.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 182.1,
+   "op": 34.8,
+   "ni": 14.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 201.6,
+   "op": 31.8,
+   "ni": 20.9
+  }
+ ]
+}

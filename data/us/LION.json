@@ -1,0 +1,142 @@
+{
+ "name": "LION",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Lionsgate Studios Corp.",
+ "code": "LION",
+ "cik": [
+  "0002052959"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 3083.8,
+   "op": 139.6,
+   "ni": -2010.2,
+   "assets": null,
+   "liab": null,
+   "equity": 786.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2450.2,
+   "op": -14.5,
+   "ni": -1102.9,
+   "assets": 5103.0,
+   "liab": 6129.9,
+   "equity": -310.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2584.7,
+   "op": -18.1,
+   "ni": -362.0,
+   "assets": 6822.1,
+   "liab": 7081.1,
+   "equity": -1230.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 2631.8,
+   "op": 97.1,
+   "ni": -198.3,
+   "assets": 5280.1,
+   "liab": 6472.3,
+   "equity": -1216.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 486.9,
+   "op": -22.5,
+   "ni": -59.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 604.0,
+   "op": -100.7,
+   "ni": -163.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 628.2,
+   "op": 27.7,
+   "ni": -21.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 865.6,
+   "op": 77.4,
+   "ni": -117.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 525.9,
+   "op": -10.6,
+   "ni": -108.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 475.1,
+   "op": -46.0,
+   "ni": -113.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 724.3,
+   "op": 36.0,
+   "ni": -46.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 906.5,
+   "op": 117.7,
+   "ni": 70.3
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 776.6,
+   "op": 25.6,
+   "ni": -28.8
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 668.8,
+   "op": 29.1,
+   "ni": -15.5
+  }
+ ]
+}

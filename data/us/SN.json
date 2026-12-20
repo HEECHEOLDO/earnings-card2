@@ -1,0 +1,134 @@
+{
+ "name": "SN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SHARKNINJA, INC.",
+ "code": "SN",
+ "cik": [
+  "0001957132"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 3727.0,
+   "op": 438.3,
+   "ni": 331.1,
+   "assets": null,
+   "liab": null,
+   "equity": 1761.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3717.4,
+   "op": 321.4,
+   "ni": 232.4,
+   "assets": 3294.9,
+   "liab": 1466.6,
+   "equity": 1828.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4253.7,
+   "op": 373.6,
+   "ni": 167.1,
+   "assets": 3487.1,
+   "liab": 2008.2,
+   "equity": 1478.9,
+   "dps": 1.08,
+   "payout": 89.9,
+   "yield": null,
+   "dps_adj": 1.08
+  },
+  {
+   "p": 2024,
+   "rev": 5528.6,
+   "op": 644.2,
+   "ni": 438.7,
+   "assets": 4394.2,
+   "liab": 2458.2,
+   "equity": 1936.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6399.2,
+   "op": 920.3,
+   "ni": 701.4,
+   "assets": 5349.4,
+   "liab": 2673.2,
+   "equity": 2676.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1222.6,
+   "op": 144.9,
+   "ni": 117.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1444.9,
+   "op": 168.6,
+   "ni": 139.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1630.2,
+   "op": 262.9,
+   "ni": 188.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2101.4,
+   "op": 343.8,
+   "ni": 255.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1412.8,
+   "op": 164.5,
+   "ni": 121.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1765.5,
+   "op": 179.4,
+   "ni": 129.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1976.4,
+   "op": 442.9,
+   "ni": 338.4
+  }
+ ]
+}

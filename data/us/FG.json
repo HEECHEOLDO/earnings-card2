@@ -1,0 +1,155 @@
+{
+ "name": "FG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "F&G Annuities & Life, Inc.",
+ "code": "FG",
+ "cik": [
+  "0001934850"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 3974.0,
+   "op": 1552.0,
+   "ni": 1240.0,
+   "assets": 48730.0,
+   "liab": 44245.0,
+   "equity": 5034.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2349.0,
+   "op": 793.0,
+   "ni": 635.0,
+   "assets": 54628.0,
+   "liab": 52223.0,
+   "equity": 2405.0,
+   "dps": 0.2,
+   "payout": 3.6,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2023,
+   "rev": 4500.0,
+   "op": -35.0,
+   "ni": -58.0,
+   "assets": 70202.0,
+   "liab": 67099.0,
+   "equity": 3103.0,
+   "dps": 0.81,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.81
+  },
+  {
+   "p": 2024,
+   "rev": 5744.0,
+   "op": null,
+   "ni": 639.0,
+   "assets": 84931.0,
+   "liab": 80855.0,
+   "equity": 4076.0,
+   "dps": 0.85,
+   "payout": 18.9,
+   "yield": null,
+   "dps_adj": 0.85
+  },
+  {
+   "p": 2025,
+   "rev": 5731.0,
+   "op": 323.0,
+   "ni": 265.0,
+   "assets": 98430.0,
+   "liab": 93513.0,
+   "equity": 4917.0,
+   "dps": 0.91,
+   "payout": 51.7,
+   "yield": null,
+   "dps_adj": 0.91
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1172.0,
+   "op": null,
+   "ni": 203.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1444.0,
+   "op": null,
+   "ni": -6.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1559.0,
+   "op": null,
+   "ni": 327.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 908.0,
+   "op": null,
+   "ni": -21.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1364.0,
+   "op": null,
+   "ni": 40.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1694.0,
+   "op": null,
+   "ni": 118.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1765.0,
+   "op": null,
+   "ni": 128.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1187.0,
+   "op": null,
+   "ni": 248.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1421.0,
+   "op": null,
+   "ni": -76.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1131.0,
+   "op": null,
+   "ni": 740.0
+  }
+ ]
+}

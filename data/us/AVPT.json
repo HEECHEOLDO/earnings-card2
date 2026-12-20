@@ -1,0 +1,181 @@
+{
+ "name": "AVPT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AvePoint, Inc.",
+ "code": "AVPT",
+ "cik": [
+  "0001777921"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 116.1,
+   "op": -19.0,
+   "ni": -20.2,
+   "assets": 353.0,
+   "liab": 34.7,
+   "equity": -198.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 151.5,
+   "op": -15.4,
+   "ni": -17.0,
+   "assets": 169.1,
+   "liab": 148.9,
+   "equity": -192.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 191.9,
+   "op": -53.5,
+   "ni": -33.2,
+   "assets": 388.7,
+   "liab": 133.2,
+   "equity": 250.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 232.3,
+   "op": -41.1,
+   "ni": -38.7,
+   "assets": 415.5,
+   "liab": 172.4,
+   "equity": 229.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 271.8,
+   "op": -15.4,
+   "ni": -21.5,
+   "assets": 442.6,
+   "liab": 217.7,
+   "equity": 218.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 330.5,
+   "op": 7.2,
+   "ni": -29.1,
+   "assets": 519.1,
+   "liab": 248.1,
+   "equity": 212.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 419.5,
+   "op": 33.0,
+   "ni": 35.1,
+   "assets": 789.2,
+   "liab": 310.5,
+   "equity": 478.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 78.0,
+   "op": -2.1,
+   "ni": -12.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 88.8,
+   "op": 7.7,
+   "ni": 2.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 89.2,
+   "op": 4.9,
+   "ni": -17.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 93.1,
+   "op": 3.3,
+   "ni": 3.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 102.0,
+   "op": 7.1,
+   "ni": 2.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 109.7,
+   "op": 8.1,
+   "ni": 13.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 114.7,
+   "op": 14.5,
+   "ni": 15.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 117.2,
+   "op": 12.7,
+   "ni": 15.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 124.5,
+   "op": 10.2,
+   "ni": 27.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 131.1,
+   "op": 11.4,
+   "ni": 17.9
+  }
+ ]
+}

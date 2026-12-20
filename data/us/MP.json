@@ -1,0 +1,181 @@
+{
+ "name": "MP",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MP Materials Corp. / DE",
+ "code": "MP",
+ "cik": [
+  "0001801368"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 73.0,
+   "op": -7.6,
+   "ni": -6.8,
+   "assets": 101.8,
+   "liab": 119.8,
+   "equity": -18.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 134.3,
+   "op": -34.7,
+   "ni": -21.8,
+   "assets": 1074.3,
+   "liab": 220.4,
+   "equity": 853.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 332.0,
+   "op": 165.3,
+   "ni": 135.0,
+   "assets": 1889.7,
+   "liab": 880.9,
+   "equity": 1008.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 527.5,
+   "op": 327.4,
+   "ni": 289.0,
+   "assets": 2237.8,
+   "liab": 925.2,
+   "equity": 1312.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 253.4,
+   "op": -17.7,
+   "ni": 24.3,
+   "assets": 2336.5,
+   "liab": 970.7,
+   "equity": 1365.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 203.9,
+   "op": -169.4,
+   "ni": -65.4,
+   "assets": 2333.6,
+   "liab": 1278.7,
+   "equity": 1054.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 224.4,
+   "op": -149.4,
+   "ni": -85.9,
+   "assets": 3864.2,
+   "liab": 1471.8,
+   "equity": 1978.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 31.3,
+   "op": -53.5,
+   "ni": -34.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 62.9,
+   "op": -39.5,
+   "ni": -25.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 61.0,
+   "op": -44.0,
+   "ni": -22.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 60.8,
+   "op": -34.8,
+   "ni": -22.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 57.4,
+   "op": -43.9,
+   "ni": -30.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 53.6,
+   "op": -67.0,
+   "ni": -41.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 52.7,
+   "op": -3.7,
+   "ni": 9.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 90.6,
+   "op": -24.1,
+   "ni": -8.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 108.5,
+   "op": -32.0,
+   "ni": -20.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 147.7,
+   "op": -22.1,
+   "ni": -20.7
+  }
+ ]
+}

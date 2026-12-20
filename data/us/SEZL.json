@@ -1,0 +1,168 @@
+{
+ "name": "SEZL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SEZZLE INC.",
+ "code": "SEZL",
+ "cik": [
+  "0001662991"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 58.8,
+   "op": -27.9,
+   "ni": -32.4,
+   "assets": 174.1,
+   "liab": 114.2,
+   "equity": 60.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 114.8,
+   "op": -68.7,
+   "ni": -75.2,
+   "assets": 223.4,
+   "liab": 185.6,
+   "equity": 37.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 125.6,
+   "op": -28.4,
+   "ni": -38.1,
+   "assets": 172.6,
+   "liab": 163.7,
+   "equity": 8.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 159.4,
+   "op": 22.2,
+   "ni": 7.1,
+   "assets": 212.6,
+   "liab": 190.6,
+   "equity": 22.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 271.1,
+   "op": 82.2,
+   "ni": 78.5,
+   "assets": 298.4,
+   "liab": 210.5,
+   "equity": 87.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 450.3,
+   "op": 176.8,
+   "ni": 133.1,
+   "assets": 400.2,
+   "liab": 230.4,
+   "equity": 169.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 56.0,
+   "op": 16.7,
+   "ni": 29.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 70.0,
+   "op": 20.8,
+   "ni": 15.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 98.2,
+   "op": 30.9,
+   "ni": 25.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 104.9,
+   "op": 49.9,
+   "ni": 36.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 98.7,
+   "op": 36.1,
+   "ni": 27.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 116.8,
+   "op": 35.6,
+   "ni": 26.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 129.9,
+   "op": 55.2,
+   "ni": 42.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 135.5,
+   "op": 69.0,
+   "ni": 51.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 149.7,
+   "op": 55.0,
+   "ni": 40.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 166.5,
+   "op": 64.3,
+   "ni": 47.8
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "name": "NLY",
+ "split_adjusted": true,
+ "restated_from": 2019,
+ "legal_name": "ANNALY CAPITAL MANAGEMENT INC",
+ "code": "NLY",
+ "cik": [
+  "0001043219"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1553.2,
+   "op": 1431.2,
+   "ni": 1433.8,
+   "assets": 87905.0,
+   "liab": 75329.1,
+   "equity": 12568.2,
+   "dps": 1.2,
+   "payout": 85.2,
+   "yield": null,
+   "dps_adj": 4.8
+  },
+  {
+   "p": 2017,
+   "rev": null,
+   "op": 1576.0,
+   "ni": 1569.6,
+   "assets": 101760.1,
+   "liab": 86888.5,
+   "equity": 14865.5,
+   "dps": 1.2,
+   "payout": 86.2,
+   "yield": null,
+   "dps_adj": 4.8
+  },
+  {
+   "p": 2018,
+   "rev": 1434.7,
+   "op": 51.8,
+   "ni": 54.4,
+   "assets": 105787.5,
+   "liab": 91669.7,
+   "equity": 14112.1,
+   "dps": 1.2,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 4.8
+  },
+  {
+   "p": 2019,
+   "rev": 1002.4,
+   "op": -2173.9,
+   "ni": -2162.9,
+   "assets": 130295.1,
+   "liab": 114498.7,
+   "equity": 15792.0,
+   "dps": 1.05,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 4.2
+  },
+  {
+   "p": 2020,
+   "rev": 1330.5,
+   "op": -918.2,
+   "ni": -891.2,
+   "assets": 88455.1,
+   "liab": 74433.3,
+   "equity": 14008.3,
+   "dps": 0.91,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 3.64
+  },
+  {
+   "p": 2021,
+   "rev": null,
+   "op": 2401.0,
+   "ni": 2389.9,
+   "assets": 76764.1,
+   "liab": 63568.7,
+   "equity": 13169.8,
+   "dps": 3.52,
+   "payout": 56.9,
+   "yield": null,
+   "dps_adj": 3.52
+  },
+  {
+   "p": 2022,
+   "rev": null,
+   "op": 1772.0,
+   "ni": 1725.3,
+   "assets": 81850.7,
+   "liab": 70481.3,
+   "equity": 11270.4,
+   "dps": 3.52,
+   "payout": 88.1,
+   "yield": null,
+   "dps_adj": 3.52
+  },
+  {
+   "p": 2024,
+   "rev": null,
+   "op": 1027.0,
+   "ni": 1001.9,
+   "assets": 103556.4,
+   "liab": 90859.4,
+   "equity": 12609.2,
+   "dps": 2.6,
+   "payout": 149.1,
+   "yield": null,
+   "dps_adj": 2.6
+  },
+  {
+   "p": 2025,
+   "rev": null,
+   "op": 2044.8,
+   "ni": 2027.3,
+   "assets": 135609.8,
+   "liab": 119449.9,
+   "equity": 16090.8,
+   "dps": 2.8,
+   "payout": 92.8,
+   "yield": null,
+   "dps_adj": 2.8
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 53.6,
+   "op": 3.1,
+   "ni": -9.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": null,
+   "op": 76.2,
+   "ni": 66.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": null,
+   "op": 483.5,
+   "ni": 482.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 220.0,
+   "op": 138.6,
+   "ni": 124.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 273.2,
+   "op": 60.8,
+   "ni": 57.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": null,
+   "op": 835.2,
+   "ni": 832.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": null,
+   "op": 1010.2,
+   "ni": 1013.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 452.7,
+   "op": 289.0,
+   "ni": 282.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": null,
+   "op": 834.7,
+   "ni": 822.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 543.6,
+   "op": -984.4,
+   "ni": -1001.8
+  }
+ ]
+}

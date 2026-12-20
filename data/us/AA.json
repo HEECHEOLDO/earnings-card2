@@ -1,0 +1,220 @@
+{
+ "name": "AA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ALCOA CORP",
+ "code": "AA",
+ "cik": [
+  "0001675149"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 9318.0,
+   "op": -162.0,
+   "ni": -400.0,
+   "assets": 16741.0,
+   "liab": 9044.0,
+   "equity": 7818.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 11652.0,
+   "op": 1200.0,
+   "ni": 279.0,
+   "assets": 17447.0,
+   "liab": 10649.0,
+   "equity": 6968.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 13403.0,
+   "op": 1625.0,
+   "ni": 250.0,
+   "assets": 16132.0,
+   "liab": 8544.0,
+   "equity": 7588.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 10433.0,
+   "op": -438.0,
+   "ni": -1125.0,
+   "assets": 14631.0,
+   "liab": 8745.0,
+   "equity": 5886.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 9286.0,
+   "op": 173.0,
+   "ni": -170.0,
+   "assets": 14860.0,
+   "liab": 9844.0,
+   "equity": 5016.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 12152.0,
+   "op": 1199.0,
+   "ni": 429.0,
+   "assets": 15025.0,
+   "liab": 8741.0,
+   "equity": 6284.0,
+   "dps": 0.1,
+   "payout": 4.4,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2022,
+   "rev": 12451.0,
+   "op": 702.0,
+   "ni": -123.0,
+   "assets": 14756.0,
+   "liab": 8167.0,
+   "equity": 6589.0,
+   "dps": 0.1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2023,
+   "rev": 10551.0,
+   "op": -584.0,
+   "ni": -651.0,
+   "assets": 14155.0,
+   "liab": 8310.0,
+   "equity": 5845.0,
+   "dps": 0.1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2024,
+   "rev": 11895.0,
+   "op": 289.0,
+   "ni": 60.0,
+   "assets": 14064.0,
+   "liab": 8907.0,
+   "equity": 5157.0,
+   "dps": 0.1,
+   "payout": 148.3,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2025,
+   "rev": 12831.0,
+   "op": 1064.0,
+   "ni": 1157.0,
+   "assets": 16129.0,
+   "liab": 9935.0,
+   "equity": 6118.0,
+   "dps": 0.1,
+   "payout": 9.0,
+   "yield": null,
+   "dps_adj": 0.1
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2906.0,
+   "op": 92.0,
+   "ni": 20.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2904.0,
+   "op": 184.0,
+   "ni": 90.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 3486.0,
+   "op": 338.0,
+   "ni": 202.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3369.0,
+   "op": 668.0,
+   "ni": 548.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3018.0,
+   "op": 161.0,
+   "ni": 164.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2995.0,
+   "op": 167.0,
+   "ni": 232.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 3449.0,
+   "op": 68.0,
+   "ni": 213.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3193.0,
+   "op": 499.0,
+   "ni": 425.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3966.0,
+   "op": 482.0,
+   "ni": 407.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3704.0,
+   "op": 573.0,
+   "ni": 483.0
+  }
+ ]
+}

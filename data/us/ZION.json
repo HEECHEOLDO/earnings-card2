@@ -1,0 +1,228 @@
+{
+ "name": "ZION",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ZIONS BANCORPORATION, NATIONAL ASSOCIATION",
+ "code": "ZION",
+ "cik": [
+  "0000109380"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2383.0,
+   "op": 12.0,
+   "ni": 469.0,
+   "assets": 63239.0,
+   "liab": 55605.0,
+   "equity": 7634.0,
+   "dps": 0,
+   "payout": 23.0,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2017,
+   "rev": 2609.0,
+   "op": 5.0,
+   "ni": 592.0,
+   "assets": 66288.0,
+   "liab": 58609.0,
+   "equity": 7679.0,
+   "dps": null,
+   "payout": 21.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2782.0,
+   "op": 44.0,
+   "ni": 884.0,
+   "assets": 68746.0,
+   "liab": 61168.0,
+   "equity": 7578.0,
+   "dps": 1.04,
+   "payout": 26.7,
+   "yield": null,
+   "dps_adj": 1.04
+  },
+  {
+   "p": 2019,
+   "rev": 2834.0,
+   "op": 37.0,
+   "ni": 816.0,
+   "assets": 69172.0,
+   "liab": 61819.0,
+   "equity": 7353.0,
+   "dps": 1.28,
+   "payout": 31.9,
+   "yield": null,
+   "dps_adj": 1.28
+  },
+  {
+   "p": 2020,
+   "rev": 2790.0,
+   "op": 25.0,
+   "ni": 539.0,
+   "assets": 81479.0,
+   "liab": 73593.0,
+   "equity": 7886.0,
+   "dps": 1.36,
+   "payout": 48.1,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2021,
+   "rev": 2911.0,
+   "op": 128.0,
+   "ni": 1129.0,
+   "assets": 93200.0,
+   "liab": 85737.0,
+   "equity": 7463.0,
+   "dps": 1.44,
+   "payout": 23.1,
+   "yield": null,
+   "dps_adj": 1.44
+  },
+  {
+   "p": 2022,
+   "rev": 3152.0,
+   "op": 18.0,
+   "ni": 907.0,
+   "assets": 89545.0,
+   "liab": 84652.0,
+   "equity": 4893.0,
+   "dps": 1.58,
+   "payout": 29.7,
+   "yield": null,
+   "dps_adj": 1.58
+  },
+  {
+   "p": 2023,
+   "rev": 3115.0,
+   "op": 61.0,
+   "ni": 680.0,
+   "assets": 87203.0,
+   "liab": 81512.0,
+   "equity": 5691.0,
+   "dps": 1.64,
+   "payout": 41.5,
+   "yield": null,
+   "dps_adj": 1.64
+  },
+  {
+   "p": 2024,
+   "rev": 3130.0,
+   "op": 61.0,
+   "ni": 784.0,
+   "assets": 88775.0,
+   "liab": 82651.0,
+   "equity": 6124.0,
+   "dps": 1.66,
+   "payout": 36.9,
+   "yield": null,
+   "dps_adj": 1.66
+  },
+  {
+   "p": 2025,
+   "rev": 3385.0,
+   "op": 96.0,
+   "ni": 899.0,
+   "assets": 88690.0,
+   "liab": 81510.0,
+   "equity": 7180.0,
+   "dps": 1.76,
+   "payout": 29.7,
+   "yield": null,
+   "dps_adj": 1.76
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 776.0,
+   "op": 25.0,
+   "ni": 201.0,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 792.0,
+   "op": 11.0,
+   "ni": 214.0,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 820.0,
+   "op": null,
+   "ni": 216.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 795.0,
+   "op": 13.0,
+   "ni": 170.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 838.0,
+   "op": 26.0,
+   "ni": 244.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 861.0,
+   "op": 26.0,
+   "ni": 222.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 891.0,
+   "op": null,
+   "ni": 263.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 849.0,
+   "op": 15.0,
+   "ni": 233.0,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1137.0,
+   "op": 278.0,
+   "ni": 453.0,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 881.0,
+   "op": 5.0,
+   "ni": 263.0,
+   "restated": true
+  }
+ ]
+}

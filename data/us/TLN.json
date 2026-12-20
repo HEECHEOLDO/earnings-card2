@@ -1,0 +1,169 @@
+{
+ "name": "TLN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Talen Energy Corporation",
+ "code": "TLN",
+ "cik": [
+  "0001622536"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2013,
+   "rev": 4495.0,
+   "op": -293.0,
+   "ni": -229.0,
+   "assets": null,
+   "liab": null,
+   "equity": 4798.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2014,
+   "rev": 4581.0,
+   "op": 397.0,
+   "ni": 410.0,
+   "assets": 10760.0,
+   "liab": null,
+   "equity": 3907.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2015,
+   "rev": 4481.0,
+   "op": -39.0,
+   "ni": -341.0,
+   "assets": 12809.0,
+   "liab": null,
+   "equity": 4303.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3209.0,
+   "op": 241.0,
+   "ni": -1293.0,
+   "assets": null,
+   "liab": null,
+   "equity": -482.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1574.0,
+   "op": 226.0,
+   "ni": 1013.0,
+   "assets": 6106.0,
+   "liab": 4719.0,
+   "equity": 1387.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2518.0,
+   "op": -90.0,
+   "ni": -219.0,
+   "assets": 10905.0,
+   "liab": 9812.0,
+   "equity": 1093.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 416.0,
+   "op": 25.0,
+   "ni": 319.0
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 346.0,
+   "op": 27.0,
+   "ni": 458.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 459.0,
+   "op": 158.0,
+   "ni": 168.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 353.0,
+   "op": 16.0,
+   "ni": 68.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 654.0,
+   "op": -106.0,
+   "ni": -135.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 630.0,
+   "op": 66.0,
+   "ni": 72.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 697.0,
+   "op": 263.0,
+   "ni": 207.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1568.0,
+   "op": 210.0,
+   "ni": 63.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 894.0,
+   "op": -72.0,
+   "ni": -92.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1663.0,
+   "op": 255.0,
+   "ni": 138.0
+  }
+ ]
+}

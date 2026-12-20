@@ -1,0 +1,220 @@
+{
+ "name": "SAIC",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Science Applications International Corporation",
+ "code": "SAIC",
+ "cik": [
+  "0001571123"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 4442.0,
+   "op": 263.0,
+   "ni": 143.0,
+   "assets": 2042.0,
+   "liab": null,
+   "equity": 349.0,
+   "dps": 1.24,
+   "payout": 37.8,
+   "yield": null,
+   "dps_adj": 0.31
+  },
+  {
+   "p": 2018,
+   "rev": 4454.0,
+   "op": 256.0,
+   "ni": 179.0,
+   "assets": 2073.0,
+   "liab": null,
+   "equity": 327.0,
+   "dps": 1.24,
+   "payout": 30.2,
+   "yield": null,
+   "dps_adj": 0.31
+  },
+  {
+   "p": 2019,
+   "rev": 4659.0,
+   "op": 220.0,
+   "ni": 137.0,
+   "assets": 4563.0,
+   "liab": null,
+   "equity": 1499.0,
+   "dps": 1.24,
+   "payout": 38.7,
+   "yield": null,
+   "dps_adj": 0.31
+  },
+  {
+   "p": 2020,
+   "rev": 6379.0,
+   "op": 370.0,
+   "ni": 226.0,
+   "assets": 4711.0,
+   "liab": null,
+   "equity": 1427.0,
+   "dps": 1.48,
+   "payout": 38.5,
+   "yield": null,
+   "dps_adj": 0.37
+  },
+  {
+   "p": 2021,
+   "rev": 7056.0,
+   "op": 390.0,
+   "ni": 209.0,
+   "assets": 5723.0,
+   "liab": null,
+   "equity": 1552.0,
+   "dps": 1.48,
+   "payout": 41.6,
+   "yield": null,
+   "dps_adj": 0.37
+  },
+  {
+   "p": 2022,
+   "rev": 7394.0,
+   "op": 462.0,
+   "ni": 277.0,
+   "assets": 5746.0,
+   "liab": null,
+   "equity": 1629.0,
+   "dps": 1.48,
+   "payout": 31.0,
+   "yield": null,
+   "dps_adj": 1.48
+  },
+  {
+   "p": 2023,
+   "rev": 7704.0,
+   "op": 501.0,
+   "ni": 300.0,
+   "assets": 5543.0,
+   "liab": null,
+   "equity": 1704.0,
+   "dps": 1.48,
+   "payout": 27.7,
+   "yield": null,
+   "dps_adj": 1.48
+  },
+  {
+   "p": 2024,
+   "rev": 7444.0,
+   "op": 741.0,
+   "ni": 477.0,
+   "assets": 5314.0,
+   "liab": null,
+   "equity": 1785.0,
+   "dps": 1.48,
+   "payout": 16.6,
+   "yield": null,
+   "dps_adj": 1.48
+  },
+  {
+   "p": 2025,
+   "rev": 7479.0,
+   "op": 563.0,
+   "ni": 362.0,
+   "assets": 5246.0,
+   "liab": null,
+   "equity": 1512.0,
+   "dps": 1.48,
+   "payout": 20.7,
+   "yield": null,
+   "dps_adj": 1.48
+  },
+  {
+   "p": 2026,
+   "rev": 7262.0,
+   "op": 521.0,
+   "ni": 358.0,
+   "assets": 5551.0,
+   "liab": null,
+   "equity": 1528.0,
+   "dps": 1.48,
+   "payout": 19.6,
+   "yield": null,
+   "dps_adj": 1.48
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1818.0,
+   "op": 134.0,
+   "ni": 81.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1976.0,
+   "op": 160.0,
+   "ni": 106.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1838.0,
+   "op": 138.0,
+   "ni": 98.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1877.0,
+   "op": 121.0,
+   "ni": 68.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1769.0,
+   "op": 139.0,
+   "ni": 127.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1866.0,
+   "op": 128.0,
+   "ni": 78.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1750.0,
+   "op": 133.0,
+   "ni": null
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1906.0,
+   "op": 179.0,
+   "ni": 115.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 1880.0,
+   "op": 152.0,
+   "ni": 102.0
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 1932.0,
+   "op": 154.0,
+   "ni": 97.0
+  }
+ ]
+}

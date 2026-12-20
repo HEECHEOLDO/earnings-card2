@@ -1,0 +1,87 @@
+{
+ "name": "MBGL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Mobility Global Inc.",
+ "code": "MBGL",
+ "cik": [
+  "0002090312"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 1485.0,
+   "op": 239.0,
+   "ni": 163.0,
+   "assets": null,
+   "liab": null,
+   "equity": 11802.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1613.0,
+   "op": 298.0,
+   "ni": 208.0,
+   "assets": 13255.0,
+   "liab": 1572.0,
+   "equity": 11683.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1750.0,
+   "op": 339.0,
+   "ni": 220.0,
+   "assets": 12995.0,
+   "liab": 1510.0,
+   "equity": 11485.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 439.0,
+   "op": 96.0,
+   "ni": 65.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 445.0,
+   "op": 104.0,
+   "ni": 71.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 468.0,
+   "op": 82.0,
+   "ni": 53.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 478.0,
+   "op": 92.0,
+   "ni": 42.0
+  }
+ ]
+}

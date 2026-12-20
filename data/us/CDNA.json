@@ -1,0 +1,220 @@
+{
+ "name": "CDNA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CAREDX, INC.",
+ "code": "CDNA",
+ "cik": [
+  "0001217234"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 40.6,
+   "op": -37.3,
+   "ni": -39.5,
+   "assets": 76.7,
+   "liab": 57.0,
+   "equity": 19.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 48.3,
+   "op": -20.3,
+   "ni": -55.5,
+   "assets": 83.6,
+   "liab": 89.5,
+   "equity": -6.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 76.6,
+   "op": -15.6,
+   "ni": -46.8,
+   "assets": 130.7,
+   "liab": 34.8,
+   "equity": 95.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 127.1,
+   "op": -24.5,
+   "ni": -22.0,
+   "assets": 151.7,
+   "liab": 52.7,
+   "equity": 99.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 192.2,
+   "op": -22.5,
+   "ni": -18.7,
+   "assets": 368.5,
+   "liab": 90.8,
+   "equity": 277.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 296.4,
+   "op": -29.7,
+   "ni": -30.7,
+   "assets": 566.6,
+   "liab": 100.7,
+   "equity": 465.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 321.8,
+   "op": -77.2,
+   "ni": -76.6,
+   "assets": 543.0,
+   "liab": 112.1,
+   "equity": 430.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 280.3,
+   "op": -203.4,
+   "ni": -190.3,
+   "assets": 466.8,
+   "liab": 205.5,
+   "equity": 261.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 333.8,
+   "op": 40.8,
+   "ni": 52.5,
+   "assets": 491.1,
+   "liab": 112.6,
+   "equity": 378.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 379.8,
+   "op": -30.8,
+   "ni": -21.4,
+   "assets": 413.2,
+   "liab": 110.1,
+   "equity": 303.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 92.3,
+   "op": -7.3,
+   "ni": -4.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 82.9,
+   "op": -13.7,
+   "ni": -10.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 86.6,
+   "op": 84.4,
+   "ni": 87.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 84.7,
+   "op": -13.4,
+   "ni": -10.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 86.7,
+   "op": -11.1,
+   "ni": -8.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 100.1,
+   "op": -0.2,
+   "ni": 1.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 108.4,
+   "op": -6.0,
+   "ni": -4.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 117.7,
+   "op": 1.2,
+   "ni": 2.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 131.9,
+   "op": 113.2,
+   "ni": 110.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 139.4,
+   "op": 8.1,
+   "ni": 19.3
+  }
+ ]
+}

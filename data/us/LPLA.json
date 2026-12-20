@@ -1,0 +1,220 @@
+{
+ "name": "LPLA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "LPL Financial Holdings Inc.",
+ "code": "LPLA",
+ "cik": [
+  "0001397911"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 4049.4,
+   "op": 297.5,
+   "ni": 191.9,
+   "assets": 4834.9,
+   "liab": 4013.9,
+   "equity": 821.0,
+   "dps": null,
+   "payout": 46.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 4281.5,
+   "op": 364.6,
+   "ni": 238.9,
+   "assets": 5358.8,
+   "liab": 4393.7,
+   "equity": 965.0,
+   "dps": null,
+   "payout": 37.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 5188.4,
+   "op": 592.6,
+   "ni": 439.5,
+   "assets": 5477.5,
+   "liab": 4503.4,
+   "equity": 974.1,
+   "dps": null,
+   "payout": 20.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 5624.9,
+   "op": 741.8,
+   "ni": 559.9,
+   "assets": 5880.2,
+   "liab": 4856.4,
+   "equity": 1023.9,
+   "dps": 1,
+   "payout": 14.8,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2020,
+   "rev": 5871.6,
+   "op": 626.1,
+   "ni": 472.6,
+   "assets": 6596.2,
+   "liab": 5281.3,
+   "equity": 1314.9,
+   "dps": 1,
+   "payout": 16.7,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2021,
+   "rev": 7720.8,
+   "op": 601.3,
+   "ni": 459.9,
+   "assets": 7991.6,
+   "liab": 6321.1,
+   "equity": 1670.5,
+   "dps": 1,
+   "payout": 17.4,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2022,
+   "rev": 8600.8,
+   "op": 1111.7,
+   "ni": 845.7,
+   "assets": 9482.2,
+   "liab": 7314.7,
+   "equity": 2167.6,
+   "dps": 1,
+   "payout": 9.4,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2023,
+   "rev": 10052.8,
+   "op": 1444.8,
+   "ni": 1066.2,
+   "assets": 10385.5,
+   "liab": 8306.5,
+   "equity": 2079.0,
+   "dps": 1.2,
+   "payout": 8.6,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2024,
+   "rev": 12385.1,
+   "op": 1392.9,
+   "ni": 1058.6,
+   "assets": 13317.4,
+   "liab": 10386.8,
+   "equity": 2930.6,
+   "dps": 1.2,
+   "payout": 8.5,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2025,
+   "rev": 16989.5,
+   "op": 1149.5,
+   "ni": 863.0,
+   "assets": 18492.8,
+   "liab": 13148.3,
+   "equity": 5344.5,
+   "dps": 1.2,
+   "payout": 10.9,
+   "yield": null,
+   "dps_adj": 1.2
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2931.8,
+   "op": 330.1,
+   "ni": 243.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3108.4,
+   "op": 347.3,
+   "ni": 255.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 3512.4,
+   "op": 341.3,
+   "ni": 270.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3670.0,
+   "op": 417.3,
+   "ni": 318.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3835.0,
+   "op": 368.8,
+   "ni": 273.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 4552.0,
+   "op": -34.1,
+   "ni": -29.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 4932.5,
+   "op": 397.6,
+   "ni": 300.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 4938.4,
+   "op": 484.6,
+   "ni": 356.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 5186.6,
+   "op": 515.5,
+   "ni": 379.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 5344.0,
+   "op": 485.1,
+   "ni": 356.6
+  }
+ ]
+}

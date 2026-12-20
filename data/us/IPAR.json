@@ -1,0 +1,220 @@
+{
+ "name": "IPAR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "INTERPARFUMS, INC.",
+ "code": "IPAR",
+ "cik": [
+  "0000822663"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 521.1,
+   "op": 66.7,
+   "ni": 33.3,
+   "assets": 682.4,
+   "liab": null,
+   "equity": 483.7,
+   "dps": 0.62,
+   "payout": 54.0,
+   "yield": null,
+   "dps_adj": 0.62
+  },
+  {
+   "p": 2017,
+   "rev": 591.3,
+   "op": 78.6,
+   "ni": 41.6,
+   "assets": 777.8,
+   "liab": null,
+   "equity": 570.6,
+   "dps": 0.72,
+   "payout": 50.9,
+   "yield": null,
+   "dps_adj": 0.72
+  },
+  {
+   "p": 2018,
+   "rev": 675.6,
+   "op": 94.7,
+   "ni": 53.8,
+   "assets": 797.8,
+   "liab": null,
+   "equity": 585.7,
+   "dps": 0.91,
+   "payout": 48.9,
+   "yield": null,
+   "dps_adj": 0.91
+  },
+  {
+   "p": 2019,
+   "rev": 713.5,
+   "op": 104.7,
+   "ni": 60.2,
+   "assets": 828.8,
+   "liab": null,
+   "equity": 609.0,
+   "dps": 1.16,
+   "payout": 57.4,
+   "yield": null,
+   "dps_adj": 1.16
+  },
+  {
+   "p": 2020,
+   "rev": 539.0,
+   "op": 70.1,
+   "ni": 38.2,
+   "assets": 890.1,
+   "liab": null,
+   "equity": 702.5,
+   "dps": 0.33,
+   "payout": 54.4,
+   "yield": null,
+   "dps_adj": 0.33
+  },
+  {
+   "p": 2021,
+   "rev": 879.5,
+   "op": 148.1,
+   "ni": 87.4,
+   "assets": 1145.4,
+   "liab": null,
+   "equity": 738.3,
+   "dps": 1,
+   "payout": 36.3,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2022,
+   "rev": 1086.7,
+   "op": 194.3,
+   "ni": 120.9,
+   "assets": 1308.5,
+   "liab": null,
+   "equity": 788.1,
+   "dps": 2,
+   "payout": 52.7,
+   "yield": null,
+   "dps_adj": 2.0
+  },
+  {
+   "p": 2023,
+   "rev": 1317.7,
+   "op": 251.4,
+   "ni": 152.7,
+   "assets": 1369.3,
+   "liab": null,
+   "equity": 892.2,
+   "dps": 2.5,
+   "payout": 52.4,
+   "yield": null,
+   "dps_adj": 2.5
+  },
+  {
+   "p": 2024,
+   "rev": 1452.3,
+   "op": 274.8,
+   "ni": 164.4,
+   "assets": 1411.3,
+   "liab": null,
+   "equity": 942.6,
+   "dps": 3,
+   "payout": 58.4,
+   "yield": null,
+   "dps_adj": 3.0
+  },
+  {
+   "p": 2025,
+   "rev": 1488.5,
+   "op": 270.3,
+   "ni": 168.4,
+   "assets": 1585.2,
+   "liab": 481.2,
+   "equity": 1104.0,
+   "dps": 3.2,
+   "payout": 61.0,
+   "yield": null,
+   "dps_adj": 3.2
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 342.2,
+   "op": 64.8,
+   "ni": 36.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 424.6,
+   "op": 106.0,
+   "ni": 62.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 361.5,
+   "op": 36.0,
+   "ni": 24.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 338.8,
+   "op": 75.1,
+   "ni": 42.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 333.9,
+   "op": 59.2,
+   "ni": 32.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 429.6,
+   "op": 108.6,
+   "ni": 65.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 386.2,
+   "op": 27.5,
+   "ni": 28.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 344.9,
+   "op": 74.1,
+   "ni": 43.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 341.0,
+   "op": 48.9,
+   "ni": 30.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 429.5,
+   "op": 117.9,
+   "ni": 68.2
+  }
+ ]
+}

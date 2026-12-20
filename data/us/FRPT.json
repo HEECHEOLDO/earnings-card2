@@ -1,0 +1,220 @@
+{
+ "name": "FRPT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "FRESHPET, INC.",
+ "code": "FRPT",
+ "cik": [
+  "0001611647"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 129.7,
+   "op": -2.2,
+   "ni": -3.2,
+   "assets": 126.5,
+   "liab": 18.7,
+   "equity": 107.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 152.4,
+   "op": -2.8,
+   "ni": -4.3,
+   "assets": 133.9,
+   "liab": 17.0,
+   "equity": 116.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 193.2,
+   "op": -4.9,
+   "ni": -5.4,
+   "assets": 140.0,
+   "liab": 18.5,
+   "equity": 121.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 245.9,
+   "op": -0.3,
+   "ni": -1.4,
+   "assets": 236.1,
+   "liab": 104.9,
+   "equity": 131.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 318.8,
+   "op": -2.0,
+   "ni": -3.2,
+   "assets": 434.4,
+   "liab": 40.2,
+   "equity": 394.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 425.5,
+   "op": -24.7,
+   "ni": -29.7,
+   "assets": 784.4,
+   "liab": 64.7,
+   "equity": 719.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 595.3,
+   "op": -52.0,
+   "ni": -59.5,
+   "assets": 1125.4,
+   "liab": 93.8,
+   "equity": 1031.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 766.9,
+   "op": -30.4,
+   "ni": -33.6,
+   "assets": 1464.4,
+   "liab": 511.0,
+   "equity": 953.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 975.2,
+   "op": 38.0,
+   "ni": 46.9,
+   "assets": 1574.9,
+   "liab": 519.5,
+   "equity": 1055.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1102.0,
+   "op": 75.7,
+   "ni": 139.1,
+   "assets": 1777.8,
+   "liab": 569.1,
+   "equity": 1208.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 235.3,
+   "op": -1.8,
+   "ni": -1.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 253.4,
+   "op": 11.9,
+   "ni": 11.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 262.7,
+   "op": 19.4,
+   "ni": 18.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 263.2,
+   "op": -11.5,
+   "ni": -12.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 264.7,
+   "op": 17.8,
+   "ni": 16.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 288.8,
+   "op": 24.9,
+   "ni": 101.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 285.2,
+   "op": 44.5,
+   "ni": 33.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 297.6,
+   "op": 4.3,
+   "ni": 48.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 305.6,
+   "op": 21.7,
+   "ni": 19.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 317.8,
+   "op": 35.1,
+   "ni": 29.7
+  }
+ ]
+}

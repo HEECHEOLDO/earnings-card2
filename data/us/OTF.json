@@ -1,0 +1,95 @@
+{
+ "name": "OTF",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "BLUE OWL TECHNOLOGY FINANCE CORP.",
+ "code": "OTF",
+ "cik": [
+  "0001747777"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2024,
+   "rev": 0.0,
+   "op": null,
+   "ni": 319.2,
+   "assets": 6722.6,
+   "liab": 3097.5,
+   "equity": 3625.2,
+   "dps": null,
+   "payout": 72.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": null,
+   "op": null,
+   "ni": 720.4,
+   "assets": 14715.0,
+   "liab": 6673.4,
+   "equity": 8041.6,
+   "dps": null,
+   "payout": 54.7,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": null,
+   "op": null,
+   "ni": 78.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": null,
+   "op": null,
+   "ni": 201.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": null,
+   "op": null,
+   "ni": 234.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": null,
+   "op": null,
+   "ni": 205.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.7,
+   "op": null,
+   "ni": -219.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": null,
+   "op": null,
+   "ni": 154.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": null,
+   "op": null,
+   "ni": 219.3
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "GMED",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "GLOBUS MEDICAL, INC.",
+ "code": "GMED",
+ "cik": [
+  "0001237831"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 564.0,
+   "op": 154.1,
+   "ni": 104.3,
+   "assets": 927.6,
+   "liab": 95.6,
+   "equity": 832.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 636.0,
+   "op": 161.8,
+   "ni": 107.3,
+   "assets": 1078.5,
+   "liab": 110.7,
+   "equity": 967.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 713.0,
+   "op": 169.3,
+   "ni": 156.5,
+   "assets": 1300.7,
+   "liab": 115.2,
+   "equity": 1185.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 785.4,
+   "op": 172.0,
+   "ni": 155.2,
+   "assets": 1532.1,
+   "liab": 129.6,
+   "equity": 1402.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 789.0,
+   "op": 111.4,
+   "ni": 102.3,
+   "assets": 1679.5,
+   "liab": 173.2,
+   "equity": 1506.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 958.1,
+   "op": 172.0,
+   "ni": 149.2,
+   "assets": 1957.3,
+   "liab": 215.9,
+   "equity": 1741.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1022.8,
+   "op": 228.0,
+   "ni": 190.2,
+   "assets": 2076.1,
+   "liab": 229.8,
+   "equity": 1846.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1568.5,
+   "op": 133.1,
+   "ni": 122.9,
+   "assets": 5086.1,
+   "liab": 1088.1,
+   "equity": 3998.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2519.4,
+   "op": 166.0,
+   "ni": 103.0,
+   "assets": 5251.8,
+   "liab": 1074.4,
+   "equity": 4177.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2938.9,
+   "op": 479.8,
+   "ni": 537.9,
+   "assets": 5302.8,
+   "liab": 729.5,
+   "equity": 4573.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 629.7,
+   "op": 49.6,
+   "ni": 31.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 625.7,
+   "op": 48.1,
+   "ni": 51.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 657.3,
+   "op": 60.3,
+   "ni": 26.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 598.1,
+   "op": 97.0,
+   "ni": 75.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 745.3,
+   "op": 76.1,
+   "ni": 202.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 769.0,
+   "op": 137.4,
+   "ni": 119.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 826.4,
+   "op": 169.3,
+   "ni": 140.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 759.9,
+   "op": 150.4,
+   "ni": 124.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 789.6,
+   "op": 182.4,
+   "ni": 151.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 763.7,
+   "op": 177.6,
+   "ni": 141.2
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "UFPT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "UFP Technologies, Inc.",
+ "code": "UFPT",
+ "cik": [
+  "0000914156"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 146.1,
+   "op": 12.2,
+   "ni": 8.0,
+   "assets": 127.9,
+   "liab": 14.9,
+   "equity": 113.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 147.8,
+   "op": 11.7,
+   "ni": 9.2,
+   "assets": 138.2,
+   "liab": 14.5,
+   "equity": 123.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 190.5,
+   "op": 19.6,
+   "ni": 14.3,
+   "assets": 189.6,
+   "liab": 49.1,
+   "equity": 140.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 198.4,
+   "op": 24.7,
+   "ni": 19.8,
+   "assets": 188.8,
+   "liab": 26.8,
+   "equity": 162.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 179.4,
+   "op": 16.7,
+   "ni": 13.4,
+   "assets": 203.2,
+   "liab": 26.3,
+   "equity": 176.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 206.3,
+   "op": 21.2,
+   "ni": 15.9,
+   "assets": 334.1,
+   "liab": 139.7,
+   "equity": 194.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 353.8,
+   "op": 55.4,
+   "ni": 41.8,
+   "assets": 378.2,
+   "liab": 140.6,
+   "equity": 237.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 400.1,
+   "op": 57.7,
+   "ni": 44.9,
+   "assets": 404.1,
+   "liab": 118.0,
+   "equity": 286.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 504.4,
+   "op": 80.9,
+   "ni": 59.0,
+   "assets": 629.0,
+   "liab": 286.2,
+   "equity": 342.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 602.8,
+   "op": 92.3,
+   "ni": 68.3,
+   "assets": 655.1,
+   "liab": 231.2,
+   "equity": 423.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 110.2,
+   "op": 18.0,
+   "ni": 13.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 145.2,
+   "op": 24.8,
+   "ni": 16.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 144.1,
+   "op": null,
+   "ni": 16.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 148.1,
+   "op": 23.1,
+   "ni": 17.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 151.2,
+   "op": 24.3,
+   "ni": 17.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 154.6,
+   "op": 23.4,
+   "ni": 16.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 148.9,
+   "op": null,
+   "ni": 17.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 154.2,
+   "op": 23.4,
+   "ni": 17.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 174.0,
+   "op": 28.1,
+   "ni": 20.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 172.4,
+   "op": 27.6,
+   "ni": 20.6
+  }
+ ]
+}

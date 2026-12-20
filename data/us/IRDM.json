@@ -1,0 +1,220 @@
+{
+ "name": "IRDM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Iridium Communications Inc.",
+ "code": "IRDM",
+ "cik": [
+  "0001418819"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 433.6,
+   "op": 176.4,
+   "ni": 111.0,
+   "assets": 3499.6,
+   "liab": 2155.9,
+   "equity": 1343.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 448.0,
+   "op": 115.5,
+   "ni": 233.9,
+   "assets": 3782.1,
+   "liab": 2185.6,
+   "equity": 1596.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 523.0,
+   "op": 41.7,
+   "ni": -13.4,
+   "assets": 4014.3,
+   "liab": 2412.7,
+   "equity": 1601.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 560.4,
+   "op": 10.1,
+   "ni": -162.0,
+   "assets": 3623.6,
+   "liab": 2164.3,
+   "equity": 1459.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 583.4,
+   "op": 35.5,
+   "ni": -56.1,
+   "assets": 3360.9,
+   "liab": 1941.5,
+   "equity": 1419.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 614.5,
+   "op": 46.3,
+   "ni": -9.3,
+   "assets": 3180.8,
+   "liab": 1892.8,
+   "equity": 1287.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 721.0,
+   "op": 76.7,
+   "ni": 8.7,
+   "assets": 2954.0,
+   "liab": 1825.5,
+   "equity": 1128.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 790.7,
+   "op": 81.6,
+   "ni": 15.4,
+   "assets": 2661.8,
+   "liab": 1773.7,
+   "equity": 888.1,
+   "dps": 0.13,
+   "payout": 420.2,
+   "yield": null,
+   "dps_adj": 0.13
+  },
+  {
+   "p": 2024,
+   "rev": 830.7,
+   "op": 200.4,
+   "ni": 112.8,
+   "assets": 2671.5,
+   "liab": 2094.8,
+   "equity": 576.6,
+   "dps": null,
+   "payout": 57.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 871.7,
+   "op": 236.0,
+   "ni": 114.4,
+   "assets": 2531.0,
+   "liab": 2068.4,
+   "equity": 462.6,
+   "dps": null,
+   "payout": 55.0,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 201.1,
+   "op": 43.6,
+   "ni": 32.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 212.8,
+   "op": 54.9,
+   "ni": 24.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 213.0,
+   "op": 52.1,
+   "ni": 36.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 214.9,
+   "op": 60.4,
+   "ni": 30.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 216.9,
+   "op": 50.3,
+   "ni": 22.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 226.9,
+   "op": 70.1,
+   "ni": 37.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 212.9,
+   "op": 55.2,
+   "ni": 24.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 219.1,
+   "op": 50.7,
+   "ni": 21.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 225.2,
+   "op": 34.0,
+   "ni": 9.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 245.7,
+   "op": 31.6,
+   "ni": 106.9
+  }
+ ]
+}

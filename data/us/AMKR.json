@@ -1,0 +1,220 @@
+{
+ "name": "AMKR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AMKOR TECHNOLOGY, INC.",
+ "code": "AMKR",
+ "cik": [
+  "0001047127"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3893.6,
+   "op": 308.6,
+   "ni": 175.5,
+   "assets": 4092.1,
+   "liab": 2688.7,
+   "equity": 1429.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 4186.5,
+   "op": 405.5,
+   "ni": 263.6,
+   "assets": 4508.4,
+   "liab": 2788.7,
+   "equity": 1719.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 4316.5,
+   "op": 258.1,
+   "ni": 127.1,
+   "assets": 4495.4,
+   "liab": 2639.5,
+   "equity": 1855.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 4052.7,
+   "op": 233.2,
+   "ni": 120.9,
+   "assets": 4695.6,
+   "liab": 2705.4,
+   "equity": 1990.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 5050.6,
+   "op": 457.2,
+   "ni": 338.1,
+   "assets": 5022.3,
+   "liab": 2668.4,
+   "equity": 2354.0,
+   "dps": 0.04,
+   "payout": 2.9,
+   "yield": null,
+   "dps_adj": 0.04
+  },
+  {
+   "p": 2021,
+   "rev": 6138.3,
+   "op": 763.4,
+   "ni": 643.0,
+   "assets": 6038.6,
+   "liab": 3066.0,
+   "equity": 2972.5,
+   "dps": 0.17,
+   "payout": 8.0,
+   "yield": null,
+   "dps_adj": 0.17
+  },
+  {
+   "p": 2022,
+   "rev": 7091.6,
+   "op": 897.2,
+   "ni": 765.8,
+   "assets": 6821.8,
+   "liab": 3122.1,
+   "equity": 3699.7,
+   "dps": 0.225,
+   "payout": 7.2,
+   "yield": null,
+   "dps_adj": 0.225
+  },
+  {
+   "p": 2023,
+   "rev": 6503.1,
+   "op": 470.3,
+   "ni": 359.8,
+   "assets": 6771.1,
+   "liab": 2776.1,
+   "equity": 3995.0,
+   "dps": 0.30375,
+   "payout": 20.8,
+   "yield": null,
+   "dps_adj": 0.3038
+  },
+  {
+   "p": 2024,
+   "rev": 6317.7,
+   "op": 438.5,
+   "ni": 354.0,
+   "assets": 6944.3,
+   "liab": 2761.2,
+   "equity": 4183.2,
+   "dps": 0.7244,
+   "payout": 50.5,
+   "yield": null,
+   "dps_adj": 0.7244
+  },
+  {
+   "p": 2025,
+   "rev": 6708.0,
+   "op": 467.4,
+   "ni": 373.9,
+   "assets": 8136.3,
+   "liab": 3630.0,
+   "equity": 4506.3,
+   "dps": 0.33159,
+   "payout": 21.9,
+   "yield": null,
+   "dps_adj": 0.3316
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1461.5,
+   "op": 81.5,
+   "ni": 66.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1861.6,
+   "op": 149.4,
+   "ni": 122.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1629.1,
+   "op": 134.4,
+   "ni": 105.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1321.6,
+   "op": 31.5,
+   "ni": 21.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1511.4,
+   "op": 92.0,
+   "ni": 54.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1987.0,
+   "op": 158.9,
+   "ni": 126.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1888.0,
+   "op": 185.0,
+   "ni": 171.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1684.7,
+   "op": 100.3,
+   "ni": 83.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1898.0,
+   "op": 199.9,
+   "ni": 173.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1990.6,
+   "op": 224.7,
+   "ni": 190.6
+  }
+ ]
+}

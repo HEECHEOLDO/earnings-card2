@@ -1,0 +1,181 @@
+{
+ "name": "OUST",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Ouster, Inc.",
+ "code": "OUST",
+ "cik": [
+  "0001816581"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 11.4,
+   "op": -48.4,
+   "ni": -51.7,
+   "assets": null,
+   "liab": null,
+   "equity": -100.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 18.9,
+   "op": -51.8,
+   "ni": -106.8,
+   "assets": 46.4,
+   "liab": 83.1,
+   "equity": -75.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 33.6,
+   "op": -99.7,
+   "ni": -94.0,
+   "assets": 307.7,
+   "liab": 47.0,
+   "equity": 260.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 41.0,
+   "op": -145.4,
+   "ni": -138.6,
+   "assets": 256.1,
+   "liab": 84.5,
+   "equity": 171.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 83.3,
+   "op": -373.2,
+   "ni": -374.1,
+   "assets": 330.7,
+   "liab": 151.1,
+   "equity": 179.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 111.1,
+   "op": -104.2,
+   "ni": -97.0,
+   "assets": 276.1,
+   "liab": 95.2,
+   "equity": 180.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 169.4,
+   "op": -74.0,
+   "ni": -60.4,
+   "assets": 349.5,
+   "liab": 87.8,
+   "equity": 261.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 27.0,
+   "op": -25.2,
+   "ni": -23.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 28.1,
+   "op": -27.5,
+   "ni": -25.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 30.1,
+   "op": -25.6,
+   "ni": -23.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 32.6,
+   "op": -23.8,
+   "ni": -22.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 35.0,
+   "op": -26.8,
+   "ni": -20.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 39.5,
+   "op": -24.3,
+   "ni": -21.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 62.2,
+   "op": 0.9,
+   "ni": 4.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 48.6,
+   "op": -19.2,
+   "ni": -17.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 54.6,
+   "op": -20.0,
+   "ni": -18.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 59.3,
+   "op": -19.3,
+   "ni": -14.2
+  }
+ ]
+}

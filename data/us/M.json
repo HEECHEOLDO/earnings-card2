@@ -1,0 +1,220 @@
+{
+ "name": "M",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Macy's, Inc.",
+ "code": "M",
+ "cik": [
+  "0000794367"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 25778.0,
+   "op": 1371.0,
+   "ni": 627.0,
+   "assets": 20393.0,
+   "liab": null,
+   "equity": 4282.0,
+   "dps": null,
+   "payout": 73.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 24837.0,
+   "op": 1864.0,
+   "ni": 1566.0,
+   "assets": 20361.0,
+   "liab": null,
+   "equity": 5667.0,
+   "dps": null,
+   "payout": 29.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 24971.0,
+   "op": 1738.0,
+   "ni": 1108.0,
+   "assets": 22547.0,
+   "liab": null,
+   "equity": 6057.0,
+   "dps": 1.51,
+   "payout": 41.8,
+   "yield": null,
+   "dps_adj": 1.51
+  },
+  {
+   "p": 2020,
+   "rev": 24560.0,
+   "op": 970.0,
+   "ni": 564.0,
+   "assets": 19214.0,
+   "liab": null,
+   "equity": 2243.0,
+   "dps": 1.51,
+   "payout": 82.6,
+   "yield": null,
+   "dps_adj": 1.51
+  },
+  {
+   "p": 2021,
+   "rev": 17346.0,
+   "op": -4475.0,
+   "ni": -3944.0,
+   "assets": 18279.0,
+   "liab": null,
+   "equity": 3008.0,
+   "dps": 0.3775,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.3775
+  },
+  {
+   "p": 2022,
+   "rev": 24460.0,
+   "op": 2335.0,
+   "ni": 1419.0,
+   "assets": 18230.0,
+   "liab": null,
+   "equity": 3475.0,
+   "dps": 0.3,
+   "payout": 6.3,
+   "yield": null,
+   "dps_adj": 0.3
+  },
+  {
+   "p": 2023,
+   "rev": 24442.0,
+   "op": 1689.0,
+   "ni": 1146.0,
+   "assets": 18126.0,
+   "liab": null,
+   "equity": 4099.0,
+   "dps": 0.63,
+   "payout": 15.1,
+   "yield": null,
+   "dps_adj": 0.63
+  },
+  {
+   "p": 2024,
+   "rev": 23092.0,
+   "op": 301.0,
+   "ni": 45.0,
+   "assets": 17293.0,
+   "liab": null,
+   "equity": 4147.0,
+   "dps": 0.66,
+   "payout": 402.2,
+   "yield": null,
+   "dps_adj": 0.66
+  },
+  {
+   "p": 2025,
+   "rev": 22293.0,
+   "op": 909.0,
+   "ni": 582.0,
+   "assets": 17064.0,
+   "liab": null,
+   "equity": 4328.0,
+   "dps": 0.69,
+   "payout": 33.0,
+   "yield": null,
+   "dps_adj": 0.69
+  },
+  {
+   "p": 2026,
+   "rev": 21764.0,
+   "op": 1030.0,
+   "ni": 642.0,
+   "assets": 17485.0,
+   "liab": null,
+   "equity": 4809.0,
+   "dps": 0.73,
+   "payout": 30.7,
+   "yield": null,
+   "dps_adj": 0.73
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 4937.0,
+   "op": 222.0,
+   "ni": 150.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 4742.0,
+   "op": 64.0,
+   "ni": 28.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 7768.0,
+   "op": 498.0,
+   "ni": 342.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 4599.0,
+   "op": 94.0,
+   "ni": 38.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4812.0,
+   "op": 149.0,
+   "ni": 87.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 4713.0,
+   "op": 42.0,
+   "ni": 11.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 7640.0,
+   "op": 745.0,
+   "ni": 506.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 4682.0,
+   "op": 112.0,
+   "ni": 63.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 4866.0,
+   "op": 244.0,
+   "ni": 169.0
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 4700.0,
+   "op": 30.0,
+   "ni": 16.0
+  }
+ ]
+}

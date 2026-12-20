@@ -1,0 +1,168 @@
+{
+ "name": "NXT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Nextpower Inc.",
+ "code": "NXT",
+ "cik": [
+  "0001852131"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 1195.6,
+   "op": 158.5,
+   "ni": 0.0,
+   "assets": null,
+   "liab": null,
+   "equity": 488.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1457.6,
+   "op": 65.9,
+   "ni": 0.0,
+   "assets": 1017.3,
+   "liab": 516.2,
+   "equity": 0.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1902.1,
+   "op": 168.5,
+   "ni": 1.1,
+   "assets": 1419.7,
+   "liab": 934.8,
+   "equity": -3075.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2499.8,
+   "op": 587.1,
+   "ni": 306.2,
+   "assets": 2518.8,
+   "liab": 1526.8,
+   "equity": 992.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2959.2,
+   "op": 639.1,
+   "ni": 509.2,
+   "assets": 3192.5,
+   "liab": 1564.4,
+   "equity": 1985.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 3559.4,
+   "op": 697.3,
+   "ni": 585.9,
+   "assets": 4639.5,
+   "liab": 1993.7,
+   "equity": 2645.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 719.9,
+   "op": 160.1,
+   "ni": 121.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 635.6,
+   "op": 133.5,
+   "ni": 115.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 679.4,
+   "op": 150.2,
+   "ni": 115.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 924.3,
+   "op": 195.3,
+   "ni": 156.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 864.3,
+   "op": 186.2,
+   "ni": 157.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 905.3,
+   "op": 181.3,
+   "ni": 146.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 909.4,
+   "op": 176.1,
+   "ni": 131.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 880.5,
+   "op": 153.6,
+   "ni": 150.6
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 935.2,
+   "op": 190.9,
+   "ni": 165.4
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 1109.3,
+   "op": 207.5,
+   "ni": 165.5
+  }
+ ]
+}

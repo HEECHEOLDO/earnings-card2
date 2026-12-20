@@ -1,0 +1,155 @@
+{
+ "name": "NE",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Noble Corporation plc",
+ "code": "NE",
+ "cik": [
+  "0001895262"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 964.3,
+   "op": -4076.5,
+   "ni": -3978.5,
+   "assets": null,
+   "liab": null,
+   "equity": -311.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1413.8,
+   "op": 228.8,
+   "ni": 168.9,
+   "assets": 5234.9,
+   "liab": 1627.8,
+   "equity": 3607.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2589.0,
+   "op": 574.7,
+   "ni": 481.9,
+   "assets": 5507.4,
+   "liab": 1586.2,
+   "equity": 3921.2,
+   "dps": 0.7,
+   "payout": 20.5,
+   "yield": null,
+   "dps_adj": 0.7
+  },
+  {
+   "p": 2024,
+   "rev": 3057.8,
+   "op": 604.0,
+   "ni": 448.4,
+   "assets": 7964.8,
+   "liab": 3313.4,
+   "equity": 4651.4,
+   "dps": 1.8,
+   "payout": 62.0,
+   "yield": null,
+   "dps_adj": 1.8
+  },
+  {
+   "p": 2025,
+   "rev": 3285.6,
+   "op": 415.6,
+   "ni": 216.7,
+   "assets": 7529.8,
+   "liab": 2980.9,
+   "equity": 4548.9,
+   "dps": 2,
+   "payout": 147.8,
+   "yield": null,
+   "dps_adj": 2.0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 692.8,
+   "op": 210.0,
+   "ni": 195.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 800.5,
+   "op": 115.5,
+   "ni": 61.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 927.3,
+   "op": 171.0,
+   "ni": 96.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 874.5,
+   "op": 187.3,
+   "ni": 108.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 848.7,
+   "op": 135.3,
+   "ni": 42.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 798.0,
+   "op": 50.4,
+   "ni": -21.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 764.4,
+   "op": 42.6,
+   "ni": 86.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 785.7,
+   "op": 225.3,
+   "ni": 120.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 719.7,
+   "op": 30.5,
+   "ni": -36.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 728.8,
+   "op": 60.1,
+   "ni": -117.0
+  }
+ ]
+}

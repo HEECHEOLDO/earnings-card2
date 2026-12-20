@@ -1,0 +1,220 @@
+{
+ "name": "MHO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "M/I HOMES, INC.",
+ "code": "MHO",
+ "cik": [
+  "0000799292"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1691.3,
+   "op": 108.7,
+   "ni": 56.6,
+   "assets": 1548.5,
+   "liab": 894.3,
+   "equity": 654.2,
+   "dps": null,
+   "payout": 8.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1962.0,
+   "op": 138.7,
+   "ni": 72.1,
+   "assets": 1864.8,
+   "liab": 1117.5,
+   "equity": 747.3,
+   "dps": null,
+   "payout": 5.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2286.3,
+   "op": 163.2,
+   "ni": 107.7,
+   "assets": 2021.6,
+   "liab": 1166.3,
+   "equity": 855.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2500.3,
+   "op": 187.1,
+   "ni": 127.6,
+   "assets": 2105.6,
+   "liab": 1102.1,
+   "equity": 1003.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3046.1,
+   "op": 319.3,
+   "ni": 239.9,
+   "assets": 2643.0,
+   "liab": 1384.3,
+   "equity": 1258.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3745.9,
+   "op": 518.3,
+   "ni": 396.9,
+   "assets": 3239.9,
+   "liab": 1615.7,
+   "equity": 1624.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4131.4,
+   "op": 637.5,
+   "ni": 490.7,
+   "assets": 3714.9,
+   "liab": 1644.2,
+   "equity": 2070.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4033.5,
+   "op": 587.2,
+   "ni": 465.4,
+   "assets": 4022.4,
+   "liab": 1505.5,
+   "equity": 2516.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4504.7,
+   "op": 706.1,
+   "ni": 563.7,
+   "assets": 4549.8,
+   "liab": 1610.1,
+   "equity": 2939.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4417.8,
+   "op": 506.6,
+   "ni": 402.9,
+   "assets": 4777.1,
+   "liab": 1610.9,
+   "equity": 3166.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1109.8,
+   "op": 186.8,
+   "ni": 146.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1142.9,
+   "op": 182.0,
+   "ni": 145.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1205.3,
+   "op": 164.0,
+   "ni": 133.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 976.1,
+   "op": 140.9,
+   "ni": 111.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1162.6,
+   "op": 155.7,
+   "ni": 121.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1131.8,
+   "op": 135.3,
+   "ni": 106.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1147.3,
+   "op": 74.6,
+   "ni": 64.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 920.7,
+   "op": 86.1,
+   "ni": 67.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1063.3,
+   "op": 101.3,
+   "ni": 79.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1076.1,
+   "op": 83.3,
+   "ni": 66.6
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "name": "COGT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Cogent Biosciences, Inc.",
+ "code": "COGT",
+ "cik": [
+  "0001622229"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 8.4,
+   "op": -26.2,
+   "ni": -25.5,
+   "assets": 49.1,
+   "liab": 20.8,
+   "equity": -48.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 9.7,
+   "op": -36.0,
+   "ni": -34.5,
+   "assets": 85.9,
+   "liab": 25.7,
+   "equity": 60.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 22.5,
+   "op": -32.2,
+   "ni": -31.8,
+   "assets": 49.4,
+   "liab": 17.7,
+   "equity": 31.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 7.9,
+   "op": -82.2,
+   "ni": -74.8,
+   "assets": 250.9,
+   "liab": 16.2,
+   "equity": 234.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2018,
+   "q": 3,
+   "rev": 2.0,
+   "op": -10.6,
+   "ni": -10.2
+  },
+  {
+   "y": 2018,
+   "q": 4,
+   "rev": 3.8,
+   "op": -9.0,
+   "ni": -8.6
+  },
+  {
+   "y": 2019,
+   "q": 1,
+   "rev": 3.1,
+   "op": -11.8,
+   "ni": -11.7
+  },
+  {
+   "y": 2019,
+   "q": 2,
+   "rev": 3.1,
+   "op": -10.5,
+   "ni": -10.5
+  },
+  {
+   "y": 2019,
+   "q": 3,
+   "rev": 1.0,
+   "op": -12.0,
+   "ni": -11.9
+  },
+  {
+   "y": 2019,
+   "q": 4,
+   "rev": 15.3,
+   "op": 2.2,
+   "ni": 2.3
+  },
+  {
+   "y": 2020,
+   "q": 1,
+   "rev": 7.0,
+   "op": -6.1,
+   "ni": -6.1
+  },
+  {
+   "y": 2020,
+   "q": 2,
+   "rev": 0.5,
+   "op": -7.4,
+   "ni": -7.4
+  },
+  {
+   "y": 2020,
+   "q": 3,
+   "rev": 0.3,
+   "op": -57.2,
+   "ni": -50.0
+  },
+  {
+   "y": 2020,
+   "q": 4,
+   "rev": 0.0,
+   "op": -11.5,
+   "ni": -11.3
+  }
+ ]
+}

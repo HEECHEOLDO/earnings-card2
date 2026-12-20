@@ -1,0 +1,155 @@
+{
+ "name": "ATMU",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Atmus Filtration Technologies Inc.",
+ "code": "ATMU",
+ "cik": [
+  "0001921963"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 1438.8,
+   "op": 213.5,
+   "ni": 170.1,
+   "assets": null,
+   "liab": null,
+   "equity": 427.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1562.1,
+   "op": 203.9,
+   "ni": 170.4,
+   "assets": 867.4,
+   "liab": 411.8,
+   "equity": 455.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1628.1,
+   "op": 248.4,
+   "ni": 171.3,
+   "assets": 1088.6,
+   "liab": 1007.9,
+   "equity": 80.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1669.6,
+   "op": 266.2,
+   "ni": 185.6,
+   "assets": 1190.3,
+   "liab": 962.9,
+   "equity": 227.4,
+   "dps": 0.1,
+   "payout": 4.5,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2025,
+   "rev": 1764.3,
+   "op": 299.0,
+   "ni": 207.4,
+   "assets": 1350.7,
+   "liab": 972.2,
+   "equity": 378.5,
+   "dps": 0.21,
+   "payout": 8.3,
+   "yield": null,
+   "dps_adj": 0.21
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 432.6,
+   "op": 79.8,
+   "ni": 56.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 403.7,
+   "op": 63.2,
+   "ni": 43.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 406.7,
+   "op": 54.6,
+   "ni": 40.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 416.5,
+   "op": 64.9,
+   "ni": 44.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 453.5,
+   "op": 81.7,
+   "ni": 59.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 447.7,
+   "op": 81.9,
+   "ni": 54.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 446.6,
+   "op": 70.5,
+   "ni": 48.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 477.5,
+   "op": 76.3,
+   "ni": 48.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 527.9,
+   "op": 97.2,
+   "ni": 63.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 510.0,
+   "op": 90.7,
+   "ni": 60.6
+  }
+ ]
+}

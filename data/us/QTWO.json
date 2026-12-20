@@ -1,0 +1,220 @@
+{
+ "name": "QTWO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Q2 Holdings, Inc.",
+ "code": "QTWO",
+ "cik": [
+  "0001410384"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 150.2,
+   "op": -35.7,
+   "ni": -36.4,
+   "assets": 201.0,
+   "liab": 100.7,
+   "equity": 100.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 194.0,
+   "op": -26.9,
+   "ni": -26.2,
+   "assets": 212.8,
+   "liab": 106.2,
+   "equity": 106.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 241.1,
+   "op": -31.9,
+   "ni": -35.4,
+   "assets": 463.7,
+   "liab": 304.8,
+   "equity": 158.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 315.5,
+   "op": -66.7,
+   "ni": -70.9,
+   "assets": 1009.4,
+   "liab": 630.0,
+   "equity": 379.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 402.8,
+   "op": -99.8,
+   "ni": -137.6,
+   "assets": 1416.7,
+   "liab": 773.3,
+   "equity": 643.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 498.7,
+   "op": -78.0,
+   "ni": -112.7,
+   "assets": 1385.0,
+   "liab": 814.7,
+   "equity": 570.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 565.7,
+   "op": -104.8,
+   "ni": -109.0,
+   "assets": 1349.7,
+   "liab": 930.7,
+   "equity": 419.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 624.6,
+   "op": -86.1,
+   "ni": -65.4,
+   "assets": 1201.4,
+   "liab": 752.9,
+   "equity": 448.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 696.5,
+   "op": -42.3,
+   "ni": -38.5,
+   "assets": 1294.8,
+   "liab": 777.0,
+   "equity": 517.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 794.8,
+   "op": 39.9,
+   "ni": 52.0,
+   "assets": 1276.3,
+   "liab": 614.5,
+   "equity": 661.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 172.9,
+   "op": -13.7,
+   "ni": -13.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 175.0,
+   "op": -12.8,
+   "ni": -11.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 183.0,
+   "op": -1.6,
+   "ni": 0.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 189.7,
+   "op": 2.2,
+   "ni": 4.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 195.1,
+   "op": 9.8,
+   "ni": 11.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 201.7,
+   "op": 11.0,
+   "ni": 15.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 208.2,
+   "op": 16.9,
+   "ni": 20.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 216.5,
+   "op": 27.7,
+   "ni": 26.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 219.8,
+   "op": 29.3,
+   "ni": 29.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 225.8,
+   "op": 34.0,
+   "ni": 33.2
+  }
+ ]
+}

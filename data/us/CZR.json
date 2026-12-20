@@ -1,0 +1,220 @@
+{
+ "name": "CZR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CAESARS ENTERTAINMENT, INC.",
+ "code": "CZR",
+ "cik": [
+  "0001590895"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 900.5,
+   "op": 88.7,
+   "ni": 24.5,
+   "assets": 1294.0,
+   "liab": 998.1,
+   "equity": 296.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1480.8,
+   "op": 94.8,
+   "ni": 73.4,
+   "assets": 3546.5,
+   "liab": 2604.9,
+   "equity": 942.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2056.0,
+   "op": 310.0,
+   "ni": 95.0,
+   "assets": 5911.5,
+   "liab": 4882.3,
+   "equity": 1029.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2528.0,
+   "op": 410.0,
+   "ni": 81.0,
+   "assets": 5641.0,
+   "liab": 4524.0,
+   "equity": 1117.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3628.0,
+   "op": -383.0,
+   "ni": -1757.0,
+   "assets": 36385.0,
+   "liab": 31351.0,
+   "equity": 5034.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 9570.0,
+   "op": 1460.0,
+   "ni": -1019.0,
+   "assets": 38031.0,
+   "liab": 33490.0,
+   "equity": 4541.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 10821.0,
+   "op": 1739.0,
+   "ni": -899.0,
+   "assets": 33527.0,
+   "liab": 29776.0,
+   "equity": 3751.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 11528.0,
+   "op": 2472.0,
+   "ni": 786.0,
+   "assets": 33366.0,
+   "liab": 28646.0,
+   "equity": 4720.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 11245.0,
+   "op": 2304.0,
+   "ni": -278.0,
+   "assets": 32590.0,
+   "liab": 28214.0,
+   "equity": 4376.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 11486.0,
+   "op": 1858.0,
+   "ni": -502.0,
+   "assets": 31639.0,
+   "liab": 27953.0,
+   "equity": 3686.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2830.0,
+   "op": 506.0,
+   "ni": -122.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2874.0,
+   "op": 644.0,
+   "ni": -9.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2799.0,
+   "op": 669.0,
+   "ni": 11.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2794.0,
+   "op": 488.0,
+   "ni": -115.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2907.0,
+   "op": 526.0,
+   "ni": -82.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2869.0,
+   "op": 513.0,
+   "ni": -55.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2916.0,
+   "op": 331.0,
+   "ni": -250.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2870.0,
+   "op": 500.0,
+   "ni": -98.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2993.0,
+   "op": 513.0,
+   "ni": -62.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2940.0,
+   "op": 457.0,
+   "ni": -123.0
+  }
+ ]
+}

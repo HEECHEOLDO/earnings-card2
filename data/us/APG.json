@@ -1,0 +1,194 @@
+{
+ "name": "APG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "APi Group Corporation",
+ "code": "APG",
+ "cik": [
+  "0001796209"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 3728.0,
+   "op": 162.0,
+   "ni": 136.0,
+   "assets": null,
+   "liab": null,
+   "equity": 633.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 985.0,
+   "op": -161.0,
+   "ni": -153.0,
+   "assets": 4011.0,
+   "liab": 2254.0,
+   "equity": 1757.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3587.0,
+   "op": -166.0,
+   "ni": -153.0,
+   "assets": 4065.0,
+   "liab": 2507.0,
+   "equity": 1558.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3940.0,
+   "op": 136.0,
+   "ni": 47.0,
+   "assets": 5159.0,
+   "liab": 2836.0,
+   "equity": 2323.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 6558.0,
+   "op": 162.0,
+   "ni": 73.0,
+   "assets": 8091.0,
+   "liab": 5167.0,
+   "equity": 2127.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 6928.0,
+   "op": 359.0,
+   "ni": 153.0,
+   "assets": 7590.0,
+   "liab": 4722.0,
+   "equity": 2071.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 7018.0,
+   "op": 484.0,
+   "ni": 250.0,
+   "assets": 8152.0,
+   "liab": 5199.0,
+   "equity": 2967.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 7911.0,
+   "op": 554.0,
+   "ni": 302.0,
+   "assets": 8936.0,
+   "liab": 5528.0,
+   "equity": 3408.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1730.0,
+   "op": 126.0,
+   "ni": 69.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1826.0,
+   "op": 142.0,
+   "ni": 69.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1861.0,
+   "op": 116.0,
+   "ni": 67.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1719.0,
+   "op": 84.0,
+   "ni": 35.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1990.0,
+   "op": 143.0,
+   "ni": 77.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2085.0,
+   "op": 163.0,
+   "ni": 93.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2117.0,
+   "op": 164.0,
+   "ni": 97.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1982.0,
+   "op": 103.0,
+   "ni": 57.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2254.0,
+   "op": 175.0,
+   "ni": 99.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2554.0,
+   "op": 202.0,
+   "ni": 114.0
+  }
+ ]
+}

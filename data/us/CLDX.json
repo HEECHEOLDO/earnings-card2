@@ -1,0 +1,220 @@
+{
+ "name": "CLDX",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Celldex Therapeutics, Inc.",
+ "code": "CLDX",
+ "cik": [
+  "0000744218"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 6.8,
+   "op": -132.9,
+   "ni": -128.5,
+   "assets": 383.4,
+   "liab": 117.9,
+   "equity": 265.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 12.7,
+   "op": -121.5,
+   "ni": -93.0,
+   "assets": 315.6,
+   "liab": 79.3,
+   "equity": 236.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 9.5,
+   "op": -156.4,
+   "ni": -151.2,
+   "assets": 155.8,
+   "liab": 31.7,
+   "equity": 124.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3.6,
+   "op": -55.0,
+   "ni": -50.9,
+   "assets": 122.9,
+   "liab": 28.9,
+   "equity": 94.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 7.4,
+   "op": -63.4,
+   "ni": -59.8,
+   "assets": 235.8,
+   "liab": 26.5,
+   "equity": 209.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 4.7,
+   "op": -71.2,
+   "ni": -70.5,
+   "assets": 444.7,
+   "liab": 25.2,
+   "equity": 419.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2.4,
+   "op": -115.2,
+   "ni": -112.3,
+   "assets": 352.7,
+   "liab": 26.5,
+   "equity": 326.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 6.9,
+   "op": -154.5,
+   "ni": -141.4,
+   "assets": 465.6,
+   "liab": 36.5,
+   "equity": 429.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 7.0,
+   "op": -195.1,
+   "ni": -157.9,
+   "assets": 792.3,
+   "liab": 45.3,
+   "equity": 747.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1.5,
+   "op": -287.4,
+   "ni": -258.8,
+   "assets": 583.0,
+   "liab": 55.8,
+   "equity": 527.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2023,
+   "q": 3,
+   "rev": 1.5,
+   "op": -41.2,
+   "ni": -38.3
+  },
+  {
+   "y": 2023,
+   "q": 4,
+   "rev": 4.1,
+   "op": -47.6,
+   "ni": -43.3
+  },
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 0.2,
+   "op": -40.6,
+   "ni": -32.8
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2.5,
+   "op": -46.3,
+   "ni": -35.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3.2,
+   "op": -52.1,
+   "ni": -42.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1.2,
+   "op": -56.0,
+   "ni": -47.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 0.7,
+   "op": -62.7,
+   "ni": -53.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 0.7,
+   "op": -63.9,
+   "ni": -56.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.0,
+   "op": -84.4,
+   "ni": -78.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.0,
+   "op": -80.6,
+   "ni": -73.5
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "NWN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "NORTHWEST NATURAL HOLDING COMPANY",
+ "code": "NWN",
+ "cik": [
+  "0001733998"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 668.2,
+   "op": 150.7,
+   "ni": 58.9,
+   "assets": null,
+   "liab": null,
+   "equity": 850.5,
+   "dps": 1.87,
+   "payout": 87.5,
+   "yield": null,
+   "dps_adj": 1.87
+  },
+  {
+   "p": 2017,
+   "rev": 755.0,
+   "op": 150.9,
+   "ni": -55.6,
+   "assets": 3039.7,
+   "liab": null,
+   "equity": 742.8,
+   "dps": 1.88,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.88
+  },
+  {
+   "p": 2018,
+   "rev": 706.1,
+   "op": 132.2,
+   "ni": 64.6,
+   "assets": 3242.7,
+   "liab": null,
+   "equity": 762.6,
+   "dps": 1.89,
+   "payout": 79.5,
+   "yield": null,
+   "dps_adj": 1.89
+  },
+  {
+   "p": 2019,
+   "rev": 746.4,
+   "op": 143.5,
+   "ni": 61.7,
+   "assets": 3428.5,
+   "liab": null,
+   "equity": 866.0,
+   "dps": 1.9,
+   "payout": 86.4,
+   "yield": null,
+   "dps_adj": 1.9
+  },
+  {
+   "p": 2020,
+   "rev": 773.7,
+   "op": 148.4,
+   "ni": 76.8,
+   "assets": 3756.4,
+   "liab": null,
+   "equity": 888.7,
+   "dps": 1.91,
+   "payout": 72.2,
+   "yield": null,
+   "dps_adj": 1.91
+  },
+  {
+   "p": 2021,
+   "rev": 860.4,
+   "op": 163.1,
+   "ni": 78.7,
+   "assets": 4064.6,
+   "liab": null,
+   "equity": 935.1,
+   "dps": 1.92,
+   "payout": 71.1,
+   "yield": null,
+   "dps_adj": 1.92
+  },
+  {
+   "p": 2022,
+   "rev": 1037.4,
+   "op": 167.5,
+   "ni": 86.3,
+   "assets": 4748.3,
+   "liab": null,
+   "equity": 1175.4,
+   "dps": 1.93,
+   "payout": 72.7,
+   "yield": null,
+   "dps_adj": 1.93
+  },
+  {
+   "p": 2023,
+   "rev": 1197.5,
+   "op": 184.9,
+   "ni": 93.9,
+   "assets": 4867.1,
+   "liab": null,
+   "equity": 1283.8,
+   "dps": 1.94,
+   "payout": 71.7,
+   "yield": null,
+   "dps_adj": 1.94
+  },
+  {
+   "p": 2024,
+   "rev": 1153.0,
+   "op": 191.1,
+   "ni": 78.9,
+   "assets": 5234.3,
+   "liab": null,
+   "equity": 1385.4,
+   "dps": 1.95,
+   "payout": 92.4,
+   "yield": null,
+   "dps_adj": 1.95
+  },
+  {
+   "p": 2025,
+   "rev": 1289.4,
+   "op": 280.9,
+   "ni": 113.3,
+   "assets": 6167.0,
+   "liab": null,
+   "equity": 1475.1,
+   "dps": 1.96,
+   "payout": 68.2,
+   "yield": null,
+   "dps_adj": 1.96
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 211.7,
+   "op": 15.7,
+   "ni": -2.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 136.9,
+   "op": -19.3,
+   "ni": -27.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 370.9,
+   "op": 84.9,
+   "ni": 45.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 494.3,
+   "op": 154.4,
+   "ni": 87.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 236.2,
+   "op": 27.2,
+   "ni": -2.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 164.7,
+   "op": -12.4,
+   "ni": -29.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 394.2,
+   "op": 111.7,
+   "ni": 57.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 490.4,
+   "op": 162.9,
+   "ni": 97.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 243.6,
+   "op": 33.2,
+   "ni": 0.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 178.0,
+   "op": -8.7,
+   "ni": -29.8
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "RBA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "RB Global, Inc",
+ "code": "RBA",
+ "cik": [
+  "0001046102"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1127.0,
+   "op": 135.7,
+   "ni": 91.8,
+   "assets": 1599.5,
+   "liab": 903.8,
+   "equity": 691.8,
+   "dps": null,
+   "payout": 76.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 971.2,
+   "op": 107.5,
+   "ni": 75.0,
+   "assets": 2017.3,
+   "liab": 1263.5,
+   "equity": 744.8,
+   "dps": null,
+   "payout": 97.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1170.0,
+   "op": 185.2,
+   "ni": 121.5,
+   "assets": 2052.4,
+   "liab": 1215.8,
+   "equity": 835.7,
+   "dps": null,
+   "payout": 62.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1318.6,
+   "op": 223.2,
+   "ni": 149.0,
+   "assets": 2229.4,
+   "liab": 1322.4,
+   "equity": 907.0,
+   "dps": null,
+   "payout": 55.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1377.3,
+   "op": 263.2,
+   "ni": 170.1,
+   "assets": 2351.5,
+   "liab": 1339.1,
+   "equity": 1012.4,
+   "dps": null,
+   "payout": 53.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1417.0,
+   "op": 241.0,
+   "ni": 151.9,
+   "assets": 3592.9,
+   "liab": 2521.9,
+   "equity": 1071.1,
+   "dps": null,
+   "payout": 68.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1733.8,
+   "op": 453.5,
+   "ni": 319.7,
+   "assets": 2863.7,
+   "liab": 1573.6,
+   "equity": 1290.1,
+   "dps": null,
+   "payout": 36.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3679.6,
+   "op": 471.3,
+   "ni": 206.5,
+   "assets": 12037.4,
+   "liab": 6528.0,
+   "equity": 5019.0,
+   "dps": null,
+   "payout": 144.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4284.2,
+   "op": 761.2,
+   "ni": 413.1,
+   "assets": 11807.0,
+   "liab": 6090.6,
+   "equity": 5226.3,
+   "dps": null,
+   "payout": 49.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4590.7,
+   "op": 713.4,
+   "ni": 428.4,
+   "assets": 12143.0,
+   "liab": 6075.3,
+   "equity": 5573.1,
+   "dps": null,
+   "payout": 60.2,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1096.1,
+   "op": 201.9,
+   "ni": 111.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 981.8,
+   "op": 153.4,
+   "ni": 76.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1141.6,
+   "op": 207.0,
+   "ni": 118.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1108.6,
+   "op": 189.5,
+   "ni": 113.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1186.0,
+   "op": 188.6,
+   "ni": 109.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1092.7,
+   "op": 158.3,
+   "ni": 95.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1203.4,
+   "op": 177.0,
+   "ni": 109.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1234.6,
+   "op": 217.5,
+   "ni": 135.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1317.1,
+   "op": 224.8,
+   "ni": 143.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1274.4,
+   "op": 216.9,
+   "ni": 140.1
+  }
+ ]
+}

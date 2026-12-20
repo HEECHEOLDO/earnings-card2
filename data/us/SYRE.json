@@ -1,0 +1,220 @@
+{
+ "name": "SYRE",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "SPYRE THERAPEUTICS, INC.",
+ "code": "SYRE",
+ "cik": [
+  "0001636282"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 4.6,
+   "op": -21.9,
+   "ni": -21.7,
+   "assets": 67.1,
+   "liab": 4.1,
+   "equity": 63.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 5.2,
+   "op": -27.7,
+   "ni": -27.2,
+   "assets": 56.1,
+   "liab": 5.7,
+   "equity": 50.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3.9,
+   "op": -45.5,
+   "ni": -44.3,
+   "assets": 77.7,
+   "liab": 10.3,
+   "equity": 67.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 0.0,
+   "op": -80.3,
+   "ni": -78.3,
+   "assets": 83.2,
+   "liab": 23.1,
+   "equity": 60.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 0.0,
+   "op": -81.5,
+   "ni": -80.9,
+   "assets": 161.6,
+   "liab": 21.8,
+   "equity": 139.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 18.7,
+   "op": -65.6,
+   "ni": -65.8,
+   "assets": 109.9,
+   "liab": 26.0,
+   "equity": 83.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2.3,
+   "op": -84.8,
+   "ni": -83.8,
+   "assets": 71.1,
+   "liab": 20.8,
+   "equity": 50.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 0.9,
+   "op": -242.3,
+   "ni": -338.8,
+   "assets": 341.9,
+   "liab": 73.3,
+   "equity": 184.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 0.0,
+   "op": -208.6,
+   "ni": -208.0,
+   "assets": 608.5,
+   "liab": 90.7,
+   "equity": 517.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 0.0,
+   "op": -209.6,
+   "ni": -155.2,
+   "assets": 777.8,
+   "liab": 62.5,
+   "equity": 715.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2022,
+   "q": 3,
+   "rev": 0.2,
+   "op": -18.8,
+   "ni": -18.2
+  },
+  {
+   "y": 2022,
+   "q": 4,
+   "rev": 0.2,
+   "op": -19.2,
+   "ni": -18.8
+  },
+  {
+   "y": 2023,
+   "q": 1,
+   "rev": 0.2,
+   "op": -18.8,
+   "ni": -18.4
+  },
+  {
+   "y": 2023,
+   "q": 2,
+   "rev": 0.7,
+   "op": -159.2,
+   "ni": -217.1
+  },
+  {
+   "y": 2023,
+   "q": 3,
+   "rev": 0.0,
+   "op": -18.3,
+   "ni": -40.1
+  },
+  {
+   "y": 2023,
+   "q": 4,
+   "rev": 0.0,
+   "op": -45.9,
+   "ni": -63.2
+  },
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 0.0,
+   "op": -47.8,
+   "ni": -43.9
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 0.0,
+   "op": -44.1,
+   "ni": -38.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 0.0,
+   "op": -55.4,
+   "ni": -69.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 0.0,
+   "op": -61.3,
+   "ni": -56.3
+  }
+ ]
+}

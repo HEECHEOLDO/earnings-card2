@@ -1,0 +1,207 @@
+{
+ "name": "PR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PERMIAN RESOURCES CORPORATION",
+ "code": "PR",
+ "cik": [
+  "0001658566"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 429.9,
+   "op": 114.1,
+   "ni": 75.6,
+   "assets": 3616.6,
+   "liab": 612.6,
+   "equity": 3004.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 891.0,
+   "op": 283.2,
+   "ni": 199.9,
+   "assets": 4260.0,
+   "liab": 1016.2,
+   "equity": 3243.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 944.3,
+   "op": 79.4,
+   "ni": 15.8,
+   "assets": 4688.3,
+   "liab": 1417.6,
+   "equity": 3270.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 580.5,
+   "op": -780.1,
+   "ni": -682.8,
+   "assets": 3827.4,
+   "liab": 1223.5,
+   "equity": 2604.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1029.9,
+   "op": 370.6,
+   "ni": 138.2,
+   "assets": 3804.6,
+   "liab": 1053.9,
+   "equity": 2750.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2131.3,
+   "op": 1007.5,
+   "ni": 515.0,
+   "assets": 8492.6,
+   "liab": 2836.3,
+   "equity": 5656.3,
+   "dps": null,
+   "payout": 2.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3120.9,
+   "op": 1096.5,
+   "ni": 476.3,
+   "assets": 14965.6,
+   "liab": 5735.8,
+   "equity": 9229.7,
+   "dps": 0.37,
+   "payout": 29.8,
+   "yield": null,
+   "dps_adj": 0.37
+  },
+  {
+   "p": 2024,
+   "rev": 5000.7,
+   "op": 1744.5,
+   "ni": 984.7,
+   "assets": 16897.9,
+   "liab": 6379.4,
+   "equity": 10518.5,
+   "dps": 0.71,
+   "payout": 47.4,
+   "yield": null,
+   "dps_adj": 0.71
+  },
+  {
+   "p": 2025,
+   "rev": 5065.2,
+   "op": 1462.7,
+   "ni": 935.2,
+   "assets": 17912.2,
+   "liab": 6378.3,
+   "equity": 11533.9,
+   "dps": 0.6,
+   "payout": 47.9,
+   "yield": null,
+   "dps_adj": 0.6
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1246.1,
+   "op": 455.1,
+   "ni": 235.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1215.6,
+   "op": 395.1,
+   "ni": 386.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1296.1,
+   "op": 425.2,
+   "ni": 216.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1376.5,
+   "op": 504.5,
+   "ni": 329.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1197.6,
+   "op": 297.5,
+   "ni": 207.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1321.8,
+   "op": 390.9,
+   "ni": 59.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1169.4,
+   "op": 269.8,
+   "ni": 339.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1388.1,
+   "op": 467.2,
+   "ni": 43.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1858.0,
+   "op": 928.2,
+   "ni": 792.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1957.7,
+   "op": 887.8,
+   "ni": 420.2
+  }
+ ]
+}

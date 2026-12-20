@@ -1,0 +1,228 @@
+{
+ "name": "PFS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PROVIDENT FINANCIAL SERVICES, INC.",
+ "code": "PFS",
+ "cik": [
+  "0001178970"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 314.0,
+   "op": 124.8,
+   "ni": 87.8,
+   "assets": 9500.5,
+   "liab": 8248.7,
+   "equity": 1251.8,
+   "dps": null,
+   "payout": 51.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 333.9,
+   "op": 140.5,
+   "ni": 93.9,
+   "assets": 9845.3,
+   "liab": 8546.6,
+   "equity": 1298.7,
+   "dps": 0.93,
+   "payout": 63.8,
+   "yield": null,
+   "dps_adj": 0.93
+  },
+  {
+   "p": 2018,
+   "rev": 359.4,
+   "op": 143.9,
+   "ni": 118.4,
+   "assets": 9725.8,
+   "liab": 8366.8,
+   "equity": 1359.0,
+   "dps": 0.82,
+   "payout": 45.3,
+   "yield": null,
+   "dps_adj": 0.82
+  },
+  {
+   "p": 2019,
+   "rev": 361.8,
+   "op": 147.1,
+   "ni": 112.6,
+   "assets": 9808.6,
+   "liab": 8394.7,
+   "equity": 1413.8,
+   "dps": 1.12,
+   "payout": 64.6,
+   "yield": null,
+   "dps_adj": 1.12
+  },
+  {
+   "p": 2020,
+   "rev": 385.0,
+   "op": 127.6,
+   "ni": 97.0,
+   "assets": 12919.7,
+   "liab": 11299.9,
+   "equity": 1619.8,
+   "dps": 0.92,
+   "payout": 67.9,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2021,
+   "rev": 452.8,
+   "op": 227.1,
+   "ni": 167.9,
+   "assets": 13781.2,
+   "liab": 12084.1,
+   "equity": 1697.1,
+   "dps": 0.92,
+   "payout": 42.6,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2022,
+   "rev": 505.3,
+   "op": 240.1,
+   "ni": 175.6,
+   "assets": 13783.4,
+   "liab": 12185.7,
+   "equity": 1597.7,
+   "dps": 0.96,
+   "payout": 41.0,
+   "yield": null,
+   "dps_adj": 0.96
+  },
+  {
+   "p": 2023,
+   "rev": 479.3,
+   "op": 175.8,
+   "ni": 128.4,
+   "assets": 14210.8,
+   "liab": 12520.2,
+   "equity": 1690.6,
+   "dps": 0.96,
+   "payout": 56.4,
+   "yield": null,
+   "dps_adj": 0.96
+  },
+  {
+   "p": 2024,
+   "rev": 694.7,
+   "op": 149.6,
+   "ni": 115.5,
+   "assets": 24051.8,
+   "liab": 21450.6,
+   "equity": 2601.2,
+   "dps": 0.96,
+   "payout": 87.4,
+   "yield": null,
+   "dps_adj": 0.96
+  },
+  {
+   "p": 2025,
+   "rev": 870.4,
+   "op": 408.2,
+   "ni": 291.2,
+   "assets": 24980.7,
+   "liab": 22147.5,
+   "equity": 2833.2,
+   "dps": 0.96,
+   "payout": 43.2,
+   "yield": null,
+   "dps_adj": 0.96
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 163.8,
+   "op": -21.3,
+   "ni": -11.5,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 210.6,
+   "op": 65.3,
+   "ni": 46.4,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 205.9,
+   "op": 62.7,
+   "ni": 48.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 208.8,
+   "op": 91.9,
+   "ni": 64.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 214.2,
+   "op": 102.4,
+   "ni": 72.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 221.8,
+   "op": 101.6,
+   "ni": 71.7,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 225.7,
+   "op": 112.2,
+   "ni": 83.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 225.2,
+   "op": 110.2,
+   "ni": 79.4,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 234.7,
+   "op": 106.1,
+   "ni": 78.1,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 238.5,
+   "op": 92.6,
+   "ni": 69.2,
+   "restated": true
+  }
+ ]
+}

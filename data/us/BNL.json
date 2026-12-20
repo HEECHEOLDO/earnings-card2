@@ -1,0 +1,220 @@
+{
+ "name": "BNL",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "BROADSTONE NET LEASE, INC.",
+ "code": "BNL",
+ "cik": [
+  "0001424182"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 142.9,
+   "op": 63.6,
+   "ni": 36.4,
+   "assets": 1952.1,
+   "liab": 953.5,
+   "equity": 998.5,
+   "dps": null,
+   "payout": 98.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 181.6,
+   "op": 84.9,
+   "ni": 54.8,
+   "assets": 2578.8,
+   "liab": 1294.6,
+   "equity": 1284.2,
+   "dps": 0.415,
+   "payout": 81.3,
+   "yield": null,
+   "dps_adj": 0.083
+  },
+  {
+   "p": 2018,
+   "rev": 237.5,
+   "op": null,
+   "ni": 69.4,
+   "assets": 3096.8,
+   "liab": 1567.9,
+   "equity": 1528.9,
+   "dps": 0.43,
+   "payout": 74.7,
+   "yield": null,
+   "dps_adj": 0.43
+  },
+  {
+   "p": 2019,
+   "rev": 298.8,
+   "op": null,
+   "ni": 79.4,
+   "assets": 3917.9,
+   "liab": 2138.8,
+   "equity": 1779.0,
+   "dps": 0.44,
+   "payout": 78.0,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2020,
+   "rev": 321.6,
+   "op": null,
+   "ni": 51.2,
+   "assets": 4258.5,
+   "liab": 1779.4,
+   "equity": 2479.1,
+   "dps": null,
+   "payout": 139.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 382.9,
+   "op": null,
+   "ni": 102.4,
+   "assets": 4618.6,
+   "liab": 1877.5,
+   "equity": 2741.1,
+   "dps": null,
+   "payout": 150.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 407.5,
+   "op": null,
+   "ni": 122.1,
+   "assets": 5457.6,
+   "liab": 2195.1,
+   "equity": 3262.5,
+   "dps": null,
+   "payout": 148.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 442.9,
+   "op": null,
+   "ni": 155.5,
+   "assets": 5268.7,
+   "liab": 2074.4,
+   "equity": 3194.3,
+   "dps": 1.12,
+   "payout": 133.5,
+   "yield": null,
+   "dps_adj": 1.12
+  },
+  {
+   "p": 2024,
+   "rev": 431.8,
+   "op": null,
+   "ni": 162.4,
+   "assets": 5216.4,
+   "liab": 2075.0,
+   "equity": 3141.4,
+   "dps": 1.155,
+   "payout": 133.4,
+   "yield": null,
+   "dps_adj": 1.155
+  },
+  {
+   "p": 2025,
+   "rev": 454.1,
+   "op": null,
+   "ni": 96.5,
+   "assets": 5717.3,
+   "liab": 2683.8,
+   "equity": 3033.5,
+   "dps": 1.16,
+   "payout": 226.7,
+   "yield": null,
+   "dps_adj": 1.16
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 105.9,
+   "op": null,
+   "ni": 35.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 108.4,
+   "op": null,
+   "ni": 35.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 112.1,
+   "op": null,
+   "ni": 26.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 108.7,
+   "op": null,
+   "ni": 16.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 113.0,
+   "op": null,
+   "ni": 20.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 114.2,
+   "op": null,
+   "ni": 26.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 118.3,
+   "op": null,
+   "ni": 33.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 121.4,
+   "op": null,
+   "ni": 46.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 122.3,
+   "op": null,
+   "ni": 39.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 121.9,
+   "op": null,
+   "ni": 27.1
+  }
+ ]
+}

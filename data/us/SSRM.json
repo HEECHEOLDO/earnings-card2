@@ -1,0 +1,181 @@
+{
+ "name": "SSRM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SSR MINING INC.",
+ "code": "SSRM",
+ "cik": [
+  "0000921638"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 606.9,
+   "op": 118.4,
+   "ni": 102.8,
+   "assets": 1691.5,
+   "liab": null,
+   "equity": 1043.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 853.1,
+   "op": 188.3,
+   "ni": 151.5,
+   "assets": 5177.3,
+   "liab": 1326.9,
+   "equity": 3847.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1474.2,
+   "op": 444.4,
+   "ni": 368.1,
+   "assets": 5211.4,
+   "liab": 1158.9,
+   "equity": 4052.5,
+   "dps": null,
+   "payout": 11.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1148.0,
+   "op": 190.3,
+   "ni": 194.1,
+   "assets": 5254.7,
+   "liab": 1128.5,
+   "equity": 4126.2,
+   "dps": null,
+   "payout": 30.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1415.4,
+   "op": -130.2,
+   "ni": -98.0,
+   "assets": 5385.8,
+   "liab": 1081.6,
+   "equity": 4304.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 987.0,
+   "op": -322.3,
+   "ni": -261.3,
+   "assets": 5189.0,
+   "liab": 1242.2,
+   "equity": 3946.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1603.2,
+   "op": 461.4,
+   "ni": 395.8,
+   "assets": 6093.9,
+   "liab": 1779.6,
+   "equity": 4314.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 184.8,
+   "op": 10.7,
+   "ni": 9.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 257.4,
+   "op": 9.0,
+   "ni": 10.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 323.2,
+   "op": 34.4,
+   "ni": 5.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 316.6,
+   "op": 106.8,
+   "ni": 58.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 405.5,
+   "op": 168.1,
+   "ni": 90.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 385.8,
+   "op": 124.9,
+   "ni": 65.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 521.7,
+   "op": 61.6,
+   "ni": 181.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 581.8,
+   "op": 300.4,
+   "ni": -106.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 443.8,
+   "op": 191.7,
+   "ni": 97.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 447.7,
+   "op": 122.1,
+   "ni": 79.9
+  }
+ ]
+}

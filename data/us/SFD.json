@@ -1,0 +1,220 @@
+{
+ "name": "SFD",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SMITHFIELD FOODS, INC.",
+ "code": "SFD",
+ "cik": [
+  "0000091388"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2010,
+   "rev": 11202.6,
+   "op": 62.8,
+   "ni": -101.4,
+   "assets": 7708.9,
+   "liab": null,
+   "equity": 2755.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2011,
+   "rev": 12202.7,
+   "op": 1095.0,
+   "ni": 521.0,
+   "assets": 7611.8,
+   "liab": null,
+   "equity": 3545.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2012,
+   "rev": 13094.3,
+   "op": 722.6,
+   "ni": 361.3,
+   "assets": 7422.2,
+   "liab": null,
+   "equity": 3387.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2013,
+   "rev": 13896.1,
+   "op": 338.5,
+   "ni": 120.7,
+   "assets": 9954.8,
+   "liab": null,
+   "equity": 4231.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2014,
+   "rev": 15031.3,
+   "op": 931.6,
+   "ni": 556.1,
+   "assets": 10131.5,
+   "liab": null,
+   "equity": 4539.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2015,
+   "rev": 14438.4,
+   "op": 793.8,
+   "ni": 452.3,
+   "assets": 9894.0,
+   "liab": null,
+   "equity": 4820.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 16199.0,
+   "op": 1117.0,
+   "ni": 870.0,
+   "assets": null,
+   "liab": null,
+   "equity": 7374.0,
+   "dps": null,
+   "payout": 57.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 14640.0,
+   "op": -56.0,
+   "ni": 17.0,
+   "assets": 13317.0,
+   "liab": null,
+   "equity": 7241.0,
+   "dps": null,
+   "payout": 1900.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 14142.0,
+   "op": 1118.0,
+   "ni": 953.0,
+   "assets": 11054.0,
+   "liab": null,
+   "equity": 5834.0,
+   "dps": null,
+   "payout": 30.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 15531.0,
+   "op": 1292.0,
+   "ni": 987.0,
+   "assets": 12177.0,
+   "liab": null,
+   "equity": 6801.0,
+   "dps": 1,
+   "payout": 40.1,
+   "yield": null,
+   "dps_adj": 1.0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3412.0,
+   "op": 334.0,
+   "ni": 301.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3334.0,
+   "op": 285.0,
+   "ni": 291.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 3952.0,
+   "op": 336.0,
+   "ni": 205.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3771.0,
+   "op": 321.0,
+   "ni": 224.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3786.0,
+   "op": 260.0,
+   "ni": 188.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3747.0,
+   "op": 310.0,
+   "ni": 248.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 4227.0,
+   "op": 401.0,
+   "ni": 327.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3800.0,
+   "op": 333.0,
+   "ni": 246.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3700.0,
+   "op": 290.0,
+   "ni": 238.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3437.0,
+   "op": 127.0,
+   "ni": 89.0
+  }
+ ]
+}

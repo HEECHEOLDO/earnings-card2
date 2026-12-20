@@ -1,0 +1,220 @@
+{
+ "name": "MDGL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MADRIGAL PHARMACEUTICALS, INC.",
+ "code": "MDGL",
+ "cik": [
+  "0001157601"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2012,
+   "rev": 0.1,
+   "op": -60.9,
+   "ni": -62.8,
+   "assets": 103.0,
+   "liab": 28.0,
+   "equity": 75.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 0.0,
+   "op": -32.1,
+   "ni": -31.2,
+   "assets": 192.3,
+   "liab": 10.1,
+   "equity": 182.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 0.0,
+   "op": -40.7,
+   "ni": -32.8,
+   "assets": 485.4,
+   "liab": 8.4,
+   "equity": 477.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 0.0,
+   "op": -95.0,
+   "ni": -83.9,
+   "assets": 442.1,
+   "liab": 25.5,
+   "equity": 416.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 0.0,
+   "op": -206.7,
+   "ni": -202.2,
+   "assets": 287.0,
+   "liab": 47.0,
+   "equity": 240.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 0.0,
+   "op": -242.5,
+   "ni": -241.8,
+   "assets": 273.3,
+   "liab": 77.2,
+   "equity": 196.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 0.0,
+   "op": -293.6,
+   "ni": -295.4,
+   "assets": 362.6,
+   "liab": 165.2,
+   "equity": 197.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 0.0,
+   "op": -380.5,
+   "ni": -373.6,
+   "assets": 640.5,
+   "liab": 235.2,
+   "equity": 405.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 180.1,
+   "op": -497.9,
+   "ni": -465.9,
+   "assets": 1042.2,
+   "liab": 287.9,
+   "equity": 754.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 958.4,
+   "op": -300.1,
+   "ni": -288.3,
+   "assets": 1259.6,
+   "liab": 656.9,
+   "equity": 602.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2023,
+   "q": 3,
+   "rev": 0.0,
+   "op": -98.5,
+   "ni": -98.7
+  },
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 0.0,
+   "op": -152.0,
+   "ni": -147.5
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 14.6,
+   "op": -162.5,
+   "ni": -152.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 62.2,
+   "op": -116.3,
+   "ni": -107.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 137.2,
+   "op": -79.3,
+   "ni": -73.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 212.8,
+   "op": -47.2,
+   "ni": -42.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 287.3,
+   "op": -114.0,
+   "ni": -114.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 311.3,
+   "op": -92.7,
+   "ni": -94.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 364.3,
+   "op": -56.3,
+   "ni": -57.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 431.3,
+   "op": 56.0,
+   "ni": 55.4
+  }
+ ]
+}

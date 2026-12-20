@@ -1,0 +1,220 @@
+{
+ "name": "INSW",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "International Seaways, Inc.",
+ "code": "INSW",
+ "cik": [
+  "0001679049"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 398.3,
+   "op": 7.2,
+   "ni": -18.2,
+   "assets": 1662.5,
+   "liab": 483.0,
+   "equity": 1179.5,
+   "dps": 6.93,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 6.93
+  },
+  {
+   "p": 2017,
+   "rev": 290.1,
+   "op": -107.9,
+   "ni": -106.1,
+   "assets": 1664.5,
+   "liab": 578.8,
+   "equity": 1085.7,
+   "dps": 6.93,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 6.93
+  },
+  {
+   "p": 2018,
+   "rev": 270.4,
+   "op": -54.5,
+   "ni": -88.9,
+   "assets": 1848.6,
+   "liab": 838.7,
+   "equity": 1009.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 366.2,
+   "op": 55.2,
+   "ni": -0.8,
+   "assets": 1753.5,
+   "liab": 731.2,
+   "equity": 1022.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 421.6,
+   "op": 39.9,
+   "ni": -5.5,
+   "assets": 1586.5,
+   "liab": 614.5,
+   "equity": 972.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 272.5,
+   "op": -112.1,
+   "ni": -133.5,
+   "assets": 2346.8,
+   "liab": 1176.4,
+   "equity": 1169.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 864.7,
+   "op": 442.7,
+   "ni": 387.9,
+   "assets": 2615.3,
+   "liab": 1127.6,
+   "equity": 1487.8,
+   "dps": 1.42,
+   "payout": 18.0,
+   "yield": null,
+   "dps_adj": 1.42
+  },
+  {
+   "p": 2023,
+   "rev": 1071.8,
+   "op": 615.4,
+   "ni": 556.4,
+   "assets": 2521.8,
+   "liab": 805.1,
+   "equity": 1716.8,
+   "dps": 6.29,
+   "payout": 55.4,
+   "yield": null,
+   "dps_adj": 6.29
+  },
+  {
+   "p": 2024,
+   "rev": 951.6,
+   "op": 455.2,
+   "ni": 416.7,
+   "assets": 2636.4,
+   "liab": 780.3,
+   "equity": 1856.0,
+   "dps": 5.77,
+   "payout": 68.3,
+   "yield": null,
+   "dps_adj": 5.77
+  },
+  {
+   "p": 2025,
+   "rev": 843.3,
+   "op": 345.4,
+   "ni": 309.3,
+   "assets": 2668.6,
+   "liab": 648.4,
+   "equity": 2020.3,
+   "dps": 2.93,
+   "payout": 46.8,
+   "yield": null,
+   "dps_adj": 2.93
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 257.4,
+   "op": 154.8,
+   "ni": 144.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 225.2,
+   "op": 101.0,
+   "ni": 91.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 194.6,
+   "op": 45.0,
+   "ni": 35.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 183.4,
+   "op": 59.2,
+   "ni": 49.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 195.6,
+   "op": 69.4,
+   "ni": 61.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 196.4,
+   "op": 78.7,
+   "ni": 70.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 267.9,
+   "op": 138.2,
+   "ni": 127.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 325.5,
+   "op": 288.6,
+   "ni": 286.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 467.3,
+   "op": 301.3,
+   "ni": 294.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 483.2,
+   "op": 351.3,
+   "ni": 344.2
+  }
+ ]
+}

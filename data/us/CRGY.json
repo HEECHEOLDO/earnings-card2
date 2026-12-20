@@ -1,0 +1,181 @@
+{
+ "name": "CRGY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Crescent Energy Company",
+ "code": "CRGY",
+ "cik": [
+  "0001866175"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 1087.2,
+   "op": 227.1,
+   "ni": 0.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 754.2,
+   "op": -373.6,
+   "ni": 0.0,
+   "assets": 3907.4,
+   "liab": 1014.2,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1477.0,
+   "op": 483.7,
+   "ni": -19.4,
+   "assets": 5157.5,
+   "liab": 2137.8,
+   "equity": 694.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3057.1,
+   "op": 1284.2,
+   "ni": 96.7,
+   "assets": 6019.8,
+   "liab": 2720.9,
+   "equity": 862.3,
+   "dps": null,
+   "payout": 28.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2382.6,
+   "op": 324.7,
+   "ni": 67.6,
+   "assets": 6803.3,
+   "liab": 3167.6,
+   "equity": 1734.5,
+   "dps": null,
+   "payout": 50.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2930.9,
+   "op": 218.5,
+   "ni": -114.6,
+   "assets": 9160.6,
+   "liab": 4792.7,
+   "equity": 3139.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3579.8,
+   "op": 229.3,
+   "ni": 132.9,
+   "assets": 12443.2,
+   "liab": 7277.8,
+   "equity": 5165.4,
+   "dps": null,
+   "payout": 86.6,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 653.3,
+   "op": 119.4,
+   "ni": 37.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 744.9,
+   "op": -7.4,
+   "ni": -9.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 875.3,
+   "op": -27.5,
+   "ni": -118.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 950.2,
+   "op": 172.2,
+   "ni": -2.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 898.0,
+   "op": 79.6,
+   "ni": 153.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 866.6,
+   "op": 30.8,
+   "ni": -9.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 865.0,
+   "op": -53.4,
+   "ni": -8.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1182.8,
+   "op": 327.5,
+   "ni": -419.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1395.0,
+   "op": 581.0,
+   "ni": 492.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1351.2,
+   "op": 478.7,
+   "ni": -2.2
+  }
+ ]
+}

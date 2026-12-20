@@ -1,0 +1,220 @@
+{
+ "name": "SMTC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SEMTECH CORP",
+ "code": "SMTC",
+ "cik": [
+  "0000088941"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 1,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 544.3,
+   "op": 84.1,
+   "ni": 54.7,
+   "assets": 1011.5,
+   "liab": null,
+   "equity": 605.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 587.8,
+   "op": 66.6,
+   "ni": 34.6,
+   "assets": 1086.1,
+   "liab": null,
+   "equity": 665.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 627.2,
+   "op": 105.5,
+   "ni": 69.6,
+   "assets": 1062.8,
+   "liab": null,
+   "equity": 682.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 547.5,
+   "op": 52.0,
+   "ni": 31.9,
+   "assets": 1052.4,
+   "liab": null,
+   "equity": 677.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 595.1,
+   "op": 75.0,
+   "ni": 59.9,
+   "assets": 1082.1,
+   "liab": null,
+   "equity": 699.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 740.9,
+   "op": 145.0,
+   "ni": 125.6,
+   "assets": 1130.9,
+   "liab": null,
+   "equity": 737.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 756.5,
+   "op": 92.8,
+   "ni": 61.4,
+   "assets": 2569.6,
+   "liab": null,
+   "equity": 756.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 868.8,
+   "op": -944.3,
+   "ni": -1092.0,
+   "assets": 1373.7,
+   "liab": null,
+   "equity": -307.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 909.3,
+   "op": 49.9,
+   "ni": -161.9,
+   "assets": 1419.3,
+   "liab": null,
+   "equity": 565.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1050.0,
+   "op": 32.6,
+   "ni": -40.4,
+   "assets": 1865.3,
+   "liab": null,
+   "equity": 852.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 215.4,
+   "op": 7.8,
+   "ni": -170.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 236.8,
+   "op": 17.8,
+   "ni": -7.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 251.0,
+   "op": 21.2,
+   "ni": 39.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 251.1,
+   "op": 36.0,
+   "ni": 19.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 257.6,
+   "op": -16.2,
+   "ni": -27.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 267.0,
+   "op": 31.1,
+   "ni": -2.9
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 274.4,
+   "op": -18.3,
+   "ni": -29.8
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 291.0,
+   "op": 25.8,
+   "ni": 26.6
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 341.9,
+   "op": 55.8,
+   "ni": 160.1
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 423.0,
+   "op": 111.1,
+   "ni": 98.6
+  }
+ ]
+}

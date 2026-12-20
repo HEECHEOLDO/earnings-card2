@@ -1,0 +1,220 @@
+{
+ "name": "IOVA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "IOVANCE BIOTHERAPEUTICS, INC.",
+ "code": "IOVA",
+ "cik": [
+  "0001425205"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2012,
+   "rev": 0.0,
+   "op": -8.1,
+   "ni": -3.3,
+   "assets": 0.0,
+   "liab": null,
+   "equity": -11.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2013,
+   "rev": 0.0,
+   "op": -22.6,
+   "ni": -25.4,
+   "assets": 19.9,
+   "liab": null,
+   "equity": 17.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2014,
+   "rev": 0.0,
+   "op": -12.0,
+   "ni": -12.0,
+   "assets": 46.5,
+   "liab": null,
+   "equity": 44.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2015,
+   "rev": 0.0,
+   "op": -27.9,
+   "ni": -27.7,
+   "assets": 105.7,
+   "liab": null,
+   "equity": 104.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2016,
+   "rev": 0.0,
+   "op": -53.6,
+   "ni": -52.9,
+   "assets": 171.9,
+   "liab": null,
+   "equity": 166.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 0.0,
+   "op": -92.9,
+   "ni": -92.1,
+   "assets": 155.4,
+   "liab": 9.9,
+   "equity": 145.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 0.0,
+   "op": -128.3,
+   "ni": -123.6,
+   "assets": 480.8,
+   "liab": 14.6,
+   "equity": 466.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1.2,
+   "op": -460.6,
+   "ni": -444.0,
+   "assets": 780.4,
+   "liab": 195.7,
+   "equity": 584.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 164.1,
+   "op": -395.3,
+   "ni": -372.2,
+   "assets": 910.4,
+   "liab": 200.0,
+   "equity": 710.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 263.5,
+   "op": -403.4,
+   "ni": -391.0,
+   "assets": 913.2,
+   "liab": 214.6,
+   "equity": 698.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 31.1,
+   "op": -101.9,
+   "ni": -97.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 58.6,
+   "op": -89.1,
+   "ni": -83.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 73.7,
+   "op": -86.6,
+   "ni": -78.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 49.3,
+   "op": -121.2,
+   "ni": -116.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 60.0,
+   "op": -113.8,
+   "ni": -111.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 67.5,
+   "op": -94.9,
+   "ni": -91.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 86.8,
+   "op": -73.5,
+   "ni": -71.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 71.4,
+   "op": -81.0,
+   "ni": -79.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 99.3,
+   "op": -51.9,
+   "ni": -47.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 121.5,
+   "op": -24.0,
+   "ni": -22.3
+  }
+ ]
+}

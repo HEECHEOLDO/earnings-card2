@@ -1,0 +1,220 @@
+{
+ "name": "LRN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "STRIDE, INC.",
+ "code": "LRN",
+ "cik": [
+  "0001157408"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 888.5,
+   "op": 13.1,
+   "ni": 0.5,
+   "assets": 735.3,
+   "liab": 160.2,
+   "equity": 574.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 917.7,
+   "op": 25.5,
+   "ni": 27.6,
+   "assets": 742.0,
+   "liab": 154.8,
+   "equity": 587.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1015.8,
+   "op": 45.5,
+   "ni": 37.2,
+   "assets": 819.6,
+   "liab": 186.2,
+   "equity": 633.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1040.8,
+   "op": 32.5,
+   "ni": 24.5,
+   "assets": 1073.3,
+   "liab": 397.9,
+   "equity": 675.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1536.8,
+   "op": 110.5,
+   "ni": 71.5,
+   "assets": 1577.3,
+   "liab": 772.6,
+   "equity": 804.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1686.7,
+   "op": 156.6,
+   "ni": 107.1,
+   "assets": 1643.5,
+   "liab": 831.0,
+   "equity": 812.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1837.4,
+   "op": 165.5,
+   "ni": 126.9,
+   "assets": 1760.7,
+   "liab": 813.4,
+   "equity": 947.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2040.1,
+   "op": 249.6,
+   "ni": 204.2,
+   "assets": 1920.5,
+   "liab": 744.4,
+   "equity": 1176.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2405.3,
+   "op": 360.1,
+   "ni": 287.9,
+   "assets": 2294.0,
+   "liab": 814.3,
+   "equity": 1527.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 2518.1,
+   "op": 450.8,
+   "ni": 338.2,
+   "assets": 2531.0,
+   "liab": 859.2,
+   "equity": 1671.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 534.2,
+   "op": 73.7,
+   "ni": 62.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 551.1,
+   "op": 47.3,
+   "ni": 40.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 587.2,
+   "op": 125.1,
+   "ni": 96.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 613.4,
+   "op": 130.8,
+   "ni": 99.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 653.6,
+   "op": 56.9,
+   "ni": 51.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 620.9,
+   "op": 69.0,
+   "ni": 68.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 631.3,
+   "op": 146.9,
+   "ni": 99.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 629.9,
+   "op": 129.1,
+   "ni": 88.5
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 636.1,
+   "op": 105.9,
+   "ni": 81.4
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 639.4,
+   "op": 84.3,
+   "ni": 64.9
+  }
+ ]
+}

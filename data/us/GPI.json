@@ -1,0 +1,220 @@
+{
+ "name": "GPI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Group 1 Automotive, Inc",
+ "code": "GPI",
+ "cik": [
+  "0001031203"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 10887.6,
+   "op": 340.2,
+   "ni": 147.1,
+   "assets": 4461.9,
+   "liab": null,
+   "equity": 930.2,
+   "dps": 0.91,
+   "payout": 13.6,
+   "yield": null,
+   "dps_adj": 0.91
+  },
+  {
+   "p": 2017,
+   "rev": 11123.7,
+   "op": 341.9,
+   "ni": 213.4,
+   "assets": 4871.1,
+   "liab": null,
+   "equity": 1124.3,
+   "dps": 0.97,
+   "payout": 9.6,
+   "yield": null,
+   "dps_adj": 0.97
+  },
+  {
+   "p": 2018,
+   "rev": 11601.4,
+   "op": 341.1,
+   "ni": 157.8,
+   "assets": 5001.1,
+   "liab": null,
+   "equity": 1095.7,
+   "dps": 1.04,
+   "payout": 13.2,
+   "yield": null,
+   "dps_adj": 1.04
+  },
+  {
+   "p": 2019,
+   "rev": 11597.9,
+   "op": 358.3,
+   "ni": 174.0,
+   "assets": 5570.2,
+   "liab": null,
+   "equity": 1255.7,
+   "dps": 0.52,
+   "payout": 11.7,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2020,
+   "rev": 10600.2,
+   "op": 495.7,
+   "ni": 286.5,
+   "assets": 5089.4,
+   "liab": null,
+   "equity": 1449.6,
+   "dps": 0.6,
+   "payout": 3.8,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2021,
+   "rev": 13481.9,
+   "op": 884.4,
+   "ni": 552.1,
+   "assets": 5749.4,
+   "liab": null,
+   "equity": 1825.2,
+   "dps": 1.33,
+   "payout": 4.3,
+   "yield": null,
+   "dps_adj": 1.33
+  },
+  {
+   "p": 2022,
+   "rev": 16222.1,
+   "op": 1091.4,
+   "ni": 751.5,
+   "assets": 6717.5,
+   "liab": null,
+   "equity": 2237.5,
+   "dps": 1.5,
+   "payout": 3.2,
+   "yield": null,
+   "dps_adj": 1.5
+  },
+  {
+   "p": 2023,
+   "rev": 17873.7,
+   "op": 968.6,
+   "ni": 601.6,
+   "assets": 7774.1,
+   "liab": null,
+   "equity": 2674.4,
+   "dps": 1.8,
+   "payout": 4.2,
+   "yield": null,
+   "dps_adj": 1.8
+  },
+  {
+   "p": 2024,
+   "rev": 19934.3,
+   "op": 909.1,
+   "ni": 498.1,
+   "assets": 9824.2,
+   "liab": null,
+   "equity": 2974.3,
+   "dps": 1.88,
+   "payout": 5.1,
+   "yield": null,
+   "dps_adj": 1.88
+  },
+  {
+   "p": 2025,
+   "rev": 22571.4,
+   "op": 734.0,
+   "ni": 325.2,
+   "assets": 10349.6,
+   "liab": null,
+   "equity": 2789.1,
+   "dps": 2,
+   "payout": 7.9,
+   "yield": null,
+   "dps_adj": 2.0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 4696.4,
+   "op": 241.1,
+   "ni": 138.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 5221.4,
+   "op": 231.6,
+   "ni": 117.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 5546.0,
+   "op": 193.8,
+   "ni": 94.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 5505.3,
+   "op": 233.9,
+   "ni": 128.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 5703.5,
+   "op": 253.0,
+   "ni": 140.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 5782.7,
+   "op": 107.8,
+   "ni": 13.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 5579.9,
+   "op": 139.3,
+   "ni": 43.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 5407.1,
+   "op": 242.6,
+   "ni": 130.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 5385.1,
+   "op": 203.1,
+   "ni": 103.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 5396.7,
+   "op": 200.7,
+   "ni": 102.9
+  }
+ ]
+}

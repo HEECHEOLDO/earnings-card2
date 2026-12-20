@@ -1,0 +1,168 @@
+{
+ "name": "NESR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "NATIONAL ENERGY SERVICES REUNITED CORP.",
+ "code": "NESR",
+ "cik": [
+  "0001698514"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 834.2,
+   "op": 35.3,
+   "ni": 16.6,
+   "assets": 1686.5,
+   "liab": 826.6,
+   "equity": 859.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 876.7,
+   "op": -43.3,
+   "ni": -64.6,
+   "assets": 1831.3,
+   "liab": 1010.3,
+   "equity": 821.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 909.5,
+   "op": -0.9,
+   "ni": -36.4,
+   "assets": 1828.3,
+   "liab": 1026.0,
+   "equity": 802.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1145.9,
+   "op": 80.7,
+   "ni": 12.6,
+   "assets": 1797.7,
+   "liab": 976.2,
+   "equity": 821.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1301.7,
+   "op": 137.7,
+   "ni": 76.3,
+   "assets": 1773.7,
+   "liab": 865.4,
+   "equity": 908.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1324.0,
+   "op": 98.3,
+   "ni": 51.1,
+   "assets": 1851.5,
+   "liab": 883.6,
+   "equity": 967.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 325.0,
+   "op": 34.1,
+   "ni": 18.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 336.2,
+   "op": 35.4,
+   "ni": 20.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 343.7,
+   "op": 43.6,
+   "ni": 26.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 303.1,
+   "op": 20.9,
+   "ni": 10.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 327.4,
+   "op": 27.1,
+   "ni": 15.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 295.3,
+   "op": 19.6,
+   "ni": 17.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 398.3,
+   "op": 30.7,
+   "ni": 7.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 404.6,
+   "op": 36.0,
+   "ni": 23.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 520.8,
+   "op": 64.8,
+   "ni": 44.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 504.7,
+   "op": 52.5,
+   "ni": 34.3
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "PVH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PVH CORP.",
+ "code": "PVH",
+ "cik": [
+  "0000078239"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 8203.1,
+   "op": 789.2,
+   "ni": 549.0,
+   "assets": 11067.9,
+   "liab": null,
+   "equity": 5249.8,
+   "dps": 0.15,
+   "payout": 2.2,
+   "yield": null,
+   "dps_adj": 0.15
+  },
+  {
+   "p": 2018,
+   "rev": 8914.8,
+   "op": 632.4,
+   "ni": 537.8,
+   "assets": 11885.7,
+   "liab": null,
+   "equity": 5681.2,
+   "dps": 0.15,
+   "payout": 2.2,
+   "yield": null,
+   "dps_adj": 0.15
+  },
+  {
+   "p": 2019,
+   "rev": 9656.8,
+   "op": 891.7,
+   "ni": 746.4,
+   "assets": 11863.7,
+   "liab": null,
+   "equity": 5985.1,
+   "dps": 0.15,
+   "payout": 1.6,
+   "yield": null,
+   "dps_adj": 0.15
+  },
+  {
+   "p": 2020,
+   "rev": 9909.0,
+   "op": 558.7,
+   "ni": 417.3,
+   "assets": 13631.0,
+   "liab": null,
+   "equity": 4676.2,
+   "dps": 0.15,
+   "payout": 2.7,
+   "yield": null,
+   "dps_adj": 0.15
+  },
+  {
+   "p": 2021,
+   "rev": 7132.6,
+   "op": -1071.7,
+   "ni": -1136.1,
+   "assets": 13293.5,
+   "liab": null,
+   "equity": 4730.3,
+   "dps": 0.0375,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.0375
+  },
+  {
+   "p": 2022,
+   "rev": 9154.7,
+   "op": 1076.9,
+   "ni": 952.3,
+   "assets": 12396.8,
+   "liab": null,
+   "equity": 5288.8,
+   "dps": 0.0375,
+   "payout": 0.3,
+   "yield": null,
+   "dps_adj": 0.0375
+  },
+  {
+   "p": 2023,
+   "rev": 9024.2,
+   "op": 470.7,
+   "ni": 200.4,
+   "assets": 11768.3,
+   "liab": null,
+   "equity": 5012.7,
+   "dps": 0.15,
+   "payout": 5.0,
+   "yield": null,
+   "dps_adj": 0.15
+  },
+  {
+   "p": 2024,
+   "rev": 9217.7,
+   "op": 928.8,
+   "ni": 663.6,
+   "assets": 11172.9,
+   "liab": null,
+   "equity": 5118.9,
+   "dps": 0.15,
+   "payout": 1.4,
+   "yield": null,
+   "dps_adj": 0.15
+  },
+  {
+   "p": 2025,
+   "rev": 8652.9,
+   "op": 772.3,
+   "ni": 598.5,
+   "assets": 11421.2,
+   "liab": null,
+   "equity": 4879.0,
+   "dps": 0.15,
+   "payout": 1.4,
+   "yield": null,
+   "dps_adj": 0.15
+  },
+  {
+   "p": 2026,
+   "rev": 8950.2,
+   "op": 230.6,
+   "ni": 25.3,
+   "assets": 11194.0,
+   "liab": null,
+   "equity": 4693.3,
+   "dps": 0.15,
+   "payout": 29.6,
+   "yield": null,
+   "dps_adj": 0.15
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2074.3,
+   "op": 173.9,
+   "ni": 158.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2255.1,
+   "op": 183.1,
+   "ni": 131.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2371.6,
+   "op": 210.2,
+   "ni": 157.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1983.6,
+   "op": -332.2,
+   "ni": -44.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2167.2,
+   "op": 133.2,
+   "ni": 224.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2294.3,
+   "op": 180.8,
+   "ni": 4.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 2505.1,
+   "op": 248.8,
+   "ni": -158.3
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 2025.1,
+   "op": 124.3,
+   "ni": 88.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 2097.0,
+   "op": -190.9,
+   "ni": -102.9
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 2272.5,
+   "op": 177.1,
+   "ni": 61.4
+  }
+ ]
+}

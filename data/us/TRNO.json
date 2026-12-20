@@ -1,0 +1,220 @@
+{
+ "name": "TRNO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Terreno Realty Corp",
+ "code": "TRNO",
+ "cik": [
+  "0001476150"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 108.4,
+   "op": -6.1,
+   "ni": 15.1,
+   "assets": 1279.0,
+   "liab": 467.2,
+   "equity": 811.8,
+   "dps": null,
+   "payout": 219.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 132.5,
+   "op": 14.0,
+   "ni": 53.1,
+   "assets": 1567.9,
+   "liab": 540.4,
+   "equity": 1027.5,
+   "dps": null,
+   "payout": 78.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 151.7,
+   "op": 14.1,
+   "ni": 63.3,
+   "assets": 1796.5,
+   "liab": 548.7,
+   "equity": 1247.8,
+   "dps": null,
+   "payout": 81.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 171.0,
+   "op": -3.3,
+   "ni": 55.5,
+   "assets": 2108.5,
+   "liab": 591.3,
+   "equity": 1517.1,
+   "dps": 1.02,
+   "payout": 114.5,
+   "yield": null,
+   "dps_adj": 1.02
+  },
+  {
+   "p": 2020,
+   "rev": 186.9,
+   "op": 11.6,
+   "ni": 79.8,
+   "assets": 2139.8,
+   "liab": 551.6,
+   "equity": 1588.2,
+   "dps": 1.12,
+   "payout": 93.7,
+   "yield": null,
+   "dps_adj": 1.12
+  },
+  {
+   "p": 2021,
+   "rev": 221.9,
+   "op": -0.6,
+   "ni": 87.3,
+   "assets": 2924.2,
+   "liab": 866.3,
+   "equity": 2058.0,
+   "dps": 1.26,
+   "payout": 97.0,
+   "yield": null,
+   "dps_adj": 1.26
+  },
+  {
+   "p": 2022,
+   "rev": 276.2,
+   "op": 89.1,
+   "ni": 198.0,
+   "assets": 3164.4,
+   "liab": 934.6,
+   "equity": 2229.9,
+   "dps": 1.48,
+   "payout": 54.2,
+   "yield": null,
+   "dps_adj": 1.48
+  },
+  {
+   "p": 2023,
+   "rev": 323.6,
+   "op": 18.3,
+   "ni": 151.5,
+   "assets": 3904.7,
+   "liab": 990.0,
+   "equity": 2914.6,
+   "dps": 1.7,
+   "payout": 89.7,
+   "yield": null,
+   "dps_adj": 1.7
+  },
+  {
+   "p": 2024,
+   "rev": 382.6,
+   "op": 36.5,
+   "ni": 184.5,
+   "assets": 4770.2,
+   "liab": 1107.8,
+   "equity": 3662.3,
+   "dps": 1.88,
+   "payout": 94.8,
+   "yield": null,
+   "dps_adj": 1.88
+  },
+  {
+   "p": 2025,
+   "rev": 476.4,
+   "op": 210.9,
+   "ni": 403.0,
+   "assets": 5388.1,
+   "liab": 1241.8,
+   "equity": 4146.3,
+   "dps": 2.02,
+   "payout": 50.6,
+   "yield": null,
+   "dps_adj": 2.02
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 94.2,
+   "op": -1.2,
+   "ni": 35.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 99.6,
+   "op": -2.6,
+   "ni": 36.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 103.7,
+   "op": 36.9,
+   "ni": 76.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 110.4,
+   "op": 5.1,
+   "ni": 48.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 112.2,
+   "op": 49.5,
+   "ni": 93.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 116.2,
+   "op": 55.4,
+   "ni": 103.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 137.5,
+   "op": 100.8,
+   "ni": 158.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 124.4,
+   "op": 18.7,
+   "ni": 69.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 124.7,
+   "op": 5.5,
+   "ni": 57.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 132.2,
+   "op": 12.3,
+   "ni": 68.1
+  }
+ ]
+}

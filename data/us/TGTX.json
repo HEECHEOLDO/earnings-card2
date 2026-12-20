@@ -1,0 +1,220 @@
+{
+ "name": "TGTX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TG THERAPEUTICS, INC.",
+ "code": "TGTX",
+ "cik": [
+  "0001001316"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 0.2,
+   "op": -79.0,
+   "ni": -78.3,
+   "assets": 54.8,
+   "liab": 18.9,
+   "equity": 35.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 0.2,
+   "op": -118.7,
+   "ni": -118.5,
+   "assets": 97.4,
+   "liab": 30.4,
+   "equity": 67.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 0.2,
+   "op": -174.4,
+   "ni": -173.5,
+   "assets": 83.6,
+   "liab": 59.6,
+   "equity": 24.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 0.2,
+   "op": -169.1,
+   "ni": -172.9,
+   "assets": 163.0,
+   "liab": 124.4,
+   "equity": 38.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 0.2,
+   "op": -273.6,
+   "ni": -279.4,
+   "assets": 625.6,
+   "liab": 106.3,
+   "equity": 519.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 6.7,
+   "op": -344.8,
+   "ni": -348.1,
+   "assets": 379.6,
+   "liab": 142.5,
+   "equity": 237.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2.8,
+   "op": -218.3,
+   "ni": -223.8,
+   "assets": 193.6,
+   "liab": 135.0,
+   "equity": 58.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 233.7,
+   "op": 20.6,
+   "ni": 12.7,
+   "assets": 329.6,
+   "liab": 169.1,
+   "equity": 40.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 329.0,
+   "op": 41.9,
+   "ni": 23.4,
+   "assets": 577.7,
+   "liab": 355.3,
+   "equity": 222.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 616.3,
+   "op": 123.3,
+   "ni": 447.2,
+   "assets": 1063.3,
+   "liab": 415.2,
+   "equity": 648.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 73.5,
+   "op": 8.8,
+   "ni": 6.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 83.9,
+   "op": 12.4,
+   "ni": 3.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 108.2,
+   "op": 29.9,
+   "ni": 23.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 120.9,
+   "op": 8.6,
+   "ni": 5.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 141.1,
+   "op": 34.8,
+   "ni": 28.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 161.7,
+   "op": 29.4,
+   "ni": 390.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 192.6,
+   "op": 50.5,
+   "ni": 23.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 204.9,
+   "op": 34.8,
+   "ni": 19.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 240.3,
+   "op": 21.7,
+   "ni": 7.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 259.9,
+   "op": 85.9,
+   "ni": 55.5
+  }
+ ]
+}

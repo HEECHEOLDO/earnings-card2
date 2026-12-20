@@ -1,0 +1,155 @@
+{
+ "name": "VSTS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "VESTIS CORP",
+ "code": "VSTS",
+ "cik": [
+  "0001967649"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 2687.0,
+   "op": 192.2,
+   "ni": 141.7,
+   "assets": null,
+   "liab": null,
+   "equity": 2335.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2825.3,
+   "op": 217.9,
+   "ni": 213.2,
+   "assets": 3157.1,
+   "liab": 2279.8,
+   "equity": 877.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2805.8,
+   "op": 158.0,
+   "ni": 21.0,
+   "assets": 2906.9,
+   "liab": 2029.3,
+   "equity": 903.1,
+   "dps": 0.035,
+   "payout": 65.8,
+   "yield": null,
+   "dps_adj": 0.035
+  },
+  {
+   "p": 2025,
+   "rev": 2734.8,
+   "op": 64.4,
+   "ni": -40.2,
+   "assets": 2906.9,
+   "liab": 2041.3,
+   "equity": 865.6,
+   "dps": 0.035,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.035
+  },
+  {
+   "p": 2026,
+   "rev": 2646.3,
+   "op": 125.2,
+   "ni": 22.9,
+   "assets": 2839.1,
+   "liab": 1944.1,
+   "equity": 895.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 698.2,
+   "op": 37.5,
+   "ni": 5.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 684.3,
+   "op": 29.8,
+   "ni": -2.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 683.8,
+   "op": 30.4,
+   "ni": 0.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 665.2,
+   "op": -8.6,
+   "ni": -27.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 673.8,
+   "op": 25.0,
+   "ni": -0.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 712.0,
+   "op": 17.6,
+   "ni": -12.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 663.4,
+   "op": 16.6,
+   "ni": -6.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 659.4,
+   "op": 26.8,
+   "ni": 2.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 661.7,
+   "op": 37.2,
+   "ni": 11.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 661.8,
+   "op": 44.6,
+   "ni": 15.7
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "name": "ACT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Enact Holdings, Inc.",
+ "code": "ACT",
+ "cik": [
+  "0001823529"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 978.9,
+   "op": 718.2,
+   "ni": 677.6,
+   "assets": null,
+   "liab": null,
+   "equity": 3827.1,
+   "dps": null,
+   "payout": 36.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1106.5,
+   "op": 472.4,
+   "ni": 370.4,
+   "assets": 5652.7,
+   "liab": 1770.9,
+   "equity": 3881.8,
+   "dps": null,
+   "payout": 118.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1117.9,
+   "op": 695.2,
+   "ni": 546.7,
+   "assets": 5865.8,
+   "liab": 1760.2,
+   "equity": 4105.5,
+   "dps": null,
+   "payout": 36.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1095.0,
+   "op": 898.2,
+   "ni": 704.2,
+   "assets": 5709.1,
+   "liab": 1608.2,
+   "equity": 4100.9,
+   "dps": 1.54,
+   "payout": 35.6,
+   "yield": null,
+   "dps_adj": 1.54
+  },
+  {
+   "p": 2023,
+   "rev": 1153.7,
+   "op": 851.5,
+   "ni": 665.5,
+   "assets": 6190.5,
+   "liab": 1558.1,
+   "equity": 4632.3,
+   "dps": 1.33,
+   "payout": 32.0,
+   "yield": null,
+   "dps_adj": 1.33
+  },
+  {
+   "p": 2024,
+   "rev": 1201.8,
+   "op": 878.1,
+   "ni": 688.1,
+   "assets": 6521.5,
+   "liab": 1525.4,
+   "equity": 4996.1,
+   "dps": 0.715,
+   "payout": 16.2,
+   "yield": null,
+   "dps_adj": 0.715
+  },
+  {
+   "p": 2025,
+   "rev": 1235.8,
+   "op": 858.8,
+   "ni": 674.2,
+   "assets": 6893.5,
+   "liab": 1538.3,
+   "equity": 5355.2,
+   "dps": 0.815,
+   "payout": 17.9,
+   "yield": null,
+   "dps_adj": 0.815
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 298.8,
+   "op": 234.8,
+   "ni": 183.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 309.6,
+   "op": 229.5,
+   "ni": 180.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 301.8,
+   "op": 207.9,
+   "ni": 162.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 306.8,
+   "op": 211.4,
+   "ni": 165.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 304.9,
+   "op": 214.5,
+   "ni": 167.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 311.5,
+   "op": 209.8,
+   "ni": 163.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 312.7,
+   "op": 223.1,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 312.1,
+   "op": 213.4,
+   "ni": 167.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 317.3,
+   "op": 220.0,
+   "ni": 174.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 312.9,
+   "op": 203.0,
+   "ni": 158.9
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "FTI",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "TechnipFMC plc",
+ "code": "FTI",
+ "cik": [
+  "0001681459"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 9199.6,
+   "op": 766.1,
+   "ni": 371.1,
+   "assets": 18679.3,
+   "liab": null,
+   "equity": 5002.1,
+   "dps": null,
+   "payout": 30.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 15056.9,
+   "op": 1354.1,
+   "ni": 134.2,
+   "assets": 28263.7,
+   "liab": 14854.3,
+   "equity": 13367.4,
+   "dps": 0.13,
+   "payout": 45.2,
+   "yield": null,
+   "dps_adj": 0.13
+  },
+  {
+   "p": 2018,
+   "rev": 12552.9,
+   "op": -532.7,
+   "ni": -1910.8,
+   "assets": 24784.5,
+   "liab": 14357.1,
+   "equity": 10388.9,
+   "dps": 0.52,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2019,
+   "rev": 6950.2,
+   "op": -2105.4,
+   "ni": -2412.1,
+   "assets": 23518.8,
+   "liab": 15789.6,
+   "equity": 7688.1,
+   "dps": 0.52,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2020,
+   "rev": 6530.6,
+   "op": -3244.8,
+   "ni": -3237.9,
+   "assets": 19692.6,
+   "liab": 15434.6,
+   "equity": 4214.3,
+   "dps": 0.13,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.13
+  },
+  {
+   "p": 2021,
+   "rev": 6403.5,
+   "op": 183.4,
+   "ni": 14.4,
+   "assets": 10020.1,
+   "liab": 6601.7,
+   "equity": 3418.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 6700.4,
+   "op": 375.9,
+   "ni": -81.8,
+   "assets": 9444.3,
+   "liab": 6167.6,
+   "equity": 3276.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 7824.2,
+   "op": 658.2,
+   "ni": 51.9,
+   "assets": 9656.6,
+   "liab": 6484.5,
+   "equity": 3172.1,
+   "dps": 0.1,
+   "payout": 83.8,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2024,
+   "rev": 9083.3,
+   "op": 1157.3,
+   "ni": 855.3,
+   "assets": 9869.2,
+   "liab": 6730.8,
+   "equity": 3138.4,
+   "dps": 0.2,
+   "payout": 10.0,
+   "yield": null,
+   "dps_adj": 0.2
+  },
+  {
+   "p": 2025,
+   "rev": 9932.6,
+   "op": 1436.1,
+   "ni": 967.1,
+   "assets": 10118.2,
+   "liab": 6712.9,
+   "equity": 3405.3,
+   "dps": 0.2,
+   "payout": 8.5,
+   "yield": null,
+   "dps_adj": 0.2
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2325.6,
+   "op": 308.3,
+   "ni": 186.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2348.4,
+   "op": 322.5,
+   "ni": 278.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2367.3,
+   "op": 266.5,
+   "ni": 229.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2233.6,
+   "op": 278.1,
+   "ni": 143.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2534.7,
+   "op": 403.7,
+   "ni": 268.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2647.3,
+   "op": 438.1,
+   "ni": 310.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2517.0,
+   "op": 316.2,
+   "ni": 244.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2492.7,
+   "op": 386.1,
+   "ni": 259.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2763.1,
+   "op": 525.5,
+   "ni": 362.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2895.8,
+   "op": 564.0,
+   "ni": 418.7
+  }
+ ]
+}

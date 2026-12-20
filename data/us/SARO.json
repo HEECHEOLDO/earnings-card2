@@ -1,0 +1,142 @@
+{
+ "name": "SARO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "StandardAero, Inc.",
+ "code": "SARO",
+ "cik": [
+  "0002025410"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 4150.5,
+   "op": 262.6,
+   "ni": -21.0,
+   "assets": null,
+   "liab": null,
+   "equity": 1199.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4563.3,
+   "op": 337.4,
+   "ni": -35.1,
+   "assets": 5759.4,
+   "liab": 4612.7,
+   "equity": 1146.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 5237.2,
+   "op": 403.2,
+   "ni": 11.0,
+   "assets": 6213.6,
+   "liab": 3840.2,
+   "equity": 2373.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6062.5,
+   "op": 551.1,
+   "ni": 277.4,
+   "assets": 6557.4,
+   "liab": 3890.1,
+   "equity": 2667.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1347.2,
+   "op": 105.1,
+   "ni": 5.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1244.6,
+   "op": 98.0,
+   "ni": 16.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1409.6,
+   "op": 94.6,
+   "ni": -14.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1435.6,
+   "op": 128.9,
+   "ni": 62.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1528.9,
+   "op": 135.6,
+   "ni": 67.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1498.0,
+   "op": 137.3,
+   "ni": 68.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1600.0,
+   "op": 149.2,
+   "ni": 78.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1626.9,
+   "op": 143.1,
+   "ni": 79.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1599.7,
+   "op": 168.5,
+   "ni": 97.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1557.4,
+   "op": 161.1,
+   "ni": 92.8
+  }
+ ]
+}

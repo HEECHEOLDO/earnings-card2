@@ -1,0 +1,47 @@
+{
+ "name": "CSQR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CSQUARE, INC.",
+ "code": "CSQR",
+ "cik": [
+  "0002105398"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 212.7,
+   "op": 33.5,
+   "ni": -13.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 204.0,
+   "op": 26.4,
+   "ni": -29.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 215.6,
+   "op": 59.2,
+   "ni": -48.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 219.5,
+   "op": -14.6,
+   "ni": -88.1
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "name": "PURR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Hyperliquid Strategies Inc",
+ "code": "PURR",
+ "cik": [
+  "0002078856"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2026,
+   "rev": null,
+   "op": 500.6,
+   "ni": 305.5,
+   "assets": 3764.3,
+   "liab": 361.3,
+   "equity": 3403.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.0,
+   "op": -13.4,
+   "ni": -13.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.5,
+   "op": -287.5,
+   "ni": -304.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": null,
+   "op": 193.8,
+   "ni": 152.5
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": null,
+   "op": 607.8,
+   "ni": 470.9
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": null,
+   "op": 807.7,
+   "ni": 620.6
+  }
+ ]
+}

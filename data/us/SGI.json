@@ -1,0 +1,220 @@
+{
+ "name": "SGI",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "SOMNIGROUP INTERNATIONAL INC.",
+ "code": "SGI",
+ "cik": [
+  "0001206264"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3128.9,
+   "op": 413.4,
+   "ni": 190.6,
+   "assets": 2698.8,
+   "liab": 2733.1,
+   "equity": -41.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2754.4,
+   "op": 295.5,
+   "ni": 151.4,
+   "assets": 2694.0,
+   "liab": 2579.3,
+   "equity": 112.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2702.9,
+   "op": 256.3,
+   "ni": 100.5,
+   "assets": 2715.4,
+   "liab": 2497.9,
+   "equity": 217.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3106.0,
+   "op": 346.7,
+   "ni": 189.5,
+   "assets": 3061.8,
+   "liab": 2701.4,
+   "equity": 360.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3676.9,
+   "op": 532.1,
+   "ni": 348.8,
+   "assets": 3308.6,
+   "liab": 2795.1,
+   "equity": 504.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 4930.8,
+   "op": 912.3,
+   "ni": 624.5,
+   "assets": 4323.4,
+   "liab": 4028.4,
+   "equity": 285.8,
+   "dps": 0.32,
+   "payout": 10.1,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2022,
+   "rev": 4921.2,
+   "op": 680.6,
+   "ni": 455.7,
+   "assets": 4359.8,
+   "liab": 4372.1,
+   "equity": -22.1,
+   "dps": 0.4,
+   "payout": 15.5,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2023,
+   "rev": 4925.4,
+   "op": 607.2,
+   "ni": 368.1,
+   "assets": 4553.9,
+   "liab": 4220.5,
+   "equity": 323.4,
+   "dps": 0.44,
+   "payout": 21.1,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2024,
+   "rev": 4930.9,
+   "op": 634.2,
+   "ni": 384.3,
+   "assets": 5980.4,
+   "liab": 5412.1,
+   "equity": 559.0,
+   "dps": 0.52,
+   "payout": 24.1,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2025,
+   "rev": 7476.5,
+   "op": 754.9,
+   "ni": 384.1,
+   "assets": 11600.7,
+   "liab": 8483.8,
+   "equity": 3108.0,
+   "dps": 0.6,
+   "payout": 33.2,
+   "yield": null,
+   "dps_adj": 0.6
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1233.6,
+   "op": 173.3,
+   "ni": 106.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1300.0,
+   "op": 201.8,
+   "ni": 130.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1207.9,
+   "op": 127.6,
+   "ni": 71.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1604.7,
+   "op": 13.2,
+   "ni": -33.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1880.8,
+   "op": 179.9,
+   "ni": 99.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2122.6,
+   "op": 314.7,
+   "ni": 177.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1868.4,
+   "op": 247.1,
+   "ni": 140.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1801.5,
+   "op": 187.1,
+   "ni": 104.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1823.5,
+   "op": 201.7,
+   "ni": 110.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2350.8,
+   "op": 297.4,
+   "ni": 163.5
+  }
+ ]
+}

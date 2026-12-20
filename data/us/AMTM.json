@@ -1,0 +1,155 @@
+{
+ "name": "AMTM",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "AMENTUM HOLDINGS, INC.",
+ "code": "AMTM",
+ "cik": [
+  "0002011286"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 7676.0,
+   "op": 121.0,
+   "ni": -84.0,
+   "assets": null,
+   "liab": null,
+   "equity": 706.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 7865.0,
+   "op": 57.0,
+   "ni": -314.0,
+   "assets": 6413.0,
+   "liab": 5997.0,
+   "equity": 416.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 8388.0,
+   "op": 291.0,
+   "ni": -82.0,
+   "assets": 11974.0,
+   "liab": 7422.0,
+   "equity": 4552.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 14393.0,
+   "op": 480.0,
+   "ni": 66.0,
+   "assets": 11460.0,
+   "liab": 6840.0,
+   "equity": 4620.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 13825.0,
+   "op": 648.0,
+   "ni": 338.0,
+   "assets": 11162.0,
+   "liab": 6191.0,
+   "equity": 4971.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2142.0,
+   "op": 89.0,
+   "ni": -26.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2212.0,
+   "op": 27.0,
+   "ni": 26.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3416.0,
+   "op": 132.0,
+   "ni": 12.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3491.0,
+   "op": 110.0,
+   "ni": 4.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3561.0,
+   "op": 103.0,
+   "ni": 10.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 3925.0,
+   "op": 135.0,
+   "ni": 40.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3237.0,
+   "op": 138.0,
+   "ni": 44.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3478.0,
+   "op": 151.0,
+   "ni": 54.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3490.0,
+   "op": 172.0,
+   "ni": 66.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 3620.0,
+   "op": 187.0,
+   "ni": 174.0
+  }
+ ]
+}

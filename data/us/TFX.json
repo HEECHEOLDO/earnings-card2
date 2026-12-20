@@ -1,0 +1,212 @@
+{
+ "name": "TFX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TELEFLEX INCORPORATED",
+ "code": "TFX",
+ "cik": [
+  "0000096943"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1868.0,
+   "op": 319.5,
+   "ni": 237.4,
+   "assets": 3891.2,
+   "liab": 1751.9,
+   "equity": 2137.5,
+   "dps": 1.36,
+   "payout": 24.8,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2017,
+   "rev": 2146.3,
+   "op": 372.3,
+   "ni": 152.5,
+   "assets": 6181.5,
+   "liab": 3751.0,
+   "equity": 2430.5,
+   "dps": 1.36,
+   "payout": 40.1,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2018,
+   "rev": 2448.4,
+   "op": 321.7,
+   "ni": 200.8,
+   "assets": 6278.0,
+   "liab": 3738.0,
+   "equity": 2540.0,
+   "dps": 1.36,
+   "payout": 31.0,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2019,
+   "rev": 2595.4,
+   "op": 427.3,
+   "ni": 461.5,
+   "assets": 6309.8,
+   "liab": 3330.5,
+   "equity": 2979.3,
+   "dps": 1.36,
+   "payout": 13.6,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2020,
+   "rev": 2537.2,
+   "op": 423.1,
+   "ni": 335.3,
+   "assets": 7152.6,
+   "liab": 3816.1,
+   "equity": 3336.5,
+   "dps": 1.36,
+   "payout": 18.9,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2021,
+   "rev": 2809.6,
+   "op": 628.1,
+   "ni": 485.4,
+   "assets": 6871.7,
+   "liab": 3117.0,
+   "equity": 3754.7,
+   "dps": 1.36,
+   "payout": 13.1,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2022,
+   "rev": 2791.0,
+   "op": 499.7,
+   "ni": 363.1,
+   "assets": 6928.1,
+   "liab": 2906.1,
+   "equity": 4022.0,
+   "dps": 1.36,
+   "payout": 17.6,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2024,
+   "rev": 1699.5,
+   "op": 103.7,
+   "ni": 69.7,
+   "assets": 7097.9,
+   "liab": 2819.8,
+   "equity": 4278.1,
+   "dps": 1.36,
+   "payout": 91.2,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2025,
+   "rev": 1992.7,
+   "op": 118.4,
+   "ni": -905.6,
+   "assets": 6947.2,
+   "liab": 3822.5,
+   "equity": 3124.8,
+   "dps": 1.36,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.36
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 418.5,
+   "op": 51.1,
+   "ni": 80.0,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 426.2,
+   "op": 72.0,
+   "ni": 111.0,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 442.0,
+   "op": 52.4,
+   "ni": -136.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 414.3,
+   "op": 75.8,
+   "ni": 95.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 442.5,
+   "op": 91.1,
+   "ni": 122.6,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 566.9,
+   "op": -62.4,
+   "ni": -408.9,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 569.0,
+   "op": 13.9,
+   "ni": -714.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 548.3,
+   "op": 20.2,
+   "ni": -8.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 570.3,
+   "op": 72.8,
+   "ni": 99.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 567.8,
+   "op": 105.4,
+   "ni": 927.4
+  }
+ ]
+}

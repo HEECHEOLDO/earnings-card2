@@ -1,0 +1,220 @@
+{
+ "name": "MTRN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MATERION CORPORATION",
+ "code": "MTRN",
+ "cik": [
+  "0001104657"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 969.2,
+   "op": 28.9,
+   "ni": 25.7,
+   "assets": 741.3,
+   "liab": null,
+   "equity": 494.1,
+   "dps": 0.375,
+   "payout": 29.1,
+   "yield": null,
+   "dps_adj": 0.375
+  },
+  {
+   "p": 2017,
+   "rev": 1139.4,
+   "op": 40.0,
+   "ni": 11.5,
+   "assets": 791.1,
+   "liab": null,
+   "equity": 527.1,
+   "dps": 0.395,
+   "payout": 69.1,
+   "yield": null,
+   "dps_adj": 0.395
+  },
+  {
+   "p": 2018,
+   "rev": 1207.8,
+   "op": 61.8,
+   "ni": 21.0,
+   "assets": 843.3,
+   "liab": null,
+   "equity": 586.2,
+   "dps": 0.415,
+   "payout": 39.9,
+   "yield": null,
+   "dps_adj": 0.415
+  },
+  {
+   "p": 2019,
+   "rev": 1185.4,
+   "op": 70.5,
+   "ni": 53.4,
+   "assets": 898.4,
+   "liab": null,
+   "equity": 645.7,
+   "dps": 0.435,
+   "payout": 16.6,
+   "yield": null,
+   "dps_adj": 0.435
+  },
+  {
+   "p": 2020,
+   "rev": 1176.3,
+   "op": 8.2,
+   "ni": 15.5,
+   "assets": 1057.9,
+   "liab": null,
+   "equity": 655.6,
+   "dps": 0.455,
+   "payout": 59.9,
+   "yield": null,
+   "dps_adj": 0.455
+  },
+  {
+   "p": 2021,
+   "rev": 1510.6,
+   "op": 77.1,
+   "ni": 72.5,
+   "assets": 1607.5,
+   "liab": null,
+   "equity": 720.4,
+   "dps": 0.475,
+   "payout": 13.4,
+   "yield": null,
+   "dps_adj": 0.475
+  },
+  {
+   "p": 2022,
+   "rev": 1757.1,
+   "op": 119.8,
+   "ni": 86.0,
+   "assets": 1692.0,
+   "liab": null,
+   "equity": 800.0,
+   "dps": 0.495,
+   "payout": 11.8,
+   "yield": null,
+   "dps_adj": 0.495
+  },
+  {
+   "p": 2023,
+   "rev": 1665.2,
+   "op": 136.4,
+   "ni": 95.7,
+   "assets": 1762.7,
+   "liab": null,
+   "equity": 885.1,
+   "dps": 0.515,
+   "payout": 11.1,
+   "yield": null,
+   "dps_adj": 0.515
+  },
+  {
+   "p": 2024,
+   "rev": 1684.7,
+   "op": 47.2,
+   "ni": 5.9,
+   "assets": 1697.6,
+   "liab": null,
+   "equity": 868.9,
+   "dps": 0.535,
+   "payout": 188.3,
+   "yield": null,
+   "dps_adj": 0.535
+  },
+  {
+   "p": 2025,
+   "rev": 1786.5,
+   "op": 109.8,
+   "ni": 74.8,
+   "assets": 1802.8,
+   "liab": null,
+   "equity": 943.3,
+   "dps": 0.555,
+   "payout": 15.4,
+   "yield": null,
+   "dps_adj": 0.555
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 425.9,
+   "op": 32.1,
+   "ni": 19.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 436.7,
+   "op": 31.3,
+   "ni": 22.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 436.9,
+   "op": -38.3,
+   "ni": -48.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 420.3,
+   "op": 27.2,
+   "ni": 17.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 431.7,
+   "op": 36.8,
+   "ni": 25.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 444.8,
+   "op": 34.9,
+   "ni": 25.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 489.8,
+   "op": 10.8,
+   "ni": 6.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 549.8,
+   "op": 28.2,
+   "ni": 19.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 613.9,
+   "op": 51.7,
+   "ni": 38.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 567.3,
+   "op": 50.4,
+   "ni": 38.3
+  }
+ ]
+}

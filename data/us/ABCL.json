@@ -1,0 +1,181 @@
+{
+ "name": "ABCL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AbCellera Biologics Inc.",
+ "code": "ABCL",
+ "cik": [
+  "0001703057"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 11.6,
+   "op": -4.1,
+   "ni": -2.2,
+   "assets": null,
+   "liab": null,
+   "equity": 10.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 233.2,
+   "op": 156.0,
+   "ni": 118.9,
+   "assets": 1005.5,
+   "liab": 175.0,
+   "equity": 830.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 375.2,
+   "op": 204.4,
+   "ni": 153.5,
+   "assets": 1318.6,
+   "liab": 292.8,
+   "equity": 1025.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 485.4,
+   "op": 216.5,
+   "ni": 158.5,
+   "assets": 1540.9,
+   "liab": 307.6,
+   "equity": 1233.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 38.0,
+   "op": -237.2,
+   "ni": -146.4,
+   "assets": 1488.1,
+   "liab": 335.8,
+   "equity": 1152.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 28.8,
+   "op": -314.8,
+   "ni": -162.9,
+   "assets": 1360.6,
+   "liab": 304.5,
+   "equity": 1056.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 75.1,
+   "op": -217.1,
+   "ni": -146.4,
+   "assets": 1357.0,
+   "liab": 390.0,
+   "equity": 966.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 7.3,
+   "op": -93.5,
+   "ni": -36.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 6.5,
+   "op": -93.7,
+   "ni": -51.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 5.0,
+   "op": -72.8,
+   "ni": -34.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 4.2,
+   "op": -62.7,
+   "ni": -45.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 17.1,
+   "op": -49.6,
+   "ni": -34.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 9.0,
+   "op": -76.3,
+   "ni": -57.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 44.9,
+   "op": -28.6,
+   "ni": -8.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 8.3,
+   "op": -57.5,
+   "ni": -43.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4.0,
+   "op": -62.8,
+   "ni": -55.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 10.6,
+   "op": -53.3,
+   "ni": -40.8
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "WCC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "WESCO International, Inc.",
+ "code": "WCC",
+ "cik": [
+  "0000929008"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 7336.0,
+   "op": 330.5,
+   "ni": 101.6,
+   "assets": 4431.8,
+   "liab": 2468.2,
+   "equity": 1963.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 7679.0,
+   "op": 319.0,
+   "ni": 163.5,
+   "assets": 4735.5,
+   "liab": 2619.3,
+   "equity": 2116.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 8176.6,
+   "op": 352.4,
+   "ni": 227.3,
+   "assets": 4605.0,
+   "liab": 2475.3,
+   "equity": 2129.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 8358.9,
+   "op": 346.2,
+   "ni": 223.4,
+   "assets": 5017.6,
+   "liab": 2759.0,
+   "equity": 2258.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 12326.0,
+   "op": 347.0,
+   "ni": 100.6,
+   "assets": 11880.2,
+   "liab": 8543.8,
+   "equity": 3336.5,
+   "dps": null,
+   "payout": 30.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 18217.5,
+   "op": 801.9,
+   "ni": 465.4,
+   "assets": 12617.7,
+   "liab": 8841.5,
+   "equity": 3776.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 21420.1,
+   "op": 1438.1,
+   "ni": 860.5,
+   "assets": 14811.7,
+   "liab": 10362.1,
+   "equity": 4449.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 22385.2,
+   "op": 1406.4,
+   "ni": 765.5,
+   "assets": 15060.9,
+   "liab": 10029.0,
+   "equity": 5031.9,
+   "dps": null,
+   "payout": 10.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 21818.8,
+   "op": 1223.2,
+   "ni": 717.6,
+   "assets": 15061.4,
+   "liab": 10095.9,
+   "equity": 4965.5,
+   "dps": null,
+   "payout": 11.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 23510.9,
+   "op": 1233.0,
+   "ni": 640.2,
+   "assets": 16494.9,
+   "liab": 11468.5,
+   "equity": 5026.4,
+   "dps": null,
+   "payout": 13.8,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 5479.7,
+   "op": 323.5,
+   "ni": 232.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 5489.4,
+   "op": 335.6,
+   "ni": 204.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 5499.7,
+   "op": 301.1,
+   "ni": 165.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 5343.7,
+   "op": 240.9,
+   "ni": 118.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 5899.6,
+   "op": 322.2,
+   "ni": 174.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 6199.1,
+   "op": 345.4,
+   "ni": 187.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 6068.5,
+   "op": 324.5,
+   "ni": 159.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 6080.1,
+   "op": 293.5,
+   "ni": 153.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 6665.1,
+   "op": 382.2,
+   "ni": 209.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 7226.4,
+   "op": 450.8,
+   "ni": 267.8
+  }
+ ]
+}

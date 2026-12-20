@@ -1,0 +1,220 @@
+{
+ "name": "BOX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Box, Inc.",
+ "code": "BOX",
+ "cik": [
+  "0001372612"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 1,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 398.6,
+   "op": -150.7,
+   "ni": -151.8,
+   "assets": 493.7,
+   "liab": 418.9,
+   "equity": 74.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 506.1,
+   "op": -154.0,
+   "ni": -155.0,
+   "assets": 553.6,
+   "liab": 538.6,
+   "equity": 15.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 608.4,
+   "op": -134.2,
+   "ni": -134.6,
+   "assets": 650.2,
+   "liab": 618.8,
+   "equity": 31.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 696.3,
+   "op": -139.5,
+   "ni": -144.3,
+   "assets": 960.0,
+   "liab": 937.6,
+   "equity": 22.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 770.8,
+   "op": -37.6,
+   "ni": -43.4,
+   "assets": 1351.7,
+   "liab": 1200.6,
+   "equity": 151.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 874.3,
+   "op": -27.6,
+   "ni": -41.5,
+   "assets": 1392.0,
+   "liab": 1299.2,
+   "equity": -395.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 990.9,
+   "op": 36.8,
+   "ni": 26.8,
+   "assets": 1207.2,
+   "liab": 1241.0,
+   "equity": -523.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1037.7,
+   "op": 50.8,
+   "ni": 129.0,
+   "assets": 1241.2,
+   "liab": 1180.1,
+   "equity": -431.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1090.1,
+   "op": 79.6,
+   "ni": 244.6,
+   "assets": 1667.5,
+   "liab": 1470.2,
+   "equity": -286.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1177.3,
+   "op": 83.2,
+   "ni": 115.4,
+   "assets": 1575.9,
+   "liab": 1387.8,
+   "equity": -306.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 270.0,
+   "op": 20.3,
+   "ni": 20.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 275.9,
+   "op": 23.4,
+   "ni": 12.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 279.5,
+   "op": 17.9,
+   "ni": 194.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 276.3,
+   "op": 6.3,
+   "ni": 8.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 294.0,
+   "op": 20.6,
+   "ni": 13.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 301.1,
+   "op": 25.1,
+   "ni": 12.1
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 305.9,
+   "op": 31.2,
+   "ni": 81.7
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 305.9,
+   "op": 27.4,
+   "ni": 17.7
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 321.1,
+   "op": 32.6,
+   "ni": 19.2
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 333.0,
+   "op": 37.5,
+   "ni": 30.5
+  }
+ ]
+}

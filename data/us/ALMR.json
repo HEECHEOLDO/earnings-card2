@@ -1,0 +1,61 @@
+{
+ "name": "ALMR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Alamar Biosciences, Inc.",
+ "code": "ALMR",
+ "cik": [
+  "0002104204"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 13.1,
+   "op": -8.6,
+   "ni": -7.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 16.2,
+   "op": -7.9,
+   "ni": -7.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 19.9,
+   "op": -7.9,
+   "ni": -8.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 26.0,
+   "op": -12.3,
+   "ni": -21.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 29.4,
+   "op": -13.5,
+   "ni": -13.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 33.5,
+   "op": -15.1,
+   "ni": -13.3
+  }
+ ]
+}

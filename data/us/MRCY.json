@@ -1,0 +1,220 @@
+{
+ "name": "MRCY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MERCURY SYSTEMS INC",
+ "code": "MRCY",
+ "cik": [
+  "0001049521"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 408.6,
+   "op": 37.4,
+   "ni": 24.9,
+   "assets": 815.7,
+   "liab": 90.3,
+   "equity": 725.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 493.2,
+   "op": 47.0,
+   "ni": 40.9,
+   "assets": 1064.5,
+   "liab": 292.6,
+   "equity": 771.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 654.7,
+   "op": 76.6,
+   "ni": 46.8,
+   "assets": 1417.0,
+   "liab": 132.2,
+   "equity": 1284.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 796.6,
+   "op": 91.1,
+   "ni": 85.7,
+   "assets": 1610.7,
+   "liab": 225.9,
+   "equity": 1384.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 924.0,
+   "op": 81.0,
+   "ni": 62.0,
+   "assets": 1955.1,
+   "liab": 471.0,
+   "equity": 1484.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 988.2,
+   "op": 31.6,
+   "ni": 11.3,
+   "assets": 2304.4,
+   "liab": 767.2,
+   "equity": 1537.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 973.9,
+   "op": -21.7,
+   "ni": -28.3,
+   "assets": 2391.4,
+   "liab": 824.7,
+   "equity": 1566.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 835.3,
+   "op": -147.8,
+   "ni": -137.6,
+   "assets": 2378.9,
+   "liab": 906.1,
+   "equity": 1472.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 912.0,
+   "op": -19.6,
+   "ni": -37.9,
+   "assets": 2434.8,
+   "liab": 961.3,
+   "equity": 1475.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 983.6,
+   "op": 0.3,
+   "ni": -29.7,
+   "assets": 2255.9,
+   "liab": 709.2,
+   "equity": 1546.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 248.6,
+   "op": -8.0,
+   "ni": -10.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 204.4,
+   "op": -13.4,
+   "ni": -17.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 223.1,
+   "op": -12.4,
+   "ni": -17.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 211.4,
+   "op": -17.3,
+   "ni": -19.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 273.1,
+   "op": 23.6,
+   "ni": 16.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 225.2,
+   "op": -8.6,
+   "ni": -12.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 232.9,
+   "op": -10.8,
+   "ni": -15.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 235.8,
+   "op": 5.2,
+   "ni": -2.9
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 289.8,
+   "op": 14.5,
+   "ni": 0.8
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 253.2,
+   "op": 18.5,
+   "ni": 13.1
+  }
+ ]
+}

@@ -1,0 +1,168 @@
+{
+ "name": "LIF",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Life360, Inc.",
+ "code": "LIF",
+ "cik": [
+  "0001581760"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 80.7,
+   "op": -16.7,
+   "ni": -16.3,
+   "assets": null,
+   "liab": null,
+   "equity": 64.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 112.6,
+   "op": -32.3,
+   "ni": -33.6,
+   "assets": 302.4,
+   "liab": 52.3,
+   "equity": 250.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 228.3,
+   "op": -94.4,
+   "ni": -91.6,
+   "assets": 339.6,
+   "liab": 95.1,
+   "equity": 244.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 304.5,
+   "op": -30.0,
+   "ni": -28.2,
+   "assets": 321.7,
+   "liab": 74.7,
+   "equity": 247.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 371.5,
+   "op": -8.0,
+   "ni": -4.6,
+   "assets": 441.6,
+   "liab": 83.0,
+   "equity": 358.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 489.5,
+   "op": 18.8,
+   "ni": 150.8,
+   "assets": 959.7,
+   "liab": 411.5,
+   "equity": 548.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 84.9,
+   "op": -2.4,
+   "ni": -11.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 92.9,
+   "op": -5.0,
+   "ni": 7.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 115.5,
+   "op": 5.7,
+   "ni": 8.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 103.6,
+   "op": 2.2,
+   "ni": 4.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 115.4,
+   "op": 2.0,
+   "ni": 7.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 124.5,
+   "op": 5.7,
+   "ni": 9.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 146.0,
+   "op": 9.0,
+   "ni": 129.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 143.1,
+   "op": -8.1,
+   "ni": 2.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 159.0,
+   "op": -0.1,
+   "ni": 5.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 174.1,
+   "op": 8.0,
+   "ni": 22.5
+  }
+ ]
+}

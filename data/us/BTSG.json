@@ -1,0 +1,142 @@
+{
+ "name": "BTSG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BrightSpring Health Services, Inc.",
+ "code": "BTSG",
+ "cik": [
+  "0001865782"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 6637.5,
+   "op": 118.9,
+   "ni": -53.9,
+   "assets": null,
+   "liab": null,
+   "equity": 754.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 7691.0,
+   "op": 58.1,
+   "ni": -154.6,
+   "assets": 5532.7,
+   "liab": 4920.2,
+   "equity": 585.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 10072.2,
+   "op": 108.0,
+   "ni": -18.1,
+   "assets": 5926.1,
+   "liab": 4274.6,
+   "equity": 1647.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 12910.6,
+   "op": 295.3,
+   "ni": 190.7,
+   "assets": 6413.3,
+   "liab": 4526.9,
+   "equity": 1875.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2438.3,
+   "op": 38.7,
+   "ni": 19.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2601.2,
+   "op": 29.1,
+   "ni": -8.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2747.0,
+   "op": 55.5,
+   "ni": 16.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2878.1,
+   "op": 50.7,
+   "ni": 29.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3147.7,
+   "op": 48.6,
+   "ni": 28.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3334.1,
+   "op": 87.8,
+   "ni": 55.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 3550.6,
+   "op": 108.1,
+   "ni": 77.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3613.7,
+   "op": 121.4,
+   "ni": 148.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3873.1,
+   "op": 130.4,
+   "ni": 84.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 4213.2,
+   "op": 160.5,
+   "ni": 100.1
+  }
+ ]
+}

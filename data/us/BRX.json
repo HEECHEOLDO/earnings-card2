@@ -1,0 +1,207 @@
+{
+ "name": "BRX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Brixmor Property Group Inc.",
+ "code": "BRX",
+ "cik": [
+  "0001581068"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1283.2,
+   "op": 295.4,
+   "ni": 300.4,
+   "assets": 9153.9,
+   "liab": 6245.6,
+   "equity": 2908.3,
+   "dps": 1.055,
+   "payout": 107.2,
+   "yield": null,
+   "dps_adj": 1.055
+  },
+  {
+   "p": 2018,
+   "rev": 1234.3,
+   "op": 366.3,
+   "ni": 366.3,
+   "assets": 8242.4,
+   "liab": 5406.3,
+   "equity": 2836.1,
+   "dps": 1.105,
+   "payout": 91.2,
+   "yield": null,
+   "dps_adj": 1.105
+  },
+  {
+   "p": 2019,
+   "rev": 1168.3,
+   "op": 274.8,
+   "ni": 274.8,
+   "assets": 8142.5,
+   "liab": 5398.6,
+   "equity": 2743.9,
+   "dps": 1.125,
+   "payout": 122.6,
+   "yield": null,
+   "dps_adj": 1.125
+  },
+  {
+   "p": 2020,
+   "rev": 1053.3,
+   "op": null,
+   "ni": 121.2,
+   "assets": 8342.1,
+   "liab": 5661.4,
+   "equity": 2680.7,
+   "dps": 0.5,
+   "payout": 122.9,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2021,
+   "rev": 1152.3,
+   "op": null,
+   "ni": 270.2,
+   "assets": 8377.4,
+   "liab": 5659.0,
+   "equity": 2718.3,
+   "dps": 0.885,
+   "payout": 97.9,
+   "yield": null,
+   "dps_adj": 0.885
+  },
+  {
+   "p": 2022,
+   "rev": 1218.1,
+   "op": null,
+   "ni": 354.2,
+   "assets": 8435.9,
+   "liab": 5570.9,
+   "equity": 2865.0,
+   "dps": 0.98,
+   "payout": 83.5,
+   "yield": null,
+   "dps_adj": 0.98
+  },
+  {
+   "p": 2023,
+   "rev": 1245.0,
+   "op": null,
+   "ni": 305.1,
+   "assets": 8332.7,
+   "liab": 5482.4,
+   "equity": 2850.3,
+   "dps": 1.0525,
+   "payout": 104.3,
+   "yield": null,
+   "dps_adj": 1.0525
+  },
+  {
+   "p": 2024,
+   "rev": 1285.1,
+   "op": null,
+   "ni": 339.3,
+   "assets": 8908.9,
+   "liab": 5925.0,
+   "equity": 2983.9,
+   "dps": 1.105,
+   "payout": 99.0,
+   "yield": null,
+   "dps_adj": 1.105
+  },
+  {
+   "p": 2025,
+   "rev": 1371.6,
+   "op": null,
+   "ni": 386.3,
+   "assets": 9133.1,
+   "liab": 6123.1,
+   "equity": 3010.1,
+   "dps": 1.17,
+   "payout": 93.3,
+   "yield": null,
+   "dps_adj": 1.17
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 315.7,
+   "op": null,
+   "ni": 70.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 320.7,
+   "op": null,
+   "ni": 96.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 328.4,
+   "op": null,
+   "ni": 83.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 337.5,
+   "op": null,
+   "ni": 69.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 339.5,
+   "op": null,
+   "ni": 85.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 340.8,
+   "op": null,
+   "ni": 94.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 353.8,
+   "op": null,
+   "ni": 137.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 354.8,
+   "op": null,
+   "ni": 127.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 354.2,
+   "op": null,
+   "ni": 73.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 359.6,
+   "op": null,
+   "ni": 88.1
+  }
+ ]
+}

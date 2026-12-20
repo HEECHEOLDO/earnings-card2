@@ -1,0 +1,168 @@
+{
+ "name": "TARS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TARSUS PHARMACEUTICALS, INC.",
+ "code": "TARS",
+ "cik": [
+  "0001819790"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 0.0,
+   "op": -27.0,
+   "ni": -26.8,
+   "assets": 172.0,
+   "liab": 6.0,
+   "equity": 166.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2021,
+   "rev": 57.0,
+   "op": -12.2,
+   "ni": -13.8,
+   "assets": 178.9,
+   "liab": 12.2,
+   "equity": 166.7,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2022,
+   "rev": 25.8,
+   "op": -62.7,
+   "ni": -62.1,
+   "assets": 227.9,
+   "liab": 35.0,
+   "equity": 192.9,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2023,
+   "rev": 17.4,
+   "op": -143.2,
+   "ni": -135.9,
+   "assets": 265.5,
+   "liab": 68.5,
+   "equity": 197.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 183.0,
+   "op": -120.6,
+   "ni": -115.6,
+   "assets": 377.0,
+   "liab": 152.5,
+   "equity": 224.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2025,
+   "rev": 451.4,
+   "op": -71.0,
+   "ni": -66.4,
+   "assets": 562.2,
+   "liab": 218.7,
+   "equity": 343.4,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 40.8,
+   "op": -33.3,
+   "ni": -33.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 48.1,
+   "op": -25.2,
+   "ni": -23.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 66.4,
+   "op": -24.4,
+   "ni": -23.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 78.3,
+   "op": -26.3,
+   "ni": -25.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 102.7,
+   "op": -22.2,
+   "ni": -20.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 118.7,
+   "op": -14.5,
+   "ni": -12.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 151.7,
+   "op": -8.0,
+   "ni": -8.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 162.1,
+   "op": -6.1,
+   "ni": -7.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 173.9,
+   "op": -19.9,
+   "ni": -18.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 194.6,
+   "op": -662.1,
+   "ni": -668.3
+  }
+ ]
+}

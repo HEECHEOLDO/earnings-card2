@@ -1,0 +1,129 @@
+{
+ "name": "PHXE-P",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PHOENIX ENERGY ONE, LLC",
+ "code": "PHXE-P",
+ "cik": [
+  "0001818643"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 118.1,
+   "op": 32.0,
+   "ni": -16.2,
+   "assets": null,
+   "liab": null,
+   "equity": -4.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 281.2,
+   "op": 72.4,
+   "ni": -24.8,
+   "assets": 1029.1,
+   "liab": 1063.1,
+   "equity": -34.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 687.2,
+   "op": 175.6,
+   "ni": 66.1,
+   "assets": 1806.8,
+   "liab": 1728.6,
+   "equity": 78.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 79.8,
+   "op": 26.6,
+   "ni": 8.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 59.0,
+   "op": 11.5,
+   "ni": -11.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 101.7,
+   "op": 25.7,
+   "ni": -13.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 115.7,
+   "op": 39.2,
+   "ni": 5.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 163.8,
+   "op": 46.7,
+   "ni": 18.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 189.0,
+   "op": 46.3,
+   "ni": 8.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 218.6,
+   "op": 43.4,
+   "ni": 33.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 298.7,
+   "op": 91.8,
+   "ni": -140.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 405.9,
+   "op": 163.5,
+   "ni": 106.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 460.4,
+   "op": 148.4,
+   "ni": -1.4
+  }
+ ]
+}

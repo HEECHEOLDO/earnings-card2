@@ -1,0 +1,142 @@
+{
+ "name": "WAY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Waystar Holding Corp.",
+ "code": "WAY",
+ "cik": [
+  "0001990354"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 704.9,
+   "op": 89.5,
+   "ni": -51.5,
+   "assets": null,
+   "liab": null,
+   "equity": 2106.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 791.0,
+   "op": 142.1,
+   "ni": -51.3,
+   "assets": 4583.0,
+   "liab": 2533.0,
+   "equity": 2049.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 943.5,
+   "op": 123.7,
+   "ni": -19.1,
+   "assets": 4577.0,
+   "liab": 1497.2,
+   "equity": 3079.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1099.3,
+   "op": 249.3,
+   "ni": 112.1,
+   "assets": 5785.1,
+   "liab": 1906.3,
+   "equity": 3878.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 234.5,
+   "op": 8.2,
+   "ni": -27.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 240.1,
+   "op": 27.1,
+   "ni": 5.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 244.1,
+   "op": 53.1,
+   "ni": 19.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 256.4,
+   "op": 65.2,
+   "ni": 29.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 270.7,
+   "op": 64.8,
+   "ni": 32.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 268.7,
+   "op": 60.2,
+   "ni": 30.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 303.5,
+   "op": 59.0,
+   "ni": 20.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 313.9,
+   "op": 80.5,
+   "ni": 43.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 319.7,
+   "op": 76.0,
+   "ni": 40.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 325.6,
+   "op": 61.3,
+   "ni": 31.0
+  }
+ ]
+}

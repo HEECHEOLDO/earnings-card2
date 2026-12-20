@@ -1,0 +1,220 @@
+{
+ "name": "LW",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "LAMB WESTON HOLDINGS, INC.",
+ "code": "LW",
+ "cik": [
+  "0001679273"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 5,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 3168.0,
+   "op": 518.3,
+   "ni": 326.9,
+   "assets": 2485.6,
+   "liab": null,
+   "equity": -647.2,
+   "dps": 0.1875,
+   "payout": 8.4,
+   "yield": null,
+   "dps_adj": 0.1875
+  },
+  {
+   "p": 2018,
+   "rev": 3423.7,
+   "op": 580.1,
+   "ni": 416.8,
+   "assets": 2752.6,
+   "liab": null,
+   "equity": -334.8,
+   "dps": 0.7575,
+   "payout": 26.4,
+   "yield": null,
+   "dps_adj": 0.7575
+  },
+  {
+   "p": 2019,
+   "rev": 3756.5,
+   "op": 668.4,
+   "ni": 478.6,
+   "assets": 3048.1,
+   "liab": null,
+   "equity": -4.6,
+   "dps": 0.7825,
+   "payout": 23.7,
+   "yield": null,
+   "dps_adj": 0.7825
+  },
+  {
+   "p": 2020,
+   "rev": 3792.4,
+   "op": 556.9,
+   "ni": 365.9,
+   "assets": 4662.3,
+   "liab": null,
+   "equity": 240.0,
+   "dps": 0.86,
+   "payout": 33.2,
+   "yield": null,
+   "dps_adj": 0.86
+  },
+  {
+   "p": 2021,
+   "rev": 3670.9,
+   "op": 474.8,
+   "ni": 317.8,
+   "assets": 4209.4,
+   "liab": null,
+   "equity": 480.6,
+   "dps": 0.93,
+   "payout": 42.6,
+   "yield": null,
+   "dps_adj": 0.93
+  },
+  {
+   "p": 2022,
+   "rev": 4098.9,
+   "op": 444.4,
+   "ni": 200.9,
+   "assets": 4139.8,
+   "liab": null,
+   "equity": 360.5,
+   "dps": 0.96,
+   "payout": 68.9,
+   "yield": null,
+   "dps_adj": 0.96
+  },
+  {
+   "p": 2023,
+   "rev": 5350.6,
+   "op": 882.1,
+   "ni": 1008.9,
+   "assets": 6519.8,
+   "liab": null,
+   "equity": 1411.3,
+   "dps": 1.05,
+   "payout": 14.5,
+   "yield": null,
+   "dps_adj": 1.05
+  },
+  {
+   "p": 2024,
+   "rev": 6467.6,
+   "op": 1065.3,
+   "ni": 725.5,
+   "assets": 7367.0,
+   "liab": null,
+   "equity": 1787.8,
+   "dps": 1.28,
+   "payout": 24.0,
+   "yield": null,
+   "dps_adj": 1.28
+  },
+  {
+   "p": 2025,
+   "rev": 6451.3,
+   "op": 665.1,
+   "ni": 357.2,
+   "assets": 7392.6,
+   "liab": null,
+   "equity": 1789.8,
+   "dps": 1.46,
+   "payout": 57.9,
+   "yield": null,
+   "dps_adj": 1.46
+  },
+  {
+   "p": 2026,
+   "rev": 6612.3,
+   "op": 591.1,
+   "ni": 290.0,
+   "assets": 7323.3,
+   "liab": null,
+   "equity": 1806.7,
+   "dps": 1.5,
+   "payout": 71.6,
+   "yield": null,
+   "dps_adj": 1.5
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1611.9,
+   "op": 212.5,
+   "ni": 129.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1654.1,
+   "op": 212.1,
+   "ni": 127.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1600.9,
+   "op": 18.5,
+   "ni": -36.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1520.5,
+   "op": 248.7,
+   "ni": 146.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1675.8,
+   "op": 185.8,
+   "ni": 119.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1659.3,
+   "op": 156.5,
+   "ni": 64.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1618.1,
+   "op": 139.2,
+   "ni": 62.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1564.8,
+   "op": 126.6,
+   "ni": 54.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1770.1,
+   "op": 168.8,
+   "ni": 109.6
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1670.3,
+   "op": 82.2,
+   "ni": 29.1
+  }
+ ]
+}

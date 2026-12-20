@@ -1,0 +1,220 @@
+{
+ "name": "COHU",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "COHU, INC.",
+ "code": "COHU",
+ "cik": [
+  "0000021535"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 282.1,
+   "op": 3.0,
+   "ni": 3.0,
+   "assets": 345.5,
+   "liab": null,
+   "equity": 235.5,
+   "dps": null,
+   "payout": 209.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 352.7,
+   "op": 37.7,
+   "ni": 32.8,
+   "assets": 420.5,
+   "liab": null,
+   "equity": 289.1,
+   "dps": null,
+   "payout": 20.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 451.8,
+   "op": -29.8,
+   "ni": -32.2,
+   "assets": 1134.0,
+   "liab": null,
+   "equity": 546.2,
+   "dps": 0.24,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.24
+  },
+  {
+   "p": 2019,
+   "rev": 583.3,
+   "op": -52.3,
+   "ni": -69.7,
+   "assets": 1077.7,
+   "liab": null,
+   "equity": 483.1,
+   "dps": 0.24,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.24
+  },
+  {
+   "p": 2020,
+   "rev": 636.0,
+   "op": 3.3,
+   "ni": -13.8,
+   "assets": 1090.3,
+   "liab": null,
+   "equity": 512.3,
+   "dps": 0.12,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.12
+  },
+  {
+   "p": 2021,
+   "rev": 887.2,
+   "op": 201.5,
+   "ni": 167.3,
+   "assets": 1259.0,
+   "liab": null,
+   "equity": 882.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 812.8,
+   "op": 125.6,
+   "ni": 96.8,
+   "assets": 1227.4,
+   "liab": null,
+   "equity": 928.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 636.3,
+   "op": 43.3,
+   "ni": 28.2,
+   "assets": 1150.4,
+   "liab": null,
+   "equity": 950.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 401.8,
+   "op": -71.7,
+   "ni": -69.8,
+   "assets": 999.4,
+   "liab": null,
+   "equity": 856.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 453.0,
+   "op": -69.8,
+   "ni": -74.3,
+   "assets": 1243.0,
+   "liab": null,
+   "equity": 785.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 104.7,
+   "op": -16.3,
+   "ni": -15.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 95.3,
+   "op": -15.8,
+   "ni": -18.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 94.1,
+   "op": -21.6,
+   "ni": -21.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 96.8,
+   "op": -27.3,
+   "ni": -30.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 107.7,
+   "op": -17.2,
+   "ni": -16.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 126.2,
+   "op": -9.7,
+   "ni": -4.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 122.2,
+   "op": -15.5,
+   "ni": -22.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 125.1,
+   "op": -11.2,
+   "ni": -12.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 149.0,
+   "op": 0.3,
+   "ni": -0.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 173.0,
+   "op": 12.8,
+   "ni": 12.1
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "BYD",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BOYD GAMING CORP",
+ "code": "BYD",
+ "cik": [
+  "0000906553"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2199.3,
+   "op": 260.4,
+   "ni": 420.2,
+   "assets": 4670.8,
+   "liab": null,
+   "equity": 930.2,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2017,
+   "rev": 2400.8,
+   "op": 343.8,
+   "ni": 189.4,
+   "assets": 4685.9,
+   "liab": null,
+   "equity": 1097.2,
+   "dps": 0.15,
+   "payout": 6.0,
+   "yield": null,
+   "dps_adj": 0.15
+  },
+  {
+   "p": 2018,
+   "rev": 2626.7,
+   "op": 355.3,
+   "ni": 115.0,
+   "assets": 5756.3,
+   "liab": null,
+   "equity": 1145.7,
+   "dps": 0.23,
+   "payout": 21.5,
+   "yield": null,
+   "dps_adj": 0.23
+  },
+  {
+   "p": 2019,
+   "rev": 3326.1,
+   "op": 472.6,
+   "ni": 157.6,
+   "assets": 6650.1,
+   "liab": null,
+   "equity": 1265.2,
+   "dps": 0.27,
+   "payout": 18.4,
+   "yield": null,
+   "dps_adj": 0.27
+  },
+  {
+   "p": 2020,
+   "rev": 2178.5,
+   "op": 14.3,
+   "ni": -134.7,
+   "assets": 6558.9,
+   "liab": null,
+   "equity": 1123.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3369.8,
+   "op": 900.1,
+   "ni": 463.8,
+   "assets": 6224.2,
+   "liab": null,
+   "equity": 1538.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3555.4,
+   "op": 981.2,
+   "ni": 639.4,
+   "assets": 6311.1,
+   "liab": null,
+   "equity": 1590.6,
+   "dps": 0.6,
+   "payout": 7.5,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2023,
+   "rev": 3738.5,
+   "op": 901.8,
+   "ni": 620.0,
+   "assets": 6273.1,
+   "liab": null,
+   "equity": 1744.1,
+   "dps": 0.64,
+   "payout": 10.3,
+   "yield": null,
+   "dps_adj": 0.64
+  },
+  {
+   "p": 2024,
+   "rev": 3930.2,
+   "op": 927.8,
+   "ni": 578.0,
+   "assets": 6391.8,
+   "liab": null,
+   "equity": 1581.5,
+   "dps": 0.68,
+   "payout": 10.8,
+   "yield": null,
+   "dps_adj": 0.68
+  },
+  {
+   "p": 2025,
+   "rev": 4092.0,
+   "op": 748.4,
+   "ni": 1843.3,
+   "assets": 6574.7,
+   "liab": null,
+   "equity": 2608.5,
+   "dps": 0.72,
+   "payout": 3.2,
+   "yield": null,
+   "dps_adj": 0.72
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 960.5,
+   "op": 219.4,
+   "ni": 136.5
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 967.5,
+   "op": 227.1,
+   "ni": 139.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 961.2,
+   "op": 220.0,
+   "ni": 131.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 991.6,
+   "op": 199.9,
+   "ni": 111.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1034.0,
+   "op": 242.4,
+   "ni": 151.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1004.4,
+   "op": 139.8,
+   "ni": 1440.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1062.1,
+   "op": 166.4,
+   "ni": 140.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 997.4,
+   "op": 164.0,
+   "ni": 105.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1034.4,
+   "op": 200.7,
+   "ni": 131.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 990.5,
+   "op": 194.9,
+   "ni": 124.9
+  }
+ ]
+}

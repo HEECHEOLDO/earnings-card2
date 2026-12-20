@@ -1,0 +1,220 @@
+{
+ "name": "XPO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "XPO, Inc.",
+ "code": "XPO",
+ "cik": [
+  "0001166003"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 14619.0,
+   "op": 464.0,
+   "ni": 69.0,
+   "assets": 11698.4,
+   "liab": null,
+   "equity": 2700.0,
+   "dps": null,
+   "payout": 7.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 15381.0,
+   "op": 582.0,
+   "ni": 340.0,
+   "assets": 12602.0,
+   "liab": null,
+   "equity": 3604.0,
+   "dps": null,
+   "payout": 2.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 17279.0,
+   "op": 704.0,
+   "ni": 422.0,
+   "assets": 12270.0,
+   "liab": null,
+   "equity": 3575.0,
+   "dps": null,
+   "payout": 1.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 10681.0,
+   "op": 561.0,
+   "ni": 419.0,
+   "assets": 14128.0,
+   "liab": null,
+   "equity": 2743.0,
+   "dps": null,
+   "payout": 1.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 6168.0,
+   "op": 97.0,
+   "ni": 110.0,
+   "assets": 16177.0,
+   "liab": null,
+   "equity": 2849.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 7202.0,
+   "op": 312.0,
+   "ni": 336.0,
+   "assets": 8717.0,
+   "liab": null,
+   "equity": 1138.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 7718.0,
+   "op": 377.0,
+   "ni": 666.0,
+   "assets": 6269.0,
+   "liab": null,
+   "equity": 1012.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 7744.0,
+   "op": 438.0,
+   "ni": 189.0,
+   "assets": 7492.0,
+   "liab": null,
+   "equity": 1266.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 8072.0,
+   "op": 660.0,
+   "ni": 387.0,
+   "assets": 7712.0,
+   "liab": null,
+   "equity": 1601.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 8157.0,
+   "op": 656.0,
+   "ni": 316.0,
+   "assets": 8194.0,
+   "liab": null,
+   "equity": 1861.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 2018.0,
+   "op": 138.0,
+   "ni": 67.0
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2079.0,
+   "op": 197.0,
+   "ni": 150.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2053.0,
+   "op": 176.0,
+   "ni": 95.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1954.0,
+   "op": 151.0,
+   "ni": 69.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2080.0,
+   "op": 198.0,
+   "ni": 106.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2111.0,
+   "op": 164.0,
+   "ni": 82.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2012.0,
+   "op": 143.0,
+   "ni": 59.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2096.0,
+   "op": 174.0,
+   "ni": 101.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2355.0,
+   "op": 271.0,
+   "ni": 162.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2373.0,
+   "op": 288.0,
+   "ni": 181.0
+  }
+ ]
+}

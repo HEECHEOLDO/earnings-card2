@@ -1,0 +1,228 @@
+{
+ "name": "BKU",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BankUnited, Inc.",
+ "code": "BKU",
+ "cik": [
+  "0001504008"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 976.8,
+   "op": 335.4,
+   "ni": 225.7,
+   "assets": 27880.2,
+   "liab": 25461.7,
+   "equity": 2418.4,
+   "dps": 0.84,
+   "payout": 39.8,
+   "yield": null,
+   "dps_adj": 0.84
+  },
+  {
+   "p": 2017,
+   "rev": 1108.2,
+   "op": 404.5,
+   "ni": 614.3,
+   "assets": 30347.0,
+   "liab": 27320.9,
+   "equity": 3026.1,
+   "dps": 0.84,
+   "payout": 14.9,
+   "yield": null,
+   "dps_adj": 0.84
+  },
+  {
+   "p": 2018,
+   "rev": 1182.1,
+   "op": 415.6,
+   "ni": 324.9,
+   "assets": 32164.3,
+   "liab": 29240.5,
+   "equity": 2923.8,
+   "dps": 0.84,
+   "payout": 28.1,
+   "yield": null,
+   "dps_adj": 0.84
+  },
+  {
+   "p": 2019,
+   "rev": 900.0,
+   "op": 404.0,
+   "ni": 313.1,
+   "assets": 32871.3,
+   "liab": 29890.5,
+   "equity": 2980.8,
+   "dps": 0.84,
+   "payout": 26.9,
+   "yield": null,
+   "dps_adj": 0.84
+  },
+  {
+   "p": 2020,
+   "rev": 885.0,
+   "op": 249.4,
+   "ni": 197.9,
+   "assets": 35010.5,
+   "liab": 32027.5,
+   "equity": 2983.0,
+   "dps": 0.92,
+   "payout": 43.7,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2021,
+   "rev": 929.8,
+   "op": 449.4,
+   "ni": 415.0,
+   "assets": 35815.4,
+   "liab": 32777.6,
+   "equity": 3037.8,
+   "dps": 0.92,
+   "payout": 20.7,
+   "yield": null,
+   "dps_adj": 0.92
+  },
+  {
+   "p": 2022,
+   "rev": 990.6,
+   "op": 375.1,
+   "ni": 285.0,
+   "assets": 37026.7,
+   "liab": 34590.7,
+   "equity": 2436.0,
+   "dps": 1,
+   "payout": 27.9,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2023,
+   "rev": 960.6,
+   "op": 237.1,
+   "ni": 178.7,
+   "assets": 35761.6,
+   "liab": 33183.7,
+   "equity": 2577.9,
+   "dps": 1.08,
+   "payout": 44.3,
+   "yield": null,
+   "dps_adj": 1.08
+  },
+  {
+   "p": 2024,
+   "rev": 1013.4,
+   "op": 316.3,
+   "ni": 232.5,
+   "assets": 35241.7,
+   "liab": 32427.4,
+   "equity": 2814.3,
+   "dps": 1.16,
+   "payout": 36.8,
+   "yield": null,
+   "dps_adj": 1.16
+  },
+  {
+   "p": 2025,
+   "rev": 1093.2,
+   "op": 361.7,
+   "ni": 268.4,
+   "assets": 35039.5,
+   "liab": 31985.6,
+   "equity": 3053.8,
+   "dps": 1.24,
+   "payout": 34.2,
+   "yield": null,
+   "dps_adj": 1.24
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 250.2,
+   "op": 73.0,
+   "ni": 53.7,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 257.0,
+   "op": 83.2,
+   "ni": 61.5,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 264.5,
+   "op": 93.0,
+   "ni": 69.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 255.4,
+   "op": 80.1,
+   "ni": 58.5,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 273.9,
+   "op": 93.9,
+   "ni": 68.8,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 275.7,
+   "op": 97.9,
+   "ni": 71.9,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 288.2,
+   "op": 89.8,
+   "ni": 69.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 273.7,
+   "op": 81.7,
+   "ni": 61.9,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 284.6,
+   "op": 94.4,
+   "ni": 70.7,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 280.4,
+   "op": 96.9,
+   "ni": 72.2,
+   "restated": true
+  }
+ ]
+}

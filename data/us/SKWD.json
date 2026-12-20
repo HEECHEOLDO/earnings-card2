@@ -1,0 +1,163 @@
+{
+ "name": "SKWD",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SKYWARD SPECIALTY INSURANCE GROUP, INC.",
+ "code": "SKWD",
+ "cik": [
+  "0001519449"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 550.2,
+   "op": 48.3,
+   "ni": 38.3,
+   "assets": 2118.2,
+   "liab": 1692.1,
+   "equity": 426.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 642.4,
+   "op": 49.8,
+   "ni": 39.4,
+   "assets": 2363.4,
+   "liab": 1941.8,
+   "equity": 421.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 886.0,
+   "op": 110.1,
+   "ni": 86.0,
+   "assets": 2953.4,
+   "liab": 2292.4,
+   "equity": 661.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1150.2,
+   "op": 152.7,
+   "ni": 118.8,
+   "assets": 3729.5,
+   "liab": 2935.5,
+   "equity": 794.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1416.5,
+   "op": 216.4,
+   "ni": 170.0,
+   "assets": 4791.9,
+   "liab": 3782.3,
+   "equity": 1009.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 279.9,
+   "op": 40.4,
+   "ni": 31.0,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 300.9,
+   "op": 46.9,
+   "ni": 36.7,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 304.4,
+   "op": 18.6,
+   "ni": 14.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 328.5,
+   "op": 51.4,
+   "ni": 42.1,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 319.9,
+   "op": 49.8,
+   "ni": 38.8,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 382.5,
+   "op": 60.5,
+   "ni": 45.9,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 385.6,
+   "op": 54.6,
+   "ni": 43.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 475.9,
+   "op": 62.1,
+   "ni": 49.7,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 489.5,
+   "op": 63.6,
+   "ni": 49.0,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 455.3,
+   "op": 63.6,
+   "ni": 49.8,
+   "restated": true
+  }
+ ]
+}

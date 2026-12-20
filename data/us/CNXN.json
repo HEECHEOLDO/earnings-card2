@@ -1,0 +1,220 @@
+{
+ "name": "CNXN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PC CONNECTION, INC.",
+ "code": "CNXN",
+ "cik": [
+  "0001050377"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2692.6,
+   "op": 80.5,
+   "ni": 48.1,
+   "assets": 686.1,
+   "liab": 252.7,
+   "equity": 433.4,
+   "dps": 0.34,
+   "payout": 22.0,
+   "yield": null,
+   "dps_adj": 0.34
+  },
+  {
+   "p": 2017,
+   "rev": 2911.9,
+   "op": 77.5,
+   "ni": 54.9,
+   "assets": 747.9,
+   "liab": 265.6,
+   "equity": 482.3,
+   "dps": 0.34,
+   "payout": 16.5,
+   "yield": null,
+   "dps_adj": 0.34
+  },
+  {
+   "p": 2018,
+   "rev": 2699.5,
+   "op": 85.7,
+   "ni": 64.6,
+   "assets": 805.4,
+   "liab": 279.5,
+   "equity": 525.9,
+   "dps": 0.32,
+   "payout": 14.1,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2019,
+   "rev": 2820.0,
+   "op": 112.0,
+   "ni": 82.1,
+   "assets": 937.3,
+   "liab": 340.0,
+   "equity": 597.3,
+   "dps": 0.32,
+   "payout": 10.3,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2020,
+   "rev": 2590.3,
+   "op": 72.1,
+   "ni": 55.8,
+   "assets": 1015.4,
+   "liab": 379.0,
+   "equity": 636.3,
+   "dps": 0.32,
+   "payout": 15.1,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2021,
+   "rev": 2892.6,
+   "op": 96.5,
+   "ni": 69.9,
+   "assets": 1083.4,
+   "liab": 400.9,
+   "equity": 682.5,
+   "dps": 1,
+   "payout": 49.5,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2022,
+   "rev": 3125.0,
+   "op": 120.6,
+   "ni": 89.2,
+   "assets": 1099.8,
+   "liab": 333.7,
+   "equity": 766.2,
+   "dps": 0.34,
+   "payout": 10.0,
+   "yield": null,
+   "dps_adj": 0.34
+  },
+  {
+   "p": 2023,
+   "rev": 2850.6,
+   "op": 103.2,
+   "ni": 83.3,
+   "assets": 1188.4,
+   "liab": 347.6,
+   "equity": 840.8,
+   "dps": null,
+   "payout": 10.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2802.1,
+   "op": 97.1,
+   "ni": 87.1,
+   "assets": 1299.4,
+   "liab": 388.4,
+   "equity": 911.0,
+   "dps": null,
+   "payout": 12.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2872.7,
+   "op": 99.3,
+   "ni": 83.7,
+   "assets": 1350.9,
+   "liab": 440.8,
+   "equity": 910.1,
+   "dps": null,
+   "payout": 18.3,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 736.5,
+   "op": 30.9,
+   "ni": 26.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 724.7,
+   "op": 30.0,
+   "ni": 27.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 708.9,
+   "op": 22.6,
+   "ni": 20.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 701.0,
+   "op": 14.5,
+   "ni": 13.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 759.7,
+   "op": 30.9,
+   "ni": 24.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 709.1,
+   "op": 30.3,
+   "ni": 24.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 702.9,
+   "op": 23.6,
+   "ni": 20.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 721.9,
+   "op": 20.2,
+   "ni": 17.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 854.0,
+   "op": 43.0,
+   "ni": 33.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 874.3,
+   "op": 41.0,
+   "ni": 31.5
+  }
+ ]
+}

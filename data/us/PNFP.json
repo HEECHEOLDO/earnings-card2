@@ -1,0 +1,108 @@
+{
+ "name": "PNFP",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PINNACLE FINANCIAL PARTNERS, INC.",
+ "code": "PNFP",
+ "cik": [
+  "0002082866"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 2220.7,
+   "op": 696.2,
+   "ni": 543.7,
+   "assets": null,
+   "liab": null,
+   "equity": 6035.8,
+   "dps": 1.52,
+   "payout": 39.7,
+   "yield": null,
+   "dps_adj": 1.52
+  },
+  {
+   "p": 2024,
+   "rev": 1989.2,
+   "op": 605.0,
+   "ni": 482.5,
+   "assets": 60233.6,
+   "liab": 54967.4,
+   "equity": 6432.0,
+   "dps": 1.52,
+   "payout": 45.6,
+   "yield": null,
+   "dps_adj": 1.52
+  },
+  {
+   "p": 2025,
+   "rev": 2409.6,
+   "op": 1018.7,
+   "ni": 792.0,
+   "assets": 57706.0,
+   "liab": 50662.0,
+   "equity": 7044.0,
+   "dps": 1.56,
+   "payout": 34.2,
+   "yield": null,
+   "dps_adj": 1.56
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 462.0,
+   "op": 170.0,
+   "ni": 140.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 505.0,
+   "op": 195.0,
+   "ni": 159.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 544.0,
+   "op": 209.0,
+   "ni": 173.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 898.6,
+   "op": 444.7,
+   "ni": 320.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1217.0,
+   "op": 189.0,
+   "ni": 150.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1203.0,
+   "op": 419.0,
+   "ni": 328.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1312.0,
+   "op": 477.0,
+   "ni": 379.0
+  }
+ ]
+}

@@ -1,0 +1,210 @@
+{
+ "name": "NGL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "NGL Energy Partners LP",
+ "code": "NGL",
+ "cik": [
+  "0001504461"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 12707.2,
+   "op": 226.5,
+   "ni": 143.9,
+   "assets": 6320.4,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 16907.3,
+   "op": 187.3,
+   "ni": -69.6,
+   "assets": 6151.1,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 24016.9,
+   "op": 126.7,
+   "ni": 339.4,
+   "assets": 5902.5,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 7584.0,
+   "op": -3.3,
+   "ni": -398.8,
+   "assets": 6498.7,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 5227.0,
+   "op": -390.8,
+   "ni": -639.2,
+   "assets": 5947.3,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 7947.9,
+   "op": 83.0,
+   "ni": -184.1,
+   "assets": 6070.3,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4153.3,
+   "op": 161.9,
+   "ni": -143.1,
+   "assets": 5020.1,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3469.2,
+   "op": 329.4,
+   "ni": 43.2,
+   "assets": 4301.6,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 3156.2,
+   "op": 94.7,
+   "ni": -139.2,
+   "assets": 4295.8,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 759.2,
+   "op": 82.1,
+   "ni": 10.5,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 756.5,
+   "op": 81.5,
+   "ni": 3.4,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 982.4,
+   "op": 84.7,
+   "ni": 14.6,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 971.1,
+   "op": null,
+   "ni": 14.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 622.2,
+   "op": 97.5,
+   "ni": 69.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 674.7,
+   "op": 94.3,
+   "ni": 29.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 909.8,
+   "op": 109.7,
+   "ni": 48.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 949.5,
+   "op": -206.6,
+   "ni": -286.8
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 990.0,
+   "op": 145.3,
+   "ni": 80.1
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 986.6,
+   "op": 23.9,
+   "ni": -42.6
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "name": "FSLY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "FASTLY, INC.",
+ "code": "FSLY",
+ "cik": [
+  "0001517413"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 104.9,
+   "op": -31.0,
+   "ni": -32.5,
+   "assets": null,
+   "liab": null,
+   "equity": -107.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 144.6,
+   "op": -29.1,
+   "ni": -30.9,
+   "assets": 162.8,
+   "liab": 75.1,
+   "equity": -131.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 200.5,
+   "op": -46.5,
+   "ni": -51.5,
+   "assets": 321.0,
+   "liab": 63.3,
+   "equity": 257.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 290.9,
+   "op": -107.2,
+   "ni": -95.9,
+   "assets": 1220.0,
+   "liab": 158.1,
+   "equity": 1061.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 354.3,
+   "op": -219.0,
+   "ni": -222.7,
+   "assets": 2159.0,
+   "liab": 1145.1,
+   "equity": 1014.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 432.7,
+   "op": -246.2,
+   "ni": -190.8,
+   "assets": 1896.1,
+   "liab": 941.0,
+   "equity": 955.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 506.0,
+   "op": -198.0,
+   "ni": -133.1,
+   "assets": 1525.2,
+   "liab": 545.7,
+   "equity": 979.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 543.7,
+   "op": -167.9,
+   "ni": -158.1,
+   "assets": 1451.4,
+   "liab": 486.1,
+   "equity": 965.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 624.0,
+   "op": -119.0,
+   "ni": -121.7,
+   "assets": 1499.5,
+   "liab": 569.9,
+   "equity": 929.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 132.4,
+   "op": -46.7,
+   "ni": -43.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 137.2,
+   "op": -40.6,
+   "ni": -38.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 140.6,
+   "op": -34.3,
+   "ni": -32.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 144.5,
+   "op": -38.2,
+   "ni": -39.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 148.7,
+   "op": -36.9,
+   "ni": -37.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 158.2,
+   "op": -28.8,
+   "ni": -29.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 172.6,
+   "op": -15.1,
+   "ni": -15.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 173.0,
+   "op": -23.9,
+   "ni": -20.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 183.3,
+   "op": -14.4,
+   "ni": -15.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 190.2,
+   "op": -11.3,
+   "ni": -11.3
+  }
+ ]
+}

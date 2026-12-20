@@ -1,0 +1,168 @@
+{
+ "name": "RLAY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "RELAY THERAPEUTICS, INC.",
+ "code": "RLAY",
+ "cik": [
+  "0001812364"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 82.7,
+   "op": -55.8,
+   "ni": -52.4,
+   "assets": 799.8,
+   "liab": 36.5,
+   "equity": 763.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3.0,
+   "op": -364.7,
+   "ni": -363.9,
+   "assets": 1008.4,
+   "liab": 110.6,
+   "equity": 897.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1.4,
+   "op": -299.3,
+   "ni": -290.5,
+   "assets": 1099.8,
+   "liab": 149.6,
+   "equity": 950.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 25.5,
+   "op": -373.0,
+   "ni": -342.0,
+   "assets": 844.0,
+   "liab": 92.0,
+   "equity": 752.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 10.0,
+   "op": -372.5,
+   "ni": -337.7,
+   "assets": 871.3,
+   "liab": 93.5,
+   "equity": 777.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 15.4,
+   "op": -302.7,
+   "ni": -276.5,
+   "assets": 621.3,
+   "liab": 54.3,
+   "equity": 567.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 10.0,
+   "op": -90.4,
+   "ni": -81.4
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 0.0,
+   "op": -100.8,
+   "ni": -92.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 0.0,
+   "op": -96.4,
+   "ni": -88.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 0.0,
+   "op": -85.0,
+   "ni": -76.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 7.7,
+   "op": -84.9,
+   "ni": -77.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 0.7,
+   "op": -76.8,
+   "ni": -70.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.0,
+   "op": -80.4,
+   "ni": -74.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 7.0,
+   "op": -60.6,
+   "ni": -54.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3.0,
+   "op": -78.6,
+   "ni": -73.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.3,
+   "op": -90.8,
+   "ni": -83.7
+  }
+ ]
+}

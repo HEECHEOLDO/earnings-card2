@@ -1,0 +1,220 @@
+{
+ "name": "RARE",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ULTRAGENYX PHARMACEUTICAL INC.",
+ "code": "RARE",
+ "cik": [
+  "0001515673"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 0.1,
+   "op": -248.0,
+   "ni": -245.9,
+   "assets": 540.6,
+   "liab": 66.7,
+   "equity": 474.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2.6,
+   "op": -328.9,
+   "ni": -302.1,
+   "assets": 490.8,
+   "liab": 107.3,
+   "equity": 383.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 51.5,
+   "op": -371.4,
+   "ni": -197.6,
+   "assets": 719.6,
+   "liab": 110.7,
+   "equity": 608.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 103.7,
+   "op": -424.2,
+   "ni": -402.7,
+   "assets": 1135.5,
+   "liab": 481.7,
+   "equity": 653.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 271.0,
+   "op": -330.1,
+   "ni": -186.6,
+   "assets": 1759.6,
+   "liab": 605.2,
+   "equity": 1154.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 351.4,
+   "op": -381.7,
+   "ni": -454.0,
+   "assets": 1522.4,
+   "liab": 599.8,
+   "equity": 922.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 363.3,
+   "op": -648.9,
+   "ni": -707.4,
+   "assets": 1545.4,
+   "liab": 1193.0,
+   "equity": 352.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 434.0,
+   "op": -569.0,
+   "ni": -607.0,
+   "assets": 1491.0,
+   "liab": 1215.6,
+   "equity": 275.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 560.0,
+   "op": -536.0,
+   "ni": -569.0,
+   "assets": 1503.0,
+   "liab": 1241.0,
+   "equity": 255.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 673.0,
+   "op": -535.0,
+   "ni": -575.0,
+   "assets": 1532.0,
+   "liab": 1605.0,
+   "equity": -80.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 147.0,
+   "op": -116.4,
+   "ni": -131.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 139.5,
+   "op": -132.0,
+   "ni": -133.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 164.6,
+   "op": -122.3,
+   "ni": -133.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 139.0,
+   "op": -143.0,
+   "ni": -151.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 167.0,
+   "op": -108.0,
+   "ni": -115.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 160.0,
+   "op": -171.0,
+   "ni": -180.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 207.0,
+   "op": -113.0,
+   "ni": -129.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 136.0,
+   "op": -169.0,
+   "ni": -185.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 214.0,
+   "op": -75.0,
+   "ni": -92.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 173.0,
+   "op": -110.0,
+   "ni": -118.0
+  }
+ ]
+}

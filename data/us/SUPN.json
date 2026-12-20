@@ -1,0 +1,142 @@
+{
+ "name": "SUPN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Supernus, Inc.",
+ "code": "SUPN",
+ "cik": [
+  "0001625297"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 901.0,
+   "op": -77.0,
+   "ni": -42.0,
+   "assets": null,
+   "liab": null,
+   "equity": -15.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1093.0,
+   "op": -152.0,
+   "ni": -126.0,
+   "assets": 1758.0,
+   "liab": 1942.0,
+   "equity": -184.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1188.0,
+   "op": 38.0,
+   "ni": 7.0,
+   "assets": 1316.0,
+   "liab": 1652.0,
+   "equity": -337.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1239.0,
+   "op": 262.0,
+   "ni": 210.0,
+   "assets": 1201.0,
+   "liab": 1300.0,
+   "equity": -98.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 299.0,
+   "op": -118.0,
+   "ni": -97.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 307.0,
+   "op": 35.0,
+   "ni": 22.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 298.0,
+   "op": 40.0,
+   "ni": 16.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 266.0,
+   "op": 66.0,
+   "ni": 47.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 302.0,
+   "op": 72.0,
+   "ni": 18.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 314.0,
+   "op": 43.0,
+   "ni": 42.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 357.0,
+   "op": 81.0,
+   "ni": 103.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 317.0,
+   "op": 137.0,
+   "ni": 89.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 343.0,
+   "op": 160.0,
+   "ni": 122.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 356.0,
+   "op": 180.0,
+   "ni": 137.0
+  }
+ ]
+}

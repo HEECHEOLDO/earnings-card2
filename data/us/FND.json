@@ -1,0 +1,220 @@
+{
+ "name": "FND",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Floor & Decor Holdings, Inc.",
+ "code": "FND",
+ "cik": [
+  "0001507079"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1050.8,
+   "op": 69.1,
+   "ni": 43.0,
+   "assets": 831.2,
+   "liab": 696.9,
+   "equity": 134.3,
+   "dps": null,
+   "payout": 522.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1384.8,
+   "op": 117.8,
+   "ni": 102.8,
+   "assets": 1068.0,
+   "liab": 625.1,
+   "equity": 442.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1709.8,
+   "op": 131.3,
+   "ni": 116.2,
+   "assets": 1234.1,
+   "liab": 649.8,
+   "equity": 584.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2045.5,
+   "op": 159.2,
+   "ni": 150.6,
+   "assets": 2324.3,
+   "liab": 1560.0,
+   "equity": 764.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2425.8,
+   "op": 214.6,
+   "ni": 195.0,
+   "assets": 2880.4,
+   "liab": 1883.0,
+   "equity": 997.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3433.5,
+   "op": 339.0,
+   "ni": 283.2,
+   "assets": 3730.7,
+   "liab": 2407.5,
+   "equity": 1323.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4264.5,
+   "op": 396.8,
+   "ni": 298.2,
+   "assets": 4351.2,
+   "liab": 2694.1,
+   "equity": 1657.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4413.9,
+   "op": 321.4,
+   "ni": 246.0,
+   "assets": 4662.6,
+   "liab": 2731.6,
+   "equity": 1931.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4455.8,
+   "op": 256.2,
+   "ni": 205.9,
+   "assets": 5050.5,
+   "liab": 2880.3,
+   "equity": 2170.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4684.1,
+   "op": 270.1,
+   "ni": 208.6,
+   "assets": 5469.4,
+   "liab": 3060.5,
+   "equity": 2408.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1133.1,
+   "op": 71.3,
+   "ni": 56.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1117.9,
+   "op": 66.3,
+   "ni": 51.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1107.4,
+   "op": 59.2,
+   "ni": 47.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1160.7,
+   "op": 64.2,
+   "ni": 48.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1214.2,
+   "op": 81.9,
+   "ni": 63.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1179.5,
+   "op": 72.0,
+   "ni": 57.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1129.7,
+   "op": 51.9,
+   "ni": 39.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1152.3,
+   "op": 52.4,
+   "ni": 39.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1250.3,
+   "op": 124.0,
+   "ni": 95.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1214.6,
+   "op": 78.0,
+   "ni": 64.8
+  }
+ ]
+}

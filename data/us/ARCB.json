@@ -1,0 +1,220 @@
+{
+ "name": "ARCB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ARCBEST CORPORATION",
+ "code": "ARCB",
+ "cik": [
+  "0000894405"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2700.2,
+   "op": 34.1,
+   "ni": 18.7,
+   "assets": 1282.1,
+   "liab": null,
+   "equity": 599.1,
+   "dps": 0.32,
+   "payout": 44.6,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2017,
+   "rev": 2826.5,
+   "op": 61.3,
+   "ni": 59.7,
+   "assets": 1365.6,
+   "liab": null,
+   "equity": 651.5,
+   "dps": 0.32,
+   "payout": 13.8,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2018,
+   "rev": 3093.8,
+   "op": 109.1,
+   "ni": 67.3,
+   "assets": 1539.2,
+   "liab": null,
+   "equity": 717.7,
+   "dps": 0.32,
+   "payout": 12.3,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2019,
+   "rev": 2988.3,
+   "op": 63.8,
+   "ni": 40.0,
+   "assets": 1651.2,
+   "liab": null,
+   "equity": 763.0,
+   "dps": 0.32,
+   "payout": 20.5,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2020,
+   "rev": 2940.2,
+   "op": 98.3,
+   "ni": 71.1,
+   "assets": 1779.0,
+   "liab": null,
+   "equity": 828.6,
+   "dps": 0.32,
+   "payout": 11.5,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2021,
+   "rev": 3766.2,
+   "op": 277.0,
+   "ni": 213.5,
+   "assets": 2112.7,
+   "liab": null,
+   "equity": 929.1,
+   "dps": 0.32,
+   "payout": 3.8,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2022,
+   "rev": 5029.0,
+   "op": 394.5,
+   "ni": 298.2,
+   "assets": 2494.3,
+   "liab": null,
+   "equity": 1151.4,
+   "dps": null,
+   "payout": 3.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4427.4,
+   "op": 172.6,
+   "ni": 195.4,
+   "assets": 2485.1,
+   "liab": null,
+   "equity": 1242.4,
+   "dps": null,
+   "payout": 5.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4179.0,
+   "op": 244.4,
+   "ni": 174.0,
+   "assets": 2429.7,
+   "liab": null,
+   "equity": 1314.4,
+   "dps": null,
+   "payout": 6.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4010.2,
+   "op": 90.3,
+   "ni": 60.1,
+   "assets": 2452.7,
+   "liab": null,
+   "equity": 1295.7,
+   "dps": null,
+   "payout": 18.3,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1077.8,
+   "op": 48.8,
+   "ni": 46.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1063.1,
+   "op": 135.0,
+   "ni": 100.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1001.6,
+   "op": 38.2,
+   "ni": 29.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 967.1,
+   "op": 6.6,
+   "ni": 3.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1022.3,
+   "op": 37.3,
+   "ni": 25.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1048.1,
+   "op": 54.6,
+   "ni": 39.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 972.7,
+   "op": -8.3,
+   "ni": -8.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 998.8,
+   "op": 3.4,
+   "ni": -1.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1184.5,
+   "op": -20.6,
+   "ni": -13.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1210.5,
+   "op": 73.3,
+   "ni": 51.7
+  }
+ ]
+}

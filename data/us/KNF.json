@@ -1,0 +1,155 @@
+{
+ "name": "KNF",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Knife River Corporation",
+ "code": "KNF",
+ "cik": [
+  "0001955520"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 2228.9,
+   "op": 191.1,
+   "ni": 129.8,
+   "assets": 2181.8,
+   "liab": null,
+   "equity": 952.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2534.7,
+   "op": 194.3,
+   "ni": 116.2,
+   "assets": 2294.3,
+   "liab": 1265.7,
+   "equity": 1028.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2830.3,
+   "op": 296.4,
+   "ni": 182.9,
+   "assets": 2599.8,
+   "liab": 1333.8,
+   "equity": 1266.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2899.0,
+   "op": 316.2,
+   "ni": 201.7,
+   "assets": 2851.2,
+   "liab": 1375.1,
+   "equity": 1476.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3146.0,
+   "op": 285.9,
+   "ni": 157.1,
+   "assets": 3650.1,
+   "liab": 2009.2,
+   "equity": 1640.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 806.9,
+   "op": 116.7,
+   "ni": 77.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1105.3,
+   "op": 209.1,
+   "ni": 148.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 657.2,
+   "op": 44.0,
+   "ni": 23.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 353.5,
+   "op": -82.7,
+   "ni": -68.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 833.8,
+   "op": 88.1,
+   "ni": 50.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1203.7,
+   "op": 215.2,
+   "ni": 143.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 755.1,
+   "op": 65.2,
+   "ni": 32.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 410.1,
+   "op": -86.2,
+   "ni": -79.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 938.6,
+   "op": 81.1,
+   "ni": 43.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1275.6,
+   "op": 214.1,
+   "ni": 137.9
+  }
+ ]
+}

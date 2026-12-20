@@ -1,0 +1,220 @@
+{
+ "name": "LKQ",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "LKQ CORPORATION",
+ "code": "LKQ",
+ "cik": [
+  "0001065696"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 8584.0,
+   "op": 763.4,
+   "ni": 464.0,
+   "assets": 8303.2,
+   "liab": null,
+   "equity": 3442.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 9736.9,
+   "op": 845.0,
+   "ni": 533.7,
+   "assets": 9366.9,
+   "liab": null,
+   "equity": 4206.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 11876.7,
+   "op": 882.2,
+   "ni": 480.1,
+   "assets": 11393.4,
+   "liab": null,
+   "equity": 4838.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 12506.1,
+   "op": 896.6,
+   "ni": 541.3,
+   "assets": 12780.0,
+   "liab": null,
+   "equity": 5049.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 11629.0,
+   "op": 986.0,
+   "ni": 638.0,
+   "assets": 12360.5,
+   "liab": null,
+   "equity": 5671.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 13089.0,
+   "op": 1474.0,
+   "ni": 1092.0,
+   "assets": 12606.0,
+   "liab": null,
+   "equity": 5787.0,
+   "dps": null,
+   "payout": 6.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 12794.0,
+   "op": 1581.0,
+   "ni": 1150.0,
+   "assets": 12038.0,
+   "liab": null,
+   "equity": 5467.0,
+   "dps": null,
+   "payout": 24.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 13269.0,
+   "op": 1324.0,
+   "ni": 938.0,
+   "assets": 15079.0,
+   "liab": null,
+   "equity": 6181.0,
+   "dps": null,
+   "payout": 32.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 13823.0,
+   "op": 1145.0,
+   "ni": 693.0,
+   "assets": 14955.0,
+   "liab": null,
+   "equity": 6032.0,
+   "dps": null,
+   "payout": 45.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 13651.0,
+   "op": 993.0,
+   "ni": 608.0,
+   "assets": 15137.0,
+   "liab": null,
+   "equity": 6561.0,
+   "dps": null,
+   "payout": 51.0,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3711.0,
+   "op": 329.0,
+   "ni": 186.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3453.0,
+   "op": 299.0,
+   "ni": 192.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 3488.0,
+   "op": 282.0,
+   "ni": 157.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3327.0,
+   "op": 267.0,
+   "ni": 169.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3513.0,
+   "op": 299.0,
+   "ni": 193.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3499.0,
+   "op": 274.0,
+   "ni": 180.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 3312.0,
+   "op": 153.0,
+   "ni": 66.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3469.0,
+   "op": 217.0,
+   "ni": 79.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3408.0,
+   "op": 225.0,
+   "ni": 136.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3319.0,
+   "op": 53.0,
+   "ni": -27.0
+  }
+ ]
+}

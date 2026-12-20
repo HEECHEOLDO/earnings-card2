@@ -1,0 +1,220 @@
+{
+ "name": "SKYW",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SKYWEST INC",
+ "code": "SKYW",
+ "cik": [
+  "0000793733"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3063.7,
+   "op": -172.7,
+   "ni": -161.6,
+   "assets": 5008.0,
+   "liab": null,
+   "equity": 1350.9,
+   "dps": 0.19,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.19
+  },
+  {
+   "p": 2017,
+   "rev": 3122.6,
+   "op": 388.2,
+   "ni": 428.9,
+   "assets": 5474.4,
+   "liab": null,
+   "equity": 1754.3,
+   "dps": 0.32,
+   "payout": 3.5,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2018,
+   "rev": 3221.7,
+   "op": 474.3,
+   "ni": 280.4,
+   "assets": 6313.2,
+   "liab": null,
+   "equity": 1964.3,
+   "dps": 0.4,
+   "payout": 7.0,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2019,
+   "rev": 2972.0,
+   "op": 512.3,
+   "ni": 340.1,
+   "assets": 6657.1,
+   "liab": null,
+   "equity": 2175.0,
+   "dps": 0.48,
+   "payout": 6.9,
+   "yield": null,
+   "dps_adj": 0.48
+  },
+  {
+   "p": 2020,
+   "rev": 2127.1,
+   "op": 108.8,
+   "ni": -8.5,
+   "assets": 6887.6,
+   "liab": null,
+   "equity": 2139.5,
+   "dps": 0.14,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.14
+  },
+  {
+   "p": 2021,
+   "rev": 2713.5,
+   "op": 275.9,
+   "ni": 111.9,
+   "assets": 7125.9,
+   "liab": null,
+   "equity": 2267.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3004.9,
+   "op": 181.2,
+   "ni": 73.0,
+   "assets": 7414.6,
+   "liab": null,
+   "equity": 2347.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2935.4,
+   "op": 104.1,
+   "ni": 34.3,
+   "assets": 7026.3,
+   "liab": null,
+   "equity": 2113.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3527.9,
+   "op": 494.7,
+   "ni": 323.0,
+   "assets": 7139.9,
+   "liab": null,
+   "equity": 2408.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 4058.2,
+   "op": 617.8,
+   "ni": 428.3,
+   "assets": 7386.2,
+   "liab": null,
+   "equity": 2746.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 867.1,
+   "op": 119.6,
+   "ni": 75.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 912.8,
+   "op": 131.4,
+   "ni": 89.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 944.4,
+   "op": 144.1,
+   "ni": 97.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 948.5,
+   "op": 139.4,
+   "ni": 100.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1035.2,
+   "op": 170.1,
+   "ni": 120.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1050.0,
+   "op": 174.1,
+   "ni": 116.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1024.5,
+   "op": 134.2,
+   "ni": 91.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1013.2,
+   "op": 123.7,
+   "ni": 101.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1102.8,
+   "op": 155.8,
+   "ni": 100.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1117.4,
+   "op": 176.0,
+   "ni": 119.5
+  }
+ ]
+}

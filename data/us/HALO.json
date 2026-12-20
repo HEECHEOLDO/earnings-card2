@@ -1,0 +1,220 @@
+{
+ "name": "HALO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "HALOZYME THERAPEUTICS, INC.",
+ "code": "HALO",
+ "cik": [
+  "0001159036"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 146.7,
+   "op": -83.2,
+   "ni": -103.0,
+   "assets": 261.5,
+   "liab": null,
+   "equity": -32.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 316.6,
+   "op": 81.0,
+   "ni": 63.0,
+   "assets": 519.9,
+   "liab": null,
+   "equity": 208.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 151.9,
+   "op": -69.3,
+   "ni": -80.3,
+   "assets": 440.2,
+   "liab": null,
+   "equity": 248.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 196.0,
+   "op": -67.6,
+   "ni": -72.2,
+   "assets": 565.9,
+   "liab": null,
+   "equity": 91.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 267.6,
+   "op": 144.3,
+   "ni": 129.1,
+   "assets": 579.9,
+   "liab": null,
+   "equity": 151.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 443.3,
+   "op": 275.9,
+   "ni": 402.7,
+   "assets": 1104.4,
+   "liab": null,
+   "equity": 197.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 660.1,
+   "op": 267.5,
+   "ni": 202.1,
+   "assets": 1841.5,
+   "liab": 1671.7,
+   "equity": 169.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 829.3,
+   "op": 337.6,
+   "ni": 281.6,
+   "assets": 1733.3,
+   "liab": 1649.5,
+   "equity": 83.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1015.3,
+   "op": 551.5,
+   "ni": 444.1,
+   "assets": 2063.5,
+   "liab": 1699.7,
+   "equity": 363.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1396.6,
+   "op": 469.0,
+   "ni": 316.9,
+   "assets": 2525.3,
+   "liab": 2476.5,
+   "equity": 48.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 231.4,
+   "op": 117.2,
+   "ni": 93.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 290.1,
+   "op": 163.2,
+   "ni": 137.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 298.0,
+   "op": 175.5,
+   "ni": 137.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 264.9,
+   "op": 141.5,
+   "ni": 118.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 325.7,
+   "op": 202.4,
+   "ni": 165.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 354.3,
+   "op": 217.9,
+   "ni": 175.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 451.8,
+   "op": -92.9,
+   "ni": -141.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 376.7,
+   "op": 184.5,
+   "ni": 150.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 481.0,
+   "op": 287.7,
+   "ni": 229.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 493.0,
+   "op": 295.0,
+   "ni": 247.0
+  }
+ ]
+}

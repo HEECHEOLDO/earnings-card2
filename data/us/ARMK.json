@@ -1,0 +1,220 @@
+{
+ "name": "ARMK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Aramark",
+ "code": "ARMK",
+ "cik": [
+  "0001584509"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 14604.4,
+   "op": 801.6,
+   "ni": 373.9,
+   "assets": 11006.2,
+   "liab": null,
+   "equity": 2459.1,
+   "dps": null,
+   "payout": 27.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 15789.6,
+   "op": 818.4,
+   "ni": 567.9,
+   "assets": 13720.1,
+   "liab": null,
+   "equity": 3029.6,
+   "dps": null,
+   "payout": 18.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 16227.3,
+   "op": 891.2,
+   "ni": 448.5,
+   "assets": 13736.3,
+   "liab": null,
+   "equity": 3451.6,
+   "dps": 0.44,
+   "payout": 24.2,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2020,
+   "rev": 12829.6,
+   "op": -264.9,
+   "ni": -461.5,
+   "assets": 15712.7,
+   "liab": null,
+   "equity": 2736.0,
+   "dps": 0.44,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2021,
+   "rev": 12096.0,
+   "op": 191.4,
+   "ni": -90.8,
+   "assets": 14376.2,
+   "liab": null,
+   "equity": 2722.9,
+   "dps": 0.44,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2022,
+   "rev": 13687.3,
+   "op": 415.4,
+   "ni": 194.5,
+   "assets": 15082.4,
+   "liab": null,
+   "equity": 3029.6,
+   "dps": 0.44,
+   "payout": 58.2,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2023,
+   "rev": 16083.2,
+   "op": 625.0,
+   "ni": 674.1,
+   "assets": 16871.2,
+   "liab": null,
+   "equity": 3712.7,
+   "dps": 0.44,
+   "payout": 17.0,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2024,
+   "rev": 17400.7,
+   "op": 706.5,
+   "ni": 262.5,
+   "assets": 12674.4,
+   "liab": null,
+   "equity": 3039.0,
+   "dps": 0.38,
+   "payout": 38.1,
+   "yield": null,
+   "dps_adj": 0.38
+  },
+  {
+   "p": 2025,
+   "rev": 18506.3,
+   "op": 791.8,
+   "ni": 326.4,
+   "assets": 13304.6,
+   "liab": null,
+   "equity": 3148.1,
+   "dps": 0.42,
+   "payout": 34.0,
+   "yield": null,
+   "dps_adj": 0.42
+  },
+  {
+   "p": 2026,
+   "rev": 20090.0,
+   "op": 917.3,
+   "ni": 433.7,
+   "assets": 13945.3,
+   "liab": null,
+   "equity": 3491.6,
+   "dps": 0.48,
+   "payout": 29.1,
+   "yield": null,
+   "dps_adj": 0.48
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 4376.1,
+   "op": 161.7,
+   "ni": 58.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4416.9,
+   "op": 218.8,
+   "ni": 122.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 4552.1,
+   "op": 217.3,
+   "ni": 105.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 4279.3,
+   "op": 174.2,
+   "ni": 61.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 4626.5,
+   "op": 182.6,
+   "ni": 71.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 5048.5,
+   "op": 217.8,
+   "ni": 87.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 4831.5,
+   "op": 217.5,
+   "ni": 96.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4907.3,
+   "op": 219.7,
+   "ni": 102.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 5057.9,
+   "op": 215.6,
+   "ni": 97.7
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 5293.2,
+   "op": 264.4,
+   "ni": 137.9
+  }
+ ]
+}

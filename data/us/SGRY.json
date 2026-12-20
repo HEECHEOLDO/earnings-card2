@@ -1,0 +1,220 @@
+{
+ "name": "SGRY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Surgery Partners, Inc.",
+ "code": "SGRY",
+ "cik": [
+  "0001638833"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2015,
+   "rev": 959.9,
+   "op": 144.8,
+   "ni": 1.4,
+   "assets": 2104.4,
+   "liab": null,
+   "equity": 297.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2016,
+   "rev": 1145.4,
+   "op": 196.5,
+   "ni": 9.5,
+   "assets": 2305.0,
+   "liab": null,
+   "equity": 324.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1771.5,
+   "op": 77.8,
+   "ni": -205.7,
+   "assets": 4676.3,
+   "liab": null,
+   "equity": 1098.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1831.4,
+   "op": 235.9,
+   "ni": -74.8,
+   "assets": 5018.9,
+   "liab": null,
+   "equity": 983.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1860.1,
+   "op": 183.0,
+   "ni": -116.1,
+   "assets": 5413.2,
+   "liab": null,
+   "equity": 882.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2225.1,
+   "op": 302.2,
+   "ni": -70.9,
+   "assets": 6117.6,
+   "liab": null,
+   "equity": 1969.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2539.3,
+   "op": 345.2,
+   "ni": -54.6,
+   "assets": 6682.1,
+   "liab": null,
+   "equity": 2940.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2743.3,
+   "op": 328.0,
+   "ni": -11.9,
+   "assets": 6876.7,
+   "liab": null,
+   "equity": 3034.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3114.3,
+   "op": 348.8,
+   "ni": -168.1,
+   "assets": 7890.0,
+   "liab": null,
+   "equity": 3196.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3308.7,
+   "op": 389.5,
+   "ni": -77.9,
+   "assets": 8119.7,
+   "liab": null,
+   "equity": 3131.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 762.1,
+   "op": 84.8,
+   "ni": -15.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 770.4,
+   "op": 60.9,
+   "ni": -31.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 864.4,
+   "op": 127.1,
+   "ni": -108.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 776.0,
+   "op": 61.9,
+   "ni": -37.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 826.2,
+   "op": 111.7,
+   "ni": -2.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 821.5,
+   "op": 105.7,
+   "ni": -22.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 885.0,
+   "op": 110.2,
+   "ni": -15.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 810.9,
+   "op": 65.8,
+   "ni": -35.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 848.9,
+   "op": 102.1,
+   "ni": -15.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 815.3,
+   "op": 85.6,
+   "ni": -21.1
+  }
+ ]
+}

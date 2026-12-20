@@ -1,0 +1,220 @@
+{
+ "name": "AWI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ARMSTRONG WORLD INDUSTRIES, INC.",
+ "code": "AWI",
+ "cik": [
+  "0000007431"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 837.3,
+   "op": 195.9,
+   "ni": 104.7,
+   "assets": 1758.0,
+   "liab": null,
+   "equity": 266.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 893.6,
+   "op": 243.8,
+   "ni": 119.6,
+   "assets": 1873.5,
+   "liab": null,
+   "equity": 384.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 975.3,
+   "op": 249.4,
+   "ni": 185.9,
+   "assets": 1838.3,
+   "liab": null,
+   "equity": 226.0,
+   "dps": 0.175,
+   "payout": 4.6,
+   "yield": null,
+   "dps_adj": 0.175
+  },
+  {
+   "p": 2019,
+   "rev": 1038.1,
+   "op": 317.4,
+   "ni": 214.5,
+   "assets": 1493.3,
+   "liab": null,
+   "equity": 364.9,
+   "dps": 0.725,
+   "payout": 16.6,
+   "yield": null,
+   "dps_adj": 0.725
+  },
+  {
+   "p": 2020,
+   "rev": 936.9,
+   "op": 254.8,
+   "ni": -99.1,
+   "assets": 1718.5,
+   "liab": null,
+   "equity": 450.9,
+   "dps": 0.81,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.81
+  },
+  {
+   "p": 2021,
+   "rev": 1106.6,
+   "op": 260.0,
+   "ni": 183.2,
+   "assets": 1710.0,
+   "liab": null,
+   "equity": 519.7,
+   "dps": 0.861,
+   "payout": 22.6,
+   "yield": null,
+   "dps_adj": 0.861
+  },
+  {
+   "p": 2022,
+   "rev": 1233.1,
+   "op": 278.7,
+   "ni": 202.9,
+   "assets": 1687.2,
+   "liab": null,
+   "equity": 535.0,
+   "dps": 0.947,
+   "payout": 21.8,
+   "yield": null,
+   "dps_adj": 0.947
+  },
+  {
+   "p": 2023,
+   "rev": 1295.2,
+   "op": 323.7,
+   "ni": 223.8,
+   "assets": 1672.4,
+   "liab": null,
+   "equity": 591.8,
+   "dps": 1.042,
+   "payout": 21.0,
+   "yield": null,
+   "dps_adj": 1.042
+  },
+  {
+   "p": 2024,
+   "rev": 1445.7,
+   "op": 374.3,
+   "ni": 264.9,
+   "assets": 1842.7,
+   "liab": null,
+   "equity": 757.1,
+   "dps": 1.148,
+   "payout": 19.1,
+   "yield": null,
+   "dps_adj": 1.148
+  },
+  {
+   "p": 2025,
+   "rev": 1620.8,
+   "op": 430.9,
+   "ni": 308.7,
+   "assets": 1924.7,
+   "liab": null,
+   "equity": 900.7,
+   "dps": 1.263,
+   "payout": 17.9,
+   "yield": null,
+   "dps_adj": 1.263
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 365.1,
+   "op": 95.0,
+   "ni": 65.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 386.6,
+   "op": 111.3,
+   "ni": 76.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 367.7,
+   "op": 81.9,
+   "ni": 62.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 382.7,
+   "op": 98.5,
+   "ni": 69.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 424.6,
+   "op": 123.2,
+   "ni": 87.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 425.2,
+   "op": 117.2,
+   "ni": 86.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 388.3,
+   "op": 92.0,
+   "ni": 65.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 409.9,
+   "op": 94.2,
+   "ni": 66.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 472.0,
+   "op": 133.8,
+   "ni": 96.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 475.8,
+   "op": 131.2,
+   "ni": 91.9
+  }
+ ]
+}

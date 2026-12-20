@@ -1,0 +1,220 @@
+{
+ "name": "KNSL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "KINSALE CAPITAL GROUP, INC.",
+ "code": "KNSL",
+ "cik": [
+  "0001669162"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 141.6,
+   "op": 39.5,
+   "ni": 26.2,
+   "assets": 614.4,
+   "liab": 404.2,
+   "equity": 210.2,
+   "dps": null,
+   "payout": 8.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 186.8,
+   "op": 38.5,
+   "ni": 24.9,
+   "assets": 667.8,
+   "liab": 429.7,
+   "equity": 238.2,
+   "dps": null,
+   "payout": 20.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 222.1,
+   "op": 40.5,
+   "ni": 33.8,
+   "assets": 773.1,
+   "liab": 509.1,
+   "equity": 264.0,
+   "dps": 0.28,
+   "payout": 17.5,
+   "yield": null,
+   "dps_adj": 0.28
+  },
+  {
+   "p": 2019,
+   "rev": 315.9,
+   "op": 76.1,
+   "ni": 63.3,
+   "assets": 1090.5,
+   "liab": 684.7,
+   "equity": 405.9,
+   "dps": 0.32,
+   "payout": 10.9,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2020,
+   "rev": 459.9,
+   "op": 100.4,
+   "ni": 88.4,
+   "assets": 1546.9,
+   "liab": 970.7,
+   "equity": 576.2,
+   "dps": 0.36,
+   "payout": 9.1,
+   "yield": null,
+   "dps_adj": 0.36
+  },
+  {
+   "p": 2021,
+   "rev": 653.5,
+   "op": 188.8,
+   "ni": 152.7,
+   "assets": 2025.7,
+   "liab": 1326.3,
+   "equity": 699.3,
+   "dps": 0.44,
+   "payout": 6.6,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2022,
+   "rev": 838.8,
+   "op": 195.6,
+   "ni": 159.1,
+   "assets": 2747.1,
+   "liab": 2001.7,
+   "equity": 745.4,
+   "dps": 0.52,
+   "payout": 7.5,
+   "yield": null,
+   "dps_adj": 0.52
+  },
+  {
+   "p": 2023,
+   "rev": 1224.4,
+   "op": 384.0,
+   "ni": 308.1,
+   "assets": 3773.0,
+   "liab": 2686.1,
+   "equity": 1086.8,
+   "dps": 0.56,
+   "payout": 4.2,
+   "yield": null,
+   "dps_adj": 0.56
+  },
+  {
+   "p": 2024,
+   "rev": 1587.5,
+   "op": 514.7,
+   "ni": 414.8,
+   "assets": 4886.7,
+   "liab": 3403.1,
+   "equity": 1483.6,
+   "dps": 0.6,
+   "payout": 3.4,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2025,
+   "rev": 1874.0,
+   "op": 634.3,
+   "ni": 503.6,
+   "assets": 6043.6,
+   "liab": 4084.0,
+   "equity": 1959.6,
+   "dps": 0.68,
+   "payout": 3.1,
+   "yield": null,
+   "dps_adj": 0.68
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 384.6,
+   "op": 115.8,
+   "ni": 92.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 418.1,
+   "op": 144.4,
+   "ni": 114.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 412.1,
+   "op": 138.7,
+   "ni": 109.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 423.4,
+   "op": 112.3,
+   "ni": 89.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 469.8,
+   "op": 168.3,
+   "ni": 134.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 497.5,
+   "op": 178.9,
+   "ni": 141.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 483.3,
+   "op": 174.8,
+   "ni": 138.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 466.7,
+   "op": 139.7,
+   "ni": 112.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 548.5,
+   "op": 219.8,
+   "ni": 175.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 454.8,
+   "op": 123.6,
+   "ni": 98.1
+  }
+ ]
+}

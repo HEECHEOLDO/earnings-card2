@@ -1,0 +1,220 @@
+{
+ "name": "RNR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "RENAISSANCERE HOLDINGS LTD",
+ "code": "RNR",
+ "cik": [
+  "0000913144"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1727.8,
+   "op": 630.4,
+   "ni": 503.0,
+   "assets": 12352.1,
+   "liab": 6309.9,
+   "equity": 4866.6,
+   "dps": 1.24,
+   "payout": 10.3,
+   "yield": null,
+   "dps_adj": 1.24
+  },
+  {
+   "p": 2017,
+   "rev": 2103.7,
+   "op": -328.2,
+   "ni": -222.4,
+   "assets": 15226.1,
+   "liab": 9538.2,
+   "equity": 4391.4,
+   "dps": 1.28,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.28
+  },
+  {
+   "p": 2018,
+   "rev": 2074.9,
+   "op": 262.6,
+   "ni": 227.4,
+   "assets": 18676.2,
+   "liab": 11579.4,
+   "equity": 5045.1,
+   "dps": null,
+   "payout": 23.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 4202.0,
+   "op": 967.5,
+   "ni": 748.8,
+   "assets": 26330.1,
+   "liab": 17287.4,
+   "equity": 5971.4,
+   "dps": null,
+   "payout": 7.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 5172.3,
+   "op": 995.9,
+   "ni": 762.4,
+   "assets": 30820.6,
+   "liab": 19872.0,
+   "equity": 7560.2,
+   "dps": null,
+   "payout": 9.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 5277.7,
+   "op": -114.1,
+   "ni": -40.2,
+   "assets": 33959.5,
+   "liab": 23781.2,
+   "equity": 6624.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 5060.4,
+   "op": -1218.8,
+   "ni": -1061.2,
+   "assets": 36552.9,
+   "liab": 26692.2,
+   "equity": 5325.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 9134.6,
+   "op": 3110.1,
+   "ni": 2561.1,
+   "assets": 49007.1,
+   "liab": 33451.3,
+   "equity": 9455.0,
+   "dps": null,
+   "payout": 2.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 11695.1,
+   "op": 2993.2,
+   "ni": 1870.4,
+   "assets": 50707.6,
+   "liab": 33155.8,
+   "equity": 10574.0,
+   "dps": null,
+   "payout": 4.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 12848.1,
+   "op": 4014.1,
+   "ni": 2682.3,
+   "assets": 53800.4,
+   "liab": 34589.6,
+   "equity": 11608.7,
+   "dps": null,
+   "payout": 2.8,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2828.5,
+   "op": 707.8,
+   "ni": 503.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3973.8,
+   "op": 1734.7,
+   "ni": 1182.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2293.4,
+   "op": -83.1,
+   "ni": -189.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3470.5,
+   "op": -70.8,
+   "ni": 170.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3206.6,
+   "op": 1340.6,
+   "ni": 835.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3198.2,
+   "op": 1480.6,
+   "ni": 916.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2972.8,
+   "op": 1263.7,
+   "ni": 760.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2194.9,
+   "op": 548.8,
+   "ni": 293.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2768.6,
+   "op": 1117.7,
+   "ni": 663.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1691.5,
+   "op": -32.0,
+   "ni": -152.5
+  }
+ ]
+}

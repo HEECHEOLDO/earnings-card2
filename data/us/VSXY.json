@@ -1,0 +1,181 @@
+{
+ "name": "VSXY",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "VICTORIA'S SECRET & CO.",
+ "code": "VSXY",
+ "cik": [
+  "0001856437"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 7509.0,
+   "op": -892.0,
+   "ni": -897.0,
+   "assets": 4617.0,
+   "liab": 3594.0,
+   "equity": 1314.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 5413.0,
+   "op": -101.0,
+   "ni": -72.0,
+   "assets": 4369.0,
+   "liab": 4117.0,
+   "equity": 891.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 6785.0,
+   "op": 870.0,
+   "ni": 646.0,
+   "assets": 4142.0,
+   "liab": 3890.0,
+   "equity": 257.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 6344.0,
+   "op": 478.0,
+   "ni": 348.0,
+   "assets": 4687.0,
+   "liab": 4449.0,
+   "equity": 401.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 6182.0,
+   "op": 246.0,
+   "ni": 109.0,
+   "assets": 4921.0,
+   "liab": 4468.0,
+   "equity": 438.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6230.0,
+   "op": 310.0,
+   "ni": 165.0,
+   "assets": 5134.0,
+   "liab": 4445.0,
+   "equity": 689.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 6553.0,
+   "op": 271.0,
+   "ni": 161.0,
+   "assets": 5335.0,
+   "liab": 4286.0,
+   "equity": 1049.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1417.0,
+   "op": 62.0,
+   "ni": 32.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1347.0,
+   "op": -47.0,
+   "ni": -56.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2107.0,
+   "op": 269.0,
+   "ni": 193.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1353.0,
+   "op": 20.0,
+   "ni": -2.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1459.0,
+   "op": 41.0,
+   "ni": 16.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1472.0,
+   "op": -19.0,
+   "ni": -37.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 2269.0,
+   "op": 229.0,
+   "ni": 184.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1560.0,
+   "op": 76.0,
+   "ni": 48.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 1611.0,
+   "op": 257.0,
+   "ni": 183.0
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 1637.0,
+   "op": 12.0,
+   "ni": -5.0
+  }
+ ]
+}

@@ -1,0 +1,181 @@
+{
+ "name": "BRZE",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Braze, Inc.",
+ "code": "BRZE",
+ "cik": [
+  "0001676238"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 1,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 96.4,
+   "op": -33.5,
+   "ni": -31.8,
+   "assets": null,
+   "liab": null,
+   "equity": -86.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 150.2,
+   "op": -32.2,
+   "ni": -31.8,
+   "assets": 171.4,
+   "liab": 103.4,
+   "equity": -108.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 238.0,
+   "op": -78.2,
+   "ni": -76.7,
+   "assets": 666.3,
+   "liab": 161.4,
+   "equity": 501.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 355.4,
+   "op": -148.1,
+   "ni": -139.0,
+   "assets": 705.4,
+   "liab": 258.6,
+   "equity": 445.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 471.8,
+   "op": -144.7,
+   "ni": -129.2,
+   "assets": 810.9,
+   "liab": 366.5,
+   "equity": 444.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 593.4,
+   "op": -122.2,
+   "ni": -103.7,
+   "assets": 871.0,
+   "liab": 396.2,
+   "equity": 602.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 738.2,
+   "op": -144.8,
+   "ni": -131.3,
+   "assets": 1139.5,
+   "liab": 527.5,
+   "equity": 609.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 145.5,
+   "op": -27.9,
+   "ni": -23.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 152.1,
+   "op": -32.6,
+   "ni": -27.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 160.4,
+   "op": -21.6,
+   "ni": -17.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 162.1,
+   "op": -40.2,
+   "ni": -35.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 180.1,
+   "op": -38.8,
+   "ni": -27.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 190.8,
+   "op": -37.5,
+   "ni": -36.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 205.2,
+   "op": -28.2,
+   "ni": -31.6
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 211.0,
+   "op": -27.5,
+   "ni": -26.6
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 227.2,
+   "op": -18.1,
+   "ni": -18.9
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 236.7,
+   "op": -28.6,
+   "ni": -27.3
+  }
+ ]
+}

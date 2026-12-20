@@ -1,0 +1,51 @@
+{
+ "name": "CLBK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Columbia Financial, Inc.",
+ "code": "CLBK",
+ "cik": [
+  "0002115119"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 116.5,
+   "op": 16.5,
+   "ni": 12.3,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 120.4,
+   "op": 19.8,
+   "ni": 14.9,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 122.3,
+   "op": 20.0,
+   "ni": 14.5,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 192.7,
+   "op": 1.1,
+   "ni": 5.2,
+   "restated": true
+  }
+ ]
+}

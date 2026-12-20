@@ -1,0 +1,194 @@
+{
+ "name": "RVMD",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Revolution Medicines, Inc.",
+ "code": "RVMD",
+ "cik": [
+  "0001628171"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 20.2,
+   "op": -40.3,
+   "ni": -41.8,
+   "assets": null,
+   "liab": null,
+   "equity": -108.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 50.0,
+   "op": -54.1,
+   "ni": -47.7,
+   "assets": 220.5,
+   "liab": 68.0,
+   "equity": -152.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 43.0,
+   "op": -110.7,
+   "ni": -108.2,
+   "assets": 567.4,
+   "liab": 92.7,
+   "equity": 474.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 29.4,
+   "op": -188.0,
+   "ni": -187.1,
+   "assets": 738.0,
+   "liab": 135.4,
+   "equity": 602.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 35.4,
+   "op": -258.3,
+   "ni": -248.7,
+   "assets": 811.9,
+   "liab": 126.7,
+   "equity": 685.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 11.6,
+   "op": -487.2,
+   "ni": -436.4,
+   "assets": 2061.7,
+   "liab": 235.5,
+   "equity": 1826.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 0.0,
+   "op": -689.5,
+   "ni": -600.1,
+   "assets": 2558.3,
+   "liab": 293.1,
+   "equity": 2265.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 0.0,
+   "op": -1182.4,
+   "ni": -1131.3,
+   "assets": 2354.5,
+   "liab": 723.2,
+   "equity": 1631.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2023,
+   "q": 1,
+   "rev": 7.0,
+   "op": -75.2,
+   "ni": -68.1
+  },
+  {
+   "y": 2023,
+   "q": 2,
+   "rev": 3.8,
+   "op": -108.8,
+   "ni": -98.3
+  },
+  {
+   "y": 2023,
+   "q": 3,
+   "rev": 0.0,
+   "op": -123.2,
+   "ni": -108.4
+  },
+  {
+   "y": 2023,
+   "q": 4,
+   "rev": 0.7,
+   "op": -180.0,
+   "ni": -161.5
+  },
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 0.0,
+   "op": -140.9,
+   "ni": -116.0
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 0.0,
+   "op": -156.6,
+   "ni": -133.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 0.0,
+   "op": -175.7,
+   "ni": -156.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 0.0,
+   "op": -216.3,
+   "ni": -194.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.0,
+   "op": -315.3,
+   "ni": -305.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 197.6,
+   "op": -373.1,
+   "ni": -407.5
+  }
+ ]
+}

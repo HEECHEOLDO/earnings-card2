@@ -1,0 +1,181 @@
+{
+ "name": "GPGI",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "GPGI, Inc.",
+ "code": "GPGI",
+ "cik": [
+  "0001823144"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 243.3,
+   "op": 86.9,
+   "ni": 81.5,
+   "assets": null,
+   "liab": null,
+   "equity": -55.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 260.6,
+   "op": 84.0,
+   "ni": 77.8,
+   "assets": 81.4,
+   "liab": 273.9,
+   "equity": -192.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 267.9,
+   "op": 81.4,
+   "ni": 83.4,
+   "assets": 131.4,
+   "liab": 539.0,
+   "equity": -1016.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 378.5,
+   "op": 114.9,
+   "ni": 131.8,
+   "assets": 162.9,
+   "liab": 454.9,
+   "equity": -892.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 390.6,
+   "op": 119.1,
+   "ni": 112.5,
+   "assets": 201.0,
+   "liab": 406.8,
+   "equity": -802.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 420.6,
+   "op": 107.6,
+   "ni": -83.2,
+   "assets": 473.9,
+   "liab": 617.4,
+   "equity": -143.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 59.8,
+   "op": -13.7,
+   "ni": -136.0,
+   "assets": 517.3,
+   "liab": 274.1,
+   "equity": 243.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 108.6,
+   "op": 31.8,
+   "ni": 33.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 107.1,
+   "op": 29.1,
+   "ni": -85.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 100.9,
+   "op": 15.6,
+   "ni": -48.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 59.8,
+   "op": 6.0,
+   "ni": 21.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 0.0,
+   "op": -2.6,
+   "ni": -26.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.0,
+   "op": -9.9,
+   "ni": -174.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 0.0,
+   "op": -7.2,
+   "ni": 43.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.0,
+   "op": -55.6,
+   "ni": -235.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.0,
+   "op": -9.4,
+   "ni": 50.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.0,
+   "op": -5.8,
+   "ni": 76.0
+  }
+ ]
+}

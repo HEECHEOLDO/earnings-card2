@@ -1,0 +1,220 @@
+{
+ "name": "MGNI",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "MAGNITE, INC.",
+ "code": "MGNI",
+ "cik": [
+  "0001595974"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 278.2,
+   "op": -24.9,
+   "ni": -18.1,
+   "assets": 519.8,
+   "liab": 220.3,
+   "equity": 299.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 155.5,
+   "op": -157.0,
+   "ni": -154.8,
+   "assets": 383.6,
+   "liab": 219.0,
+   "equity": 164.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 124.7,
+   "op": -63.6,
+   "ni": -61.8,
+   "assets": 360.0,
+   "liab": 242.0,
+   "equity": 118.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 156.4,
+   "op": -27.6,
+   "ni": -25.5,
+   "assets": 395.1,
+   "liab": 283.2,
+   "equity": 111.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 221.6,
+   "op": -54.2,
+   "ni": -53.4,
+   "assets": 939.0,
+   "liab": 557.3,
+   "equity": 381.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 468.4,
+   "op": -81.1,
+   "ni": 0.1,
+   "assets": 2712.6,
+   "liab": 1831.9,
+   "equity": 880.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 577.1,
+   "op": -112.8,
+   "ni": -130.3,
+   "assets": 2712.2,
+   "liab": 1920.9,
+   "equity": 791.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 619.7,
+   "op": -155.0,
+   "ni": -159.2,
+   "assets": 2688.8,
+   "liab": 1987.1,
+   "equity": 701.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 668.2,
+   "op": 51.1,
+   "ni": 22.8,
+   "assets": 2854.8,
+   "liab": 2086.6,
+   "equity": 768.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 714.0,
+   "op": 97.6,
+   "ni": 144.6,
+   "assets": 3164.4,
+   "liab": 2242.0,
+   "equity": 922.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 162.9,
+   "op": 9.6,
+   "ni": -1.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 162.0,
+   "op": 15.1,
+   "ni": 5.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 194.0,
+   "op": 40.2,
+   "ni": 36.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 155.8,
+   "op": -1.4,
+   "ni": -9.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 173.3,
+   "op": 22.0,
+   "ni": 11.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 179.5,
+   "op": 25.0,
+   "ni": 20.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 205.4,
+   "op": 52.0,
+   "ni": 123.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 164.4,
+   "op": 7.7,
+   "ni": 4.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 192.8,
+   "op": 31.2,
+   "ni": 19.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 204.2,
+   "op": 50.5,
+   "ni": 34.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "GTES",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Gates Industrial Corporation Ltd.",
+ "code": "GTES",
+ "cik": [
+  "0001718512"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2747.0,
+   "op": 305.3,
+   "ni": 57.7,
+   "assets": null,
+   "liab": null,
+   "equity": 1068.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 3041.7,
+   "op": 402.9,
+   "ni": 151.3,
+   "assets": 6853.7,
+   "liab": 5425.3,
+   "equity": 1428.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3347.6,
+   "op": 496.8,
+   "ni": 245.3,
+   "assets": 6722.6,
+   "liab": 4388.9,
+   "equity": 2333.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3087.1,
+   "op": 346.8,
+   "ni": 690.1,
+   "assets": 7411.3,
+   "liab": 4400.6,
+   "equity": 3010.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2793.0,
+   "op": 211.1,
+   "ni": 79.4,
+   "assets": 7426.3,
+   "liab": 4241.3,
+   "equity": 3185.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3474.4,
+   "op": 484.1,
+   "ni": 297.1,
+   "assets": 7533.0,
+   "liab": 4051.6,
+   "equity": 3481.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3554.2,
+   "op": 384.0,
+   "ni": 220.8,
+   "assets": 7191.6,
+   "liab": 3748.0,
+   "equity": 3443.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3570.2,
+   "op": 460.1,
+   "ni": 232.9,
+   "assets": 7254.5,
+   "liab": 3710.6,
+   "equity": 3543.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3408.2,
+   "op": 472.2,
+   "ni": 194.9,
+   "assets": 6786.3,
+   "liab": 3446.0,
+   "equity": 3340.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3443.2,
+   "op": 465.3,
+   "ni": 251.4,
+   "assets": 7151.4,
+   "liab": 3462.2,
+   "equity": 3689.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 885.5,
+   "op": 133.3,
+   "ni": 70.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 830.7,
+   "op": 115.9,
+   "ni": 47.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 829.4,
+   "op": 112.8,
+   "ni": 36.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 847.6,
+   "op": 125.8,
+   "ni": 62.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 883.7,
+   "op": 115.8,
+   "ni": 56.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 855.7,
+   "op": 115.4,
+   "ni": 81.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 856.2,
+   "op": 108.3,
+   "ni": 51.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 851.1,
+   "op": 109.9,
+   "ni": 59.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 941.6,
+   "op": 131.6,
+   "ni": 170.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 903.6,
+   "op": 131.3,
+   "ni": 86.5
+  }
+ ]
+}

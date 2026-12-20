@@ -1,0 +1,220 @@
+{
+ "name": "PI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "IMPINJ, INC.",
+ "code": "PI",
+ "cik": [
+  "0001114995"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 112.3,
+   "op": -0.5,
+   "ni": -1.7,
+   "assets": 167.5,
+   "liab": 43.5,
+   "equity": 124.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 125.3,
+   "op": -17.0,
+   "ni": -17.3,
+   "assets": 152.0,
+   "liab": 33.1,
+   "equity": 118.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 122.6,
+   "op": -34.9,
+   "ni": -35.2,
+   "assets": 145.1,
+   "liab": 47.2,
+   "equity": 97.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 152.8,
+   "op": -21.7,
+   "ni": -23.0,
+   "assets": 215.0,
+   "liab": 89.8,
+   "equity": 125.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 138.9,
+   "op": -47.1,
+   "ni": -51.9,
+   "assets": 207.6,
+   "liab": 98.5,
+   "equity": 109.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 190.3,
+   "op": -37.2,
+   "ni": -51.3,
+   "assets": 315.5,
+   "liab": 326.6,
+   "equity": -11.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 257.8,
+   "op": -19.5,
+   "ni": -24.3,
+   "assets": 349.7,
+   "liab": 334.1,
+   "equity": 15.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 307.5,
+   "op": -43.5,
+   "ni": -43.4,
+   "assets": 359.4,
+   "liab": 325.3,
+   "equity": 34.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 366.1,
+   "op": -7.1,
+   "ni": 40.8,
+   "assets": 489.1,
+   "liab": 339.2,
+   "equity": 149.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 361.1,
+   "op": -0.7,
+   "ni": -10.8,
+   "assets": 545.2,
+   "liab": 336.0,
+   "equity": 209.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 102.5,
+   "op": 9.0,
+   "ni": 10.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 95.2,
+   "op": -0.8,
+   "ni": 0.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 91.6,
+   "op": -3.6,
+   "ni": -2.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 74.3,
+   "op": -9.6,
+   "ni": -8.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 97.9,
+   "op": 10.9,
+   "ni": 11.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 96.1,
+   "op": 0.7,
+   "ni": -12.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 92.8,
+   "op": -2.7,
+   "ni": -1.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 74.2,
+   "op": -15.2,
+   "ni": -25.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 108.4,
+   "op": 10.5,
+   "ni": 12.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 112.1,
+   "op": 4.6,
+   "ni": 4.7
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "name": "KRYS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Krystal Biotech, Inc.",
+ "code": "KRYS",
+ "cik": [
+  "0001711279"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 0.0,
+   "op": -68.3,
+   "ni": -69.6,
+   "assets": 626.3,
+   "liab": 32.7,
+   "equity": 593.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 0.0,
+   "op": -145.2,
+   "ni": -140.0,
+   "assets": 558.5,
+   "liab": 36.2,
+   "equity": 522.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 50.7,
+   "op": -109.6,
+   "ni": 10.9,
+   "assets": 818.4,
+   "liab": 39.7,
+   "equity": 778.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 290.5,
+   "op": 65.7,
+   "ni": 89.2,
+   "assets": 1055.8,
+   "liab": 109.5,
+   "equity": 946.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 389.1,
+   "op": 161.3,
+   "ni": 204.8,
+   "assets": 1333.8,
+   "liab": 114.2,
+   "equity": 1219.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 70.3,
+   "op": 8.6,
+   "ni": 15.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 83.8,
+   "op": 22.5,
+   "ni": 27.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 91.1,
+   "op": 41.3,
+   "ni": 45.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 88.2,
+   "op": 36.3,
+   "ni": 35.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 96.0,
+   "op": 39.4,
+   "ni": 38.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 97.8,
+   "op": 41.4,
+   "ni": 79.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 107.1,
+   "op": 44.3,
+   "ni": 51.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 116.4,
+   "op": 53.7,
+   "ni": 55.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 119.2,
+   "op": 58.4,
+   "ni": 54.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 127.3,
+   "op": 71.1,
+   "ni": 63.1
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "IRT",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "INDEPENDENCE REALTY TRUST, INC.",
+ "code": "IRT",
+ "cik": [
+  "0001466085"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 153.4,
+   "op": 39.7,
+   "ni": -9.6,
+   "assets": 1294.2,
+   "liab": 765.5,
+   "equity": 528.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 161.2,
+   "op": 45.4,
+   "ni": 31.4,
+   "assets": 1450.6,
+   "liab": 804.5,
+   "equity": 646.1,
+   "dps": 0.72,
+   "payout": 166.4,
+   "yield": null,
+   "dps_adj": 0.36
+  },
+  {
+   "p": 2018,
+   "rev": 191.2,
+   "op": 51.8,
+   "ni": 26.6,
+   "assets": 1659.3,
+   "liab": 1029.3,
+   "equity": 630.0,
+   "dps": 0.72,
+   "payout": 197.2,
+   "yield": null,
+   "dps_adj": 0.36
+  },
+  {
+   "p": 2019,
+   "rev": 203.2,
+   "op": null,
+   "ni": 46.4,
+   "assets": 1664.1,
+   "liab": 1044.3,
+   "equity": 619.8,
+   "dps": 0.72,
+   "payout": 139.7,
+   "yield": null,
+   "dps_adj": 0.36
+  },
+  {
+   "p": 2020,
+   "rev": 211.9,
+   "op": null,
+   "ni": 14.9,
+   "assets": 1734.9,
+   "liab": 1022.1,
+   "equity": 712.8,
+   "dps": 0.54,
+   "payout": 377.4,
+   "yield": null,
+   "dps_adj": 0.27
+  },
+  {
+   "p": 2021,
+   "rev": 250.3,
+   "op": null,
+   "ni": 45.5,
+   "assets": 6506.7,
+   "liab": 2864.6,
+   "equity": 3642.1,
+   "dps": 0.48,
+   "payout": 109.5,
+   "yield": null,
+   "dps_adj": 0.24
+  },
+  {
+   "p": 2022,
+   "rev": 628.5,
+   "op": null,
+   "ni": 120.7,
+   "assets": 6532.1,
+   "liab": 2794.2,
+   "equity": 3737.9,
+   "dps": 0.54,
+   "payout": 87.7,
+   "yield": null,
+   "dps_adj": 0.54
+  },
+  {
+   "p": 2023,
+   "rev": 661.0,
+   "op": null,
+   "ni": -17.8,
+   "assets": 6280.2,
+   "liab": 2713.0,
+   "equity": 3567.2,
+   "dps": 0.62,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.62
+  },
+  {
+   "p": 2024,
+   "rev": 640.0,
+   "op": null,
+   "ni": 40.0,
+   "assets": 6057.9,
+   "liab": 2482.8,
+   "equity": 3575.1,
+   "dps": 0.64,
+   "payout": 359.8,
+   "yield": null,
+   "dps_adj": 0.64
+  },
+  {
+   "p": 2025,
+   "rev": 657.7,
+   "op": null,
+   "ni": 57.7,
+   "assets": 6021.8,
+   "liab": 2432.3,
+   "equity": 3589.4,
+   "dps": 0.67,
+   "payout": 267.5,
+   "yield": null,
+   "dps_adj": 0.67
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 158.4,
+   "op": null,
+   "ni": 10.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 160.1,
+   "op": null,
+   "ni": 12.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 161.0,
+   "op": null,
+   "ni": -1.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 161.2,
+   "op": null,
+   "ni": 8.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 162.2,
+   "op": null,
+   "ni": 8.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 167.1,
+   "op": null,
+   "ni": 7.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 167.1,
+   "op": null,
+   "ni": 34.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 165.3,
+   "op": null,
+   "ni": -0.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 167.2,
+   "op": null,
+   "ni": 3.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 172.1,
+   "op": null,
+   "ni": 25.7
+  }
+ ]
+}

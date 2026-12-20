@@ -1,0 +1,181 @@
+{
+ "name": "PRVA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Privia Health Group, Inc.",
+ "code": "PRVA",
+ "cik": [
+  "0001759655"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 786.4,
+   "op": 16.1,
+   "ni": 8.2,
+   "assets": null,
+   "liab": null,
+   "equity": 107.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 817.1,
+   "op": 25.4,
+   "ni": 31.2,
+   "assets": 329.0,
+   "liab": 185.3,
+   "equity": 143.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 966.2,
+   "op": -217.4,
+   "ni": -188.2,
+   "assets": 686.4,
+   "liab": 236.2,
+   "equity": 450.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1356.7,
+   "op": -19.1,
+   "ni": -8.6,
+   "assets": 792.8,
+   "liab": 273.8,
+   "equity": 519.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1657.7,
+   "op": 20.6,
+   "ni": 23.1,
+   "assets": 999.9,
+   "liab": 392.5,
+   "equity": 607.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1736.4,
+   "op": 17.0,
+   "ni": 14.4,
+   "assets": 1135.8,
+   "liab": 452.3,
+   "equity": 683.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2122.8,
+   "op": 34.2,
+   "ni": 22.9,
+   "assets": 1369.4,
+   "liab": 578.4,
+   "equity": 790.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 422.3,
+   "op": 5.1,
+   "ni": 3.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 437.9,
+   "op": 5.8,
+   "ni": 3.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 460.9,
+   "op": 5.2,
+   "ni": 4.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 480.1,
+   "op": 5.2,
+   "ni": 4.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 521.2,
+   "op": 3.3,
+   "ni": 2.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 580.4,
+   "op": 14.4,
+   "ni": 6.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 541.2,
+   "op": 11.3,
+   "ni": 9.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 603.8,
+   "op": 7.4,
+   "ni": 3.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 632.6,
+   "op": 11.8,
+   "ni": 9.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 657.0,
+   "op": 20.5,
+   "ni": 13.5
+  }
+ ]
+}

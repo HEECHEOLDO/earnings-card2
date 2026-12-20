@@ -1,0 +1,189 @@
+{
+ "name": "EBC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Eastern Bankshares, Inc.",
+ "code": "EBC",
+ "cik": [
+  "0001810546"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 570.6,
+   "op": 157.6,
+   "ni": 122.7,
+   "assets": 11378.3,
+   "liab": 9945.1,
+   "equity": 1433.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 593.6,
+   "op": 174.6,
+   "ni": 135.1,
+   "assets": 11628.8,
+   "liab": 10028.6,
+   "equity": 1600.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 484.9,
+   "op": 16.6,
+   "ni": 22.7,
+   "assets": 15964.2,
+   "liab": 12536.1,
+   "equity": 3428.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 527.3,
+   "op": 176.0,
+   "ni": 154.7,
+   "assets": 23512.1,
+   "liab": 20105.8,
+   "equity": 3406.4,
+   "dps": 0.07,
+   "payout": 33.3,
+   "yield": null,
+   "dps_adj": 0.07
+  },
+  {
+   "p": 2022,
+   "rev": 644.8,
+   "op": 238.2,
+   "ni": 199.8,
+   "assets": 22646.9,
+   "liab": 20175.1,
+   "equity": 2471.8,
+   "dps": 0.4,
+   "payout": 33.0,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2024,
+   "rev": 731.5,
+   "op": 155.8,
+   "ni": 119.6,
+   "assets": 25557.9,
+   "liab": 21945.9,
+   "equity": 3612.0,
+   "dps": 0.45,
+   "payout": 69.0,
+   "yield": null,
+   "dps_adj": 0.45
+  },
+  {
+   "p": 2025,
+   "rev": 722.6,
+   "op": 99.5,
+   "ni": 88.2,
+   "assets": 30586.9,
+   "liab": 26246.3,
+   "equity": 4340.6,
+   "dps": 0.51,
+   "payout": 119.8,
+   "yield": null,
+   "dps_adj": 0.51
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 157.6,
+   "op": 48.9,
+   "ni": 38.6,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 154.0,
+   "op": 38.0,
+   "ni": 26.3,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 203.4,
+   "op": -3.4,
+   "ni": -6.2,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 216.5,
+   "op": 72.2,
+   "ni": 60.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 31.1,
+   "op": -183.9,
+   "ni": -217.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 244.9,
+   "op": 100.3,
+   "ni": 100.2,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 241.5,
+   "op": 94.0,
+   "ni": 106.1,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 288.2,
+   "op": 83.8,
+   "ni": 65.3,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 309.5,
+   "op": 134.8,
+   "ni": 105.2,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 306.6,
+   "op": 140.1,
+   "ni": 111.0,
+   "restated": true
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "VMI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Valmont Industries, Inc.",
+ "code": "VMI",
+ "cik": [
+  "0000102729"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2521.7,
+   "op": 245.4,
+   "ni": 178.4,
+   "assets": 2391.7,
+   "liab": null,
+   "equity": 982.6,
+   "dps": 1.5,
+   "payout": 19.1,
+   "yield": null,
+   "dps_adj": 1.5
+  },
+  {
+   "p": 2017,
+   "rev": 2746.0,
+   "op": 267.1,
+   "ni": 122.3,
+   "assets": 2602.2,
+   "liab": null,
+   "equity": 1184.6,
+   "dps": 1.5,
+   "payout": 27.7,
+   "yield": null,
+   "dps_adj": 1.5
+  },
+  {
+   "p": 2018,
+   "rev": 2757.1,
+   "op": 212.2,
+   "ni": 107.7,
+   "assets": 2583.9,
+   "liab": null,
+   "equity": 1175.7,
+   "dps": 1.5,
+   "payout": 31.3,
+   "yield": null,
+   "dps_adj": 1.5
+  },
+  {
+   "p": 2019,
+   "rev": 2767.0,
+   "op": 227.9,
+   "ni": 152.1,
+   "assets": 2807.2,
+   "liab": null,
+   "equity": 1189.7,
+   "dps": 1.5,
+   "payout": 21.5,
+   "yield": null,
+   "dps_adj": 1.5
+  },
+  {
+   "p": 2020,
+   "rev": 2895.4,
+   "op": 226.0,
+   "ni": 142.1,
+   "assets": 2953.2,
+   "liab": null,
+   "equity": 1207.8,
+   "dps": 1.8,
+   "payout": 26.0,
+   "yield": null,
+   "dps_adj": 1.8
+  },
+  {
+   "p": 2021,
+   "rev": 3501.6,
+   "op": 286.8,
+   "ni": 197.7,
+   "assets": 3447.2,
+   "liab": null,
+   "equity": 1413.6,
+   "dps": 2,
+   "payout": 20.9,
+   "yield": null,
+   "dps_adj": 2.0
+  },
+  {
+   "p": 2022,
+   "rev": 4345.2,
+   "op": 433.2,
+   "ni": 254.3,
+   "assets": 3557.0,
+   "liab": 1915.3,
+   "equity": 1641.7,
+   "dps": 2.2,
+   "payout": 18.0,
+   "yield": null,
+   "dps_adj": 2.2
+  },
+  {
+   "p": 2023,
+   "rev": 4174.6,
+   "op": 291.6,
+   "ni": 144.9,
+   "assets": 3477.4,
+   "liab": 2060.4,
+   "equity": 1558.7,
+   "dps": 2.4,
+   "payout": 34.2,
+   "yield": null,
+   "dps_adj": 2.4
+  },
+  {
+   "p": 2024,
+   "rev": 4075.0,
+   "op": 524.6,
+   "ni": 350.6,
+   "assets": 3330.0,
+   "liab": 1736.4,
+   "equity": 1542.1,
+   "dps": 2.4,
+   "payout": 13.8,
+   "yield": null,
+   "dps_adj": 2.4
+  },
+  {
+   "p": 2025,
+   "rev": 4104.1,
+   "op": 415.6,
+   "ni": 353.7,
+   "assets": 3369.3,
+   "liab": 1727.0,
+   "equity": 1632.8,
+   "dps": 2.72,
+   "payout": 14.8,
+   "yield": null,
+   "dps_adj": 2.72
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1039.7,
+   "op": 147.3,
+   "ni": 101.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1020.2,
+   "op": 125.7,
+   "ni": 82.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1037.3,
+   "op": 120.0,
+   "ni": 78.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 969.3,
+   "op": 128.3,
+   "ni": 86.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1050.5,
+   "op": 29.3,
+   "ni": -3.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1046.0,
+   "op": 141.5,
+   "ni": 101.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1038.3,
+   "op": 116.5,
+   "ni": 169.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1029.2,
+   "op": 155.6,
+   "ni": 108.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1118.7,
+   "op": 166.1,
+   "ni": 120.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1103.8,
+   "op": 172.8,
+   "ni": 121.5
+  }
+ ]
+}

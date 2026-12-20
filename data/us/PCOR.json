@@ -1,0 +1,181 @@
+{
+ "name": "PCOR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Procore Technologies, Inc.",
+ "code": "PCOR",
+ "cik": [
+  "0001611052"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 289.2,
+   "op": -82.6,
+   "ni": -83.1,
+   "assets": null,
+   "liab": null,
+   "equity": -253.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 400.3,
+   "op": -58.5,
+   "ni": -96.2,
+   "assets": 820.8,
+   "liab": 365.4,
+   "equity": -272.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 514.8,
+   "op": -285.9,
+   "ni": -265.2,
+   "assets": 1690.7,
+   "liab": 501.4,
+   "equity": 1189.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 720.2,
+   "op": -290.5,
+   "ni": -286.9,
+   "assets": 1740.4,
+   "liab": 623.6,
+   "equity": 1116.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 950.0,
+   "op": -215.7,
+   "ni": -189.7,
+   "assets": 1893.6,
+   "liab": 738.0,
+   "equity": 1155.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1151.7,
+   "op": -136.4,
+   "ni": -106.0,
+   "assets": 2101.4,
+   "liab": 813.0,
+   "equity": 1288.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1322.5,
+   "op": -124.3,
+   "ni": -100.8,
+   "assets": 2239.1,
+   "liab": 976.8,
+   "equity": 1262.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 284.3,
+   "op": -14.8,
+   "ni": -6.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 295.9,
+   "op": -36.5,
+   "ni": -26.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 302.0,
+   "op": -66.2,
+   "ni": -62.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 310.6,
+   "op": -36.2,
+   "ni": -33.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 323.9,
+   "op": -30.3,
+   "ni": -21.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 338.9,
+   "op": -15.0,
+   "ni": -9.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 349.1,
+   "op": -42.8,
+   "ni": -37.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 359.3,
+   "op": -15.7,
+   "ni": -9.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 375.2,
+   "op": 4.3,
+   "ni": 16.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 402.3,
+   "op": -7.2,
+   "ni": -4.6
+  }
+ ]
+}

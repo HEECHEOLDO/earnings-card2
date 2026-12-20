@@ -1,0 +1,207 @@
+{
+ "name": "AGNC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AGNC INVESTMENT CORP.",
+ "code": "AGNC",
+ "cik": [
+  "0001423689"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 927.0,
+   "op": null,
+   "ni": 623.0,
+   "assets": 56880.0,
+   "liab": 49524.0,
+   "equity": 7356.0,
+   "dps": 2.3,
+   "payout": 128.3,
+   "yield": null,
+   "dps_adj": 2.3
+  },
+  {
+   "p": 2017,
+   "rev": 769.0,
+   "op": null,
+   "ni": 771.0,
+   "assets": 70376.0,
+   "liab": 61622.0,
+   "equity": 8754.0,
+   "dps": 2.16,
+   "payout": 103.1,
+   "yield": null,
+   "dps_adj": 2.16
+  },
+  {
+   "p": 2018,
+   "rev": 776.0,
+   "op": null,
+   "ni": 129.0,
+   "assets": 109241.0,
+   "liab": 99335.0,
+   "equity": 9906.0,
+   "dps": 2.16,
+   "payout": 755.0,
+   "yield": null,
+   "dps_adj": 2.16
+  },
+  {
+   "p": 2019,
+   "rev": 693.0,
+   "op": null,
+   "ni": 688.0,
+   "assets": 113082.0,
+   "liab": 102041.0,
+   "equity": 11041.0,
+   "dps": 2.02,
+   "payout": 165.6,
+   "yield": null,
+   "dps_adj": 2.02
+  },
+  {
+   "p": 2020,
+   "rev": 845.0,
+   "op": null,
+   "ni": -266.0,
+   "assets": 81817.0,
+   "liab": 70738.0,
+   "equity": 11079.0,
+   "dps": 1.72,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.72
+  },
+  {
+   "p": 2021,
+   "rev": 1286.0,
+   "op": null,
+   "ni": 749.0,
+   "assets": 68149.0,
+   "liab": 57858.0,
+   "equity": 10291.0,
+   "dps": 1.32,
+   "payout": 114.8,
+   "yield": null,
+   "dps_adj": 1.32
+  },
+  {
+   "p": 2022,
+   "rev": 965.0,
+   "op": null,
+   "ni": -1190.0,
+   "assets": 51748.0,
+   "liab": 43878.0,
+   "equity": 7870.0,
+   "dps": 1.44,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.44
+  },
+  {
+   "p": 2024,
+   "rev": null,
+   "op": null,
+   "ni": 863.0,
+   "assets": 88015.0,
+   "liab": 78253.0,
+   "equity": 9762.0,
+   "dps": 1.44,
+   "payout": 143.8,
+   "yield": null,
+   "dps_adj": 1.44
+  },
+  {
+   "p": 2025,
+   "rev": 675.0,
+   "op": null,
+   "ni": 1670.0,
+   "assets": 115077.0,
+   "liab": 102684.0,
+   "equity": 12393.0,
+   "dps": 1.44,
+   "payout": 95.9,
+   "yield": null,
+   "dps_adj": 1.44
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": -3.0,
+   "op": null,
+   "ni": -48.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": -64.0,
+   "op": null,
+   "ni": 346.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 115.0,
+   "op": null,
+   "ni": 122.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 159.0,
+   "op": null,
+   "ni": 50.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 162.0,
+   "op": null,
+   "ni": -140.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": null,
+   "op": null,
+   "ni": 806.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": null,
+   "op": null,
+   "ni": 954.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 319.0,
+   "op": null,
+   "ni": -148.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 305.0,
+   "op": null,
+   "ni": 654.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 402.0,
+   "op": null,
+   "ni": -1357.0
+  }
+ ]
+}

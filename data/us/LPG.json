@@ -1,0 +1,220 @@
+{
+ "name": "LPG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "DORIAN LPG LTD.",
+ "code": "LPG",
+ "cik": [
+  "0001596993"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 167.4,
+   "op": 14.0,
+   "ni": -1.4,
+   "assets": 1746.2,
+   "liab": 770.2,
+   "equity": 976.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 159.3,
+   "op": 3.8,
+   "ni": -20.4,
+   "assets": 1736.1,
+   "liab": 776.7,
+   "equity": 959.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 158.0,
+   "op": -8.0,
+   "ni": -50.9,
+   "assets": 1625.4,
+   "liab": 712.7,
+   "equity": 912.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 333.4,
+   "op": 161.1,
+   "ni": 111.8,
+   "assets": 1672.0,
+   "liab": 694.9,
+   "equity": 977.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 315.9,
+   "op": 116.1,
+   "ni": 92.6,
+   "assets": 1581.6,
+   "liab": 634.8,
+   "equity": 946.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 274.2,
+   "op": 92.4,
+   "ni": 71.9,
+   "assets": 1607.4,
+   "liab": 687.2,
+   "equity": 920.2,
+   "dps": 2,
+   "payout": 111.3,
+   "yield": null,
+   "dps_adj": 2.0
+  },
+  {
+   "p": 2023,
+   "rev": 389.7,
+   "op": 198.4,
+   "ni": 172.4,
+   "assets": 1708.9,
+   "liab": 835.1,
+   "equity": 873.8,
+   "dps": 5.5,
+   "payout": 127.9,
+   "yield": null,
+   "dps_adj": 5.5
+  },
+  {
+   "p": 2024,
+   "rev": 560.7,
+   "op": 328.8,
+   "ni": 307.4,
+   "assets": 1837.7,
+   "liab": 814.1,
+   "equity": 1023.5,
+   "dps": 4,
+   "payout": 52.8,
+   "yield": null,
+   "dps_adj": 4.0
+  },
+  {
+   "p": 2025,
+   "rev": 353.3,
+   "op": 112.6,
+   "ni": 90.2,
+   "assets": 1778.7,
+   "liab": 732.6,
+   "equity": 1066.5,
+   "dps": 3.7,
+   "payout": 173.4,
+   "yield": null,
+   "dps_adj": 3.7
+  },
+  {
+   "p": 2026,
+   "rev": 481.5,
+   "op": 210.2,
+   "ni": 193.7,
+   "assets": 2033.2,
+   "liab": 622.2,
+   "equity": 1411.0,
+   "dps": 2.45,
+   "payout": 54.2,
+   "yield": null,
+   "dps_adj": 2.45
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 114.4,
+   "op": 55.5,
+   "ni": 51.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 82.4,
+   "op": 19.1,
+   "ni": 9.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 80.7,
+   "op": 23.4,
+   "ni": 21.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 75.9,
+   "op": 14.7,
+   "ni": 8.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 84.2,
+   "op": 15.6,
+   "ni": 10.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 124.1,
+   "op": 59.3,
+   "ni": 55.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 120.0,
+   "op": 51.3,
+   "ni": 47.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 153.3,
+   "op": 83.9,
+   "ni": 81.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 187.9,
+   "op": 142.7,
+   "ni": 138.3
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 221.3,
+   "op": 215.5,
+   "ni": 213.9
+  }
+ ]
+}

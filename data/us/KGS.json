@@ -1,0 +1,155 @@
+{
+ "name": "KGS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Kodiak Gas Services, Inc.",
+ "code": "KGS",
+ "cik": [
+  "0001767042"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 606.4,
+   "op": 189.0,
+   "ni": 181.0,
+   "assets": 3011.6,
+   "liab": null,
+   "equity": 960.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 707.9,
+   "op": 222.1,
+   "ni": 106.3,
+   "assets": 3205.5,
+   "liab": 2976.4,
+   "equity": 229.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 850.4,
+   "op": 244.1,
+   "ni": 20.1,
+   "assets": 3244.1,
+   "liab": 2101.5,
+   "equity": 1142.7,
+   "dps": 0.38,
+   "payout": 148.5,
+   "yield": null,
+   "dps_adj": 0.38
+  },
+  {
+   "p": 2024,
+   "rev": 1159.3,
+   "op": 249.4,
+   "ni": 49.9,
+   "assets": 4435.1,
+   "liab": 3061.5,
+   "equity": 1373.6,
+   "dps": 1.58,
+   "payout": 268.3,
+   "yield": null,
+   "dps_adj": 1.58
+  },
+  {
+   "p": 2025,
+   "rev": 1308.1,
+   "op": 340.0,
+   "ni": 80.5,
+   "assets": 4318.0,
+   "liab": 3110.6,
+   "equity": 1207.4,
+   "dps": 1.8,
+   "payout": 198.2,
+   "yield": null,
+   "dps_adj": 1.8
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 309.7,
+   "op": 54.2,
+   "ni": 6.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 324.6,
+   "op": 66.1,
+   "ni": -5.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 309.5,
+   "op": 69.0,
+   "ni": 19.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 329.6,
+   "op": 89.2,
+   "ni": 30.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 322.8,
+   "op": 99.7,
+   "ni": 39.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 322.7,
+   "op": 64.2,
+   "ni": -14.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 332.9,
+   "op": 86.9,
+   "ni": 24.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 345.8,
+   "op": 106.8,
+   "ni": 17.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 391.1,
+   "op": 124.2,
+   "ni": 52.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 401.8,
+   "op": 138.5,
+   "ni": 71.5
+  }
+ ]
+}

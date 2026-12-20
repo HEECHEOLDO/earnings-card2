@@ -1,0 +1,220 @@
+{
+ "name": "OMF",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ONEMAIN HOLDINGS, INC.",
+ "code": "OMF",
+ "cik": [
+  "0001584207"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3027.0,
+   "op": 356.0,
+   "ni": 215.0,
+   "assets": 18123.0,
+   "liab": 15057.0,
+   "equity": 3066.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2940.0,
+   "op": 431.0,
+   "ni": 183.0,
+   "assets": 19433.0,
+   "liab": 16155.0,
+   "equity": 3278.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3357.0,
+   "op": 624.0,
+   "ni": 447.0,
+   "assets": 20090.0,
+   "liab": 16291.0,
+   "equity": 3799.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3779.0,
+   "op": 1098.0,
+   "ni": 855.0,
+   "assets": 22817.0,
+   "liab": 18487.0,
+   "equity": 4330.0,
+   "dps": 3,
+   "payout": 47.7,
+   "yield": null,
+   "dps_adj": 3.0
+  },
+  {
+   "p": 2020,
+   "rev": 3867.0,
+   "op": 977.0,
+   "ni": 730.0,
+   "assets": 22471.0,
+   "liab": 19030.0,
+   "equity": 3441.0,
+   "dps": 5.94,
+   "payout": 110.4,
+   "yield": null,
+   "dps_adj": 5.94
+  },
+  {
+   "p": 2021,
+   "rev": 3958.0,
+   "op": 1741.0,
+   "ni": 1314.0,
+   "assets": 22095.0,
+   "liab": 18986.0,
+   "equity": 3037.0,
+   "dps": 9.55,
+   "payout": 97.0,
+   "yield": null,
+   "dps_adj": 9.55
+  },
+  {
+   "p": 2022,
+   "rev": 4172.0,
+   "op": 1155.0,
+   "ni": 872.0,
+   "assets": 22537.0,
+   "liab": 19522.0,
+   "equity": 3015.0,
+   "dps": 3.8,
+   "payout": 55.0,
+   "yield": null,
+   "dps_adj": 3.8
+  },
+  {
+   "p": 2023,
+   "rev": 4280.0,
+   "op": 840.0,
+   "ni": 641.0,
+   "assets": 24294.0,
+   "liab": 21108.0,
+   "equity": 3186.0,
+   "dps": 4,
+   "payout": 76.0,
+   "yield": null,
+   "dps_adj": 4.0
+  },
+  {
+   "p": 2024,
+   "rev": 4503.0,
+   "op": 667.0,
+   "ni": 509.0,
+   "assets": 25910.0,
+   "liab": 22719.0,
+   "equity": 3191.0,
+   "dps": 4.12,
+   "payout": 97.8,
+   "yield": null,
+   "dps_adj": 4.12
+  },
+  {
+   "p": 2025,
+   "rev": 4903.0,
+   "op": 1001.0,
+   "ni": 783.0,
+   "assets": 27388.0,
+   "liab": 23987.0,
+   "equity": 3401.0,
+   "dps": 4.17,
+   "payout": 63.7,
+   "yield": null,
+   "dps_adj": 4.17
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1096.0,
+   "op": 92.0,
+   "ni": 71.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1163.0,
+   "op": 207.0,
+   "ni": 157.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1168.0,
+   "op": 164.0,
+   "ni": 126.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1184.0,
+   "op": 275.0,
+   "ni": 213.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1198.0,
+   "op": 214.0,
+   "ni": 167.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1235.0,
+   "op": 263.0,
+   "ni": 199.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1286.0,
+   "op": 249.0,
+   "ni": 204.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1262.0,
+   "op": 296.0,
+   "ni": 226.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1298.0,
+   "op": 196.0,
+   "ni": 152.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1358.0,
+   "op": 233.0,
+   "ni": 185.0
+  }
+ ]
+}

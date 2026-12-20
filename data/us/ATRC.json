@@ -1,0 +1,220 @@
+{
+ "name": "ATRC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AtriCure, Inc.",
+ "code": "ATRC",
+ "cik": [
+  "0001323885"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 155.1,
+   "op": -31.1,
+   "ni": -33.3,
+   "assets": 276.4,
+   "liab": 108.0,
+   "equity": 168.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 174.7,
+   "op": -25.0,
+   "ni": -26.9,
+   "assets": 267.7,
+   "liab": 106.5,
+   "equity": 161.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 201.6,
+   "op": -17.1,
+   "ni": -21.1,
+   "assets": 356.8,
+   "liab": 107.4,
+   "equity": 249.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 230.8,
+   "op": -33.1,
+   "ni": -35.2,
+   "assets": 557.9,
+   "liab": 310.5,
+   "equity": 247.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 206.5,
+   "op": -44.2,
+   "ni": -48.2,
+   "assets": 714.5,
+   "liab": 302.1,
+   "equity": 412.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 274.3,
+   "op": 55.2,
+   "ni": 50.2,
+   "assets": 615.3,
+   "liab": 131.6,
+   "equity": 483.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 330.4,
+   "op": -42.7,
+   "ni": -46.5,
+   "assets": 585.4,
+   "liab": 128.7,
+   "equity": 456.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 399.2,
+   "op": -26.7,
+   "ni": -30.4,
+   "assets": 613.9,
+   "liab": 147.8,
+   "equity": 466.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 465.3,
+   "op": -40.0,
+   "ni": -44.7,
+   "assets": 609.3,
+   "liab": 148.4,
+   "equity": 461.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 534.5,
+   "op": -9.4,
+   "ni": -11.4,
+   "assets": 654.2,
+   "liab": 162.2,
+   "equity": 491.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 116.3,
+   "op": -7.2,
+   "ni": -8.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 115.9,
+   "op": -7.4,
+   "ni": -7.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 124.3,
+   "op": -14.5,
+   "ni": -15.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 123.6,
+   "op": -6.0,
+   "ni": -6.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 136.1,
+   "op": -6.2,
+   "ni": -6.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 134.3,
+   "op": 0.2,
+   "ni": -0.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 140.5,
+   "op": 2.5,
+   "ni": 1.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 141.2,
+   "op": 0.5,
+   "ni": 0.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 153.6,
+   "op": 9.7,
+   "ni": 9.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 154.4,
+   "op": 4.4,
+   "ni": 4.1
+  }
+ ]
+}

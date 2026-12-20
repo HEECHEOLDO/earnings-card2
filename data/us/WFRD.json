@@ -1,0 +1,220 @@
+{
+ "name": "WFRD",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Weatherford International plc",
+ "code": "WFRD",
+ "cik": [
+  "0001603923"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 5749.0,
+   "op": -2245.0,
+   "ni": -3392.0,
+   "assets": 12664.0,
+   "liab": 10596.0,
+   "equity": 2068.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 5699.0,
+   "op": -2170.0,
+   "ni": -2813.0,
+   "assets": 9747.0,
+   "liab": 10318.0,
+   "equity": -571.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 5744.0,
+   "op": -2084.0,
+   "ni": -2811.0,
+   "assets": 6601.0,
+   "liab": 10267.0,
+   "equity": -3666.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 4954.0,
+   "op": -1182.0,
+   "ni": 3661.0,
+   "assets": 7293.0,
+   "liab": 4377.0,
+   "equity": 2916.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3685.0,
+   "op": -1486.0,
+   "ni": -1921.0,
+   "assets": 5434.0,
+   "liab": 4497.0,
+   "equity": 937.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3645.0,
+   "op": 116.0,
+   "ni": -450.0,
+   "assets": 4774.0,
+   "liab": 4278.0,
+   "equity": 496.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4331.0,
+   "op": 412.0,
+   "ni": 26.0,
+   "assets": 4720.0,
+   "liab": 4169.0,
+   "equity": 551.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 5135.0,
+   "op": 820.0,
+   "ni": 417.0,
+   "assets": 5068.0,
+   "liab": 4146.0,
+   "equity": 922.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 5513.0,
+   "op": 938.0,
+   "ni": 506.0,
+   "assets": 5159.0,
+   "liab": 3876.0,
+   "equity": 1283.0,
+   "dps": 0.5,
+   "payout": 7.1,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2025,
+   "rev": 4918.0,
+   "op": 756.0,
+   "ni": 431.0,
+   "assets": 5197.0,
+   "liab": 3501.0,
+   "equity": 1696.0,
+   "dps": 1,
+   "payout": 16.7,
+   "yield": null,
+   "dps_adj": 1.0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1405.0,
+   "op": 264.0,
+   "ni": 125.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1409.0,
+   "op": 243.0,
+   "ni": 157.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1341.0,
+   "op": 198.0,
+   "ni": 112.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1193.0,
+   "op": 142.0,
+   "ni": 76.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1204.0,
+   "op": 237.0,
+   "ni": 136.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1232.0,
+   "op": 178.0,
+   "ni": 81.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1289.0,
+   "op": 199.0,
+   "ni": 138.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1152.0,
+   "op": 123.0,
+   "ni": 108.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1105.0,
+   "op": 107.0,
+   "ni": 39.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1143.0,
+   "op": 153.0,
+   "ni": 120.0
+  }
+ ]
+}

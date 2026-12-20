@@ -1,0 +1,220 @@
+{
+ "name": "GEO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "The GEO Group, Inc.",
+ "code": "GEO",
+ "cik": [
+  "0000923796"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2179.5,
+   "op": 265.6,
+   "ni": 148.7,
+   "assets": 3749.4,
+   "liab": null,
+   "equity": 975.0,
+   "dps": 1.73,
+   "payout": 131.0,
+   "yield": null,
+   "dps_adj": 1.73
+  },
+  {
+   "p": 2017,
+   "rev": 2263.4,
+   "op": 248.3,
+   "ni": 146.2,
+   "assets": 4226.9,
+   "liab": null,
+   "equity": 1198.9,
+   "dps": 1.88,
+   "payout": 155.5,
+   "yield": null,
+   "dps_adj": 1.88
+  },
+  {
+   "p": 2018,
+   "rev": 2331.4,
+   "op": 264.7,
+   "ni": 145.1,
+   "assets": 4258.1,
+   "liab": null,
+   "equity": 1039.9,
+   "dps": 1.88,
+   "payout": 158.2,
+   "yield": null,
+   "dps_adj": 1.88
+  },
+  {
+   "p": 2019,
+   "rev": 2477.9,
+   "op": 303.1,
+   "ni": 166.6,
+   "assets": 4317.5,
+   "liab": null,
+   "equity": 996.0,
+   "dps": 1.92,
+   "payout": 139.6,
+   "yield": null,
+   "dps_adj": 1.92
+  },
+  {
+   "p": 2020,
+   "rev": 2350.1,
+   "op": 229.4,
+   "ni": 113.0,
+   "assets": 4460.1,
+   "liab": null,
+   "equity": 912.1,
+   "dps": 1.78,
+   "payout": 191.2,
+   "yield": null,
+   "dps_adj": 1.78
+  },
+  {
+   "p": 2021,
+   "rev": 2256.6,
+   "op": 288.1,
+   "ni": 77.4,
+   "assets": 4537.4,
+   "liab": null,
+   "equity": 975.0,
+   "dps": 0.25,
+   "payout": 39.4,
+   "yield": null,
+   "dps_adj": 0.25
+  },
+  {
+   "p": 2022,
+   "rev": 2376.7,
+   "op": 383.9,
+   "ni": 171.8,
+   "assets": 3760.4,
+   "liab": null,
+   "equity": 1165.1,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2023,
+   "rev": 2413.2,
+   "op": 352.4,
+   "ni": 107.3,
+   "assets": 3696.4,
+   "liab": null,
+   "equity": 1290.3,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 2423.7,
+   "op": 310.0,
+   "ni": 32.0,
+   "assets": 3632.1,
+   "liab": null,
+   "equity": 1333.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2631.5,
+   "op": 257.5,
+   "ni": 254.4,
+   "assets": 3843.6,
+   "liab": null,
+   "equity": 1504.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 607.2,
+   "op": 80.1,
+   "ni": -32.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 603.1,
+   "op": 82.4,
+   "ni": 26.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 607.7,
+   "op": 67.9,
+   "ni": 15.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 604.6,
+   "op": 61.0,
+   "ni": 19.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 636.2,
+   "op": 72.0,
+   "ni": 29.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 682.3,
+   "op": 40.7,
+   "ni": 173.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 708.4,
+   "op": 83.8,
+   "ni": 31.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 705.2,
+   "op": 89.3,
+   "ni": 38.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 732.1,
+   "op": 101.7,
+   "ni": 47.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 761.1,
+   "op": 102.4,
+   "ni": 49.2
+  }
+ ]
+}

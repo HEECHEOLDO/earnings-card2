@@ -1,0 +1,142 @@
+{
+ "name": "CSTM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Constellium SE",
+ "code": "CSTM",
+ "cik": [
+  "0001563411"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 8532.0,
+   "op": 150.0,
+   "ni": 315.0,
+   "assets": null,
+   "liab": null,
+   "equity": 603.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 7826.0,
+   "op": 232.0,
+   "ni": 157.0,
+   "assets": 4933.0,
+   "liab": 4191.0,
+   "equity": 742.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 7335.0,
+   "op": 135.0,
+   "ni": 60.0,
+   "assets": 4734.0,
+   "liab": 4007.0,
+   "equity": 727.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 8449.0,
+   "op": 408.0,
+   "ni": 275.0,
+   "assets": 5354.0,
+   "liab": 4383.0,
+   "equity": 971.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1932.0,
+   "op": 104.0,
+   "ni": 77.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1802.0,
+   "op": 19.0,
+   "ni": 8.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1721.0,
+   "op": -18.0,
+   "ni": -47.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1979.0,
+   "op": 62.0,
+   "ni": 38.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2103.0,
+   "op": 56.0,
+   "ni": 36.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2166.0,
+   "op": 126.0,
+   "ni": 88.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2201.0,
+   "op": 164.0,
+   "ni": 113.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2461.0,
+   "op": 272.0,
+   "ni": 196.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2748.0,
+   "op": 214.0,
+   "ni": 148.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2639.0,
+   "op": 160.0,
+   "ni": 119.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "TNET",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TRINET GROUP, INC.",
+ "code": "TNET",
+ "cik": [
+  "0000937098"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3060.0,
+   "op": 104.0,
+   "ni": 61.0,
+   "assets": 2095.0,
+   "liab": 2060.0,
+   "equity": 35.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 3275.0,
+   "op": 200.0,
+   "ni": 178.0,
+   "assets": 2593.0,
+   "liab": 2387.0,
+   "equity": 206.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3503.0,
+   "op": 241.0,
+   "ni": 192.0,
+   "assets": 2435.0,
+   "liab": 2060.0,
+   "equity": 375.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3856.0,
+   "op": 270.0,
+   "ni": 212.0,
+   "assets": 2748.0,
+   "liab": 2273.0,
+   "equity": 475.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 4034.0,
+   "op": 357.0,
+   "ni": 272.0,
+   "assets": 3043.0,
+   "liab": 2436.0,
+   "equity": 607.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 4540.0,
+   "op": 441.0,
+   "ni": 338.0,
+   "assets": 3309.0,
+   "liab": 2428.0,
+   "equity": 881.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4885.0,
+   "op": 482.0,
+   "ni": 355.0,
+   "assets": 3443.0,
+   "liab": 2668.0,
+   "equity": 775.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4922.0,
+   "op": 501.0,
+   "ni": 375.0,
+   "assets": 3693.0,
+   "liab": 3615.0,
+   "equity": 78.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 5053.0,
+   "op": 226.0,
+   "ni": 173.0,
+   "assets": 4119.0,
+   "liab": 4050.0,
+   "equity": 69.0,
+   "dps": 0.25,
+   "payout": 21.4,
+   "yield": null,
+   "dps_adj": 0.25
+  },
+  {
+   "p": 2025,
+   "rev": 5010.0,
+   "op": 217.0,
+   "ni": 155.0,
+   "assets": 3797.0,
+   "liab": 3743.0,
+   "equity": 54.0,
+   "dps": 0.275,
+   "payout": 33.5,
+   "yield": null,
+   "dps_adj": 0.275
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 1264.0,
+   "op": 124.0,
+   "ni": 91.0
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1226.0,
+   "op": 81.0,
+   "ni": 60.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1237.0,
+   "op": 58.0,
+   "ni": 45.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1292.0,
+   "op": 115.0,
+   "ni": 85.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1238.0,
+   "op": 51.0,
+   "ni": 37.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1232.0,
+   "op": 50.0,
+   "ni": 34.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1248.0,
+   "op": 1.0,
+   "ni": -1.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1226.0,
+   "op": 123.0,
+   "ni": 89.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1178.0,
+   "op": 74.0,
+   "ni": 53.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1175.0,
+   "op": 39.0,
+   "ni": 31.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "LIVN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "LivaNova PLC",
+ "code": "LIVN",
+ "cik": [
+  "0001639691"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 964.9,
+   "op": 33.4,
+   "ni": -62.8,
+   "assets": 2342.6,
+   "liab": 635.7,
+   "equity": 1706.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1012.3,
+   "op": 96.5,
+   "ni": -25.1,
+   "assets": 2503.9,
+   "liab": 688.6,
+   "equity": 1815.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1107.0,
+   "op": -248.1,
+   "ni": -189.4,
+   "assets": 2549.7,
+   "liab": 1046.0,
+   "equity": 1500.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1084.2,
+   "op": -171.6,
+   "ni": -157.6,
+   "assets": 2411.8,
+   "liab": 1028.1,
+   "equity": 1378.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 934.2,
+   "op": -273.9,
+   "ni": -348.8,
+   "assets": 2400.0,
+   "liab": 1290.7,
+   "equity": 1109.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1035.4,
+   "op": -0.8,
+   "ni": -135.8,
+   "assets": 2201.0,
+   "liab": 906.3,
+   "equity": 1294.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1021.8,
+   "op": -76.8,
+   "ni": -86.2,
+   "assets": 2294.8,
+   "liab": 1087.1,
+   "equity": 1207.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1153.5,
+   "op": -68.5,
+   "ni": 17.5,
+   "assets": 2429.6,
+   "liab": 1151.9,
+   "equity": 1277.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1253.4,
+   "op": 129.1,
+   "ni": 63.2,
+   "assets": 2506.4,
+   "liab": 1186.1,
+   "equity": 1320.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1388.1,
+   "op": 199.4,
+   "ni": -242.5,
+   "assets": 2606.1,
+   "liab": 1406.1,
+   "equity": 1200.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 318.6,
+   "op": 40.2,
+   "ni": 16.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 318.1,
+   "op": 35.6,
+   "ni": 33.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 321.8,
+   "op": 37.0,
+   "ni": 55.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 316.9,
+   "op": 48.6,
+   "ni": -327.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 352.5,
+   "op": 54.2,
+   "ni": 27.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 357.8,
+   "op": 54.0,
+   "ni": 26.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 360.9,
+   "op": 42.6,
+   "ni": 30.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 362.3,
+   "op": 41.5,
+   "ni": 22.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 390.6,
+   "op": 49.5,
+   "ni": 108.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 393.1,
+   "op": 28.4,
+   "ni": 34.3
+  }
+ ]
+}

@@ -1,0 +1,207 @@
+{
+ "name": "NVST",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Envista Holdings Corp",
+ "code": "NVST",
+ "cik": [
+  "0001757073"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 2810.9,
+   "op": 386.6,
+   "ni": 301.1,
+   "assets": 5992.8,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2844.5,
+   "op": 298.4,
+   "ni": 230.7,
+   "assets": 5841.6,
+   "liab": null,
+   "equity": 4823.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2284.8,
+   "op": 235.7,
+   "ni": 217.6,
+   "assets": 6158.3,
+   "liab": null,
+   "equity": 3540.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1929.1,
+   "op": 43.5,
+   "ni": 33.3,
+   "assets": 6876.0,
+   "liab": null,
+   "equity": 3720.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2508.9,
+   "op": 306.2,
+   "ni": 340.5,
+   "assets": 6574.2,
+   "liab": null,
+   "equity": 4057.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2569.1,
+   "op": 319.2,
+   "ni": 243.1,
+   "assets": 6587.0,
+   "liab": null,
+   "equity": 4206.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2566.5,
+   "op": 31.5,
+   "ni": -100.2,
+   "assets": 6605.1,
+   "liab": null,
+   "equity": 4173.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2510.6,
+   "op": -1038.2,
+   "ni": -1118.6,
+   "assets": 5350.5,
+   "liab": null,
+   "equity": 2934.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2719.5,
+   "op": 216.1,
+   "ni": 47.0,
+   "assets": 5679.0,
+   "liab": null,
+   "equity": 3106.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 633.1,
+   "op": -1153.3,
+   "ni": -1151.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 601.0,
+   "op": 20.9,
+   "ni": 8.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 652.9,
+   "op": 46.1,
+   "ni": 1.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 616.9,
+   "op": 39.0,
+   "ni": 18.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 682.1,
+   "op": 46.3,
+   "ni": 26.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 669.9,
+   "op": 57.5,
+   "ni": -30.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 750.6,
+   "op": 73.3,
+   "ni": 32.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 705.5,
+   "op": 62.5,
+   "ni": 38.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 730.5,
+   "op": 80.3,
+   "ni": 53.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 691.5,
+   "op": 515.2,
+   "ni": 508.3
+  }
+ ]
+}

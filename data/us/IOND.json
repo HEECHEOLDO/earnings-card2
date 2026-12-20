@@ -1,0 +1,47 @@
+{
+ "name": "IOND",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Ionic Digital Inc.",
+ "code": "IOND",
+ "cik": [
+  "0002007691"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": null,
+   "op": 48.6,
+   "ni": 31.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 37.1,
+   "op": -5.7,
+   "ni": -4.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 48.6,
+   "op": -8.2,
+   "ni": -35.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": null,
+   "op": 86.7,
+   "ni": 17.4
+  }
+ ]
+}

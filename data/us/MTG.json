@@ -1,0 +1,220 @@
+{
+ "name": "MTG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MGIC Investment Corp",
+ "code": "MTG",
+ "cik": [
+  "0000876437"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1062.5,
+   "op": 514.7,
+   "ni": 342.5,
+   "assets": 5734.5,
+   "liab": 3185.7,
+   "equity": 2548.8,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2017,
+   "rev": 1066.1,
+   "op": 784.5,
+   "ni": 355.8,
+   "assets": 5619.5,
+   "liab": 2465.0,
+   "equity": 3154.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2018,
+   "rev": 1123.8,
+   "op": 844.1,
+   "ni": 670.1,
+   "assets": 5677.8,
+   "liab": 2095.9,
+   "equity": 3581.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1214.0,
+   "op": 848.0,
+   "ni": 673.8,
+   "assets": 6229.6,
+   "liab": 1920.3,
+   "equity": 4309.2,
+   "dps": null,
+   "payout": 6.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1199.1,
+   "op": 559.3,
+   "ni": 446.1,
+   "assets": 7354.5,
+   "liab": 2655.5,
+   "equity": 4699.0,
+   "dps": 0.06,
+   "payout": 18.4,
+   "yield": null,
+   "dps_adj": 0.06
+  },
+  {
+   "p": 2021,
+   "rev": 1185.7,
+   "op": 801.8,
+   "ni": 635.0,
+   "assets": 7325.0,
+   "liab": 2463.6,
+   "equity": 4861.4,
+   "dps": null,
+   "payout": 14.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1172.8,
+   "op": 1090.0,
+   "ni": 865.3,
+   "assets": 6213.8,
+   "liab": 1571.1,
+   "equity": 4642.7,
+   "dps": null,
+   "payout": 12.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1155.1,
+   "op": 902.2,
+   "ni": 712.9,
+   "assets": 6538.4,
+   "liab": 1466.4,
+   "equity": 5072.0,
+   "dps": null,
+   "payout": 17.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1207.7,
+   "op": 968.7,
+   "ni": 763.0,
+   "assets": 6547.2,
+   "liab": 1374.9,
+   "equity": 5172.4,
+   "dps": null,
+   "payout": 17.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1213.6,
+   "op": 928.5,
+   "ni": 738.3,
+   "assets": 6639.5,
+   "liab": 1491.9,
+   "equity": 5147.6,
+   "dps": null,
+   "payout": 17.9,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 305.3,
+   "op": 259.8,
+   "ni": 204.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 306.6,
+   "op": 254.3,
+   "ni": 200.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 301.4,
+   "op": 234.7,
+   "ni": 184.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 306.2,
+   "op": 234.7,
+   "ni": 185.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 304.2,
+   "op": 246.1,
+   "ni": 192.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 304.5,
+   "op": 235.1,
+   "ni": 191.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 298.7,
+   "op": 212.7,
+   "ni": 169.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 297.1,
+   "op": 206.8,
+   "ni": 165.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 295.4,
+   "op": 229.9,
+   "ni": 182.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 299.1,
+   "op": 221.3,
+   "ni": 175.0
+  }
+ ]
+}

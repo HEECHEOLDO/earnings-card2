@@ -1,0 +1,155 @@
+{
+ "name": "HTGC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Hercules Capital, Inc.",
+ "code": "HTGC",
+ "cik": [
+  "0001280784"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 253.4,
+   "op": null,
+   "ni": 174.2,
+   "assets": 2600.0,
+   "liab": 1291.5,
+   "equity": 1308.5,
+   "dps": null,
+   "payout": 100.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 307.3,
+   "op": null,
+   "ni": 102.1,
+   "assets": 3028.9,
+   "liab": 1627.4,
+   "equity": 1401.5,
+   "dps": null,
+   "payout": 240.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 434.4,
+   "op": null,
+   "ni": 337.5,
+   "assets": 3416.9,
+   "liab": 1614.2,
+   "equity": 1802.7,
+   "dps": null,
+   "payout": 81.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 467.2,
+   "op": null,
+   "ni": 263.0,
+   "assets": 3831.6,
+   "liab": 1842.0,
+   "equity": 1989.6,
+   "dps": null,
+   "payout": 115.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 507.9,
+   "op": null,
+   "ni": 339.7,
+   "assets": 4584.0,
+   "liab": 2368.0,
+   "equity": 2216.1,
+   "dps": null,
+   "payout": 96.0,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 117.5,
+   "op": null,
+   "ni": 41.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 119.0,
+   "op": null,
+   "ni": 68.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 114.8,
+   "op": null,
+   "ni": 61.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 115.6,
+   "op": null,
+   "ni": 50.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 129.6,
+   "op": null,
+   "ni": 78.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 131.2,
+   "op": null,
+   "ni": 119.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 131.6,
+   "op": null,
+   "ni": 90.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 136.4,
+   "op": null,
+   "ni": 42.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 138.0,
+   "op": null,
+   "ni": 130.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 134.2,
+   "op": null,
+   "ni": 93.6
+  }
+ ]
+}

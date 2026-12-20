@@ -1,0 +1,220 @@
+{
+ "name": "SYNA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SYNAPTICS INCORPORATED",
+ "code": "SYNA",
+ "cik": [
+  "0000817720"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1718.2,
+   "op": 64.7,
+   "ni": 48.8,
+   "assets": 1266.7,
+   "liab": 526.5,
+   "equity": 740.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1630.3,
+   "op": -61.9,
+   "ni": -124.1,
+   "assets": 1499.8,
+   "liab": 770.5,
+   "equity": 729.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1472.2,
+   "op": -6.3,
+   "ni": -22.9,
+   "assets": 1409.8,
+   "liab": 752.5,
+   "equity": 656.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1333.9,
+   "op": 68.9,
+   "ni": 118.8,
+   "assets": 1693.8,
+   "liab": 874.7,
+   "equity": 819.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1339.6,
+   "op": 147.0,
+   "ni": 79.6,
+   "assets": 2226.8,
+   "liab": 1259.6,
+   "equity": 967.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1739.7,
+   "op": 350.4,
+   "ni": 257.5,
+   "assets": 2858.1,
+   "liab": 1591.7,
+   "equity": 1266.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1355.1,
+   "op": 154.3,
+   "ni": 73.6,
+   "assets": 2611.4,
+   "liab": 1368.0,
+   "equity": 1243.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 959.4,
+   "op": -101.6,
+   "ni": 125.6,
+   "assets": 2825.0,
+   "liab": 1358.2,
+   "equity": 1466.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1074.3,
+   "op": -94.1,
+   "ni": -47.8,
+   "assets": 2584.4,
+   "liab": 1189.5,
+   "equity": 1400.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1197.2,
+   "op": -67.1,
+   "ni": -490.8,
+   "assets": 2053.7,
+   "liab": 1135.8,
+   "equity": 917.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 247.4,
+   "op": -31.1,
+   "ni": 208.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 257.7,
+   "op": -28.4,
+   "ni": -23.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 267.2,
+   "op": -15.2,
+   "ni": 1.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 266.6,
+   "op": -26.3,
+   "ni": -21.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 282.8,
+   "op": -24.2,
+   "ni": -4.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 292.5,
+   "op": -23.2,
+   "ni": -20.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 302.5,
+   "op": -15.1,
+   "ni": -14.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 294.2,
+   "op": -12.7,
+   "ni": -8.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 308.0,
+   "op": -16.1,
+   "ni": -447.4
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 294.0,
+   "op": -12.7,
+   "ni": -17.7
+  }
+ ]
+}

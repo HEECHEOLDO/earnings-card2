@@ -1,0 +1,220 @@
+{
+ "name": "NOVT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "NOVANTA INC.",
+ "code": "NOVT",
+ "cik": [
+  "0001076930"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 384.8,
+   "op": 33.0,
+   "ni": 22.0,
+   "assets": 425.6,
+   "liab": 166.8,
+   "equity": 258.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 521.3,
+   "op": 57.6,
+   "ni": 60.1,
+   "assets": 726.7,
+   "liab": 368.2,
+   "equity": 311.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 614.3,
+   "op": 71.0,
+   "ni": 49.1,
+   "assets": 719.6,
+   "liab": 351.3,
+   "equity": 368.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 626.1,
+   "op": 55.3,
+   "ni": 40.8,
+   "assets": 869.7,
+   "liab": 452.6,
+   "equity": 417.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 590.6,
+   "op": 55.9,
+   "ni": 44.5,
+   "assets": 865.2,
+   "liab": 388.4,
+   "equity": 476.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 706.8,
+   "op": 64.1,
+   "ni": 50.3,
+   "assets": 1227.9,
+   "liab": 706.6,
+   "equity": 521.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 860.9,
+   "op": 103.1,
+   "ni": 74.1,
+   "assets": 1241.2,
+   "liab": 663.6,
+   "equity": 577.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 881.7,
+   "op": 110.5,
+   "ni": 72.9,
+   "assets": 1226.1,
+   "liab": 552.6,
+   "equity": 673.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 949.2,
+   "op": 110.6,
+   "ni": 64.1,
+   "assets": 1388.5,
+   "liab": 642.8,
+   "equity": 745.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 980.6,
+   "op": 94.0,
+   "ni": 53.8,
+   "assets": 1807.1,
+   "liab": 492.8,
+   "equity": 1314.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 235.9,
+   "op": 25.7,
+   "ni": 13.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 244.4,
+   "op": 32.6,
+   "ni": 19.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 238.1,
+   "op": 26.7,
+   "ni": 16.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 233.4,
+   "op": 32.4,
+   "ni": 21.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 241.0,
+   "op": 14.9,
+   "ni": 4.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 247.8,
+   "op": 21.8,
+   "ni": 10.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 258.3,
+   "op": 24.8,
+   "ni": 17.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 257.7,
+   "op": 27.5,
+   "ni": 21.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 265.8,
+   "op": 18.1,
+   "ni": 12.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 305.0,
+   "op": 13.9,
+   "ni": 2.0
+  }
+ ]
+}

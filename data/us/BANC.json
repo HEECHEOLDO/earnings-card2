@@ -1,0 +1,228 @@
+{
+ "name": "BANC",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "BANC OF CALIFORNIA, INC.",
+ "code": "BANC",
+ "cik": [
+  "0001169770"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 409.0,
+   "op": 100.5,
+   "ni": 115.4,
+   "assets": 11029.9,
+   "liab": 10049.6,
+   "equity": 980.2,
+   "dps": 0.49,
+   "payout": 18.9,
+   "yield": null,
+   "dps_adj": 0.098
+  },
+  {
+   "p": 2017,
+   "rev": 348.9,
+   "op": 26.9,
+   "ni": 57.7,
+   "assets": 10327.9,
+   "liab": 9315.5,
+   "equity": 1012.3,
+   "dps": 0.52,
+   "payout": 44.5,
+   "yield": null,
+   "dps_adj": 0.104
+  },
+  {
+   "p": 2018,
+   "rev": 310.0,
+   "op": 47.0,
+   "ni": 45.5,
+   "assets": 10630.1,
+   "liab": 9684.5,
+   "equity": 945.5,
+   "dps": 0.52,
+   "payout": 72.0,
+   "yield": null,
+   "dps_adj": 0.104
+  },
+  {
+   "p": 2019,
+   "rev": 260.3,
+   "op": 28.0,
+   "ni": 23.8,
+   "assets": 7828.4,
+   "liab": 6921.2,
+   "equity": 907.2,
+   "dps": 0.31,
+   "payout": 66.3,
+   "yield": null,
+   "dps_adj": 0.062
+  },
+  {
+   "p": 2020,
+   "rev": 243.5,
+   "op": 14.4,
+   "ni": 12.6,
+   "assets": 7877.3,
+   "liab": 6980.1,
+   "equity": 3595.0,
+   "dps": 0.24,
+   "payout": 94.2,
+   "yield": null,
+   "dps_adj": 0.048
+  },
+  {
+   "p": 2021,
+   "rev": 1297.8,
+   "op": 822.3,
+   "ni": 607.0,
+   "assets": 9393.7,
+   "liab": 8328.5,
+   "equity": 3999.6,
+   "dps": 0.53,
+   "payout": 19.7,
+   "yield": null,
+   "dps_adj": 0.53
+  },
+  {
+   "p": 2022,
+   "rev": 1365.6,
+   "op": 567.6,
+   "ni": 423.6,
+   "assets": 41228.9,
+   "liab": 37278.4,
+   "equity": 3950.5,
+   "dps": 0.4,
+   "payout": 28.4,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2023,
+   "rev": 1522.7,
+   "op": -2211.3,
+   "ni": -1899.1,
+   "assets": 38534.1,
+   "liab": 35143.3,
+   "equity": 3390.8,
+   "dps": 0.53,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.53
+  },
+  {
+   "p": 2024,
+   "rev": 1889.8,
+   "op": 168.7,
+   "ni": 126.9,
+   "assets": 33542.9,
+   "liab": 30042.9,
+   "equity": 3499.9,
+   "dps": 0.4,
+   "payout": 53.8,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2025,
+   "rev": 1818.8,
+   "op": 313.1,
+   "ni": 229.0,
+   "assets": 34797.4,
+   "liab": 31256.2,
+   "equity": 3541.3,
+   "dps": 0.4,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.4
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 492.4,
+   "op": 44.6,
+   "ni": 30.3,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 431.4,
+   "op": 11.5,
+   "ni": 8.8,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 264.3,
+   "op": 70.1,
+   "ni": 56.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 440.3,
+   "op": 73.1,
+   "ni": 53.6,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 453.1,
+   "op": 47.9,
+   "ni": 28.4,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 466.8,
+   "op": 92.3,
+   "ni": 69.6,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 292.9,
+   "op": 99.8,
+   "ni": 77.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 442.8,
+   "op": 95.8,
+   "ni": 72.0,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 180.5,
+   "op": -335.2,
+   "ni": -241.3,
+   "restated": true
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 474.1,
+   "op": 108.0,
+   "ni": 83.1,
+   "restated": true
+  }
+ ]
+}

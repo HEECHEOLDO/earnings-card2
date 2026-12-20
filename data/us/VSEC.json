@@ -1,0 +1,209 @@
+{
+ "name": "VSEC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "VSE CORPORATION",
+ "code": "VSEC",
+ "cik": [
+  "0000102752"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 691.8,
+   "op": 51.5,
+   "ni": 26.8,
+   "assets": 661.8,
+   "liab": 406.6,
+   "equity": 255.2,
+   "dps": 0.235,
+   "payout": 9.3,
+   "yield": null,
+   "dps_adj": 0.235
+  },
+  {
+   "p": 2017,
+   "rev": 760.1,
+   "op": 54.3,
+   "ni": 39.1,
+   "assets": 629.0,
+   "liab": 335.9,
+   "equity": 293.1,
+   "dps": 0.27,
+   "payout": 7.2,
+   "yield": null,
+   "dps_adj": 0.27
+  },
+  {
+   "p": 2018,
+   "rev": 697.2,
+   "op": 54.2,
+   "ni": 35.1,
+   "assets": 638.8,
+   "liab": 310.4,
+   "equity": 328.4,
+   "dps": 0.31,
+   "payout": 9.3,
+   "yield": null,
+   "dps_adj": 0.31
+  },
+  {
+   "p": 2019,
+   "rev": 752.6,
+   "op": 60.3,
+   "ni": 37.0,
+   "assets": 845.9,
+   "liab": 482.8,
+   "equity": 363.1,
+   "dps": 0.35,
+   "payout": 10.1,
+   "yield": null,
+   "dps_adj": 0.35
+  },
+  {
+   "p": 2020,
+   "rev": 661.7,
+   "op": 13.9,
+   "ni": -5.2,
+   "assets": 780.1,
+   "liab": 423.8,
+   "equity": 356.3,
+   "dps": 0.36,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.36
+  },
+  {
+   "p": 2021,
+   "rev": 481.4,
+   "op": -2.7,
+   "ni": 8.0,
+   "assets": 918.6,
+   "liab": 501.2,
+   "equity": 417.3,
+   "dps": 0.37,
+   "payout": 55.6,
+   "yield": null,
+   "dps_adj": 0.37
+  },
+  {
+   "p": 2022,
+   "rev": 669.4,
+   "op": 53.6,
+   "ni": 28.1,
+   "assets": 999.8,
+   "liab": 550.3,
+   "equity": 449.5,
+   "dps": 0.4,
+   "payout": 18.2,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2024,
+   "rev": 786.3,
+   "op": 58.8,
+   "ni": 15.3,
+   "assets": 1742.6,
+   "liab": 754.4,
+   "equity": 988.2,
+   "dps": 0.4,
+   "payout": 46.1,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2025,
+   "rev": 1112.3,
+   "op": 89.6,
+   "ni": 11.7,
+   "assets": 2028.6,
+   "liab": 589.8,
+   "equity": 1438.8,
+   "dps": 0.4,
+   "payout": 70.6,
+   "yield": null,
+   "dps_adj": 0.4
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 192.8,
+   "op": 2.6,
+   "ni": -2.8,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 203.6,
+   "op": 20.1,
+   "ni": 11.7,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 227.4,
+   "op": 20.4,
+   "ni": 13.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 256.0,
+   "op": 24.5,
+   "ni": -9.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 272.1,
+   "op": 22.5,
+   "ni": 3.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 282.9,
+   "op": 10.1,
+   "ni": 3.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 301.2,
+   "op": 32.5,
+   "ni": 13.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 324.6,
+   "op": 32.7,
+   "ni": 29.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 449.1,
+   "op": 49.0,
+   "ni": 28.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 541.0,
+   "op": 77.5,
+   "ni": 47.3
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "SAIA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Saia, Inc.",
+ "code": "SAIA",
+ "cik": [
+  "0001177702"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1250.4,
+   "op": 79.1,
+   "ni": 48.0,
+   "assets": 800.2,
+   "liab": null,
+   "equity": 483.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1404.7,
+   "op": 94.7,
+   "ni": 91.1,
+   "assets": 967.3,
+   "liab": null,
+   "equity": 582.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1653.8,
+   "op": 141.2,
+   "ni": 105.0,
+   "assets": 1133.7,
+   "liab": null,
+   "equity": 695.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1786.7,
+   "op": 152.6,
+   "ni": 113.7,
+   "assets": 1415.7,
+   "liab": null,
+   "equity": 815.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1822.4,
+   "op": 180.3,
+   "ni": 138.3,
+   "assets": 1548.8,
+   "liab": null,
+   "equity": 961.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2288.7,
+   "op": 335.1,
+   "ni": 253.2,
+   "assets": 1845.2,
+   "liab": null,
+   "equity": 1220.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2792.1,
+   "op": 470.5,
+   "ni": 357.4,
+   "assets": 2174.7,
+   "liab": null,
+   "equity": 1579.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2881.4,
+   "op": 460.5,
+   "ni": 354.9,
+   "assets": 2583.6,
+   "liab": null,
+   "equity": 1941.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3209.1,
+   "op": 482.2,
+   "ni": 362.1,
+   "assets": 3166.9,
+   "liab": null,
+   "equity": 2311.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3234.3,
+   "op": 352.2,
+   "ni": 255.0,
+   "assets": 3482.7,
+   "liab": null,
+   "equity": 2577.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 823.2,
+   "op": 137.6,
+   "ni": 102.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 842.1,
+   "op": 125.2,
+   "ni": 92.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 789.0,
+   "op": 101.5,
+   "ni": 76.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 787.6,
+   "op": 70.2,
+   "ni": 49.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 817.1,
+   "op": 99.4,
+   "ni": 71.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 839.6,
+   "op": 118.6,
+   "ni": 86.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 790.0,
+   "op": 64.0,
+   "ni": 47.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 806.2,
+   "op": 66.8,
+   "ni": 49.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 956.5,
+   "op": 125.2,
+   "ni": 94.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 982.5,
+   "op": 122.3,
+   "ni": 91.4
+  }
+ ]
+}

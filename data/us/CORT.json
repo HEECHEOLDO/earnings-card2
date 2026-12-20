@@ -1,0 +1,220 @@
+{
+ "name": "CORT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CORCEPT THERAPEUTICS INC",
+ "code": "CORT",
+ "cik": [
+  "0001088856"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 81.3,
+   "op": 10.2,
+   "ni": 8.1,
+   "assets": 68.8,
+   "liab": null,
+   "equity": 41.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 159.2,
+   "op": 52.9,
+   "ni": 129.1,
+   "assets": 220.5,
+   "liab": 29.6,
+   "equity": 191.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 251.2,
+   "op": 89.5,
+   "ni": 75.4,
+   "assets": 311.7,
+   "liab": 35.8,
+   "equity": 275.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 306.5,
+   "op": 111.6,
+   "ni": 94.2,
+   "assets": 412.3,
+   "liab": 41.1,
+   "equity": 371.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 353.9,
+   "op": 128.2,
+   "ni": 106.0,
+   "assets": 571.7,
+   "liab": 48.4,
+   "equity": 523.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 366.0,
+   "op": 124.5,
+   "ni": 112.5,
+   "assets": 423.8,
+   "liab": 48.0,
+   "equity": 375.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 401.9,
+   "op": 112.6,
+   "ni": 101.4,
+   "assets": 583.4,
+   "liab": 81.6,
+   "equity": 501.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 482.4,
+   "op": 107.3,
+   "ni": 106.1,
+   "assets": 621.5,
+   "liab": 114.8,
+   "equity": 506.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 675.0,
+   "op": 137.0,
+   "ni": 141.2,
+   "assets": 840.6,
+   "liab": 161.0,
+   "equity": 679.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 761.4,
+   "op": 44.8,
+   "ni": 99.7,
+   "assets": 836.7,
+   "liab": 188.8,
+   "equity": 647.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 163.8,
+   "op": 35.6,
+   "ni": 35.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 182.5,
+   "op": 46.6,
+   "ni": 47.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 181.9,
+   "op": 25.3,
+   "ni": 30.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 157.2,
+   "op": 3.4,
+   "ni": 20.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 194.4,
+   "op": 26.7,
+   "ni": 35.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 207.6,
+   "op": 10.2,
+   "ni": 19.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 202.1,
+   "op": 4.5,
+   "ni": 24.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 164.9,
+   "op": -49.6,
+   "ni": -31.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 256.1,
+   "op": 41.3,
+   "ni": 43.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 340.5,
+   "op": 114.7,
+   "ni": 126.8
+  }
+ ]
+}

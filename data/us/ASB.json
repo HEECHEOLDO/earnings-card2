@@ -1,0 +1,220 @@
+{
+ "name": "ASB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Associated Banc-Corp",
+ "code": "ASB",
+ "cik": [
+  "0000007789"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1060.2,
+   "op": 287.6,
+   "ni": 200.3,
+   "assets": 29139.3,
+   "liab": 26048.0,
+   "equity": 3091.3,
+   "dps": null,
+   "payout": 33.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1073.9,
+   "op": 338.8,
+   "ni": 229.3,
+   "assets": 30483.6,
+   "liab": 27246.2,
+   "equity": 3237.4,
+   "dps": null,
+   "payout": 33.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1235.1,
+   "op": 413.3,
+   "ni": 333.6,
+   "assets": 33615.1,
+   "liab": 29834.2,
+   "equity": 3780.9,
+   "dps": null,
+   "payout": 31.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1216.5,
+   "op": 406.5,
+   "ni": 326.8,
+   "assets": 32386.5,
+   "liab": 28464.4,
+   "equity": 3922.1,
+   "dps": null,
+   "payout": 34.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1277.0,
+   "op": 327.0,
+   "ni": 306.8,
+   "assets": 33419.8,
+   "liab": 29328.8,
+   "equity": 4090.9,
+   "dps": null,
+   "payout": 36.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1058.2,
+   "op": 436.3,
+   "ni": 351.0,
+   "assets": 35104.3,
+   "liab": 31079.4,
+   "equity": 4024.9,
+   "dps": null,
+   "payout": 33.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1239.7,
+   "op": 459.6,
+   "ni": 366.1,
+   "assets": 39405.7,
+   "liab": 35390.2,
+   "equity": 4015.5,
+   "dps": 0.81,
+   "payout": 33.6,
+   "yield": null,
+   "dps_adj": 0.81
+  },
+  {
+   "p": 2023,
+   "rev": 1102.8,
+   "op": 206.1,
+   "ni": 183.0,
+   "assets": 41015.9,
+   "liab": 36841.9,
+   "equity": 4174.0,
+   "dps": 0.85,
+   "payout": 70.8,
+   "yield": null,
+   "dps_adj": 0.85
+  },
+  {
+   "p": 2024,
+   "rev": 1037.8,
+   "op": 134.5,
+   "ni": 123.1,
+   "assets": 43023.1,
+   "liab": 38417.5,
+   "equity": 4605.6,
+   "dps": 0.89,
+   "payout": 113.0,
+   "yield": null,
+   "dps_adj": 0.89
+  },
+  {
+   "p": 2025,
+   "rev": 1487.5,
+   "op": 577.9,
+   "ni": 474.8,
+   "assets": 45202.6,
+   "liab": 40227.2,
+   "equity": 4975.3,
+   "dps": 0.93,
+   "payout": 32.8,
+   "yield": null,
+   "dps_adj": 0.93
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 322.8,
+   "op": 101.2,
+   "ni": 81.2
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 321.8,
+   "op": 102.9,
+   "ni": 115.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 329.7,
+   "op": 108.1,
+   "ni": 88.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 344.7,
+   "op": 121.1,
+   "ni": 101.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 367.0,
+   "op": 139.6,
+   "ni": 111.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 386.5,
+   "op": 154.3,
+   "ni": 124.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 389.4,
+   "op": 162.9,
+   "ni": 137.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 383.0,
+   "op": 152.9,
+   "ni": 119.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 450.4,
+   "op": 159.2,
+   "ni": 123.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 464.4,
+   "op": 190.0,
+   "ni": 146.6
+  }
+ ]
+}

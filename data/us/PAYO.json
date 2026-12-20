@@ -1,0 +1,181 @@
+{
+ "name": "PAYO",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Payoneer Global Inc.",
+ "code": "PAYO",
+ "cik": [
+  "0001845815"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 300.5,
+   "op": 3.6,
+   "ni": -0.6,
+   "assets": null,
+   "liab": null,
+   "equity": -5.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 339.6,
+   "op": -17.3,
+   "ni": -23.7,
+   "assets": 3669.7,
+   "liab": 3479.8,
+   "equity": 24.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 460.6,
+   "op": -30.2,
+   "ni": -34.0,
+   "assets": 5078.8,
+   "liab": 4591.7,
+   "equity": 487.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 563.6,
+   "op": -22.2,
+   "ni": -12.0,
+   "assets": 6594.7,
+   "liab": 6049.4,
+   "equity": 545.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 590.8,
+   "op": 103.6,
+   "ni": 93.3,
+   "assets": 7283.1,
+   "liab": 6618.8,
+   "equity": 664.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 710.3,
+   "op": 149.0,
+   "ni": 121.2,
+   "assets": 7930.4,
+   "liab": 7205.6,
+   "equity": 724.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 813.4,
+   "op": 124.7,
+   "ni": 73.2,
+   "assets": 8956.6,
+   "liab": 8252.2,
+   "equity": 704.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 171.2,
+   "op": 46.3,
+   "ni": 32.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 180.4,
+   "op": 35.2,
+   "ni": 41.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 198.2,
+   "op": 29.2,
+   "ni": 18.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 186.3,
+   "op": 29.3,
+   "ni": 20.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 200.5,
+   "op": 30.1,
+   "ni": 19.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 209.7,
+   "op": 36.3,
+   "ni": 14.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 217.0,
+   "op": 28.9,
+   "ni": 19.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 208.1,
+   "op": 30.0,
+   "ni": 19.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 220.3,
+   "op": 16.9,
+   "ni": -2.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 220.4,
+   "op": 25.1,
+   "ni": 14.9
+  }
+ ]
+}

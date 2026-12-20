@@ -1,0 +1,220 @@
+{
+ "name": "UNFI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "United Natural Foods, Inc.",
+ "code": "UNFI",
+ "cik": [
+  "0001020859"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 8,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 9274.5,
+   "op": 226.0,
+   "ni": 130.2,
+   "assets": 2886.6,
+   "liab": 1204.6,
+   "equity": 1677.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 10226.7,
+   "op": 224.5,
+   "ni": 162.8,
+   "assets": 2964.5,
+   "liab": 1118.5,
+   "equity": 1840.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 22341.0,
+   "op": -196.0,
+   "ni": -285.0,
+   "assets": 7174.3,
+   "liab": 5670.0,
+   "equity": 1504.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 26559.0,
+   "op": -193.0,
+   "ni": -274.0,
+   "assets": 7587.0,
+   "liab": 6445.0,
+   "equity": 1142.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 26950.0,
+   "op": 294.0,
+   "ni": 149.0,
+   "assets": 7525.0,
+   "liab": 6011.0,
+   "equity": 1514.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 28928.0,
+   "op": 423.0,
+   "ni": 248.0,
+   "assets": 7628.0,
+   "liab": 5836.0,
+   "equity": 1792.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 30272.0,
+   "op": 120.0,
+   "ni": 24.0,
+   "assets": 7394.0,
+   "liab": 5650.0,
+   "equity": 1744.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 30980.0,
+   "op": 8.0,
+   "ni": -112.0,
+   "assets": 7528.0,
+   "liab": 5887.0,
+   "equity": 1641.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 31784.0,
+   "op": -31.0,
+   "ni": -118.0,
+   "assets": 7595.0,
+   "liab": 6041.0,
+   "equity": 1548.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 31152.0,
+   "op": 211.0,
+   "ni": 84.0,
+   "assets": 7392.0,
+   "liab": 5712.0,
+   "equity": 1680.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 8155.0,
+   "op": 2.0,
+   "ni": -37.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 7871.0,
+   "op": 5.0,
+   "ni": -21.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 8158.0,
+   "op": 27.0,
+   "ni": -3.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 8059.0,
+   "op": 15.0,
+   "ni": -7.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 7696.0,
+   "op": -78.0,
+   "ni": -87.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 7840.0,
+   "op": 19.0,
+   "ni": -4.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 7947.0,
+   "op": 57.0,
+   "ni": 20.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 7723.0,
+   "op": 66.0,
+   "ni": 33.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 7642.0,
+   "op": 69.0,
+   "ni": 35.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 7777.0,
+   "op": 98.0,
+   "ni": 52.0
+  }
+ ]
+}

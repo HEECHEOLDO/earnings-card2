@@ -1,0 +1,220 @@
+{
+ "name": "IBRX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ImmunityBio, Inc.",
+ "code": "IBRX",
+ "cik": [
+  "0001326110"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 0.0,
+   "op": -124.5,
+   "ni": -120.8,
+   "assets": 317.5,
+   "liab": 24.1,
+   "equity": 293.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 0.0,
+   "op": -99.1,
+   "ni": -96.4,
+   "assets": 250.4,
+   "liab": 31.6,
+   "equity": 218.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 0.0,
+   "op": -98.4,
+   "ni": -96.2,
+   "assets": 181.9,
+   "liab": 35.9,
+   "equity": 81.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2.2,
+   "op": -156.3,
+   "ni": -157.8,
+   "assets": 269.8,
+   "liab": 253.5,
+   "equity": 16.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 0.6,
+   "op": -220.9,
+   "ni": -221.9,
+   "assets": 221.4,
+   "liab": 339.9,
+   "equity": -118.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 0.9,
+   "op": -330.3,
+   "ni": -346.8,
+   "assets": 468.9,
+   "liab": 712.8,
+   "equity": -243.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 0.2,
+   "op": -351.3,
+   "ni": -416.6,
+   "assets": 362.4,
+   "liab": 812.2,
+   "equity": -449.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 0.6,
+   "op": -362.2,
+   "ni": -583.2,
+   "assets": 504.5,
+   "liab": 1090.4,
+   "equity": -585.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 14.7,
+   "op": -344.2,
+   "ni": -413.6,
+   "assets": 382.9,
+   "liab": 871.1,
+   "equity": -488.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 113.3,
+   "op": -256.0,
+   "ni": -351.4,
+   "assets": 501.9,
+   "liab": 1001.5,
+   "equity": -499.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1.0,
+   "op": -99.3,
+   "ni": -134.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 6.1,
+   "op": -80.3,
+   "ni": -85.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 7.6,
+   "op": -69.4,
+   "ni": -59.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 16.5,
+   "op": -64.4,
+   "ni": -129.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 26.4,
+   "op": -71.3,
+   "ni": -92.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 32.1,
+   "op": -55.6,
+   "ni": -67.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 38.3,
+   "op": -64.7,
+   "ni": -61.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 44.2,
+   "op": -69.8,
+   "ni": -632.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 51.2,
+   "op": -61.7,
+   "ni": -230.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 48.8,
+   "op": -78.0,
+   "ni": -184.6
+  }
+ ]
+}

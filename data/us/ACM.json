@@ -1,0 +1,220 @@
+{
+ "name": "ACM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AECOM",
+ "code": "ACM",
+ "cik": [
+  "0000868857"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 18203.4,
+   "op": 653.9,
+   "ni": 421.5,
+   "assets": 14397.0,
+   "liab": 10182.3,
+   "equity": 4214.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 13878.3,
+   "op": 392.6,
+   "ni": 197.1,
+   "assets": 14681.1,
+   "liab": 10402.8,
+   "equity": 4278.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 13642.5,
+   "op": 396.1,
+   "ni": -184.0,
+   "assets": 14550.9,
+   "liab": 10651.6,
+   "equity": 3899.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 13240.0,
+   "op": 381.5,
+   "ni": -153.7,
+   "assets": 12999.0,
+   "liab": 9585.4,
+   "equity": 3413.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 13340.9,
+   "op": 629.6,
+   "ni": 203.0,
+   "assets": 11734.0,
+   "liab": 8904.4,
+   "equity": 2829.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 13148.2,
+   "op": 646.8,
+   "ni": 334.7,
+   "assets": 11139.3,
+   "liab": 8533.9,
+   "equity": 2605.4,
+   "dps": null,
+   "payout": 18.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 14378.5,
+   "op": 324.1,
+   "ni": 100.1,
+   "assets": 11233.4,
+   "liab": 8849.7,
+   "equity": 2383.7,
+   "dps": null,
+   "payout": 96.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 16105.5,
+   "op": 827.4,
+   "ni": 460.3,
+   "assets": 12061.7,
+   "liab": 9691.3,
+   "equity": 2370.4,
+   "dps": null,
+   "payout": 25.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 16139.6,
+   "op": 1026.5,
+   "ni": 636.2,
+   "assets": 12200.2,
+   "liab": 9504.1,
+   "equity": 2696.2,
+   "dps": null,
+   "payout": 21.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 15096.4,
+   "op": 619.7,
+   "ni": 339.1,
+   "assets": 12153.9,
+   "liab": 9650.9,
+   "equity": 2503.0,
+   "dps": null,
+   "payout": 45.8,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 4151.3,
+   "op": 227.5,
+   "ni": 152.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4110.5,
+   "op": 236.4,
+   "ni": 183.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 4014.2,
+   "op": 237.5,
+   "ni": 179.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3771.6,
+   "op": 257.6,
+   "ni": 159.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 4178.4,
+   "op": 294.1,
+   "ni": 159.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 4175.4,
+   "op": 237.4,
+   "ni": 137.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3830.8,
+   "op": 222.0,
+   "ni": 93.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3801.1,
+   "op": 247.8,
+   "ni": 190.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3586.1,
+   "op": -76.0,
+   "ni": -82.9
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 3878.4,
+   "op": 225.9,
+   "ni": 138.1
+  }
+ ]
+}

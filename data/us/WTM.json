@@ -1,0 +1,220 @@
+{
+ "name": "WTM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "WHITE MOUNTAINS INSURANCE GROUP, LTD",
+ "code": "WTM",
+ "cik": [
+  "0000776867"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 157.7,
+   "op": -114.4,
+   "ni": 409.0,
+   "assets": 6520.2,
+   "liab": 2804.2,
+   "equity": 3716.0,
+   "dps": 1,
+   "payout": 1.3,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2017,
+   "rev": 373.8,
+   "op": 15.6,
+   "ni": 593.1,
+   "assets": 3659.2,
+   "liab": 298.4,
+   "equity": 3360.8,
+   "dps": 1,
+   "payout": 0.8,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2018,
+   "rev": 369.1,
+   "op": -174.2,
+   "ni": -191.4,
+   "assets": 3362.6,
+   "liab": 644.4,
+   "equity": 2718.2,
+   "dps": 1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2019,
+   "rev": 893.4,
+   "op": 375.8,
+   "ni": 376.6,
+   "assets": 3983.2,
+   "liab": 838.5,
+   "equity": 3144.7,
+   "dps": 1,
+   "payout": 0.8,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2020,
+   "rev": 895.6,
+   "op": 675.2,
+   "ni": 663.4,
+   "assets": 4831.4,
+   "liab": 1013.5,
+   "equity": 3817.9,
+   "dps": 1,
+   "payout": 0.5,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2021,
+   "rev": 614.4,
+   "op": -318.0,
+   "ni": -321.9,
+   "assets": 7000.7,
+   "liab": 3296.0,
+   "equity": 3704.7,
+   "dps": 1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2022,
+   "rev": 1157.9,
+   "op": -190.8,
+   "ni": 712.4,
+   "assets": 7389.3,
+   "liab": 3454.3,
+   "equity": 3935.0,
+   "dps": 1,
+   "payout": 0.4,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2023,
+   "rev": 2166.7,
+   "op": 580.9,
+   "ni": 580.9,
+   "assets": 8385.9,
+   "liab": 3824.3,
+   "equity": 4561.6,
+   "dps": 1,
+   "payout": 0.4,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2024,
+   "rev": 2239.8,
+   "op": 284.1,
+   "ni": 284.1,
+   "assets": 9925.6,
+   "liab": 4794.6,
+   "equity": 5131.0,
+   "dps": 1,
+   "payout": 0.9,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2025,
+   "rev": 3735.0,
+   "op": 1328.7,
+   "ni": 1201.8,
+   "assets": 12306.5,
+   "liab": 6051.4,
+   "equity": 6123.6,
+   "dps": 1,
+   "payout": 0.2,
+   "yield": null,
+   "dps_adj": 1.0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 395.4,
+   "op": -34.7,
+   "ni": -41.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 839.1,
+   "op": 239.5,
+   "ni": 227.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 358.0,
+   "op": -120.7,
+   "ni": -124.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 577.8,
+   "op": 72.4,
+   "ni": 62.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 689.2,
+   "op": 176.5,
+   "ni": 163.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 864.2,
+   "op": 178.8,
+   "ni": 161.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1603.8,
+   "op": 901.0,
+   "ni": 813.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 517.8,
+   "op": -25.5,
+   "ni": -26.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 844.6,
+   "op": 256.0,
+   "ni": 231.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 641.1,
+   "op": -23.2,
+   "ni": -29.6
+  }
+ ]
+}

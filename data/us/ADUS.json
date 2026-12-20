@@ -1,0 +1,220 @@
+{
+ "name": "ADUS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Addus HomeCare Corp",
+ "code": "ADUS",
+ "cik": [
+  "0001468328"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 400.9,
+   "op": 15.5,
+   "ni": 12.2,
+   "assets": 229.9,
+   "liab": 72.1,
+   "equity": 154.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 426.0,
+   "op": 25.3,
+   "ni": 12.0,
+   "assets": 271.7,
+   "liab": 95.4,
+   "equity": 170.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 516.6,
+   "op": 22.8,
+   "ni": 16.4,
+   "assets": 348.1,
+   "liab": 79.6,
+   "equity": 268.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 648.8,
+   "op": 34.8,
+   "ni": 25.2,
+   "assets": 636.7,
+   "liab": 161.2,
+   "equity": 475.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 764.8,
+   "op": 44.5,
+   "ni": 33.1,
+   "assets": 892.6,
+   "liab": 373.9,
+   "equity": 518.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 864.5,
+   "op": 65.9,
+   "ni": 45.1,
+   "assets": 947.6,
+   "liab": 373.2,
+   "equity": 574.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 951.1,
+   "op": 68.7,
+   "ni": 46.0,
+   "assets": 938.0,
+   "liab": 304.5,
+   "equity": 633.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1058.7,
+   "op": 91.0,
+   "ni": 62.5,
+   "assets": 1024.4,
+   "liab": 317.7,
+   "equity": 706.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1154.6,
+   "op": 102.7,
+   "ni": 73.6,
+   "assets": 1412.6,
+   "liab": 442.1,
+   "equity": 970.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1422.5,
+   "op": 138.6,
+   "ni": 95.9,
+   "assets": 1437.3,
+   "liab": 352.0,
+   "equity": 1085.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 286.9,
+   "op": 26.2,
+   "ni": 18.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 289.8,
+   "op": 26.0,
+   "ni": 20.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 297.1,
+   "op": 26.9,
+   "ni": 19.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 337.7,
+   "op": 30.5,
+   "ni": 21.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 349.4,
+   "op": 32.9,
+   "ni": 22.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 362.3,
+   "op": 32.9,
+   "ni": 22.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 373.1,
+   "op": 42.3,
+   "ni": 29.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 363.6,
+   "op": 34.1,
+   "ni": 25.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 377.4,
+   "op": 38.9,
+   "ni": 27.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 387.7,
+   "op": 39.8,
+   "ni": 28.6
+  }
+ ]
+}

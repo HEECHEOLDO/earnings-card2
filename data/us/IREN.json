@@ -1,0 +1,128 @@
+{
+ "name": "IREN",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "IREN Limited",
+ "code": "IREN",
+ "cik": [
+  "0001878848"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 75.5,
+   "op": -157.2,
+   "ni": -171.8,
+   "assets": null,
+   "liab": null,
+   "equity": 305.4,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 187.2,
+   "op": -27.2,
+   "ni": -28.9,
+   "assets": 1152.8,
+   "liab": 55.3,
+   "equity": 1097.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2025,
+   "rev": 501.0,
+   "op": 17.3,
+   "ni": 86.9,
+   "assets": 2940.3,
+   "liab": 1122.8,
+   "equity": 2876.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2026,
+   "rev": 707.0,
+   "op": -1046.7,
+   "ni": -702.6,
+   "assets": 20613.0,
+   "liab": 15497.0,
+   "equity": 5116.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 52.8,
+   "op": -47.1,
+   "ni": -51.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 116.1,
+   "op": 17.3,
+   "ni": -21.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 144.8,
+   "op": 29.2,
+   "ni": -16.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 187.3,
+   "op": 17.9,
+   "ni": 176.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 240.0,
+   "op": -76.0,
+   "ni": 385.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 184.7,
+   "op": -116.4,
+   "ni": -155.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 144.8,
+   "op": -233.5,
+   "ni": -247.8
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 200.0,
+   "op": -186.0,
+   "ni": -263.0
+  }
+ ]
+}

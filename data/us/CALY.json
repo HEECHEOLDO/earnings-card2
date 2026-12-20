@@ -1,0 +1,212 @@
+{
+ "name": "CALY",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Callaway Golf Company",
+ "code": "CALY",
+ "cik": [
+  "0000837465"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 871.2,
+   "op": 44.2,
+   "ni": 189.9,
+   "assets": 801.3,
+   "liab": null,
+   "equity": 608.6,
+   "dps": 0.04,
+   "payout": 2.0,
+   "yield": null,
+   "dps_adj": 0.02
+  },
+  {
+   "p": 2017,
+   "rev": 1048.7,
+   "op": 78.8,
+   "ni": 40.8,
+   "assets": 991.2,
+   "liab": null,
+   "equity": 659.4,
+   "dps": 0.04,
+   "payout": 9.2,
+   "yield": null,
+   "dps_adj": 0.02
+  },
+  {
+   "p": 2018,
+   "rev": 1242.8,
+   "op": 128.4,
+   "ni": 104.7,
+   "assets": 1052.9,
+   "liab": null,
+   "equity": 734.3,
+   "dps": 0.04,
+   "payout": 3.6,
+   "yield": null,
+   "dps_adj": 0.02
+  },
+  {
+   "p": 2019,
+   "rev": 1701.1,
+   "op": 132.7,
+   "ni": 79.4,
+   "assets": 1960.5,
+   "liab": null,
+   "equity": 767.4,
+   "dps": 0.04,
+   "payout": 4.8,
+   "yield": null,
+   "dps_adj": 0.02
+  },
+  {
+   "p": 2020,
+   "rev": 1589.5,
+   "op": -105.5,
+   "ni": -126.9,
+   "assets": 1980.6,
+   "liab": null,
+   "equity": 675.7,
+   "dps": 0.02,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.01
+  },
+  {
+   "p": 2021,
+   "rev": 3133.4,
+   "op": 204.7,
+   "ni": 322.0,
+   "assets": 7747.8,
+   "liab": null,
+   "equity": 3682.9,
+   "dps": 0.01,
+   "payout": 0.5,
+   "yield": null,
+   "dps_adj": 0.01
+  },
+  {
+   "p": 2022,
+   "rev": 3995.7,
+   "op": 256.8,
+   "ni": 157.9,
+   "assets": 8590.4,
+   "liab": null,
+   "equity": 3774.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2077.7,
+   "op": 152.9,
+   "ni": -1447.7,
+   "assets": 7636.1,
+   "liab": null,
+   "equity": 3935.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2060.1,
+   "op": 128.1,
+   "ni": -409.3,
+   "assets": 7286.0,
+   "liab": null,
+   "equity": 2068.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 614.3,
+   "op": 86.7,
+   "ni": 62.1,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 452.3,
+   "op": 12.0,
+   "ni": -3.6,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 371.4,
+   "op": -24.6,
+   "ni": -1512.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 629.6,
+   "op": 103.1,
+   "ni": 2.1,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 600.4,
+   "op": 74.3,
+   "ni": 20.3,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 462.6,
+   "op": 4.8,
+   "ni": -14.7,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 367.5,
+   "op": -54.1,
+   "ni": -417.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 687.5,
+   "op": 138.2,
+   "ni": 93.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 612.2,
+   "op": 114.8,
+   "ni": 75.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 436.9,
+   "op": 44.7,
+   "ni": 45.7
+  }
+ ]
+}

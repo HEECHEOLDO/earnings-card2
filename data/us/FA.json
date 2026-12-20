@@ -1,0 +1,181 @@
+{
+ "name": "FA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "FIRST ADVANTAGE CORP",
+ "code": "FA",
+ "cik": [
+  "0001210677"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 481.8,
+   "op": 92.2,
+   "ni": 34.2,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 472.4,
+   "op": -2.0,
+   "ni": -47.5,
+   "assets": 1763.7,
+   "liab": 969.4,
+   "equity": 794.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 712.3,
+   "op": 63.8,
+   "ni": 16.1,
+   "assets": 1886.6,
+   "liab": 754.3,
+   "equity": 1132.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 810.0,
+   "op": 94.3,
+   "ni": 64.6,
+   "assets": 1885.8,
+   "liab": 759.2,
+   "equity": 1126.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 763.8,
+   "op": 81.5,
+   "ni": 37.3,
+   "assets": 1630.7,
+   "liab": 723.9,
+   "equity": 906.7,
+   "dps": 1.5,
+   "payout": 588.2,
+   "yield": null,
+   "dps_adj": 1.5
+  },
+  {
+   "p": 2024,
+   "rev": 860.2,
+   "op": -62.4,
+   "ni": -110.3,
+   "assets": 3922.9,
+   "liab": 2615.9,
+   "equity": 1307.0,
+   "dps": 1.5,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.5
+  },
+  {
+   "p": 2025,
+   "rev": 1574.4,
+   "op": 132.5,
+   "ni": -34.8,
+   "assets": 3833.8,
+   "liab": 2520.2,
+   "equity": 1313.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 184.5,
+   "op": 9.9,
+   "ni": 1.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 199.1,
+   "op": 9.1,
+   "ni": -8.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 307.1,
+   "op": -80.7,
+   "ni": -100.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 354.6,
+   "op": 7.6,
+   "ni": -41.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 390.6,
+   "op": 37.7,
+   "ni": 0.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 409.2,
+   "op": 42.2,
+   "ni": 2.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 420.0,
+   "op": 44.9,
+   "ni": 3.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 385.2,
+   "op": 33.5,
+   "ni": 2.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 448.8,
+   "op": 57.0,
+   "ni": 16.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 465.8,
+   "op": 60.1,
+   "ni": 20.5
+  }
+ ]
+}

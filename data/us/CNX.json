@@ -1,0 +1,220 @@
+{
+ "name": "CNX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CNX Resources Corporation",
+ "code": "CNX",
+ "cik": [
+  "0001070412"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 760.0,
+   "op": -550.9,
+   "ni": -848.1,
+   "assets": 9179.7,
+   "liab": 5238.8,
+   "equity": 3798.4,
+   "dps": 0.01,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.01
+  },
+  {
+   "p": 2017,
+   "rev": 1455.1,
+   "op": 295.0,
+   "ni": 380.7,
+   "assets": 6931.9,
+   "liab": 3032.0,
+   "equity": 3899.9,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2018,
+   "rev": 1730.4,
+   "op": 883.1,
+   "ni": 796.5,
+   "assets": 8592.2,
+   "liab": 3510.4,
+   "equity": 4330.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2019,
+   "rev": 1922.4,
+   "op": 31.9,
+   "ni": -80.7,
+   "assets": 9060.8,
+   "liab": 4098.5,
+   "equity": 4160.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2020,
+   "rev": 1258.0,
+   "op": null,
+   "ni": -483.8,
+   "assets": 8041.8,
+   "liab": 3619.3,
+   "equity": 4422.4,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2021,
+   "rev": 756.8,
+   "op": null,
+   "ni": -498.6,
+   "assets": 8100.8,
+   "liab": 4400.5,
+   "equity": 3700.3,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2022,
+   "rev": 1261.2,
+   "op": null,
+   "ni": -142.1,
+   "assets": 8515.8,
+   "liab": 5565.3,
+   "equity": 2950.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2023,
+   "rev": 3434.9,
+   "op": null,
+   "ni": 1720.7,
+   "assets": 8626.7,
+   "liab": 4265.6,
+   "equity": 4361.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 1266.8,
+   "op": null,
+   "ni": -90.5,
+   "assets": 8511.9,
+   "liab": 4413.9,
+   "equity": 4098.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2025,
+   "rev": 2239.1,
+   "op": null,
+   "ni": 633.2,
+   "assets": 9094.4,
+   "liab": 4757.4,
+   "equity": 4337.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 321.4,
+   "op": null,
+   "ni": -18.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 424.2,
+   "op": null,
+   "ni": 65.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 136.6,
+   "op": null,
+   "ni": -144.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 82.4,
+   "op": null,
+   "ni": -197.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 962.4,
+   "op": null,
+   "ni": 432.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 583.8,
+   "op": null,
+   "ni": 202.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 610.5,
+   "op": null,
+   "ni": 196.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 786.7,
+   "op": null,
+   "ni": 348.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 618.5,
+   "op": null,
+   "ni": 202.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 580.0,
+   "op": null,
+   "ni": 165.2
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "ONDS",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Ondas Inc.",
+ "code": "ONDS",
+ "cik": [
+  "0001646188"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 0.0,
+   "op": -0.0,
+   "ni": -0.0,
+   "assets": 0.0,
+   "liab": 0.1,
+   "equity": -4.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 0.3,
+   "op": -2.4,
+   "ni": -3.0,
+   "assets": 0.7,
+   "liab": 8.6,
+   "equity": -7.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 0.2,
+   "op": -8.4,
+   "ni": -12.1,
+   "assets": 2.7,
+   "liab": 17.5,
+   "equity": -14.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 0.3,
+   "op": -15.4,
+   "ni": -19.4,
+   "assets": 4.3,
+   "liab": 16.7,
+   "equity": -12.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2.2,
+   "op": -11.5,
+   "ni": -13.5,
+   "assets": 28.5,
+   "liab": 13.4,
+   "equity": 15.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2.9,
+   "op": -18.0,
+   "ni": -15.0,
+   "assets": 117.4,
+   "liab": 5.2,
+   "equity": 112.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2.1,
+   "op": -69.4,
+   "ni": -73.2,
+   "assets": 97.9,
+   "liab": 39.7,
+   "equity": 58.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 15.7,
+   "op": -39.7,
+   "ni": -44.8,
+   "assets": 92.2,
+   "liab": 47.1,
+   "equity": 33.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 7.2,
+   "op": -34.6,
+   "ni": -38.0,
+   "assets": 109.6,
+   "liab": 73.7,
+   "equity": 16.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 50.7,
+   "op": -58.4,
+   "ni": -132.2,
+   "assets": 1132.8,
+   "liab": 661.2,
+   "equity": 437.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1.0,
+   "op": -8.3,
+   "ni": -8.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1.5,
+   "op": -8.7,
+   "ni": -9.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4.1,
+   "op": -8.5,
+   "ni": -10.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 4.2,
+   "op": -10.3,
+   "ni": -14.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 6.3,
+   "op": -9.2,
+   "ni": -10.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 10.1,
+   "op": -15.5,
+   "ni": -7.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 30.1,
+   "op": -23.3,
+   "ni": -99.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 50.1,
+   "op": -42.7,
+   "ni": 362.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 83.8,
+   "op": -162.9,
+   "ni": -88.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 167.5,
+   "op": -189.5,
+   "ni": -64.7
+  }
+ ]
+}

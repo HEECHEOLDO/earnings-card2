@@ -1,0 +1,143 @@
+{
+ "name": "ROIV",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ROIVANT SCIENCES LTD.",
+ "code": "ROIV",
+ "cik": [
+  "0001635088"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 23.8,
+   "op": -1070.9,
+   "ni": -809.2,
+   "assets": 2589.7,
+   "liab": 527.7,
+   "equity": 2039.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 55.3,
+   "op": -1351.6,
+   "ni": -845.3,
+   "assets": 2585.1,
+   "liab": 523.7,
+   "equity": 2038.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 29.1,
+   "op": -1003.3,
+   "ni": -172.0,
+   "assets": 5436.9,
+   "liab": 249.7,
+   "equity": 4805.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 8.3,
+   "op": -515.1,
+   "ni": -299.8,
+   "assets": 4975.8,
+   "liab": 380.1,
+   "equity": 4595.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 8.0,
+   "op": -102.2,
+   "ni": 95.3,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 4.5,
+   "op": -341.7,
+   "ni": -230.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 9.0,
+   "op": -274.4,
+   "ni": 169.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 7.6,
+   "op": -285.0,
+   "ni": -206.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2.2,
+   "op": -284.9,
+   "ni": -223.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1.6,
+   "op": -306.2,
+   "ni": -113.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2.0,
+   "op": -339.2,
+   "ni": -265.9
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": null,
+   "op": 415.2,
+   "ni": 303.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1.4,
+   "op": -366.0,
+   "ni": -189.8
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 35.1,
+   "op": -268.0,
+   "ni": -191.6
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "ALK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ALASKA AIR GROUP, INC.",
+ "code": "ALK",
+ "cik": [
+  "0000766421"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 5925.0,
+   "op": 1306.0,
+   "ni": 797.0,
+   "assets": 9962.0,
+   "liab": null,
+   "equity": 2744.0,
+   "dps": 1.1,
+   "payout": 17.1,
+   "yield": null,
+   "dps_adj": 1.1
+  },
+  {
+   "p": 2017,
+   "rev": 7894.0,
+   "op": 1208.0,
+   "ni": 960.0,
+   "assets": 10746.0,
+   "liab": null,
+   "equity": 3460.0,
+   "dps": 1.2,
+   "payout": 15.4,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2018,
+   "rev": 8264.0,
+   "op": 643.0,
+   "ni": 437.0,
+   "assets": 10912.0,
+   "liab": null,
+   "equity": 3751.0,
+   "dps": 1.28,
+   "payout": 36.2,
+   "yield": null,
+   "dps_adj": 1.28
+  },
+  {
+   "p": 2019,
+   "rev": 8781.0,
+   "op": 1063.0,
+   "ni": 769.0,
+   "assets": 12993.0,
+   "liab": null,
+   "equity": 4331.0,
+   "dps": 1.4,
+   "payout": 22.5,
+   "yield": null,
+   "dps_adj": 1.4
+  },
+  {
+   "p": 2020,
+   "rev": 3566.0,
+   "op": -1775.0,
+   "ni": -1324.0,
+   "assets": 14046.0,
+   "liab": null,
+   "equity": 2988.0,
+   "dps": 0.375,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.375
+  },
+  {
+   "p": 2021,
+   "rev": 6176.0,
+   "op": 685.0,
+   "ni": 478.0,
+   "assets": 13951.0,
+   "liab": null,
+   "equity": 3801.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 9646.0,
+   "op": 70.0,
+   "ni": 58.0,
+   "assets": 14186.0,
+   "liab": null,
+   "equity": 3816.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 10426.0,
+   "op": 394.0,
+   "ni": 235.0,
+   "assets": 14613.0,
+   "liab": null,
+   "equity": 4113.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 11735.0,
+   "op": 570.0,
+   "ni": 395.0,
+   "assets": 19768.0,
+   "liab": null,
+   "equity": 4372.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 14239.0,
+   "op": 303.0,
+   "ni": 100.0,
+   "assets": 20361.0,
+   "liab": null,
+   "equity": 4118.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2897.0,
+   "op": 322.0,
+   "ni": 220.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3072.0,
+   "op": 341.0,
+   "ni": 236.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 3534.0,
+   "op": 73.0,
+   "ni": 71.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3137.0,
+   "op": -197.0,
+   "ni": -166.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3704.0,
+   "op": 277.0,
+   "ni": 172.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3766.0,
+   "op": 148.0,
+   "ni": 73.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 3632.0,
+   "op": 75.0,
+   "ni": 21.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3300.0,
+   "op": -279.0,
+   "ni": -193.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4065.0,
+   "op": -168.0,
+   "ni": -76.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 4308.0,
+   "op": 82.0,
+   "ni": -147.0
+  }
+ ]
+}

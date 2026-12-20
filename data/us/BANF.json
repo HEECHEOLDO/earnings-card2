@@ -1,0 +1,220 @@
+{
+ "name": "BANF",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BancFirst Corporation",
+ "code": "BANF",
+ "cik": [
+  "0000760498"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 310.9,
+   "op": 107.9,
+   "ni": 70.7,
+   "assets": 7019.0,
+   "liab": 6307.9,
+   "equity": 711.1,
+   "dps": null,
+   "payout": 32.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 345.2,
+   "op": 136.3,
+   "ni": 86.4,
+   "assets": 7253.2,
+   "liab": 6477.5,
+   "equity": 775.6,
+   "dps": null,
+   "payout": 28.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 385.7,
+   "op": 159.8,
+   "ni": 125.8,
+   "assets": 7574.3,
+   "liab": 6671.5,
+   "equity": 902.8,
+   "dps": null,
+   "payout": 24.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 419.1,
+   "op": 169.6,
+   "ni": 134.9,
+   "assets": 8565.8,
+   "liab": 7560.8,
+   "equity": 1005.0,
+   "dps": null,
+   "payout": 29.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 443.9,
+   "op": 123.5,
+   "ni": 99.6,
+   "assets": 9212.4,
+   "liab": 8144.5,
+   "equity": 1067.9,
+   "dps": null,
+   "payout": 42.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 485.7,
+   "op": 208.4,
+   "ni": 167.6,
+   "assets": 9405.6,
+   "liab": 8233.9,
+   "equity": 1171.7,
+   "dps": null,
+   "payout": 26.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 557.4,
+   "op": 237.4,
+   "ni": 193.1,
+   "assets": 12387.9,
+   "liab": 11137.0,
+   "equity": 1250.8,
+   "dps": 1.52,
+   "payout": 25.1,
+   "yield": null,
+   "dps_adj": 1.52
+  },
+  {
+   "p": 2023,
+   "rev": 609.9,
+   "op": 269.9,
+   "ni": 212.5,
+   "assets": 12372.0,
+   "liab": 10938.2,
+   "equity": 1433.9,
+   "dps": 1.66,
+   "payout": 25.2,
+   "yield": null,
+   "dps_adj": 1.66
+  },
+  {
+   "p": 2024,
+   "rev": 631.4,
+   "op": 275.3,
+   "ni": 216.4,
+   "assets": 13554.3,
+   "liab": 11933.1,
+   "equity": 1621.2,
+   "dps": 1.78,
+   "payout": 26.7,
+   "yield": null,
+   "dps_adj": 1.78
+  },
+  {
+   "p": 2025,
+   "rev": 690.6,
+   "op": 305.1,
+   "ni": 240.6,
+   "assets": 14838.9,
+   "liab": 12984.8,
+   "equity": 1854.1,
+   "dps": 1.9,
+   "payout": 25.9,
+   "yield": null,
+   "dps_adj": 1.9
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 153.8,
+   "op": 65.2,
+   "ni": 50.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 163.7,
+   "op": 73.9,
+   "ni": 58.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 162.9,
+   "op": 72.0,
+   "ni": 56.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 164.8,
+   "op": 71.1,
+   "ni": 56.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 169.3,
+   "op": 79.7,
+   "ni": 62.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 175.5,
+   "op": 79.0,
+   "ni": 62.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 181.0,
+   "op": 75.4,
+   "ni": 59.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 179.0,
+   "op": 80.1,
+   "ni": 63.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 187.5,
+   "op": 85.1,
+   "ni": 66.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 187.4,
+   "op": 86.1,
+   "ni": 67.3
+  }
+ ]
+}

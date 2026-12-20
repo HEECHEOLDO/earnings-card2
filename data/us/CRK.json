@@ -1,0 +1,220 @@
+{
+ "name": "CRK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "COMSTOCK RESOURCES, INC.",
+ "code": "CRK",
+ "cik": [
+  "0000023194"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2013,
+   "rev": 420.3,
+   "op": -72.3,
+   "ni": 41.0,
+   "assets": 2139.4,
+   "liab": 1187.4,
+   "equity": 952.0,
+   "dps": 1.88,
+   "payout": 43.9,
+   "yield": null,
+   "dps_adj": 1.88
+  },
+  {
+   "p": 2014,
+   "rev": 555.2,
+   "op": -32.1,
+   "ni": -57.1,
+   "assets": 2264.5,
+   "liab": 1394.3,
+   "equity": 870.3,
+   "dps": 2.5,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 2.5
+  },
+  {
+   "p": 2017,
+   "rev": 255.3,
+   "op": -0.2,
+   "ni": -111.4,
+   "assets": 930.4,
+   "liab": 1299.7,
+   "equity": -369.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 768.7,
+   "op": 274.9,
+   "ni": 96.9,
+   "assets": 4657.1,
+   "liab": 3134.5,
+   "equity": 1143.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 858.2,
+   "op": 163.0,
+   "ni": -52.4,
+   "assets": 4624.0,
+   "liab": 3182.2,
+   "equity": 1266.8,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2021,
+   "rev": 1850.7,
+   "op": 900.8,
+   "ni": -259.2,
+   "assets": 4668.2,
+   "liab": 3480.4,
+   "equity": 1012.8,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2022,
+   "rev": 3628.4,
+   "op": 2281.5,
+   "ni": 1124.9,
+   "assets": 5694.3,
+   "liab": 3415.9,
+   "equity": 2278.3,
+   "dps": 0.125,
+   "payout": 3.1,
+   "yield": null,
+   "dps_adj": 0.125
+  },
+  {
+   "p": 2023,
+   "rev": 1565.2,
+   "op": 226.6,
+   "ni": 211.1,
+   "assets": 6253.6,
+   "liab": 3870.4,
+   "equity": 2358.4,
+   "dps": 0.5,
+   "payout": 65.8,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2024,
+   "rev": 1254.5,
+   "op": -168.6,
+   "ni": -229.7,
+   "assets": 6382.1,
+   "liab": 4048.6,
+   "equity": 2241.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2025,
+   "rev": 2220.3,
+   "op": 645.9,
+   "ni": 395.6,
+   "assets": 7007.1,
+   "liab": 4044.2,
+   "equity": 2646.8,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 246.8,
+   "op": -92.5,
+   "ni": -126.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 304.5,
+   "op": -61.3,
+   "ni": -28.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 367.4,
+   "op": -1.9,
+   "ni": -58.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 512.9,
+   "op": 126.2,
+   "ni": -121.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 470.3,
+   "op": 89.4,
+   "ni": 124.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 447.4,
+   "op": 50.2,
+   "ni": 111.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 789.8,
+   "op": 380.0,
+   "ni": 280.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 587.4,
+   "op": 174.9,
+   "ni": 107.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 353.3,
+   "op": 22.6,
+   "ni": 8.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 384.4,
+   "op": 22.9,
+   "ni": 22.3
+  }
+ ]
+}

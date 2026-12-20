@@ -1,0 +1,220 @@
+{
+ "name": "SPSC",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "SPS COMMERCE, INC.",
+ "code": "SPSC",
+ "cik": [
+  "0001092699"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 193.2,
+   "op": 6.4,
+   "ni": 5.0,
+   "assets": 298.4,
+   "liab": 49.1,
+   "equity": 257.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 220.1,
+   "op": 10.0,
+   "ni": 0.4,
+   "assets": 339.7,
+   "liab": 51.6,
+   "equity": 288.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 248.2,
+   "op": 26.7,
+   "ni": 23.9,
+   "assets": 386.1,
+   "liab": 67.1,
+   "equity": 319.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 279.1,
+   "op": 38.4,
+   "ni": 33.7,
+   "assets": 447.4,
+   "liab": 92.6,
+   "equity": 354.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 312.6,
+   "op": 50.2,
+   "ni": 45.6,
+   "assets": 526.5,
+   "liab": 105.7,
+   "equity": 420.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 385.3,
+   "op": 55.1,
+   "ni": 44.6,
+   "assets": 615.8,
+   "liab": 131.6,
+   "equity": 484.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 450.9,
+   "op": 71.2,
+   "ni": 55.1,
+   "assets": 672.9,
+   "liab": 135.8,
+   "equity": 537.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 536.9,
+   "op": 77.2,
+   "ni": 65.8,
+   "assets": 823.8,
+   "liab": 156.4,
+   "equity": 667.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 637.8,
+   "op": 88.9,
+   "ni": 77.1,
+   "assets": 1031.2,
+   "liab": 176.5,
+   "equity": 854.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 751.5,
+   "op": 118.3,
+   "ni": 93.3,
+   "assets": 1169.9,
+   "liab": 196.0,
+   "equity": 973.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 153.6,
+   "op": 23.2,
+   "ni": 18.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 163.7,
+   "op": 25.6,
+   "ni": 23.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 170.9,
+   "op": 24.7,
+   "ni": 17.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 181.5,
+   "op": 26.0,
+   "ni": 22.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 187.4,
+   "op": 26.5,
+   "ni": 19.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 189.9,
+   "op": 31.2,
+   "ni": 25.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 192.7,
+   "op": 34.7,
+   "ni": 25.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 192.1,
+   "op": 24.6,
+   "ni": 19.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 197.8,
+   "op": 8.4,
+   "ni": 6.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 197.6,
+   "op": 39.9,
+   "ni": 30.7
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "EXP",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "EAGLE MATERIALS INC.",
+ "code": "EXP",
+ "cik": [
+  "0000918646"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1211.2,
+   "op": 354.4,
+   "ni": 198.2,
+   "assets": 2247.1,
+   "liab": 1043.7,
+   "equity": 1203.5,
+   "dps": 0.4,
+   "payout": 9.8,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2018,
+   "rev": 1386.5,
+   "op": 382.2,
+   "ni": 256.6,
+   "assets": 2368.0,
+   "liab": 950.3,
+   "equity": 1417.7,
+   "dps": 0.4,
+   "payout": 7.6,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2019,
+   "rev": 1310.3,
+   "op": 223.5,
+   "ni": 68.9,
+   "assets": 2169.2,
+   "liab": 959.7,
+   "equity": 1209.5,
+   "dps": 0.4,
+   "payout": 27.5,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2020,
+   "rev": 1404.0,
+   "op": 231.2,
+   "ni": 70.9,
+   "assets": 2961.0,
+   "liab": 1993.2,
+   "equity": 967.8,
+   "dps": 0.4,
+   "payout": 24.2,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2021,
+   "rev": 1622.6,
+   "op": 334.2,
+   "ni": 339.4,
+   "assets": 2838.7,
+   "liab": 1479.7,
+   "equity": 1359.0,
+   "dps": 0.1,
+   "payout": 1.2,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2022,
+   "rev": 1861.5,
+   "op": 374.2,
+   "ni": 374.2,
+   "assets": 2579.7,
+   "liab": 1446.1,
+   "equity": 1133.6,
+   "dps": 0.75,
+   "payout": 8.2,
+   "yield": null,
+   "dps_adj": 0.75
+  },
+  {
+   "p": 2023,
+   "rev": 2148.1,
+   "op": 461.5,
+   "ni": 461.5,
+   "assets": 2781.0,
+   "liab": 1595.3,
+   "equity": 1185.7,
+   "dps": 1,
+   "payout": 8.1,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2024,
+   "rev": 2259.3,
+   "op": 617.9,
+   "ni": 477.6,
+   "assets": 2947.0,
+   "liab": 1638.5,
+   "equity": 1308.5,
+   "dps": 1,
+   "payout": 7.4,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2025,
+   "rev": 2260.5,
+   "op": 591.5,
+   "ni": 463.4,
+   "assets": 3264.6,
+   "liab": 1807.9,
+   "equity": 1537.1,
+   "dps": 1,
+   "payout": 7.3,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2026,
+   "rev": 2308.7,
+   "op": 542.0,
+   "ni": 423.8,
+   "assets": 3968.6,
+   "liab": 2434.9,
+   "equity": 1533.7,
+   "dps": 1,
+   "payout": 7.6,
+   "yield": null,
+   "dps_adj": 1.0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 608.7,
+   "op": 194.6,
+   "ni": 133.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 623.6,
+   "op": 213.1,
+   "ni": 143.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 558.0,
+   "op": 182.8,
+   "ni": 119.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 470.2,
+   "op": null,
+   "ni": 66.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 634.7,
+   "op": null,
+   "ni": 123.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 638.9,
+   "op": null,
+   "ni": 137.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 556.0,
+   "op": null,
+   "ni": 102.9
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 479.1,
+   "op": null,
+   "ni": 60.2
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 651.0,
+   "op": null,
+   "ni": 102.1
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 652.7,
+   "op": null,
+   "ni": 111.5
+  }
+ ]
+}

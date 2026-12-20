@@ -1,0 +1,220 @@
+{
+ "name": "FNF",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "FIDELITY NATIONAL FINANCIAL, INC.",
+ "code": "FNF",
+ "cik": [
+  "0001331875"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 7257.0,
+   "op": 955.0,
+   "ni": 650.0,
+   "assets": 14521.0,
+   "liab": 7279.0,
+   "equity": 6898.0,
+   "dps": null,
+   "payout": 36.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 7663.0,
+   "op": 864.0,
+   "ni": 771.0,
+   "assets": 9151.0,
+   "liab": 4340.0,
+   "equity": 4467.0,
+   "dps": null,
+   "payout": 36.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 7594.0,
+   "op": 750.0,
+   "ni": 628.0,
+   "assets": 9301.0,
+   "liab": 4329.0,
+   "equity": 4628.0,
+   "dps": null,
+   "payout": 52.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 8469.0,
+   "op": 1369.0,
+   "ni": 1062.0,
+   "assets": 10677.0,
+   "liab": 4968.0,
+   "equity": 5365.0,
+   "dps": null,
+   "payout": 32.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 10778.0,
+   "op": 1784.0,
+   "ni": 1427.0,
+   "assets": 50455.0,
+   "liab": 42063.0,
+   "equity": 8493.0,
+   "dps": null,
+   "payout": 27.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 15655.0,
+   "op": 3558.0,
+   "ni": 2797.0,
+   "assets": 61330.0,
+   "liab": 51233.0,
+   "equity": 10004.0,
+   "dps": 1.56,
+   "payout": 15.9,
+   "yield": null,
+   "dps_adj": 1.56
+  },
+  {
+   "p": 2022,
+   "rev": 11565.0,
+   "op": 1730.0,
+   "ni": 1294.0,
+   "assets": 65143.0,
+   "liab": 58574.0,
+   "equity": 6569.0,
+   "dps": 1.77,
+   "payout": 37.8,
+   "yield": null,
+   "dps_adj": 1.77
+  },
+  {
+   "p": 2023,
+   "rev": 11752.0,
+   "op": 693.0,
+   "ni": 517.0,
+   "assets": 80614.0,
+   "liab": 73154.0,
+   "equity": 7460.0,
+   "dps": 1.83,
+   "payout": 96.7,
+   "yield": null,
+   "dps_adj": 1.83
+  },
+  {
+   "p": 2024,
+   "rev": 13681.0,
+   "op": 1742.0,
+   "ni": 1270.0,
+   "assets": 95263.0,
+   "liab": 86731.0,
+   "equity": 8532.0,
+   "dps": 1.94,
+   "payout": 41.9,
+   "yield": null,
+   "dps_adj": 1.94
+  },
+  {
+   "p": 2025,
+   "rev": 14445.0,
+   "op": 1397.0,
+   "ni": 602.0,
+   "assets": 109014.0,
+   "liab": 100042.0,
+   "equity": 8972.0,
+   "dps": 2.02,
+   "payout": 90.7,
+   "yield": null,
+   "dps_adj": 2.02
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3158.0,
+   "op": 458.0,
+   "ni": 306.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3603.0,
+   "op": 313.0,
+   "ni": 266.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 3621.0,
+   "op": 640.0,
+   "ni": 450.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2729.0,
+   "op": 111.0,
+   "ni": 83.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3635.0,
+   "op": 382.0,
+   "ni": 278.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 4030.0,
+   "op": 453.0,
+   "ni": 358.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 4051.0,
+   "op": 451.0,
+   "ni": -117.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3226.0,
+   "op": 498.0,
+   "ni": 243.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4051.0,
+   "op": 338.0,
+   "ni": 288.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3578.0,
+   "op": 1245.0,
+   "ni": 633.0
+  }
+ ]
+}

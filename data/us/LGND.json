@@ -1,0 +1,220 @@
+{
+ "name": "LGND",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "LIGAND PHARMACEUTICALS INCORPORATED",
+ "code": "LGND",
+ "cik": [
+  "0000886163"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 109.0,
+   "op": 43.9,
+   "ni": -1.6,
+   "assets": 601.6,
+   "liab": 230.7,
+   "equity": 341.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 141.1,
+   "op": 68.1,
+   "ni": 12.6,
+   "assets": 671.0,
+   "liab": 252.4,
+   "equity": 399.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 251.5,
+   "op": 163.7,
+   "ni": 143.3,
+   "assets": 1260.8,
+   "liab": 699.9,
+   "equity": 560.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": null,
+   "op": 807.1,
+   "ni": 629.3,
+   "assets": 1494.9,
+   "liab": 727.7,
+   "equity": 767.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 163.6,
+   "op": 37.5,
+   "ni": -3.0,
+   "assets": 1362.3,
+   "liab": 652.8,
+   "equity": 709.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 241.5,
+   "op": 103.9,
+   "ni": 57.1,
+   "assets": 1297.6,
+   "liab": 476.4,
+   "equity": 821.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 196.2,
+   "op": 3.0,
+   "ni": -33.4,
+   "assets": 762.7,
+   "liab": 165.2,
+   "equity": 597.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 131.3,
+   "op": 11.9,
+   "ni": 52.2,
+   "assets": 787.2,
+   "liab": 86.3,
+   "equity": 700.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 167.1,
+   "op": -22.6,
+   "ni": -4.0,
+   "assets": 941.8,
+   "liab": 111.3,
+   "equity": 830.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 268.1,
+   "op": 41.0,
+   "ni": 124.5,
+   "assets": 1560.6,
+   "liab": 543.4,
+   "equity": 1017.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 41.5,
+   "op": -19.1,
+   "ni": -51.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 51.8,
+   "op": 3.1,
+   "ni": -7.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 42.8,
+   "op": -9.6,
+   "ni": -31.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 45.3,
+   "op": -36.2,
+   "ni": -42.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 47.6,
+   "op": 8.4,
+   "ni": 4.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 115.5,
+   "op": 55.4,
+   "ni": 117.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 59.7,
+   "op": 13.4,
+   "ni": 44.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 51.7,
+   "op": 17.4,
+   "ni": -13.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 63.7,
+   "op": 8.6,
+   "ni": 48.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 78.7,
+   "op": -15.8,
+   "ni": -28.5
+  }
+ ]
+}

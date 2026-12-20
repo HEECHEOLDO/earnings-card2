@@ -1,0 +1,220 @@
+{
+ "name": "TDW",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TIDEWATER INC",
+ "code": "TDW",
+ "cik": [
+  "0000098222"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 979.1,
+   "op": -69.5,
+   "ni": -160.2,
+   "assets": 4983.8,
+   "liab": null,
+   "equity": 2219.0,
+   "dps": 0.75,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.75
+  },
+  {
+   "p": 2017,
+   "rev": 601.6,
+   "op": -577.9,
+   "ni": -660.1,
+   "assets": 1759.6,
+   "liab": null,
+   "equity": 1021.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 406.5,
+   "op": -107.5,
+   "ni": -171.5,
+   "assets": 1827.7,
+   "liab": null,
+   "equity": 1144.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 486.5,
+   "op": -86.6,
+   "ni": -141.7,
+   "assets": 1579.5,
+   "liab": null,
+   "equity": 1016.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 397.0,
+   "op": -186.8,
+   "ni": -196.2,
+   "assets": 1251.2,
+   "liab": null,
+   "equity": 823.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 371.0,
+   "op": -95.0,
+   "ni": -129.0,
+   "assets": 1095.8,
+   "liab": null,
+   "equity": 701.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 647.7,
+   "op": 26.7,
+   "ni": -21.7,
+   "assets": 1297.7,
+   "liab": null,
+   "equity": 866.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1010.0,
+   "op": 182.2,
+   "ni": 97.2,
+   "assets": 2062.8,
+   "liab": null,
+   "equity": 1037.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1345.8,
+   "op": 311.3,
+   "ni": 180.7,
+   "assets": 2074.9,
+   "liab": null,
+   "equity": 1111.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1352.8,
+   "op": 282.6,
+   "ni": 334.7,
+   "assets": 2386.9,
+   "liab": null,
+   "equity": 1361.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 339.2,
+   "op": 78.1,
+   "ni": 50.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 340.4,
+   "op": 69.9,
+   "ni": 46.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 345.1,
+   "op": 81.4,
+   "ni": 36.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 333.4,
+   "op": 75.0,
+   "ni": 42.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 341.4,
+   "op": 80.9,
+   "ni": 72.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 341.1,
+   "op": 62.7,
+   "ni": -0.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 336.8,
+   "op": 64.0,
+   "ni": 219.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 326.2,
+   "op": 59.0,
+   "ni": 6.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 342.3,
+   "op": 62.5,
+   "ni": 21.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 360.4,
+   "op": 50.3,
+   "ni": 17.5
+  }
+ ]
+}

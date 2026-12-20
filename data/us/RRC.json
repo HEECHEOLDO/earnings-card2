@@ -1,0 +1,220 @@
+{
+ "name": "RRC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "RANGE RESOURCES CORPORATION",
+ "code": "RRC",
+ "cik": [
+  "0000315852"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1099.9,
+   "op": null,
+   "ni": -521.4,
+   "assets": 11282.2,
+   "liab": 5873.9,
+   "equity": 5408.4,
+   "dps": 0.08,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.08
+  },
+  {
+   "p": 2017,
+   "rev": 2611.0,
+   "op": null,
+   "ni": 333.1,
+   "assets": 11728.8,
+   "liab": 5954.6,
+   "equity": 5774.3,
+   "dps": 0.08,
+   "payout": 6.0,
+   "yield": null,
+   "dps_adj": 0.08
+  },
+  {
+   "p": 2018,
+   "rev": 3282.6,
+   "op": null,
+   "ni": -1746.5,
+   "assets": 9708.2,
+   "liab": 5648.7,
+   "equity": 4059.4,
+   "dps": 0.08,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.08
+  },
+  {
+   "p": 2019,
+   "rev": 2827.6,
+   "op": null,
+   "ni": -1716.3,
+   "assets": 6612.4,
+   "liab": 4264.9,
+   "equity": 2347.5,
+   "dps": 0.08,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.08
+  },
+  {
+   "p": 2020,
+   "rev": 1968.7,
+   "op": null,
+   "ni": -711.8,
+   "assets": 6136.9,
+   "liab": 4499.4,
+   "equity": 1637.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2930.2,
+   "op": null,
+   "ni": 411.8,
+   "assets": 6660.5,
+   "liab": 4574.8,
+   "equity": 2085.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4147.2,
+   "op": null,
+   "ni": 1183.4,
+   "assets": 6625.6,
+   "liab": 3749.6,
+   "equity": 2876.0,
+   "dps": 0.16,
+   "payout": 3.3,
+   "yield": null,
+   "dps_adj": 0.16
+  },
+  {
+   "p": 2023,
+   "rev": 3374.9,
+   "op": null,
+   "ni": 871.1,
+   "assets": 7203.9,
+   "liab": 3438.3,
+   "equity": 3765.6,
+   "dps": 0.32,
+   "payout": 8.9,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2024,
+   "rev": 2417.1,
+   "op": null,
+   "ni": 266.3,
+   "assets": 7347.7,
+   "liab": 3411.0,
+   "equity": 3936.7,
+   "dps": 0.32,
+   "payout": 29.1,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2025,
+   "rev": 3115.5,
+   "op": null,
+   "ni": 658.0,
+   "assets": 7421.9,
+   "liab": 3103.3,
+   "equity": 4318.7,
+   "dps": 0.36,
+   "payout": 13.0,
+   "yield": null,
+   "dps_adj": 0.36
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 530.1,
+   "op": null,
+   "ni": 28.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 615.1,
+   "op": null,
+   "ni": 50.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 626.4,
+   "op": null,
+   "ni": 94.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 690.6,
+   "op": null,
+   "ni": 97.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 856.3,
+   "op": null,
+   "ni": 237.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 748.5,
+   "op": null,
+   "ni": 144.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 820.2,
+   "op": null,
+   "ni": 179.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1034.2,
+   "op": null,
+   "ni": 341.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 833.6,
+   "op": null,
+   "ni": 195.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 842.8,
+   "op": null,
+   "ni": 175.3
+  }
+ ]
+}

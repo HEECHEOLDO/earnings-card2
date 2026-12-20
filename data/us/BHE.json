@@ -1,0 +1,220 @@
+{
+ "name": "BHE",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BENCHMARK ELECTRONICS, INC.",
+ "code": "BHE",
+ "cik": [
+  "0000863436"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2322.3,
+   "op": 76.9,
+   "ni": 63.9,
+   "assets": 2008.9,
+   "liab": null,
+   "equity": 1375.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2454.5,
+   "op": 76.8,
+   "ni": -31.9,
+   "assets": 2109.3,
+   "liab": 770.2,
+   "equity": 1339.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2635.2,
+   "op": 58.5,
+   "ni": 22.8,
+   "assets": 1899.8,
+   "liab": null,
+   "equity": 1132.2,
+   "dps": null,
+   "payout": 92.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2346.8,
+   "op": 28.5,
+   "ni": 23.4,
+   "assets": 1759.9,
+   "liab": null,
+   "equity": 1014.8,
+   "dps": 0.15,
+   "payout": 99.4,
+   "yield": null,
+   "dps_adj": 0.15
+  },
+  {
+   "p": 2020,
+   "rev": 2130.2,
+   "op": 25.1,
+   "ni": 14.1,
+   "assets": 1744.2,
+   "liab": null,
+   "equity": 989.6,
+   "dps": null,
+   "payout": 163.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2344.9,
+   "op": 53.1,
+   "ni": 35.8,
+   "assets": 1903.9,
+   "liab": null,
+   "equity": 973.8,
+   "dps": null,
+   "payout": 65.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3011.5,
+   "op": 90.1,
+   "ni": 68.2,
+   "assets": 2227.3,
+   "liab": null,
+   "equity": 1015.2,
+   "dps": null,
+   "payout": 33.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2967.6,
+   "op": 109.7,
+   "ni": 68.9,
+   "assets": 2274.8,
+   "liab": null,
+   "equity": 1072.5,
+   "dps": null,
+   "payout": 34.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2760.8,
+   "op": 109.4,
+   "ni": 61.1,
+   "assets": 2134.4,
+   "liab": 1029.9,
+   "equity": 1113.3,
+   "dps": null,
+   "payout": 39.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2748.7,
+   "op": 76.0,
+   "ni": 24.9,
+   "assets": 2071.7,
+   "liab": 971.9,
+   "equity": 1099.8,
+   "dps": null,
+   "payout": 98.3,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 686.7,
+   "op": 27.3,
+   "ni": 15.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 680.0,
+   "op": 28.1,
+   "ni": 15.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 683.6,
+   "op": 28.5,
+   "ni": 18.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 654.6,
+   "op": 11.8,
+   "ni": 3.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 665.7,
+   "op": 20.5,
+   "ni": 1.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 702.6,
+   "op": 23.7,
+   "ni": 14.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 725.8,
+   "op": 20.1,
+   "ni": 6.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 697.7,
+   "op": 21.9,
+   "ni": 13.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 777.5,
+   "op": 30.3,
+   "ni": 19.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 834.1,
+   "op": 30.7,
+   "ni": 17.1
+  }
+ ]
+}

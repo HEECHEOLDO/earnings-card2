@@ -1,0 +1,220 @@
+{
+ "name": "OTEX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "OPEN TEXT CORP",
+ "code": "OTEX",
+ "cik": [
+  "0001002638"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 2291.1,
+   "op": 354.7,
+   "ni": 1025.7,
+   "assets": 7480.6,
+   "liab": null,
+   "equity": 3533.3,
+   "dps": 0.477,
+   "payout": 11.8,
+   "yield": null,
+   "dps_adj": 0.477
+  },
+  {
+   "p": 2018,
+   "rev": 2815.2,
+   "op": 506.7,
+   "ni": 242.2,
+   "assets": 7765.0,
+   "liab": null,
+   "equity": 3717.3,
+   "dps": 0.5478,
+   "payout": 60.1,
+   "yield": null,
+   "dps_adj": 0.5478
+  },
+  {
+   "p": 2019,
+   "rev": 2868.8,
+   "op": 567.0,
+   "ni": 285.5,
+   "assets": 7934.0,
+   "liab": null,
+   "equity": 3884.7,
+   "dps": 0.63,
+   "payout": 59.1,
+   "yield": null,
+   "dps_adj": 0.63
+  },
+  {
+   "p": 2020,
+   "rev": 3109.7,
+   "op": 503.5,
+   "ni": 234.2,
+   "assets": 10234.8,
+   "liab": null,
+   "equity": 4006.7,
+   "dps": 0.6984,
+   "payout": 80.6,
+   "yield": null,
+   "dps_adj": 0.6984
+  },
+  {
+   "p": 2021,
+   "rev": 3386.1,
+   "op": 740.9,
+   "ni": 310.7,
+   "assets": 9609.3,
+   "liab": null,
+   "equity": 4099.5,
+   "dps": 0.777,
+   "payout": 67.8,
+   "yield": null,
+   "dps_adj": 0.777
+  },
+  {
+   "p": 2022,
+   "rev": 3493.8,
+   "op": 644.8,
+   "ni": 397.1,
+   "assets": 10179.0,
+   "liab": null,
+   "equity": 4032.3,
+   "dps": 0.8836,
+   "payout": 59.8,
+   "yield": null,
+   "dps_adj": 0.8836
+  },
+  {
+   "p": 2023,
+   "rev": 4485.0,
+   "op": 516.3,
+   "ni": 150.4,
+   "assets": 17089.2,
+   "liab": null,
+   "equity": 4022.1,
+   "dps": 0.972,
+   "payout": 172.6,
+   "yield": null,
+   "dps_adj": 0.972
+  },
+  {
+   "p": 2024,
+   "rev": 5769.6,
+   "op": 887.1,
+   "ni": 465.1,
+   "assets": 14205.7,
+   "liab": null,
+   "equity": 4199.7,
+   "dps": 1,
+   "payout": 57.5,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2025,
+   "rev": 5168.4,
+   "op": 892.7,
+   "ni": 435.9,
+   "assets": 13774.1,
+   "liab": null,
+   "equity": 3952.7,
+   "dps": 1.05,
+   "payout": 62.3,
+   "yield": null,
+   "dps_adj": 1.05
+  },
+  {
+   "p": 2026,
+   "rev": 5246.4,
+   "op": 1082.6,
+   "ni": 643.0,
+   "assets": 12923.8,
+   "liab": null,
+   "equity": 4110.9,
+   "dps": 1.1,
+   "payout": 41.7,
+   "yield": null,
+   "dps_adj": 1.1
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1362.1,
+   "op": 193.3,
+   "ni": 248.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1269.0,
+   "op": 206.2,
+   "ni": 84.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1334.5,
+   "op": 295.8,
+   "ni": 229.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1254.4,
+   "op": 209.1,
+   "ni": 92.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1310.5,
+   "op": 181.6,
+   "ni": 28.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1288.1,
+   "op": 269.9,
+   "ni": 146.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1326.7,
+   "op": 291.8,
+   "ni": 168.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1282.5,
+   "op": 201.2,
+   "ni": 172.7
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 1349.0,
+   "op": 319.7,
+   "ni": 155.7
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 1236.6,
+   "op": 250.8,
+   "ni": 155.2
+  }
+ ]
+}

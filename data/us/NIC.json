@@ -1,0 +1,220 @@
+{
+ "name": "NIC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "NICOLET BANKSHARES, INC",
+ "code": "NIC",
+ "cik": [
+  "0001174850"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 94.8,
+   "op": 28.1,
+   "ni": 18.5,
+   "assets": 2300.9,
+   "liab": 2024.5,
+   "equity": 275.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 133.4,
+   "op": 49.7,
+   "ni": 33.1,
+   "assets": 2932.4,
+   "liab": 2567.6,
+   "equity": 364.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 146.2,
+   "op": 54.8,
+   "ni": 41.0,
+   "assets": 3096.5,
+   "liab": 2709.2,
+   "equity": 386.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 169.4,
+   "op": 71.4,
+   "ni": 54.6,
+   "assets": 3577.3,
+   "liab": 3060.3,
+   "equity": 516.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 192.0,
+   "op": 80.9,
+   "ni": 60.1,
+   "assets": 4551.8,
+   "liab": 4012.6,
+   "equity": 539.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 225.3,
+   "op": 81.1,
+   "ni": 60.7,
+   "assets": 7695.0,
+   "liab": 6803.1,
+   "equity": 891.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 297.9,
+   "op": 125.7,
+   "ni": 94.3,
+   "assets": 8764.0,
+   "liab": 7791.4,
+   "equity": 972.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 277.5,
+   "op": 86.6,
+   "ni": 61.5,
+   "assets": 8468.7,
+   "liab": 7429.7,
+   "equity": 1039.0,
+   "dps": 0.75,
+   "payout": 18.1,
+   "yield": null,
+   "dps_adj": 0.75
+  },
+  {
+   "p": 2024,
+   "rev": 350.3,
+   "op": 155.1,
+   "ni": 124.1,
+   "assets": 8796.8,
+   "liab": 7623.9,
+   "equity": 1172.9,
+   "dps": 1.09,
+   "payout": 13.3,
+   "yield": null,
+   "dps_adj": 1.09
+  },
+  {
+   "p": 2025,
+   "rev": 392.0,
+   "op": 187.0,
+   "ni": 150.7,
+   "assets": 9185.1,
+   "liab": 7927.4,
+   "equity": 1257.7,
+   "dps": 1.24,
+   "payout": 12.4,
+   "yield": null,
+   "dps_adj": 1.24
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 85.0,
+   "op": 36.7,
+   "ni": 29.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 90.7,
+   "op": 40.8,
+   "ni": 32.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 92.4,
+   "op": 43.2,
+   "ni": 34.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 89.4,
+   "op": 40.1,
+   "ni": 32.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 95.7,
+   "op": 44.8,
+   "ni": 36.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 102.9,
+   "op": 51.8,
+   "ni": 41.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 104.0,
+   "op": 50.2,
+   "ni": 40.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 134.9,
+   "op": 19.0,
+   "ni": 15.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 177.8,
+   "op": 72.5,
+   "ni": 56.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 174.4,
+   "op": 81.2,
+   "ni": 63.7
+  }
+ ]
+}

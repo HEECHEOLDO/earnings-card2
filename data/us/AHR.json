@@ -1,0 +1,220 @@
+{
+ "name": "AHR",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "American Healthcare REIT, Inc.",
+ "code": "AHR",
+ "cik": [
+  "0001632970"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3.2,
+   "op": -5.0,
+   "ni": -5.5,
+   "assets": 142.8,
+   "liab": 50.5,
+   "equity": 92.3,
+   "dps": 0.4,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2017,
+   "rev": 33.3,
+   "op": null,
+   "ni": 0.5,
+   "assets": 480.2,
+   "liab": 125.9,
+   "equity": 353.2,
+   "dps": 0.6,
+   "payout": 1182.6,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2018,
+   "rev": 84.5,
+   "op": null,
+   "ni": -8.4,
+   "assets": 896.4,
+   "liab": 337.3,
+   "equity": 1218.6,
+   "dps": 0.6,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2019,
+   "rev": 1099.1,
+   "op": 221.4,
+   "ni": -5.0,
+   "assets": 1068.3,
+   "liab": 476.8,
+   "equity": 1058.7,
+   "dps": 0.65,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 2.6
+  },
+  {
+   "p": 2020,
+   "rev": 1069.1,
+   "op": 218.3,
+   "ni": 2.2,
+   "assets": 3234.9,
+   "liab": 2160.1,
+   "equity": 1034.5,
+   "dps": 0.86,
+   "payout": 1248.1,
+   "yield": null,
+   "dps_adj": 0.86
+  },
+  {
+   "p": 2021,
+   "rev": 1123.9,
+   "op": 213.3,
+   "ni": -47.8,
+   "assets": 4580.3,
+   "liab": 2750.8,
+   "equity": 1756.8,
+   "dps": 0.69,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.69
+  },
+  {
+   "p": 2022,
+   "rev": 1412.2,
+   "op": 302.0,
+   "ni": -81.3,
+   "assets": 4786.7,
+   "liab": 3137.3,
+   "equity": 1567.8,
+   "dps": 1.6,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.6
+  },
+  {
+   "p": 2023,
+   "rev": 1668.7,
+   "op": 306.8,
+   "ni": -71.5,
+   "assets": 4577.9,
+   "liab": 3118.8,
+   "equity": 1425.3,
+   "dps": 1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2024,
+   "rev": 1883.8,
+   "op": 363.5,
+   "ni": -37.8,
+   "assets": 4488.1,
+   "liab": 2183.9,
+   "equity": 2303.9,
+   "dps": 1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2025,
+   "rev": 2094.5,
+   "op": 415.2,
+   "ni": 69.8,
+   "assets": 5426.2,
+   "liab": 2065.6,
+   "equity": 3360.6,
+   "dps": 1,
+   "payout": 234.3,
+   "yield": null,
+   "dps_adj": 1.0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 458.0,
+   "op": 88.7,
+   "ni": 2.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 476.8,
+   "op": 93.5,
+   "ni": -4.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 496.8,
+   "op": 99.1,
+   "ni": -31.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 497.2,
+   "op": 94.5,
+   "ni": -6.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 501.3,
+   "op": 103.2,
+   "ni": 9.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 532.1,
+   "op": 105.8,
+   "ni": 55.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 564.0,
+   "op": 111.6,
+   "ni": 10.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 609.8,
+   "op": 125.5,
+   "ni": 23.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 634.5,
+   "op": 137.2,
+   "ni": 30.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 701.1,
+   "op": 164.8,
+   "ni": 31.2
+  }
+ ]
+}

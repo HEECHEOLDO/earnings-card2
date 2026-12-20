@@ -1,0 +1,220 @@
+{
+ "name": "MTCH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Match Group, Inc.",
+ "code": "MTCH",
+ "cik": [
+  "0000891103"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3139.9,
+   "op": -32.6,
+   "ni": -16.2,
+   "assets": 4645.9,
+   "liab": null,
+   "equity": 2010.7,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2017,
+   "rev": 3307.2,
+   "op": 188.5,
+   "ni": 358.0,
+   "assets": 5867.8,
+   "liab": null,
+   "equity": 2895.8,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2018,
+   "rev": 1729.8,
+   "op": 549.5,
+   "ni": 767.7,
+   "assets": 6874.6,
+   "liab": null,
+   "equity": 3510.7,
+   "dps": null,
+   "payout": 13.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2051.3,
+   "op": 645.5,
+   "ni": 566.5,
+   "assets": 8444.7,
+   "liab": null,
+   "equity": 3627.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2391.3,
+   "op": 745.7,
+   "ni": 221.6,
+   "assets": 3046.5,
+   "liab": null,
+   "equity": -1413.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2983.3,
+   "op": 851.7,
+   "ni": 276.6,
+   "assets": 5063.3,
+   "liab": null,
+   "equity": -195.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3188.8,
+   "op": 515.0,
+   "ni": 359.9,
+   "assets": 4182.8,
+   "liab": null,
+   "equity": -358.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3364.5,
+   "op": 916.9,
+   "ni": 651.5,
+   "assets": 4507.9,
+   "liab": null,
+   "equity": -19.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3479.4,
+   "op": 823.3,
+   "ni": 551.3,
+   "assets": 4465.8,
+   "liab": null,
+   "equity": -63.7,
+   "dps": 0.19,
+   "payout": 9.6,
+   "yield": null,
+   "dps_adj": 0.19
+  },
+  {
+   "p": 2025,
+   "rev": 3487.2,
+   "op": 872.5,
+   "ni": 613.5,
+   "assets": 4460.8,
+   "liab": null,
+   "equity": -253.4,
+   "dps": 0.76,
+   "payout": 30.4,
+   "yield": null,
+   "dps_adj": 0.76
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 864.1,
+   "op": 204.5,
+   "ni": 133.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 895.5,
+   "op": 210.7,
+   "ni": 136.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 860.2,
+   "op": 223.4,
+   "ni": 158.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 831.2,
+   "op": 172.6,
+   "ni": 117.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 863.7,
+   "op": 193.9,
+   "ni": 125.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 914.3,
+   "op": 221.3,
+   "ni": 160.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 878.0,
+   "op": 284.7,
+   "ni": 209.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 863.9,
+   "op": 236.4,
+   "ni": 166.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 853.1,
+   "op": 245.4,
+   "ni": 170.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 891.2,
+   "op": 268.6,
+   "ni": 174.4
+  }
+ ]
+}

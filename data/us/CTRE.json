@@ -1,0 +1,220 @@
+{
+ "name": "CTRE",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CareTrust REIT, Inc.",
+ "code": "CTRE",
+ "cik": [
+  "0001590717"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 104.7,
+   "op": null,
+   "ni": 29.4,
+   "assets": 925.4,
+   "liab": 472.9,
+   "equity": 452.4,
+   "dps": 0.68,
+   "payout": 127.0,
+   "yield": null,
+   "dps_adj": 0.68
+  },
+  {
+   "p": 2017,
+   "rev": 133.0,
+   "op": null,
+   "ni": 25.9,
+   "assets": 1185.0,
+   "liab": 590.4,
+   "equity": 594.6,
+   "dps": 0.74,
+   "payout": 203.2,
+   "yield": null,
+   "dps_adj": 0.74
+  },
+  {
+   "p": 2018,
+   "rev": 156.9,
+   "op": null,
+   "ni": 57.9,
+   "assets": 1291.8,
+   "liab": 523.5,
+   "equity": 768.2,
+   "dps": 0.82,
+   "payout": 108.8,
+   "yield": null,
+   "dps_adj": 0.82
+  },
+  {
+   "p": 2019,
+   "rev": 163.4,
+   "op": null,
+   "ni": 46.4,
+   "assets": 1518.9,
+   "liab": 591.3,
+   "equity": 927.6,
+   "dps": 0.9,
+   "payout": 173.9,
+   "yield": null,
+   "dps_adj": 0.9
+  },
+  {
+   "p": 2020,
+   "rev": 178.3,
+   "op": null,
+   "ni": 80.9,
+   "assets": 1503.6,
+   "liab": 589.4,
+   "equity": 914.1,
+   "dps": 1,
+   "payout": 115.2,
+   "yield": null,
+   "dps_adj": 1.0
+  },
+  {
+   "p": 2021,
+   "rev": 192.4,
+   "op": null,
+   "ni": 72.0,
+   "assets": 1640.8,
+   "liab": 725.1,
+   "equity": 915.8,
+   "dps": 1.06,
+   "payout": 140.0,
+   "yield": null,
+   "dps_adj": 1.06
+  },
+  {
+   "p": 2022,
+   "rev": 196.1,
+   "op": null,
+   "ni": -7.5,
+   "assets": 1620.8,
+   "liab": 771.4,
+   "equity": 849.4,
+   "dps": 1.1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.1
+  },
+  {
+   "p": 2023,
+   "rev": 217.8,
+   "op": 53.7,
+   "ni": 53.7,
+   "assets": 2084.8,
+   "liab": 666.1,
+   "equity": 1416.8,
+   "dps": 1.12,
+   "payout": 214.9,
+   "yield": null,
+   "dps_adj": 1.12
+  },
+  {
+   "p": 2024,
+   "rev": 296.3,
+   "op": 124.4,
+   "ni": 125.1,
+   "assets": 3437.0,
+   "liab": 507.6,
+   "equity": 2908.4,
+   "dps": 1.16,
+   "payout": 137.6,
+   "yield": null,
+   "dps_adj": 1.16
+  },
+  {
+   "p": 2025,
+   "rev": 476.4,
+   "op": 325.3,
+   "ni": 320.5,
+   "assets": 5148.4,
+   "liab": 1089.5,
+   "equity": 4035.3,
+   "dps": 1.34,
+   "payout": 80.9,
+   "yield": null,
+   "dps_adj": 1.34
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 68.9,
+   "op": 10.4,
+   "ni": 10.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 77.4,
+   "op": 33.3,
+   "ni": 33.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 86.9,
+   "op": null,
+   "ni": 52.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 96.6,
+   "op": 65.2,
+   "ni": 65.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 112.5,
+   "op": 68.9,
+   "ni": 68.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 132.4,
+   "op": 77.0,
+   "ni": 74.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 134.9,
+   "op": 114.2,
+   "ni": 111.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 142.8,
+   "op": 81.8,
+   "ni": 80.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 161.3,
+   "op": 90.8,
+   "ni": 89.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 176.4,
+   "op": 85.1,
+   "ni": 83.7
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "WES",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "WESTERN MIDSTREAM PARTNERS, LP",
+ "code": "WES",
+ "cik": [
+  "0001423902"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1941.3,
+   "op": 783.1,
+   "ni": 407.1,
+   "assets": 7736.1,
+   "liab": 3625.3,
+   "equity": null,
+   "dps": null,
+   "payout": 91.9,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2429.6,
+   "op": 801.7,
+   "ni": 540.8,
+   "assets": 9430.1,
+   "liab": 4435.0,
+   "equity": null,
+   "dps": null,
+   "payout": 81.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2299.7,
+   "op": 861.3,
+   "ni": 551.6,
+   "assets": 11457.2,
+   "liab": 6564.5,
+   "equity": null,
+   "dps": null,
+   "payout": 91.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2746.2,
+   "op": 1231.3,
+   "ni": 697.2,
+   "assets": 12346.5,
+   "liab": 9001.2,
+   "equity": null,
+   "dps": null,
+   "payout": 139.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2772.6,
+   "op": 878.9,
+   "ni": 527.0,
+   "assets": 11830.0,
+   "liab": 8934.8,
+   "equity": null,
+   "dps": null,
+   "payout": 132.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2877.2,
+   "op": 1336.3,
+   "ni": 916.3,
+   "assets": 11273.1,
+   "liab": 8177.3,
+   "equity": null,
+   "dps": null,
+   "payout": 58.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3251.7,
+   "op": 1587.9,
+   "ni": 1217.1,
+   "assets": 11271.6,
+   "liab": 8163.5,
+   "equity": null,
+   "dps": null,
+   "payout": 60.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3106.5,
+   "op": 1379.6,
+   "ni": 1022.2,
+   "assets": 12471.6,
+   "liab": 9442.5,
+   "equity": null,
+   "dps": null,
+   "payout": 95.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3605.2,
+   "op": 1970.7,
+   "ni": 1573.6,
+   "assets": 13144.8,
+   "liab": 9769.6,
+   "equity": null,
+   "dps": null,
+   "payout": 79.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3843.4,
+   "op": 1601.4,
+   "ni": 1181.0,
+   "assets": 14998.4,
+   "liab": 10835.3,
+   "equity": null,
+   "dps": null,
+   "payout": 121.2,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 887.7,
+   "op": 679.4,
+   "ni": 572.8
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 905.6,
+   "op": 469.7,
+   "ni": 378.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 883.4,
+   "op": 395.9,
+   "ni": 288.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 928.5,
+   "op": 425.7,
+   "ni": 333.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 917.1,
+   "op": 409.8,
+   "ni": 309.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 942.3,
+   "op": 444.5,
+   "ni": 341.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 952.5,
+   "op": 441.6,
+   "ni": 339.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1031.5,
+   "op": 305.6,
+   "ni": 190.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1123.6,
+   "op": 469.2,
+   "ni": 350.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1194.2,
+   "op": 461.5,
+   "ni": 331.9
+  }
+ ]
+}

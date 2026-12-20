@@ -1,0 +1,142 @@
+{
+ "name": "GRAL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "GRAIL, Inc.",
+ "code": "GRAL",
+ "cik": [
+  "0001699031"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 55.5,
+   "op": -5442.9,
+   "ni": -5399.1,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 93.1,
+   "op": -1515.4,
+   "ni": -1465.7,
+   "assets": 3913.8,
+   "liab": 267.6,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 125.6,
+   "op": -2189.2,
+   "ni": -2027.0,
+   "assets": 2983.3,
+   "liab": 479.9,
+   "equity": 2503.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 147.2,
+   "op": -562.2,
+   "ni": -408.4,
+   "assets": 2922.0,
+   "liab": 344.2,
+   "equity": 2577.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 32.0,
+   "op": -1641.3,
+   "ni": -1585.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 28.7,
+   "op": -183.5,
+   "ni": -125.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 38.3,
+   "op": -136.9,
+   "ni": -97.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 31.8,
+   "op": -153.6,
+   "ni": -106.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 35.5,
+   "op": -158.9,
+   "ni": -114.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 36.2,
+   "op": -125.3,
+   "ni": -89.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 43.6,
+   "op": -124.4,
+   "ni": -99.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 40.8,
+   "op": -135.8,
+   "ni": -93.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 44.7,
+   "op": -173.8,
+   "ni": -110.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 37.5,
+   "op": -144.6,
+   "ni": -103.6
+  }
+ ]
+}

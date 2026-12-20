@@ -1,0 +1,168 @@
+{
+ "name": "JXN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Jackson Financial Inc.",
+ "code": "JXN",
+ "cik": [
+  "0001822993"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 3478.0,
+   "op": -811.0,
+   "ni": -497.0,
+   "assets": null,
+   "liab": null,
+   "equity": 7322.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3546.0,
+   "op": -2491.0,
+   "ni": -1634.0,
+   "assets": 355511.0,
+   "liab": 348576.0,
+   "equity": 6935.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 6360.0,
+   "op": 4047.0,
+   "ni": 3417.0,
+   "assets": 377357.0,
+   "liab": 369036.0,
+   "equity": 8321.0,
+   "dps": 0.5,
+   "payout": 1.5,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2023,
+   "rev": 3083.0,
+   "op": 958.0,
+   "ni": 934.0,
+   "assets": 330255.0,
+   "liab": 319921.0,
+   "equity": 10334.0,
+   "dps": null,
+   "payout": 21.5,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3271.0,
+   "op": 1022.0,
+   "ni": 946.0,
+   "assets": 338450.0,
+   "liab": 328468.0,
+   "equity": 9982.0,
+   "dps": null,
+   "payout": 22.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6683.0,
+   "op": -114.0,
+   "ni": 27.0,
+   "assets": 352586.0,
+   "liab": 342244.0,
+   "equity": 10342.0,
+   "dps": null,
+   "payout": 825.9,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1247.0,
+   "op": 318.0,
+   "ni": 275.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 2121.0,
+   "op": -579.0,
+   "ni": -469.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": null,
+   "op": 380.0,
+   "ni": 345.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3750.0,
+   "op": -17.0,
+   "ni": -24.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": -471.0,
+   "op": 189.0,
+   "ni": 179.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1416.0,
+   "op": 72.0,
+   "ni": 76.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1988.0,
+   "op": -358.0,
+   "ni": -204.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2902.0,
+   "op": -400.0,
+   "ni": -424.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": null,
+   "op": 665.0,
+   "ni": 655.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1542.0,
+   "op": 1000.0,
+   "ni": 858.0
+  }
+ ]
+}

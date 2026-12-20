@@ -1,0 +1,208 @@
+{
+ "name": "DAN",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Dana Incorporated",
+ "code": "DAN",
+ "cik": [
+  "0000026780"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 5826.0,
+   "op": 332.0,
+   "ni": 640.0,
+   "assets": 4860.0,
+   "liab": 3618.0,
+   "equity": 1242.0,
+   "dps": 0.24,
+   "payout": 5.5,
+   "yield": null,
+   "dps_adj": 0.024
+  },
+  {
+   "p": 2017,
+   "rev": 7209.0,
+   "op": 490.0,
+   "ni": 111.0,
+   "assets": 5644.0,
+   "liab": 4483.0,
+   "equity": 1114.0,
+   "dps": 0.24,
+   "payout": 31.5,
+   "yield": null,
+   "dps_adj": 0.024
+  },
+  {
+   "p": 2018,
+   "rev": 8143.0,
+   "op": 579.0,
+   "ni": 427.0,
+   "assets": 5918.0,
+   "liab": 4376.0,
+   "equity": 1442.0,
+   "dps": 0.4,
+   "payout": 13.6,
+   "yield": null,
+   "dps_adj": 0.04
+  },
+  {
+   "p": 2019,
+   "rev": 8620.0,
+   "op": 292.0,
+   "ni": 226.0,
+   "assets": 7220.0,
+   "liab": 5085.0,
+   "equity": 1968.0,
+   "dps": 0.4,
+   "payout": 25.7,
+   "yield": null,
+   "dps_adj": 0.04
+  },
+  {
+   "p": 2020,
+   "rev": 7106.0,
+   "op": 124.0,
+   "ni": -31.0,
+   "assets": 7376.0,
+   "liab": 5362.0,
+   "equity": 1834.0,
+   "dps": 0.1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.1
+  },
+  {
+   "p": 2021,
+   "rev": 8945.0,
+   "op": 395.0,
+   "ni": 197.0,
+   "assets": 7632.0,
+   "liab": 5459.0,
+   "equity": 1975.0,
+   "dps": 0.4,
+   "payout": 29.4,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2022,
+   "rev": 10156.0,
+   "op": 86.0,
+   "ni": -242.0,
+   "assets": 7449.0,
+   "liab": 5651.0,
+   "equity": 1603.0,
+   "dps": 0.4,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2024,
+   "rev": 7734.0,
+   "op": -176.0,
+   "ni": -57.0,
+   "assets": 7486.0,
+   "liab": 5901.0,
+   "equity": 1396.0,
+   "dps": 0.4,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2025,
+   "rev": 7500.0,
+   "op": 139.0,
+   "ni": 85.0,
+   "assets": 7808.0,
+   "liab": 6909.0,
+   "equity": 899.0,
+   "dps": 0.4,
+   "payout": 63.5,
+   "yield": null,
+   "dps_adj": 0.4
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 2047.0,
+   "op": -13.0,
+   "ni": 16.0,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1897.0,
+   "op": -8.0,
+   "ni": 4.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1775.0,
+   "op": null,
+   "ni": -80.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1781.0,
+   "op": 8.0,
+   "ni": 25.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1935.0,
+   "op": 16.0,
+   "ni": 27.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1917.0,
+   "op": 53.0,
+   "ni": 83.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1867.0,
+   "op": null,
+   "ni": -50.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1868.0,
+   "op": 19.0,
+   "ni": 1087.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2010.0,
+   "op": 76.0,
+   "ni": -5.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2038.0,
+   "op": 92.0,
+   "ni": 15.0
+  }
+ ]
+}

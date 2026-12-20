@@ -1,0 +1,142 @@
+{
+ "name": "CIFR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Cipher Digital Inc.",
+ "code": "CIFR",
+ "cik": [
+  "0001819989"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 3.0,
+   "op": -37.4,
+   "ni": -39.1,
+   "assets": 418.5,
+   "liab": 75.6,
+   "equity": 342.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 126.8,
+   "op": -20.1,
+   "ni": -25.8,
+   "assets": 566.1,
+   "liab": 74.8,
+   "equity": 491.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 151.3,
+   "op": -43.7,
+   "ni": -44.6,
+   "assets": 855.4,
+   "liab": 173.5,
+   "equity": 682.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 223.9,
+   "op": -421.6,
+   "ni": -822.2,
+   "assets": 4291.9,
+   "liab": 3456.1,
+   "equity": 805.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 36.8,
+   "op": -16.2,
+   "ni": -15.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 24.1,
+   "op": -91.4,
+   "ni": -86.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 42.2,
+   "op": 17.1,
+   "ni": 17.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 49.0,
+   "op": -38.1,
+   "ni": -39.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 43.6,
+   "op": -45.2,
+   "ni": -45.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 71.7,
+   "op": -37.6,
+   "ni": -3.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 59.7,
+   "op": -300.6,
+   "ni": -734.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 34.8,
+   "op": -114.6,
+   "ni": -114.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 24.8,
+   "op": -78.5,
+   "ni": -267.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 26.7,
+   "op": -71.9,
+   "ni": 31.6
+  }
+ ]
+}

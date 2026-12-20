@@ -1,0 +1,220 @@
+{
+ "name": "DAR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "DARLING INGREDIENTS INC.",
+ "code": "DAR",
+ "cik": [
+  "0000916540"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3391.9,
+   "op": 154.7,
+   "ni": 102.3,
+   "assets": 4698.0,
+   "liab": 2621.8,
+   "equity": 2076.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 3662.3,
+   "op": 169.4,
+   "ni": 128.5,
+   "assets": 4958.2,
+   "liab": 2630.5,
+   "equity": 2327.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3387.7,
+   "op": 255.0,
+   "ni": 101.5,
+   "assets": 4889.4,
+   "liab": 2553.5,
+   "equity": 2335.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3363.9,
+   "op": 475.8,
+   "ni": 312.6,
+   "assets": 5345.3,
+   "liab": 2701.9,
+   "equity": 2643.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3571.9,
+   "op": 430.9,
+   "ni": 296.8,
+   "assets": 5613.3,
+   "liab": 2659.1,
+   "equity": 2954.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 4741.4,
+   "op": 884.5,
+   "ni": 650.9,
+   "assets": 6133.7,
+   "liab": 2785.9,
+   "equity": 3347.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 6532.2,
+   "op": 1029.1,
+   "ni": 737.7,
+   "assets": 9202.4,
+   "liab": 5305.9,
+   "equity": 3896.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 6788.1,
+   "op": 949.7,
+   "ni": 647.7,
+   "assets": 11061.1,
+   "liab": 6367.4,
+   "equity": 4693.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 5715.2,
+   "op": 468.2,
+   "ni": 278.9,
+   "assets": 10070.5,
+   "liab": 5606.2,
+   "equity": 4464.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6135.9,
+   "op": 273.4,
+   "ni": 62.8,
+   "assets": 10298.8,
+   "liab": 5489.3,
+   "equity": 4809.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1455.3,
+   "op": 148.5,
+   "ni": 78.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1421.9,
+   "op": 60.1,
+   "ni": 16.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1417.7,
+   "op": 122.4,
+   "ni": 101.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1380.6,
+   "op": 28.4,
+   "ni": -26.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1481.5,
+   "op": 75.9,
+   "ni": 12.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1564.0,
+   "op": 71.7,
+   "ni": 19.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1709.8,
+   "op": 97.4,
+   "ni": 56.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1550.8,
+   "op": 226.8,
+   "ni": 134.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1724.1,
+   "op": 555.2,
+   "ni": 387.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1791.1,
+   "op": 333.3,
+   "ni": 267.0
+  }
+ ]
+}

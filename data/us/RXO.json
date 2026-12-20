@@ -1,0 +1,168 @@
+{
+ "name": "RXO",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "RXO, INC.",
+ "code": "RXO",
+ "cik": [
+  "0001929561"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 3357.0,
+   "op": 60.0,
+   "ni": 43.0,
+   "assets": null,
+   "liab": null,
+   "equity": 1068.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 4689.0,
+   "op": 192.0,
+   "ni": 150.0,
+   "assets": 2068.0,
+   "liab": null,
+   "equity": 1070.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4796.0,
+   "op": 123.0,
+   "ni": 92.0,
+   "assets": 2031.0,
+   "liab": null,
+   "equity": 587.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3927.0,
+   "op": 39.0,
+   "ni": 4.0,
+   "assets": 1825.0,
+   "liab": null,
+   "equity": 594.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4550.0,
+   "op": -56.0,
+   "ni": -290.0,
+   "assets": 3414.0,
+   "liab": null,
+   "equity": 1612.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 5742.0,
+   "op": -79.0,
+   "ni": -100.0,
+   "assets": 3277.0,
+   "liab": null,
+   "equity": 1541.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 930.0,
+   "op": 0.0,
+   "ni": -7.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1040.0,
+   "op": -20.0,
+   "ni": -243.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1667.0,
+   "op": -24.0,
+   "ni": -25.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1433.0,
+   "op": -30.0,
+   "ni": -31.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1419.0,
+   "op": 0.0,
+   "ni": -9.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1421.0,
+   "op": -7.0,
+   "ni": -14.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1469.0,
+   "op": -42.0,
+   "ni": -46.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1425.0,
+   "op": -28.0,
+   "ni": -36.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1774.0,
+   "op": 1.0,
+   "ni": -9.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1871.0,
+   "op": 17.0,
+   "ni": 3.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "RDNT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "RADNET, INC.",
+ "code": "RDNT",
+ "cik": [
+  "0000790526"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 884.5,
+   "op": 38.5,
+   "ni": 7.2,
+   "assets": 849.5,
+   "liab": 797.4,
+   "equity": 52.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 922.2,
+   "op": 50.0,
+   "ni": 0.1,
+   "assets": 869.0,
+   "liab": 799.1,
+   "equity": 69.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 975.1,
+   "op": 30.9,
+   "ni": 32.2,
+   "assets": 1109.3,
+   "liab": 909.1,
+   "equity": 200.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1154.2,
+   "op": 69.9,
+   "ni": 14.8,
+   "assets": 1647.0,
+   "liab": 1413.8,
+   "equity": 233.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1071.8,
+   "op": 35.7,
+   "ni": -14.8,
+   "assets": 1786.7,
+   "liab": 1528.4,
+   "equity": 258.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1315.1,
+   "op": 82.6,
+   "ni": 24.7,
+   "assets": 2058.5,
+   "liab": 1712.3,
+   "equity": 346.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1430.1,
+   "op": 46.4,
+   "ni": 10.7,
+   "assets": 2433.9,
+   "liab": 1942.5,
+   "equity": 491.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1616.6,
+   "op": 98.7,
+   "ni": 3.0,
+   "assets": 2690.5,
+   "liab": 1877.1,
+   "equity": 813.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1829.7,
+   "op": 104.6,
+   "ni": 2.8,
+   "assets": 3286.7,
+   "liab": 2153.3,
+   "equity": 1133.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2040.2,
+   "op": 62.0,
+   "ni": -18.7,
+   "assets": 3758.6,
+   "liab": 2402.7,
+   "equity": 1355.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 431.7,
+   "op": 11.3,
+   "ni": -2.8
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 459.7,
+   "op": 34.8,
+   "ni": -3.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 461.1,
+   "op": 33.9,
+   "ni": 3.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 471.4,
+   "op": -24.1,
+   "ni": -37.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 498.2,
+   "op": 30.9,
+   "ni": 14.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 522.9,
+   "op": 27.4,
+   "ni": 5.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 547.7,
+   "op": 27.8,
+   "ni": -0.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 575.6,
+   "op": -23.9,
+   "ni": -33.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 622.7,
+   "op": 39.5,
+   "ni": 7.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 638.3,
+   "op": 30.3,
+   "ni": 4.2
+  }
+ ]
+}

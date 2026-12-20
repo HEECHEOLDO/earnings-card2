@@ -1,0 +1,168 @@
+{
+ "name": "PLSE",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Pulse Biosciences, Inc.",
+ "code": "PLSE",
+ "cik": [
+  "0001625101"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 0.0,
+   "op": -50.0,
+   "ni": -49.9,
+   "assets": 41.3,
+   "liab": 18.4,
+   "equity": 22.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1.4,
+   "op": -63.0,
+   "ni": -63.7,
+   "assets": 59.2,
+   "liab": 14.8,
+   "equity": 44.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 0.7,
+   "op": -58.1,
+   "ni": -58.5,
+   "assets": 77.9,
+   "liab": 80.1,
+   "equity": -2.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 0.0,
+   "op": -43.6,
+   "ni": -42.2,
+   "assets": 59.2,
+   "liab": 14.8,
+   "equity": 44.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 0.0,
+   "op": -56.3,
+   "ni": -53.6,
+   "assets": 132.5,
+   "liab": 17.6,
+   "equity": 114.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 0.3,
+   "op": -76.9,
+   "ni": -72.8,
+   "assets": 94.5,
+   "liab": 13.9,
+   "equity": 80.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 0.0,
+   "op": -10.6,
+   "ni": -10.1
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 0.0,
+   "op": -11.7,
+   "ni": -11.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 0.0,
+   "op": -13.7,
+   "ni": -12.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 0.0,
+   "op": -20.3,
+   "ni": -19.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 0.0,
+   "op": -18.0,
+   "ni": -16.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 0.0,
+   "op": -20.3,
+   "ni": -19.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 0.1,
+   "op": -20.4,
+   "ni": -19.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.4,
+   "op": -19.1,
+   "ni": -18.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.4,
+   "op": -25.3,
+   "ni": -24.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.4,
+   "op": -24.3,
+   "ni": -23.1
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "name": "CTRI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Centuri Holdings, Inc.",
+ "code": "CTRI",
+ "cik": [
+  "0001981599"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 2760.3,
+   "op": -101.4,
+   "ni": -168.1,
+   "assets": null,
+   "liab": null,
+   "equity": 386.8,
+   "dps": 15000,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 15000.0
+  },
+  {
+   "p": 2023,
+   "rev": 2899.3,
+   "op": -77.6,
+   "ni": -186.2,
+   "assets": 2189.9,
+   "liab": 1864.7,
+   "equity": 226.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2637.2,
+   "op": 86.8,
+   "ni": -6.7,
+   "assets": 2074.4,
+   "liab": 1514.2,
+   "equity": 555.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2982.8,
+   "op": 92.8,
+   "ni": 22.4,
+   "assets": 2407.7,
+   "liab": 1529.3,
+   "equity": 873.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 672.1,
+   "op": 33.1,
+   "ni": 11.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 720.1,
+   "op": 41.9,
+   "ni": -3.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 717.1,
+   "op": 33.7,
+   "ni": 10.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 550.1,
+   "op": -12.7,
+   "ni": -17.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 724.1,
+   "op": 32.2,
+   "ni": 8.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 850.0,
+   "op": 36.3,
+   "ni": 2.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 858.6,
+   "op": 37.1,
+   "ni": 30.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 723.2,
+   "op": -4.7,
+   "ni": -9.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 962.0,
+   "op": 24.1,
+   "ni": 6.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1192.0,
+   "op": 61.0,
+   "ni": 26.9
+  }
+ ]
+}

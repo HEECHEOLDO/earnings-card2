@@ -1,0 +1,142 @@
+{
+ "name": "CON",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CONCENTRA GROUP HOLDINGS PARENT, INC.",
+ "code": "CON",
+ "cik": [
+  "0002014596"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 1724.4,
+   "op": 258.5,
+   "ni": 166.7,
+   "assets": 2297.2,
+   "liab": null,
+   "equity": 979.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1838.1,
+   "op": 287.6,
+   "ni": 179.9,
+   "assets": 2333.6,
+   "liab": 1156.1,
+   "equity": 1161.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1900.2,
+   "op": 304.8,
+   "ni": 166.5,
+   "assets": 2521.2,
+   "liab": 2222.4,
+   "equity": 280.7,
+   "dps": 0.0625,
+   "payout": 4.8,
+   "yield": null,
+   "dps_adj": 0.0625
+  },
+  {
+   "p": 2025,
+   "rev": 2163.4,
+   "op": 334.0,
+   "ni": 166.4,
+   "assets": 2858.4,
+   "liab": 2438.0,
+   "equity": 401.0,
+   "dps": 0.25,
+   "payout": 19.3,
+   "yield": null,
+   "dps_adj": 0.25
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 477.9,
+   "op": 83.9,
+   "ni": 51.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 489.6,
+   "op": 86.2,
+   "ni": 44.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 465.0,
+   "op": 59.1,
+   "ni": 21.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 500.8,
+   "op": 80.3,
+   "ni": 38.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 550.8,
+   "op": 89.5,
+   "ni": 44.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 572.8,
+   "op": 94.5,
+   "ni": 48.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 539.1,
+   "op": 69.7,
+   "ni": 34.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 569.6,
+   "op": 95.6,
+   "ni": 50.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 606.0,
+   "op": 115.1,
+   "ni": 65.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 622.1,
+   "op": 115.2,
+   "ni": 65.9
+  }
+ ]
+}

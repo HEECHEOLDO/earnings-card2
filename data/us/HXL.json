@@ -1,0 +1,220 @@
+{
+ "name": "HXL",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Hexcel Corporation",
+ "code": "HXL",
+ "cik": [
+  "0000717605"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2004.3,
+   "op": 360.1,
+   "ni": 249.8,
+   "assets": 2400.6,
+   "liab": 1155.7,
+   "equity": 1244.9,
+   "dps": 0.44,
+   "payout": 15.9,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2017,
+   "rev": 1973.3,
+   "op": 350.6,
+   "ni": 284.0,
+   "assets": 2780.9,
+   "liab": 1285.8,
+   "equity": 1495.1,
+   "dps": 0.47,
+   "payout": 15.0,
+   "yield": null,
+   "dps_adj": 0.47
+  },
+  {
+   "p": 2018,
+   "rev": 2189.1,
+   "op": 371.2,
+   "ni": 276.6,
+   "assets": 2824.1,
+   "liab": 1502.1,
+   "equity": 1322.0,
+   "dps": 0.55,
+   "payout": 17.5,
+   "yield": null,
+   "dps_adj": 0.55
+  },
+  {
+   "p": 2019,
+   "rev": 2355.7,
+   "op": 425.2,
+   "ni": 306.6,
+   "assets": 3128.6,
+   "liab": 1682.5,
+   "equity": 1446.1,
+   "dps": 0.64,
+   "payout": 1.4,
+   "yield": null,
+   "dps_adj": 0.64
+  },
+  {
+   "p": 2020,
+   "rev": 1502.4,
+   "op": 14.1,
+   "ni": 31.7,
+   "assets": 2917.8,
+   "liab": 1407.6,
+   "equity": 1510.2,
+   "dps": 0.17,
+   "payout": 44.8,
+   "yield": null,
+   "dps_adj": 0.17
+  },
+  {
+   "p": 2021,
+   "rev": 1324.7,
+   "op": 51.8,
+   "ni": 16.1,
+   "assets": 2819.4,
+   "liab": 1333.9,
+   "equity": 1485.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1577.7,
+   "op": 175.2,
+   "ni": 126.3,
+   "assets": 2837.3,
+   "liab": 1283.1,
+   "equity": 1554.2,
+   "dps": 0.4,
+   "payout": 26.7,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2023,
+   "rev": 1789.0,
+   "op": 215.3,
+   "ni": 105.7,
+   "assets": 2918.5,
+   "liab": 1202.0,
+   "equity": 1716.5,
+   "dps": 0.5,
+   "payout": 39.9,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2024,
+   "rev": 1903.0,
+   "op": 186.1,
+   "ni": 132.1,
+   "assets": 2725.6,
+   "liab": 1197.7,
+   "equity": 1527.9,
+   "dps": 0.6,
+   "payout": 37.3,
+   "yield": null,
+   "dps_adj": 0.6
+  },
+  {
+   "p": 2025,
+   "rev": 1893.9,
+   "op": 171.6,
+   "ni": 109.4,
+   "assets": 2704.0,
+   "liab": 1453.3,
+   "equity": 1250.7,
+   "dps": 70.95,
+   "payout": 49.3,
+   "yield": null,
+   "dps_adj": 70.95
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 500.4,
+   "op": 71.8,
+   "ni": 50.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 456.5,
+   "op": 52.5,
+   "ni": 39.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 473.8,
+   "op": 8.9,
+   "ni": null
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 456.5,
+   "op": 44.2,
+   "ni": 28.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 489.9,
+   "op": 30.0,
+   "ni": 13.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 456.2,
+   "op": 36.0,
+   "ni": 20.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 491.3,
+   "op": 61.4,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 501.5,
+   "op": 57.6,
+   "ni": 37.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 529.3,
+   "op": 72.6,
+   "ni": 49.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 496.4,
+   "op": 54.8,
+   "ni": 38.6
+  }
+ ]
+}

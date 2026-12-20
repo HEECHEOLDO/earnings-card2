@@ -1,0 +1,220 @@
+{
+ "name": "ESI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Element Solutions Inc",
+ "code": "ESI",
+ "cik": [
+  "0001590714"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3585.9,
+   "op": 89.4,
+   "ni": -76.7,
+   "assets": 10054.1,
+   "liab": 7164.3,
+   "equity": 2889.8,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2017,
+   "rev": 3775.9,
+   "op": 200.2,
+   "ni": -295.6,
+   "assets": 10252.4,
+   "liab": 7392.4,
+   "equity": 2860.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2018,
+   "rev": 1961.0,
+   "op": 248.5,
+   "ni": -319.9,
+   "assets": 9401.5,
+   "liab": 7220.4,
+   "equity": 2181.1,
+   "dps": 22.85,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 22.85
+  },
+  {
+   "p": 2019,
+   "rev": 1835.9,
+   "op": 249.1,
+   "ni": 92.9,
+   "assets": 4324.4,
+   "liab": 2105.1,
+   "equity": 2219.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1853.7,
+   "op": 232.7,
+   "ni": 75.7,
+   "assets": 4483.4,
+   "liab": 2165.3,
+   "equity": 2318.1,
+   "dps": 0.05,
+   "payout": 16.4,
+   "yield": null,
+   "dps_adj": 0.05
+  },
+  {
+   "p": 2021,
+   "rev": 2399.8,
+   "op": 299.9,
+   "ni": 203.7,
+   "assets": 5138.4,
+   "liab": 2637.6,
+   "equity": 2500.8,
+   "dps": 0.25,
+   "payout": 30.4,
+   "yield": null,
+   "dps_adj": 0.25
+  },
+  {
+   "p": 2022,
+   "rev": 2549.4,
+   "op": 325.3,
+   "ni": 188.0,
+   "assets": 4903.7,
+   "liab": 2554.6,
+   "equity": 2349.1,
+   "dps": 0.32,
+   "payout": 41.7,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2023,
+   "rev": 2333.2,
+   "op": 173.6,
+   "ni": 118.2,
+   "assets": 4974.1,
+   "liab": 2629.8,
+   "equity": 2344.3,
+   "dps": 0.32,
+   "payout": 65.5,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2024,
+   "rev": 2456.9,
+   "op": 343.9,
+   "ni": 244.5,
+   "assets": 4873.9,
+   "liab": 2475.5,
+   "equity": 2398.4,
+   "dps": 0.32,
+   "payout": 32.0,
+   "yield": null,
+   "dps_adj": 0.32
+  },
+  {
+   "p": 2025,
+   "rev": 2551.2,
+   "op": 342.2,
+   "ni": 191.0,
+   "assets": 5101.4,
+   "liab": 2412.0,
+   "equity": 2689.4,
+   "dps": 0.32,
+   "payout": 40.7,
+   "yield": null,
+   "dps_adj": 0.32
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 612.7,
+   "op": 96.2,
+   "ni": 93.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 645.0,
+   "op": 95.0,
+   "ni": 40.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 624.2,
+   "op": 74.9,
+   "ni": 54.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 593.7,
+   "op": 77.4,
+   "ni": 98.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 625.2,
+   "op": 94.3,
+   "ni": 47.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 656.1,
+   "op": 100.8,
+   "ni": 39.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 676.2,
+   "op": 69.7,
+   "ni": 6.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 840.0,
+   "op": 111.4,
+   "ni": 56.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 977.9,
+   "op": 113.7,
+   "ni": 77.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 995.3,
+   "op": 113.9,
+   "ni": 65.7
+  }
+ ]
+}

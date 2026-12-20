@@ -1,0 +1,220 @@
+{
+ "name": "OSIS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "OSI SYSTEMS, INC.",
+ "code": "OSIS",
+ "cik": [
+  "0001039065"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 961.0,
+   "op": 33.3,
+   "ni": 21.1,
+   "assets": 1230.1,
+   "liab": 660.9,
+   "equity": 569.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1089.3,
+   "op": 55.9,
+   "ni": -29.1,
+   "assets": 1255.7,
+   "liab": 766.3,
+   "equity": 489.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1182.1,
+   "op": 107.8,
+   "ni": 64.8,
+   "assets": 1264.9,
+   "liab": 713.1,
+   "equity": 551.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1166.0,
+   "op": 104.9,
+   "ni": 75.3,
+   "assets": 1268.5,
+   "liab": 696.4,
+   "equity": 572.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1146.9,
+   "op": 115.4,
+   "ni": 74.0,
+   "assets": 1384.4,
+   "liab": 744.5,
+   "equity": 639.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1183.2,
+   "op": 121.7,
+   "ni": 115.3,
+   "assets": 1443.2,
+   "liab": 804.7,
+   "equity": 638.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1278.4,
+   "op": 135.3,
+   "ni": 91.8,
+   "assets": 1555.7,
+   "liab": 829.5,
+   "equity": 726.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1538.8,
+   "op": 189.1,
+   "ni": 128.2,
+   "assets": 1936.0,
+   "liab": 1072.5,
+   "equity": 863.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1713.2,
+   "op": 217.5,
+   "ni": 149.6,
+   "assets": 2299.2,
+   "liab": 1290.2,
+   "equity": 946.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1786.0,
+   "op": 219.0,
+   "ni": 154.7,
+   "assets": 2489.4,
+   "liab": 1706.6,
+   "equity": 782.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 480.9,
+   "op": 62.8,
+   "ni": 44.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 344.0,
+   "op": 30.3,
+   "ni": 17.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 419.8,
+   "op": 58.0,
+   "ni": 37.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 444.4,
+   "op": 56.2,
+   "ni": 41.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 505.0,
+   "op": 73.0,
+   "ni": 52.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 384.6,
+   "op": 33.1,
+   "ni": 20.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 464.1,
+   "op": 58.8,
+   "ni": 38.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 453.2,
+   "op": 53.2,
+   "ni": 40.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 484.1,
+   "op": 73.9,
+   "ni": 55.2
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 403.5,
+   "op": 33.6,
+   "ni": 24.6
+  }
+ ]
+}

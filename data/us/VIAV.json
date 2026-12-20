@@ -1,0 +1,220 @@
+{
+ "name": "VIAV",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Viavi Solutions Inc.",
+ "code": "VIAV",
+ "cik": [
+  "0000912093"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 805.0,
+   "op": 7.0,
+   "ni": 160.2,
+   "assets": 2110.5,
+   "liab": null,
+   "equity": 803.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 875.7,
+   "op": 1.9,
+   "ni": -48.6,
+   "assets": 2026.8,
+   "liab": null,
+   "equity": 734.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1130.3,
+   "op": 67.4,
+   "ni": 5.4,
+   "assets": 1815.1,
+   "liab": null,
+   "equity": 627.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1136.3,
+   "op": 118.1,
+   "ni": 49.0,
+   "assets": 1776.3,
+   "liab": null,
+   "equity": 633.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1198.9,
+   "op": 142.2,
+   "ni": 67.5,
+   "assets": 1961.4,
+   "liab": null,
+   "equity": 763.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1292.4,
+   "op": 185.0,
+   "ni": 15.5,
+   "assets": 1827.9,
+   "liab": null,
+   "equity": 671.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1106.1,
+   "op": 82.4,
+   "ni": 25.5,
+   "assets": 1850.5,
+   "liab": null,
+   "equity": 690.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1000.4,
+   "op": 20.8,
+   "ni": -25.8,
+   "assets": 1736.3,
+   "liab": 1054.7,
+   "equity": 681.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1084.3,
+   "op": 57.5,
+   "ni": 34.8,
+   "assets": 1993.8,
+   "liab": 1213.6,
+   "equity": 723.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1518.3,
+   "op": 105.1,
+   "ni": -30.4,
+   "assets": 2589.0,
+   "liab": 1264.7,
+   "equity": 1324.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 263.6,
+   "op": null,
+   "ni": -0.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 238.2,
+   "op": 11.5,
+   "ni": -1.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 270.8,
+   "op": 22.2,
+   "ni": 9.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 284.8,
+   "op": 8.5,
+   "ni": 19.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 290.5,
+   "op": 15.3,
+   "ni": 8.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 299.1,
+   "op": 7.6,
+   "ni": -21.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 369.3,
+   "op": 11.4,
+   "ni": -48.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 406.8,
+   "op": 24.8,
+   "ni": 6.4
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 443.1,
+   "op": 61.3,
+   "ni": 32.7
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 469.3,
+   "op": 81.7,
+   "ni": 76.0
+  }
+ ]
+}

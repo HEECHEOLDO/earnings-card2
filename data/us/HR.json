@@ -1,0 +1,220 @@
+{
+ "name": "HR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "HEALTHCARE REALTY TRUST INCORPORATED",
+ "code": "HR",
+ "cik": [
+  "0001360604"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 460.9,
+   "op": 101.9,
+   "ni": 45.9,
+   "assets": 3747.8,
+   "liab": 1962.8,
+   "equity": 1780.4,
+   "dps": 1.19,
+   "payout": 346.7,
+   "yield": null,
+   "dps_adj": 1.19
+  },
+  {
+   "p": 2017,
+   "rev": 614.0,
+   "op": 123.6,
+   "ni": 63.9,
+   "assets": 6449.6,
+   "liab": 3079.4,
+   "equity": 3363.4,
+   "dps": 1.21,
+   "payout": 324.0,
+   "yield": null,
+   "dps_adj": 1.21
+  },
+  {
+   "p": 2018,
+   "rev": 696.4,
+   "op": null,
+   "ni": 213.5,
+   "assets": 6188.5,
+   "liab": 2847.0,
+   "equity": 3334.9,
+   "dps": 1.23,
+   "payout": 118.4,
+   "yield": null,
+   "dps_adj": 1.23
+  },
+  {
+   "p": 2019,
+   "rev": 692.0,
+   "op": null,
+   "ni": 30.2,
+   "assets": 6638.7,
+   "liab": 3208.1,
+   "equity": 1900.0,
+   "dps": 1.25,
+   "payout": 849.4,
+   "yield": null,
+   "dps_adj": 1.25
+  },
+  {
+   "p": 2020,
+   "rev": 499.6,
+   "op": 72.2,
+   "ni": 72.2,
+   "assets": 6790.7,
+   "liab": 3555.8,
+   "equity": 1948.4,
+   "dps": 1.2,
+   "payout": 225.2,
+   "yield": null,
+   "dps_adj": 1.2
+  },
+  {
+   "p": 2021,
+   "rev": 534.8,
+   "op": 66.7,
+   "ni": 66.7,
+   "assets": 4258.9,
+   "liab": 2073.8,
+   "equity": 2185.1,
+   "dps": 1.21,
+   "payout": 263.2,
+   "yield": null,
+   "dps_adj": 1.21
+  },
+  {
+   "p": 2022,
+   "rev": 932.6,
+   "op": 40.9,
+   "ni": 40.9,
+   "assets": 13849.6,
+   "liab": 6167.8,
+   "equity": 7679.8,
+   "dps": 1.24,
+   "payout": 693.7,
+   "yield": null,
+   "dps_adj": 1.24
+  },
+  {
+   "p": 2023,
+   "rev": 1343.8,
+   "op": null,
+   "ni": -278.3,
+   "assets": 12637.1,
+   "liab": 5714.3,
+   "equity": 6918.9,
+   "dps": 1.24,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.24
+  },
+  {
+   "p": 2024,
+   "rev": 1268.3,
+   "op": null,
+   "ni": -654.5,
+   "assets": 10650.9,
+   "liab": 5345.0,
+   "equity": 5301.1,
+   "dps": 1.24,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.24
+  },
+  {
+   "p": 2025,
+   "rev": 1180.5,
+   "op": null,
+   "ni": -246.1,
+   "assets": 9210.9,
+   "liab": 4534.2,
+   "equity": 4673.4,
+   "dps": 1.1,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.1
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 316.3,
+   "op": null,
+   "ni": -143.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 315.4,
+   "op": null,
+   "ni": -93.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 309.8,
+   "op": null,
+   "ni": -106.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 299.0,
+   "op": null,
+   "ni": -44.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 297.5,
+   "op": null,
+   "ni": -157.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 297.8,
+   "op": null,
+   "ni": -57.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 286.3,
+   "op": null,
+   "ni": 14.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 279.0,
+   "op": null,
+   "ni": -0.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 281.8,
+   "op": null,
+   "ni": -43.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 286.6,
+   "op": null,
+   "ni": -15.8
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "MUSA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MURPHY USA INC.",
+ "code": "MUSA",
+ "cik": [
+  "0001573516"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 11594.6,
+   "op": 388.1,
+   "ni": 221.5,
+   "assets": 2088.7,
+   "liab": 1391.7,
+   "equity": 697.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 12826.6,
+   "op": 283.3,
+   "ni": 245.3,
+   "assets": 2331.0,
+   "liab": 1592.6,
+   "equity": 738.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 14362.9,
+   "op": 325.1,
+   "ni": 213.6,
+   "assets": 2360.8,
+   "liab": 1553.5,
+   "equity": 807.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 14034.6,
+   "op": 268.5,
+   "ni": 154.8,
+   "assets": 2687.2,
+   "liab": 1884.2,
+   "equity": 803.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 11264.3,
+   "op": 559.0,
+   "ni": 386.1,
+   "assets": 2685.7,
+   "liab": 1901.6,
+   "equity": 784.1,
+   "dps": 0.25,
+   "payout": 1.8,
+   "yield": null,
+   "dps_adj": 0.25
+  },
+  {
+   "p": 2021,
+   "rev": 17360.5,
+   "op": 604.0,
+   "ni": 396.9,
+   "assets": 4048.2,
+   "liab": 3241.0,
+   "equity": 807.2,
+   "dps": 1.04,
+   "payout": 6.9,
+   "yield": null,
+   "dps_adj": 1.04
+  },
+  {
+   "p": 2022,
+   "rev": 23446.1,
+   "op": 968.4,
+   "ni": 672.9,
+   "assets": 4123.2,
+   "liab": 3482.5,
+   "equity": 640.7,
+   "dps": 1.27,
+   "payout": 4.4,
+   "yield": null,
+   "dps_adj": 1.27
+  },
+  {
+   "p": 2023,
+   "rev": 21529.4,
+   "op": 826.0,
+   "ni": 556.8,
+   "assets": 4340.1,
+   "liab": 3511.2,
+   "equity": 828.9,
+   "dps": 1.55,
+   "payout": 6.0,
+   "yield": null,
+   "dps_adj": 1.55
+  },
+  {
+   "p": 2024,
+   "rev": 20244.3,
+   "op": 742.9,
+   "ni": 502.5,
+   "assets": 4541.6,
+   "liab": 3701.5,
+   "equity": 840.1,
+   "dps": 1.79,
+   "payout": 7.3,
+   "yield": null,
+   "dps_adj": 1.79
+  },
+  {
+   "p": 2025,
+   "rev": 19384.0,
+   "op": 718.5,
+   "ni": 470.6,
+   "assets": 4725.8,
+   "liab": 4102.3,
+   "equity": 623.5,
+   "dps": 2.15,
+   "payout": 8.8,
+   "yield": null,
+   "dps_adj": 2.15
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 5451.7,
+   "op": 217.1,
+   "ni": 144.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 5238.5,
+   "op": 221.6,
+   "ni": 149.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4710.4,
+   "op": 199.0,
+   "ni": 142.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 4525.4,
+   "op": 88.0,
+   "ni": 53.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 5005.0,
+   "op": 219.2,
+   "ni": 145.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 5110.0,
+   "op": 201.8,
+   "ni": 129.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 4743.6,
+   "op": 209.5,
+   "ni": 141.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 4819.3,
+   "op": 205.2,
+   "ni": 136.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 6806.1,
+   "op": 304.9,
+   "ni": 209.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 6889.7,
+   "op": 260.5,
+   "ni": 176.0
+  }
+ ]
+}

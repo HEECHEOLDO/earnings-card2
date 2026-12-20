@@ -1,0 +1,110 @@
+{
+ "name": "OGS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ONE Gas, Inc.",
+ "code": "OGS",
+ "cik": [
+  "0001587732"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1427.2,
+   "op": 288.9,
+   "ni": 140.1,
+   "assets": 4942.8,
+   "liab": null,
+   "equity": 1888.3,
+   "dps": 1.4,
+   "payout": 52.3,
+   "yield": null,
+   "dps_adj": 1.4
+  },
+  {
+   "p": 2017,
+   "rev": 1539.6,
+   "op": 316.7,
+   "ni": 163.0,
+   "assets": 5206.9,
+   "liab": null,
+   "equity": 1960.2,
+   "dps": 1.68,
+   "payout": 54.0,
+   "yield": null,
+   "dps_adj": 1.68
+  },
+  {
+   "p": 2018,
+   "rev": 1633.7,
+   "op": 288.4,
+   "ni": 172.2,
+   "assets": 5468.6,
+   "liab": null,
+   "equity": 2042.7,
+   "dps": 1.84,
+   "payout": 56.1,
+   "yield": null,
+   "dps_adj": 1.84
+  },
+  {
+   "p": 2019,
+   "rev": 1652.7,
+   "op": 295.3,
+   "ni": 186.7,
+   "assets": 5708.3,
+   "liab": null,
+   "equity": 2129.4,
+   "dps": 2,
+   "payout": 56.5,
+   "yield": null,
+   "dps_adj": 2.0
+  },
+  {
+   "p": 2020,
+   "rev": 1530.3,
+   "op": 303.5,
+   "ni": 196.4,
+   "assets": 6028.7,
+   "liab": null,
+   "equity": 2233.3,
+   "dps": 2.16,
+   "payout": 58.2,
+   "yield": null,
+   "dps_adj": 2.16
+  },
+  {
+   "p": 2021,
+   "rev": 1808.6,
+   "op": 310.3,
+   "ni": 206.4,
+   "assets": 8402.1,
+   "liab": null,
+   "equity": 2349.5,
+   "dps": 2.32,
+   "payout": 60.0,
+   "yield": null,
+   "dps_adj": 2.32
+  },
+  {
+   "p": 2022,
+   "rev": 2578.0,
+   "op": 350.0,
+   "ni": 221.7,
+   "assets": 7776.4,
+   "liab": null,
+   "equity": 2584.4,
+   "dps": 2.48,
+   "payout": 60.4,
+   "yield": null,
+   "dps_adj": 2.48
+  }
+ ],
+ "quarterly": []
+}

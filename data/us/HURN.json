@@ -1,0 +1,220 @@
+{
+ "name": "HURN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "HURON CONSULTING GROUP INC.",
+ "code": "HURN",
+ "cik": [
+  "0001289848"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 798.0,
+   "op": 74.2,
+   "ni": 37.6,
+   "assets": 1153.2,
+   "liab": null,
+   "equity": 648.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 807.7,
+   "op": -207.5,
+   "ni": -170.1,
+   "assets": 1036.9,
+   "liab": null,
+   "equity": 503.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 878.0,
+   "op": 52.1,
+   "ni": 13.6,
+   "assets": 1049.5,
+   "liab": null,
+   "equity": 540.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 965.5,
+   "op": 63.7,
+   "ni": 41.7,
+   "assets": 1104.3,
+   "liab": null,
+   "equity": 585.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 871.0,
+   "op": -28.9,
+   "ni": -23.8,
+   "assets": 1051.0,
+   "liab": null,
+   "equity": 551.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 927.0,
+   "op": 52.8,
+   "ni": 63.0,
+   "assets": 1119.3,
+   "liab": null,
+   "equity": 571.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1159.0,
+   "op": 99.8,
+   "ni": 75.6,
+   "assets": 1199.0,
+   "liab": null,
+   "equity": 552.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1398.8,
+   "op": 125.3,
+   "ni": 62.5,
+   "assets": 1262.1,
+   "liab": null,
+   "equity": 532.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1521.8,
+   "op": 168.8,
+   "ni": 116.6,
+   "assets": 1343.6,
+   "liab": null,
+   "equity": 561.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1699.1,
+   "op": 178.6,
+   "ni": 105.0,
+   "assets": 1526.7,
+   "liab": null,
+   "equity": 528.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 381.0,
+   "op": 59.4,
+   "ni": 37.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 378.1,
+   "op": 42.4,
+   "ni": 27.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 399.3,
+   "op": 47.0,
+   "ni": 34.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 404.1,
+   "op": 32.7,
+   "ni": 24.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 411.8,
+   "op": 45.7,
+   "ni": 19.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 441.3,
+   "op": 50.0,
+   "ni": 30.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 442.0,
+   "op": 50.2,
+   "ni": 30.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 451.8,
+   "op": 36.6,
+   "ni": 23.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 475.0,
+   "op": 50.2,
+   "ni": 31.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 491.5,
+   "op": 58.8,
+   "ni": 28.4
+  }
+ ]
+}

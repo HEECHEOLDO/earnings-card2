@@ -1,0 +1,220 @@
+{
+ "name": "IVT",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "INVENTRUST PROPERTIES CORP.",
+ "code": "IVT",
+ "cik": [
+  "0001307748"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 242.7,
+   "op": 27.6,
+   "ni": 252.7,
+   "assets": 2786.8,
+   "liab": 837.2,
+   "equity": 1949.5,
+   "dps": null,
+   "payout": 39.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 251.8,
+   "op": 16.7,
+   "ni": 61.8,
+   "assets": 2698.6,
+   "liab": 792.9,
+   "equity": 1905.7,
+   "dps": null,
+   "payout": 86.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 242.7,
+   "op": 47.1,
+   "ni": 83.8,
+   "assets": 2536.0,
+   "liab": 683.7,
+   "equity": 1852.3,
+   "dps": null,
+   "payout": 64.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 226.5,
+   "op": 36.4,
+   "ni": 38.4,
+   "assets": 2507.2,
+   "liab": 687.6,
+   "equity": 1819.6,
+   "dps": null,
+   "payout": 138.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 197.8,
+   "op": -28.4,
+   "ni": -10.2,
+   "assets": 2407.3,
+   "liab": 668.5,
+   "equity": 1738.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 212.0,
+   "op": -8.1,
+   "ni": -5.4,
+   "assets": 2212.4,
+   "liab": 640.9,
+   "equity": 1571.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 236.7,
+   "op": 17.0,
+   "ni": 52.2,
+   "assets": 2473.0,
+   "liab": 869.1,
+   "equity": 1603.9,
+   "dps": 0.8208,
+   "payout": 105.9,
+   "yield": null,
+   "dps_adj": 0.8208
+  },
+  {
+   "p": 2023,
+   "rev": 258.7,
+   "op": -30.5,
+   "ni": 5.3,
+   "assets": 2487.3,
+   "liab": 933.3,
+   "equity": 1554.0,
+   "dps": 0.862,
+   "payout": 1091.1,
+   "yield": null,
+   "dps_adj": 0.862
+  },
+  {
+   "p": 2024,
+   "rev": 274.0,
+   "op": -33.3,
+   "ni": 13.7,
+   "assets": 2635.9,
+   "liab": 875.9,
+   "equity": 1760.0,
+   "dps": 0.9052,
+   "payout": 459.7,
+   "yield": null,
+   "dps_adj": 0.9052
+  },
+  {
+   "p": 2025,
+   "rev": 299.2,
+   "op": 60.0,
+   "ni": 111.4,
+   "assets": 2788.6,
+   "liab": 994.4,
+   "equity": 1794.3,
+   "dps": 0.9508,
+   "payout": 65.4,
+   "yield": null,
+   "dps_adj": 0.9508
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 67.4,
+   "op": -9.2,
+   "ni": 1.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 68.5,
+   "op": -12.8,
+   "ni": -0.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 71.2,
+   "op": -2.6,
+   "ni": 9.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 73.8,
+   "op": -7.7,
+   "ni": 6.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": null,
+   "op": 83.5,
+   "ni": 95.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 74.5,
+   "op": -7.3,
+   "ni": 6.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 77.4,
+   "op": -8.5,
+   "ni": 2.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 82.6,
+   "op": -9.8,
+   "ni": 5.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 82.8,
+   "op": -11.3,
+   "ni": 1.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 87.1,
+   "op": 4.2,
+   "ni": 19.4
+  }
+ ]
+}

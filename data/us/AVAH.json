@@ -1,0 +1,181 @@
+{
+ "name": "AVAH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Aveanna Healthcare Holdings Inc.",
+ "code": "AVAH",
+ "cik": [
+  "0001832332"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 1384.1,
+   "op": 39.0,
+   "ni": -76.5,
+   "assets": null,
+   "liab": null,
+   "equity": 270.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1495.1,
+   "op": -3.5,
+   "ni": -57.0,
+   "assets": 1844.0,
+   "liab": 1576.8,
+   "equity": 265.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1678.6,
+   "op": -36.1,
+   "ni": -117.0,
+   "assets": 2334.4,
+   "liab": 1696.4,
+   "equity": 635.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1787.6,
+   "op": -642.3,
+   "ni": -662.0,
+   "assets": 1711.8,
+   "liab": 1715.9,
+   "equity": -6.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1895.2,
+   "op": 8.1,
+   "ni": -134.5,
+   "assets": 1613.0,
+   "liab": 1740.4,
+   "equity": -129.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2024.5,
+   "op": 139.8,
+   "ni": -10.9,
+   "assets": 1663.4,
+   "liab": 1785.5,
+   "equity": -123.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2433.2,
+   "op": 256.5,
+   "ni": 225.0,
+   "assets": 2012.4,
+   "liab": 1817.2,
+   "equity": 194.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 505.0,
+   "op": 37.1,
+   "ni": 13.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 509.0,
+   "op": 34.0,
+   "ni": -42.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 519.9,
+   "op": 45.8,
+   "ni": 29.2
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 559.2,
+   "op": 51.8,
+   "ni": 5.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 589.6,
+   "op": 80.0,
+   "ni": 27.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 621.9,
+   "op": 53.6,
+   "ni": 14.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 662.5,
+   "op": 71.0,
+   "ni": 178.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 647.9,
+   "op": 69.3,
+   "ni": 41.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 670.5,
+   "op": 80.0,
+   "ni": 40.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 695.5,
+   "op": 83.6,
+   "ni": 45.5
+  }
+ ]
+}

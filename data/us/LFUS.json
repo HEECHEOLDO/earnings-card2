@@ -1,0 +1,220 @@
+{
+ "name": "LFUS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "LITTELFUSE INC /DE",
+ "code": "LFUS",
+ "cik": [
+  "0000889331"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1056.2,
+   "op": 130.6,
+   "ni": 104.5,
+   "assets": 1491.2,
+   "liab": null,
+   "equity": 814.9,
+   "dps": null,
+   "payout": 26.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1221.5,
+   "op": 218.5,
+   "ni": 119.5,
+   "assets": 1740.1,
+   "liab": null,
+   "equity": 927.6,
+   "dps": null,
+   "payout": 26.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1718.5,
+   "op": 225.0,
+   "ni": 164.6,
+   "assets": 2614.3,
+   "liab": null,
+   "equity": 1478.3,
+   "dps": 1.6,
+   "payout": 24.3,
+   "yield": null,
+   "dps_adj": 1.6
+  },
+  {
+   "p": 2019,
+   "rev": 1503.9,
+   "op": 192.8,
+   "ni": 139.1,
+   "assets": 2559.9,
+   "liab": null,
+   "equity": 1496.0,
+   "dps": 1.82,
+   "payout": 32.1,
+   "yield": null,
+   "dps_adj": 1.82
+  },
+  {
+   "p": 2020,
+   "rev": 1445.7,
+   "op": 162.4,
+   "ni": 130.0,
+   "assets": 2747.6,
+   "liab": null,
+   "equity": 1608.8,
+   "dps": 1.92,
+   "payout": 36.0,
+   "yield": null,
+   "dps_adj": 1.92
+  },
+  {
+   "p": 2021,
+   "rev": 2079.9,
+   "op": 385.6,
+   "ni": 283.8,
+   "assets": 3151.7,
+   "liab": null,
+   "equity": 1893.5,
+   "dps": 2.02,
+   "payout": 17.5,
+   "yield": null,
+   "dps_adj": 2.02
+  },
+  {
+   "p": 2022,
+   "rev": 2513.9,
+   "op": 500.8,
+   "ni": 373.3,
+   "assets": 3903.7,
+   "liab": 1692.4,
+   "equity": 2211.4,
+   "dps": 2.26,
+   "payout": 15.0,
+   "yield": null,
+   "dps_adj": 2.26
+  },
+  {
+   "p": 2023,
+   "rev": 2362.7,
+   "op": 360.9,
+   "ni": 259.5,
+   "assets": 3995.3,
+   "liab": 1514.8,
+   "equity": 2480.5,
+   "dps": 2.5,
+   "payout": 24.0,
+   "yield": null,
+   "dps_adj": 2.5
+  },
+  {
+   "p": 2024,
+   "rev": 2190.8,
+   "op": 158.8,
+   "ni": 100.2,
+   "assets": 3891.8,
+   "liab": 1478.2,
+   "equity": 2413.6,
+   "dps": 2.7,
+   "payout": 66.9,
+   "yield": null,
+   "dps_adj": 2.7
+  },
+  {
+   "p": 2025,
+   "rev": 2386.3,
+   "op": 37.5,
+   "ni": -71.7,
+   "assets": 3956.8,
+   "liab": 1530.8,
+   "equity": 2672.1,
+   "dps": 2.9,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 2.9
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 558.5,
+   "op": 65.5,
+   "ni": 45.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 567.4,
+   "op": 87.8,
+   "ni": 58.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 529.5,
+   "op": -49.5,
+   "ni": -51.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 554.3,
+   "op": 70.2,
+   "ni": 43.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 613.4,
+   "op": 92.8,
+   "ni": 57.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 624.6,
+   "op": 97.4,
+   "ni": 69.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 593.9,
+   "op": -222.8,
+   "ni": -242.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 657.0,
+   "op": 101.2,
+   "ni": 75.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 738.8,
+   "op": 119.7,
+   "ni": 89.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 766.7,
+   "op": 153.4,
+   "ni": 115.4
+  }
+ ]
+}

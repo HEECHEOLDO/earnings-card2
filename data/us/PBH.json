@@ -1,0 +1,220 @@
+{
+ "name": "PBH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PRESTIGE CONSUMER HEALTHCARE INC.",
+ "code": "PBH",
+ "cik": [
+  "0001295947"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 882.1,
+   "op": 205.6,
+   "ni": 69.4,
+   "assets": 3911.3,
+   "liab": 3088.8,
+   "equity": 822.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1041.2,
+   "op": 215.5,
+   "ni": 339.6,
+   "assets": 3760.6,
+   "liab": 2582.0,
+   "equity": 1178.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 975.8,
+   "op": 67.5,
+   "ni": -35.8,
+   "assets": 3441.0,
+   "liab": 2345.2,
+   "equity": 1095.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 963.0,
+   "op": 291.2,
+   "ni": 142.3,
+   "assets": 3513.9,
+   "liab": 2342.9,
+   "equity": 1171.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 943.4,
+   "op": 297.4,
+   "ni": 164.7,
+   "assets": 3429.3,
+   "liab": 2071.0,
+   "equity": 1358.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1086.8,
+   "op": 329.9,
+   "ni": 205.4,
+   "assets": 3670.7,
+   "liab": 2093.1,
+   "equity": 1577.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1127.7,
+   "op": -22.4,
+   "ni": -82.3,
+   "assets": 3353.7,
+   "liab": 1906.6,
+   "equity": 1447.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1125.4,
+   "op": 342.4,
+   "ni": 209.3,
+   "assets": 3318.4,
+   "liab": 1663.3,
+   "equity": 1655.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1137.8,
+   "op": 336.8,
+   "ni": 214.6,
+   "assets": 3402.2,
+   "liab": 1567.3,
+   "equity": 1825.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1088.7,
+   "op": 309.4,
+   "ni": 190.3,
+   "assets": 4721.7,
+   "liab": 2777.0,
+   "equity": 1944.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 267.1,
+   "op": 72.0,
+   "ni": 49.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 283.8,
+   "op": 84.3,
+   "ni": 54.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 290.3,
+   "op": 92.0,
+   "ni": 61.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 296.5,
+   "op": 88.4,
+   "ni": 50.1
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 249.5,
+   "op": 71.8,
+   "ni": 47.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 274.1,
+   "op": 79.7,
+   "ni": 42.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 283.4,
+   "op": 82.5,
+   "ni": 46.7
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 281.6,
+   "op": 75.5,
+   "ni": 53.9
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 265.7,
+   "op": 52.5,
+   "ni": 29.2
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 336.3,
+   "op": 80.7,
+   "ni": 25.3
+  }
+ ]
+}

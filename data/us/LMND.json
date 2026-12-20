@@ -1,0 +1,194 @@
+{
+ "name": "LMND",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Lemonade, Inc.",
+ "code": "LMND",
+ "cik": [
+  "0001691421"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 22.5,
+   "op": -52.6,
+   "ni": -52.9,
+   "assets": null,
+   "liab": null,
+   "equity": -79.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 67.3,
+   "op": -107.9,
+   "ni": -108.5,
+   "assets": 414.3,
+   "liab": 116.6,
+   "equity": -182.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 94.4,
+   "op": -120.8,
+   "ni": -122.3,
+   "assets": 828.7,
+   "liab": 287.7,
+   "equity": 541.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 128.4,
+   "op": -233.6,
+   "ni": -241.3,
+   "assets": 1510.5,
+   "liab": 522.3,
+   "equity": 988.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 256.7,
+   "op": -294.8,
+   "ni": -297.8,
+   "assets": 1690.7,
+   "liab": 823.9,
+   "equity": 866.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 429.8,
+   "op": -229.8,
+   "ni": -236.9,
+   "assets": 1633.3,
+   "liab": 924.4,
+   "equity": 708.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 526.5,
+   "op": -203.9,
+   "ni": -202.2,
+   "assets": 1849.1,
+   "liab": 1255.7,
+   "equity": 593.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 737.9,
+   "op": -160.9,
+   "ni": -165.5,
+   "assets": 1925.7,
+   "liab": 1392.1,
+   "equity": 533.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 122.0,
+   "op": -55.1,
+   "ni": -57.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 136.6,
+   "op": -65.8,
+   "ni": -67.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 148.8,
+   "op": -37.8,
+   "ni": -30.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 151.2,
+   "op": -61.4,
+   "ni": -62.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 164.1,
+   "op": -42.6,
+   "ni": -43.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 194.5,
+   "op": -36.3,
+   "ni": -37.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 228.1,
+   "op": -20.6,
+   "ni": -21.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 258.0,
+   "op": -34.6,
+   "ni": -35.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 294.4,
+   "op": -41.8,
+   "ni": -43.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 336.1,
+   "op": -43.2,
+   "ni": -43.7
+  }
+ ]
+}

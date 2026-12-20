@@ -1,0 +1,129 @@
+{
+ "name": "LOAR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Loar Holdings Inc.",
+ "code": "LOAR",
+ "cik": [
+  "0002000178"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 317.5,
+   "op": 69.5,
+   "ni": -4.6,
+   "assets": 1050.4,
+   "liab": 632.3,
+   "equity": 418.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 402.8,
+   "op": 87.6,
+   "ni": 22.2,
+   "assets": 1450.6,
+   "liab": 362.1,
+   "equity": 1088.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 496.3,
+   "op": 106.2,
+   "ni": 72.1,
+   "assets": 2029.9,
+   "liab": 855.1,
+   "equity": 1174.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 97.0,
+   "op": 22.2,
+   "ni": 7.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 103.5,
+   "op": 22.8,
+   "ni": 8.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 110.4,
+   "op": 21.2,
+   "ni": 3.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 114.7,
+   "op": 26.1,
+   "ni": 15.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 123.1,
+   "op": 27.3,
+   "ni": 16.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 126.8,
+   "op": 29.0,
+   "ni": 27.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 131.8,
+   "op": 23.8,
+   "ni": 12.5
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 156.1,
+   "op": 33.5,
+   "ni": 11.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 171.6,
+   "op": 41.9,
+   "ni": 16.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 176.2,
+   "op": 46.2,
+   "ni": 19.6
+  }
+ ]
+}

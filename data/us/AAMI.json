@@ -1,0 +1,207 @@
+{
+ "name": "AAMI",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Acadian Asset Management Inc.",
+ "code": "AAMI",
+ "cik": [
+  "0001748824"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 887.4,
+   "op": 71.0,
+   "ni": 4.2,
+   "assets": null,
+   "liab": null,
+   "equity": 127.3,
+   "dps": 0.36,
+   "payout": 954.7,
+   "yield": null,
+   "dps_adj": 0.72
+  },
+  {
+   "p": 2018,
+   "rev": 928.2,
+   "op": 83.8,
+   "ni": 136.4,
+   "assets": 1553.7,
+   "liab": 1377.6,
+   "equity": 134.2,
+   "dps": 0.39,
+   "payout": 30.8,
+   "yield": null,
+   "dps_adj": 0.78
+  },
+  {
+   "p": 2019,
+   "rev": 594.6,
+   "op": 222.2,
+   "ni": 223.9,
+   "assets": 1419.7,
+   "liab": 1221.3,
+   "equity": 114.5,
+   "dps": 0.4,
+   "payout": 16.3,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2020,
+   "rev": 499.5,
+   "op": 131.7,
+   "ni": 286.7,
+   "assets": 1379.2,
+   "liab": 994.8,
+   "equity": 384.4,
+   "dps": 0.13,
+   "payout": 3.7,
+   "yield": null,
+   "dps_adj": 0.26
+  },
+  {
+   "p": 2021,
+   "rev": 523.8,
+   "op": 145.8,
+   "ni": 828.4,
+   "assets": 714.8,
+   "liab": 732.4,
+   "equity": -17.6,
+   "dps": 0.04,
+   "payout": 0.4,
+   "yield": null,
+   "dps_adj": 0.08
+  },
+  {
+   "p": 2022,
+   "rev": 417.2,
+   "op": 167.9,
+   "ni": 100.6,
+   "assets": 518.7,
+   "liab": 540.3,
+   "equity": -21.6,
+   "dps": 0.04,
+   "payout": 1.7,
+   "yield": null,
+   "dps_adj": 0.04
+  },
+  {
+   "p": 2023,
+   "rev": 426.6,
+   "op": 106.0,
+   "ni": 65.8,
+   "assets": 611.4,
+   "liab": 561.9,
+   "equity": 40.2,
+   "dps": 0.04,
+   "payout": 2.6,
+   "yield": null,
+   "dps_adj": 0.04
+  },
+  {
+   "p": 2024,
+   "rev": 505.6,
+   "op": 135.5,
+   "ni": 85.0,
+   "assets": 703.2,
+   "liab": 616.1,
+   "equity": null,
+   "dps": 0.04,
+   "payout": 1.8,
+   "yield": null,
+   "dps_adj": 0.04
+  },
+  {
+   "p": 2025,
+   "rev": 563.7,
+   "op": 132.1,
+   "ni": 80.0,
+   "assets": 677.0,
+   "liab": 593.0,
+   "equity": null,
+   "dps": 0.04,
+   "payout": 1.8,
+   "yield": null,
+   "dps_adj": 0.04
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 105.7,
+   "op": 22.9,
+   "ni": 14.6
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 109.0,
+   "op": 20.6,
+   "ni": 11.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 123.1,
+   "op": 27.0,
+   "ni": 16.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 119.9,
+   "op": 31.9,
+   "ni": 20.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 127.4,
+   "op": 16.2,
+   "ni": 10.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 144.2,
+   "op": 26.6,
+   "ni": 15.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 172.2,
+   "op": 57.4,
+   "ni": 34.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 167.0,
+   "op": 41.9,
+   "ni": 24.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 185.1,
+   "op": 32.4,
+   "ni": 27.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 191.2,
+   "op": 50.5,
+   "ni": 35.5
+  }
+ ]
+}

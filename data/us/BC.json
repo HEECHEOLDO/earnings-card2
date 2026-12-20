@@ -1,0 +1,220 @@
+{
+ "name": "BC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Brunswick Corporation",
+ "code": "BC",
+ "cik": [
+  "0000014930"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 4488.5,
+   "op": 479.5,
+   "ni": 276.0,
+   "assets": 3284.7,
+   "liab": null,
+   "equity": 1440.1,
+   "dps": 0.615,
+   "payout": 20.1,
+   "yield": null,
+   "dps_adj": 0.615
+  },
+  {
+   "p": 2017,
+   "rev": 3802.2,
+   "op": 330.3,
+   "ni": 146.4,
+   "assets": 3358.2,
+   "liab": null,
+   "equity": 1482.9,
+   "dps": 0.685,
+   "payout": 41.4,
+   "yield": null,
+   "dps_adj": 0.685
+  },
+  {
+   "p": 2018,
+   "rev": 4120.9,
+   "op": 355.5,
+   "ni": 265.3,
+   "assets": 4291.5,
+   "liab": null,
+   "equity": 1582.6,
+   "dps": 0.78,
+   "payout": 25.6,
+   "yield": null,
+   "dps_adj": 0.78
+  },
+  {
+   "p": 2019,
+   "rev": 4108.4,
+   "op": 471.0,
+   "ni": -131.0,
+   "assets": 3564.4,
+   "liab": null,
+   "equity": 1300.9,
+   "dps": 0.87,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.87
+  },
+  {
+   "p": 2020,
+   "rev": 4347.5,
+   "op": 539.3,
+   "ni": 372.7,
+   "assets": 3770.6,
+   "liab": null,
+   "equity": 1510.0,
+   "dps": 0.99,
+   "payout": 21.0,
+   "yield": null,
+   "dps_adj": 0.99
+  },
+  {
+   "p": 2021,
+   "rev": 5846.2,
+   "op": 812.9,
+   "ni": 593.3,
+   "assets": 5425.0,
+   "liab": null,
+   "equity": 1914.2,
+   "dps": 1.275,
+   "payout": 16.7,
+   "yield": null,
+   "dps_adj": 1.275
+  },
+  {
+   "p": 2022,
+   "rev": 6812.2,
+   "op": 947.8,
+   "ni": 677.0,
+   "assets": 6321.3,
+   "liab": null,
+   "equity": 2042.3,
+   "dps": 1.46,
+   "payout": 16.0,
+   "yield": null,
+   "dps_adj": 1.46
+  },
+  {
+   "p": 2023,
+   "rev": 6401.4,
+   "op": 734.9,
+   "ni": 420.4,
+   "assets": 6230.5,
+   "liab": null,
+   "equity": 2087.4,
+   "dps": 1.6,
+   "payout": 26.6,
+   "yield": null,
+   "dps_adj": 1.6
+  },
+  {
+   "p": 2024,
+   "rev": 5237.1,
+   "op": 311.6,
+   "ni": 130.1,
+   "assets": 5677.7,
+   "liab": null,
+   "equity": 1892.3,
+   "dps": 1.68,
+   "payout": 86.3,
+   "yield": null,
+   "dps_adj": 1.68
+  },
+  {
+   "p": 2025,
+   "rev": 5362.8,
+   "op": -40.7,
+   "ni": -137.3,
+   "assets": 5312.2,
+   "liab": null,
+   "equity": 1625.6,
+   "dps": 1.72,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 1.72
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1443.9,
+   "op": 158.3,
+   "ni": 100.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1273.3,
+   "op": 98.4,
+   "ni": 44.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1154.9,
+   "op": -55.7,
+   "ni": -82.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1221.8,
+   "op": 56.3,
+   "ni": 20.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1447.0,
+   "op": 103.3,
+   "ni": 59.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1360.2,
+   "op": -242.2,
+   "ni": -235.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1333.8,
+   "op": 41.9,
+   "ni": 18.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1378.1,
+   "op": 50.3,
+   "ni": 21.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1557.8,
+   "op": 129.4,
+   "ni": 109.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1453.9,
+   "op": 104.0,
+   "ni": 61.6
+  }
+ ]
+}

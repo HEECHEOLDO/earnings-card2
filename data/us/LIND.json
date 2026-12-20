@@ -1,0 +1,220 @@
+{
+ "name": "LIND",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "LINDBLAD EXPEDITIONS HOLDINGS, INC.",
+ "code": "LIND",
+ "cik": [
+  "0001512499"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 242.3,
+   "op": 14.0,
+   "ni": 4.9,
+   "assets": 407.7,
+   "liab": 288.7,
+   "equity": 113.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 266.5,
+   "op": 10.7,
+   "ni": -8.7,
+   "assets": 424.3,
+   "liab": 311.7,
+   "equity": 106.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 309.7,
+   "op": 25.3,
+   "ni": 11.4,
+   "assets": 473.4,
+   "liab": 350.9,
+   "equity": 116.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 343.1,
+   "op": 33.2,
+   "ni": 16.4,
+   "assets": 548.7,
+   "liab": 409.3,
+   "equity": 123.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 82.4,
+   "op": -88.4,
+   "ni": -98.7,
+   "assets": 757.4,
+   "liab": 631.2,
+   "equity": 35.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 147.1,
+   "op": -110.8,
+   "ni": -119.2,
+   "assets": 827.5,
+   "liab": 811.5,
+   "equity": -78.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 421.5,
+   "op": -63.0,
+   "ni": -111.4,
+   "assets": 788.0,
+   "liab": 873.6,
+   "equity": -182.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 569.5,
+   "op": 10.6,
+   "ni": -45.6,
+   "assets": 831.3,
+   "liab": 945.1,
+   "equity": -225.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 644.7,
+   "op": 21.6,
+   "ni": -31.2,
+   "assets": 876.9,
+   "liab": 1022.4,
+   "equity": -253.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 771.0,
+   "op": 45.5,
+   "ni": -29.7,
+   "assets": 980.0,
+   "liab": 1133.5,
+   "equity": -284.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 136.5,
+   "op": -8.2,
+   "ni": -24.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 206.0,
+   "op": 29.5,
+   "ni": 22.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 148.6,
+   "op": -7.6,
+   "ni": -25.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 179.7,
+   "op": 10.6,
+   "ni": 1.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 167.9,
+   "op": 4.4,
+   "ni": -8.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 240.2,
+   "op": 36.0,
+   "ni": 1.2
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 183.2,
+   "op": -5.5,
+   "ni": -23.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 208.0,
+   "op": 15.6,
+   "ni": 6.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 199.2,
+   "op": 12.0,
+   "ni": -1.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 269.2,
+   "op": 42.8,
+   "ni": 24.2
+  }
+ ]
+}

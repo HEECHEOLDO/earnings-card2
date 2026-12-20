@@ -1,0 +1,181 @@
+{
+ "name": "CCC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CCC Intelligent Solutions Holdings Inc.",
+ "code": "CCC",
+ "cik": [
+  "0001818201"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 616.1,
+   "op": -166.2,
+   "ni": -210.3,
+   "assets": null,
+   "liab": null,
+   "equity": 1378.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 633.1,
+   "op": 77.0,
+   "ni": -16.9,
+   "assets": 3195.6,
+   "liab": 1809.8,
+   "equity": 1371.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 688.3,
+   "op": -144.7,
+   "ni": -248.9,
+   "assets": 3237.5,
+   "liab": 1351.0,
+   "equity": 1872.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 782.4,
+   "op": 51.9,
+   "ni": 38.4,
+   "assets": 3350.9,
+   "liab": 1291.5,
+   "equity": 2045.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 866.4,
+   "op": -23.9,
+   "ni": -90.1,
+   "assets": 3051.0,
+   "liab": 1252.2,
+   "equity": 1782.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 944.8,
+   "op": 80.1,
+   "ni": 31.2,
+   "assets": 3183.2,
+   "liab": 1163.7,
+   "equity": 1997.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1057.0,
+   "op": 93.8,
+   "ni": 1.7,
+   "assets": 3573.4,
+   "liab": 1786.4,
+   "equity": 1787.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 227.2,
+   "op": 7.8,
+   "ni": -0.6
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 232.6,
+   "op": 22.5,
+   "ni": 21.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 238.5,
+   "op": 28.7,
+   "ni": 4.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 246.5,
+   "op": 21.1,
+   "ni": 6.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 251.6,
+   "op": -10.7,
+   "ni": -17.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 260.5,
+   "op": 24.5,
+   "ni": 13.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 267.1,
+   "op": 30.0,
+   "ni": -2.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 277.9,
+   "op": 50.1,
+   "ni": 8.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 285.9,
+   "op": 47.6,
+   "ni": 20.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 294.1,
+   "op": 57.4,
+   "ni": 30.2
+  }
+ ]
+}

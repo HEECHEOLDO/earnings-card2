@@ -1,0 +1,207 @@
+{
+ "name": "AVTR",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Avantor, Inc.",
+ "code": "AVTR",
+ "cik": [
+  "0001722482"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1247.4,
+   "op": -210.4,
+   "ni": -112.7,
+   "assets": null,
+   "liab": null,
+   "equity": -2620.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 5864.3,
+   "op": 413.5,
+   "ni": -86.9,
+   "assets": 9911.6,
+   "liab": 9104.0,
+   "equity": -3051.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 6040.3,
+   "op": 551.8,
+   "ni": 37.8,
+   "assets": 9773.3,
+   "liab": 7311.1,
+   "equity": 2462.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 6393.6,
+   "op": 706.8,
+   "ni": 116.6,
+   "assets": 9906.5,
+   "liab": 7232.2,
+   "equity": 2674.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 7386.1,
+   "op": 972.2,
+   "ni": 572.6,
+   "assets": 13897.2,
+   "liab": 9700.2,
+   "equity": 4197.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 7512.4,
+   "op": 1130.2,
+   "ni": 686.5,
+   "assets": 13464.3,
+   "liab": 8608.9,
+   "equity": 4855.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 6967.2,
+   "op": 696.4,
+   "ni": 321.1,
+   "assets": 12972.7,
+   "liab": 7720.1,
+   "equity": 5252.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 6783.6,
+   "op": 1084.8,
+   "ni": 711.5,
+   "assets": 12114.5,
+   "liab": 6157.8,
+   "equity": 5956.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6552.2,
+   "op": -246.2,
+   "ni": -530.2,
+   "assets": 11794.7,
+   "liab": 6229.7,
+   "equity": 5565.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1702.8,
+   "op": 175.8,
+   "ni": 92.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1714.4,
+   "op": 124.6,
+   "ni": 57.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1686.6,
+   "op": 638.1,
+   "ni": 500.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1581.4,
+   "op": 147.4,
+   "ni": 64.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1683.4,
+   "op": 128.8,
+   "ni": 64.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1623.8,
+   "op": -648.8,
+   "ni": -711.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1663.6,
+   "op": 126.4,
+   "ni": 52.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1581.4,
+   "op": 99.5,
+   "ni": 43.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1692.3,
+   "op": 121.8,
+   "ni": 38.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1698.3,
+   "op": 139.5,
+   "ni": 203.4
+  }
+ ]
+}

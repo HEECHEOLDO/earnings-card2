@@ -1,0 +1,220 @@
+{
+ "name": "HRI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "HERC HOLDINGS INC.",
+ "code": "HRI",
+ "cik": [
+  "0001364479"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1554.8,
+   "op": -4.9,
+   "ni": -19.7,
+   "assets": 3466.0,
+   "liab": 3148.3,
+   "equity": 317.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1754.5,
+   "op": -64.4,
+   "ni": 160.3,
+   "assets": 3549.7,
+   "liab": 3039.3,
+   "equity": 510.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1976.7,
+   "op": 68.8,
+   "ni": 69.1,
+   "assets": 3610.2,
+   "liab": 3037.5,
+   "equity": 572.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1999.0,
+   "op": 63.6,
+   "ni": 47.5,
+   "assets": 3817.0,
+   "liab": 3172.7,
+   "equity": 644.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1781.3,
+   "op": 94.1,
+   "ni": 73.7,
+   "assets": 3588.4,
+   "liab": 2846.4,
+   "equity": 742.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2073.0,
+   "op": 291.0,
+   "ni": 224.0,
+   "assets": 4490.4,
+   "liab": 3513.5,
+   "equity": 977.0,
+   "dps": 0.5,
+   "payout": 6.7,
+   "yield": null,
+   "dps_adj": 0.5
+  },
+  {
+   "p": 2022,
+   "rev": 2740.0,
+   "op": 434.0,
+   "ni": 330.0,
+   "assets": 5957.0,
+   "liab": 4849.0,
+   "equity": 1108.0,
+   "dps": 2.3,
+   "payout": 20.6,
+   "yield": null,
+   "dps_adj": 2.3
+  },
+  {
+   "p": 2023,
+   "rev": 3282.0,
+   "op": 447.0,
+   "ni": 347.0,
+   "assets": 7061.0,
+   "liab": 5788.0,
+   "equity": 1273.0,
+   "dps": 2.53,
+   "payout": 21.0,
+   "yield": null,
+   "dps_adj": 2.53
+  },
+  {
+   "p": 2024,
+   "rev": 3568.0,
+   "op": 291.0,
+   "ni": 211.0,
+   "assets": 7877.0,
+   "liab": 6481.0,
+   "equity": 1396.0,
+   "dps": 2.66,
+   "payout": 36.5,
+   "yield": null,
+   "dps_adj": 2.66
+  },
+  {
+   "p": 2025,
+   "rev": 4376.0,
+   "op": 1.0,
+   "ni": 1.0,
+   "assets": 13776.0,
+   "liab": 11828.0,
+   "equity": 1948.0,
+   "dps": 2.8,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 2.8
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 848.0,
+   "op": 93.0,
+   "ni": 70.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 965.0,
+   "op": 160.0,
+   "ni": 122.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 951.0,
+   "op": -43.0,
+   "ni": -46.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 861.0,
+   "op": -8.0,
+   "ni": -18.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1002.0,
+   "op": -46.0,
+   "ni": -35.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1304.0,
+   "op": 38.0,
+   "ni": 30.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1209.0,
+   "op": 17.0,
+   "ni": 24.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1139.0,
+   "op": -23.0,
+   "ni": -24.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1204.0,
+   "op": 24.0,
+   "ni": 19.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1364.0,
+   "op": 120.0,
+   "ni": 104.0
+  }
+ ]
+}

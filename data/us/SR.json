@@ -1,0 +1,220 @@
+{
+ "name": "SR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SPIRE INC.",
+ "code": "SR",
+ "cik": [
+  "0001126956"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1740.7,
+   "op": 340.9,
+   "ni": 161.6,
+   "assets": 6546.7,
+   "liab": null,
+   "equity": 1991.3,
+   "dps": 2.1,
+   "payout": 59.5,
+   "yield": null,
+   "dps_adj": 2.1
+  },
+  {
+   "p": 2018,
+   "rev": 1965.0,
+   "op": 294.1,
+   "ni": 214.2,
+   "assets": 6843.6,
+   "liab": null,
+   "equity": 2255.4,
+   "dps": 2.25,
+   "payout": 50.7,
+   "yield": null,
+   "dps_adj": 2.25
+  },
+  {
+   "p": 2019,
+   "rev": 1952.4,
+   "op": 302.3,
+   "ni": 184.6,
+   "assets": 7619.2,
+   "liab": null,
+   "equity": 2543.0,
+   "dps": 2.37,
+   "payout": 64.5,
+   "yield": null,
+   "dps_adj": 2.37
+  },
+  {
+   "p": 2020,
+   "rev": 1855.4,
+   "op": 206.4,
+   "ni": 88.6,
+   "assets": 8241.2,
+   "liab": null,
+   "equity": 2522.3,
+   "dps": 2.49,
+   "payout": 144.5,
+   "yield": null,
+   "dps_adj": 2.49
+  },
+  {
+   "p": 2021,
+   "rev": 2235.5,
+   "op": 450.2,
+   "ni": 271.7,
+   "assets": 9356.4,
+   "liab": null,
+   "equity": 2658.2,
+   "dps": 2.6,
+   "payout": 49.0,
+   "yield": null,
+   "dps_adj": 2.6
+  },
+  {
+   "p": 2022,
+   "rev": 2198.5,
+   "op": 408.2,
+   "ni": 220.8,
+   "assets": 10083.7,
+   "liab": null,
+   "equity": 2818.5,
+   "dps": 2.74,
+   "payout": 64.3,
+   "yield": null,
+   "dps_adj": 2.74
+  },
+  {
+   "p": 2023,
+   "rev": 2666.3,
+   "op": 418.6,
+   "ni": 217.5,
+   "assets": 10631.7,
+   "liab": null,
+   "equity": 2917.3,
+   "dps": 2.88,
+   "payout": 69.3,
+   "yield": null,
+   "dps_adj": 2.88
+  },
+  {
+   "p": 2024,
+   "rev": 2446.7,
+   "op": 418.0,
+   "ni": 250.9,
+   "assets": 11275.8,
+   "liab": null,
+   "equity": 3308.9,
+   "dps": 3.02,
+   "payout": 66.6,
+   "yield": null,
+   "dps_adj": 3.02
+  },
+  {
+   "p": 2025,
+   "rev": 2228.3,
+   "op": 420.5,
+   "ni": 271.7,
+   "assets": 11575.3,
+   "liab": null,
+   "equity": 3432.7,
+   "dps": 3.14,
+   "payout": 67.1,
+   "yield": null,
+   "dps_adj": 3.14
+  },
+  {
+   "p": 2026,
+   "rev": 2478.3,
+   "op": 451.4,
+   "ni": 493.8,
+   "assets": 14670.2,
+   "liab": null,
+   "equity": 3417.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 414.1,
+   "op": 30.7,
+   "ni": -12.6
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 293.8,
+   "op": 19.8,
+   "ni": -25.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 669.1,
+   "op": 148.8,
+   "ni": 81.3
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 976.4,
+   "op": 277.9,
+   "ni": 209.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 352.5,
+   "op": 22.1,
+   "ni": 20.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 478.4,
+   "op": 75.1,
+   "ni": -39.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 762.2,
+   "op": 173.5,
+   "ni": 95.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1020.0,
+   "op": 303.5,
+   "ni": 282.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 420.2,
+   "op": 23.4,
+   "ni": 211.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 275.9,
+   "op": -49.0,
+   "ni": -94.6
+  }
+ ]
+}

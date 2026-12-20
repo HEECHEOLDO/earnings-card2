@@ -1,0 +1,194 @@
+{
+ "name": "TMDX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TransMedics Group, Inc.",
+ "code": "TMDX",
+ "cik": [
+  "0001756262"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 13.0,
+   "op": -20.2,
+   "ni": -23.8,
+   "assets": 42.2,
+   "liab": 47.9,
+   "equity": -192.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 23.6,
+   "op": -29.6,
+   "ni": -33.5,
+   "assets": 105.3,
+   "liab": 50.6,
+   "equity": 54.6,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2020,
+   "rev": 25.6,
+   "op": -26.4,
+   "ni": -28.7,
+   "assets": 152.0,
+   "liab": 48.1,
+   "equity": 103.9,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2021,
+   "rev": 30.3,
+   "op": -39.4,
+   "ni": -44.2,
+   "assets": 134.9,
+   "liab": 67.0,
+   "equity": 67.9,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2022,
+   "rev": 93.5,
+   "op": -31.4,
+   "ni": -36.2,
+   "assets": 277.1,
+   "liab": 89.8,
+   "equity": 187.4,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2023,
+   "rev": 241.6,
+   "op": -28.7,
+   "ni": -25.0,
+   "assets": 706.0,
+   "liab": 568.8,
+   "equity": 137.2,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2024,
+   "rev": 441.5,
+   "op": 37.5,
+   "ni": 35.5,
+   "assets": 804.1,
+   "liab": 575.5,
+   "equity": 228.6,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2025,
+   "rev": 605.5,
+   "op": 108.6,
+   "ni": 190.3,
+   "assets": 1068.4,
+   "liab": 595.3,
+   "equity": 473.1,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 114.3,
+   "op": 12.5,
+   "ni": 12.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 108.8,
+   "op": 3.9,
+   "ni": 4.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 121.6,
+   "op": 8.6,
+   "ni": null
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 143.5,
+   "op": 27.4,
+   "ni": 25.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 157.4,
+   "op": 36.6,
+   "ni": 34.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 143.8,
+   "op": 23.3,
+   "ni": 24.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 160.8,
+   "op": 21.3,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 173.9,
+   "op": 13.3,
+   "ni": 7.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 189.9,
+   "op": 23.7,
+   "ni": 14.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 203.0,
+   "op": 28.1,
+   "ni": 17.1
+  }
+ ]
+}

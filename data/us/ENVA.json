@@ -1,0 +1,220 @@
+{
+ "name": "ENVA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Enova International, Inc.",
+ "code": "ENVA",
+ "cik": [
+  "0001529864"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 745.6,
+   "op": 121.5,
+   "ni": 34.6,
+   "assets": 977.9,
+   "liab": 736.2,
+   "equity": 241.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 728.9,
+   "op": 116.2,
+   "ni": 29.2,
+   "assets": 1159.5,
+   "liab": 877.8,
+   "equity": 281.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 972.6,
+   "op": 175.5,
+   "ni": 70.1,
+   "assets": 1334.4,
+   "liab": 986.6,
+   "equity": 347.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1174.8,
+   "op": 248.2,
+   "ni": 36.6,
+   "assets": 1574.4,
+   "liab": 1197.7,
+   "equity": 376.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1083.7,
+   "op": 357.8,
+   "ni": 377.8,
+   "assets": 2108.1,
+   "liab": 1189.2,
+   "equity": 917.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1207.9,
+   "op": 413.1,
+   "ni": 256.3,
+   "assets": 2761.5,
+   "liab": 1668.4,
+   "equity": 1093.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1736.1,
+   "op": 384.0,
+   "ni": 207.4,
+   "assets": 3780.9,
+   "liab": 2594.7,
+   "equity": 1186.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 2117.6,
+   "op": 422.1,
+   "ni": 175.1,
+   "assets": 4585.5,
+   "liab": 3345.4,
+   "equity": 1240.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 2657.8,
+   "op": 584.8,
+   "ni": 209.4,
+   "assets": 5266.1,
+   "liab": 4069.2,
+   "equity": 1196.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3151.7,
+   "op": 739.4,
+   "ni": 308.4,
+   "assets": 6468.4,
+   "liab": 5131.7,
+   "equity": 1336.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 628.4,
+   "op": 145.1,
+   "ni": 53.9
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 689.9,
+   "op": 153.7,
+   "ni": 43.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 729.6,
+   "op": 155.2,
+   "ni": 63.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 745.5,
+   "op": 171.9,
+   "ni": 72.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 764.0,
+   "op": 184.1,
+   "ni": 76.1
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 802.7,
+   "op": 196.8,
+   "ni": 80.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 839.4,
+   "op": 186.6,
+   "ni": 79.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 875.1,
+   "op": 207.1,
+   "ni": 91.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 928.9,
+   "op": 237.1,
+   "ni": 105.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1009.2,
+   "op": 247.2,
+   "ni": 107.3
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "name": "ARQT",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "ARCUTIS BIOTHERAPEUTICS, INC.",
+ "code": "ARQT",
+ "cik": [
+  "0001787306"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 0.0,
+   "op": -136.6,
+   "ni": -135.7,
+   "assets": 298.3,
+   "liab": 27.6,
+   "equity": 270.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 0.0,
+   "op": -206.5,
+   "ni": -206.4,
+   "assets": 408.2,
+   "liab": 110.5,
+   "equity": 297.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3.7,
+   "op": -301.6,
+   "ni": -311.5,
+   "assets": 449.3,
+   "liab": 239.7,
+   "equity": 209.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 59.6,
+   "op": -241.1,
+   "ni": -262.1,
+   "assets": 341.4,
+   "liab": 252.7,
+   "equity": 88.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 166.5,
+   "op": -128.4,
+   "ni": -140.0,
+   "assets": 348.9,
+   "liab": 191.3,
+   "equity": 157.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 372.1,
+   "op": -12.2,
+   "ni": -16.1,
+   "assets": 433.0,
+   "liab": 243.5,
+   "equity": 189.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 49.6,
+   "op": -31.6,
+   "ni": -35.4,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 30.9,
+   "op": -50.1,
+   "ni": -52.3
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 44.8,
+   "op": -39.1,
+   "ni": -41.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 63.8,
+   "op": -24.5,
+   "ni": -25.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 81.5,
+   "op": -14.6,
+   "ni": -15.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 99.2,
+   "op": 8.5,
+   "ni": 7.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 127.5,
+   "op": 18.4,
+   "ni": 17.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 105.4,
+   "op": -9.1,
+   "ni": -11.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 129.9,
+   "op": 16.4,
+   "ni": 15.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 143.9,
+   "op": 9.4,
+   "ni": 8.8
+  }
+ ]
+}

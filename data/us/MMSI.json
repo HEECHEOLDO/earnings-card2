@@ -1,0 +1,220 @@
+{
+ "name": "MMSI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "MERIT MEDICAL SYSTEMS INC",
+ "code": "MMSI",
+ "cik": [
+  "0000856982"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 603.8,
+   "op": 34.9,
+   "ni": 20.1,
+   "assets": 942.8,
+   "liab": 444.6,
+   "equity": 498.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 727.9,
+   "op": 33.1,
+   "ni": 27.5,
+   "assets": 1111.8,
+   "liab": 435.5,
+   "equity": 676.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 882.8,
+   "op": 58.6,
+   "ni": 42.0,
+   "assets": 1620.0,
+   "liab": 687.2,
+   "equity": 932.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 994.9,
+   "op": 15.4,
+   "ni": 5.5,
+   "assets": 1757.3,
+   "liab": 807.4,
+   "equity": 949.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 963.9,
+   "op": -1.6,
+   "ni": -9.8,
+   "assets": 1664.4,
+   "liab": 705.8,
+   "equity": 958.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1074.8,
+   "op": 60.9,
+   "ni": 48.5,
+   "assets": 1648.3,
+   "liab": 608.5,
+   "equity": 1039.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1151.0,
+   "op": 87.6,
+   "ni": 74.5,
+   "assets": 1664.0,
+   "liab": 519.6,
+   "equity": 1144.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1257.4,
+   "op": 123.9,
+   "ni": 94.4,
+   "assets": 2325.2,
+   "liab": 1123.2,
+   "equity": 1202.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1356.5,
+   "op": 155.7,
+   "ni": 120.4,
+   "assets": 2418.6,
+   "liab": 1039.2,
+   "equity": 1379.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1515.9,
+   "op": 184.7,
+   "ni": 128.5,
+   "assets": 2685.9,
+   "liab": 1101.6,
+   "equity": 1584.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 338.0,
+   "op": 45.9,
+   "ni": 35.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 339.8,
+   "op": 37.3,
+   "ni": 28.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 355.2,
+   "op": 36.6,
+   "ni": 27.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 355.4,
+   "op": 41.0,
+   "ni": 30.1
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 382.5,
+   "op": 46.9,
+   "ni": 32.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 384.2,
+   "op": 42.6,
+   "ni": 27.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 393.9,
+   "op": 54.2,
+   "ni": 38.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 381.9,
+   "op": 44.2,
+   "ni": 41.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 418.8,
+   "op": 60.4,
+   "ni": 38.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 416.2,
+   "op": 58.8,
+   "ni": 42.3
+  }
+ ]
+}

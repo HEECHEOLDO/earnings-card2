@@ -1,0 +1,220 @@
+{
+ "name": "DXC",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "DXC TECHNOLOGY COMPANY",
+ "code": "DXC",
+ "cik": [
+  "0001688568"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 3,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 7607.0,
+   "op": 618.0,
+   "ni": -123.0,
+   "assets": 8663.0,
+   "liab": 6497.0,
+   "equity": 2166.0,
+   "dps": 0.56,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.28
+  },
+  {
+   "p": 2018,
+   "rev": 21733.0,
+   "op": 2989.0,
+   "ni": 1751.0,
+   "assets": 33921.0,
+   "liab": 20084.0,
+   "equity": 13837.0,
+   "dps": 0.72,
+   "payout": 9.9,
+   "yield": null,
+   "dps_adj": 0.72
+  },
+  {
+   "p": 2019,
+   "rev": 20753.0,
+   "op": 3269.0,
+   "ni": 1257.0,
+   "assets": 29574.0,
+   "liab": 17849.0,
+   "equity": 11725.0,
+   "dps": 0.76,
+   "payout": 16.7,
+   "yield": null,
+   "dps_adj": 0.76
+  },
+  {
+   "p": 2020,
+   "rev": 19577.0,
+   "op": 2061.0,
+   "ni": -5369.0,
+   "assets": 26006.0,
+   "liab": 20877.0,
+   "equity": 5129.0,
+   "dps": 0.84,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.84
+  },
+  {
+   "p": 2021,
+   "rev": 17729.0,
+   "op": 1102.0,
+   "ni": -149.0,
+   "assets": 22038.0,
+   "liab": 16730.0,
+   "equity": 5308.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 16265.0,
+   "op": 1375.0,
+   "ni": 718.0,
+   "assets": 20139.0,
+   "liab": 14764.0,
+   "equity": 5375.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 14430.0,
+   "op": 1136.0,
+   "ni": -568.0,
+   "assets": 15845.0,
+   "liab": 12025.0,
+   "equity": 3820.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 13667.0,
+   "op": 1009.0,
+   "ni": 91.0,
+   "assets": 13871.0,
+   "liab": 10805.0,
+   "equity": 3066.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 12871.0,
+   "op": 1019.0,
+   "ni": 389.0,
+   "assets": 13205.0,
+   "liab": 9715.0,
+   "equity": 3336.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 12644.0,
+   "op": 970.0,
+   "ni": 18.0,
+   "assets": 12210.0,
+   "liab": 8891.0,
+   "equity": 3319.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3236.0,
+   "op": 224.0,
+   "ni": 26.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3241.0,
+   "op": 279.0,
+   "ni": 42.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 3225.0,
+   "op": 286.0,
+   "ni": 57.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 3169.0,
+   "op": 230.0,
+   "ni": 264.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3159.0,
+   "op": 216.0,
+   "ni": 16.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 3161.0,
+   "op": 254.0,
+   "ni": 36.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 3194.0,
+   "op": 263.0,
+   "ni": 107.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 3130.0,
+   "op": 237.0,
+   "ni": -141.0
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 2999.0,
+   "op": 150.0,
+   "ni": 122.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 3034.0,
+   "op": 187.0,
+   "ni": 24.0
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "CLF",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CLEVELAND-CLIFFS INC.",
+ "code": "CLF",
+ "cik": [
+  "0000764065"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1554.5,
+   "op": 130.7,
+   "ni": 174.1,
+   "assets": 1923.9,
+   "liab": 3254.4,
+   "equity": -1330.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2017,
+   "rev": 1866.0,
+   "op": 390.2,
+   "ni": 367.0,
+   "assets": 2953.4,
+   "liab": 3400.3,
+   "equity": -445.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2018,
+   "rev": 2332.0,
+   "op": 673.0,
+   "ni": 1128.0,
+   "assets": 3529.6,
+   "liab": 3105.4,
+   "equity": 424.0,
+   "dps": 0.05,
+   "payout": 1.3,
+   "yield": null,
+   "dps_adj": 0.05
+  },
+  {
+   "p": 2019,
+   "rev": 1990.0,
+   "op": 429.0,
+   "ni": 293.0,
+   "assets": 3504.0,
+   "liab": 3146.0,
+   "equity": 358.0,
+   "dps": 0.27,
+   "payout": 24.6,
+   "yield": null,
+   "dps_adj": 0.27
+  },
+  {
+   "p": 2020,
+   "rev": 5354.0,
+   "op": -142.0,
+   "ni": -122.0,
+   "assets": 16771.0,
+   "liab": 13692.0,
+   "equity": 2341.0,
+   "dps": 0.06,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.06
+  },
+  {
+   "p": 2021,
+   "rev": 20444.0,
+   "op": 4012.0,
+   "ni": 2988.0,
+   "assets": 18975.0,
+   "liab": 13201.0,
+   "equity": 5774.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 22989.0,
+   "op": 1939.0,
+   "ni": 1335.0,
+   "assets": 18755.0,
+   "liab": 10713.0,
+   "equity": 8032.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 21996.0,
+   "op": 659.0,
+   "ni": 385.0,
+   "assets": 17537.0,
+   "liab": 9415.0,
+   "equity": 8098.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 19185.0,
+   "op": -763.0,
+   "ni": -760.0,
+   "assets": 20947.0,
+   "liab": 14080.0,
+   "equity": 6867.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 18610.0,
+   "op": -1579.0,
+   "ni": -1478.0,
+   "assets": 20012.0,
+   "liab": 13689.0,
+   "equity": 6323.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 5092.0,
+   "op": 6.0,
+   "ni": 2.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 4569.0,
+   "op": -261.0,
+   "ni": -244.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4325.0,
+   "op": -463.0,
+   "ni": -445.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 4629.0,
+   "op": -543.0,
+   "ni": -498.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 4934.0,
+   "op": -501.0,
+   "ni": -486.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 4734.0,
+   "op": -204.0,
+   "ni": -251.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 4313.0,
+   "op": -331.0,
+   "ni": -243.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 4922.0,
+   "op": -213.0,
+   "ni": -237.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 5226.0,
+   "op": -49.0,
+   "ni": -145.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 5612.0,
+   "op": 311.0,
+   "ni": 152.0
+  }
+ ]
+}

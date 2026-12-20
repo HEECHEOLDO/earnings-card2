@@ -1,0 +1,220 @@
+{
+ "name": "CACI",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CACI International Inc",
+ "code": "CACI",
+ "cik": [
+  "0000016058"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 6,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 4354.6,
+   "op": 297.3,
+   "ni": 163.7,
+   "assets": 3911.1,
+   "liab": 2117.4,
+   "equity": 1793.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 4467.9,
+   "op": 340.7,
+   "ni": 301.2,
+   "assets": 4034.2,
+   "liab": 1927.3,
+   "equity": 2106.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 4986.3,
+   "op": 377.9,
+   "ni": 265.6,
+   "assets": 5086.8,
+   "liab": 2715.4,
+   "equity": 2371.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 5720.0,
+   "op": 457.7,
+   "ni": 321.5,
+   "assets": 5542.5,
+   "liab": 2881.2,
+   "equity": 2661.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 6044.1,
+   "op": 539.5,
+   "ni": 457.4,
+   "assets": 6172.4,
+   "liab": 3507.1,
+   "equity": 2665.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 6202.9,
+   "op": 496.3,
+   "ni": 366.8,
+   "assets": 6629.4,
+   "liab": 3575.9,
+   "equity": 3053.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 6702.5,
+   "op": 567.5,
+   "ni": 384.7,
+   "assets": 6600.8,
+   "liab": 3376.5,
+   "equity": 3235.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 7659.8,
+   "op": 649.7,
+   "ni": 419.9,
+   "assets": 6796.1,
+   "liab": 3277.9,
+   "equity": 3728.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 8627.8,
+   "op": 764.2,
+   "ni": 499.8,
+   "assets": 8647.6,
+   "liab": 4753.7,
+   "equity": 4025.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 9567.8,
+   "op": 919.8,
+   "ni": 535.8,
+   "assets": 11947.5,
+   "liab": 7320.8,
+   "equity": 4626.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 2038.3,
+   "op": 197.8,
+   "ni": 134.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 2056.9,
+   "op": 179.8,
+   "ni": 120.2
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 2099.8,
+   "op": 181.3,
+   "ni": 109.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2167.0,
+   "op": 196.4,
+   "ni": 111.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 2304.1,
+   "op": 206.7,
+   "ni": 157.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 2287.6,
+   "op": 212.3,
+   "ni": 124.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 2220.1,
+   "op": 206.5,
+   "ni": 123.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2351.0,
+   "op": 228.9,
+   "ni": 130.4
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 2709.1,
+   "op": 272.2,
+   "ni": 156.8
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 2474.6,
+   "op": 247.5,
+   "ni": 130.4
+  }
+ ]
+}

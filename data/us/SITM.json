@@ -1,0 +1,194 @@
+{
+ "name": "SITM",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SiTime Corporation",
+ "code": "SITM",
+ "cik": [
+  "0001451809"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 85.2,
+   "op": -7.8,
+   "ni": -9.3,
+   "assets": 72.7,
+   "liab": 61.7,
+   "equity": 11.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 84.1,
+   "op": -4.9,
+   "ni": -6.6,
+   "assets": 123.4,
+   "liab": 61.3,
+   "equity": 62.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 116.2,
+   "op": -8.6,
+   "ni": -9.4,
+   "assets": 136.0,
+   "liab": 26.1,
+   "equity": 109.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 218.8,
+   "op": 32.8,
+   "ni": 32.3,
+   "assets": 678.2,
+   "liab": 45.7,
+   "equity": 632.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 283.6,
+   "op": 16.1,
+   "ni": 23.3,
+   "assets": 750.6,
+   "liab": 42.1,
+   "equity": 708.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 144.0,
+   "op": -107.2,
+   "ni": -80.5,
+   "assets": 951.7,
+   "liab": 243.6,
+   "equity": 708.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 202.7,
+   "op": -115.2,
+   "ni": -93.6,
+   "assets": 885.0,
+   "liab": 185.2,
+   "equity": 699.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 326.7,
+   "op": -67.0,
+   "ni": -42.9,
+   "assets": 1294.7,
+   "liab": 138.5,
+   "equity": 1156.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 43.9,
+   "op": -32.3,
+   "ni": -26.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 57.7,
+   "op": -24.9,
+   "ni": -19.3
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 68.1,
+   "op": -23.0,
+   "ni": -18.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 60.3,
+   "op": -28.1,
+   "ni": -23.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 69.5,
+   "op": -24.6,
+   "ni": -20.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 83.6,
+   "op": -16.0,
+   "ni": -8.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 113.3,
+   "op": 1.8,
+   "ni": 9.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 113.6,
+   "op": -12.3,
+   "ni": -5.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 157.4,
+   "op": 8.2,
+   "ni": 18.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 298.7,
+   "op": 8.3,
+   "ni": 4.4
+  }
+ ]
+}

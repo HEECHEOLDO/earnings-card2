@@ -1,0 +1,220 @@
+{
+ "name": "FLS",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "FLOWSERVE CORP",
+ "code": "FLS",
+ "cik": [
+  "0000030625"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3990.5,
+   "op": 276.7,
+   "ni": 132.5,
+   "assets": 4708.9,
+   "liab": null,
+   "equity": 1637.4,
+   "dps": 0.76,
+   "payout": 73.8,
+   "yield": null,
+   "dps_adj": 0.76
+  },
+  {
+   "p": 2017,
+   "rev": 3660.8,
+   "op": 341.1,
+   "ni": 2.7,
+   "assets": 4910.5,
+   "liab": null,
+   "equity": 1658.5,
+   "dps": 0.76,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.76
+  },
+  {
+   "p": 2018,
+   "rev": 3835.7,
+   "op": 227.7,
+   "ni": 104.5,
+   "assets": 4649.4,
+   "liab": null,
+   "equity": 1632.0,
+   "dps": 0.76,
+   "payout": 95.1,
+   "yield": null,
+   "dps_adj": 0.76
+  },
+  {
+   "p": 2019,
+   "rev": 3939.7,
+   "op": 386.6,
+   "ni": 238.8,
+   "assets": 4938.3,
+   "liab": null,
+   "equity": 1772.3,
+   "dps": 0.76,
+   "payout": 41.7,
+   "yield": null,
+   "dps_adj": 0.76
+  },
+  {
+   "p": 2020,
+   "rev": 3728.1,
+   "op": 250.3,
+   "ni": 130.4,
+   "assets": 5314.7,
+   "liab": null,
+   "equity": 1761.3,
+   "dps": 0.8,
+   "payout": 79.9,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2021,
+   "rev": 3541.1,
+   "op": 270.8,
+   "ni": 125.9,
+   "assets": 4749.8,
+   "liab": null,
+   "equity": 1837.3,
+   "dps": 0.8,
+   "payout": 83.1,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2022,
+   "rev": 3615.1,
+   "op": 197.2,
+   "ni": 188.7,
+   "assets": 4790.6,
+   "liab": null,
+   "equity": 1858.6,
+   "dps": 0.8,
+   "payout": 55.4,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2023,
+   "rev": 4320.6,
+   "op": 333.6,
+   "ni": 186.7,
+   "assets": 5108.7,
+   "liab": null,
+   "equity": 1975.1,
+   "dps": 0.8,
+   "payout": 56.2,
+   "yield": null,
+   "dps_adj": 0.8
+  },
+  {
+   "p": 2024,
+   "rev": 4557.8,
+   "op": 462.3,
+   "ni": 282.8,
+   "assets": 5500.8,
+   "liab": null,
+   "equity": 2051.7,
+   "dps": 0.84,
+   "payout": 39.1,
+   "yield": null,
+   "dps_adj": 0.84
+  },
+  {
+   "p": 2025,
+   "rev": 4729.3,
+   "op": 399.9,
+   "ni": 346.2,
+   "assets": 5708.2,
+   "liab": null,
+   "equity": 2254.3,
+   "dps": 0.84,
+   "payout": 31.7,
+   "yield": null,
+   "dps_adj": 0.84
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1156.9,
+   "op": 121.3,
+   "ni": 72.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1133.1,
+   "op": 103.2,
+   "ni": 58.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1180.3,
+   "op": 124.7,
+   "ni": 77.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1144.5,
+   "op": 131.9,
+   "ni": 73.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1188.1,
+   "op": 146.6,
+   "ni": 81.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1174.4,
+   "op": 79.3,
+   "ni": 219.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1222.2,
+   "op": 42.2,
+   "ni": -29.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1068.3,
+   "op": 119.4,
+   "ni": 81.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1169.2,
+   "op": 151.4,
+   "ni": 99.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1237.8,
+   "op": 154.6,
+   "ni": 103.0
+  }
+ ]
+}

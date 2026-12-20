@@ -1,0 +1,223 @@
+{
+ "name": "TRLN",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "TREELINE BIOSCIENCES, INC.",
+ "code": "TRLN",
+ "cik": [
+  "0001162194"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 104.4,
+   "op": -73.2,
+   "ni": -76.0,
+   "assets": 306.4,
+   "liab": 253.2,
+   "equity": 53.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 101.9,
+   "op": -58.4,
+   "ni": -60.5,
+   "assets": 287.7,
+   "liab": 256.4,
+   "equity": 30.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 113.0,
+   "op": -48.2,
+   "ni": -59.0,
+   "assets": 303.6,
+   "liab": 231.5,
+   "equity": 72.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 117.2,
+   "op": -51.8,
+   "ni": -64.8,
+   "assets": 264.8,
+   "liab": 111.2,
+   "equity": 153.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 138.1,
+   "op": -51.0,
+   "ni": -53.0,
+   "assets": 324.8,
+   "liab": 185.7,
+   "equity": 139.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 130.6,
+   "op": -67.5,
+   "ni": -59.2,
+   "assets": 275.2,
+   "liab": 180.6,
+   "equity": 94.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 97.9,
+   "op": -116.2,
+   "ni": -190.1,
+   "assets": 390.3,
+   "liab": 160.5,
+   "equity": -81.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 106.3,
+   "op": -76.6,
+   "ni": -74.7,
+   "assets": 323.1,
+   "liab": 159.9,
+   "equity": -148.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 91.0,
+   "op": -127.5,
+   "ni": -138.9,
+   "assets": 612.3,
+   "liab": 140.6,
+   "equity": 471.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 85.3,
+   "op": -110.2,
+   "ni": -74.9,
+   "assets": 567.8,
+   "liab": 143.5,
+   "equity": 424.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 22.5,
+   "op": -30.3,
+   "ni": -45.7,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 22.1,
+   "op": -26.7,
+   "ni": -26.9,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 0.9,
+   "op": -10.3,
+   "ni": -34.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 20.2,
+   "op": -27.0,
+   "ni": -26.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 21.8,
+   "op": -25.7,
+   "ni": -33.5
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 19.6,
+   "op": -32.9,
+   "ni": -34.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 23.8,
+   "op": -24.6,
+   "ni": 19.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 21.1,
+   "op": -12.5,
+   "ni": 127.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 20.1,
+   "op": -25.4,
+   "ni": -26.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 19.4,
+   "op": -19.8,
+   "ni": 13.5
+  }
+ ]
+}

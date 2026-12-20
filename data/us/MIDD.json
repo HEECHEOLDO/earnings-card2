@@ -1,0 +1,221 @@
+{
+ "name": "MIDD",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "THE MIDDLEBY CORPORATION",
+ "code": "MIDD",
+ "cik": [
+  "0000769520"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2267.9,
+   "op": 419.0,
+   "ni": 284.2,
+   "assets": 2917.1,
+   "liab": null,
+   "equity": 1265.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 2335.5,
+   "op": 378.6,
+   "ni": 298.1,
+   "assets": 3339.7,
+   "liab": null,
+   "equity": 1361.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 2722.9,
+   "op": 446.0,
+   "ni": 317.2,
+   "assets": 4549.8,
+   "liab": null,
+   "equity": 1665.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2959.4,
+   "op": 514.0,
+   "ni": 352.2,
+   "assets": 5002.1,
+   "liab": null,
+   "equity": 1946.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 2513.3,
+   "op": 324.4,
+   "ni": 207.3,
+   "assets": 5202.5,
+   "liab": null,
+   "equity": 1976.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3250.8,
+   "op": 630.0,
+   "ni": 488.5,
+   "assets": 6383.6,
+   "liab": null,
+   "equity": 2494.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4032.9,
+   "op": 639.6,
+   "ni": 436.6,
+   "assets": 6874.9,
+   "liab": null,
+   "equity": 2797.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3242.1,
+   "op": 652.4,
+   "ni": 400.9,
+   "assets": 6906.7,
+   "liab": null,
+   "equity": 3249.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3150.2,
+   "op": 644.1,
+   "ni": 428.4,
+   "assets": 7283.2,
+   "liab": null,
+   "equity": 3638.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3201.2,
+   "op": 574.9,
+   "ni": -277.7,
+   "assets": 6315.2,
+   "liab": null,
+   "equity": 2776.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 798.8,
+   "op": 175.7,
+   "ni": 115.4
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 769.6,
+   "op": 173.4,
+   "ni": 114.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 828.8,
+   "op": null,
+   "ni": 112.3
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 730.6,
+   "op": 129.5,
+   "ni": 92.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 796.8,
+   "op": 147.8,
+   "ni": 106.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 606.0,
+   "op": 123.8,
+   "ni": -513.0,
+   "restated": true
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 866.4,
+   "op": null,
+   "ni": 36.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 839.9,
+   "op": 133.4,
+   "ni": -50.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 875.5,
+   "op": 147.7,
+   "ni": 54.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 652.6,
+   "op": 98.7,
+   "ni": -1.6
+  }
+ ]
+}

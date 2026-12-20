@@ -1,0 +1,220 @@
+{
+ "name": "TPC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Tutor Perini Corporation",
+ "code": "TPC",
+ "cik": [
+  "0000077543"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 4973.1,
+   "op": 201.9,
+   "ni": 95.8,
+   "assets": 4038.6,
+   "liab": 2485.6,
+   "equity": 1553.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 4757.2,
+   "op": 179.5,
+   "ni": 148.4,
+   "assets": 4264.1,
+   "liab": 2559.3,
+   "equity": 1704.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 4454.7,
+   "op": 191.9,
+   "ni": 83.4,
+   "assets": 4387.8,
+   "liab": 2599.9,
+   "equity": 1787.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 4450.8,
+   "op": -365.0,
+   "ni": -387.7,
+   "assets": 4485.8,
+   "liab": 3055.3,
+   "equity": 1430.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 5318.8,
+   "op": 262.3,
+   "ni": 108.4,
+   "assets": 5045.6,
+   "liab": 3502.7,
+   "equity": 1542.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 4641.8,
+   "op": 226.8,
+   "ni": 91.9,
+   "assets": 4724.9,
+   "liab": 3051.2,
+   "equity": 1673.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 3790.8,
+   "op": -204.8,
+   "ni": -210.0,
+   "assets": 4542.8,
+   "liab": 3100.8,
+   "equity": 1442.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3880.2,
+   "op": -114.6,
+   "ni": -171.2,
+   "assets": 4429.9,
+   "liab": 3145.9,
+   "equity": 1283.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 4326.9,
+   "op": -103.8,
+   "ni": -163.7,
+   "assets": 4242.7,
+   "liab": 3084.1,
+   "equity": 1158.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 5543.0,
+   "op": 232.0,
+   "ni": 80.4,
+   "assets": 5160.4,
+   "liab": 3897.8,
+   "equity": 1262.7,
+   "dps": 0.06,
+   "payout": 3.9,
+   "yield": null,
+   "dps_adj": 0.06
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1127.5,
+   "op": 40.5,
+   "ni": 0.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1082.8,
+   "op": -106.8,
+   "ni": -100.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1067.6,
+   "op": -86.2,
+   "ni": -79.4
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1246.6,
+   "op": 65.3,
+   "ni": 28.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1373.7,
+   "op": 76.4,
+   "ni": 20.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1415.4,
+   "op": 40.1,
+   "ni": 3.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1507.4,
+   "op": 50.1,
+   "ni": 28.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1389.5,
+   "op": 59.2,
+   "ni": 25.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1637.0,
+   "op": 117.7,
+   "ni": 65.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1720.3,
+   "op": 125.4,
+   "ni": 20.7
+  }
+ ]
+}

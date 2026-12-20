@@ -1,0 +1,220 @@
+{
+ "name": "PENN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PENN Entertainment, Inc.",
+ "code": "PENN",
+ "cik": [
+  "0000921738"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3034.4,
+   "op": 543.0,
+   "ni": 109.3,
+   "assets": 4974.5,
+   "liab": null,
+   "equity": -543.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 3148.0,
+   "op": 445.7,
+   "ni": 473.4,
+   "assets": 5234.8,
+   "liab": 5308.0,
+   "equity": -73.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3587.9,
+   "op": 634.1,
+   "ni": 93.5,
+   "assets": 10961.0,
+   "liab": 11607.9,
+   "equity": 731.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 5301.4,
+   "op": 571.9,
+   "ni": 43.9,
+   "assets": 14194.5,
+   "liab": 12342.6,
+   "equity": 1851.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3578.7,
+   "op": -410.2,
+   "ni": -669.5,
+   "assets": 14667.3,
+   "liab": 12011.5,
+   "equity": 2655.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 5905.0,
+   "op": 1059.6,
+   "ni": 420.8,
+   "assets": 16872.1,
+   "liab": 12775.0,
+   "equity": 4097.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 6401.7,
+   "op": 974.0,
+   "ni": 222.1,
+   "assets": 17502.1,
+   "liab": 13905.5,
+   "equity": 3596.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 6362.9,
+   "op": -690.2,
+   "ni": -490.0,
+   "assets": 16064.2,
+   "liab": 12864.6,
+   "equity": 3199.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 6578.1,
+   "op": 72.5,
+   "ni": -311.5,
+   "assets": 15261.7,
+   "liab": 12403.3,
+   "equity": 2858.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 6961.0,
+   "op": -673.6,
+   "ni": -843.1,
+   "assets": 14268.5,
+   "liab": 12441.0,
+   "equity": 1827.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 1606.9,
+   "op": -21.4,
+   "ni": -114.7
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1663.0,
+   "op": 74.5,
+   "ni": -26.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1639.2,
+   "op": 67.5,
+   "ni": -36.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1672.5,
+   "op": 42.8,
+   "ni": 111.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1765.0,
+   "op": 77.5,
+   "ni": -17.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1717.3,
+   "op": -776.4,
+   "ni": -864.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1806.2,
+   "op": -17.5,
+   "ni": -72.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1779.1,
+   "op": 97.1,
+   "ni": -2.3
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1857.4,
+   "op": 131.7,
+   "ni": 33.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1840.0,
+   "op": 127.3,
+   "ni": 33.0
+  }
+ ]
+}

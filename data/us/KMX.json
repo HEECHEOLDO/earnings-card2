@@ -1,0 +1,220 @@
+{
+ "name": "KMX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CARMAX, INC.",
+ "code": "KMX",
+ "cik": [
+  "0001170010"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 15875.1,
+   "op": 1006.4,
+   "ni": 627.0,
+   "assets": 16279.4,
+   "liab": 13170.8,
+   "equity": 3108.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 17120.2,
+   "op": 1063.6,
+   "ni": 664.1,
+   "assets": 17486.3,
+   "liab": 14169.4,
+   "equity": 3316.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 18173.1,
+   "op": 1112.8,
+   "ni": 842.4,
+   "assets": 18717.9,
+   "liab": 15360.8,
+   "equity": 3357.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 20320.0,
+   "op": 1161.0,
+   "ni": 888.4,
+   "assets": 21082.2,
+   "liab": 17313.3,
+   "equity": 3768.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 18950.1,
+   "op": 965.3,
+   "ni": 746.9,
+   "assets": 21541.5,
+   "liab": 17176.9,
+   "equity": 4364.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 31900.4,
+   "op": 1492.3,
+   "ni": 1151.3,
+   "assets": 26338.3,
+   "liab": 21102.8,
+   "equity": 5235.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 29684.9,
+   "op": 636.8,
+   "ni": 484.8,
+   "assets": 26182.7,
+   "liab": 20569.7,
+   "equity": 5613.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 26536.0,
+   "op": 641.6,
+   "ni": 479.2,
+   "assets": 27196.8,
+   "liab": 21123.1,
+   "equity": 6073.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 26353.4,
+   "op": 669.4,
+   "ni": 500.6,
+   "assets": 27404.2,
+   "liab": 21161.2,
+   "equity": 6200.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 25881.1,
+   "op": 383.4,
+   "ni": 247.3,
+   "assets": 26068.4,
+   "liab": 19763.8,
+   "equity": 6304.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 7113.4,
+   "op": 206.6,
+   "ni": 152.4
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 7013.5,
+   "op": 177.8,
+   "ni": 132.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 6223.4,
+   "op": 166.5,
+   "ni": 125.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 6003.1,
+   "op": 118.4,
+   "ni": 89.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 7546.5,
+   "op": 283.1,
+   "ni": 210.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 6594.7,
+   "op": 127.1,
+   "ni": 95.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 5793.9,
+   "op": 83.9,
+   "ni": 62.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 5946.0,
+   "op": -110.7,
+   "ni": -120.7
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 8013.5,
+   "op": 258.6,
+   "ni": 185.6
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 7877.9,
+   "op": 223.1,
+   "ni": 165.3
+  }
+ ]
+}

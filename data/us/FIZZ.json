@@ -1,0 +1,220 @@
+{
+ "name": "FIZZ",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "National Beverage Corp.",
+ "code": "FIZZ",
+ "cik": [
+  "0000069891"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 4,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 826.9,
+   "op": null,
+   "ni": 107.0,
+   "assets": 354.0,
+   "liab": null,
+   "equity": 245.6,
+   "dps": null,
+   "payout": 65.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 975.7,
+   "op": 204.2,
+   "ni": 149.8,
+   "assets": 458.8,
+   "liab": null,
+   "equity": 331.4,
+   "dps": null,
+   "payout": 46.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1014.1,
+   "op": 179.9,
+   "ni": 140.9,
+   "assets": 452.2,
+   "liab": 120.6,
+   "equity": 331.6,
+   "dps": null,
+   "payout": 96.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1000.4,
+   "op": 165.7,
+   "ni": 130.0,
+   "assets": 648.6,
+   "liab": 196.3,
+   "equity": 452.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1072.2,
+   "op": 227.8,
+   "ni": 174.1,
+   "assets": 557.2,
+   "liab": 201.2,
+   "equity": 356.0,
+   "dps": null,
+   "payout": 160.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1138.0,
+   "op": 207.9,
+   "ni": 158.5,
+   "assets": 467.8,
+   "liab": 228.4,
+   "equity": 239.4,
+   "dps": null,
+   "payout": 176.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1172.9,
+   "op": 186.7,
+   "ni": 142.2,
+   "assets": 574.3,
+   "liab": 201.9,
+   "equity": 372.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1191.7,
+   "op": 218.5,
+   "ni": 176.7,
+   "assets": 770.2,
+   "liab": 210.6,
+   "equity": 559.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1201.4,
+   "op": 235.5,
+   "ni": 186.8,
+   "assets": 672.9,
+   "liab": 228.9,
+   "equity": 551.3,
+   "dps": null,
+   "payout": 162.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1180.6,
+   "op": 230.1,
+   "ni": 183.6,
+   "assets": 596.8,
+   "liab": 199.3,
+   "equity": 397.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 329.5,
+   "op": 69.5,
+   "ni": 56.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 291.2,
+   "op": 57.9,
+   "ni": 45.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 267.1,
+   "op": 50.6,
+   "ni": 39.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 313.6,
+   "op": 57.5,
+   "ni": 44.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 330.5,
+   "op": 70.8,
+   "ni": 55.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 288.3,
+   "op": 58.0,
+   "ni": 46.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 264.6,
+   "op": 51.1,
+   "ni": 41.2
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 297.1,
+   "op": 50.1,
+   "ni": 40.3
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 330.7,
+   "op": 58.5,
+   "ni": 47.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 310.9,
+   "op": 43.0,
+   "ni": 33.6
+  }
+ ]
+}

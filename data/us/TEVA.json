@@ -1,0 +1,220 @@
+{
+ "name": "TEVA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TEVA PHARMACEUTICAL INDUSTRIES LIMITED",
+ "code": "TEVA",
+ "cik": [
+  "0000818686"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 21903.0,
+   "op": 2154.0,
+   "ni": 329.0,
+   "assets": 93057.0,
+   "liab": 58064.0,
+   "equity": 34993.0,
+   "dps": 1.36,
+   "payout": 396.0,
+   "yield": null,
+   "dps_adj": 1.36
+  },
+  {
+   "p": 2017,
+   "rev": 22385.0,
+   "op": -17484.0,
+   "ni": -16265.0,
+   "assets": 70615.0,
+   "liab": 51870.0,
+   "equity": 18745.0,
+   "dps": 0.85,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.85
+  },
+  {
+   "p": 2018,
+   "rev": 18271.0,
+   "op": -1637.0,
+   "ni": -2150.0,
+   "assets": 60683.0,
+   "liab": 44889.0,
+   "equity": 15794.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2019,
+   "rev": 16887.0,
+   "op": -443.0,
+   "ni": -999.0,
+   "assets": 57470.0,
+   "liab": 42407.0,
+   "equity": 15063.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2020,
+   "rev": 16659.0,
+   "op": -3572.0,
+   "ni": -3990.0,
+   "assets": 50640.0,
+   "liab": 39579.0,
+   "equity": 11061.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 15878.0,
+   "op": 1716.0,
+   "ni": 417.0,
+   "assets": 47666.0,
+   "liab": 36422.0,
+   "equity": 11244.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 14925.0,
+   "op": -2197.0,
+   "ni": -2446.0,
+   "assets": 44011.0,
+   "liab": 35413.0,
+   "equity": 8598.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 15846.0,
+   "op": 433.0,
+   "ni": -559.0,
+   "assets": 43479.0,
+   "liab": 35353.0,
+   "equity": 8126.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 16544.0,
+   "op": -303.0,
+   "ni": -1639.0,
+   "assets": 39326.0,
+   "liab": 33606.0,
+   "equity": 5380.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 17258.0,
+   "op": 2157.0,
+   "ni": 1410.0,
+   "assets": 40748.0,
+   "liab": 32834.0,
+   "equity": 7914.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 4164.0,
+   "op": -5.0,
+   "ni": -846.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 4332.0,
+   "op": -51.0,
+   "ni": -437.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4229.0,
+   "op": -29.0,
+   "ni": -217.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 3891.0,
+   "op": 519.0,
+   "ni": 214.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 4176.0,
+   "op": 455.0,
+   "ni": 282.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 4480.0,
+   "op": 882.0,
+   "ni": 433.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1500.0,
+   "op": null,
+   "ni": null
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 3982.0,
+   "op": 652.0,
+   "ni": 369.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 4142.0,
+   "op": -231.0,
+   "ni": -576.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 4395.0,
+   "op": 714.0,
+   "ni": 233.0
+  }
+ ]
+}

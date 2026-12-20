@@ -1,0 +1,220 @@
+{
+ "name": "ATR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "AptarGroup, Inc",
+ "code": "ATR",
+ "cik": [
+  "0000896622"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 2330.9,
+   "op": 313.7,
+   "ni": 205.6,
+   "assets": 2606.8,
+   "liab": null,
+   "equity": 1174.2,
+   "dps": 1.22,
+   "payout": 37.3,
+   "yield": null,
+   "dps_adj": 1.22
+  },
+  {
+   "p": 2017,
+   "rev": 2469.3,
+   "op": 323.5,
+   "ni": 220.0,
+   "assets": 3137.8,
+   "liab": null,
+   "equity": 1312.0,
+   "dps": 1.28,
+   "payout": 36.3,
+   "yield": null,
+   "dps_adj": 1.28
+  },
+  {
+   "p": 2018,
+   "rev": 2764.8,
+   "op": 286.3,
+   "ni": 194.8,
+   "assets": 3377.7,
+   "liab": null,
+   "equity": 1422.9,
+   "dps": null,
+   "payout": 42.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 2859.7,
+   "op": 371.7,
+   "ni": 242.2,
+   "assets": 3562.1,
+   "liab": null,
+   "equity": 1572.3,
+   "dps": 1.42,
+   "payout": 37.2,
+   "yield": null,
+   "dps_adj": 1.42
+  },
+  {
+   "p": 2020,
+   "rev": 2929.3,
+   "op": 339.5,
+   "ni": 214.1,
+   "assets": 3990.1,
+   "liab": null,
+   "equity": 1850.8,
+   "dps": 1.44,
+   "payout": 43.3,
+   "yield": null,
+   "dps_adj": 1.44
+  },
+  {
+   "p": 2021,
+   "rev": 3227.2,
+   "op": 347.3,
+   "ni": 243.6,
+   "assets": 4141.4,
+   "liab": null,
+   "equity": 1984.6,
+   "dps": 1.5,
+   "payout": 40.4,
+   "yield": null,
+   "dps_adj": 1.5
+  },
+  {
+   "p": 2022,
+   "rev": 3322.2,
+   "op": 379.3,
+   "ni": 239.6,
+   "assets": 4203.5,
+   "liab": null,
+   "equity": 2068.2,
+   "dps": 1.52,
+   "payout": 41.5,
+   "yield": null,
+   "dps_adj": 1.52
+  },
+  {
+   "p": 2023,
+   "rev": 3487.4,
+   "op": 404.0,
+   "ni": 284.2,
+   "assets": 4451.9,
+   "liab": null,
+   "equity": 2321.3,
+   "dps": 1.58,
+   "payout": 36.5,
+   "yield": null,
+   "dps_adj": 1.58
+  },
+  {
+   "p": 2024,
+   "rev": 3582.9,
+   "op": 496.5,
+   "ni": 374.2,
+   "assets": 4432.3,
+   "liab": null,
+   "equity": 2485.9,
+   "dps": 1.72,
+   "payout": 30.5,
+   "yield": null,
+   "dps_adj": 1.72
+  },
+  {
+   "p": 2025,
+   "rev": 3777.2,
+   "op": 501.0,
+   "ni": 392.5,
+   "assets": 5252.7,
+   "liab": null,
+   "equity": 2686.0,
+   "dps": 1.83,
+   "payout": 30.8,
+   "yield": null,
+   "dps_adj": 1.83
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 910.1,
+   "op": 126.0,
+   "ni": 90.5
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 909.3,
+   "op": 138.3,
+   "ni": 99.9
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 848.1,
+   "op": 120.1,
+   "ni": 100.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 887.3,
+   "op": 113.4,
+   "ni": 78.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 966.0,
+   "op": 144.4,
+   "ni": 111.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 961.1,
+   "op": 136.9,
+   "ni": 127.8
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 962.7,
+   "op": 106.3,
+   "ni": 74.3
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 982.9,
+   "op": 107.5,
+   "ni": 72.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1026.5,
+   "op": 126.7,
+   "ni": 88.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1019.1,
+   "op": 135.0,
+   "ni": 32.8
+  }
+ ]
+}

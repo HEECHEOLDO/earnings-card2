@@ -1,0 +1,142 @@
+{
+ "name": "CURB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Curbline Properties Corp.",
+ "code": "CURB",
+ "cik": [
+  "0002027317"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 73.1,
+   "op": 25.7,
+   "ni": 25.7,
+   "assets": null,
+   "liab": null,
+   "equity": 691.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 93.7,
+   "op": 31.0,
+   "ni": 31.0,
+   "assets": 921.6,
+   "liab": 59.0,
+   "equity": 862.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 120.9,
+   "op": 10.3,
+   "ni": 10.3,
+   "assets": 2033.1,
+   "liab": 90.5,
+   "equity": 1942.6,
+   "dps": 0.25,
+   "payout": 256.0,
+   "yield": null,
+   "dps_adj": 0.25
+  },
+  {
+   "p": 2025,
+   "rev": 182.9,
+   "op": 40.2,
+   "ni": 39.9,
+   "assets": 2469.8,
+   "liab": 556.3,
+   "equity": 1913.5,
+   "dps": 0.67,
+   "payout": 194.0,
+   "yield": null,
+   "dps_adj": 0.67
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 28.2,
+   "op": 6.2,
+   "ni": 6.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 29.8,
+   "op": -15.4,
+   "ni": -15.4
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 34.9,
+   "op": 11.5,
+   "ni": 11.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 38.7,
+   "op": 10.7,
+   "ni": 10.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 41.4,
+   "op": 10.5,
+   "ni": 10.4
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 48.6,
+   "op": 9.4,
+   "ni": 9.4
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 54.1,
+   "op": 9.6,
+   "ni": 9.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 58.0,
+   "op": 3.6,
+   "ni": 3.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 63.3,
+   "op": 7.0,
+   "ni": 6.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 71.1,
+   "op": 7.4,
+   "ni": 7.4
+  }
+ ]
+}

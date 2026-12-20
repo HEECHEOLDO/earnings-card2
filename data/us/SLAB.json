@@ -1,0 +1,220 @@
+{
+ "name": "SLAB",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SILICON LABORATORIES INC.",
+ "code": "SLAB",
+ "cik": [
+  "0001038074"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 697.6,
+   "op": 66.3,
+   "ni": 61.5,
+   "assets": 1081.8,
+   "liab": 254.9,
+   "equity": 827.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 768.9,
+   "op": 85.0,
+   "ni": 47.1,
+   "assets": 1535.1,
+   "liab": 582.1,
+   "equity": 953.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 868.3,
+   "op": 85.2,
+   "ni": 83.6,
+   "assets": 1624.4,
+   "liab": 557.1,
+   "equity": 1067.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 473.8,
+   "op": -88.6,
+   "ni": 19.3,
+   "assets": 1674.9,
+   "liab": 559.8,
+   "equity": 1115.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 510.9,
+   "op": -107.1,
+   "ni": 12.5,
+   "assets": 1993.5,
+   "liab": 793.6,
+   "equity": 1199.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 720.9,
+   "op": -32.8,
+   "ni": 2117.4,
+   "assets": 2958.3,
+   "liab": 745.9,
+   "equity": 2212.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1024.1,
+   "op": 119.3,
+   "ni": 91.4,
+   "assets": 2169.4,
+   "liab": 764.4,
+   "equity": 1405.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 782.3,
+   "op": -24.2,
+   "ni": -34.5,
+   "assets": 1443.1,
+   "liab": 234.4,
+   "equity": 1208.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 584.4,
+   "op": -165.5,
+   "ni": -191.0,
+   "assets": 1222.7,
+   "liab": 142.7,
+   "equity": 1080.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 784.8,
+   "op": -70.5,
+   "ni": -64.9,
+   "assets": 1269.3,
+   "liab": 174.9,
+   "equity": 1094.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 145.4,
+   "op": -48.0,
+   "ni": -82.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 166.4,
+   "op": -29.7,
+   "ni": -28.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 166.2,
+   "op": -28.6,
+   "ni": null
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 177.7,
+   "op": -32.1,
+   "ni": -30.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 192.8,
+   "op": -22.9,
+   "ni": -21.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 206.0,
+   "op": -12.3,
+   "ni": -9.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 208.2,
+   "op": -3.3,
+   "ni": -2.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 213.5,
+   "op": -17.1,
+   "ni": -15.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 228.2,
+   "op": -10.7,
+   "ni": -10.6
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 250.9,
+   "op": 8.0,
+   "ni": 8.9
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "BJ",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BJ’S WHOLESALE CLUB HOLDINGS, INC.",
+ "code": "BJ",
+ "cik": [
+  "0001531152"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 2,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 12350.5,
+   "op": 216.0,
+   "ni": 44.2,
+   "assets": 3366.2,
+   "liab": null,
+   "equity": -347.2,
+   "dps": null,
+   "payout": 0.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 12754.6,
+   "op": 220.3,
+   "ni": 50.3,
+   "assets": 3465.0,
+   "liab": null,
+   "equity": -1029.9,
+   "dps": null,
+   "payout": 1462.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 13007.3,
+   "op": 303.5,
+   "ni": 127.3,
+   "assets": 5478.1,
+   "liab": null,
+   "equity": -202.1,
+   "dps": null,
+   "payout": 0.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 13190.7,
+   "op": 352.2,
+   "ni": 187.2,
+   "assets": 5482.3,
+   "liab": null,
+   "equity": -54.3,
+   "dps": null,
+   "payout": 0.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 15430.0,
+   "op": 642.4,
+   "ni": 421.0,
+   "assets": 5710.2,
+   "liab": null,
+   "equity": 319.3,
+   "dps": null,
+   "payout": 0.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 16667.3,
+   "op": 617.3,
+   "ni": 426.7,
+   "assets": 6478.9,
+   "liab": null,
+   "equity": 648.1,
+   "dps": null,
+   "payout": 0.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 19315.2,
+   "op": 738.0,
+   "ni": 513.2,
+   "assets": 6837.2,
+   "liab": null,
+   "equity": 1046.8,
+   "dps": null,
+   "payout": 0.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 19968.7,
+   "op": 800.4,
+   "ni": 523.7,
+   "assets": 7216.2,
+   "liab": null,
+   "equity": 1458.9,
+   "dps": null,
+   "payout": 0.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 20501.8,
+   "op": 772.2,
+   "ni": 534.4,
+   "assets": 7545.8,
+   "liab": 5373.9,
+   "equity": 2171.9,
+   "dps": null,
+   "payout": 0.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 21457.3,
+   "op": 816.6,
+   "ni": 578.4,
+   "assets": 8353.4,
+   "liab": 5943.8,
+   "equity": 2409.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 5205.4,
+   "op": 203.7,
+   "ni": 145.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 5099.4,
+   "op": 229.4,
+   "ni": 155.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 5278.5,
+   "op": 178.4,
+   "ni": 122.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 5153.5,
+   "op": 203.6,
+   "ni": 149.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 5380.2,
+   "op": 216.5,
+   "ni": 150.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 5348.2,
+   "op": 218.4,
+   "ni": 152.1
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 5575.4,
+   "op": 178.1,
+   "ni": 125.9
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 5661.5,
+   "op": 207.9,
+   "ni": 142.7
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 6226.6,
+   "op": 252.4,
+   "ni": 173.9
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 6283.5,
+   "op": 313.8,
+   "ni": 219.5
+  }
+ ]
+}

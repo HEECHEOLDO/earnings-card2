@@ -1,0 +1,220 @@
+{
+ "name": "VRDN",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Viridian Therapeutics, Inc./DE",
+ "code": "VRDN",
+ "cik": [
+  "0001590750"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3.5,
+   "op": -17.0,
+   "ni": -17.3,
+   "assets": 24.8,
+   "liab": 9.7,
+   "equity": -61.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 4.0,
+   "op": -26.5,
+   "ni": -26.5,
+   "assets": 52.5,
+   "liab": 14.0,
+   "equity": 38.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 8.4,
+   "op": -33.1,
+   "ni": -32.7,
+   "assets": 66.1,
+   "liab": 14.8,
+   "equity": 51.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 4.5,
+   "op": -42.0,
+   "ni": -41.9,
+   "assets": 30.3,
+   "liab": 14.5,
+   "equity": 15.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1.1,
+   "op": -110.4,
+   "ni": -110.7,
+   "assets": 131.3,
+   "liab": 11.2,
+   "equity": 120.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3.0,
+   "op": -79.7,
+   "ni": -79.4,
+   "assets": 203.7,
+   "liab": 16.0,
+   "equity": 187.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1.8,
+   "op": -134.3,
+   "ni": -129.9,
+   "assets": 435.1,
+   "liab": 40.0,
+   "equity": 395.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 0.3,
+   "op": -254.4,
+   "ni": -237.7,
+   "assets": 490.4,
+   "liab": 48.4,
+   "equity": 442.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 0.3,
+   "op": -299.0,
+   "ni": -269.9,
+   "assets": 742.4,
+   "liab": 70.8,
+   "equity": 671.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 70.8,
+   "op": -363.4,
+   "ni": -342.6,
+   "assets": 899.4,
+   "liab": 177.3,
+   "equity": 722.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 0.1,
+   "op": -72.2,
+   "ni": -65.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 0.1,
+   "op": -83.5,
+   "ni": -76.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 0.1,
+   "op": -87.5,
+   "ni": -79.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 0.1,
+   "op": -93.9,
+   "ni": -86.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 0.1,
+   "op": -106.8,
+   "ni": -100.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 70.6,
+   "op": -40.0,
+   "ni": -34.6
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 0.1,
+   "op": -122.7,
+   "ni": -120.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.1,
+   "op": -116.2,
+   "ni": -104.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.3,
+   "op": -126.3,
+   "ni": -127.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 25.8,
+   "op": -103.5,
+   "ni": -101.2
+  }
+ ]
+}

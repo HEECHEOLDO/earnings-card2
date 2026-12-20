@@ -1,0 +1,168 @@
+{
+ "name": "TNGX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "TANGO THERAPEUTICS, INC.",
+ "code": "TNGX",
+ "cik": [
+  "0001819133"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 7.7,
+   "op": -52.2,
+   "ni": -52.0,
+   "assets": 207.3,
+   "liab": 168.7,
+   "equity": 38.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 37.0,
+   "op": -58.2,
+   "ni": -58.2,
+   "assets": 500.2,
+   "liab": 155.4,
+   "equity": 344.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 24.9,
+   "op": -111.1,
+   "ni": -108.2,
+   "assets": 436.5,
+   "liab": 187.0,
+   "equity": 249.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 36.5,
+   "op": -114.2,
+   "ni": -101.7,
+   "assets": 402.6,
+   "liab": 149.5,
+   "equity": 253.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 42.1,
+   "op": -145.6,
+   "ni": -130.3,
+   "assets": 316.5,
+   "liab": 117.0,
+   "equity": 199.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 62.4,
+   "op": -111.3,
+   "ni": -101.6,
+   "assets": 398.7,
+   "liab": 52.5,
+   "equity": 346.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 19.9,
+   "op": -29.6,
+   "ni": -25.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 11.6,
+   "op": -32.9,
+   "ni": -29.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4.1,
+   "op": -40.9,
+   "ni": -37.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 5.4,
+   "op": -42.5,
+   "ni": -39.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 3.2,
+   "op": -41.0,
+   "ni": -38.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 53.8,
+   "op": 14.1,
+   "ni": 15.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 0.0,
+   "op": -41.9,
+   "ni": -38.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 0.0,
+   "op": -48.8,
+   "ni": -45.5
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 0.0,
+   "op": -59.8,
+   "ni": -55.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.0,
+   "op": -78.1,
+   "ni": -68.4
+  }
+ ]
+}

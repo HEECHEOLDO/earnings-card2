@@ -1,0 +1,220 @@
+{
+ "name": "SLGN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SILGAN HOLDINGS INC",
+ "code": "SLGN",
+ "cik": [
+  "0000849869"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3612.9,
+   "op": 231.9,
+   "ni": 153.4,
+   "assets": 3149.4,
+   "liab": null,
+   "equity": 469.4,
+   "dps": 0.34,
+   "payout": 26.7,
+   "yield": null,
+   "dps_adj": 0.34
+  },
+  {
+   "p": 2017,
+   "rev": 4089.9,
+   "op": 239.7,
+   "ni": 269.7,
+   "assets": 4645.4,
+   "liab": null,
+   "equity": 766.1,
+   "dps": 0.36,
+   "payout": 15.0,
+   "yield": null,
+   "dps_adj": 0.36
+  },
+  {
+   "p": 2018,
+   "rev": 4448.9,
+   "op": 293.3,
+   "ni": 224.0,
+   "assets": 4579.3,
+   "liab": null,
+   "equity": 881.3,
+   "dps": 0.4,
+   "payout": 19.9,
+   "yield": null,
+   "dps_adj": 0.4
+  },
+  {
+   "p": 2019,
+   "rev": 4489.9,
+   "op": 252.1,
+   "ni": 193.8,
+   "assets": 4931.1,
+   "liab": null,
+   "equity": 1023.3,
+   "dps": 0.44,
+   "payout": 26.2,
+   "yield": null,
+   "dps_adj": 0.44
+  },
+  {
+   "p": 2020,
+   "rev": 4921.9,
+   "op": 407.1,
+   "ni": 308.7,
+   "assets": 6511.6,
+   "liab": null,
+   "equity": 1089.7,
+   "dps": 0.48,
+   "payout": 17.4,
+   "yield": null,
+   "dps_adj": 0.48
+  },
+  {
+   "p": 2021,
+   "rev": 5677.1,
+   "op": 466.3,
+   "ni": 359.1,
+   "assets": 7770.8,
+   "liab": null,
+   "equity": 1562.7,
+   "dps": 0.56,
+   "payout": 17.4,
+   "yield": null,
+   "dps_adj": 0.56
+  },
+  {
+   "p": 2022,
+   "rev": 6411.5,
+   "op": 474.1,
+   "ni": 340.8,
+   "assets": 7345.8,
+   "liab": null,
+   "equity": 1718.3,
+   "dps": 0.64,
+   "payout": 21.1,
+   "yield": null,
+   "dps_adj": 0.64
+  },
+  {
+   "p": 2023,
+   "rev": 5988.2,
+   "op": 422.1,
+   "ni": 326.0,
+   "assets": 7611.2,
+   "liab": null,
+   "equity": 1889.4,
+   "dps": 0.72,
+   "payout": 24.2,
+   "yield": null,
+   "dps_adj": 0.72
+  },
+  {
+   "p": 2024,
+   "rev": 5854.7,
+   "op": 347.7,
+   "ni": 276.4,
+   "assets": 8584.7,
+   "liab": null,
+   "equity": 1989.6,
+   "dps": 0.76,
+   "payout": 29.7,
+   "yield": null,
+   "dps_adj": 0.76
+  },
+  {
+   "p": 2025,
+   "rev": 6483.2,
+   "op": 408.5,
+   "ni": 288.4,
+   "assets": 9397.1,
+   "liab": null,
+   "equity": 2274.3,
+   "dps": 0.8,
+   "payout": 29.7,
+   "yield": null,
+   "dps_adj": 0.8
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1381.4,
+   "op": 100.5,
+   "ni": 76.1
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1745.1,
+   "op": 125.4,
+   "ni": 100.1
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1411.2,
+   "op": 48.7,
+   "ni": 45.1
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 1466.7,
+   "op": 87.6,
+   "ni": 68.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 1539.2,
+   "op": 118.8,
+   "ni": 88.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2008.7,
+   "op": 148.7,
+   "ni": 113.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1468.6,
+   "op": 53.4,
+   "ni": 18.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 1561.3,
+   "op": 84.1,
+   "ni": 63.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1643.3,
+   "op": 103.9,
+   "ni": 75.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 2040.2,
+   "op": 144.4,
+   "ni": 105.0
+  }
+ ]
+}

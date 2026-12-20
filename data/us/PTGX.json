@@ -1,0 +1,207 @@
+{
+ "name": "PTGX",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "PROTAGONIST THERAPEUTICS, INC.",
+ "code": "PTGX",
+ "cik": [
+  "0001377121"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 20.1,
+   "op": -37.9,
+   "ni": -37.0,
+   "assets": 163.7,
+   "liab": 43.1,
+   "equity": 120.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 30.9,
+   "op": -42.3,
+   "ni": -38.9,
+   "assets": 139.5,
+   "liab": 27.0,
+   "equity": 112.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 0.2,
+   "op": -80.5,
+   "ni": -77.2,
+   "assets": 154.9,
+   "liab": 75.0,
+   "equity": 80.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 28.6,
+   "op": -64.5,
+   "ni": -66.2,
+   "assets": 324.5,
+   "liab": 44.9,
+   "equity": 279.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 27.4,
+   "op": -125.8,
+   "ni": -125.6,
+   "assets": 347.7,
+   "liab": 47.7,
+   "equity": 300.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 26.6,
+   "op": -131.4,
+   "ni": -127.4,
+   "assets": 247.9,
+   "liab": 32.3,
+   "equity": 215.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 60.0,
+   "op": -93.7,
+   "ni": -79.0,
+   "assets": 358.0,
+   "liab": 21.3,
+   "equity": 336.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 434.4,
+   "op": 252.8,
+   "ni": 275.2,
+   "assets": 744.7,
+   "liab": 69.4,
+   "equity": 675.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 46.0,
+   "op": -158.1,
+   "ni": -130.1,
+   "assets": 668.2,
+   "liab": 53.5,
+   "equity": 614.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 4.2,
+   "op": -38.8,
+   "ni": -30.6
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 4.7,
+   "op": -41.5,
+   "ni": -33.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 170.6,
+   "op": 126.8,
+   "ni": 131.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 28.3,
+   "op": -19.3,
+   "ni": -11.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 5.5,
+   "op": -42.0,
+   "ni": -34.8
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 4.7,
+   "op": -46.4,
+   "ni": -39.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 7.4,
+   "op": -50.4,
+   "ni": -44.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 56.4,
+   "op": -3.6,
+   "ni": 3.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 213.5,
+   "op": 158.8,
+   "ni": 162.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 274.4,
+   "op": 218.3,
+   "ni": 220.0
+  }
+ ]
+}

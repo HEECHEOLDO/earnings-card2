@@ -1,0 +1,61 @@
+{
+ "name": "HAWK",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "HawkEye 360, Inc.",
+ "code": "HAWK",
+ "cik": [
+  "0001750704"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 23.0,
+   "op": -2.1,
+   "ni": -1.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 26.6,
+   "op": 0.8,
+   "ni": 1.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 32.2,
+   "op": 1.7,
+   "ni": 1.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 49.8,
+   "op": -5.6,
+   "ni": -9.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 49.8,
+   "op": -11.5,
+   "ni": -15.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 59.3,
+   "op": -4.4,
+   "ni": -0.2
+  }
+ ]
+}

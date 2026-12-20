@@ -1,0 +1,220 @@
+{
+ "name": "FTDR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Frontdoor, Inc.",
+ "code": "FTDR",
+ "cik": [
+  "0001727263"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1020.0,
+   "op": 196.0,
+   "ni": 124.0,
+   "assets": null,
+   "liab": null,
+   "equity": 560.0,
+   "dps": null,
+   "payout": 70.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 1157.0,
+   "op": 220.0,
+   "ni": 160.0,
+   "assets": 1416.0,
+   "liab": null,
+   "equity": 661.0,
+   "dps": null,
+   "payout": 39.4,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1258.0,
+   "op": 166.0,
+   "ni": 125.0,
+   "assets": 1041.0,
+   "liab": 1385.0,
+   "equity": -344.0,
+   "dps": null,
+   "payout": 109.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1365.0,
+   "op": 204.0,
+   "ni": 153.0,
+   "assets": 1250.0,
+   "liab": null,
+   "equity": -179.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1474.0,
+   "op": 149.0,
+   "ni": 112.0,
+   "assets": 1405.0,
+   "liab": null,
+   "equity": -61.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1602.0,
+   "op": 168.0,
+   "ni": 128.0,
+   "assets": 1069.0,
+   "liab": null,
+   "equity": 2.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1662.0,
+   "op": 93.0,
+   "ni": 71.0,
+   "assets": 1082.0,
+   "liab": null,
+   "equity": 61.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1780.0,
+   "op": 229.0,
+   "ni": 171.0,
+   "assets": 1089.0,
+   "liab": null,
+   "equity": 136.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1843.0,
+   "op": 309.0,
+   "ni": 235.0,
+   "assets": 2107.0,
+   "liab": null,
+   "equity": 239.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2093.0,
+   "op": 338.0,
+   "ni": 255.0,
+   "assets": 2142.0,
+   "liab": null,
+   "equity": 242.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 542.0,
+   "op": 124.0,
+   "ni": 92.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 540.0,
+   "op": 134.0,
+   "ni": 100.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 383.0,
+   "op": 6.0,
+   "ni": 9.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 426.0,
+   "op": 48.0,
+   "ni": 37.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 617.0,
+   "op": 146.0,
+   "ni": 111.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 618.0,
+   "op": 142.0,
+   "ni": 106.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 432.0,
+   "op": 2.0,
+   "ni": 1.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 451.0,
+   "op": 51.0,
+   "ni": 41.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 645.0,
+   "op": 167.0,
+   "ni": 125.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 655.0,
+   "op": 154.0,
+   "ni": 116.0
+  }
+ ]
+}

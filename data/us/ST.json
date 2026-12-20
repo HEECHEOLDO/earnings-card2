@@ -1,0 +1,220 @@
+{
+ "name": "ST",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "SENSATA TECHNOLOGIES HOLDING PLC",
+ "code": "ST",
+ "cik": [
+  "0001477294"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 3202.3,
+   "op": 492.4,
+   "ni": 262.4,
+   "assets": 6241.0,
+   "liab": 4299.0,
+   "equity": 1942.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 3306.7,
+   "op": 555.8,
+   "ni": 408.4,
+   "assets": 6641.5,
+   "liab": 4295.9,
+   "equity": 2345.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 3521.6,
+   "op": 710.4,
+   "ni": 599.0,
+   "assets": 6797.7,
+   "liab": 4189.3,
+   "equity": 2608.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 3450.6,
+   "op": 556.9,
+   "ni": 282.7,
+   "assets": 6834.5,
+   "liab": 4260.8,
+   "equity": 2573.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3045.6,
+   "op": 337.7,
+   "ni": 164.3,
+   "assets": 7844.2,
+   "liab": 5138.7,
+   "equity": 2705.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3820.8,
+   "op": 633.2,
+   "ni": 363.6,
+   "assets": 8613.8,
+   "liab": 5519.0,
+   "equity": 3094.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4029.3,
+   "op": 670.1,
+   "ni": 310.7,
+   "assets": 8756.2,
+   "liab": 5645.4,
+   "equity": 3110.8,
+   "dps": 0.33,
+   "payout": 16.4,
+   "yield": null,
+   "dps_adj": 0.33
+  },
+  {
+   "p": 2023,
+   "rev": 4054.1,
+   "op": 181.7,
+   "ni": -3.9,
+   "assets": 7681.0,
+   "liab": 4684.7,
+   "equity": 2996.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3932.8,
+   "op": 149.3,
+   "ni": 128.5,
+   "assets": 7143.3,
+   "liab": 4252.8,
+   "equity": 2890.4,
+   "dps": null,
+   "payout": 56.2,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3704.5,
+   "op": 237.5,
+   "ni": 31.3,
+   "assets": 6751.7,
+   "liab": 3966.3,
+   "equity": 2785.4,
+   "dps": null,
+   "payout": 224.9,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1035.5,
+   "op": 129.9,
+   "ni": 71.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 982.8,
+   "op": -199.2,
+   "ni": -25.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 907.7,
+   "op": 73.8,
+   "ni": 5.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 911.3,
+   "op": 122.2,
+   "ni": 69.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 943.4,
+   "op": 138.1,
+   "ni": 60.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 932.0,
+   "op": -122.9,
+   "ni": -162.5
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 917.8,
+   "op": 100.1,
+   "ni": 63.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 934.8,
+   "op": 141.6,
+   "ni": 87.1
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 990.6,
+   "op": 165.4,
+   "ni": 102.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1003.6,
+   "op": 175.3,
+   "ni": 114.2
+  }
+ ]
+}

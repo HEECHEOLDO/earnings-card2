@@ -1,0 +1,220 @@
+{
+ "name": "LNG",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CHENIERE ENERGY, INC.",
+ "code": "LNG",
+ "cik": [
+  "0000003570"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 1283.0,
+   "op": -30.0,
+   "ni": -610.0,
+   "assets": 23703.0,
+   "liab": null,
+   "equity": 839.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 5601.0,
+   "op": 1388.0,
+   "ni": -393.0,
+   "assets": 27906.0,
+   "liab": null,
+   "equity": 1240.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 7987.0,
+   "op": 2024.0,
+   "ni": 471.0,
+   "assets": 31987.0,
+   "liab": null,
+   "equity": 1929.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 9730.0,
+   "op": 2361.0,
+   "ni": 648.0,
+   "assets": 35492.0,
+   "liab": null,
+   "equity": 2435.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 9358.0,
+   "op": 2631.0,
+   "ni": -85.0,
+   "assets": 35697.0,
+   "liab": null,
+   "equity": 2218.0,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2021,
+   "rev": 15864.0,
+   "op": -701.0,
+   "ni": -2343.0,
+   "assets": 39258.0,
+   "liab": null,
+   "equity": -33.0,
+   "dps": 0.33,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.33
+  },
+  {
+   "p": 2022,
+   "rev": 33428.0,
+   "op": 4559.0,
+   "ni": 1428.0,
+   "assets": 41266.0,
+   "liab": null,
+   "equity": -171.0,
+   "dps": 1.385,
+   "payout": 24.4,
+   "yield": null,
+   "dps_adj": 1.385
+  },
+  {
+   "p": 2023,
+   "rev": 20394.0,
+   "op": 15489.0,
+   "ni": 9881.0,
+   "assets": 43076.0,
+   "liab": 34056.0,
+   "equity": 9020.0,
+   "dps": 1.62,
+   "payout": 4.0,
+   "yield": null,
+   "dps_adj": 1.62
+  },
+  {
+   "p": 2024,
+   "rev": 15703.0,
+   "op": 6128.0,
+   "ni": 3252.0,
+   "assets": 43858.0,
+   "liab": 33798.0,
+   "equity": 10053.0,
+   "dps": 1.805,
+   "payout": 12.7,
+   "yield": null,
+   "dps_adj": 1.805
+  },
+  {
+   "p": 2025,
+   "rev": 19976.0,
+   "op": 9112.0,
+   "ni": 5330.0,
+   "assets": 47882.0,
+   "liab": 34804.0,
+   "equity": 12942.0,
+   "dps": null,
+   "payout": 8.5,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 3251.0,
+   "op": 1588.0,
+   "ni": 880.0
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 3763.0,
+   "op": 1647.0,
+   "ni": 893.0
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 4436.0,
+   "op": 1739.0,
+   "ni": 977.0
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 5444.0,
+   "op": 961.0,
+   "ni": 353.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 4641.0,
+   "op": 2530.0,
+   "ni": 1626.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 4441.0,
+   "op": 1817.0,
+   "ni": 1049.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 5450.0,
+   "op": 3804.0,
+   "ni": 2302.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 5868.0,
+   "op": -3488.0,
+   "ni": -3502.0
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 5732.0,
+   "op": 4290.0,
+   "ni": 3068.0
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 6173.0,
+   "op": 1915.0,
+   "ni": 1170.0
+  }
+ ]
+}

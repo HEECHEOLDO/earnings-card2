@@ -1,0 +1,220 @@
+{
+ "name": "BKD",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BROOKDALE SENIOR LIVING INC.",
+ "code": "BKD",
+ "cik": [
+  "0001332349"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-20",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 4977.0,
+   "op": -31.1,
+   "ni": -404.4,
+   "assets": 9217.7,
+   "liab": 7140.0,
+   "equity": 2077.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 4747.1,
+   "op": -270.0,
+   "ni": -571.4,
+   "assets": 7675.4,
+   "liab": 6145.2,
+   "equity": 1530.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 4531.4,
+   "op": -594.2,
+   "ni": -528.3,
+   "assets": 6467.3,
+   "liab": 5448.8,
+   "equity": 1018.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 4057.1,
+   "op": -44.5,
+   "ni": -267.9,
+   "assets": 7194.4,
+   "liab": 6495.7,
+   "equity": 698.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 3540.2,
+   "op": -97.7,
+   "ni": 82.0,
+   "assets": 6901.8,
+   "liab": 6099.0,
+   "equity": 802.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 2758.3,
+   "op": -216.9,
+   "ni": -99.3,
+   "assets": 6410.5,
+   "liab": 5710.8,
+   "equity": 699.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2825.4,
+   "op": -42.7,
+   "ni": -238.4,
+   "assets": 5937.1,
+   "liab": 5352.9,
+   "equity": 584.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 3015.8,
+   "op": 18.4,
+   "ni": -189.0,
+   "assets": 5573.4,
+   "liab": 5168.3,
+   "equity": 405.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 3125.5,
+   "op": 46.5,
+   "ni": -201.9,
+   "assets": 6335.6,
+   "liab": 6121.7,
+   "equity": 213.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 3194.1,
+   "op": 13.5,
+   "ni": -262.7,
+   "assets": 5952.2,
+   "liab": 5995.6,
+   "equity": -43.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 777.5,
+   "op": 19.2,
+   "ni": -37.7
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 784.2,
+   "op": 10.3,
+   "ni": -50.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 780.9,
+   "op": -2.1,
+   "ni": -83.9
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 813.9,
+   "op": 29.6,
+   "ni": -65.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 812.9,
+   "op": 14.9,
+   "ni": -43.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 813.2,
+   "op": -53.8,
+   "ni": -114.7
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 754.1,
+   "op": 22.9,
+   "ni": -40.0
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 764.9,
+   "op": 51.8,
+   "ni": -6.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 718.6,
+   "op": 85.2,
+   "ni": 23.3
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 712.1,
+   "op": 41.0,
+   "ni": -13.9
+  }
+ ]
+}
