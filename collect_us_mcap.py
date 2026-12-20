@@ -595,17 +595,16 @@ def monthly():
         for y, v in re.findall(r"<td[^>]*>\s*((?:19|20)\d\d)\s*</td>\s*<td[^>]*>\s*\$?\s*([\d.,]+\s*[TBM])", h):
             n, u = float(v[:-1].replace(",", "")), v.strip()[-1]
             tab[int(y)] = n * {"T": 1e4, "B": 10, "M": 0.01}[u]
-        for d, m in pts:
-            if d.month == 12 and d.year in tab and m:
-                units.append(tab[d.year] / m)
-        caps[sym] = pts
+        us_ = sorted(tab[d.year] / m for d, m in pts if d.month == 12 and d.year in tab and m)
+        if not us_:
+            continue
+        caps[sym] = (pts, us_[len(us_) // 2])           # 회사 페이지마다 단위를 따로 맞춘다 (같은 페이지 연말 표와 견줘 — 가운데 값)
+        units.append(1)
     if not units:
         sys.exit("!! 차트 자료의 단위를 맞추지 못했습니다")
-    units.sort()
-    u = units[len(units) // 2]
     cur = "%d-%02d" % (today.year, today.month)
     months = {}
-    for sym, pts in caps.items():
+    for sym, (pts, u) in caps.items():
         for d, m in pts:
             ym = "%d-%02d" % (d.year, d.month)
             if d.year >= 1996 and ym < cur and m > 0:
