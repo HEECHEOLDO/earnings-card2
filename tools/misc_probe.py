@@ -1,10 +1,8 @@
-"""시험 (출력만): 알토스 HTML 에서 Firecrawl 주변"""
+"""시험 (출력만): 알토스 CMS 파일에서 Firecrawl·Mangomint 자리"""
 import re, urllib.request
-t = urllib.request.urlopen(urllib.request.Request("https://altos.vc", headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read().decode("utf-8", "ignore")
-for w in ("Firecrawl", "Mangomint"):
-    ms = [m.start() for m in re.finditer(w, t)]
-    print("## W", w, len(ms), flush=True)
-    for i in ms[:2]:
-        print("## C", re.sub(r"\s+", " ", t[max(0, i - 1200):i + 300]), flush=True)
-print("## CMS", sorted(set(re.findall(r"[A-Za-z0-9/_-]*\.framercms", t)))[:10], flush=True)
-print("## PRELOAD", re.findall(r'<link[^>]+(?:framercms|modulepreload)[^>]*>', t)[:8], flush=True)
+u = "https://framerusercontent.com/cms/44nd3g4MxkTPNSUGrFuU/KRJMYCKYxi0haGeENcjB/owvGahTaa-chunk-default-0.framercms"
+b = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=40).read()
+for w in (b"Firecrawl", b"Mangomint", b"Vimcal"):
+    i = b.find(w); print("## W", w, i, repr(b[max(0, i - 120):i + 200]) if i >= 0 else "", flush=True)
+idx = urllib.request.urlopen(urllib.request.Request(u.replace("chunk-default-0", "indexes-default-0"), headers={"User-Agent": "Mozilla/5.0"}), timeout=40).read()
+print("## IDX", len(idx), idx.find(b"Firecrawl"), flush=True)
