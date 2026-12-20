@@ -1,0 +1,33 @@
+# 변천사 영상 '달마다' — 미국 달마다 시총 순위 · 달마다 말일 환율 (매달 2일)
+name: 미국 달마다 순위·환율
+on:
+  schedule:
+    - cron: '41 0 2 * *'       # 매달 2일 09:41 KST
+  workflow_dispatch:
+concurrency:
+  group: rank-monthly-us
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 달마다 환율 (검증 실패면 저장 안 함)
+        run: python3 -u fx_monthly.py || true
+      - name: 미국 달마다 순위 (12월 칸이 연말 순위와 다르면 저장 안 함)
+        run: python3 -u collect_us_mcap.py --monthly || true
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fx_monthly.json data/rank_monthly_us.json || true
+          git diff --cached --quiet && exit 0
+          git commit -m "미국 달마다 순위·환율 갱신"
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs --autostash origin main && git push origin HEAD:main && exit 0; sleep 10; done
+          exit 1

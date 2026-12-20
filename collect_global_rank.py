@@ -73,6 +73,7 @@ def kind(r):
     return "stock"
 
 
+MON = {}                                      # 회사 달마다 시가총액 {slug: {"YYYY-MM": 달러}} — 변천사 영상 '달마다'
 HALF = {}                                     # 회사 6월 말 시가총액 {slug: {연도: 달러}} — 같은 페이지의 달마다 차트 자료에서
 
 
@@ -97,6 +98,7 @@ def history(slug):
                 if d.month == 6 and m:
                     h[str(d.year)] = m * u
             HALF[slug] = h
+            MON[slug] = {"%d-%02d" % (d.year, d.month): m * u for d, m in pts if m and d.year >= 2005}
     return out
 
 
@@ -221,6 +223,7 @@ def main():
     hist = old.get("hist") or {}
     meta = old.get("meta") or {}
     want_hist = "--hist" in sys.argv or not hist or (NOW.month == 1 and old.get("hist_year") != NOW.year) or (NOW.month == 7 and old.get("half_year") != NOW.year)   # 7월: 그해 6월 말 칸
+    want_hist = want_hist or old.get("mon_month") != "%d-%02d" % (NOW.year, NOW.month)   # 달이 바뀌면 한 번: 지난달 칸 (회사 페이지 500여 곳 — 10분쯤)
     if want_hist:
         cands = {r["slug"]: r for r in now}
         for p in range(1, 6):                       # 회사 순위 1~500위 — 예전 큰 회사(GE·씨티·인텔·페트로차이나…)도 지금 목록 안에 있다
@@ -278,10 +281,33 @@ def main():
             if len(lst) >= 10:
                 stocks_h[ys] = [[s_, round(v / 1e8)] for s_, v in lst]
     stocks["now"] = [[r["slug"], round(r["cap"] / 1e8)] for r in now if r["kind"] == "stock"][:50]
+    MONF = "data/_global_monthly_hist.json"     # 회사별 달마다 값 (큰 파일 — 화면은 안 읽는다)
+    if MON:
+        json.dump(MON, open(MONF, "w", encoding="utf-8"), separators=(",", ":"))
+    mon = MON if MON else (json.load(open(MONF, encoding="utf-8")) if os.path.exists(MONF) else {})
+    stocks_m = {}
+    last_m = "%d-%02d" % (NOW.year, NOW.month)
+    for ym in sorted({k for h in mon.values() for k in h}):
+        if ym >= last_m:                         # 이번 달은 아직 안 끝났다 — '현재' 칸이 맡는다
+            continue
+        lst = sorted(([s_, h[ym]] for s_, h in mon.items() if ym in h and isst(s_)), key=lambda x: -x[1])[:50]
+        if len(lst) >= 10:
+            stocks_m[ym] = [[s_, round(v / 1e8)] for s_, v in lst]
+    # 검증: 12월 칸과 연말 표 상위 5곳이 같은 회사·비슷한 값(±8%)인지
+    bad = []
+    for ys, c in stocks.items():
+        mm = stocks_m.get(ys + "-12")
+        if ys == "now" or not mm:
+            continue
+        a_, b_ = dict(c[:5]), dict(mm[:10])
+        for s_, v in a_.items():
+            if s_ not in b_ or abs(b_[s_] / v - 1) > 0.08:
+                bad.append((ys, s_, v, b_.get(s_)))
+    print("전 세계 기업 달마다 %d달 · 12월과 연말 표 다른 곳 %d: %s" % (len(stocks_m), len(bad), bad[:10]))
     for s_, h in hist.items():
         if s_ not in meta and s_ == bslug_of(now):
             meta[s_] = {"name": "Bitcoin", "code": "BTC", "country": "", "logo": "", "kind": "coin"}
-    used = {s for c in cols.values() for s, _ in c[:20]} | {s for c in list(stocks.values()) + list(stocks_h.values()) for s, _ in c[:50]}
+    used = {s for c in cols.values() for s, _ in c[:20]} | {s for c in list(stocks.values()) + list(stocks_h.values()) + list(stocks_m.values()) for s, _ in c[:50]}   # 영상에 나올 회사 로고는 모두 받아 둔다
     for s_ in used:
         if s_ in meta:
             meta[s_]["lp"] = logo_path(s_, meta[s_])
@@ -291,10 +317,11 @@ def main():
         ad -= D.timedelta(days=1)
     out = {"updated": NOW.strftime("%Y-%m-%d"), "asof": ad.isoformat(), "unit": "억달러",
            "source": "companiesmarketcap (자산 순위 · 연말 시가총액) · 금·은·비트코인 연말은 CNBC 연말 종가 × 추정 총량",
-           "cols": cols, "stocks": stocks, "stocks_half": stocks_h,
-           "meta": {s: meta[s] for c in list(cols.values()) + list(stocks.values()) + list(stocks_h.values()) for s, _ in c if s in meta},
+           "cols": cols, "stocks": stocks, "stocks_half": stocks_h, "stocks_monthly": stocks_m,
+           "meta": {s: meta[s] for c in list(cols.values()) + list(stocks.values()) + list(stocks_h.values()) + list(stocks_m.values()) for s, _ in c if s in meta},
            "hist": hist, "half_hist": half, "hist_year": NOW.year if want_hist else old.get("hist_year"),
-           "half_year": NOW.year if (want_hist and NOW.month >= 7) else old.get("half_year")}
+           "half_year": NOW.year if (want_hist and NOW.month >= 7) else old.get("half_year"),
+           "mon_month": "%d-%02d" % (NOW.year, NOW.month) if want_hist else old.get("mon_month")}
     print("전 세계 기업: 연말 %d개 해 · 6월 말 %d개 해 · 현재 %d곳" % (len(stocks) - 1, len(stocks_h), len(stocks["now"])))
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for k, c in cols.items():

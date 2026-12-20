@@ -581,6 +581,59 @@ def half(only_if_needed=False):
                                        ("\n차트 자료가 없는 후보 %d곳: %s" % (len(bad), ", ".join(bad))) if bad else ""))
 
 
+def monthly():
+    """미국 달마다 시총 순위 (변천사 영상 '달마다') → data/rank_monthly_us.json {"YYYY-MM": {us, us_only}} · 억 달러
+    회사 페이지 차트 자료(달마다 하나)를 6월 말과 같은 방법으로 단위를 맞춰 쓴다. 12월 칸이 연말 순위(rank.json)와 맞는지 검증."""
+    today = datetime.now(KST).date()
+    caps, units = {}, []
+    for sym, (slug, nm) in CANDIDATES.items():
+        h = cmc_page(slug)
+        pts = cmc_monthly(h) if h else []
+        if not pts:
+            continue
+        tab = {}
+        for y, v in re.findall(r"<td[^>]*>\s*((?:19|20)\d\d)\s*</td>\s*<td[^>]*>\s*\$?\s*([\d.,]+\s*[TBM])", h):
+            n, u = float(v[:-1].replace(",", "")), v.strip()[-1]
+            tab[int(y)] = n * {"T": 1e4, "B": 10, "M": 0.01}[u]
+        for d, m in pts:
+            if d.month == 12 and d.year in tab and m:
+                units.append(tab[d.year] / m)
+        caps[sym] = pts
+    if not units:
+        sys.exit("!! 차트 자료의 단위를 맞추지 못했습니다")
+    units.sort()
+    u = units[len(units) // 2]
+    cur = "%d-%02d" % (today.year, today.month)
+    months = {}
+    for sym, pts in caps.items():
+        for d, m in pts:
+            ym = "%d-%02d" % (d.year, d.month)
+            if d.year >= 1996 and ym < cur and m > 0:
+                months.setdefault(ym, []).append((sym, CANDIDATES[sym][1], round(m * u, 1)))
+    out = {}
+    for ym, rows in sorted(months.items()):
+        rows.sort(key=lambda r: -r[2])
+        if len(rows) >= 10:
+            out[ym] = {"us": [list(r) for r in rows[:TOP_RANK]], "us_only": [list(r) for r in rows if r[0] not in FOREIGN][:TOP_RANK]}
+    # 검증: 12월 칸 상위 5곳이 연말 순위(rank.json us)와 같은 회사·비슷한 값(±8%)
+    rk = json.load(open(OUT_RANK, encoding="utf-8"))["cols"] if os.path.exists(OUT_RANK) else {}
+    bad, chk = [], 0
+    for y, c in rk.items():
+        mm = out.get(y + "-12")
+        if not mm or not c.get("us"):
+            continue
+        b = {r[0]: r[2] for r in mm["us"][:10]}
+        for s_, _, v in c["us"][:5]:
+            chk += 1
+            if s_ not in b or abs(b[s_] / v - 1) > 0.08:
+                bad.append((y, s_, v, b.get(s_)))
+    log("미국 달마다 %d달 (%s ~ %s) · 12월 검증 %d곳 중 다름 %d: %s" % (len(out), min(out), max(out), chk, len(bad), bad[:12]))
+    if chk and len(bad) > chk * 0.1:
+        sys.exit("!! 12월 칸이 연말 순위와 너무 달라 저장하지 않음")
+    json.dump({"updated": today.isoformat(), "unit": "억달러", "source": "companiesmarketcap 회사별 시가총액 차트 (달마다)", "months": out},
+              open(os.path.join("data", "rank_monthly_us.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+
+
 def show():
     j = json.load(open(OUT_MCAP, encoding="utf-8"))
     log("%s 기준 · 상위 10" % j["asof"])
@@ -595,6 +648,8 @@ if __name__ == "__main__":
         history()
     elif "--half" in sys.argv:
         half()
+    elif "--monthly" in sys.argv:
+        monthly()
     elif "--half-if-needed" in sys.argv:
         half(only_if_needed=True)
     elif "--dry" in sys.argv:
