@@ -5,7 +5,7 @@
  "code": "181710",
  "market": "코스피",
  "sector": "",
- "updated": "2026-12-03",
+ "updated": "2026-12-21",
  "annual": [
   {
    "p": 2016,
@@ -119,10 +119,10 @@
    "assets": 31930.4,
    "liab": 14276.7,
    "equity": 17653.6,
-   "dps": null,
+   "dps": 500.0,
    "payout": null,
-   "yield": null,
-   "dps_adj": null
+   "yield": 2.6,
+   "dps_adj": 500.0
   },
   {
    "p": 2025,

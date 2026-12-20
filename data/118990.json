@@ -5,7 +5,7 @@
  "code": "118990",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-12-04",
+ "updated": "2026-12-21",
  "annual": [
   {
    "p": 2017,
@@ -106,10 +106,10 @@
    "assets": 9318.2,
    "liab": 6599.8,
    "equity": 2718.4,
-   "dps": null,
+   "dps": 162.0,
    "payout": null,
-   "yield": null,
-   "dps_adj": null
+   "yield": 1.22,
+   "dps_adj": 162.0
   },
   {
    "p": 2025,

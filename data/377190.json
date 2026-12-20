@@ -5,7 +5,7 @@
  "code": "377190",
  "market": "코스피",
  "sector": "",
- "updated": "2026-11-23",
+ "updated": "2026-12-21",
  "annual": [
   {
    "p": 2021,
@@ -74,19 +74,19 @@
   },
   {
    "p": 2026,
-   "rev": 297.6,
-   "op": 198.2,
-   "ni": 70.9,
-   "assets": 10624.4,
-   "liab": 7030.1,
-   "equity": 3594.3,
-   "dps": 120.0,
-   "payout": 150.0,
-   "yield": 5.49,
-   "dps_adj": 120.0
+   "rev": 911.1,
+   "op": 823.0,
+   "ni": 718.9,
+   "assets": 11508.1,
+   "liab": 6392.8,
+   "equity": 5115.3,
+   "dps": 210.0,
+   "payout": 26.0,
+   "yield": 9.56,
+   "dps_adj": 210.0
   }
  ],
  "quarterly": [],
  "q_method": "strict",
- "fy_end": 6
+ "fy_end": 9
 }
