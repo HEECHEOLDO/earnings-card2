@@ -171,7 +171,9 @@ def altos_cms(page):
                 continue
             seen.add(nm)
             m = re.search(r'\{"src":"(https://framerusercontent\.com/images/[^"?]+)', rec)
-            out.append({"en": html.unescape(nm), "logo": m.group(1) if m else None, "exit": "\x06Exited" in rec})
+            w = re.search(r'"(https?://[^"\s]+)"', rec)            # 회사 홈페이지 주소 칸
+            out.append({"en": html.unescape(nm), "logo": m.group(1) if m else None, "exit": "\x06Exited" in rec,
+                        "site": w.group(1) if w and "framerusercontent" not in w.group(1) else None})
     print("알토스 CMS 파일 %d개 · 회사 %d (회수 %d · 로고 주소 %d)" % (len(urls) or len(ALTOS_CMS), len(out), sum(1 for c in out if c["exit"]), sum(1 for c in out if c["logo"])))
     return out
 
@@ -263,7 +265,7 @@ def main():
             shown = set(c["en"] for c in a)
             cms = [c for c in cms if c["exit"] or c["en"] in shown]   # 홈페이지 목록에 보이는 회사 + 회수한 회사만 (자료 파일에만 남은 옛 항목은 뺀다)
             have = set(c["en"] for c in cms)
-            a = [{"n": ALTOS_KO[c["en"]][0] if c["en"] in ALTOS_KO else c["en"], "en": c["en"], "logo": None, "exit": c["exit"], "src": c["logo"]} for c in cms] + \
+            a = [{"n": ALTOS_KO[c["en"]][0] if c["en"] in ALTOS_KO else c["en"], "en": c["en"], "logo": None, "exit": c["exit"], "src": c["logo"], "site": c["site"]} for c in cms] + \
                 [dict(c, src=None) for c in a if c["en"] not in have]
             rest = [c for c in a if not c["src"] and not c["logo"]]
             got = altos_open([c["en"] for c in rest]) if rest else {}
@@ -303,6 +305,15 @@ def main():
                 c.pop("wide", None)
                 k = ALTOS_KO.get(c.get("en"))
                 c["logo"] = k[1] if k and k[1] else None
+        for i, c in enumerate(v["cos"]):   # 그래도 로고가 없으면 그 회사 홈페이지가 직접 내건 아이콘
+            site = c.pop("site", None)
+            if c.get("logo") or not site:
+                continue
+            ic = site_icon(site)
+            path = "logo/vc/%s/%03d.png" % (v["id"], i)
+            if ic and save_logo(get(ic, binary=True) or b"", path, min_px=96):
+                c["logo"] = path[5:-4]
+                print("  홈페이지 아이콘으로: %s" % (c.get("en") or c["n"]))
     bad = [v["id"] for v in vcs if len(v["cos"]) < 5]
     if bad or len(vcs) < 3:
         print("검증 실패 — 저장 안 함:", bad, len(vcs))
