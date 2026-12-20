@@ -259,10 +259,17 @@ def main():
         print("금", hist.get("gold"), "은", hist.get("silver"), "비트코인", hist.get(bslug))
     for r in now:
         meta[r["slug"]] = {k: r[k] for k in ("name", "code", "country", "logo", "kind")}
+    # 원 자료(companiesmarketcap)가 틀린 구간 — 싣지 않는다 (2026-12 검증)
+    #  shell: 2022년 1월 A·B주 통합 전에는 A주만 세어 실제의 약 60% (2013년 말 1,390억$ ↔ A+B 약 2,260억$)
+    #  roche: 2012년 12월~2013년 6월만 갑자기 두 배 (앞뒤 달 1,670억·2,090억$ ↔ 3,155~3,875억$)
+    BADWIN = {"shell": ("2005-07", "2021-12"), "roche": ("2012-12", "2013-06")}
+    def okp(s_, per):                            # per: 'YYYY-MM'
+        w = BADWIN.get(s_)
+        return not (w and w[0] <= per <= w[1])
     cols = {}
     for y in YEARS:
         ys = str(y)
-        lst = sorted(([s, h[ys]] for s, h in hist.items() if ys in h), key=lambda x: -x[1])[:30]
+        lst = sorted(([s, h[ys]] for s, h in hist.items() if ys in h and okp(s, ys + "-12")), key=lambda x: -x[1])[:30]
         if lst:
             cols[ys] = [[s, round(v / 1e8)] for s, v in lst]           # 억달러
     cols["now"] = [[r["slug"], round(r["cap"] / 1e8)] for r in now[:30]]
@@ -275,11 +282,11 @@ def main():
     for y in YEARS + [NOW.year]:
         ys = str(y)
         if y in YEARS:
-            lst = sorted(([s_, h[ys]] for s_, h in hist.items() if ys in h and isst(s_)), key=lambda x: -x[1])[:50]
+            lst = sorted(([s_, h[ys]] for s_, h in hist.items() if ys in h and isst(s_) and okp(s_, ys + "-12")), key=lambda x: -x[1])[:50]
             if len(lst) >= 10:
                 stocks[ys] = [[s_, round(v / 1e8)] for s_, v in lst]
         if y < NOW.year or NOW.month >= 7:
-            lst = sorted(([s_, h[ys]] for s_, h in half.items() if ys in h and isst(s_)), key=lambda x: -x[1])[:50]
+            lst = sorted(([s_, h[ys]] for s_, h in half.items() if ys in h and isst(s_) and okp(s_, ys + "-06")), key=lambda x: -x[1])[:50]
             if len(lst) >= 10:
                 stocks_h[ys] = [[s_, round(v / 1e8)] for s_, v in lst]
     stocks["now"] = [[r["slug"], round(r["cap"] / 1e8)] for r in now if r["kind"] == "stock" and isst(r["slug"])][:50]
@@ -292,7 +299,7 @@ def main():
     for ym in sorted({k for h in mon.values() for k in h}):
         if ym >= last_m:                         # 이번 달은 아직 안 끝났다 — '현재' 칸이 맡는다
             continue
-        lst = sorted(([s_, h[ym]] for s_, h in mon.items() if ym in h and isst(s_)), key=lambda x: -x[1])[:50]
+        lst = sorted(([s_, h[ym]] for s_, h in mon.items() if ym in h and isst(s_) and okp(s_, ym)), key=lambda x: -x[1])[:50]
         if len(lst) >= 10:
             stocks_m[ym] = [[s_, round(v / 1e8)] for s_, v in lst]
     # 검증: 12월 칸과 연말 표 상위 5곳이 같은 회사·비슷한 값(±8%)인지
