@@ -58,7 +58,7 @@ def mashup():
         if not nm:
             continue
         name = html.unescape(re.sub(r"<[^>]+>", "", nm.group(1))).strip()
-        out.append({"n": name, "img": urllib.parse.urljoin(base + "/", src.group(1)) if src else None})
+        out.append({"n": name, "img": urllib.parse.urljoin(base, src.group(1)) if src else None})
     return out
 
 
@@ -120,13 +120,11 @@ def altos():
     names = [html.unescape(x).strip() for x in re.findall(r'data-framer-name="Company"[^>]*><p[^>]*>(.*?)</p>', t)]
     # 같은 목록이 화면 크기별로 여러 번 들어 있다 → 처음 나온 순서대로 한 번씩, '회수(Exited)' 묶음 표시
     ex_at = t.find("Exited Companies")
-    pos = {}
-    for m in re.finditer(r'data-framer-name="Company"[^>]*><p[^>]*>(.*?)</p>', t):
-        pos.setdefault(html.unescape(m.group(1)).strip(), m.start())
+    before = set(html.unescape(m.group(1)).strip() for m in re.finditer(r'data-framer-name="Company"[^>]*><p[^>]*>(.*?)</p>', t[:ex_at])) if ex_at > 0 else set(names)
     out = []
-    for n in dict.fromkeys(names):
+    for n in dict.fromkeys(names):   # '회수한 회사' 묶음에만 나오는 이름 = 회수(상장·매각)
         k = ALTOS_KO.get(n)
-        out.append({"n": k[0] if k else n, "en": n, "logo": k[1] if k and k[1] else None, "exit": ex_at > 0 and pos[n] > ex_at and pos[n] < ex_at + 200000})
+        out.append({"n": k[0] if k else n, "en": n, "logo": k[1] if k and k[1] else None, "exit": n not in before})
     return out
 
 
