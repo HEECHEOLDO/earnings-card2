@@ -1,21 +1,14 @@
-"""시험 (출력만): 알토스 CMS 자료(회사 사이트 주소) 찾기"""
-import re, urllib.request
-H = {"User-Agent": "Mozilla/5.0"}
-g = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=30).read().decode("utf-8", "ignore")
-t = g("https://altos.vc")
-seen, q = set(), re.findall(r'https://framerusercontent\.com/[^"\' )]+\.mjs', t)
-i = t.find("Achilles Systems"); j = t.find("Achilles Systems", i + 10)
-print("## OCC", t.count("Achilles Systems"), flush=True)
-k = t.find('accordion content', i); print("## OPEN", re.sub(r"\s+"," ",t[i:i+3000]), flush=True)
-n = 0
-while q and n < 40:
-    u = q.pop(0)
-    if u in seen: continue
-    seen.add(u); n += 1
-    try: s = g(u)
-    except Exception as e: print("## ERR", u, e); continue
-    q += [x for x in re.findall(r'(?:https://framerusercontent\.com)?/[^"\' ]+\.(?:mjs|framercms)', s) if x.startswith("https")]
-    q += ["https://framerusercontent.com" + x for x in re.findall(r'"(/modules/[^"]+)"', s)]
-    if "Achilles" in s or "achilles" in s:
-        m = s.lower().find("achilles"); print("## HIT", u, len(s), re.sub(r"\s+"," ",s[max(0,m-600):m+800]), flush=True)
-print("## CMS", [u for u in seen if "cms" in u.lower()][:20], flush=True)
+"""시험 (출력만): 슈어디비던드 회사별 배당왕 글에서 연속 연수"""
+import re, urllib.request, time
+H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36"}
+for tk in "dov gpc ph mo ko pg jnj emr cbsh hrl frt fmcb".split():
+    u = "https://www.suredividend.com/dividend-kings-%s/" % tk
+    try:
+        t = urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=30).read().decode("utf-8", "ignore")
+    except Exception as e:
+        print("## ERR", tk, e, flush=True); continue
+    tx = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))
+    i = tx.find("Updated on"); 
+    hits = re.findall(r"[^.]{0,90}\b(\d{2})(?:th)? (?:consecutive |straight )?years?[^.]{0,60}", tx)
+    ctx = [m.group(0) for m in re.finditer(r"[^.]{0,80}\b\d{2}(?:th)? (?:consecutive |straight )?years? (?:of|in a row)[^.]{0,60}", tx)][:3]
+    print("## ", tk, tx[i:i+45], ctx, flush=True); time.sleep(1)
