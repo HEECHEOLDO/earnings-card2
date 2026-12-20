@@ -119,12 +119,14 @@ def altos():
         return None
     names = [html.unescape(x).strip() for x in re.findall(r'data-framer-name="Company"[^>]*><p[^>]*>(.*?)</p>', t)]
     # 같은 목록이 화면 크기별로 여러 번 들어 있다 → 처음 나온 순서대로 한 번씩, '회수(Exited)' 묶음 표시
-    ex_at = t.find("Exited Companies")
-    before = set(html.unescape(m.group(1)).strip() for m in re.finditer(r'data-framer-name="Company"[^>]*><p[^>]*>(.*?)</p>', t[:ex_at])) if ex_at > 0 else set(names)
+    # 화면 글에서 'Exited Companies' 다음 ~ 'All Regions'(다음 목록 시작) 사이 이름 = 회수(상장·매각)한 회사
+    txt = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"<script.*?</script>|<style.*?</style>", " ", t, flags=re.S))))
+    i = txt.find("Exited Companies"); j = txt.find("All Regions", i) if i >= 0 else -1
+    seg = " " + txt[i + 16: j if j > 0 else i + 3000] + " " if i >= 0 else ""
     out = []
-    for n in dict.fromkeys(names):   # '회수한 회사' 묶음에만 나오는 이름 = 회수(상장·매각)
+    for n in dict.fromkeys(names):
         k = ALTOS_KO.get(n)
-        out.append({"n": k[0] if k else n, "en": n, "logo": k[1] if k and k[1] else None, "exit": n not in before})
+        out.append({"n": k[0] if k else n, "en": n, "logo": k[1] if k and k[1] else None, "exit": (" " + n + " ") in seg})
     return out
 
 
