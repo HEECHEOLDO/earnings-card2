@@ -2,7 +2,7 @@
    window.__vc 에 덧붙인다 (infographic-draw.js 다음에 읽는다). 색은 밝은 모드 기준으로 쓰고, 어두운 모드는 card-theme.js 가 바꾼다. */
 (function () {
   var darkRib = function (c) { return window.__darkRib ? window.__darkRib(c) : c; };   // 다크 모드 리본 진하기 — 아래 묶음에 있는 걸 빌려 쓴다 (예전엔 여기서 없어서 오류)
-  var CW = 1080, CH = 1350, L = 100, R = 980, R0 = 980, TOP = 330, BOT = 1140;
+  var CW = 1080, CH = 1350, L = 100, R = 980, R0 = 980, TOP = 330, TOP0 = 330, BOT = 1140;
   var T = { ink: '#101216', soft: '#6B7078', rule: '#E6E4DD', up: '#D6362C', down: '#2B6CD9', faint: '#D9D6CE', gray: '#C9C6BC' };
   var FF = "'Noto Sans KR', sans-serif";
   function font(w, px) { return w + ' ' + px + 'px ' + FF; }
@@ -219,7 +219,7 @@
 
   /* 로고 벽 — 묶음(VC 등)마다 이름 한 줄 + 로고 격자 (groups: [{n, sub, items:[{n, logo, exit}]}]) */
   function logowall(X, o) {
-    var R = X.__cardR || R0; head(X, o);
+    var R = X.__cardR || R0; head(X, o); var TOP = /\//.test(o.h1 || '') ? TOP0 : TOP0 - 60;   // 제목이 한 줄이면 격자를 그만큼 위로
     var cols = o.cols || 7, cw = (R - L) / cols, rows = 0; o.groups.forEach(function (g) { rows += Math.ceil(g.items.length / cols); });
     var heads = o.groups.filter(function (g) { return g.n; }).length, avail = BOT - TOP - 20 - heads * 46 - (o.legend ? 40 : 0), rh = Math.min(o.groups.length === 1 ? 230 : 118, avail / Math.max(1, rows)), lr = Math.min(o.groups.length === 1 ? 72 : 34, rh * 0.32, cw * 0.36), y = TOP + 10;
     var sub = o.groups.some(function (g) { return g.items.some(function (it) { return it.sub; }); }), nf0 = o.groups.length === 1 ? 22 : 17;
