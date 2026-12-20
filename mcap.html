@@ -203,7 +203,9 @@
           <div><label class="f" for="mv-ratio">비율</label>
             <select id="mv-ratio"><option value="916">9:16 (1080×1920) · 릴스·쇼츠·틱톡</option><option value="45">4:5 (1080×1350) · 인스타그램 피드</option></select></div>
         </div>
-        <label class="chk" style="margin-top:8px"><input type="checkbox" id="mv-half" checked> 6월 말도 넣기 (반년마다 실제 순위 — 더 부드럽고 정확하게)</label>
+        <div class="row" style="margin-top:8px"><div><label class="f" for="mv-step">간격</label>
+          <select id="mv-step"><option value="y" selected>해마다 (연말)</option><option value="3">분기마다 (3·6·9·12월 말)</option><option value="1">달마다 (매달 말)</option></select></div></div>
+        <label class="chk" style="margin-top:8px" id="mv-half-wrap"><input type="checkbox" id="mv-half" checked> 6월 말도 넣기 (반년마다 실제 순위 — 더 부드럽고 정확하게)</label>
         <div class="row" style="margin-top:6px">
           <div><label class="f" for="mv-from">시작</label><select id="mv-from"></select></div>
           <div><label class="f" for="mv-per">한 해 길이 (초)</label>
@@ -766,19 +768,49 @@
     if (!RANK || document.getElementById('mv-go').disabled) { document.getElementById('mv-len').textContent = ''; return; }
     var R = mvData(), sec = R.lead + (R.years.length - 1) * R.per + R.tail;
     document.getElementById('mv-len').textContent = R.label[R.years[0]] + ' → ' + R.label[R.years[R.years.length - 1]] +
-      ' · ' + R.years.length + '개 시점' + (R.half ? ' (6월 말 포함)' : document.getElementById('mv-half').checked ? ' (이 시장은 6월 말 자료가 아직 없어 연말만)' : '') +
+      ' · ' + R.years.length + '개 시점' + (R.step < 12 ? (R.step === 1 ? ' (달마다)' : ' (분기마다)') : document.getElementById('mv-step').value !== 'y' ? ' (달마다 자료를 받는 중이거나 이 시장은 아직 없어 해마다로)' : R.half ? ' (6월 말 포함)' : document.getElementById('mv-half').checked ? ' (이 시장은 6월 말 자료가 아직 없어 연말만)' : '') +
       ' · 약 ' + Math.round(sec) + '초' + (sec > 90 ? ' (릴스·쇼츠는 90초 이하 권장)' : '');
+  }
+  // 달마다 자료 — 고를 때만 받는다 (국내 1995.5~ · 미국 1996~ · 전 세계 2005~ · 환율 1996~)
+  var MON = { kr: null, us: null, fx: null, busy: false };
+  function monLoad() {
+    if (MON.busy || (MON.kr && MON.us && MON.fx)) return; MON.busy = true;
+    var J = function (u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
+    Promise.all([J('./data/rank_monthly.json'), J('./data/rank_monthly_us.json'), J('./data/fx_monthly.json')]).then(function (r) {
+      MON.kr = r[0] && r[0].months; MON.us = r[1] && r[1].months; MON.fx = r[2] && r[2].rates; MON.busy = false; mvLen(); });
+  }
+  function monCol(mk, ym) {                  // 그달 말 칸 [[code, name, cap]] — 국내는 억원, 미국·국내+미국·전 세계는 억 달러
+    if (mk === 'world') return ((GLOBAL && GLOBAL.stocks_monthly) || {})[ym] ? GLOBAL.stocks_monthly[ym].map(function (r) { return [r[0], wname(r[0]), r[1]]; }) : [];
+    if (mk === 'us' || mk === 'us_only') return ((MON.us || {})[ym] || {})[mk] || [];
+    if (mk === 'krus') {
+      var u = ((MON.us || {})[ym] || {}).us, k = ((MON.kr || {})[ym] || {}).all, f = (MON.fx || {})[ym];
+      if (!u || !u.length || !k || !k.length || !f) return [];
+      return u.filter(function (r) { return r[0] !== 'SKHY'; }).concat(k.map(function (r) { return [r[0], r[1], r[2] / f]; })).sort(function (a, b) { return b[2] - a[2]; });
+    }
+    return ((MON.kr || {})[ym] || {})[mk] || [];
+  }
+  function mvMonthly(mk, from, step) {
+    if (mk !== 'world' && !(MON.kr && MON.us && MON.fx)) { monLoad(); return null; }
+    var all = {};
+    [MON.kr, MON.us, GLOBAL && GLOBAL.stocks_monthly].forEach(function (o) { Object.keys(o || {}).forEach(function (k) { all[k] = 1; }); });
+    var keys = Object.keys(all).filter(function (ym) { return ym >= from + '-12' && +ym.slice(5) % step === 0 && monCol(mk, ym).length >= 10; }).sort();
+    if (keys.length < 2) return null;
+    var cols = {}, fx = {}, label = {}, foot = {};
+    keys.forEach(function (ym) { cols[ym] = monCol(mk, ym); fx[ym] = (MON.fx || {})[ym]; label[ym] = ym.slice(0, 4) + '.' + ym.slice(5); foot[ym] = ym.slice(0, 4) + '년 ' + (+ym.slice(5)) + '월 말 기준'; });
+    return { keys: keys, cols: cols, fx: fx, label: label, foot: foot };
   }
   function mvData() {
     var mk = document.getElementById('mk').value, from = document.getElementById('mv-from').value;
+    var step = document.getElementById('mv-step').value, MM = step !== 'y' ? mvMonthly(mk, from, +step) : null;
     var keys = Object.keys(RANK.cols).filter(function (k) { return k !== 'now' && k >= from && rcol(RANK.cols[k], mk).length; }).sort();
     var cols = {}, fx = {}, label = {}, asof;
     var foot = {};
-    keys.forEach(function (k) { cols[k] = rcol(RANK.cols[k], mk); fx[k] = RANK.cols[k].usdkrw; label[k] = k; foot[k] = k + '년 말 기준'; });
+    if (MM) { keys = MM.keys; cols = MM.cols; fx = MM.fx; label = MM.label; foot = MM.foot; }
+    else keys.forEach(function (k) { cols[k] = rcol(RANK.cols[k], mk); fx[k] = RANK.cols[k].usdkrw; label[k] = k; foot[k] = k + '년 말 기준'; });
     // 6월 말 끼워 넣기 — 연말 Y-1 과 연말 Y 사이에 Y년 6월 말. 그 시장의 6월 말이 빠짐없이 있을 때만 (박자가 고르게)
     var hc = HALF && HALF.cols, useHalf = false;
     function hasHalf(y) { return hc && hc[y] && rcol(hc[y], mk).length; }   // 국내+미국은 6월 말 환율로 합친 칸
-    if (document.getElementById('mv-half').checked && keys.length > 1 &&
+    if (!MM && document.getElementById('mv-half').checked && keys.length > 1 &&
         keys.slice(1).every(function (y) { return hasHalf(y); })) {
       useHalf = true;
       var ks = [keys[0]];
@@ -795,7 +827,7 @@
     if (src && src.length) {                 // 마지막 칸 = 현재
       cols.now = src.map(function (r) { return [r.code, r.name, r.cap]; });
       fx.now = FX; var a = (mk === 'world' ? (GLOBAL && GLOBAL.asof) || '' : mk === 'krus' && DATA && DATA_US ? [DATA.asof, DATA_US.asof].sort()[0] : ((mk === 'us' ? DATA_US : DATA).asof || '')).split('-');   // 국내+미국은 두 시장 중 이른 날짜
-      var ly = String(+keys[keys.length - 1].replace('h', '') + 1);          // 마지막 연말 다음 해 6월 말 (지났으면)
+      var ly = String(+keys[keys.length - 1].replace('h', '').slice(0, 4) + 1);          // 마지막 연말 다음 해 6월 말 (지났으면)
       if (useHalf && hasHalf(ly) && a.length === 3 && a[0] + '-' + a[1] > ly + '-06') {
         cols['h' + ly] = rcol(hc[ly], mk); label['h' + ly] = ly; foot['h' + ly] = ly + '년 6월 말 기준'; fx['h' + ly] = hc[ly].usdkrw || FX; keys.push('h' + ly);
       }
@@ -805,9 +837,9 @@
     }
     var n = +document.getElementById('n').value || 20;
     keys.forEach(function (k) { if (k !== 'now') n = Math.min(n, cols[k].length); });          // 옛 해에 자료가 적으면 그만큼만
-    return { mk: mk, years: keys, cols: cols, fx: fx, label: label, n: n, foot: foot, half: useHalf,
+    return { mk: mk, years: keys, cols: cols, fx: fx, label: label, n: n, foot: foot, half: useHalf, step: MM ? +step : 12,
              ratio: document.getElementById('mv-ratio').value,
-             per: num('mv-per', 0.8, 0.6, 6) / (useHalf ? 2 : 1),          // 한 해 길이는 그대로 — 반년씩 두 걸음
+             per: num('mv-per', 0.8, 0.6, 6) / (MM ? 12 / +step : useHalf ? 2 : 1),          // 한 해 길이는 그대로 — 반년·분기·한 달씩 나눠 걷는다
              hold: num('mv-hold', 10, 0, 80) / 100,
              lead: num('mv-lead', 0.8, 0, 5), tail: num('mv-tail', 2.5, 0, 8) };
   }
@@ -992,6 +1024,7 @@
   }
   document.getElementById('mv-go').addEventListener('click', makeMovie);
   document.getElementById('mk').addEventListener('change', function () { mvSetup(); mvLen(); });
+  document.getElementById('mv-step').addEventListener('change', function () { document.getElementById('mv-half-wrap').style.display = this.value === 'y' ? '' : 'none'; if (this.value !== 'y') monLoad(); mvLen(); });
   ['mv-from', 'mv-half', 'mv-per', 'mv-hold', 'mv-lead', 'mv-tail', 'n'].forEach(function (id) {
     document.getElementById(id).addEventListener('input', mvLen); document.getElementById(id).addEventListener('change', mvLen); });
 
