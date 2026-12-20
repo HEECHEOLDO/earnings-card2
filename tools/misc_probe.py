@@ -1,15 +1,17 @@
-"""시험 (출력만): 알토스 CMS 묶음 파일(.framercms)에 회사 이름·로고 주소가 있는지"""
+"""시험 (출력만): 알토스 CMS 파일 — 묶음 1·2, 회사별 짧은 글 값들"""
 import re, urllib.request
 H = {"User-Agent": "Mozilla/5.0"}
-for u in ["https://framerusercontent.com/cms/OawiGpLBqEbIl4PwNfFH/iaOwRjzQO1AgCd4vPuCJ/Ca4xWqUiz-chunk-default-0.framercms",
-          "https://framerusercontent.com/cms/44nd3g4MxkTPNSUGrFuU/KRJMYCKYxi0haGeENcjB/owvGahTaa-chunk-default-0.framercms"]:
+base = "https://framerusercontent.com/cms/44nd3g4MxkTPNSUGrFuU/KRJMYCKYxi0haGeENcjB/owvGahTaa-"
+for k in ("chunk-default-1", "chunk-default-2", "indexes-default-0"):
     try:
-        b = urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=40).read()
+        b = urllib.request.urlopen(urllib.request.Request(base + k + ".framercms", headers=H), timeout=40).read(); print("## HAS", k, len(b), flush=True)
     except Exception as e:
-        print("## ERR", u, e, flush=True); continue
-    t = b.decode("latin-1")
-    print("## LEN", u[-40:], len(b), "achilles", t.find("Achilles"), "imgs", len(re.findall(r"framerusercontent\.com/images/[A-Za-z0-9]+\.\w+", t)), flush=True)
-    i = t.find("Achilles")
-    if i >= 0:
-        print("## CTX", repr(t[max(0, i - 300):i + 900]), flush=True)
-    print("## IMGS", re.findall(r"(?:https://framerusercontent\.com)?/?images/[A-Za-z0-9]{10,}\.\w+", t)[:5], flush=True)
+        print("## NO", k, e, flush=True)
+t = urllib.request.urlopen(urllib.request.Request(base + "chunk-default-0.framercms", headers=H), timeout=40).read().decode("utf-8", "ignore")
+recs = re.split(r"\x00\x00\x00\x02id\x0c", t)
+print("## NREC", len(recs), flush=True)
+for r in recs[1:]:
+    strs = [x for x in re.findall(r"\x0c\x00\x00[\x00-\x02][\x00-\xff]([^\x00]{1,60})", r) if not x.startswith(("http", "{"))]
+    print("## R", strs[2:3], [x for x in strs if len(x) < 25][3:9], "logo" if '"src"' in r else "-", flush=True)
+for w in ("Coupang", "Krafton", "Mangomint", "Vimcal", "Unusual"):
+    print("## FIND", w, t.find(w), flush=True)
