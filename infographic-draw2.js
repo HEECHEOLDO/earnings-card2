@@ -302,52 +302,6 @@
   }
   base.yrbars = yrbars;
 
-  /* 시안 A: 연수 축 위에 로고를 쌓는다 (분포) — o: {rows:[{v, items}], c} */
-  function yrdots(X, o) {
-    var R = X.__cardR || R0; head(X, o);
-    var rows = o.rows, lo = Math.min.apply(null, rows.map(function (q) { return q.v; })), hi = Math.max.apply(null, rows.map(function (q) { return q.v; }));
-    var top = TOP + 20, bot = BOT - 60, k = hi - lo + 1, sw = (R - L) / k, mxN = Math.max.apply(null, rows.map(function (q) { return q.items.length; }));
-    var r = Math.min(sw / 2 - 1.5, (bot - top - 40) / mxN / 2 - 1.5, 34);
-    rows.forEach(function (q) {
-      var cx = L + (q.v - lo + 0.5) * sw;
-      q.items.forEach(function (it, i) { var y = bot - r - 2 - i * (2 * r + 3);
-        if (it.logo) logoAt(X, it.logo, cx, y, r); else { X.fillStyle = T.gray; X.beginPath(); X.arc(cx, y, r, 0, 7); X.fill(); } });
-      if (q.items.length >= 3) { X.textAlign = 'center'; X.textBaseline = 'alphabetic'; X.fillStyle = o.c || T.up; X.font = font(900, Math.max(16, Math.min(26, sw * 0.7))); X.fillText(q.items.length + '곳', cx, bot - q.items.length * (2 * r + 3) - 10); }
-    });
-    X.strokeStyle = T.soft; X.lineWidth = 2; X.beginPath(); X.moveTo(L, bot + 2); X.lineTo(R, bot + 2); X.stroke();
-    X.textAlign = 'center'; X.textBaseline = 'alphabetic'; X.fillStyle = T.soft; X.font = font(800, 22);
-    var step = k > 30 ? 10 : 5;
-    for (var y = Math.ceil(lo / step) * step; y <= hi; y += step) { var x = L + (y - lo + 0.5) * sw; X.fillRect(x - 1, bot + 2, 2, 8); X.fillText(y + '년', x, bot + 36); }
-    X.fillStyle = T.ink; X.font = font(800, 22); X.textAlign = 'left'; X.fillText('← 짧게', L, bot + 66); X.textAlign = 'right'; X.fillText('오래 올림 →', R, bot + 66);
-    foot(X, o.src);
-  }
-  base.yrdots = yrdots;
-
-  /* 시안 B: 연수마다 상자 하나 — 큰 'N년' + 로고, 상자들이 줄을 바꿔 흐른다 */
-  function yrflow(X, o) {
-    var R = X.__cardR || R0; head(X, o);
-    var rows = o.rows, top = TOP + 4, bot = BOT - 10, W = R - L;
-    function lay(r) {
-      var x = L, y = top, lh = 0, pos = [], hd = Math.round(r * 1.3) + 12;
-      for (var i = 0; i < rows.length; i++) {
-        var n = rows[i].items.length, per = Math.min(n, Math.max(2, Math.floor((W * 0.5) / (2 * r + 6)))), nr = Math.ceil(n / per);
-        var bw = Math.max(per * (2 * r + 6) + 14, r * 3.4), bh = hd + nr * (2 * r + 6) + 10;
-        if (x + bw > R + 1) { x = L; y += lh + 12; lh = 0; }
-        pos.push([x, y, bw, bh, per]); x += bw + 12; lh = Math.max(lh, bh);
-      }
-      return { pos: pos, end: y + lh, hd: hd };
-    }
-    var r = 34, P; for (; r >= 12; r--) { P = lay(r); if (P.end <= bot) break; }
-    rows.forEach(function (q, i) {
-      var p = P.pos[i]; X.save(); X.globalAlpha = 0.16; X.fillStyle = o.c || '#2E9E6B'; rr(X, p[0], p[1], p[2], p[3], 14); X.fill(); X.restore();
-      X.textAlign = 'left'; X.textBaseline = 'alphabetic'; X.fillStyle = T.ink; X.font = font(900, Math.round(r * 1.05)); X.fillText(q.v + '년', p[0] + 10, p[1] + P.hd - 6);
-      if (q.items.length > 1) { X.textAlign = 'right'; X.fillStyle = o.c || '#2E9E6B'; X.font = font(900, Math.round(r * 0.7)); X.fillText(q.items.length + '곳', p[0] + p[2] - 10, p[1] + P.hd - 6); }
-      q.items.forEach(function (it, k) { var cx = p[0] + 10 + r + 3 + (k % p[4]) * (2 * r + 6), cy = p[1] + P.hd + r + 3 + Math.floor(k / p[4]) * (2 * r + 6);
-        if (it.logo) logoAt(X, it.logo, cx, cy, r); else { X.fillStyle = T.gray; X.beginPath(); X.arc(cx, cy, r, 0, 7); X.fill(); } });
-    });
-    foot(X, o.src);
-  }
-  base.yrflow = yrflow;
 
   /* 전설적 투자자 — 가로: 운용 기간(년, 로그) · 세로: 연평균 수익률. 사진 대신 영문 머리글자 원. o: {pts:[{n, e, r, yrs}], c} */
   function legendmap(X, o) {
