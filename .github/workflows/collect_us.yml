@@ -27,6 +27,12 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: 대상 회사 넓히기 (뉴욕·나스닥 미국 회사 시총 20억 달러 이상 — 새로 상장·커진 회사 자동 추가)
+        if: ${{ github.event.inputs.tickers == '' || github.event.inputs.tickers == null }}
+        env:
+          SEC_UA: ${{ secrets.SEC_UA }}
+        run: python3 -u build_us_universe.py || true
+
       - name: 수집
         env:
           # SEC 는 이메일 형식 연락처를 요구합니다.
@@ -42,7 +48,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/us data/fx.json data/13f.json || true
+          git add data/us data/fx.json data/13f.json us_tickers_auto.txt || true
           if git diff --cached --quiet; then
             echo "변경 없음"
             exit 0

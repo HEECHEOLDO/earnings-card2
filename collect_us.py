@@ -1488,11 +1488,14 @@ def load_tickers(args):
     path = "us_tickers.txt"
     if os.path.exists(path):
         out = []
-        with open(path, encoding="utf-8") as f:
-            for line in f:
-                line = line.split("#")[0].strip()
-                if line:
-                    out.append(parse(line))
+        for pth in (path, "us_tickers_auto.txt"):   # 지수 종목 + 자동으로 넓힌 회사(시총 20억 달러 이상, build_us_universe.py)
+            if not os.path.exists(pth):
+                continue
+            with open(pth, encoding="utf-8") as f:
+                for line in f:
+                    line = line.split("#")[0].strip()
+                    if line and line.split()[0].upper() not in {t for t, _ in out}:
+                        out.append(parse(line))
         if out:
             log("us_tickers.txt 에서 %d종목 읽음" % len(out))
             return out
