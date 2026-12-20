@@ -267,7 +267,9 @@ def main():
             cols[ys] = [[s, round(v / 1e8)] for s, v in lst]           # 억달러
     cols["now"] = [[r["slug"], round(r["cap"] / 1e8)] for r in now[:30]]
     # 전 세계 기업만 (시가총액 탭 '전 세계') — 주식만 상위 50, 연말·6월 말·현재 (금·은·코인·ETF 빼고)
-    isst = lambda s_: (meta.get(s_) or {}).get("kind", "stock") == "stock" and s_ not in ("gold", "silver") and s_ != bslug_of(now)
+    # 회사만: 금·은·백금 같은 원자재(나라가 없고 '.XM' 로고)·코인·ETF 는 뺀다 (2026-12 백금이 끼어 있었다)
+    isst = lambda s_: ((meta.get(s_) or {}).get("kind", "stock") == "stock" and s_ not in ("gold", "silver", "platinum", "palladium", "copper")
+                       and s_ != bslug_of(now) and ".XM." not in ((meta.get(s_) or {}).get("logo") or "") and bool((meta.get(s_) or {}).get("country", "x")))
     half = HALF if HALF else (old.get("half_hist") or {})
     stocks, stocks_h = {}, {}
     for y in YEARS + [NOW.year]:
