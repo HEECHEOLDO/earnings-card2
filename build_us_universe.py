@@ -116,13 +116,27 @@ def main():
         cap = shares[cik] * px
         if cap >= MIN_CAP or (t in old and cap >= KEEP_CAP):
             pick[t] = (cik, cap)
+    # 새로 상장해 아직 10-Q 가 없는 미국 회사 (앤트로픽·스페이스X 등) — 나스닥 시총 목록(data/mcap_us.json · 억 달러)에서 20억 달러 이상인 미국 회사(f=False)
+    try:
+        st = (json.load(open("data/mcap_us.json", encoding="utf-8")).get("stocks") or {})
+    except Exception:                                # noqa: BLE001
+        st = {}
+    cik_of = {t: c for c, t in listed.items()}
+    newipo = []
+    for t, v in st.items():
+        t = t.upper()
+        if t in base or t in pick or t not in cik_of or (v or {}).get("f") or not (v or {}).get("c"):
+            continue
+        if v["c"] >= MIN_CAP / 1e8 and cik_of[t] not in quarterly:
+            pick[t] = (cik_of[t], v["c"] * 1e8); newipo.append(t)
+    print("10-Q 아직 없는 새 상장 미국 회사 %d곳: %s" % (len(newipo), " ".join(sorted(newipo)[:40])))
     print("시총 20억 달러 이상(지수 밖) %d곳 · 지난 목록 %d곳 · 새로 %d · 빠짐 %d"
           % (len(pick), len(old), len(set(pick) - set(old)), len(set(old) - set(pick))))
     if not (300 <= len(pick) <= 2500):
         print("검증 실패 — 회사 수가 이상해서 파일을 그대로 둠")
         return 1
     with open(OUT, "w", encoding="utf-8") as fo:
-        fo.write("# 자동 생성 — build_us_universe.py (매일 해외 실적 수집 전에). 뉴욕·나스닥 상장 미국 회사(10-Q) 중 시총 20억 달러 이상, S&P 500·나스닥 100 밖\n")
+        fo.write("# 자동 생성 — build_us_universe.py (매일 해외 실적 수집 전에). 뉴욕·나스닥 상장 미국 회사(10-Q · 새 상장사 포함) 중 시총 20억 달러 이상, S&P 500·나스닥 100 밖\n")
         fo.write("# 생성일 %s · %d곳 · '티커 CIK'\n" % (date.today().isoformat(), len(pick)))
         for t, (cik, cap) in sorted(pick.items(), key=lambda x: -x[1][1]):
             fo.write("%s %d\n" % (t, cik))

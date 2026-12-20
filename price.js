@@ -916,7 +916,8 @@
   Promise.all([
     fetch('./data/returns.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return {}; }),
     fetch('./data/index.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return {}; }),
-    fetch('./data/anchor.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return {}; })
+    fetch('./data/anchor.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return {}; }),
+    fetch('./data/chart/us_list.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return {}; })
   ]).then(function (res) {
     var ret = (res[0] && res[0].items) || {}, idx = ((res[1] && res[1].companies) || []), KO = window.US_KO || {};
     var seen = {};
@@ -931,6 +932,8 @@
     Object.keys(KO).forEach(function (t) { if (ret[t]) add(t, KO[t], false); });            // 한글 이름 있는 해외 먼저
     idx.forEach(function (c) { add(c.code, c.name, true); });
     Object.keys(ret).forEach(function (c) { var v = ret[c]; add(c, v.market === 'US' ? (KO[c] || v.name) : v.name, v.market !== 'US'); });
+    var ul = (res[3] && res[3].items) || {};   // 미국 일별 주가 파일이 있는 종목 전부 (실적 목록·새 상장사 — 앤트로픽 등)
+    Object.keys(ul).forEach(function (c) { add(c, KO[c] || ul[c], false); });
     var kr = res[2] && res[2].kr;
     // 국내는 주가를 모으는 종목(anchor.json)만 남긴다 — 실적만 있고 주가가 없는 종목은 고를 수 없게
     if (kr && kr.items) {

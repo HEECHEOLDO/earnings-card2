@@ -458,8 +458,26 @@ def main():
             mon = json.load(f).get("items") or {}
     except Exception:                             # noqa: BLE001
         mon = {}
+    names = {}
     if not syms:
-        syms = sorted(mon)
+        # 주가 추이 탭에 나오는 미국 종목 전부: 월말 종가 목록 + 실적 목록(data/us/index.json) + 미국 시총 목록(새 상장사 · 앤트로픽 등)
+        allc = set(mon)
+        try:
+            for c in json.load(open("data/us/index.json", encoding="utf-8")).get("companies", []):
+                allc.add(c["code"].upper()); names[c["code"].upper()] = c.get("name") or c["code"]
+        except Exception:                         # noqa: BLE001
+            pass
+        try:
+            mu = json.load(open("data/mcap_us.json", encoding="utf-8"))
+            for x in mu.get("us") or []:
+                if x.get("code"):
+                    allc.add(x["code"].upper()); names.setdefault(x["code"].upper(), x.get("name") or x["code"])
+            for t, v in (mu.get("stocks") or {}).items():   # 미국 회사 · 시총 20억 달러 이상
+                if (v or {}).get("c", 0) >= 20 and not (v or {}).get("f"):
+                    allc.add(t.upper()); names.setdefault(t.upper(), (v or {}).get("n") or t)
+        except Exception:                         # noqa: BLE001
+            pass
+        syms = sorted(c for c in allc if c and all(ch.isalnum() or ch in ".-" for ch in c))
     today = date.today()
     os.makedirs(OUT_DIR, exist_ok=True)
     ok = fail = 0
@@ -494,7 +512,22 @@ def main():
     path_of = lambda s: os.path.join(OUT_DIR, s + ".json")   # noqa: E731
     n = add_latest(syms, path_of)
     log("  마지막 거래일 종가를 붙인 종목 %d / %d (CNBC 정규장 시세 · 일별 막대가 아직 안 붙은 종목)" % (n, len(syms)))
-    log("끝: 새로 받은 종목 %d · 출처 %s" % (ok, srcs))
+    # 주가 추이 탭 종목 목록 — 파일이 있는 미국 종목 전부 (returns.json 에 아직 없는 새 상장사도 고를 수 있게)
+    lst = {}
+    for fn in sorted(os.listdir(OUT_DIR)):
+        if fn.endswith(".json") and not fn.startswith("_"):
+            c = fn[:-5]; lst[c] = names.get(c) or (mon.get(c) or {}).get("n") or c
+    old = {}
+    try:
+        old = json.load(open(os.path.join("data", "chart", "us_list.json"), encoding="utf-8")).get("items") or {}
+    except Exception:                             # noqa: BLE001
+        pass
+    for c, n in old.items():
+        if c in lst and lst[c] == c:
+            lst[c] = n
+    with open(os.path.join("data", "chart", "us_list.json"), "w", encoding="utf-8") as f:
+        json.dump({"updated": today.isoformat(), "count": len(lst), "items": lst}, f, ensure_ascii=False, separators=(",", ":"))
+    log("끝: 새로 받은 종목 %d · 출처 %s · 목록 %d종목" % (ok, srcs, len(lst)))
 
 
 if __name__ == "__main__":
