@@ -278,15 +278,25 @@
   // ---- 연도: 지난 해는 연말(그해 마지막 거래일) 순위 — 시총 순위 탭과 같은 자료(data/rank.json) ----
   var RANK = null;
   function isGroupMk(mk) { return mk === 'industry' || mk === 'theme' || mk === 'us_sector' || mk === 'us_industry'; }
+  // 지난 해 칸 — 국내+미국은 그해 연말 환율로 국내 종목을 달러로 바꿔 미국 종목과 합친다 (억원 → 억달러)
+  function rcol(c, mk) {
+    if (!c) return [];
+    if (mk !== 'krus') return c[mk] || [];
+    if (c.__krus) return c.__krus;
+    if (!(c.us || []).length || !(c.all || []).length || !c.usdkrw) return [];
+    var tw = { SKHY: 1 };
+    return (c.__krus = (c.us || []).filter(function (r) { return !tw[r[0]]; }).concat(c.all.map(function (r) { return [r[0], r[1], r[2] / c.usdkrw]; }))
+      .sort(function (a, b) { return b[2] - a[2]; }));
+  }
   function pastCol() {                        // 지난 해를 골랐으면 그 칸, 아니면 null
     var mk = document.getElementById('mk').value, y = document.getElementById('yr').value;
     if (!RANK || y === 'now' || isGroupMk(mk)) return null;
-    var c = RANK.cols[y]; return c && (c[mk] || []).length ? c : null;
+    var c = RANK.cols[y]; return c && rcol(c, mk).length ? c : null;
   }
   function fillYears() {
     var mk = document.getElementById('mk').value, sel = document.getElementById('yr'), keep = sel.value;
     var ys = RANK && !isGroupMk(mk) ? Object.keys(RANK.cols).filter(function (k) {
-      return k !== 'now' && (RANK.cols[k][mk] || []).length; }).sort().reverse() : [];
+      return k !== 'now' && rcol(RANK.cols[k], mk).length; }).sort().reverse() : [];
     sel.innerHTML = '<option value="now">현재</option>' + ys.map(function (y) {
       return '<option value="' + y + '">' + y + '년 말</option>'; }).join('');
     sel.value = ys.indexOf(keep) >= 0 ? keep : 'now';
@@ -309,11 +319,11 @@
       ? (DATA.kospi || []).concat(DATA.kosdaq || []).sort(function (a, b) { return b.cap - a.cap; })
       : DATA && DATA[mk];
     var pc = pastCol();
-    if (pc) src = pc[mk].map(function (r) { return { code: r[0], name: r[1], cap: r[2], ytd: null }; });
+    if (pc) src = rcol(pc, mk).map(function (r) { return { code: r[0], name: r[1], cap: r[2], ytd: null }; });
     var wrap = document.getElementById('grp-wrap'), gsel = document.getElementById('grp');
     var isGrp = mk === 'industry' || mk === 'theme';
     if (mk === 'us' && !pc) src = DATA_US && DATA_US.us;
-    if (mk === 'krus') src = krus();
+    if (mk === 'krus' && !pc) src = krus();
     var isUG = mk === 'us_sector' || mk === 'us_industry';
     wrap.style.display = isGrp || isUG ? '' : 'none';
     if (isUG) {
@@ -367,7 +377,8 @@
     document.getElementById('title').value = gpart[0] + '시가총액';
     var DD = isUSmk(mk) ? DATA_US : DATA, pc = pastCol();
     var asof = pc ? ((isUSmk(mk) && pc.us_date) || pc.date) : DD && DD.asof;
-    if (mk === 'krus' && DATA && DATA_US) asof = [DATA.asof, DATA_US.asof].sort()[0];   // 두 시장 중 늦은 쪽(이른 날짜) 기준
+    if (mk === 'krus' && pc) asof = [pc.date, pc.us_date || pc.date].sort()[0];   // 지난 해: 그해 연말 (두 시장 중 이른 날짜)
+    else if (mk === 'krus' && DATA && DATA_US) asof = [DATA.asof, DATA_US.asof].sort()[0];   // 두 시장 중 늦은 쪽(이른 날짜) 기준
     var a = asof ? asof.split('-') : null;
     var fx = pc ? pc.usdkrw : FX;              // 지난 해는 그해 연말 환율
     var d = a ? " ('" + a[0].slice(2) + '년 ' + (+a[1]) + '월 ' + (+a[2]) + '일 기준)' : ' (샘플)';
@@ -730,7 +741,7 @@
     var mk = document.getElementById('mk').value;
     var ok = RANK && !isGroupMk(mk);
     var sel = document.getElementById('mv-from');
-    var ys = ok ? Object.keys(RANK.cols).filter(function (k) { return k !== 'now' && (RANK.cols[k][mk] || []).length; }).sort() : [];
+    var ys = ok ? Object.keys(RANK.cols).filter(function (k) { return k !== 'now' && rcol(RANK.cols[k], mk).length; }).sort() : [];
     var keep = mvSetup.mk === mk ? sel.value : ys[0]; mvSetup.mk = mk;
     sel.innerHTML = ys.map(function (y) { return '<option value="' + y + '">' + y + '년 말부터</option>'; }).join('');
     if (ys.indexOf(keep) >= 0) sel.value = keep;
@@ -747,10 +758,10 @@
   }
   function mvData() {
     var mk = document.getElementById('mk').value, from = document.getElementById('mv-from').value;
-    var keys = Object.keys(RANK.cols).filter(function (k) { return k !== 'now' && k >= from && (RANK.cols[k][mk] || []).length; }).sort();
+    var keys = Object.keys(RANK.cols).filter(function (k) { return k !== 'now' && k >= from && rcol(RANK.cols[k], mk).length; }).sort();
     var cols = {}, fx = {}, label = {}, asof;
     var foot = {};
-    keys.forEach(function (k) { cols[k] = RANK.cols[k][mk]; fx[k] = RANK.cols[k].usdkrw; label[k] = k; foot[k] = k + '년 말 기준'; });
+    keys.forEach(function (k) { cols[k] = rcol(RANK.cols[k], mk); fx[k] = RANK.cols[k].usdkrw; label[k] = k; foot[k] = k + '년 말 기준'; });
     // 6월 말 끼워 넣기 — 연말 Y-1 과 연말 Y 사이에 Y년 6월 말. 그 시장의 6월 말이 빠짐없이 있을 때만 (박자가 고르게)
     var hc = HALF && HALF.cols, useHalf = false;
     function hasHalf(y) { return hc && hc[y] && (hc[y][mk] || []).length; }
@@ -766,11 +777,11 @@
       });
       keys = ks;
     }
-    var src = mk === 'us' ? (DATA_US && DATA_US.us) : mk === 'all' && DATA
+    var src = mk === 'krus' ? krus() : mk === 'us' ? (DATA_US && DATA_US.us) : mk === 'all' && DATA
       ? (DATA.kospi || []).concat(DATA.kosdaq || []).sort(function (a, b) { return b.cap - a.cap; }) : DATA && DATA[mk];
     if (src && src.length) {                 // 마지막 칸 = 현재
       cols.now = src.map(function (r) { return [r.code, r.name, r.cap]; });
-      fx.now = FX; var a = ((mk === 'us' ? DATA_US : DATA).asof || '').split('-');
+      fx.now = FX; var a = (mk === 'krus' && DATA && DATA_US ? [DATA.asof, DATA_US.asof].sort()[0] : ((mk === 'us' ? DATA_US : DATA).asof || '')).split('-');   // 국내+미국은 두 시장 중 이른 날짜
       var ly = String(+keys[keys.length - 1].replace('h', '') + 1);          // 마지막 연말 다음 해 6월 말 (지났으면)
       if (useHalf && hasHalf(ly) && a.length === 3 && a[0] + '-' + a[1] > ly + '-06') {
         cols['h' + ly] = hc[ly][mk]; label['h' + ly] = ly; foot['h' + ly] = ly + '년 6월 말 기준'; fx['h' + ly] = hc[ly].usdkrw || FX; keys.push('h' + ly);
@@ -788,7 +799,7 @@
              lead: num('mv-lead', 0.8, 0, 5), tail: num('mv-tail', 2.5, 0, 8) };
   }
   function mvEngine(R, c) {
-    var tall = R.ratio !== '45', W = 1080, H = tall ? 1920 : 1350, N = R.n, us = R.mk === 'us';
+    var tall = R.ratio !== '45', W = 1080, H = tall ? 1920 : 1350, N = R.n, us = R.mk === 'us' || R.mk === 'krus', ku = R.mk === 'krus';   // 국내+미국도 달러로
     c.width = W; c.height = H; var X = c.getContext('2d');
     // 9:16 — 원 칸이 길고 연도가 그 아래 크게 / 4:5 — 지금 카드와 같은 판, 연도는 조금 작게
     var YS = tall ? 170 : 112, YB = tall ? 1725 : 1162;                 // 큰 연도 글자 크기·바닥선
@@ -897,8 +908,8 @@
       var ys = R.years;
       X.drawImage(grain(), 0, 0, W, H);   // 카드와 같은 종이 결 (이음매 없이 늘려서)
       X.textBaseline = 'alphabetic'; X.textAlign = 'left';
-      var ns = 96, y = 210, h = ns * 0.66, fw = us ? drawUSFlag(X, L, y - ns * 0.37 - h / 2, h) : drawTaegeuk(X, L, y - ns * 0.37 - h / 2, h);
-      var nm = { kospi: '코스피', kosdaq: '코스닥', all: '국내주식', us: '미국' }[R.mk] || '';
+      var ns = 96, y = 210, h = ns * 0.66, fw = ku ? (drawTaegeuk(X, L, y - ns * 0.37 - h / 2, h), drawUSFlag(X, L + h * 1.5 + ns * 0.12, y - ns * 0.37 - h / 2, h, h * 1.5), h * 3 + ns * 0.12) : us ? drawUSFlag(X, L, y - ns * 0.37 - h / 2, h) : drawTaegeuk(X, L, y - ns * 0.37 - h / 2, h);   // 국내+미국은 두 국기
+      var nm = { kospi: '코스피', kosdaq: '코스닥', all: '국내주식', us: '미국', krus: '한·미' }[R.mk] || '';
       X.font = f(900, ns); X.fillStyle = T.ink; X.fillText(nm, L + fw + ns * 0.24, y);
       var w1 = X.measureText(nm).width; X.font = f(400, ns); X.fillStyle = T.inkSoft; X.fillText(' 시가총액', L + fw + ns * 0.24 + w1, y);
       var tot = g.rows.reduce(function (s, o) { return s + o.v; }, 0);
@@ -949,7 +960,7 @@
       rec.ondataavailable = function (e) { if (e.data.size) parts.push(e.data); };
       rec.onstop = function () {
         var blob = new Blob(parts, { type: type.split(';')[0] }), a = document.createElement('a');
-        var nm = { kospi: '코스피', kosdaq: '코스닥', all: '국내주식', us: '미국' }[R.mk];
+        var nm = { kospi: '코스피', kosdaq: '코스닥', all: '국내주식', us: '미국', krus: '한미' }[R.mk];
         a.href = URL.createObjectURL(blob); a.download = nm + '_시가총액_변천사_' + R.years[0] + '-' + R.label[R.years[R.years.length - 1]] + (R.ratio === '45' ? '_4x5' : '_9x16') + (type.indexOf('mp4') >= 0 ? '.mp4' : '.webm');
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 20000);
         box.style.display = 'none'; btn.disabled = false;
