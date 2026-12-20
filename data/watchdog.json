@@ -1,15 +1,6 @@
 {
- "checked": "2026-12-21 06:36",
- "rerun": [
-  {
-   "workflow": "collect_emp.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-20 19:41 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-17T06:11:16Z",
-   "last_ok": "2026-12-17T06:11:16Z"
-  }
- ],
+ "checked": "2026-12-21 06:57",
+ "rerun": [],
  "gave_up": [],
  "running": [
   {
