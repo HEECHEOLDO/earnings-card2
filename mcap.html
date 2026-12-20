@@ -497,6 +497,9 @@
   }
 
   var LOGO = {};
+  // 같은 종목코드라도 그때 이름에 따라 다른 로고 (옛 회사 → 합병 후 이름). 없으면 이름 원
+  var ERA = { '002860|하나은행': '007360', '029890|현대반도체': '029890h', '003600|유공': '' };
+  function logoAt(code, name) { var k = code + '|' + name; return ERA[k] === undefined ? logo(code) : ERA[k] ? logo(ERA[k]) : null; }
   function logo(code) {
     if (LOGO[code] !== undefined) return LOGO[code];
     var im = new Image(); LOGO[code] = im;
@@ -581,7 +584,7 @@
 
     rows.forEach(function (r, i) {
       var cx = ox + P[i].x * k, cy = oy + P[i].y * k, R = rs[i] * k;
-      var im = logo(r.code), has = ready(im);
+      var im = logoAt(r.code, r.name), has = ready(im);
       var ring = !ringOn || r.chg == null || isNaN(r.chg) ? T.flat : r.chg > 0 ? T.up : r.chg < 0 ? T.down : T.flat;
       ctx.save();
       // 로고가 원을 꽉 채운다 — 원의 넓이 = 시가총액. 흰 바탕·바깥 테두리 없음.
@@ -977,7 +980,7 @@
       // 큰 연도 — 늘 또렷하게. 원들이 반쯤 움직였을 때 숫자만 그 자리에서 바뀐다 (움직임·흐려짐 없음)
       var la = R.label[ys[g.i0]], lb = R.label[ys[g.i1]];
       drawYear(la, lb, g.m >= 0.5 ? 1 : 0);      Object.keys(B).map(function (k) { return [k, B[k]]; }).sort(function (a, b) { return a[1].r - b[1].r; }).forEach(function (e) {
-        var k = e[0], b = e[1], im = logo(k); if (b.r < 5) return;
+        var k = e[0], b = e[1], im = logoAt(k, b.n); if (b.r < 5) return;
         X.save(); X.globalAlpha = Math.max(0, Math.min(1, b.al)); X.beginPath(); X.arc(b.x, b.y, b.r, 0, 7); X.clip();
         if (ready(im)) X.drawImage(im, b.x - b.r, b.y - b.r, b.r * 2, b.r * 2);
         else { X.fillStyle = T.inkSoft; X.fillRect(b.x - b.r, b.y - b.r, b.r * 2, b.r * 2); X.fillStyle = '#fff';
@@ -1006,7 +1009,7 @@
   // 영상에 나올 로고가 다 들어올 때까지 (최대 ms)
   function waitLogos(R, ms) {
     var ims = [];
-    Object.keys(R.cols).forEach(function (k) { R.cols[k].slice(0, R.n).forEach(function (r) { var im = logo(r[0]); if (im && !im.complete) ims.push(im); }); });
+    Object.keys(R.cols).forEach(function (k) { R.cols[k].slice(0, R.n).forEach(function (r) { var im = logoAt(r[0], r[1]); if (im && !im.complete) ims.push(im); }); });
     return new Promise(function (res) {
       var n = ims.length, t = setTimeout(res, ms); if (!n) { clearTimeout(t); res(); return; }
       ims.forEach(function (im) { var f = function () { if (--n <= 0) { clearTimeout(t); res(); } }; im.addEventListener('load', f); im.addEventListener('error', f); });
