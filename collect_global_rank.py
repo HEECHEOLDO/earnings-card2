@@ -220,7 +220,7 @@ def main():
 
     hist = old.get("hist") or {}
     meta = old.get("meta") or {}
-    want_hist = "--hist" in sys.argv or not hist or (NOW.month == 1 and old.get("hist_year") != NOW.year)
+    want_hist = "--hist" in sys.argv or not hist or (NOW.month == 1 and old.get("hist_year") != NOW.year) or (NOW.month == 7 and old.get("half_year") != NOW.year)   # 7월: 그해 6월 말 칸
     if want_hist:
         cands = {r["slug"]: r for r in now}
         for p in range(1, 6):                       # 회사 순위 1~500위 — 예전 큰 회사(GE·씨티·인텔·페트로차이나…)도 지금 목록 안에 있다
@@ -293,7 +293,8 @@ def main():
            "source": "companiesmarketcap (자산 순위 · 연말 시가총액) · 금·은·비트코인 연말은 CNBC 연말 종가 × 추정 총량",
            "cols": cols, "stocks": stocks, "stocks_half": stocks_h,
            "meta": {s: meta[s] for c in list(cols.values()) + list(stocks.values()) + list(stocks_h.values()) for s, _ in c if s in meta},
-           "hist": hist, "half_hist": half, "hist_year": NOW.year if want_hist else old.get("hist_year")}
+           "hist": hist, "half_hist": half, "hist_year": NOW.year if want_hist else old.get("hist_year"),
+           "half_year": NOW.year if (want_hist and NOW.month >= 7) else old.get("half_year")}
     print("전 세계 기업: 연말 %d개 해 · 6월 말 %d개 해 · 현재 %d곳" % (len(stocks) - 1, len(stocks_h), len(stocks["now"])))
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     for k, c in cols.items():
