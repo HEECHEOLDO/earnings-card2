@@ -220,7 +220,7 @@
             <input id="mv-tail" type="number" min="0" max="8" step="0.1" value="2.5"></div>
         </div>
         <p class="note" id="mv-len"></p>
-        <p class="note">지금 고른 시장의 연말 순위(위 순위 칸, TOP 10·20·30·50 그대로)로, 시작 연도부터 현재까지 원이 자라고 줄며 움직이는 영상을 만듭니다. 화면에서 재생되며 녹화되니 끝날 때까지 이 창을 띄워 두세요.</p>
+        <p class="note">지금 고른 시장의 연말 순위(위 순위 칸, TOP 10·20·30·50 그대로)로, 시작 연도부터 현재까지 원이 자라고 줄며 움직이는 영상을 만듭니다. 한 장씩 그려 30분의 1초 간격으로 붙이니 컴퓨터가 느려도 끊기지 않아요. 끝날 때까지 이 창을 띄워 두세요.</p>
         <button class="btn" id="mv-go" type="button" style="margin-top:6px">영상 만들기</button>
         <p class="note" id="mv-note"></p>
       </details>
@@ -287,7 +287,7 @@
       if (!GLOBAL || !GLOBAL.stocks) return [];
       var y = String(c.date || '').slice(0, 4), hf = String(c.date || '').slice(5, 7) === '06';
       var g = (hf ? GLOBAL.stocks_half || {} : GLOBAL.stocks)[y] || [];
-      return g.map(function (r) { return [r[0], wname(r[0]), r[1]]; });
+      return wkr(g.map(function (r) { return [r[0], wname(r[0]), r[1]]; }), c.all, c.usdkrw);
     }
     if (mk !== 'krus') return c[mk] || [];
     if (c.__krus) return c.__krus;
@@ -296,10 +296,22 @@
     return (c.__krus = (c.us || []).filter(function (r) { return !tw[r[0]]; }).concat(c.all.map(function (r) { return [r[0], r[1], r[2] / c.usdkrw]; }))
       .sort(function (a, b) { return b[2] - a[2]; }));
   }
+  // 전 세계 기업 속 국내 회사는 거래소 보통주 시총으로 바꾼다 (companiesmarketcap 은 삼성전자 우선주까지 더해 10% 남짓 크다 — 다른 시장과 같은 기준으로)
+  function wkr(rows, krRows, fx) {
+    if (!krRows || !krRows.length || !fx) return rows;
+    var k = {}; krRows.forEach(function (r) { k[r[0]] = r[2] / fx; });
+    return rows.map(function (r) { var m = GLOBAL.meta && GLOBAL.meta[r[0]], lp = m && m.lp || '';
+      return lp.slice(0, 3) === 'kr/' && k[lp.slice(3)] ? [r[0], r[1], Math.round(k[lp.slice(3)])] : r; })
+      .sort(function (a, b) { return b[2] - a[2]; });
+  }
   function wname(s) { var m = GLOBAL && GLOBAL.meta && GLOBAL.meta[s]; var n = ((m && m.name) || s).replace(/\s*\([^)]*\)\s*$/, '');   // Alphabet (Google) → Alphabet
     return ({ 'Saudi Aramco': 'Aramco', 'Taiwan Semiconductor Manufacturing': 'TSMC', 'Industrial and Commercial Bank of China': 'ICBC', 'Berkshire Hathaway': 'Berkshire', 'Johnson & Johnson': 'J&J', 'Procter & Gamble': 'P&G', 'Exxon Mobil': 'Exxon', 'Samsung': 'Samsung' })[n]
       || n.replace(/,?\s+(Inc\.?|Corporation|Corp\.?|Holdings|Group|Company|Co\.|plc|N\.V\.|Ltd\.?|AG|SA|S\.A\.)$/i, ''); }
-  function worldNow() { return GLOBAL && GLOBAL.stocks && GLOBAL.stocks.now ? GLOBAL.stocks.now.map(function (r) { return { code: r[0], name: wname(r[0]), cap: r[1], ytd: null }; }) : []; }
+  function worldNow() {
+    if (!(GLOBAL && GLOBAL.stocks && GLOBAL.stocks.now)) return [];
+    var kr = DATA ? (DATA.kospi || []).concat(DATA.kosdaq || []).map(function (r) { return [r.code, r.name, r.cap]; }) : null;
+    return wkr(GLOBAL.stocks.now.map(function (r) { return [r[0], wname(r[0]), r[1]]; }), kr, FX).map(function (r) { return { code: r[0], name: r[1], cap: r[2], ytd: null }; });
+  }
   function pastCol() {                        // 지난 해를 골랐으면 그 칸, 아니면 null
     var mk = document.getElementById('mk').value, y = document.getElementById('yr').value;
     if (!RANK || y === 'now' || isGroupMk(mk)) return null;
@@ -780,7 +792,7 @@
       MON.kr = r[0] && r[0].months; MON.us = r[1] && r[1].months; MON.fx = r[2] && r[2].rates; MON.busy = false; mvLen(); });
   }
   function monCol(mk, ym) {                  // 그달 말 칸 [[code, name, cap]] — 국내는 억원, 미국·국내+미국·전 세계는 억 달러
-    if (mk === 'world') return ((GLOBAL && GLOBAL.stocks_monthly) || {})[ym] ? GLOBAL.stocks_monthly[ym].map(function (r) { return [r[0], wname(r[0]), r[1]]; }) : [];
+    if (mk === 'world') return ((GLOBAL && GLOBAL.stocks_monthly) || {})[ym] ? wkr(GLOBAL.stocks_monthly[ym].map(function (r) { return [r[0], wname(r[0]), r[1]]; }), ((MON.kr || {})[ym] || {}).all, (MON.fx || {})[ym]) : [];
     if (mk === 'us' || mk === 'us_only') return ((MON.us || {})[ym] || {})[mk] || [];
     if (mk === 'krus') {
       var u = ((MON.us || {})[ym] || {}).us, k = ((MON.kr || {})[ym] || {}).all, f = (MON.fx || {})[ym];
@@ -790,7 +802,7 @@
     return ((MON.kr || {})[ym] || {})[mk] || [];
   }
   function mvMonthly(mk, from, step) {
-    if (mk !== 'world' && !(MON.kr && MON.us && MON.fx)) { monLoad(); return null; }
+    if (!(MON.kr && MON.us && MON.fx)) { monLoad(); return null; }
     var all = {};
     [MON.kr, MON.us, GLOBAL && GLOBAL.stocks_monthly].forEach(function (o) { Object.keys(o || {}).forEach(function (k) { all[k] = 1; }); });
     var keys = Object.keys(all).filter(function (ym) { return ym >= from + '-12' && +ym.slice(5) % step === 0 && monCol(mk, ym).length >= 10; }).sort();
@@ -840,7 +852,7 @@
     return { mk: mk, years: keys, cols: cols, fx: fx, label: label, n: n, foot: foot, half: useHalf, step: MM ? +step : 12,
              ratio: document.getElementById('mv-ratio').value,
              per: num('mv-per', 0.8, 0.6, 6) / (MM ? 12 / +step : useHalf ? 2 : 1),          // 한 해 길이는 그대로 — 반년·분기·한 달씩 나눠 걷는다
-             hold: num('mv-hold', 10, 0, 80) / 100,
+             hold: MM ? 0 : num('mv-hold', 10, 0, 80) / 100,          // 달마다·분기마다는 시점마다 느려지면 뚝뚝 끊겨 보인다 — 쭉 흐르게
              lead: num('mv-lead', 0.8, 0, 5), tail: num('mv-tail', 2.5, 0, 8) };
   }
   function mvEngine(R, c) {
@@ -916,7 +928,7 @@
       Object.keys(B).forEach(function (k) { if (!live[k]) { B[k].tr = 0; B[k].v = 0; } });
       var bs = Object.keys(B).map(function (k) { return B[k]; });
       bs.forEach(function (b) {               // 크기는 용수철처럼 — 살짝 넘쳤다가 제자리 (자연스러운 숨쉬기)
-        b.r += (b.tr - b.r) * 0.35;           // 값이 이미 부드러워서 크기는 바로 따라간다 (출렁임 없이)
+        b.r += (b.tr - b.r) * (R.step < 12 ? 0.16 : 0.35);   // 값이 이미 부드러워서 크기는 바로 따라간다 — 달마다는 조금 더 천천히 (매달 출렁임이 보이지 않게)
         b.al += ((b.tr > 0 ? 1 : 0) - b.al) * 0.12;
       });
       for (var it = 0; it < 3; it++) {
@@ -991,36 +1003,83 @@
     };
   }
   window.__mvEngine = mvEngine; window.__mvData = mvData;   // 시험용
+  // 영상에 나올 로고가 다 들어올 때까지 (최대 ms)
+  function waitLogos(R, ms) {
+    var ims = [];
+    Object.keys(R.cols).forEach(function (k) { R.cols[k].slice(0, R.n).forEach(function (r) { var im = logo(r[0]); if (im && !im.complete) ims.push(im); }); });
+    return new Promise(function (res) {
+      var n = ims.length, t = setTimeout(res, ms); if (!n) { clearTimeout(t); res(); return; }
+      ims.forEach(function (im) { var f = function () { if (--n <= 0) { clearTimeout(t); res(); } }; im.addEventListener('load', f); im.addEventListener('error', f); });
+    });
+  }
+  function loadMuxer() {
+    return window.Mp4Muxer ? Promise.resolve() : new Promise(function (res, rej) {
+      var sc = document.createElement('script'); sc.src = './lib/mp4-muxer.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+  }
+  function movieName(R, ext) {
+    var nm = { kospi: '코스피', kosdaq: '코스닥', all: '국내주식', us: '미국', krus: '한미', world: '세계' }[R.mk];
+    return nm + '_시가총액_변천사_' + R.label[R.years[0]].replace('.', '-') + '_' + R.label[R.years[R.years.length - 1]].replace('.', '-') + (R.ratio === '45' ? '_4x5' : '_9x16') + ext;
+  }
+  function saveBlob(blob, name) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 20000);
+  }
+  // 영상 만들기 — 한 장씩 그려 정확히 1/30초 간격으로 붙인다 (WebCodecs). 컴퓨터가 느려도 영상은 끊기지 않는다.
+  // 이 방법을 못 쓰는 브라우저만 예전처럼 화면을 녹화한다.
+  var FPS = 30;
   function makeMovie() {
     var R = mvData(); if (R.years.length < 2) return;
-    var box = document.getElementById('mv-box'), c = document.getElementById('mv-cv'), btn = document.getElementById('mv-go');
-    box.style.display = 'flex'; btn.disabled = true;
-    Object.keys(R.cols).forEach(function (k) { R.cols[k].slice(0, R.n).forEach(function (r) { logo(r[0]); }); });
+    var box = document.getElementById('mv-box'), c = document.getElementById('mv-cv'), btn = document.getElementById('mv-go'), prog = document.getElementById('mv-prog');
+    box.style.display = 'flex'; btn.disabled = true; prog.textContent = '로고 불러오는 중';
+    var done = function (msg) { box.style.display = 'none'; btn.disabled = false; document.getElementById('mv-note').textContent = msg || ''; };
+    waitLogos(R, 10000).then(function () {
+      var E = mvEngine(R, c); E.warm();
+      var LEAD = R.lead, total = LEAD + E.length * R.per + R.tail, nF = Math.ceil(total * FPS);
+      var tAt = function (sec) { return Math.max(0, Math.min(E.length, (sec - LEAD) / R.per)); };
+      var cfg = { codec: 'avc1.640034', width: c.width, height: c.height, bitrate: 12e6, framerate: FPS };
+      var ok = window.VideoEncoder && window.VideoFrame ? VideoEncoder.isConfigSupported(cfg).then(function (r) { return r.supported; }, function () { return false; }) : Promise.resolve(false);
+      ok.then(function (yes) {
+        if (!yes) return recordLive(R, E, c, total, tAt, done);
+        return loadMuxer().then(function () {
+          var mux = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(), video: { codec: 'avc', width: c.width, height: c.height, frameRate: FPS }, fastStart: 'in-memory' });
+          var err = null, enc = new VideoEncoder({ output: function (ch, meta) { mux.addVideoChunk(ch, meta); }, error: function (e) { err = e; } });
+          enc.configure(cfg);
+          var i = 0;
+          (function next() {
+            if (err) { done('영상 만들기 실패: ' + err.message); return; }
+            var t0 = performance.now();
+            while (i < nF && performance.now() - t0 < 40) {          // 40ms 씩 끊어 화면이 멈추지 않게
+              E.frame(tAt(i / FPS), 2);                               // 물리는 1/60초 걸음 두 번 = 한 장 (1/30초)
+              var vf = new VideoFrame(c, { timestamp: Math.round(i * 1e6 / FPS), duration: Math.round(1e6 / FPS) });
+              enc.encode(vf, { keyFrame: i % (FPS * 2) === 0 }); vf.close(); i++;
+              if (enc.encodeQueueSize > 8) break;
+            }
+            prog.textContent = Math.min(100, Math.round(i / nF * 100)) + '%';
+            if (i < nF) { setTimeout(next, enc.encodeQueueSize > 8 ? 15 : 0); return; }
+            enc.flush().then(function () { mux.finalize(); saveBlob(new Blob([mux.target.buffer], { type: 'video/mp4' }), movieName(R, '.mp4')); done(''); },
+                             function (e) { done('영상 만들기 실패: ' + e.message); });
+          })();
+        }, function () { return recordLive(R, E, c, total, tAt, done); });
+      });
+    });
+  }
+  function recordLive(R, E, c, total, tAt, done) {   // 예비: 화면을 실시간으로 녹화 (WebCodecs 가 없는 브라우저)
     var types = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
     var type = types.filter(function (t) { return window.MediaRecorder && MediaRecorder.isTypeSupported(t); })[0];
-    if (!type) { alert('이 브라우저는 영상 녹화를 지원하지 않아요. 크롬이나 사파리 최신 버전에서 해 주세요.'); box.style.display = 'none'; btn.disabled = false; return; }
-    setTimeout(function () {                  // 로고가 들어올 시간
-      var E = mvEngine(R, c); E.warm();
-      var rec = new MediaRecorder(c.captureStream(30), { mimeType: type, videoBitsPerSecond: 8000000 }), parts = [];
-      rec.ondataavailable = function (e) { if (e.data.size) parts.push(e.data); };
-      rec.onstop = function () {
-        var blob = new Blob(parts, { type: type.split(';')[0] }), a = document.createElement('a');
-        var nm = { kospi: '코스피', kosdaq: '코스닥', all: '국내주식', us: '미국', krus: '한미', world: '세계' }[R.mk];
-        a.href = URL.createObjectURL(blob); a.download = nm + '_시가총액_변천사_' + R.years[0] + '-' + R.label[R.years[R.years.length - 1]] + (R.ratio === '45' ? '_4x5' : '_9x16') + (type.indexOf('mp4') >= 0 ? '.mp4' : '.webm');
-        document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 20000);
-        box.style.display = 'none'; btn.disabled = false;
-        document.getElementById('mv-note').textContent = type.indexOf('mp4') >= 0 ? '' : 'WebM 으로 저장됐어요. 인스타그램에는 MP4 로 바꿔 올려 주세요.';
-      };
-      rec.start(1000);
-      var LEAD = R.lead, total = LEAD + E.length * R.per + R.tail, t0 = null, done = 0;
-      (function loop(now) {
-        if (t0 == null) t0 = now;
-        var sec = (now - t0) / 1000, want = Math.floor(sec * 60);   // 물리는 1/60초 걸음 — 화면 주사율과 상관없이 같은 속도
-        E.frame(Math.max(0, Math.min(E.length, (sec - LEAD) / R.per)), Math.min(6, want - done)); done = want;
-        document.getElementById('mv-prog').textContent = Math.min(100, Math.round(sec / total * 100)) + '%';
-        if (sec < total) requestAnimationFrame(loop); else rec.stop();
-      })(performance.now());
-    }, 1200);
+    if (!type) { alert('이 브라우저는 영상 만들기를 지원하지 않아요. 크롬이나 사파리 최신 버전에서 해 주세요.'); done(); return; }
+    var rec = new MediaRecorder(c.captureStream(30), { mimeType: type, videoBitsPerSecond: 8000000 }), parts = [];
+    rec.ondataavailable = function (e) { if (e.data.size) parts.push(e.data); };
+    rec.onstop = function () { saveBlob(new Blob(parts, { type: type.split(';')[0] }), movieName(R, type.indexOf('mp4') >= 0 ? '.mp4' : '.webm'));
+      done(type.indexOf('mp4') >= 0 ? '' : 'WebM 으로 저장됐어요. 인스타그램에는 MP4 로 바꿔 올려 주세요.'); };
+    rec.start(1000);
+    var t0 = null, did = 0;
+    (function loop(now) {
+      if (t0 == null) t0 = now;
+      var sec = (now - t0) / 1000, want = Math.floor(sec * 60);
+      E.frame(tAt(sec), Math.min(6, want - did)); did = want;
+      document.getElementById('mv-prog').textContent = Math.min(100, Math.round(sec / total * 100)) + '%';
+      if (sec < total) requestAnimationFrame(loop); else rec.stop();
+    })(performance.now());
   }
   document.getElementById('mv-go').addEventListener('click', makeMovie);
   document.getElementById('mk').addEventListener('change', function () { mvSetup(); mvLen(); });
@@ -1074,7 +1133,7 @@
 </script>
 <div id="mv-box" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:50;align-items:center;justify-content:center;flex-direction:column;gap:10px">
   <canvas id="mv-cv" width="1080" height="1920" style="max-height:82vh;max-width:92vw;width:auto;height:auto;border-radius:10px;box-shadow:none"></canvas>
-  <div style="color:#fff;font-weight:700">녹화 중 <span id="mv-prog">0%</span> — 끝나면 저절로 저장돼요</div>
+  <div style="color:#fff;font-weight:700">영상 만드는 중 <span id="mv-prog">0%</span> — 끝나면 저절로 저장돼요</div>
 </div>
 <script src="./health.js?v=1220c" defer></script>
 <script src="./card-ratio.js?v=1220b"></script>
