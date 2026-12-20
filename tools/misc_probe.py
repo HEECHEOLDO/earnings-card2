@@ -1,16 +1,20 @@
 """시험 (출력만): dividend.com 배당왕 표 행 읽기"""
-import re, urllib.request
+import re, urllib.request, traceback
 H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36", "Accept-Language": "en-US"}
-t = urllib.request.urlopen(urllib.request.Request("https://www.dividend.com/dividend-kings/", headers=H), timeout=40).read().decode("utf-8", "ignore")
-hd = re.findall(r"mp-table-header[^>]*>\s*(?:<[^>]+>\s*)*([A-Za-z][^<]{2,40})<", t)
-print("## HEAD", hd[:20], flush=True)
-rows = re.split(r"data-uuid='", t)[1:]
-print("## NROWS", len(rows), flush=True)
-for r in rows:
-    tk = r.split("**")[0]
-    cells = [re.sub(r"<[^>]+>", " ", c) for c in re.findall(r"data-table-column-index='(\d+)'[^>]*>(.*?)</div>", r, re.S)]
-    cells = [re.sub(r"\s+", " ", c).strip() for _, c in re.findall(r"data-table-column-index='(\d+)'[^>]*>(.*?)</div>", r, re.S)]
-    cells = [re.sub(r"<[^>]+>", " ", c) for c in cells]
-    print("## ROW", tk, [re.sub(r"\s+", " ", c).strip()[:40] for c in cells][:9], flush=True)
-print("## PAGER", re.findall(r'(?:page=|data-page|Load More|load-more|total[_-]?count)[^<]{0,80}', t)[:10], flush=True)
-i = t.find("12/18/26"); print("## ASOF", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t[max(0,i-300):i+50])), flush=True)
+def get(u):
+    return urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=40).read().decode("utf-8", "ignore")
+def rows(t):
+    out = []
+    for r in re.split(r"data-uuid='", t)[1:]:
+        tk = r.split("*")[0]
+        txt = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " | ", r[:6000]))
+        out.append((tk, txt))
+    return out
+for u in ["https://www.dividend.com/dividend-kings/", "https://www.dividend.com/dividend-kings/?page=2", "https://www.dividend.com/dividend-champions/"]:
+    try:
+        t = get(u); rs = rows(t)
+        print("## URL", u, len(rs), [k for k, _ in rs], flush=True)
+        if rs: print("## R0", rs[0][1][:900], flush=True)
+        print("## PAG", [re.sub(r"\s+", " ", x)[:120] for x in re.findall(r"(?i)[^<>]{0,60}(?:pagination|next page|page-link|load more)[^<>]{0,60}", t)][:8], flush=True)
+    except Exception:
+        print("## ERR", u, traceback.format_exc()[-300:], flush=True)
