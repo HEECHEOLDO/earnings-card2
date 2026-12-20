@@ -1,16 +1,33 @@
 {
- "checked": "2026-12-20 14:11",
- "rerun": [],
- "gave_up": [],
- "running": [
+ "checked": "2026-12-20 17:47",
+ "rerun": [
+  {
+   "workflow": "collect_rank.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-20 05:10 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-19T10:43:06Z",
+   "last_ok": "2026-12-19T10:43:06Z"
+  }
+ ],
+ "gave_up": [
+  {
+   "workflow": "collect_coins.yml",
+   "status": "gave_up",
+   "why": "예약 실행 빠짐 (12-20 06:17 UTC 예정)",
+   "reruns_today": 3,
+   "last": "2026-12-20T05:11:19Z",
+   "last_ok": "2026-12-20T05:11:19Z"
+  },
   {
    "workflow": "collect_prices.yml",
-   "status": "running",
-   "why": "연달아 취소됨 — 시간 제한에 걸리는지 확인 필요 (2026-12-19T23:55:45Z)",
+   "status": "gave_up",
+   "why": "연달아 취소됨 — 시간 제한에 걸리는지 확인 필요 (2026-12-20T04:46:12Z)",
    "reruns_today": 3,
-   "last": "2026-12-19T23:55:45Z",
+   "last": "2026-12-20T04:46:12Z",
    "last_ok": "2026-12-19T08:07:57Z"
   }
  ],
- "total": 33
+ "running": [],
+ "total": 35
 }
