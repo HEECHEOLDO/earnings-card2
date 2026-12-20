@@ -202,14 +202,14 @@ def altos_open(names, limit_s=480):
                 el = pg.evaluate_handle(FIND, n).as_element()
                 if not el:
                     continue
-                el.scroll_into_view_if_needed(); el.click()
+                el.scroll_into_view_if_needed(); el.click(force=True)   # 위에 겹친 투명 층이 있어도 누른다
                 for _ in range(15):
                     pg.wait_for_timeout(200)
                     src = pg.evaluate(IMG, n)
                     if src:
                         out[n] = src.split("?")[0]
                         break
-                el.click()
+                el.click(force=True)
             except Exception as e:                       # noqa: BLE001
                 print("  펼치기 실패", n, str(e)[:60], flush=True)
         b.close()
