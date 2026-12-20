@@ -1,21 +1,34 @@
-"""시험 (출력만): 로고 위키 그림 PNG 축소판 받기"""
-import json, urllib.parse, urllib.request, base64, time
-UA = {"User-Agent": "Mozilla/5.0 (earnings-card2 logo check)"}
-def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read()
-EN, KO = "https://logos.fandom.com/api.php", "https://logos.fandom.com/ko/api.php"
-F = [("033630", KO, "File:Hanaro (하나로통신).svg"), ("033630b", KO, "File:Hanaro Telecom (하나로텔레콤).svg"),
-     ("033630c", EN, "File:Hanaro Telecom.svg"),
-     ("EMC", EN, "File:EMC Corporation logo.svg"), ("WCOM", EN, "File:WorldCom.svg"), ("WCOMb", EN, "File:MCI WorldCom.svg"),
-     ("TWX", EN, "File:Time Warner 1990 logo.svg"), ("TWXb", EN, "File:Time Warner logo 90s.svg"), ("TWXc", EN, "File:TimeWarner 2004.svg")]
-for code, api, t in F:
+"""시험 (출력만): 옛 회사 로고 후보 — 한국어 위키백과 문서 그림·위키미디어 공용 검색"""
+import json, urllib.parse, urllib.request, time
+UA = {"User-Agent": "Mozilla/5.0 (earnings-card2 logo check; contact github HEECHEOLDO)"}
+g = lambda u: json.loads(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read())
+KO, EN, CM = "https://ko.wikipedia.org/w/api.php", "https://en.wikipedia.org/w/api.php", "https://commons.wikimedia.org/w/api.php"
+N = [("000130","한일은행","Hanil Bank"),("037150","CJ인터넷","CJ Internet"),("016990","LG마이크론","LG Micron"),("033030","대양이앤씨",""),
+ ("032710","LG카드","LG Card"),("022870","평화은행","Peace Bank of Korea"),("066270","SK커뮤니케이션즈","SK Communications"),("027350","텔슨전자","Telson"),
+ ("089480","평산",""),("030700","KT엠닷컴","KT M.com"),("032380","핸디소프트","Handysoft"),("053660","현진소재",""),("019930","기라정보통신",""),
+ ("026950","한일제관",""),("033510","어필텔레콤",""),("057330","플래닛82",""),("013690","뉴코아","Newcore"),("034600","로커스",""),
+ ("035430","드림라인","Dreamline"),("074000","엠텍비젼",""),("000380","대아건설",""),("013200","우방",""),("033880","골드뱅크",""),
+ ("020860","리타워텍",""),("007020","캡스","ADT Caps"),("268600","셀리버리",""),("096640","멜파스","Melfas"),("008800","행남자기",""),
+ ("026180","현대정보기술",""),("036910","세원텔레콤",""),("299900","위지윅스튜디오",""),("080000","에스엔유",""),("151910","나노스",""),
+ ("007850","한국화이바",""),("022060","삼성투신증권",""),("008670","쌍용증권",""),("046140","SBSi",""),("049000","예당",""),("004790","기륭전자","")]
+for code, ko, en in N:
+    out = []
+    for api, t in ((KO, ko), (EN, en)):
+        if not t: continue
+        try:
+            j = g(api + "?action=query&format=json&redirects=1&prop=images|pageprops&imlimit=30&titles=" + urllib.parse.quote(t))
+            p = list(j["query"]["pages"].values())[0]
+            if "missing" not in p:
+                ims = [i["title"] for i in p.get("images", []) if not any(k in i["title"] for k in ("Commons-logo","Wiki","Ambox","Edit-clear","Question","Flag","Symbol","Increase","Decrease","Steady","Red pog","Disambig"))]
+                out.append("%s:%s pi=%s %s" % (api[8:10], p["title"], p.get("pageprops", {}).get("page_image_free", p.get("pageprops", {}).get("page_image", "")), ims[:8]))
+        except Exception as e: out.append("ERR %s" % e)
     try:
-        j = json.loads(get(api + "?action=query&format=json&prop=imageinfo&iiprop=url&iiurlwidth=600&titles=" + urllib.parse.quote(t)))
-        p = list(j["query"]["pages"].values())[0]
-        ii = p.get("imageinfo")
-        if not ii: print("## MISS", code, t, flush=True); continue
-        u = ii[0].get("thumburl") or ii[0]["url"]
-        raw = get(u)
-        print("## IMG", code, t.replace(" ", "_"), len(raw), base64.b64encode(raw).decode(), flush=True)
-    except Exception as e:
-        print("## ERR", code, e, flush=True)
+        j = g(CM + "?action=query&format=json&list=search&srnamespace=6&srlimit=6&srsearch=" + urllib.parse.quote((ko + " 로고") if True else ko))
+        c = [x["title"] for x in j["query"]["search"]]
+        if en:
+            j = g(CM + "?action=query&format=json&list=search&srnamespace=6&srlimit=6&srsearch=" + urllib.parse.quote(en + " logo"))
+            c += [x["title"] for x in j["query"]["search"]]
+        out.append("CM %s" % c)
+    except Exception as e: out.append("CMERR %s" % e)
+    print("## C", code, ko, " | ".join(out), flush=True)
     time.sleep(0.3)
