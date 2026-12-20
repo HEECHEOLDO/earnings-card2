@@ -282,7 +282,7 @@ def main():
             lst = sorted(([s_, h[ys]] for s_, h in half.items() if ys in h and isst(s_)), key=lambda x: -x[1])[:50]
             if len(lst) >= 10:
                 stocks_h[ys] = [[s_, round(v / 1e8)] for s_, v in lst]
-    stocks["now"] = [[r["slug"], round(r["cap"] / 1e8)] for r in now if r["kind"] == "stock"][:50]
+    stocks["now"] = [[r["slug"], round(r["cap"] / 1e8)] for r in now if r["kind"] == "stock" and isst(r["slug"])][:50]
     MONF = "data/_global_monthly_hist.json"     # 회사별 달마다 값 (큰 파일 — 화면은 안 읽는다)
     if MON:
         json.dump(MON, open(MONF, "w", encoding="utf-8"), separators=(",", ":"))
