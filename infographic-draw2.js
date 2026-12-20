@@ -12,7 +12,7 @@
     if (!im) return;
     X.save(); X.beginPath(); X.arc(x, y, r, 0, 7); X.clip(); X.fillStyle = '#fff'; X.fillRect(x - r, y - r, 2 * r, 2 * r); X.drawImage(im, x - r, y - r, 2 * r, 2 * r); X.restore();
   }
-  function head(X, o) { base.grainOnly(X); X.fillStyle = T.ink; window.__vcTitle(X, o.h1); }
+  function head(X, o) { base.grainOnly(X); X.fillStyle = T.ink; window.__vcTitle(X, o.h1, null, o.tail ? { tail: o.tail } : undefined); }   // o.tail: 첫 줄 끝 조사(가·은·는)를 작게
   function foot(X, src) { window.__vcFoot(X, src); }
   function fit(X, s, w) { var f = X.font, mm = f.match(/(\d+)px/), px = mm ? +mm[1] : 20; while (px > 15 && X.measureText(s).width > w) { px -= 1; X.font = f.replace(/\d+px/, px + 'px'); } if (X.measureText(s).width <= w) return s; while (s.length > 1 && X.measureText(s + '…').width > w) s = s.slice(0, -1); return s + '…'; }
 
@@ -223,7 +223,8 @@
     var cols = o.cols || 7, cw = (R - L) / cols, rows = 0; o.groups.forEach(function (g) { rows += Math.ceil(g.items.length / cols); });
     var heads = o.groups.filter(function (g) { return g.n; }).length, avail = BOT - TOP - 20 - heads * 46 - (o.legend ? 40 : 0), rh = Math.min(o.groups.length === 1 ? 230 : 118, avail / Math.max(1, rows)), lr = Math.min(o.groups.length === 1 ? 72 : 34, rh * 0.32, cw * 0.36), y = TOP + 10;
     var sub = o.groups.some(function (g) { return g.items.some(function (it) { return it.sub; }); }), nf0 = o.groups.length === 1 ? 22 : 17;
-    lr = Math.max(16, Math.min(lr, (rh - (sub ? nf0 * 2 + 30 : nf0 + 18)) / 2));   // 이름·숫자 두 줄이 다음 줄 로고에 닿지 않게
+    nf0 = Math.max(13, Math.min(nf0, rh * 0.2));                                            // 줄이 많으면 글자도 작게
+    lr = Math.max(11, Math.min(lr, (rh - 8 - (sub ? nf0 * 2 + 18 : nf0 + 12)) / 2));   // 로고 + 이름 + 숫자가 한 줄 높이 안에 — 다음 줄 로고에 닿지 않게
     if (o.groups.length === 1) { y = TOP + 10 + Math.max(0, (avail - rh * rows) / 2); }
     o.groups.forEach(function (g) {
       if (g.n) {   // 묶음 이름이 없으면(한 묶음 카드) 머리줄 없이 바로 격자
@@ -234,9 +235,18 @@
       }
       g.items.forEach(function (it, i) {
         var nl = g.items.length % cols, lastRow = Math.floor(i / cols) === Math.floor((g.items.length - 1) / cols) && nl, cx = L + cw * (i % cols) + cw / 2 + (lastRow ? (cols - nl) * cw / 2 : 0), cy = y + Math.floor(i / cols) * rh + lr + 6;   // 덜 찬 마지막 줄은 가운데로
-        X.globalAlpha = it.exit ? 0.55 : 1; logoAt(X, it.logo, cx, cy, lr); X.globalAlpha = 1;
-        var nf = o.groups.length === 1 ? 22 : 17; X.fillStyle = it.exit ? T.soft : T.ink; X.font = font(800, nf); X.textAlign = 'center'; X.fillText(fit(X, it.n, cw - 6), cx, cy + lr + nf + 6);
-        if (it.sub) { X.fillStyle = it.c || T.up; X.font = font(900, nf + 2); X.fillText(it.sub, cx, cy + lr + nf * 2 + 14); }   // 로고 · 이름 · 숫자(연속 배당 연수 등)
+        var tw = cw - 14, th = Math.min(tw * 0.5, rh - (sub ? nf0 * 2 + 18 : nf0 + 14) - 8); if (o.tiles) cy = y + Math.floor(i / cols) * rh + th / 2 + 4;   // 네모 아래에 이름이 들어갈 자리를 먼저 남긴다
+        X.globalAlpha = it.exit ? 0.55 : 1;
+        if (o.tiles) {   // 가로로 긴 로고(워드마크)·로고 없는 회사 — 둥근 네모 안에 로고, 없으면 이름
+          X.save(); rr(X, cx - tw / 2, cy - th / 2, tw, th, 12); X.clip(); X.fillStyle = '#FFFFFF'; X.fillRect(cx - tw / 2, cy - th / 2, tw, th); X.restore();   // 흰 네모 (로고 원과 같은 바탕)
+          if (it.logo) { var iw = it.logo.naturalWidth || it.logo.width, ih = it.logo.naturalHeight || it.logo.height, k = Math.min((tw - 20) / iw, (th - 16) / ih); X.drawImage(it.logo, cx - iw * k / 2, cy - ih * k / 2, iw * k, ih * k); }
+          else { X.fillStyle = (window.CardTheme && CardTheme.INK_ON_COLOR) || '#111214'; X.textAlign = 'center'; X.textBaseline = 'middle'; var tf = Math.min(22, th * 0.36); X.font = font(800, tf); while (tf > 11 && X.measureText(it.n).width > tw - 12) { tf--; X.font = font(800, tf); } X.fillText(X.measureText(it.n).width > tw - 8 ? it.n.slice(0, 8) + '…' : it.n, cx, cy + 1); X.textBaseline = 'alphabetic'; }
+        } else logoAt(X, it.logo, cx, cy, lr);
+        X.globalAlpha = 1;
+        var nf = nf0; X.fillStyle = it.exit ? T.soft : T.ink; X.textAlign = 'center';
+        var nfx = nf; X.font = font(800, nfx); while (nfx > Math.max(10, nf * 0.5) && X.measureText(it.n).width > cw - 4) { nfx--; X.font = font(800, nfx); }   // 긴 이름은 글자를 줄여서 (말줄임은 마지막에만)
+        if (!(o.tiles && !it.logo)) X.fillText(fit(X, it.n, cw - 4), cx, cy + (o.tiles ? th / 2 + 4 : lr) + nf + 4);
+        if (it.sub) { X.fillStyle = it.c || T.up; X.font = font(900, nf); X.fillText(it.sub, cx, cy + (o.tiles ? th / 2 + 4 : lr) + nf * 2 + 9); }   // 로고 · 이름 · 숫자(연속 배당 연수 등)
       });
       y += Math.ceil(g.items.length / cols) * rh;
     });

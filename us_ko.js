@@ -55,7 +55,7 @@ window.US_KO = {
   TECH:'바이오테크니', RL:'랄프로렌', GWW:'그레인저', COO:'쿠퍼컴퍼니스', CEG:'컨스텔레이션에너지', BLDR:'빌더스퍼스트소스', WMB:'윌리엄스', NOC:'노스롭그루먼', ATO:'애트모스에너지', DPZ:'도미노피자',
   TPR:'태피스트리', FFIV:'F5', PEG:'PSEG', ORLY:'오라일리', TAP:'몰슨쿠어스', KDP:'큐리그닥터페퍼', PTC:'PTC', VRSK:'베리스크', GNRC:'제너락', CBOE:'CBOE',
   LYB:'라이온델바젤', LHX:'L3해리스', IFF:'IFF', RMD:'레즈메드', NI:'나이소스', SW:'스머핏웨스트록', ZBH:'짐머바이오메트', STZ:'컨스텔레이션브랜즈', GLW:'코닝', IQV:'아이큐비아',
-  XEL:'엑셀에너지', TRGP:'타르가리소시스', LVS:'라스베이거스샌즈', JBHT:'JB헌트', AME:'아메텍', FTV:'포티브', ED:'콘솔리데이티드에디슨', UDR:'UDR', GDDY:'고대디', MOS:'모자이크',
+  XEL:'엑셀에너지', TRGP:'타르가리소시스', LVS:'라스베이거스샌즈', JBHT:'JB헌트', AME:'아메텍', FTV:'포티브', ED:'콘에디슨', UDR:'UDR', GDDY:'고대디', MOS:'모자이크',
   CHD:'처치앤드와이트', NTAP:'넷앱', AWK:'아메리칸워터웍스', MPC:'마라톤페트롤리엄', WAT:'워터스', VRT:'버티브', CIEN:'시에나', ERIE:'이리인뎀니티', TSCO:'트랙터서플라이', ZBRA:'지브라테크놀로지',
   MPWR:'모놀리식파워', CRL:'찰스리버', CMG:'치폴레', CVNA:'카바나', AEE:'아메렌', BR:'브로드리지', DGX:'퀘스트다이어그노스틱스', IDXX:'아이덱스래보러토리', MAS:'마스코', ALLE:'알레지온',
   SNDK:'샌디스크', MET:'메트라이프', LYV:'라이브네이션', D:'도미니언에너지', HII:'헌팅턴잉걸스', BEN:'프랭클린템플턴', OKE:'원오크', LDOS:'레이도스', FSLR:'퍼스트솔라', DRI:'다든레스토랑',
@@ -63,5 +63,7 @@ window.US_KO = {
   GPN:'글로벌페이먼츠', INCY:'인사이트', WEC:'WEC에너지', SOLV:'솔벤텀', IVZ:'인베스코', CNC:'센틴', HAS:'해즈브로', NDAQ:'나스닥', WDAY:'워크데이', KR:'크로거',
   MSI:'모토로라솔루션', HST:'호스트호텔', CF:'CF인더스트리', PCG:'PG&E', TYL:'타일러테크', CPRT:'코파트', JKHY:'잭헨리',
   SPCX:'스페이스X', 'BRK-B':'버크셔해서웨이', SKHY:'SK하이닉스 ADR', RY:'캐나다왕립은행', CCZ:'컴캐스트 ZONES', MUFG:'미쓰비시UFJ', BHP:'BHP', WELL:'웰타워', TD:'TD은행', SAN:'산탄데르', BUD:'AB인베브', TJX:'TJX', SMFG:'미쓰이스미토모', HDB:'HDFC은행', BBVA:'BBVA', IBN:'ICICI은행', BTI:'BAT', SCCO:'서던코퍼', MFG:'미즈호', NEM:'뉴몬트', BMO:'몬트리올은행', ENB:'엔브리지',
-  EMR:'에머슨', CLX:'클로락스', GPC:'제뉴인 파츠', AFL:'애플랙', 'BF-B':'브라운포맨', SHW:'셔윈윌리엄스', SWK:'스탠리 블랙앤데커', CINF:'신시내티 파이낸셜', BRO:'브라운앤브라운', CASY:'케이시스',
+  EMR:'에머슨', CLX:'클로락스', GPC:'제뉴인 파츠', AFL:'애플랙', 'BF-B':'브라운포맨', SHW:'셔윈윌리엄스', SWK:'스탠리블랙앤데커', CINF:'신시내티파이낸셜', BRO:'브라운앤브라운', CASY:'케이시스',
+  AWR:'아메리칸스테이츠', NWN:'노스웨스트내추럴', FMCB:'파머스앤머천츠', MZTI:'마르제티', TR:'투시롤', MSA:'MSA세이프티', SCL:'스테판', ABM:'ABM인더스트리스', CBSH:'커머스뱅크셰어스', CWT:'캘리포니아워터', HTO:'H2O아메리카', FUL:'HB풀러',
+  NFG:'내셔널퓨얼가스', UVV:'유니버설', HZN:'브라이트호라이즌', GRC:'고먼럽', MSEX:'미들섹스워터', TNC:'테넌트', NUE:'뉴코어', RPM:'RPM인터내셔널', MGEE:'MGE에너지', RLI:'RLI', UBSI:'유나이티드뱅크', CSL:'칼라일',
 };

@@ -199,7 +199,7 @@
     treemap: [['n', '업종 수', 6, 30, 24]], ranked: [['n', '종목 수', 5, 20, 15], ['ord', '순서']], dumbbell: [['n', '종목 수', 10, 20, 15]],
     radial: [['n', '종목 수', 8, 20, 20]], thennow: [['n', '순위 수', 5, 10, 10]], margin: [['n', '종목 수', 5, 20, 15]],
     usmap: [['n', '종목 수', 20, 100, 60]], usranked: [['n', '종목 수', 5, 20, 15], ['ord', '순서']], dividend: [['n', '종목 수', 5, 20, 15]],
-    slope: [['n', '순위 수', 8, 20, 15]], profit: [['n', '종목 수', 5, 20, 15]], cashmap: [['n', '기업 수', 30, 500, 150]], range52: [['n', '종목 수', 10, 20, 15]],
+    slope: [['n', '순위 수', 8, 20, 15]], profit: [['n', '종목 수', 5, 20, 15]], cashmap: [['n', '기업 수', 30, 500, 150]], vcwall: [['n', '회사 수', 12, 300, 40]], range52: [['n', '종목 수', 10, 20, 15]],
     revgrowth: [['n', '종목 수', 5, 20, 15]], roe: [['n', '종목 수', 5, 20, 15]], gurucommon: [['n', '종목 수', 5, 20, 15]],
     waffle: [['n', '종목 수', 3, 9, 9]], voronoi: [['n', '종목 수', 20, 80, 50]], buyback: [['n', '회사 수', 5, 15, 10]], ipo: [['n', '종목 수', 5, 20, 15]], insider: [['n', '사람 수', 5, 15, 10]], indgrowth: [['n', '업종 수', 6, 15, 12]], marginchg: [['n', '회사 수', 5, 15, 10]]
   };
@@ -566,14 +566,19 @@
     return Promise.all([JJ('./data/us_divstreak.json'), JJ('./data/us/index.json')]).then(function (a) {
       var j = a[0], ix = a[1]; if (!j || !j.items) throw new Error('배당 기록을 모으는 중이에요');
       var nm = {}; ((ix && ix.companies) || []).forEach(function (c) { nm[c.code] = enShort(c.legal_name || c.name); });
-      var rows = Object.keys(j.items).map(function (t) { var v = j.items[t]; return { t: t, n: v.n, cap: v.capped }; })
+      // 명단·연수는 공개 배당 목록(dividendvision 등)이 먼저 — 야후 배당 기록은 1980년대부터인 회사가 많아 50년 넘는 회사가 잘린다
+      var ref = lo >= 50 ? j.kings : j.aris, all = {};
+      if (ref && Object.keys(ref).length) Object.keys(ref).forEach(function (t) { var v = ref[t]; all[t] = { t: t, n: v.n, cap: v.capped }; if (!nm[t]) nm[t] = enShort(v.nm); });
+      else Object.keys(j.items).forEach(function (t) { var v = j.items[t]; all[t] = { t: t, n: v.n, cap: v.capped }; });
+      var rows = Object.keys(all).map(function (t) { return all[t]; })
         .filter(function (r) { return r.n >= lo && r.n <= hi; }).sort(function (x, y) { return y.n - x.n || (x.t < y.t ? -1 : 1); });
       if (!rows.length) throw new Error('해당하는 회사가 없어요');
-      var items = rows.slice(0, 30).map(function (r) { return { n: ko(r.t, nm[r.t] || r.t), sub: r.n + '년' + (r.cap ? '+' : ''), logoSrc: './logo/us/' + r.t + '.png', c: '#2E9E6B' }; });
+      var items = rows.map(function (r) {   // 전부 보여 준다
+         return { n: ko(r.t, nm[r.t] || r.t), sub: r.n + '년' + (r.cap ? '+' : ''), logoSrc: './logo/us/' + r.t + '.png', c: '#2E9E6B' }; });
       return Promise.all(items.map(function (it) { return img(it.logoSrc).then(function (i) { it.logo = i; }).catch(function () {}); })).then(function () {
-        return { fn: 'logowall', o: { cnt: rows.length, more: rows.length - items.length, cols: items.length <= 9 ? 3 : items.length <= 16 ? 4 : items.length <= 25 ? 5 : 6, groups: [{ n: '', items: items }],
-            legend: (rows.length > items.length ? '연속 인상 연수 긴 순 ' + items.length + '곳 (전체 ' + rows.length + '곳) · ' : '') + "'+' = 배당 기록이 시작된 해부터 줄곧 올림" },
-          src: "'" + j.asof.slice(2, 4) + '.' + (+j.asof.slice(5, 7)) + '.' + (+j.asof.slice(8)) + ' 기준 · S&P 500·나스닥 100 · 연간 배당 기준 (야후 파이낸스 배당 기록)' };
+        return { fn: 'logowall', o: { cnt: rows.length, more: rows.length - items.length, cols: Math.max(5, Math.ceil(Math.sqrt(items.length * 1.25))), groups: [{ n: '', items: items }],   // 배당귀족과 같은 격자 (회사가 많으면 칸을 늘린다)
+            legend: rows.some(function (r) { return r.cap; }) ? "'+' = 확인된 기록 동안 줄곧 올림 (실제로는 더 길 수 있음)" : '' },
+          src: "'" + j.asof.slice(2, 4) + '.' + (+j.asof.slice(5, 7)) + '.' + (+j.asof.slice(8)) + ' 기준' };
       });
     });
   }
@@ -2140,16 +2145,18 @@
           src: nd ? "'" + nd.slice(2, 4) + '년 ' + (+nd.slice(4, 6)) + '월 ' + (+nd.slice(6, 8)) + '일 종가 · 공모가 대비' : '공모가 대비' };
       });
     } },
-    { id: 'divking', name: '미국 배당왕', icon: '👑', draft: true, build: function () { return divCard(50, 999); } },
-    { id: 'divaris', name: '미국 배당귀족', icon: '🎩', draft: true, build: function () { return divCard(25, 999); } },
-    { id: 'vcwall', name: 'VC가 찍은 스타트업', icon: '🚀', draft: true, opts: [['altos', '알토스벤처스'], ['primer', '프라이머'], ['mashup', '매쉬업벤처스']], build: function (vid) {
+    { id: 'divking', name: '미국 배당왕', icon: '👑', build: function () { return divCard(50, 999); } },
+    { id: 'divaris', name: '미국 배당귀족', icon: '🎩', build: function () { return divCard(25, 999); } },
+    { id: 'vcwall', name: 'VC가 먼저 알아본 회사', icon: '🚀', opts: [['altos', '알토스벤처스'], ['primer', '프라이머'], ['mashup', '매쉬업벤처스']], build: function (vid) {
       return JJ('./data/vc.json').then(function (j) {
         var v = (j && j.vcs || []).filter(function (x) { return x.id === (vid || 'altos'); })[0];
         if (!v || !v.cos.length) throw new Error('이 투자사 자료를 모으는 중이에요');
-        var items = v.cos.map(function (c) { return { n: c.n, exit: !!c.exit, logoSrc: './logo/' + c.logo + '.png' }; });
-        return Promise.all(items.map(function (it) { return img(it.logoSrc).then(function (i) { it.logo = i; }).catch(function () {}); })).then(function () {
-          return { fn: 'logowall', o: { vc: v.n, cols: items.length <= 4 ? 2 : items.length <= 9 ? 3 : items.length <= 16 ? 4 : 5, groups: [{ n: '', items: items }], legend: items.some(function (x) { return x.exit; }) ? '흐린 로고 = 상장·매각으로 투자금을 이미 회수한 회사' : null },
-            src: "'" + j.asof.slice(2, 4) + '.' + (+j.asof.slice(5, 7)) + '.' + (+j.asof.slice(8)) + ' ' + v.src + ' 포트폴리오 기준' };
+        var all = v.cos.slice().sort(function (a, b) { return (b.logo ? 1 : 0) - (a.logo ? 1 : 0) || (a.exit ? 1 : 0) - (b.exit ? 1 : 0); });   // 로고 있는 회사 먼저 (홈페이지 순서 유지)
+        var n = Math.min(all.length, K('vcwall', 'n', 40)), items = all.slice(0, n).map(function (c) { return { n: c.n, exit: !!c.exit, logoSrc: c.logo ? './logo/' + c.logo + '.png' : null }; });
+        return Promise.all(items.map(function (it) { return it.logoSrc ? img(it.logoSrc).then(function (i) { it.logo = i; }).catch(function () {}) : null; })).then(function () {
+          return { fn: 'logowall', o: { vc: v.n, total: all.length, tiles: true, tail: /[가이]$/, cols: Math.max(4, Math.ceil(Math.sqrt(items.length * 0.9))), groups: [{ n: '', items: items }],
+            legend: (items.some(function (x) { return x.exit; }) ? '흐린 것 = 상장·매각으로 투자금을 이미 회수한 회사 · ' : '') + '전체 ' + all.length + '곳 중 ' + items.length + '곳' },
+            src: "'" + j.asof.slice(2, 4) + '.' + (+j.asof.slice(5, 7)) + '.' + (+j.asof.slice(8)) + ' 기준' };
         });
       });
     } },
@@ -2223,7 +2230,7 @@
     var X = cv.getContext('2d'), cur = null, last = null, cache = {};
     var bar = $('kinds');
     var GRP = [['한국 증시', ['treemap', 'ranked', 'sectors', 'tiers', 'breadth', 'contrib', 'concentration', 'range52', 'rotation', 'dumbbell', 'radial', 'compare', 'kqrel']], ['순위·역사', ['bump', 'slope', 'thennow', 'drawdown', 'monthly', 'calendar', 'king']], ['시장 이벤트', ['closing', 'movers', 'idxyear', 'limits', 'advdec', 'hilo', 'crash', 'vix', 'curve', 'investor', 'buyback', 'insider', 'ipo', 'ipoline']], ['투자 상식', ['intra', 'holdloss', 'dca', 'missed', 'corr']],
-      ['실적·배당', ['sankey', 'salary', 'turn', 'club', 'ulop', 'season', 'qtop', 'pxearn', 'per100', 'debt', 'cashtop', 'netcash', 'cashco', 'cashmap', 'heatq', 'abroad', 'divhist', 'totret', 'indgrowth', 'marginchg', 'surprise', 'margin', 'profit', 'profitshare', 'scatter', 'dividend', 'revgrowth', 'roe', 'streak', 'unlisted']], ['미국·세계', ['voronoi', 'usmap', 'usranked', 'world', 'rivals', 'cloud3', 'fx']],
+      ['실적·배당', ['sankey', 'salary', 'turn', 'club', 'ulop', 'season', 'qtop', 'pxearn', 'per100', 'debt', 'cashtop', 'netcash', 'cashco', 'cashmap', 'heatq', 'abroad', 'divhist', 'divking', 'divaris', 'totret', 'indgrowth', 'marginchg', 'surprise', 'margin', 'profit', 'profitshare', 'scatter', 'dividend', 'revgrowth', 'roe', 'streak', 'unlisted']], ['미국·세계', ['voronoi', 'usmap', 'usranked', 'world', 'rivals', 'cloud3', 'fx']],
       ['투자·주주', ['quilt', 'growth', 'waffle', 'gurucommon', 'holders', 'owners']], ['앱 사용', ['appusers', 'apptime', 'apppercap']], ['웹 점유율', ['scai', 'scai3', 'scyoy', 'scsearch', 'scsearch3', 'scvendor', 'scmobileos', 'scbrowser', 'scsocial', 'scplatform']], ['경제·생활', ['krdash', 'usdash', 'exportboard', 'exportitem', 'kconsumer', 'rates', 'fedpath', 'inflation', 'goldkrw', 'commod', 'race1y', 'travel']]], gbox = {};
     if (ONLY) bar.style.display = 'none';
     GRP.forEach(function (g) { var d = document.createElement('div'); d.className = 'kgrp'; d.innerHTML = '<span>' + g[0] + '</span>'; bar.appendChild(d); g[1].forEach(function (id) { gbox[id] = d; }); });
