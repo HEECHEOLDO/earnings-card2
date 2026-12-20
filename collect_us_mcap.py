@@ -605,10 +605,13 @@ def monthly():
     cur = "%d-%02d" % (today.year, today.month)
     months = {}
     for sym, (pts, u) in caps.items():
-        for d, m in pts:
+        last = {}
+        for d, m in sorted(pts):                     # 최근 몇 해는 한 달에 점이 여러 개 — 그달 마지막 점(= 달 말에 가장 가까운 값)
             ym = "%d-%02d" % (d.year, d.month)
             if d.year >= 1996 and ym < cur and m > 0:
-                months.setdefault(ym, []).append((sym, CANDIDATES[sym][1], round(m * u, 1)))
+                last[ym] = m
+        for ym, m in last.items():
+            months.setdefault(ym, []).append((sym, CANDIDATES[sym][1], round(m * u, 1)))
     out = {}
     for ym, rows in sorted(months.items()):
         rows.sort(key=lambda r: -r[2])
