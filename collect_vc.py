@@ -29,6 +29,9 @@ def save_logo(raw, path, min_px=48):
     """그림을 PNG 로 (투명 배경 유지) — 너무 작으면 버린다"""
     try:
         from PIL import Image
+        if raw.lstrip()[:5] in (b"<?xml", b"<svg ") or b"<svg" in raw[:400]:   # SVG 로고는 그림으로 바꿔서
+            import cairosvg
+            raw = cairosvg.svg2png(bytestring=raw, output_width=600)
         im = Image.open(io.BytesIO(raw))
         im.load()
         if getattr(im, "n_frames", 1) > 1:
@@ -135,7 +138,7 @@ def altos():
 ALTOS_CMS = ["https://framerusercontent.com/cms/44nd3g4MxkTPNSUGrFuU/KRJMYCKYxi0haGeENcjB/owvGahTaa-chunk-default-0.framercms"]   # 찾지 못하면 쓰는 주소 (2026-12 확인)
 
 
-def altos_cms(page, names):
+def altos_cms(page):
     """알토스 홈페이지 회사 목록 자료(Framer CMS 묶음 파일) → {영문 이름: {"logo": 그림 주소, "exit": 회수 여부}}
     회사 줄을 펼치면 보이는 로고·'Exited' 표시가 이 파일에 들어 있다. 파일 주소는 페이지 스크립트에서 찾는다."""
     urls, seen, q = [], set(), re.findall(r'https://framerusercontent\.com/[^"\' )]+\.mjs', page or "")
@@ -150,20 +153,26 @@ def altos_cms(page, names):
             if full not in urls:
                 urls.append(full)
         q += [urllib.parse.urljoin(u, x) for x in re.findall(r'["\'](\.{0,2}/?[A-Za-z0-9_./-]+\.mjs)["\']', s) if "framerusercontent" in urllib.parse.urljoin(u, x)]
-    out = {}
+    out, seen = [], set()
     for u in urls + [x for x in ALTOS_CMS if x not in urls]:
         raw = get(u, binary=True)
         if not raw:
             continue
         t = raw.decode("utf-8", "ignore")
-        for rec in re.split(r"\x00\x00\x00\x02id\x0c", t):
+        for rec in re.split(r"\x00\x00\x00\x02id\x0c", t)[1:]:
             strs = re.findall(r"\x0c\x00\x00[\x00-\x02][\x00-\xff]([^\x00]{1,300})", rec)
-            m = re.search(r'\{"src":"(https://framerusercontent\.com/images/[^"?]+)', rec)
-            for nm in strs:                       # 홈페이지에 보이는 회사 이름과 같은 글이 그 회사 줄
-                if nm in names and nm not in out:
-                    out[nm] = {"logo": m.group(1) if m else None, "exit": "\x06Exited" in rec}
+            nm = None
+            for i in range(len(strs) - 1):        # 회사 이름 바로 뒤에 그 이름으로 만든 주소 조각(slug)이 온다
+                a, b = strs[i].strip(), strs[i + 1]
+                if re.fullmatch(r"[a-z0-9-]+", b) and re.sub(r"[^a-z0-9]", "", a.lower())[:4] == re.sub(r"[^a-z0-9]", "", b)[:4]:
+                    nm = a
                     break
-    print("알토스 CMS 파일 %d개 · 회사 %d" % (len(urls) or len(ALTOS_CMS), len(out)))
+            if not nm or nm in seen or nm.lower() == "test":
+                continue
+            seen.add(nm)
+            m = re.search(r'\{"src":"(https://framerusercontent\.com/images/[^"?]+)', rec)
+            out.append({"en": html.unescape(nm), "logo": m.group(1) if m else None, "exit": "\x06Exited" in rec})
+    print("알토스 CMS 파일 %d개 · 회사 %d (회수 %d · 로고 주소 %d)" % (len(urls) or len(ALTOS_CMS), len(out), sum(1 for c in out if c["exit"]), sum(1 for c in out if c["logo"])))
     return out
 
 
@@ -200,16 +209,19 @@ def main():
         vcs.append(oldv["primer"])
     a = altos()
     if a:
-        cms = altos_cms(get("https://altos.vc"), set(c["en"] for c in a))
+        cms = altos_cms(get("https://altos.vc"))
+        if len(cms) >= 100:                          # 회사 목록 자료가 온전하면 그것을 기준으로 (회수한 회사 포함 전체 포트폴리오)
+            have = set(c["en"] for c in cms)
+            a = [{"n": ALTOS_KO[c["en"]][0] if c["en"] in ALTOS_KO else c["en"], "en": c["en"], "logo": None, "exit": c["exit"], "src": c["logo"]} for c in cms] + \
+                [dict(c, src=None) for c in a if c["en"] not in have]
         for i, c in enumerate(a):
-            r = cms.get(c["en"]) or {}
-            if r.get("exit"):
-                c["exit"] = True
-            u = r.get("logo")
+            u = c.pop("src", None)
             path = "logo/vc/altos/%03d.png" % i
             if u and save_logo(get(u, binary=True) or b"", path):
                 c["logo"] = path[5:-4]
                 c["wide"] = True
+            elif not c["logo"] and c["en"] in ALTOS_KO and ALTOS_KO[c["en"]][1]:
+                c["logo"] = ALTOS_KO[c["en"]][1]
         vcs.append({"id": "altos", "n": "알토스벤처스", "src": "altos.vc", "cos": a})
         print("알토스 %d곳 · 로고 %d · 회수 %d" % (len(a), sum(1 for c in a if c["logo"]), sum(1 for c in a if c["exit"])))
     elif "altos" in oldv:
