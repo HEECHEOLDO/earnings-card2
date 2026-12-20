@@ -194,6 +194,14 @@ def altos_open(names, limit_s=480):
         pg.set_default_timeout(4000)
         pg.goto("https://altos.vc", timeout=60000, wait_until="domcontentloaded")
         pg.wait_for_timeout(5000)
+        for _ in range(12):                              # 목록 아래 'View More' 를 눌러 숨은 회사까지 펼친다
+            try:
+                vm = pg.get_by_text("View More", exact=True).first
+                if not vm.is_visible():
+                    break
+                vm.scroll_into_view_if_needed(); vm.click(force=True); pg.wait_for_timeout(1500)
+            except Exception:                            # noqa: BLE001
+                break
         for n in names:
             if time.time() - t0 > limit_s:
                 print("  시간 다 됨 — 나머지는 다음 달에", flush=True)
