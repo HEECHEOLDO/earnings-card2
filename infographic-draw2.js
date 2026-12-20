@@ -254,6 +254,28 @@
     foot(X, o.src);
   }
   base.logowall = logowall;
+  /* 로고 쌓기 — 묶음(연대 등)마다 세로 칸에 로고를 쌓는다 (cols: [{n, sub, items:[{logo, n}]}]) · 칸 높이 = 회사 수 */
+  function logostack(X, o) {
+    var R = X.__cardR || R0; head(X, o);
+    var top = TOP + 10, bot = BOT - 70, k = o.cols.length, cw = (R - L) / k, mxN = Math.max.apply(null, o.cols.map(function (c) { return c.items.length; })) || 1;
+    var r = 66, per = 1, rows = mxN;
+    for (; r >= 12; r--) { per = Math.max(1, Math.floor((cw - 8) / (2 * r + 4))); rows = Math.ceil(mxN / per); if (rows * (2 * r + 4) + 40 <= bot - top) break; }
+    o.cols.forEach(function (c, ci) {
+      var cx = L + cw * ci + cw / 2, n = c.items.length, nr = Math.ceil(n / per);
+      c.items.forEach(function (it, i) {
+        var row = Math.floor(i / per), inRow = row === nr - 1 ? n - row * per : per, col = i % per;
+        var x = cx + (col - (inRow - 1) / 2) * (2 * r + 4), y = bot - r - row * (2 * r + 4);
+        if (it.logo) logoAt(X, it.logo, x, y, r); else { X.fillStyle = T.rule; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); }
+      });
+      var yTop = bot - nr * (2 * r + 4);
+      X.textAlign = 'center'; X.fillStyle = o.c || T.up; X.font = font(900, 30); X.fillText(n + '곳', cx, yTop - 12);
+      X.fillStyle = T.ink; X.font = font(800, 24); X.fillText(c.n, cx, bot + 36);
+      if (c.sub) { X.fillStyle = T.soft; X.font = font(700, 18); X.fillText(c.sub, cx, bot + 60); }
+    });
+    X.strokeStyle = T.soft; X.lineWidth = 2; X.beginPath(); X.moveTo(L, bot + 4); X.lineTo(R, bot + 4); X.stroke();
+    foot(X, o.src);
+  }
+  base.logostack = logostack;
 
   /* 2) 돈의 흐름 (생키) — 매출 → 영업이익·영업비용 → 순이익·세금 등. o: {rev, op, ni, money(v), pct(v), period, logo} */
   function ribbon(X, xa, ya0, ya1, xb, yb0, yb1, col) {

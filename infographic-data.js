@@ -562,7 +562,7 @@
     return n;
   }
   // 배당왕·배당귀족 — 연속 배당 인상 연수 (collect_divstreak.py: 야후 배당 기록, 연간 배당 기준 · '+' 는 기록 첫해부터 이어져 실제로는 더 길 수 있음)
-  function divCard(lo, hi) {
+  function divCard(lo, hi, form) {
     return Promise.all([JJ('./data/us_divstreak.json'), JJ('./data/us/index.json')]).then(function (a) {
       var j = a[0], ix = a[1]; if (!j || !j.items) throw new Error('배당 기록을 모으는 중이에요');
       var nm = {}; ((ix && ix.companies) || []).forEach(function (c) { nm[c.code] = enShort(c.legal_name || c.name); });
@@ -576,6 +576,16 @@
       var items = rows.map(function (r) {   // 전부 보여 준다
          return { n: divName(r.t, ko(r.t, nm[r.t] || r.t)), alt: r.t, sub: r.n + '년' + (r.cap ? '+' : ''), logoSrc: './logo/us/' + r.t + '.png', c: '#2E9E6B' }; });
       return Promise.all(items.map(function (it) { return img(it.logoSrc).then(function (i) { it.logo = i; }).catch(function () {}); })).then(function () {
+        var src = "'" + j.asof.slice(2, 4) + '.' + (+j.asof.slice(5, 7)) + '.' + (+j.asof.slice(8)) + ' 기준';
+        if (form === 'bars') {   // 연수 막대 — 가장 오래 올린 회사부터
+          var N = Math.min(rows.length, K(lo >= 50 ? 'divking' : 'divaris', 'n', 15));
+          return { fn: 'bars', o: { cnt: rows.length, rows: items.slice(0, N).map(function (it, i) { return { n: ko(rows[i].t, nm[rows[i].t] || rows[i].t), v: rows[i].n, lab: it.sub, logo: it.logo, c: '#2E9E6B' }; }) }, src: src };
+        }
+        if (form === 'decade') {  // 언제부터 올렸나 — 연속 인상이 시작된 연대별로 로고를 쌓는다
+          var Y = +j.asof.slice(0, 4) - 1, g = {};
+          rows.forEach(function (r, i) { var d = Math.floor((Y - r.n + 1) / 10) * 10; (g[d] = g[d] || []).push(items[i]); });
+          return { fn: 'logostack', o: { cnt: rows.length, c: '#2E9E6B', cols: Object.keys(g).sort().map(function (d) { return { n: d + '년대', sub: '부터', items: g[d] }; }) }, src: src };
+        }
         return { fn: 'logowall', o: { left: true, cnt: rows.length, more: rows.length - items.length, cols: Math.max(5, Math.ceil(Math.sqrt(items.length * 1.25))), groups: [{ n: '', items: items }],   // 배당귀족과 같은 격자 (회사가 많으면 칸을 늘린다)
             legend: rows.some(function (r) { return r.cap; }) ? "'+' = 확인된 기록 동안 줄곧 올림 (실제로는 더 길 수 있음)" : '' },
           src: "'" + j.asof.slice(2, 4) + '.' + (+j.asof.slice(5, 7)) + '.' + (+j.asof.slice(8)) + ' 기준' };
@@ -585,6 +595,7 @@
   // 배당 카드 이름: 긴 이름은 한국에서 흔히 부르는 짧은 이름으로, 그래도 길면 티커로 (칸이 좁아 글자가 작아지지 않게)
   var DIV_SHORT = { GPC: '제뉴인파츠', CINF: '신시내티', KMB: '킴벌리', SWK: '스탠리', ATO: '애트모스', TROW: '티로우', ERIE: '이리', ROP: '로퍼', ES: '에버소스', BEN: '프랭클린', ESS: '에식스', CBSH: '커머스뱅크', SHW: '셔윈', MSEX: '미들섹스', NFG: '내셔널퓨얼' };
   function divName(t, n) { n = DIV_SHORT[t] || n; var w = 0; for (var i = 0; i < n.length; i++) w += /[\u3131-\uD7A3]/.test(n[i]) ? 1 : 0.6; return w > 5.2 ? t : n; }   // 한글 1칸, 영문·숫자 0.6칸
+  var DIVF = [['grid', '로고 모음'], ['bars', '연수 막대'], ['decade', '시작한 연대']];
   function ko(code, n) { return (window.US_KO && window.US_KO[code]) || n; }
 
   var CARDS = [
@@ -2148,8 +2159,8 @@
           src: nd ? "'" + nd.slice(2, 4) + '년 ' + (+nd.slice(4, 6)) + '월 ' + (+nd.slice(6, 8)) + '일 종가 · 공모가 대비' : '공모가 대비' };
       });
     } },
-    { id: 'divking', name: '미국 배당왕', icon: '👑', build: function () { return divCard(50, 999); } },
-    { id: 'divaris', name: '미국 배당귀족', icon: '🎩', build: function () { return divCard(25, 999); } },
+    { id: 'divking', name: '미국 배당왕', icon: '👑', opts: DIVF, build: function (f) { return divCard(50, 999, f); } },
+    { id: 'divaris', name: '미국 배당귀족', icon: '🎩', opts: DIVF, build: function (f) { return divCard(25, 999, f); } },
     { id: 'vcwall', name: 'VC가 초기 투자한 회사', icon: '🚀', opts: [['altos', '알토스벤처스'], ['primer', '프라이머'], ['mashup', '매쉬업벤처스']], build: function (vid) {
       return JJ('./data/vc.json').then(function (j) {
         var v = (j && j.vcs || []).filter(function (x) { return x.id === (vid || 'altos'); })[0];
@@ -2435,7 +2446,7 @@
       if (!last) return;
       if (last.skey) keep(last.skey, last.o.h1 !== last.auto.h ? { h: last.o.h1, base: last.auto.h } : null);   // 고친 제목으로 받았으면 기억 · 기본 제목이면 지운다
       window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi)$/.test(last.fn) ? 1 : 0;
-      window.CARD_RATIO_FLEX = /^(bars|waffle|radial|compare|calendar|growth|line|lines|columns|multiples|hist|butterfly|heatgrid|underwater|scatter|slope|range|tiles|timedots|oneline|diag|swing|logowall)$/.test(last.fn);   // 축이 있는 그림(막대·선·열지도 등): 넓은 비율에서 글자는 그대로, 그림만 오른쪽 끝까지 넓힌다 · 원·네모 칸 그림은 펼치지 않는다 (CAP)
+      window.CARD_RATIO_FLEX = /^(bars|waffle|radial|compare|calendar|growth|line|lines|columns|multiples|hist|butterfly|heatgrid|underwater|scatter|slope|range|tiles|timedots|oneline|diag|swing|logowall|logostack)$/.test(last.fn);   // 축이 있는 그림(막대·선·열지도 등): 넓은 비율에서 글자는 그대로, 그림만 오른쪽 끝까지 넓힌다 · 원·네모 칸 그림은 펼치지 않는다 (CAP)
       var mk = function () { var cv = document.createElement('canvas'); cv.width = 1080 * 3; cv.height = 1350 * 3; var gg = cv.getContext('2d'); gg.scale(3, 3); window.__vc[last.fn](gg, last.o); if (OV) OV.paintFront(gg); return [cv, gg]; };
       var mm = mk();
       if (window.CardRatio && window.CardRatio.overlap(mm[1])) { window.CARD_RATIO_NOBOOST = 1; try { mm = mk(); } finally { window.CARD_RATIO_NOBOOST = 0; } }   // 넓은 비율에서 키운 글자가 겹치면 키우지 않고 다시 그린다
