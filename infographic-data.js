@@ -2155,10 +2155,10 @@
         var v = (j && j.vcs || []).filter(function (x) { return x.id === (vid || 'altos'); })[0];
         if (!v || !v.cos.length) throw new Error('이 투자사 자료를 모으는 중이에요');
         var hg = function (c) { return /[가-힣]/.test(c.n) ? 0 : 1; }, all = v.cos.slice().sort(function (a, b) { return (b.logo ? 1 : 0) - (a.logo ? 1 : 0) || hg(a) - hg(b) || (a.exit ? 1 : 0) - (b.exit ? 1 : 0); });   // 로고 있는 회사 → 한국에 알려진 회사(한글 이름) 먼저 (그 안에서는 홈페이지 순서)
-        var n = Math.min(all.length, K('vcwall', 'n', 40)), items = all.slice(0, n).map(function (c) { return { n: c.n, exit: !!c.exit, logoSrc: c.logo ? './logo/' + c.logo + '.png' : null }; });
+        var n = Math.min(all.length, K('vcwall', 'n', 40)), items = all.slice(0, n).map(function (c) { return { n: c.n, logoSrc: c.logo ? './logo/' + c.logo + '.png' : null }; });
         return Promise.all(items.map(function (it) { return it.logoSrc ? img(it.logoSrc).then(function (i) { it.logo = i; }).catch(function () {}) : null; })).then(function () {
           return { fn: 'logowall', o: { vc: v.n, total: all.length, tiles: true, left: true, tail: /[가이]$/, cols: Math.max(4, Math.ceil(Math.sqrt(items.length * 0.9))), groups: [{ n: '', items: items }],
-            legend: items.some(function (x) { return x.exit; }) ? '흐린 것 = 상장·매각으로 투자금을 이미 회수한 회사' : '' },
+            legend: '' },
             src: '전체 ' + all.length + '곳 중 ' + items.length + '곳' };   // 왼쪽 아래: 날짜 대신 회사 수
         });
       });
