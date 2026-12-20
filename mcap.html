@@ -764,14 +764,14 @@
     keys.forEach(function (k) { cols[k] = rcol(RANK.cols[k], mk); fx[k] = RANK.cols[k].usdkrw; label[k] = k; foot[k] = k + '년 말 기준'; });
     // 6월 말 끼워 넣기 — 연말 Y-1 과 연말 Y 사이에 Y년 6월 말. 그 시장의 6월 말이 빠짐없이 있을 때만 (박자가 고르게)
     var hc = HALF && HALF.cols, useHalf = false;
-    function hasHalf(y) { return hc && hc[y] && (hc[y][mk] || []).length; }
+    function hasHalf(y) { return hc && hc[y] && rcol(hc[y], mk).length; }   // 국내+미국은 6월 말 환율로 합친 칸
     if (document.getElementById('mv-half').checked && keys.length > 1 &&
         keys.slice(1).every(function (y) { return hasHalf(y); })) {
       useHalf = true;
       var ks = [keys[0]];
       keys.slice(1).forEach(function (y) {
         var h = 'h' + y, f0 = fx[String(+y - 1)];
-        cols[h] = hc[y][mk]; label[h] = y; foot[h] = y + '년 6월 말 기준';
+        cols[h] = rcol(hc[y], mk); label[h] = y; foot[h] = y + '년 6월 말 기준';
         fx[h] = hc[y].usdkrw || (f0 && fx[y] ? (f0 + fx[y]) / 2 : fx[y]);
         ks.push(h, y);
       });
@@ -784,7 +784,7 @@
       fx.now = FX; var a = (mk === 'krus' && DATA && DATA_US ? [DATA.asof, DATA_US.asof].sort()[0] : ((mk === 'us' ? DATA_US : DATA).asof || '')).split('-');   // 국내+미국은 두 시장 중 이른 날짜
       var ly = String(+keys[keys.length - 1].replace('h', '') + 1);          // 마지막 연말 다음 해 6월 말 (지났으면)
       if (useHalf && hasHalf(ly) && a.length === 3 && a[0] + '-' + a[1] > ly + '-06') {
-        cols['h' + ly] = hc[ly][mk]; label['h' + ly] = ly; foot['h' + ly] = ly + '년 6월 말 기준'; fx['h' + ly] = hc[ly].usdkrw || FX; keys.push('h' + ly);
+        cols['h' + ly] = rcol(hc[ly], mk); label['h' + ly] = ly; foot['h' + ly] = ly + '년 6월 말 기준'; fx['h' + ly] = hc[ly].usdkrw || FX; keys.push('h' + ly);
       }
       label.now = a.length === 3 ? a[0] + '.' + a[1] : '현재'; keys.push('now');
       var asof = a.length === 3 ? "'" + a[0].slice(2) + '년 ' + (+a[1]) + '월 ' + (+a[2]) + '일 기준' : '현재 기준';
