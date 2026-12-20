@@ -302,6 +302,82 @@
   }
   base.yrbars = yrbars;
 
+  /* 시안 A: 연수 축 위에 로고를 쌓는다 (분포) — o: {rows:[{v, items}], c} */
+  function yrdots(X, o) {
+    var R = X.__cardR || R0; head(X, o);
+    var rows = o.rows, lo = Math.min.apply(null, rows.map(function (q) { return q.v; })), hi = Math.max.apply(null, rows.map(function (q) { return q.v; }));
+    var top = TOP + 20, bot = BOT - 60, k = hi - lo + 1, sw = (R - L) / k, mxN = Math.max.apply(null, rows.map(function (q) { return q.items.length; }));
+    var r = Math.min(sw / 2 - 1.5, (bot - top - 40) / mxN / 2 - 1.5, 34);
+    rows.forEach(function (q) {
+      var cx = L + (q.v - lo + 0.5) * sw;
+      q.items.forEach(function (it, i) { var y = bot - r - 2 - i * (2 * r + 3);
+        if (it.logo) logoAt(X, it.logo, cx, y, r); else { X.fillStyle = T.gray; X.beginPath(); X.arc(cx, y, r, 0, 7); X.fill(); } });
+      if (q.items.length >= 3) { X.textAlign = 'center'; X.textBaseline = 'alphabetic'; X.fillStyle = o.c || T.up; X.font = font(900, Math.max(16, Math.min(26, sw * 0.7))); X.fillText(q.items.length + '곳', cx, bot - q.items.length * (2 * r + 3) - 10); }
+    });
+    X.strokeStyle = T.soft; X.lineWidth = 2; X.beginPath(); X.moveTo(L, bot + 2); X.lineTo(R, bot + 2); X.stroke();
+    X.textAlign = 'center'; X.textBaseline = 'alphabetic'; X.fillStyle = T.soft; X.font = font(800, 22);
+    var step = k > 30 ? 10 : 5;
+    for (var y = Math.ceil(lo / step) * step; y <= hi; y += step) { var x = L + (y - lo + 0.5) * sw; X.fillRect(x - 1, bot + 2, 2, 8); X.fillText(y + '년', x, bot + 36); }
+    X.fillStyle = T.ink; X.font = font(800, 22); X.textAlign = 'left'; X.fillText('← 짧게', L, bot + 66); X.textAlign = 'right'; X.fillText('오래 올림 →', R, bot + 66);
+    foot(X, o.src);
+  }
+  base.yrdots = yrdots;
+
+  /* 시안 B: 연수마다 상자 하나 — 큰 'N년' + 로고, 상자들이 줄을 바꿔 흐른다 */
+  function yrflow(X, o) {
+    var R = X.__cardR || R0; head(X, o);
+    var rows = o.rows, top = TOP + 4, bot = BOT - 10, W = R - L;
+    function lay(r) {
+      var x = L, y = top, lh = 0, pos = [], hd = Math.round(r * 1.3) + 12;
+      for (var i = 0; i < rows.length; i++) {
+        var n = rows[i].items.length, per = Math.min(n, Math.max(2, Math.floor((W * 0.5) / (2 * r + 6)))), nr = Math.ceil(n / per);
+        var bw = Math.max(per * (2 * r + 6) + 14, r * 3.4), bh = hd + nr * (2 * r + 6) + 10;
+        if (x + bw > R + 1) { x = L; y += lh + 12; lh = 0; }
+        pos.push([x, y, bw, bh, per]); x += bw + 12; lh = Math.max(lh, bh);
+      }
+      return { pos: pos, end: y + lh, hd: hd };
+    }
+    var r = 34, P; for (; r >= 12; r--) { P = lay(r); if (P.end <= bot) break; }
+    rows.forEach(function (q, i) {
+      var p = P.pos[i]; X.save(); X.globalAlpha = 0.16; X.fillStyle = o.c || '#2E9E6B'; rr(X, p[0], p[1], p[2], p[3], 14); X.fill(); X.restore();
+      X.textAlign = 'left'; X.textBaseline = 'alphabetic'; X.fillStyle = T.ink; X.font = font(900, Math.round(r * 1.05)); X.fillText(q.v + '년', p[0] + 10, p[1] + P.hd - 6);
+      if (q.items.length > 1) { X.textAlign = 'right'; X.fillStyle = o.c || '#2E9E6B'; X.font = font(900, Math.round(r * 0.7)); X.fillText(q.items.length + '곳', p[0] + p[2] - 10, p[1] + P.hd - 6); }
+      q.items.forEach(function (it, k) { var cx = p[0] + 10 + r + 3 + (k % p[4]) * (2 * r + 6), cy = p[1] + P.hd + r + 3 + Math.floor(k / p[4]) * (2 * r + 6);
+        if (it.logo) logoAt(X, it.logo, cx, cy, r); else { X.fillStyle = T.gray; X.beginPath(); X.arc(cx, cy, r, 0, 7); X.fill(); } });
+    });
+    foot(X, o.src);
+  }
+  base.yrflow = yrflow;
+
+  /* 전설적 투자자 — 가로: 운용 기간(년, 로그) · 세로: 연평균 수익률. 사진 대신 영문 머리글자 원. o: {pts:[{n, e, r, yrs}], c} */
+  function legendmap(X, o) {
+    var R = X.__cardR || R0; head(X, o);
+    var top = TOP + 30, bot = BOT - 70, x0 = L + 58, x1 = R - 10, pts = o.pts;
+    var ylo = 10, yhi = Math.ceil(Math.max.apply(null, pts.map(function (p) { return p.r; })) / 5) * 5 + 2;
+    var lx = function (v) { return x0 + (Math.log(v) - Math.log(8)) / (Math.log(70) - Math.log(8)) * (x1 - x0); };
+    var ly = function (v) { return bot - (v - ylo) / (yhi - ylo) * (bot - top); };
+    X.textBaseline = 'middle'; X.lineWidth = 1;
+    for (var t = ylo; t <= yhi; t += 5) { var yy = ly(t); X.strokeStyle = T.rule; X.beginPath(); X.moveTo(x0, yy); X.lineTo(x1, yy); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'right'; X.fillText(t + '%', x0 - 10, yy); }
+    [10, 20, 30, 40, 60].forEach(function (v) { var xx = lx(v); X.strokeStyle = T.rule; X.beginPath(); X.moveTo(xx, top); X.lineTo(xx, bot); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'center'; X.fillText(v + '년', xx, bot + 24); });
+    X.fillStyle = T.ink; X.font = font(800, 21); X.textAlign = 'left'; X.fillText('↑ 연평균 수익률', x0, top - 22); X.textAlign = 'right'; X.fillText('운용한 기간 →', x1, bot + 54);
+    var rr0 = 24, boxes = pts.map(function (p) { var cx = lx(p.yrs), cy = ly(p.r); return { x0: cx - rr0, x1: cx + rr0, y0: cy - rr0, y1: cy + rr0 }; });
+    pts.forEach(function (p) { p.cx = lx(p.yrs); p.cy = ly(p.r); });
+    pts.forEach(function (p) {   // 원
+      X.fillStyle = o.c || '#2E9E6B'; X.beginPath(); X.arc(p.cx, p.cy, rr0, 0, 7); X.fill();
+      X.fillStyle = '#ffffff'; X.font = font(900, 17); X.textAlign = 'center'; X.fillText(p.e, p.cx, p.cy + 1);
+    });
+    var hit = function (b) { return boxes.some(function (q) { return !(b.x1 < q.x0 || b.x0 > q.x1 || b.y1 < q.y0 || b.y0 > q.y1); }) || b.x0 < x0 + 4 || b.x1 > R + 20 || b.y0 < top - 40 || b.y1 > bot; };
+    pts.slice().sort(function (a, b) { return b.r - a.r; }).forEach(function (p) {   // 이름표: 오른쪽 → 왼쪽 → 위 → 아래, 겹치지 않는 자리
+      X.font = font(800, 21); var w1 = X.measureText(p.n).width; X.font = font(700, 18); var sub = p.r + '% · ' + p.yrs + '년', w2 = X.measureText(sub).width, w = Math.max(w1, w2), h = 46;
+      var cand = [[p.cx + rr0 + 8, p.cy - h / 2, 'left'], [p.cx - rr0 - 8 - w, p.cy - h / 2, 'left'], [p.cx - w / 2, p.cy - rr0 - 6 - h, 'left'], [p.cx - w / 2, p.cy + rr0 + 6, 'left'],
+        [p.cx + rr0 + 8, p.cy - h - 4, 'left'], [p.cx + rr0 + 8, p.cy + 4, 'left'], [p.cx - rr0 - 8 - w, p.cy - h - 4, 'left'], [p.cx - rr0 - 8 - w, p.cy + 4, 'left']];
+      for (var i = 0; i < cand.length; i++) { var c = cand[i], b = { x0: c[0], x1: c[0] + w, y0: c[1], y1: c[1] + h };
+        if (!hit(b)) { boxes.push(b); X.textAlign = 'left'; X.fillStyle = T.ink; X.font = font(800, 21); X.fillText(p.n, c[0], c[1] + 12); X.fillStyle = o.c || '#2E9E6B'; X.font = font(700, 18); X.fillText(sub, c[0], c[1] + 36); return; } }
+    });
+    X.textBaseline = 'alphabetic'; foot(X, o.src);
+  }
+  base.legendmap = legendmap;
+
   /* 2) 돈의 흐름 (생키) — 매출 → 영업이익·영업비용 → 순이익·세금 등. o: {rev, op, ni, money(v), pct(v), period, logo} */
   function ribbon(X, xa, ya0, ya1, xb, yb0, yb1, col) {
     var m = (xa + xb) / 2;

@@ -1,0 +1,156 @@
+{
+ "updated": "2026-12-20",
+ "note": "전설적 투자자 연평균 수익률 × 운용 기간. 투자자가 받은 수익률(수수료 뒤)이 공개된 경우 그 값을 쓴다. 공개 자료로 확인한 것만 싣는다. 기간(yrs)은 출처가 밝힌 햇수, 없으면 시작~끝 해를 모두 센 값.",
+ "items": [
+  {
+   "n": "워런 버핏",
+   "e": "WB",
+   "r": 19.9,
+   "y0": 1965,
+   "y1": 2024,
+   "what": "버크셔 해서웨이 주가",
+   "src": "Berkshire Hathaway 2024 shareholder letter (Compounded Annual Gain 1965-2024)",
+   "yrs": 60
+  },
+  {
+   "n": "피터 린치",
+   "e": "PL",
+   "r": 29.2,
+   "y0": 1977,
+   "y1": 1990,
+   "what": "피델리티 마젤란 펀드",
+   "src": "Wikipedia: Fidelity Magellan Fund (Motley Fool, Yahoo Finance)",
+   "yrs": 13
+  },
+  {
+   "n": "짐 사이먼스",
+   "e": "JS",
+   "r": 39.1,
+   "y0": 1988,
+   "y1": 2018,
+   "what": "메달리온 펀드 (수수료 뒤 · 수수료 전 66.1%)",
+   "src": "Gregory Zuckerman, The Man Who Solved the Market — via WealthManagement.com/Bloomberg",
+   "yrs": 30
+  },
+  {
+   "n": "줄리언 로버트슨",
+   "e": "JR",
+   "r": 31.7,
+   "y0": 1980,
+   "y1": 1998,
+   "what": "타이거 매니지먼트 (수수료 뒤)",
+   "src": "Robertson letter to investors, March 2000 (CNN Money)",
+   "yrs": 18
+  },
+  {
+   "n": "스탠리 드러켄밀러",
+   "e": "SD",
+   "r": 30.0,
+   "y0": 1986,
+   "y1": 2010,
+   "what": "듀케인 캐피털",
+   "src": "AOL/DailyFinance 2010-08-18 'averaged a 30% annual return since 1986'",
+   "yrs": 24
+  },
+  {
+   "n": "조엘 그린블랫",
+   "e": "JG",
+   "r": 30.0,
+   "y0": 1985,
+   "y1": 1994,
+   "what": "고담 캐피털 (수수료 뒤 · 수수료 전 50%)",
+   "src": "Wikipedia: Joel Greenblatt (Stockopedia interview)",
+   "yrs": 10
+  },
+  {
+   "n": "조지 소로스",
+   "e": "GS",
+   "r": 20.0,
+   "y0": 1970,
+   "y1": 2011,
+   "what": "소로스 펀드",
+   "src": "NYT DealBook 2011-07-27 'averaging a 20% annual rate of return over four decades'",
+   "yrs": 40
+  },
+  {
+   "n": "릭 게린",
+   "e": "RG",
+   "r": 23.6,
+   "y0": 1965,
+   "y1": 1983,
+   "what": "퍼시픽 파트너스 (투자자 몫)",
+   "src": "Buffett, The Superinvestors of Graham-and-Doddsville (1984)",
+   "yrs": 19
+  },
+  {
+   "n": "스탠 펄미터",
+   "e": "SP",
+   "r": 19.0,
+   "y0": 1965,
+   "y1": 1983,
+   "what": "펄미터 인베스트먼츠 (투자자 몫)",
+   "src": "Buffett, Superinvestors (1984)",
+   "yrs": 19
+  },
+  {
+   "n": "월터 슐로스",
+   "e": "WS",
+   "r": 16.1,
+   "y0": 1956,
+   "y1": 1984,
+   "what": "WJS 파트너십 (투자자 몫)",
+   "src": "Buffett, Superinvestors (1984)",
+   "yrs": 29
+  },
+  {
+   "n": "톰 냅 (트위디 브라운)",
+   "e": "TB",
+   "r": 16.0,
+   "y0": 1968,
+   "y1": 1983,
+   "what": "TBK 파트너스 (투자자 몫)",
+   "src": "Buffett, Superinvestors (1984)",
+   "yrs": 16
+  },
+  {
+   "n": "빌 루안",
+   "e": "BR",
+   "r": 18.2,
+   "y0": 1970,
+   "y1": 1984,
+   "what": "세쿼이아 펀드",
+   "src": "Buffett, Superinvestors (1984)",
+   "yrs": 15
+  },
+  {
+   "n": "찰리 멍거",
+   "e": "CM",
+   "r": 13.7,
+   "y0": 1962,
+   "y1": 1975,
+   "what": "멍거 파트너십 (투자자 몫 · 전체 19.8%)",
+   "src": "Buffett, Superinvestors (1984)",
+   "yrs": 14
+  },
+  {
+   "n": "데이비드 스웬슨",
+   "e": "DS",
+   "r": 13.7,
+   "y0": 1985,
+   "y1": 2021,
+   "what": "예일대 기금",
+   "src": "Yale News 2021-10-22 'annualized gain of 13.7% per annum' over 36 years",
+   "yrs": 36
+  },
+  {
+   "n": "빌 애크먼",
+   "e": "BA",
+   "r": 15.9,
+   "y0": 2004,
+   "y1": 2025,
+   "what": "퍼싱 스퀘어",
+   "src": "Nasdaq/Motley Fool: 15.9% annualized since 2004 (through 2025)",
+   "yrs": 22
+  }
+ ]
+}
