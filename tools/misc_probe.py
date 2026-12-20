@@ -1,13 +1,16 @@
-"""시험 (출력만): 배당왕 목록 공개 사이트 구조"""
+"""시험 (출력만): dividend.com 배당왕 표 행 읽기"""
 import re, urllib.request
 H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36", "Accept-Language": "en-US"}
-for u in ["https://www.dividend.com/dividend-kings/", "https://www.dividend.com/dividend-champions/", "https://www.suredividend.com/dividend-kings/"]:
-    try:
-        t = urllib.request.urlopen(urllib.request.Request(u, headers=H), timeout=40).read().decode("utf-8", "ignore")
-    except Exception as e:
-        print("## ERR", u, e, flush=True); continue
-    print("## URL", u, len(t), flush=True)
-    i = t.find("Medtronic"); print("## CTX", re.sub(r"\s+", " ", t[max(0, i - 1500):i + 600]), flush=True)
-    print("## JSONS", re.findall(r'(?:api|json)[^"\' ]{0,120}', t)[:30], flush=True)
-    print("## XLSX", re.findall(r'https?://[^"\' ]+\.(?:xlsx|csv)', t)[:10], flush=True)
-    print("## NTICK", len(set(re.findall(r'/stocks/[a-z-]+/[a-z-]+/([a-z.-]+)/', t))), sorted(set(re.findall(r'/stocks/[a-z-]+/[a-z-]+/([a-z.-]+)/', t)))[:100], flush=True)
+t = urllib.request.urlopen(urllib.request.Request("https://www.dividend.com/dividend-kings/", headers=H), timeout=40).read().decode("utf-8", "ignore")
+hd = re.findall(r"mp-table-header[^>]*>\s*(?:<[^>]+>\s*)*([A-Za-z][^<]{2,40})<", t)
+print("## HEAD", hd[:20], flush=True)
+rows = re.split(r"data-uuid='", t)[1:]
+print("## NROWS", len(rows), flush=True)
+for r in rows:
+    tk = r.split("**")[0]
+    cells = [re.sub(r"<[^>]+>", " ", c) for c in re.findall(r"data-table-column-index='(\d+)'[^>]*>(.*?)</div>", r, re.S)]
+    cells = [re.sub(r"\s+", " ", c).strip() for _, c in re.findall(r"data-table-column-index='(\d+)'[^>]*>(.*?)</div>", r, re.S)]
+    cells = [re.sub(r"<[^>]+>", " ", c) for c in cells]
+    print("## ROW", tk, [re.sub(r"\s+", " ", c).strip()[:40] for c in cells][:9], flush=True)
+print("## PAGER", re.findall(r'(?:page=|data-page|Load More|load-more|total[_-]?count)[^<]{0,80}', t)[:10], flush=True)
+i = t.find("12/18/26"); print("## ASOF", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t[max(0,i-300):i+50])), flush=True)
