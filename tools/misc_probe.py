@@ -1,23 +1,22 @@
-"""시험 (출력만): 미국 상장사 전체 + 시가총액 목록 받을 곳"""
+"""시험 (출력만): SEC frames(발행주식수·분기 순이익) + 야후 spark(여러 종목 값) 되는지"""
 import json, urllib.request, time
-H = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36", "Accept": "application/json", "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}
-def get(u, h=H, to=40):
+SEC = {"User-Agent": "earnings-card research hcdo@example.com"}
+def get(u, h=SEC, to=60):
     t0 = time.time()
     try:
-        b = urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=to).read(); return b, time.time() - t0
+        return urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=to).read(), round(time.time() - t0, 1)
     except Exception as e:
-        return str(e).encode(), time.time() - t0
-for ex in ("nasdaq", "nyse"):
-    b, dt = get("https://api.nasdaq.com/api/screener/stocks?tableonly=true&limit=10000&exchange=%s&download=true" % ex)
-    print("## NQ", ex, len(b), round(dt, 1), b[:200], flush=True)
+        return str(e).encode(), round(time.time() - t0, 1)
+for u in ["https://data.sec.gov/api/xbrl/frames/dei/EntityCommonStockSharesOutstanding/shares/CY2026Q3I.json",
+          "https://data.sec.gov/api/xbrl/frames/us-gaap/NetIncomeLoss/USD/CY2026Q2.json",
+          "https://data.sec.gov/api/xbrl/frames/us-gaap/NetIncomeLoss/USD/CY2026Q3.json"]:
+    b, dt = get(u)
     try:
-        rows = json.loads(b)["data"]["rows"]
-        big = [r for r in rows if (r.get("marketCap") or "0").replace(",", "").replace(".", "").isdigit() and float(r["marketCap"] or 0) >= 2e9]
-        us = [r for r in big if r.get("country") == "United States"]
-        print("## ROWS", len(rows), "2B+", len(big), "US", len(us), rows[0], flush=True)
-    except Exception as e:
-        print("## PARSE", e, flush=True)
-b, dt = get("https://www.sec.gov/files/company_tickers_exchange.json", {"User-Agent": "earnings-card research contact@example.com"})
-print("## SEC", len(b), round(dt, 1), b[:150], flush=True)
-b, dt = get("https://en.wikipedia.org/wiki/List_of_S%26P_400_companies", {"User-Agent": "Mozilla/5.0"})
-print("## SP400", len(b), round(dt, 1), flush=True)
+        j = json.loads(b); print("## FR", u[-60:], dt, len(j["data"]), j["data"][0], flush=True)
+    except Exception:
+        print("## FR", u[-60:], dt, b[:150], flush=True)
+Y = {"User-Agent": "Mozilla/5.0"}
+b, dt = get("https://query1.finance.yahoo.com/v7/finance/spark?symbols=AAPL,MSFT,BRK-B,KVUE,CAVA&range=5d&interval=1d", Y)
+print("## SPARK", dt, b[:400], flush=True)
+b, dt = get("https://query2.finance.yahoo.com/v8/finance/chart/CAVA?range=5d&interval=1d", Y)
+print("## CHART", dt, b[:300], flush=True)
