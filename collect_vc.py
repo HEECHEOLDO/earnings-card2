@@ -176,6 +176,47 @@ def altos_cms(page):
     return out
 
 
+def altos_open(names, limit_s=480):
+    """자료 파일에 없는 회사(새로 넣은 곳)만 — 브라우저로 회사 줄을 펼쳐 로고 그림 주소를 읽는다. {영문 이름: 주소}"""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("playwright 없음 — 새 회사 로고는 건너뜀")
+        return {}
+    FIND = """(n) => [...document.querySelectorAll('[data-framer-name="Company"] p')].find(p => p.textContent.trim() === n && p.offsetParent) || null"""
+    IMG = """(n) => { const p = [...document.querySelectorAll('[data-framer-name="Company"] p')].find(p => p.textContent.trim() === n && p.offsetParent);
+      let b = p; while (b && !/^Accordion/.test(b.getAttribute('data-framer-name') || '')) b = b.parentElement;
+      const im = b && b.querySelector('[data-framer-name="Logo"] img'); return im ? im.src : ''; }"""
+    out, t0 = {}, time.time()
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        pg = b.new_page(viewport={"width": 1400, "height": 1000})
+        pg.set_default_timeout(4000)
+        pg.goto("https://altos.vc", timeout=60000, wait_until="domcontentloaded")
+        pg.wait_for_timeout(5000)
+        for n in names:
+            if time.time() - t0 > limit_s:
+                print("  시간 다 됨 — 나머지는 다음 달에", flush=True)
+                break
+            try:
+                el = pg.evaluate_handle(FIND, n).as_element()
+                if not el:
+                    continue
+                el.scroll_into_view_if_needed(); el.click()
+                for _ in range(15):
+                    pg.wait_for_timeout(200)
+                    src = pg.evaluate(IMG, n)
+                    if src:
+                        out[n] = src.split("?")[0]
+                        break
+                el.click()
+            except Exception as e:                       # noqa: BLE001
+                print("  펼치기 실패", n, str(e)[:60], flush=True)
+        b.close()
+    print("알토스 새 회사 로고 %d / %d (브라우저)" % (len(out), len(names)), flush=True)
+    return out
+
+
 def main():
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     old = json.load(open(OUT)) if os.path.exists(OUT) else {"vcs": []}
@@ -214,6 +255,10 @@ def main():
             have = set(c["en"] for c in cms)
             a = [{"n": ALTOS_KO[c["en"]][0] if c["en"] in ALTOS_KO else c["en"], "en": c["en"], "logo": None, "exit": c["exit"], "src": c["logo"]} for c in cms] + \
                 [dict(c, src=None) for c in a if c["en"] not in have]
+            rest = [c for c in a if not c["src"] and not c["logo"]]
+            got = altos_open([c["en"] for c in rest]) if rest else {}
+            for c in rest:
+                c["src"] = got.get(c["en"])
         for i, c in enumerate(a):
             u = c.pop("src", None)
             path = "logo/vc/altos/%03d.png" % i

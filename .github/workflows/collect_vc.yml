@@ -17,9 +17,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install pillow cairosvg
+      - run: pip install pillow cairosvg playwright && python -m playwright install --with-deps chromium
       - name: 투자사 공식 홈페이지 포트폴리오 읽기 (검증 실패면 저장 안 함)
-        run: python3 collect_vc.py
+        run: python3 -u collect_vc.py
       - name: 저장
         run: |
           git config user.name "github-actions[bot]"
