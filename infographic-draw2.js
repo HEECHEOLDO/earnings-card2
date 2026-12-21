@@ -344,7 +344,9 @@
         labs.some(function (q) { for (var k = 1; k < 20; k++) { var px = p.cx + (tx - p.cx) * k / 20, py = p.cy + (ty - p.cy) * k / 20; if (px > q.x0 && px < q.x1 && py > q.y0 && py < q.y1) return true; } return false; });   /* 다른 이름표도 지나가지 않게 */
     }, labs = [];
     var gap = function (q, b) { var gx = Math.max(b.x0 - q.cx, 0, q.cx - b.x1), gy = Math.max(b.y0 - q.cy, 0, q.cy - b.y1); return Math.sqrt(gx * gx + gy * gy) - rr0; };
-    var closer = function (p, b) { var me = gap(p, b); return pts.some(function (q) { return q !== p && gap(q, b) < me + 1; }); };   /* 붙인 이름표가 남의 얼굴에 더 가까우면 헷갈리니 안 씀 */
+    var closer = function (p, b) {             /* 붙인 이름표가 남의 얼굴에 더 가까우면(가장자리로도, 이름표 한가운데로도) 헷갈리니 안 씀 */
+      var me = gap(p, b), mx = (b.x0 + b.x1) / 2, my = (b.y0 + b.y1) / 2, dme = Math.hypot(mx - p.cx, my - p.cy);
+      return pts.some(function (q) { return q !== p && (gap(q, b) < me + 1 || Math.hypot(mx - q.cx, my - q.cy) < dme - 4); }); };   /* 붙인 이름표가 남의 얼굴에 더 가까우면 헷갈리니 안 씀 */
     if (qd) {   /* 오래·높게 칸을 옅게 칠하고 네 모서리에 짧은 이름 */
       var qx = lx(25), qy = ly(20);
       X.save(); X.globalAlpha = 0.07; X.fillStyle = o.c || '#2E9E6B'; X.fillRect(qx, top, x1 - qx, qy - top); X.restore();
