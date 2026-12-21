@@ -367,7 +367,7 @@
       order.forEach(function (p) {
         X.font = font(SV ? 900 : 800, NF); var w1 = X.measureText(p.n).width; X.font = font(700, SF); var sub = p.r + '% · ' + p.yrs + '년', w2 = X.measureText(sub).width, w = Math.max(w1, w2), h = LH;
       var cand = [], g = 6;                     /* 원 바로 옆 (붙여서) — 오른쪽·왼쪽은 위아래로, 위·아래는 좌우로 밀어 보며 */
-      for (var sl = 0; sl <= 8; sl++) { var f = sl / 8, dy = (f - 0.5) * (h + 2 * rr0) * 0.9, dx = (f - 0.5) * (w + 2 * rr0) * 0.9;
+      for (var gg = 0; gg < 3; gg++) for (var sl = 0; sl <= 8; sl++) { var g = 6 + gg * 9, f = sl / 8, dy = (f - 0.5) * (h + 2 * rr0) * 0.9, dx = (f - 0.5) * (w + 2 * rr0) * 0.9;   /* 붙인 자리 + 조금 띄운 자리 두 겹 더 */
         cand.push([p.cx + rr0 + g + 3, p.cy - h / 2 + dy], [p.cx - rr0 - g - 3 - w, p.cy - h / 2 + dy],   /* 옆 자리는 이름표 여백(10)보다 조금 더 띄워야 제 얼굴과 부딪치지 않는다 */
            [p.cx - w / 2 + dx, p.cy - rr0 - g - h], [p.cx - w / 2 + dx, p.cy + rr0 + g]); }
       cand.sort(function (a, b) { return Math.abs(a[1] + h / 2 - p.cy) + Math.abs(a[0] + w / 2 - p.cx) * 0.3 - (Math.abs(b[1] + h / 2 - p.cy) + Math.abs(b[0] + w / 2 - p.cx) * 0.3); });
@@ -385,13 +385,13 @@
     /* 마무리: 선으로 이은 이름표를 얼굴 옆으로 — 막는 이름표 하나를 다른 옆자리로 옮겨 자리를 만든다 */
     function nearC(p) {
       X.font = font(SV ? 900 : 800, NF); var w = X.measureText(p.n).width; X.font = font(700, SF); w = Math.max(w, X.measureText(p.r + '% · ' + p.yrs + '년').width); var h = LH, g = 6, out = [];
-      for (var sl = 0; sl <= 8; sl++) { var f = sl / 8, dy = (f - 0.5) * (h + 2 * rr0) * 0.9, dx = (f - 0.5) * (w + 2 * rr0) * 0.9;
+      for (var gg = 0; gg < 3; gg++) for (var sl = 0; sl <= 8; sl++) { var g = 6 + gg * 9, f = sl / 8, dy = (f - 0.5) * (h + 2 * rr0) * 0.9, dx = (f - 0.5) * (w + 2 * rr0) * 0.9;   /* 붙인 자리 + 조금 띄운 자리 두 겹 더 */
         out.push([p.cx + rr0 + g + 3, p.cy - h / 2 + dy], [p.cx - rr0 - g - 3 - w, p.cy - h / 2 + dy], [p.cx - w / 2 + dx, p.cy - rr0 - g - h], [p.cx - w / 2 + dx, p.cy + rr0 + g]); }
       return out.map(function (c) { return { c: c, b: { x0: c[0] - 7, x1: c[0] + w + 7, y0: c[1] - 1, y1: c[1] + h + 1 }, d: Math.abs(c[1] + h / 2 - p.cy) + Math.abs(c[0] + w / 2 - p.cx) * 0.3 }; }).sort(function (a, b) { return a.d - b.d; });
     }
     var ov = function (a, b) { return !(a.x1 < b.x0 || a.x0 > b.x1 || a.y1 < b.y0 || a.y0 > b.y1); };
-    function okBox(b, p, skip) {
-      if (base0.some(function (q) { return touch(q, b); }) || b.x0 < x0 + 4 || b.x1 > R + 20 || b.y0 < top - 40 || b.y1 > bot || closer(p, b)) return false;
+    function okBox(b, p, skip, loose) {
+      if (base0.some(function (q) { return touch(q, b); }) || b.x0 < x0 + 4 || b.x1 > R + 20 || b.y0 < top - 40 || b.y1 > bot || (!loose && closer(p, b))) return false;
       return !best.res.some(function (e) { return skip.indexOf(e) < 0 && ov(e[2], b); });
     }
     for (var pass = 0; pass < 3; pass++) best.res.forEach(function (e) {
@@ -408,6 +408,20 @@
         if (mv) { q[1] = mv.c; q[2] = mv.b; q[3] = false; e[1] = cn.c; e[3] = false; return (done = true); }
         q[1] = keep[0]; q[2] = keep[1]; q[3] = keep[2]; e[2] = e2; return false;
       });
+    });
+    best.res.forEach(function (e) {             /* 마지막: 선으로 이은 이름표는 막힐 때까지 제 얼굴 쪽으로 조금씩 당긴다 (가로 먼저, 다음 세로) */
+      if (!e[3]) return;
+      var p = e[0];
+      for (var st = 0; st < 60; st++) {
+        var b0 = e[2], cx2 = (b0.x0 + b0.x1) / 2, cy2 = (b0.y0 + b0.y1) / 2, moved = false;
+        [[Math.sign(p.cx - cx2) * 3, 0], [0, Math.sign(p.cy - cy2) * 3]].forEach(function (d) {
+          if (moved || !d[0] && !d[1]) return;
+          var nb = { x0: b0.x0 + d[0], x1: b0.x1 + d[0], y0: b0.y0 + d[1], y1: b0.y1 + d[1] };
+          if (okBox(nb, p, [e], true)) { e[2] = nb; e[1] = [e[1][0] + d[0], e[1][1] + d[1]]; moved = true; }
+        });
+        if (!moved) break;
+      }
+      if (gap(p, e[2]) < 14 && !closer(p, e[2])) e[3] = false;    // 얼굴에 닿을 만큼 왔고 헷갈리지 않으면 선 없이
     });
     best.res.forEach(function (e) {
       var p = e[0], c = e[1], b = e[2];
