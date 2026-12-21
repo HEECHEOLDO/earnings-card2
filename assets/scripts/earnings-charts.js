@@ -295,7 +295,8 @@ window.createEarningsCharts = function (TOKENS, fmtAmount, options) {
       if (r.yearMark) {
         ctx.font = font(600, T.type.year);
         ctx.fillStyle = T.tick;
-        ctx.fillText(r.yearMark, cx, plotB + 58);
+        // 가로 저장에서 커지는 분기 글자와 연도 사이의 간격을 확보한다.
+        ctx.fillText(r.yearMark, cx, plotB + (ctx.canvas.width > ctx.canvas.height ? 69 : 58));
       }
     });
     ctx.textAlign = 'left';
@@ -551,7 +552,8 @@ window.createEarningsCharts = function (TOKENS, fmtAmount, options) {
       if (r.yearMark) {
         ctx.font = font(600, T.type.year);
         ctx.fillStyle = T.tick;
-        ctx.fillText(r.yearMark, cx, plotB + 58);
+        // 가로 저장에서 커지는 분기 글자와 연도 사이의 간격을 확보한다.
+        ctx.fillText(r.yearMark, cx, plotB + (ctx.canvas.width > ctx.canvas.height ? 69 : 58));
       }
     });
     ctx.textAlign = 'left';
