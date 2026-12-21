@@ -218,13 +218,14 @@
   }
 
   function draw(X, s, opt) {
+    var feed = X.canvas.width * 5 === X.canvas.height * 4, footer = feed ? 1206 : 1224;
     var kr = opt.kr, color, pts = s.pts, n = pts.length, last = n - 1;
     X.save();
     X.textAlign = 'left'; X.textBaseline = 'alphabetic';
     theme(!!opt.dark); grain(X); if (OV) OV.paintBack(X); color = forDark(opt.color || '#2B59C3');
 
     // 머리: 로고 + 이름 + 제목
-    var y0 = 205, nx = L;
+    var y0 = feed ? 215 : 205, nx = L;
     if (opt.logo) {
       X.save(); X.beginPath(); X.arc(L + 36, y0 - 30, 36, 0, 7); X.clip();
       X.fillStyle = '#fff'; X.fillRect(L, y0 - 66, 72, 72);
@@ -444,10 +445,10 @@
       if (!VD.some(function (q) { return dx < q[0] + q[1] + 14 && dx + dw + 14 > q[0]; })) { X.fillStyle = T.inkSoft; X.fillText(dt, dx, bot + 36); }
     }
 
-    X.fillStyle = T.rule; X.fillRect(L, 1180, R - L, 2);
+    X.fillStyle = T.rule; X.fillRect(L, footer - 44, R - L, 2);
     var pz = pts[pts.length - 1];                                        // 왼쪽 아래는 기준일 (다른 탭과 같게)
-    X.font = font(700, 26); X.fillStyle = T.footer; X.fillText("'" + String(pz.y).slice(2) + '년 ' + pz.m + '월 ' + pz.d + '일 기준', L, 1224);
-    X.textAlign = 'right'; X.fillText('@돈굴돈굴', R, 1224); X.textAlign = 'left';
+    X.font = font(700, 26); X.fillStyle = T.footer; X.fillText("'" + String(pz.y).slice(2) + '년 ' + pz.m + '월 ' + pz.d + '일 기준', L, footer);
+    X.textAlign = 'right'; X.fillText('@돈굴돈굴', R, footer); X.textAlign = 'left';
     if (OV) { OV.paintFront(X); if (opt.sel) OV.paintSelection(X); }
     X.restore();
     return { shown: shown, iHi: nearEnd(iHi) ? last : iHi, iLo: nearEnd(iLo) ? last : iLo, last: last, n: n };
@@ -474,12 +475,13 @@
     return out.slice(0, N || 5);
   }
   function drawEp(X, s, opt) {
+    var feed = X.canvas.width * 5 === X.canvas.height * 4, footer = feed ? 1206 : 1224;
     var mode = opt.view, pts = s.pts, N = opt.n || 5, eps0 = episodes(pts, mode, opt.span, opt.data, N), eps = eps0 || [];
     X.save(); X.textAlign = 'left'; X.textBaseline = 'alphabetic';
     theme(!!opt.dark); grain(X); if (OV) OV.paintBack(X);
     var SUB = T.dark ? '#A2A7AF' : '#4B4F58';
     // 머리 — 주가 추이 카드와 같은 자리·크기 + 조사
-    var y0 = 205, nx = L;
+    var y0 = feed ? 215 : 205, nx = L;
     if (opt.logo) {
       X.save(); X.beginPath(); X.arc(L + 36, y0 - 30, 36, 0, 7); X.clip();
       X.fillStyle = '#fff'; X.fillRect(L, y0 - 66, 72, 72);
@@ -538,9 +540,9 @@
     }
     X.textAlign = 'left';
     var p0 = pts[0], p1 = pts[pts.length - 1], yy = function (p) { return "'" + String(p.y).slice(2) + '.' + (p.m < 10 ? '0' : '') + p.m + '.' + (p.d < 10 ? '0' : '') + p.d; };
-    X.fillStyle = T.rule; X.fillRect(L, 1180, R - L, 2);
-    X.font = font(600, 24); X.fillStyle = SUB; X.fillText(yy(p0) + ' ~ ' + yy(p1), L, 1224);
-    X.font = font(700, 26); X.fillStyle = T.footer; X.textAlign = 'right'; X.fillText('@돈굴돈굴', R, 1224); X.textAlign = 'left';
+    X.fillStyle = T.rule; X.fillRect(L, footer - 44, R - L, 2);
+    X.font = font(600, 24); X.fillStyle = SUB; X.fillText(yy(p0) + ' ~ ' + yy(p1), L, footer);
+    X.font = font(700, 26); X.fillStyle = T.footer; X.textAlign = 'right'; X.fillText('@돈굴돈굴', R, footer); X.textAlign = 'left';
     if (OV) { OV.paintFront(X); if (opt.sel) OV.paintSelection(X); }
     X.restore();
     return eps;
@@ -566,10 +568,11 @@
   }
   function tms(p) { return Date.UTC(p.y, p.m - 1, p.d); }
   function drawCmp(X, ents, opt) {
+    var feed = X.canvas.width * 5 === X.canvas.height * 4, footer = feed ? 1206 : 1224;
     X.save(); X.textAlign = 'left'; X.textBaseline = 'alphabetic';
     theme(!!opt.dark); X.fillStyle = T.paper; X.fillRect(0, 0, CW, CH); grain(X); if (OV) OV.paintBack(X);
     // 머리: 로고 줄 + '주가 비교' / 최근 1년 주가 추이
-    var y0 = 205, ls = 72, step = ents.length > 3 ? 54 : 60, nx = L;
+    var y0 = feed ? 215 : 205, ls = 72, step = ents.length > 3 ? 54 : 60, nx = L;
     ents.forEach(function (e, i) {
       var cx = L + 36 + i * step, cy = y0 - 30;
       X.save(); X.beginPath(); X.arc(cx, cy, 39, 0, 7); X.fillStyle = T.paper; X.fill();
@@ -662,9 +665,9 @@
     var d0 = ymd(new Date(t0).toISOString().slice(0, 10).replace(/-/g, '')), d1 = ymd(new Date(t1).toISOString().slice(0, 10).replace(/-/g, ''));
     X.font = font(600, 22); X.fillStyle = T.inkSoft;
     X.fillText(dlab(d0), pl, bot + 36); X.textAlign = 'right'; X.fillText(dlab(d1), pr, bot + 36); X.textAlign = 'left';
-    X.fillStyle = T.rule; X.fillRect(L, 1180, R - L, 2);
-    X.font = font(700, 26); X.fillStyle = T.footer; X.fillText("'" + String(d1.y).slice(2) + '년 ' + d1.m + '월 ' + d1.d + '일 기준', L, 1224);
-    X.textAlign = 'right'; X.fillText('@돈굴돈굴', R, 1224); X.textAlign = 'left';
+    X.fillStyle = T.rule; X.fillRect(L, footer - 44, R - L, 2);
+    X.font = font(700, 26); X.fillStyle = T.footer; X.fillText("'" + String(d1.y).slice(2) + '년 ' + d1.m + '월 ' + d1.d + '일 기준', L, footer);
+    X.textAlign = 'right'; X.fillText('@돈굴돈굴', R, footer); X.textAlign = 'left';
     if (OV) { OV.paintFront(X); if (opt.sel) OV.paintSelection(X); }
     X.restore();
     return S;

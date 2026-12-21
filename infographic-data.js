@@ -443,6 +443,12 @@
   }
 
   function eok(v) { return v >= 1e4 ? (v / 1e4).toFixed(1) + '조' : Math.round(v).toLocaleString() + '억'; }
+  function pricedOffers(j) {
+    return (j.items || []).filter(function (r) { return r.adjusted > 0 && r.now > 0 && r.list; });
+  }
+  function offerInfo(j, rows) {
+    return 'KRX KIND · 수정공모가와 종가를 비교한 ' + rows.length + '곳 · 비교 기준이 없는 ' + (j.items.length - rows.length) + '곳 제외';
+  }
   function ipoPct(v) { var n = Math.round(v); return (n > 0 ? '+' : '') + n + '%'; }
   function pct1(v) { return (v > 0 ? '+' : '') + v.toFixed(v !== 0 && Math.abs(v) < 0.05 ? 2 : 1) + '%'; }   // 0.05% 안쪽은 '+0.0%' 대신 두 자리
   var IDXOPT = [['KOSPI', '코스피'], ['KOSDAQ', '코스닥'], ['SPX', 'S&P 500'], ['NDX', '나스닥 100'], ['SOX', '필라델피아 반도체'], ['N225', '닛케이 225']];
@@ -464,7 +470,13 @@
   var TRADE = [['t_semi', '반도체'], ['t_car', '승용차'], ['t_parts', '자동차 부품'], ['t_batt', '2차전지'], ['t_ship', '선박'], ['t_cosm', '화장품'], ['t_ramen', '라면'], ['t_laver', '조미김 등'],
     ['t_gim', '마른김'], ['t_soju', '소주 등 증류주'], ['t_pharm', '의약품'], ['t_bio', '바이오 의약품'], ['t_phone', '스마트폰'], ['t_oil', '석유제품'], ['t_steel', '철강판'], ['t_display', '디스플레이'],
     ['t_comp', '컴퓨터'], ['t_tire', '타이어'], ['t_food_snack', '과자·빵'], ['t_beauty_dev', '미용기기 등']];
-  function ECO(id) { return JJ('./data/econ/' + id + '.json'); }
+  function ECO(id) {
+    return JJ('./data/econ/index.json').then(function (index) {
+      // 수집기가 미제공으로 표시한 자료는 빈 값으로 처리한다. 목록 장애 때는 원래 경로로 재시도한다.
+      if (index && index.items && (!index.items[id] || index.items[id].ok === false)) return null;
+      return JJ('./data/econ/' + id + '.json');
+    });
+  }
   function sum(a, k) { return a.reduce(function (t, x) { return t + (x[k] || 0); }, 0); }
   function usdE(v) { var e = v / 1e8; return e >= 100 ? Math.round(e).toLocaleString() + '억 달러' : e >= 1 ? e.toFixed(1) + '억 달러' : Math.round(v / 1e4).toLocaleString() + '만 달러'; }
   function manwon(v) { return v >= 1e8 ? (v / 1e8).toFixed(2) + '억 원' : Math.round(v / 1e4).toLocaleString() + '만 원'; }
@@ -899,7 +911,12 @@
     } },
     { id: 'holders', name: '대주주 지분', icon: '◧', build: function () {
       var st = D.st, codes = Object.keys(st).filter(function (c) { return c.slice(-1) === '0' && st[c].c; }).sort(function (a, b) { return st[b].c - st[a].c; }).slice(0, 30);
-      return Promise.all(codes.map(function (c) { return JJ('./data/holders/' + c + '.json'); })).then(function (hs) {
+      return JJ('./data/holders/index.json').then(function (index) {
+        // 원래 시총 순서와 후보 30곳을 유지하고 공시 자료가 없는 종목의 요청만 생략한다.
+        return Promise.all(codes.map(function (c) {
+          return index && index.items && !index.items[c] ? null : JJ('./data/holders/' + c + '.json');
+        }));
+      }).then(function (hs) {
         var rows = [], asof = '';
         hs.forEach(function (h, i) {
           if (!h || rows.length >= 20 || !h.issued) return;
@@ -908,6 +925,7 @@
           if (h.asof > asof) asof = h.asof;
           rows.push({ code: codes[i], n: st[codes[i]].n, parts: [m, f, tr, Math.max(0, 100 - m - f - tr)] });
         });
+        if (!rows.length) throw new Error('주주 구성 자료가 없어요');
         var avg = rows.reduce(function (t, r) { return t + r.parts[0]; }, 0) / rows.length;
         return Promise.all(rows.map(function (r) { return logo(r); })).then(function () {
           return { fn: 'stack100', o: { kicker: '누가 주인인가', h1: '시총 TOP ' + rows.length + ', 최대주주 지분 평균 ' + Math.round(avg) + '%', rows: rows,
@@ -1499,10 +1517,12 @@
     } },
     { id: 'ipo', name: '공모주 성적표', icon: '🎟️', build: function () {
       return JJ('./data/market/ipo.json').then(function (j) {
-        var rows = j.items.map(function (r) { var v = (r.now / r.prc - 1) * 100; return { n: r.name, code: r.code, v: v, lab: ipoPct(v) }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, K('ipo', 'n', 15));
-        var up = j.items.filter(function (r) { return r.now > r.prc; }).length;
+        var it = pricedOffers(j);
+        if (!it.length) throw new Error('수정공모가 자료가 없어요');
+        var rows = it.map(function (r) { var v = (r.now / r.adjusted - 1) * 100; return { n: r.name, code: r.code, v: v, lab: ipoPct(v) }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, K('ipo', 'n', 15));
+        var up = it.filter(function (r) { return r.now > r.adjusted; }).length;
         return Promise.all(rows.map(function (r) { return img('./logo/kr/' + r.code + '.png').then(function (i) { r.logo = i; }); })).then(function () {
-          return { fn: 'bars', o: { kicker: '최근 1년 새로 상장한 ' + j.items.length + '곳', h1: '공모가보다 오른 곳 ' + up + '곳', rows: rows }, asof: String(j.updated || '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'), tail: '기준 · 공모가 대비 지금 (DART 증권신고서 공모가)' };
+          return { fn: 'bars', o: { kicker: '최근 1년 새로 상장한 ' + it.length + '곳', h1: '공모가보다 오른 곳 ' + up + '곳', rows: rows }, asof: String(j.updated || '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'), tail: '기준', info: offerInfo(j, it) };
         });
       });
     } },
@@ -2152,17 +2172,17 @@
     } },
     { id: 'ipoline', name: '공모주 1년', icon: '🎟️', build: function () {
       return JJ('./data/market/ipo.json').then(function (j) {
-        var it = (j.items || []).filter(function (x) { return x.prc && x.now && x.list; });
+        var it = pricedOffers(j);
         if (it.length < 10) throw new Error('자료가 적어요');
         var dt = function (d) { d = String(d); return Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8)); };
         var t0 = Math.min.apply(null, it.map(function (x) { return dt(x.list); })), t1 = Math.max.apply(null, it.map(function (x) { return dt(x.now_d || x.list); }));
-        var pts = it.map(function (x) { var v = (x.now / x.prc - 1) * 100; return { t: (dt(x.list) - t0) / (t1 - t0), v: v, n: x.name, lab: ipoPct(v) }; });
+        var pts = it.map(function (x) { var v = (x.now / x.adjusted - 1) * 100; return { t: (dt(x.list) - t0) / (t1 - t0), v: v, n: x.name, lab: ipoPct(v) }; });
         var ord = pts.map(function (p, i) { return i; }).sort(function (a, b) { return pts[b].v - pts[a].v; });
         var marks = ord.slice(0, 3).concat(ord.slice(-2)), up = pts.filter(function (p) { return p.v > 0; }).length;
         var ticks = [], d0 = new Date(t0); for (var m = 0; m < 14; m++) { var d = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + m, 1); if (d < t0 || d > t1) continue; var mo = new Date(d).getUTCMonth() + 1; if (mo % 3 === 0) ticks.push([(d - t0) / (t1 - t0), mo + '월']); }
         var nd = String(it[0].now_d || ''); 
         return { fn: 'timeline', o: { h1: it.length + '곳 중 ' + up + '곳만 공모가 위', pts: pts, ticks: ticks, marks: marks, note: it.length + '곳 중 ' + up + '곳만 공모가 위' },
-          src: nd ? "'" + nd.slice(2, 4) + '년 ' + (+nd.slice(4, 6)) + '월 ' + (+nd.slice(6, 8)) + '일 종가 · 공모가 대비' : '공모가 대비' };
+          src: nd ? "'" + nd.slice(2, 4) + '년 ' + (+nd.slice(4, 6)) + '월 ' + (+nd.slice(6, 8)) + '일 종가 기준' : '', info: offerInfo(j, it) };
       });
     } },
     { id: 'divking', name: '미국 배당왕', icon: '👑', opts: DIVF, build: function (f) { return divCard(50, 999, f); } },
@@ -2261,6 +2281,7 @@
     var GRP = [['한국 증시', ['treemap', 'ranked', 'sectors', 'tiers', 'breadth', 'contrib', 'concentration', 'range52', 'rotation', 'dumbbell', 'radial', 'compare', 'kqrel']], ['순위·역사', ['bump', 'slope', 'thennow', 'drawdown', 'monthly', 'calendar', 'king']], ['시장 이벤트', ['closing', 'movers', 'idxyear', 'limits', 'advdec', 'hilo', 'crash', 'vix', 'curve', 'investor', 'buyback', 'insider', 'ipo', 'ipoline']], ['투자 상식', ['intra', 'holdloss', 'dca', 'missed', 'corr']],
       ['실적·배당', ['sankey', 'salary', 'turn', 'club', 'ulop', 'season', 'qtop', 'pxearn', 'per100', 'debt', 'cashtop', 'netcash', 'cashco', 'cashmap', 'heatq', 'abroad', 'divhist', 'divking', 'divaris', 'totret', 'indgrowth', 'marginchg', 'surprise', 'margin', 'profit', 'profitshare', 'scatter', 'dividend', 'revgrowth', 'roe', 'streak', 'unlisted', 'vcwall']], ['미국·세계', ['voronoi', 'usmap', 'usranked', 'world', 'rivals', 'cloud3', 'fx']],
       ['투자·주주', ['quilt', 'growth', 'waffle', 'gurucommon', 'legends', 'holders', 'owners']], ['앱 사용', ['appusers', 'apptime', 'apppercap']], ['웹 점유율', ['scai', 'scai3', 'scyoy', 'scsearch', 'scsearch3', 'scvendor', 'scmobileos', 'scbrowser', 'scsocial', 'scplatform']], ['경제·생활', ['krdash', 'usdash', 'exportboard', 'exportitem', 'kconsumer', 'rates', 'fedpath', 'inflation', 'goldkrw', 'commod', 'race1y', 'travel']]], gbox = {};
+    if (!ONLY && window.HistoryCards) window.HistoryCards.install({ cards: CARDS, menu: GRP, read: JJ, img: img, titlesById: TITLE });
     if (!ONLY && window.InvestmentCards) window.InvestmentCards.install({ cards: CARDS, menu: GRP, read: JJ, img: img, market: D, titlesById: TITLE });
     if (ONLY) bar.style.display = 'none';
     GRP.forEach(function (g) { var d = document.createElement('div'); d.className = 'kgrp'; d.innerHTML = '<span>' + g[0] + '</span>'; bar.appendChild(d); g[1].forEach(function (id) { gbox[id] = d; }); });
@@ -2279,7 +2300,7 @@
       var count = Array.prototype.filter.call(bar.querySelectorAll('button[data-k]'), listed).length;
       $('src-pill').textContent = '인포그래픽 ' + count + '종 · ' + md(D.asof) + ' 기준';
     }
-    if (!ONLY) J('./data/econ/index.json').then(function (ix) {   // 수출 자료(관세청)가 아직 없으면 수출 카드 단추는 숨긴다
+    if (!ONLY) JJ('./data/econ/index.json').then(function (ix) {   // 수출 자료(관세청)가 아직 없으면 수출 카드 단추는 숨긴다
       var it = (ix && ix.items) || {}, any = Object.keys(it).some(function (k) { return k.indexOf('t_') === 0 && it[k].ok; });
       if (!any) ['exportboard', 'exportitem', 'kconsumer'].forEach(function (id) { var b = bar.querySelector('[data-k="' + id + '"]'); if (b) b.style.display = 'none'; });
       var kr = Object.keys(it).filter(function (k) { return k.indexOf('kr_') === 0 && it[k].ok; }).length;   // 한국 지표(한국은행)가 아직 없으면 한국 경제 카드도 숨긴다
@@ -2477,6 +2498,7 @@
     $('c-dl').addEventListener('click', function () {
       if (!last) return;
       if (last.skey) keep(last.skey, last.o.h1 !== last.auto.h ? { h: last.o.h1, base: last.auto.h } : null);   // 고친 제목으로 받았으면 기억 · 기본 제목이면 지운다
+      window.CARD_RATIO_TB = last.fn === 'study' ? 314 : 285;
       window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi)$/.test(last.fn) ? 1 : 0;
       window.CARD_RATIO_FLEX = /^(bars|waffle|radial|compare|calendar|growth|line|lines|columns|multiples|hist|butterfly|heatgrid|underwater|scatter|slope|range|tiles|timedots|oneline|diag|swing|logowall|logostack|yrbars|legendmap)$/.test(last.fn);   // 축이 있는 그림(막대·선·열지도 등): 넓은 비율에서 글자는 그대로, 그림만 오른쪽 끝까지 넓힌다 · 원·네모 칸 그림은 펼치지 않는다 (CAP)
       var mk = function () { var cv = document.createElement('canvas'); cv.width = 1080 * 3; cv.height = 1350 * 3; var gg = cv.getContext('2d'); gg.scale(3, 3); window.__vc[last.fn](gg, last.o); if (OV) OV.paintFront(gg); return [cv, gg]; };
@@ -2501,6 +2523,7 @@
         duration: function (v) { return 0.6 + v.dur + v.hold; },
         wipe: function (t, v) { return ease(window.CardVideo.prog(t, 0.6, v.dur)); },
         draw: function (g, t, v, mode) {
+          window.CARD_RATIO_TB = last.fn === 'study' ? 314 : 285;
           window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi)$/.test(last.fn) ? 1 : 0; window.CARD_RATIO_FLEX = false;
           var T0 = window.__vcTitle, F0 = window.__vcFoot, clipped = 0;
           if (mode === 'blank') {                      // 제목·바닥 글만: 제목을 그린 뒤부터 바닥 글 전까지 아무것도 안 보이게
@@ -2530,7 +2553,7 @@
       pick(ONLY || (CARDS.some(function (c) { return c.id === k0 && c.id !== 'sankey'; }) ? k0 : CARDS[0].id));
       // 경제·생활 카드는 자료가 아직 안 모인 게 있을 수 있다 → 미리 그려 보고 안 되면 단추를 숨긴다
       CARDS.forEach(function (c) {
-        if (ECON_IDS.indexOf(c.id) < 0) return;
+        if (ONLY || ECON_IDS.indexOf(c.id) < 0) return;
         var list = optsOf(c), key = c.id + (list ? '|' + list[0][0] : '');
         (cache[key] || (cache[key] = c.build(list ? list[0][0] : undefined))).catch(function () {
           delete cache[key];

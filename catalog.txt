@@ -1,6 +1,6 @@
 # 돈굴돈굴 카드 목록 — AI 에이전트용 안내
 
-갱신: 2026-12-22 03:54 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
+갱신: 2026-12-22 07:29 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
 사이트: https://heecheoldo.github.io/earnings-card2/
 기계용 전체 자료: https://heecheoldo.github.io/earnings-card2/catalog.json
 
@@ -32,7 +32,7 @@
 출처 — SEC
 확인 — 회계연도 · 원화 선택 시 환율 기준일 확인
 저장 — PNG / CSV
-고를 수 있는 대상: 1,497개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/us.txt
+고를 수 있는 대상: 1,502개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/us.txt
 선택 — 시작 연도: 2017년 / 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년
 선택 — 끝 연도: 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년 / 2026년
 단추: 최근 10년 / 최근 10분기 / 배당금
@@ -164,9 +164,9 @@
 출처 — 카드별 출처
 확인 — 선택한 카드의 출처와 자료 기준일 확인
 저장 — PNG
-카드 141장 → 아래 "인포그래픽 카드 전체"
+카드 165장 → 아래 "인포그래픽 카드 전체"
 
-## 인포그래픽 카드 전체 (141장, 묶음별)
+## 인포그래픽 카드 전체 (165장, 묶음별)
 
 ### [한국 증시]
 - 한국 증시 지도 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=treemap
@@ -454,6 +454,42 @@
     · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apppercap&o=all
     · 5개 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apppercap&o=5
     · 3개 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apppercap&o=3
+
+### [목돈 마련]
+- 10년 적립해 1억 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=goalmonth
+- 똑같은 목표 1억 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=goalstart
+- 매달 50만 원씩 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=goalreach
+- 같은 원금 6천만 원 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=goalstep
+
+### [환율과 투자]
+- 미국 주식과 환율 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=fxflip
+- 1년 치 달러 환전 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=fxsplit
+- 미국 주식 회복기 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=fxrecover
+- 2022년 미국 주식 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=fxloss
+
+### [업종과 방어 자산]
+- 1위 업종의 성적표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=leaderagain
+- 꼴찌 업종의 반등 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=laggardchip
+- 반도체 8사 비중 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=chipweights
+- 미국 주식이 내린 달 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=goldbond
+
+### [ETF와 자산 배분]
+- 같은 반도체 8종 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=chipmatch
+- 엔비디아에 얼마? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=nvdashare
+- 주식 60, 채권 40 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=portdrift
+- 주식·채권·금 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=assetpair
+
+### [기업과 분배금]
+- 애플의 이익과 배당 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=appledps
+- 애플의 현금흐름 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=applecash
+- 분배금의 쓰임새 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashdist
+- 삼성전자 수익성 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=samsungwon
+
+### [은퇴 시뮬레이션]
+- 은퇴 자금 3억 원 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=retireorder
+- 매달 꺼내 쓰는 돈 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=retirepay
+- 월 150만 원 생활비 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=retirecost
+- 생활비 2년 치 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=retirecash
 
 ### [한국 시총]
 - 01 코스피 시총 2위의 역사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=secondcap

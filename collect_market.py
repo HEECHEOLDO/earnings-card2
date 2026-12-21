@@ -7,12 +7,15 @@
   breadth   상한가·하한가 · 오른/내린 종목 · 52주 신고가/신저가  ← data/krx (거래소 정규장 종가, build_market.py)
   investor  코스피·코스닥 개인·외국인·기관 순매수 (억원, 일별)    ← 네이버 증권 (거래소 집계 값)
   buyback   올해 자기주식 취득 결정 (취득 예정 금액)            ← DART 주요사항보고서
-  ipo       최근 1년 새로 상장한 종목: 공모가·첫날·지금 종가     ← data/krx 에 처음 나온 날 + DART 증권신고서 공모가
+  ipo       최근 1년 새로 상장한 종목: 공모가·첫날·지금 종가     ← data/krx 에 처음 나온 날 + KRX KIND 확정·수정 공모가
   insider   미국 종목 최근 30일 내부자 장내 매수(P)·매도(S)      ← SEC Form 4 (그 회사가 발행한 주식 거래만)
 
 값은 출처 원문 그대로 쓴다. 어림하지 않는다.
 """
 import glob
+import http.cookiejar
+import urllib.parse
+from html.parser import HTMLParser
 import json
 import os
 import re
@@ -148,49 +151,140 @@ def buyback():
     log("자사주: %d건 (회사 %d) · 합계 %s원" % (len(L), len(corps), "{:,}".format(sum(z["won"] for z in L))))
 
 
-def ipo():
-    C = dart()
-    p = os.path.join(OUT, "ipo.json")
-    old = {x["code"]: x for x in ((jload(p, {}) or {}).get("items") or []) + ((jload(p, {}) or {}).get("nopr") or []) if x.get("ver") == 2}   # ver 2: 확정 공모가로 다시
-    t = today(); cut = int((t - timedelta(days=366)).strftime("%Y%m%d"))
-    fs = sorted(glob.glob(os.path.join("data", "krx", "2*.json")))
-    seen, first, closes = set(), {}, {}
-    for f in fs:
-        d = int(os.path.basename(f)[:8]); c = (jload(f, {}) or {}).get("c") or {}
-        for k, v in c.items():
-            if k not in seen:
-                seen.add(k)
-                if d > 20250305:
-                    first[k] = (d, v)                  # 거래소 종가 파일에 처음 나온 날 = 상장일 (파일이 시작된 첫날은 빼고)
-            closes[k] = (d, v)
-    cm = C.load_corp_map()
+KIND_IPO = "https://kind.krx.co.kr/listinvstg/pubprcCmpStkprcByIssue.do"
+
+
+class OfferTable(HTMLParser):
+    """KIND 공모가 대비 주가. 표 구조가 바뀌면 게시하지 않는다."""
+    def __init__(self):
+        super().__init__()
+        self.rows = []
+        self.body = False
+        self.cell = None
+        self.row = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "tbody":
+            self.body = True
+        elif self.body and tag == "tr":
+            self.row = []
+        elif self.body and tag == "td":
+            self.cell = []
+
+    def handle_data(self, text):
+        if self.cell is not None:
+            self.cell.append(text)
+
+    def handle_endtag(self, tag):
+        if tag == "td" and self.cell is not None:
+            self.row.append("".join("".join(self.cell).split()))
+            self.cell = None
+        elif self.body and tag == "tr":
+            self.rows.append(self.row)
+        elif tag == "tbody":
+            self.body = False
+
+
+def parse_offers(html):
+    stamp = re.search(r"최근거래일\s*\((\d{4}-\d\d-\d\d)\)", html)
+    total = re.search(r"전체\s*<em>([\d,]+)</em>건", html)
+    if not stamp or not total or 'title="수정공모가"' not in html:
+        raise ValueError("KIND 공모가 표 머리 확인 필요")
+    table = OfferTable()
+    table.feed(html)
+    if not table.rows or any(len(r) != 19 for r in table.rows):
+        raise ValueError("KIND 공모가 열 누락")
+    return date.fromisoformat(stamp[1]), int(total[1].replace(",", "")), table.rows
+
+
+def fetch_offers(start, end):
+    ref = KIND_IPO + "?method=pubprcCmpStkprcByIssueMain"
+    client = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+    client.addheaders = list(UA.items())
+    with client.open(ref, timeout=25) as response:
+        response.read()
+    result = []
+    for page in range(1, 21):
+        query = dict(method="pubprcCmpStkprcByIssueSub", forward="pubprcCmpStkprcByIssue_sub",
+                     fromDate=start.isoformat(), toDate=end.isoformat(), pageIndex=page,
+                     currentPageSize=100, marketType="")
+        req = urllib.request.Request(KIND_IPO, urllib.parse.urlencode(query).encode(),
+                                     headers={"Referer": ref, "X-Requested-With": "XMLHttpRequest"})
+        with client.open(req, timeout=25) as response:
+            stamp, total, rows = parse_offers(response.read().decode("utf-8"))
+        if page == 1:
+            asof, expected = stamp, total
+        if stamp != asof or total != expected or len(rows) != min(100, total - len(result)):
+            raise ValueError("KIND 공모가 페이지 불일치")
+        result.extend(rows)
+        if len(result) == total:
+            return stamp, result
+    raise ValueError("KIND 공모가 페이지 확인 필요")
+
+
+def match_offers(candidates, previous, stamp, rows):
+    """회사명·상장일·첫 종가가 모두 같은 종목만 연결한다. 희망가/과거 캐시로 대체하지 않는다."""
+    day = int(stamp.strftime("%Y%m%d"))
+    if day < int(previous.get("updated") or 0):
+        raise ValueError("KIND 기준일 역행")
+    cut = int((stamp - timedelta(days=364)).strftime("%Y%m%d"))
+    def amount(v):
+        if not re.fullmatch(r"\d+|\d{1,3}(?:,\d{3})+", v):
+            raise ValueError("KIND 금액 형식 확인 필요")
+        return int(v.replace(",", ""))
+
+    offers = {}
+    for r in rows:
+        listed = int(date.fromisoformat(r[2]).strftime("%Y%m%d"))
+        key = (r[0], listed, amount(r[7]))
+        if key in offers:
+            raise ValueError("KIND 중복 상장 자료")
+        offers[key] = (amount(r[3]), amount(r[4]), amount(r[17]))
     items, nopr = [], []
-    for k, (d0, v0) in sorted(first.items(), key=lambda x: x[1][0]):
-        if d0 < cut:
+    for row in candidates:
+        if not cut <= row["list"] <= day:
             continue
-        m = cm.get(k)
-        if not m:
+        key = ("".join(row["name"].split()), row["list"], row["d1"])
+        if key not in offers:
+            nopr.append(row)
             continue
-        nm = m.get("name") or m.get("corp_name") or ""
-        if re.search(r"스팩|기업인수목적|리츠|REIT", nm):
-            continue
-        prc = (old.get(k) or {}).get("prc")
-        if not prc and not (old.get(k) or {}).get("checked"):
-            r = C.api_get("estkRs.json", {"corp_code": m["corp_code"], "bgn_de": str(d0 - 20000), "end_de": str(d0)})
-            best = ""
-            for g in r.get("group") or []:
-                if g.get("title") == "증권의종류":
-                    for x in g.get("list") or []:   # 처음 신고서는 희망 공모가 · 정정 신고서가 확정 공모가 → 가장 늦은 접수 번호를 쓴다
-                        if re.sub(r"\s", "", x.get("stksen") or "") in ("보통주", "기명식보통주") and _won(x.get("slprc")) and x.get("rcept_no", "") >= best:
-                            best = x.get("rcept_no", ""); prc = _won(x.get("slprc"))
-        row = {"code": k, "name": nm, "list": d0, "d1": v0, "now": closes[k][1], "now_d": closes[k][0], "prc": prc, "ver": 2}
-        if prc:
-            items.append(row)
-        else:
-            row["checked"] = 1; nopr.append(row)        # 공모 없이 상장(분할·이전 상장 등) — 공모가가 없어 카드에서 뺀다
-    jsave(p, {"updated": str(max(c[0] for c in closes.values())), "items": items, "nopr": nopr,
-              "src": "거래소 정규장 종가(처음 나온 날 = 상장일) · DART 증권신고서(지분증권) 공모가"})
-    log("공모주: %d곳 (공모가 없는 상장 %d곳 제외)" % (len(items), len(nopr)))
+        price, adjusted, close = offers.pop(key)
+        if price <= 0 or close <= 0:
+            raise ValueError("KIND 확정가 또는 최근 종가 누락")
+        items.append(dict(row, prc=price, adjusted=adjusted, now=close, now_d=day, ver=3))
+    retained = {r["code"] for r in previous.get("items", []) if r["list"] >= cut}
+    if not items or retained - {r["code"] for r in items}:
+        raise ValueError("KIND 기존 종목 누락 — 이전 파일 유지")
+    return {"updated": str(day), "items": items, "nopr": nopr,
+            "src": "KRX KIND 공모가 대비 주가 · 수정공모가 0이면 수익률 제외",
+            "url": KIND_IPO + "?method=pubprcCmpStkprcByIssueMain"}
+
+
+def ipo():
+    p = os.path.join(OUT, "ipo.json")
+    previous = jload(p, {}) or {}
+    end = today()
+    stamp, rows = fetch_offers(end - timedelta(days=385), end)
+    if not stamp <= end <= stamp + timedelta(days=20):
+        raise ValueError("KIND 최근거래일 확인 필요")
+    first = {}
+    for path in sorted(glob.glob(os.path.join("data", "krx", "2*.json"))):
+        day = int(os.path.basename(path)[:8])
+        for code, close in jload(path)["c"].items():
+            first.setdefault(code, (day, close))
+    names = {r["code"]: r["name"] for k in ("items", "nopr") for r in previous.get(k, [])}
+    # 상장 직후 기업도 회사명이 확보되면 다음 실행에서 다시 대조한다.
+    cut = int((stamp - timedelta(days=364)).strftime("%Y%m%d"))
+    if any(day >= cut and code not in names for code, (day, _) in first.items()):
+        for code, company in dart().load_corp_map().items():
+            names.setdefault(code, company.get("name") or company.get("corp_name") or "")
+    candidates = [dict(code=k, name=names[k], list=d0, d1=v0)
+                  for k, (d0, v0) in first.items() if d0 >= cut and names.get(k)
+                  and not re.search(r"스팩|기업인수목적|리츠|REIT", names[k])]
+    result = match_offers(candidates, previous, stamp, rows)
+    jsave(p, result)
+    log("공모주: %d곳 (대조 보류 %d곳)" % (len(result["items"]), len(result["nopr"])))
+
 
 
 # ------------------------------------------------------------------ insider (SEC Form 4)

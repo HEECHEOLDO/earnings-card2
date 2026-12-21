@@ -218,12 +218,13 @@
   }
   function repBasis(r) { var m = /^20(\d\d)\s*(.*?)\s*보고서$/.exec(r || ''); if (!m) return r || ''; var k = m[2].replace(/^사업$/, '연간').replace(/^반기$/, '2분기'); return "'" + m[1] + '년 ' + k + ' 기준'; }
   function draw(X, h, opt) {
+    var feed = X.canvas.width * 5 === X.canvas.height * 4, footer = feed ? 1206 : 1318;
     var color;
     X.save(); X.textAlign = 'left'; X.textBaseline = 'alphabetic';
     theme(!!opt.dark); grain(X); color = forDark(opt.color || '#2B59C3');
 
     // 머리 (주가 추이 카드와 같은 자리·크기)
-    var y0 = 205, nx = L;
+    var y0 = feed ? 215 : 205, nx = L;
     if (opt.logo) {
       X.save(); X.beginPath(); X.arc(L + 36, y0 - 30, 36, 0, 7); X.clip();
       X.fillStyle = '#fff'; X.fillRect(L, y0 - 66, 72, 72);
@@ -329,7 +330,7 @@
       var need = (Lb[k - 1].hgt + Lb[k].hgt) / 2 + 6;
       if (Lb[k].y - Lb[k - 1].y < need) Lb[k].y = Lb[k - 1].y + need;
     }
-    var over = Lb.length ? Lb[Lb.length - 1].y + Lb[Lb.length - 1].hgt / 2 - 1250 : 0;   // 바닥 줄(1282) 위까지
+    var over = Lb.length ? Lb[Lb.length - 1].y + Lb[Lb.length - 1].hgt / 2 - (feed ? 1140 : 1250) : 0;   // 구분선 위까지
     if (over > 0) Lb.forEach(function (p) { p.y -= over; });
     var under = Lb.length ? 318 - (Lb[0].y - Lb[0].hgt / 2) : 0;                          // 제목 아래부터
     if (under > 0) Lb.forEach(function (p) { p.y += under; });
@@ -360,10 +361,10 @@
     X.textBaseline = 'alphabetic';
 
     // 바닥
-    X.strokeStyle = T.rule; X.lineWidth = 2; X.beginPath(); X.moveTo(L, 1282); X.lineTo(R, 1282); X.stroke();
+    X.strokeStyle = T.rule; X.lineWidth = 2; X.beginPath(); X.moveTo(L, footer - 36); X.lineTo(R, footer - 36); X.stroke();
     X.textAlign = 'left'; X.fillStyle = T.footer; X.font = font(700, 23);
-    X.fillText(reportLabel(h), L, 1318);
-    X.textAlign = 'right'; X.font = font(800, 24); X.fillText('@돈굴돈굴', R, 1318);
+    X.fillText(reportLabel(h), L, footer);
+    X.textAlign = 'right'; X.font = font(800, 24); X.fillText('@돈굴돈굴', R, footer);
     X.restore();
     return { segs: segs, shown: shown, top: Lb.length ? Lb[0].y - Lb[0].hgt / 2 : null, bot: Lb.length ? Lb[Lb.length - 1].y + Lb[Lb.length - 1].hgt / 2 : null, outs: outs.length, left: outs.filter(function (x) { return Math.cos(x.mid) < 0.15; }).length };
   }

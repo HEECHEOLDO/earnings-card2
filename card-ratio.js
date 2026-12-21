@@ -126,6 +126,27 @@
     FTDONE.add(cv); Promise.resolve().then(function () { FTDONE.delete(cv); });   // 이번 그리기에서 첫 조각만
     return FT.L;
   }
+  // 4:5 기본 카드와 고해상도 PNG의 작은 글리프 돌출만 보정한다.
+  // 넓은 비율·별도 편집 레이어·안전 영역보다 큰 문구는 원래 배치대로 둔다.
+  function insetText(ctx, text, x, y, mw) {
+    var cv = ctx.canvas, k = cv.height / 1350;
+    if (k < 1 || cv.width !== 1080 * k || (!cv.id && k === 1) || FTIN) return;
+    var t = O.getTransform.call(ctx), det = t.a * t.d - t.b * t.c;
+    if (!det) return;
+    var m = ctx.measureText(text), scale = mw && mw < m.width ? mw / m.width : 1;
+    var l = x - m.actualBoundingBoxLeft * scale, r = x + m.actualBoundingBoxRight * scale;
+    var u = y - m.actualBoundingBoxAscent, b = y + m.actualBoundingBoxDescent;
+    var min = Math.min, max = Math.max;
+    var left = t.e + min(t.a*l,t.a*r) + min(t.c*u,t.c*b), right = t.e + max(t.a*l,t.a*r) + max(t.c*u,t.c*b);
+    var top = t.f + min(t.b*l,t.b*r) + min(t.d*u,t.d*b), bottom = t.f + max(t.b*l,t.b*r) + max(t.d*u,t.d*b);
+    if (right-left > 880*k || bottom-top > 1080*k) return;
+    var dx = max(0,100*k-left) - max(0,right-980*k), dy = max(0,135*k-top) - max(0,bottom-1215*k);
+    if ((!dx && !dy) || max(Math.abs(dx),Math.abs(dy)) > 18*k) return;
+    // 글꼴의 소수점 반올림을 고려해 실제 위반 방향에만 여유를 둔다.
+    dx += Math.sign(dx) * k;
+    dy += Math.sign(dy) * k;
+    return [x + (dx*t.d-dy*t.c)/det, y + (dy*t.a-dx*t.b)/det];
+  }
   var FTIN = 0;
   function txt(fn) {
     var me = function (t, x, y, mw) {
@@ -133,7 +154,12 @@
       var sw = FTIN ? undefined : footSwap(this, t, x, y);
       if (sw === false) return;
       if (sw !== undefined) { FTIN = 1; try { return me.call(this, sw, x, y); } finally { FTIN = 0; } }   // 고친 글은 최대 폭 없이 (줄이지 않게)
-      var c = M.get(this); if (!c) return fn.apply(this, arguments);
+      var c = M.get(this);
+      if (!c) {
+        var pt = insetText(this, t, x, y, mw);
+        if (pt) { arguments[1] = pt[0]; arguments[2] = pt[1]; }
+        return fn.apply(this, arguments);
+      }
       if (/@돈굴/.test(String(t))) return;
       if (band(this, c, x, y, true)) {
         if (c.one && c.ly > c.FB) return;                                                     // 1:1 은 출처 줄도 뺀다

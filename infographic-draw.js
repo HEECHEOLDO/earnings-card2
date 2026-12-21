@@ -1,7 +1,7 @@
 /* 카드 틀 — 다른 탭(국내 실적·주가 추이·주주 현황)과 같은 디자인 시스템.
    인스타그램 데드존: 위·아래 135px, 좌우 100px 안에만 글자를 둔다 (index.html TOKENS.card.safe)
    제목: 첫 줄 900/최대 92px, 둘째 줄 900/최대 60px — 쉼표(', ')나 ' / ' 에서 나눈다
-   바닥: 구분선 + '자료 …'(왼쪽) · '@돈굴돈굴'(오른쪽) 700/27px, 기준선 1211 */
+   바닥: 구분선 + '자료 …'(왼쪽) · '@돈굴돈굴'(오른쪽) 700/27px, 4:5 기준선 1207 */
 window.__VC = { L: 100, R: 980, TOP: 330, BOT: 1140, SAFE: 135 };
 window.__vcTitle = function (X, h1, logo, opt) {   // opt.tail: 첫 줄 끝 조사(은/는)를 둘째 줄 크기로
   var B = window.__VC, W = B.R - B.L;
@@ -28,6 +28,10 @@ window.__vcTitle = function (X, h1, logo, opt) {   // opt.tail: 첫 줄 끝 조�
   }
   var tw = function () { if (!tail) return 0; var o = X.font; X.font = f(s2t); var w = X.measureText(tail).width + 4; X.font = o; return w; };
   var s1 = 92; X.font = f(s1); while (s1 > 40 && X.measureText(lines[0]).width + tw() > W) { s1 -= 2; X.font = f(s1); }
+  // 이모지의 잉크 경계가 advance 폭보다 조금 넓을 때에만 제목을 한 단계 줄인다.
+  if (!logo && X.canvas.width * 5 === X.canvas.height * 4 && X.measureText(lines[0]).actualBoundingBoxRight + tw() > W && s1 > 40) {
+    s1 -= 2; X.font = f(s1);
+  }
   var y = B.SAFE + s1 * 0.86, lx = B.L;
   if (logo) {                                    // 국내·해외 실적 카드처럼 (로고) 회사명 — 지름 0.84·간격 0.22·중심 0.37 (글자 크기 대비)
     var p = 92; X.font = f(p); while (p > 40 && X.measureText(lines[0]).width + tw() > W - p * 1.06) { p -= 2; X.font = f(p); } s1 = p; y = B.SAFE + s1 * 0.86;
@@ -37,6 +41,8 @@ window.__vcTitle = function (X, h1, logo, opt) {   // opt.tail: 첫 줄 끝 조�
     X.save(); X.beginPath(); X.arc(B.L + d / 2, cy, d / 2, 0, 7); X.lineWidth = 1.5; X.strokeStyle = 'rgba(0,0,0,0.08)'; X.stroke(); X.restore();
     lx = B.L + d + s1 * 0.22;
   }
+  // 색상 이모지가 글꼴의 예상 윗선을 넘을 수 있다. 두 줄을 함께 옮긴다.
+  if (X.canvas.width * 5 === X.canvas.height * 4) y = Math.max(y, B.SAFE + (X.measureText(lines[0]).actualBoundingBoxAscent || 0) + 1);
   X.fillText(lines[0], lx, y);
   if (tail) { var w0 = X.measureText(lines[0]).width; X.font = f(s2t); X.fillText(tail, lx + w0 + 4, y); X.font = f(s1); }
   if (lines.length === 2) {
@@ -48,7 +54,7 @@ window.__vcTitle = function (X, h1, logo, opt) {   // opt.tail: 첫 줄 끝 조�
   return y;
 };
 window.__vcFoot = function (X, src) {
-  var B = window.__VC, BR = X.__cardR || B.R, base = 1350 - B.SAFE - 4, rule = Math.round(base - 27 * 0.85 - 18);
+  var B = window.__VC, BR = X.__cardR || B.R, base = 1350 - B.SAFE - (X.canvas.width * 5 === X.canvas.height * 4 ? 8 : 4), rule = Math.round(base - 27 * 0.85 - 18);
   X.strokeStyle = '#E6E4DD'; X.lineWidth = 2; X.beginPath(); X.moveTo(B.L, rule); X.lineTo(BR, rule); X.stroke();
   X.fillStyle = '#3A3E46'; X.font = "700 27px 'Noto Sans KR', sans-serif"; X.textBaseline = 'alphabetic';
   var hw = X.measureText('@돈굴돈굴').width + 30, fs = 27;          // 자료 줄이 길면 글자를 줄여 손잡이와 안 겹치게

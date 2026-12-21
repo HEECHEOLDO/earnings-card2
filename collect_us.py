@@ -392,11 +392,44 @@ def fiscal_end_month(facts):
     return max(counts.items(), key=lambda kv: kv[1])[0]
 
 
-def annual_series(facts, kind):
+def fiscal_periods(facts):
+    """연간 손익 항목이 가리키는 실제 결산 구간. 10-Q의 최근 12개월과 구분한다."""
+    votes = {}
+    for kind in ("rev", "ni", "op"):
+        for _, tag, rows in pick_units(facts, kind):
+            for r in rows:
+                if (r.get("form") or "").split("/")[0] not in ("10-K", "20-F", "40-F"):
+                    continue
+                start, end = r.get("start"), r.get("end")
+                if not start or not end:
+                    continue
+                try:
+                    if not 330 <= _days(start, end) <= 400:
+                        continue
+                    fy = fy_of(end)
+                except ValueError:
+                    continue
+                bucket = votes.setdefault(fy, {}).setdefault((start, end), set())
+                bucket.add((kind, tag, r.get("accn")))
+    return {fy: max(pairs, key=lambda pair: (len(pairs[pair]), pair[1]))
+            for fy, pairs in votes.items()}
+
+
+def at_fiscal_close(row, periods, instant=False):
+    period = periods.get(fy_of(row["end"]))
+    if period:
+        return row["end"] == period[1] and (instant or row.get("start") == period[0])
+    # 첫 연차보고서 이전의 상장신고서 등은 유지하되 분기 말·TTM을 연간으로 쓰지 않는다.
+    return (row.get("form") or "").split("/")[0] != "10-Q"
+
+
+def annual_series(facts, kind, periods=None):
     """회계연도별 값. {fy: val}
 
     앞선 태그가 값을 가진 해는 그대로 두고, 없는 해만 뒤 태그로 채운다.
     """
+    if periods is None:
+        periods = fiscal_periods(facts)
     groups = pick_units(facts, kind)
     if not groups:
         return {}
@@ -418,6 +451,8 @@ def annual_series(facts, kind):
                 if d < 330 or d > 400:
                     dropped += 1
                     continue
+            if not at_fiscal_close(r, periods, kind in INSTANT):
+                continue
             fy = fy_of(r["end"])
             filed = r.get("filed", "")
             if fy not in seen or filed >= seen[fy]:
@@ -575,8 +610,10 @@ def recover_misdated_annual(facts):
     return RECOVERED
 
 
-def annual_cands_of_tag(facts, tag, fy):
+def annual_cands_of_tag(facts, tag, fy, periods=None):
     """그 해 연간 값 후보 [(제출일, 값)] — 나중 공시가 사업 매각 등으로 과거 연간을 고쳐 적으면 여럿이 된다."""
+    if periods is None:
+        periods = fiscal_periods(facts)
     if tag == BANK_REV:
         node = (facts.get("facts", {}).get("us-gaap", {}) or {}).get(BANK_REV)
     else:
@@ -590,31 +627,15 @@ def annual_cands_of_tag(facts, tag, fy):
                 continue
         except Exception:                 # noqa: BLE001
             continue
-        if fy_of(r["end"]) == fy and r.get("val") is not None:
+        if fy_of(r["end"]) == fy and r.get("val") is not None and at_fiscal_close(r, periods):
             out.append((r.get("filed", ""), r["val"]))
     return sorted(out)
 
 
 def annual_of_tag(facts, tag, fy):
     """특정 태그의 연간 값 (4분기를 '연간 - 1~3분기'로 만들 때 같은 태그끼리 빼려고)."""
-    if tag == BANK_REV:
-        node = (facts.get("facts", {}).get("us-gaap", {}) or {}).get(BANK_REV)
-    else:
-        node = facts.get("facts", {}).get("us-gaap", {}).get(tag)
-    if not node:
-        return None
-    best, seen = None, ""
-    for r in node.get("units", {}).get("USD", []):
-        if not r.get("start") or not r.get("end"):
-            continue
-        try:
-            if not 330 <= _days(r["start"], r["end"]) <= 400:
-                continue
-        except Exception:                 # noqa: BLE001
-            continue
-        if fy_of(r["end"]) == fy and r.get("filed", "") >= seen:
-            best, seen = r["val"], r.get("filed", "")
-    return best
+    candidates = annual_cands_of_tag(facts, tag, fy)
+    return candidates[-1][1] if candidates else None
 
 
 def mil(v):
@@ -1183,7 +1204,8 @@ def collect_one(ticker, info):
         info = dict(info, name=ent)
 
     _used_tag.clear()
-    A = {k: annual_series(facts, k) for k in
+    periods = fiscal_periods(facts)
+    A = {k: annual_series(facts, k, periods) for k in
          ("rev", "op", "ni", "assets", "liab", "equity", "dps", "shares", "divpaid")}
     A["shares"] = normalize_shares(A["shares"])
     for fy, v in recover_misdated_annual(facts).items():
@@ -1263,7 +1285,7 @@ def collect_one(ticker, info):
                 tags = {QTAG.get((key, fy, i)) for i in (1, 2, 3)}
                 if len(tags) != 1 or None in tags:
                     return None
-                cands = annual_cands_of_tag(facts, tags.pop(), fy)
+                cands = annual_cands_of_tag(facts, tags.pop(), fy, periods)
                 if not cands and key == "rev" and RECOVERED.get(fy):
                     cands = [("", RECOVERED[fy])]
                 if not cands:
