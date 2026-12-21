@@ -1,4 +1,5 @@
 """python3 -I tools/test_health_files.py — 외부 접속 없이 점검 목록과 종목 파일을 대조한다."""
+from datetime import date
 import runpy
 import unittest
 from pathlib import Path
@@ -34,6 +35,17 @@ class FileIssuesTest(unittest.TestCase):
             self.assertIn('AAPL', file_issues('chart_us'))
             files['data/chart/us/AAPL.json'] = {'d': [[]]}
             self.assertEqual(file_issues('chart_us'), '')
+
+    def test_return_dates_are_independent(self):
+        dates = CHECK["return_delays"]
+        rows = {"x":{"market":"KR","asof":"2026-12-17"}, "y":{"market":"US","asof":"2026-12-18"}}
+        ref = date(2026,12,18)
+        with patch.dict(dates.__globals__, TODAY=date(2026,12,21)):
+            self.assertEqual(list(dates(rows,ref,ref)), ["국내 수익률 최근 기준일 2026-12-17 · 주가 2026-12-18"])
+            self.assertFalse(list(dates(rows,date(2026,12,21),ref)))
+            rows["x"]["asof"] = "2026-12-18"
+            rows["y"]["asof"] = "2026-12-16"
+            self.assertTrue(list(dates(rows,ref,ref))[0].startswith("미국"))
 
     def test_missing_inventory(self):
         with patch.dict(file_issues.__globals__, jload={}.get):

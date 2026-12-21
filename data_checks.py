@@ -1,6 +1,13 @@
 """수집기와 정기 점검이 함께 쓰는 검사. 외부 호출이나 파일 변경 없음."""
 from datetime import date
 from math import isfinite
+import re
+
+
+def other_holders(name):
+    """실명 대신 적힌 집계 행. '기타(*1)' 같은 공시 각주도 포함한다."""
+    return bool(re.fullmatch(r"(기타|기타주주|기타소액주주|소액주주)(?:\((?:주)?\*?\d+\)|\*\d*)?",
+                             "".join(name.split())))
 
 
 def positive(x):
@@ -15,7 +22,7 @@ def holder_issue(d):
     for p in people:
         name = "".join(p["n"].replace("㈜", "(주)").split())
         key = name, p.get("sh")
-        if name in ("기타", "기타주주", "소액주주") or key in seen:
+        if not name or name in ("보통주", "우선주", "보통주식", "계", "합계") or other_holders(name) or key in seen:
             return "기타주주 또는 중복"
         if not positive(p.get("pct")):
             return "지분율 범위"
@@ -24,7 +31,10 @@ def holder_issue(d):
     total += sum(p["pct"] for p in d.get("five", [])[:4])
     if d.get("issued"):
         total += (d.get("treasury") or 0) / d["issued"] * 100
-    if total > 100.000001:
+    # 백분율의 표시 반올림은 실제 주식 수로 합이 맞을 때만 허용한다.
+    if total > 100.000001 and not (total <= 100.01 and d.get("issued") and not d.get("five")
+            and all(positive(p.get("sh")) for p in people)
+            and sum(p["sh"] for p in people) + (d.get("treasury") or 0) == d["issued"]):
         return "지분 합계 초과"
     receipt = d.get("rcept_no") or ""
     if receipt and receipt[:8] < d["asof"].replace("-", ""):
@@ -37,13 +47,23 @@ def annual_issues(d):
     issues = {}
     for row in d.get("annual") or []:
         y, value = row["p"], row.get("rev")
-        qs = [x for x in d.get("quarterly") or [] if x["y"] == y]
+        # collect.py는 비12월 결산도 달력 분기로 저장한다. 같은 회계연도만 묶는다.
+        month = d.get("fy_end") or 12
+        if month not in (3, 6, 9, 12):
+            continue  # 분기 경계와 결산일이 다르면 달력 분기만으로 복원할 수 없다.
+        end = int(y) * 4 + month // 3
+        qs = [x for x in d.get("quarterly") or [] if end - 4 < int(x["y"]) * 4 + x["q"] <= end]
         if (len(qs) != 4 or {x["q"] for x in qs} != {1, 2, 3, 4}
                 or not positive(value) or any(x.get("rev") is None for x in qs)):
             continue
         total = sum(x["rev"] for x in qs)
         if total > 0 and abs(total - value) > max(2, value * .03):
-            issues[y] = "단위" if max(value, total) >= 100 * min(value, total) else "대조"
+            if max(value, total) >= 100 * min(value, total):
+                issues[y] = "단위"
+            elif any(x.get("restated") for x in qs):
+                issues[y] = "재분류"
+            else:
+                issues[y] = "대조"
     return issues
 
 

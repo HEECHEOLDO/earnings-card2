@@ -20,7 +20,7 @@ import sys
 from datetime import date
 
 import collect as C
-from data_checks import holder_issue
+from data_checks import holder_issue, other_holders
 
 OUT = os.path.join("data", "holders")
 BUDGET = int(os.environ.get("HOLDERS_BUDGET", "5000"))   # 한 번에 쓰는 DART 호출 수 (하루 한도 2만 회)
@@ -81,7 +81,7 @@ def has_people(rows):
 def common(r):
     """보통주 줄만 (우선주 줄은 뺀다). 회사마다 '보통주'·'의결권있는주식'·'-' 등 적는 법이 달라 '우선'만 거른다"""
     k = (r.get("stock_knd") or r.get("se") or "").replace(" ", "")
-    return "우선" not in k and "종류" not in k
+    return not any(label in k for label in ("우선", "종류", "의결권없는"))
 
 
 def norm(s):
@@ -105,6 +105,12 @@ def select_report(rows, fallback):
             return None
         if not receipt or len(receipt) != 14 or not receipt.isdigit():
             return None
+        try:
+            filing = date(int(receipt[:4]), int(receipt[4:6]), int(receipt[6:8]))
+        except ValueError:
+            return None
+        if not row.get("stlm_dt") and not 0 <= (filing - day).days <= 120:
+            return None  # 다른 결산월의 회차를 표준 분기말로 추정하지 않는다.
         groups.setdefault((day.isoformat(), receipt), []).append(row)
     if not groups:
         return None
@@ -119,7 +125,8 @@ def one(code, cm, today, force=False):
     path = os.path.join(OUT, code + ".json")
     old = None
     if os.path.exists(path):
-        old = json.load(open(path, encoding="utf-8"))
+        with open(path, encoding="utf-8") as f:
+            old = json.load(f)
 
     if old and not force and not holder_issue(old) and old.get("asof") == newest_possible(today):
         return old, "그대로"                      # 나올 수 있는 가장 새 보고서를 이미 받았다 — 묻지도 않는다
@@ -131,9 +138,10 @@ def one(code, cm, today, force=False):
     if not report:
         return None, "공시 기준일 확인 필요"
     asof, receipt, major = report
+    if old and old.get("evidence") and (receipt == old.get("rcept_no") or
+            not all(r.get("stlm_dt") for r in major)):
+        return old, "공시 원문 기준 유지"
     if old and not holder_issue(old):
-        if old.get("evidence") and (receipt == old.get("rcept_no") or not major[0].get("stlm_dt")):
-            return old, "공시 원문 기준 유지"
         if asof < old["asof"] or (asof == old["asof"] and receipt < old.get("rcept_no", "")):
             return old, "이전 보고서 보류"
         if not force and old["asof"] == asof and old.get("rcept_no") == receipt:
@@ -146,8 +154,11 @@ def one(code, cm, today, force=False):
         sh, pct = n(r.get("trmend_posesn_stock_co")), n(r.get("trmend_posesn_stock_qota_rt"))
         if not sh or not pct:
             continue
-        people.append({"n": (r.get("nm") or "").strip(), "rel": (r.get("relate") or "").strip(),
-                       "sh": int(sh), "pct": round(pct, 2)})
+        name, rel = (r.get("nm") or "").strip(), (r.get("relate") or "").strip()
+        if name in ("보통주", "보통주식"):
+            # 열 순서가 바뀐 표. 원문을 확인하기 전에는 관계 칸을 이름으로 추정하지 않는다.
+            return None, "주주명 열 확인 필요"
+        people.append({"n": name, "rel": rel, "sh": int(sh), "pct": round(pct, 2)})
     people.sort(key=lambda x: -x["pct"])
 
     tot = rows_of(C.api_get("stockTotqySttus.json", {"corp_code": corp, "bsns_year": y, "reprt_code": rc})) or []
@@ -228,7 +239,12 @@ def clean(out):
       - 5% 보고자가 최대주주 쪽과 이름이 달라도(POSCO홀딩스=포스코홀딩스, AK홀딩스=에이케이홀딩스)
         지분이 최대주주 한 명이나 최대주주 측 합계와 거의 같으면 같은 보고로 보고 뺀다
       - 그래도 합이 100%를 넘으면(보고서 뒤에 주인이 바뀐 회사·담보 보고 등) 넘치는 5% 보고는 뺀다"""
-    out["major"] = [p for p in out["major"] if not any(w in p["n"].replace(" ", "") for w in NOT_PERSON) and p["n"] != "기타"]
+    whole = any(other_holders(p["n"]) for p in out["major"])
+    out["major"] = [p for p in out["major"] if not other_holders(p["n"])
+                    and not any(w in p["n"].replace(" ", "") for w in NOT_PERSON)]
+    # 전체 주주 표에 함께 실린 무관계 주주를 최대주주 측에 더하지 않는다.
+    if whole and any("최대주주" in p.get("rel", "").replace(" ", "") for p in out["major"]):
+        out["major"] = [p for p in out["major"] if p.get("rel", "").strip() not in ("", "-")]
     # 우선주 줄을 '보통주'로 적지 않은 회사(코오롱글로벌·롯데칠성) — 주식 수 ÷ 지분율로 본 '전체 주식 수'가
     # 보통주보다 훨씬 작으면 다른 종류 주식 줄이다
     tots = [p["sh"] / p["pct"] * 100 for p in out["major"] if p.get("sh") and p["pct"] >= 1]

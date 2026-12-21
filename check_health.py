@@ -163,6 +163,17 @@ def file_issues(key):
     return "종목 파일 확인 필요 %d개 (%s)" % (len(bad), ", ".join(sorted(bad)[:3]))
 
 
+def return_delays(items, domestic, foreign):
+    """파일의 updated는 한 시장만 갱신해도 바뀐다. 장 마감 후 다음 수집 차례까지 기다린다."""
+    for market, name, reference in (("KR", "국내", domestic), ("US", "미국", foreign)):
+        if not reference or reference >= TODAY:
+            continue
+        dates = (day(v.get("asof")) for v in items.values() if v.get("market") == market)
+        latest = max((d for d in dates if d and d <= TODAY), default=None)
+        if not latest or latest < reference:
+            yield "%s 수익률 최근 기준일 %s · 주가 %s" % (name, latest or "없음", reference)
+
+
 def consistency():
     """최신성 점검과 분리. 다른 산정 기준에서 나온 차이는 검토 대상으로 표시한다."""
     notes = {}
@@ -184,21 +195,27 @@ def consistency():
     report("holders", "지분·공시일 검토", errors)
     report("holders", "주주 목록 없음", [] if holders else ["index"])
 
-    units, gap = [], []
+    units, gap, restated = [], [], []
     for c in codes(x.get("code") for x in (jload("data/index.json") or {}).get("companies", [])):
         try:
             issues = annual_issues(jload("data/%s.json" % c) or {})
             if "단위" in issues.values():
                 units.append(c)
-            elif issues:
+            if "대조" in issues.values():
                 gap.append(c)
+            if "재분류" in issues.values():
+                restated.append(c)
         except (KeyError, ValueError, TypeError):
             units.append(c)
     report("kr", "단위·형식 검토", units)
     report("kr", "연간과 분기 합 차이 검토", gap)
+    report("kr", "재분류 분기 포함 · 연간과 기준 다름", restated)
     unusual, stale, broken = [], [], []
     returns = (jload("data/returns.json") or {}).get("items") or {}
     ref = day(((jload("data/anchor.json") or {}).get("kr") or {}).get("asof") or "")
+    us_ref, _ = last_date(["data/chart/us/AAPL.json"])
+    for delay in return_delays(returns, ref, us_ref):
+        notes.setdefault("returns", []).append(delay)
     for c in codes(returns):
         item = returns[c]
         if item.get("market") != "KR":

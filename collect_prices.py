@@ -953,6 +953,77 @@ def _close_on(rows, day):
     return got
 
 
+def last_closed_weekday():
+    """뉴욕 16:30이 지난 평일만 사용. 휴장일이면 평소처럼 시세 제공처에 확인한다."""
+    from zoneinfo import ZoneInfo
+    now = datetime.now(ZoneInfo("America/New_York"))
+    day = now.date()
+    if (now.hour, now.minute) < (16, 30):
+        day -= timedelta(days=1)
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day.isoformat()
+
+
+def current_close(code, item, day):
+    """해외 주가 작업에서 이미 동기화한 같은 날·같은 종가만 재조회 생략."""
+    nc = item.get("nc")
+    av = item.get("av") or {}
+    if not (nc and len(nc) == 3 and nc[2] == item.get("asof") == day
+            and av.get("asof") and item.get("ncb") == av["asof"]
+            and day[:4] in item.get("years", {}) and re.fullmatch(r"[A-Za-z0-9.^=-]+", code)):
+        return False
+    try:
+        with open(os.path.join("data/chart/us", code + ".json"), encoding="utf-8") as f:
+            last = json.load(f)["d"][-1]
+        return last == [int(day.replace("-", "")), nc[1]] and nc[1] > 0
+    except (OSError, ValueError, TypeError, KeyError, IndexError):
+        return False
+
+
+def _nowcast_worker(batch, path):
+    nowcast_us(batch)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(batch, f, allow_nan=False)
+
+
+def bounded_nowcast(items, seconds):
+    """외부 호출이 멈춰도 부모의 수집 결과는 보존. 완료된 해외 묶음만 합친다."""
+    from multiprocessing import Process
+    from tempfile import TemporaryDirectory
+    day = last_closed_weekday()
+    batch = {c: it for c, it in items.items()
+             if it.get("market") == "US" and not current_close(c, it, day)}
+    log("해외 종가 갱신 대상 %d개 · 기준 %s · 남은 시간 %d초" % (len(batch), day, seconds))
+    if not batch:
+        return
+    if seconds <= 0:
+        log("::warning::해외 종가 갱신 시간 부족 · 기존 종가 유지")
+        return
+    with TemporaryDirectory() as folder:
+        path = os.path.join(folder, "updated.json")
+        process = Process(target=_nowcast_worker, args=(batch, path))
+        process.start()
+        process.join(seconds)
+        if process.is_alive():
+            process.kill()
+            process.join()
+            log("::warning::해외 종가 갱신 시간 초과 · 기존 종가 유지")
+            return
+        if process.exitcode:
+            log("::warning::해외 종가 작업 실패 · 기존 종가 유지")
+            return
+        with open(path, encoding="utf-8") as f:
+            updated = json.load(f)
+        if updated.keys() != batch.keys():
+            raise ValueError("해외 종가 결과 종목 불일치")
+        for code, row in updated.items():
+            old = batch[code]
+            if row["asof"] < old["asof"] or row["asof"] > day or (old.get("nc") and not row.get("nc")):
+                continue
+            items[code] = row
+
+
 def nowcast_us(items):
     from concurrent.futures import ThreadPoolExecutor
     today = datetime.now(timezone(timedelta(hours=9)))
@@ -987,6 +1058,7 @@ def nowcast_us(items):
         return code, it, av, cls, rows
 
     # 나스닥이 막혀 빈 종목은 야후 → 시가총액 표 현재가 순으로 메운다 (2026-11)
+    log("나스닥 종가 조회 시작 %d개" % len(todo))
     with ThreadPoolExecutor(max_workers=6) as ex:
         got = list(ex.map(one, todo))
     nq_ok = {g[0] for g in got if g[4]}           # 나스닥에서 받은 종목만 종류(ac: 주식/ETF)를 기억한다
@@ -1011,6 +1083,7 @@ def nowcast_us(items):
     still = [g[0] for g in got if not g[4]]
     # 나스닥 일별 종가는 장 마감 뒤 몇 시간 늦게 올라온다 — CNBC 시세로 마지막 날을 하나 더 잇는다 (2026-12)
     # 미국 장(뉴욕 16:00)이 끝난 날의 시세만 쓴다: 장중 가격은 종가가 아니다
+    log("CNBC 종가 조회 시작 %d개" % len(got))
     cnbc = _cnbc_quotes([g[0] for g in got])
     if still:
         log("  CNBC 로 받은 종목 %d / %d" % (len([c for c in still if c.upper() in cnbc]), len(still)))
@@ -1236,6 +1309,8 @@ def main():
             json.dump(j, f, ensure_ascii=False, separators=(",", ":"))
         attach_nc(j["items"])
         return
+    # GitHub Actions 제한 120분 중 마지막 20분은 저장·환율·검사·게시용으로 남긴다.
+    deadline = time.monotonic() + 100 * 60
     DEBUG = "--debug" in argv
     USE_YAHOO = "--yahoo" in argv
     only = "KR" if "--kr" in argv else ("US" if "--us" in argv else None)
@@ -1418,10 +1493,24 @@ def main():
         if i % 100 == 0 or i == len(universe):
             log("  %d/%d  (%.1f분)" % (i, len(universe), (time.time()-started)/60))
 
-    try:
-        nowcast_us(items)
-    except Exception as e:                        # noqa: BLE001
-        log("  ! 해외 올해 수익률 최신화 실패: %r" % e)
+    if only != "KR":
+        try:
+            bounded_nowcast(items, max(0, deadline - time.monotonic()))
+        except Exception as e:
+            log("::warning::해외 종가 갱신 보류: %s" % type(e).__name__)
+        # 새 월봉의 기준일이 지난번 연장 종가보다 오래됐고 연장도 실패하면
+        # 수익률과 월봉을 한 쌍으로 되돌려 '그때 샀다면' 카드의 날짜 후퇴를 막는다.
+        for code, old in prev.items():
+            if old.get("market") != "US":
+                continue
+            new = items[code]
+            if (new["asof"] < old["asof"] or (new["asof"] == old["asof"] and
+                    old.get("nc") and not new.get("nc") and code in prevm)):
+                items[code] = old
+                if code in prevm:
+                    series[code] = prevm[code]
+                else:
+                    series.pop(code, None)
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
@@ -1432,7 +1521,7 @@ def main():
             "items": items,
         }, f, ensure_ascii=False, separators=(",", ":"))
 
-    if series:
+    if series and only != "KR":
         with open(OUT_M, "w", encoding="utf-8") as f:
             json.dump({
                 "updated": TODAY,
@@ -1443,7 +1532,8 @@ def main():
         log("월말 종가 %d종목 · %.1fMB -> %s"
             % (len(series), os.path.getsize(OUT_M) / 1024 / 1024, OUT_M))
 
-    attach_nc(items)
+    if only != "KR":
+        attach_nc(items)
 
     size = os.path.getsize(OUT) / 1024 / 1024
     log("\n" + "=" * 52)
