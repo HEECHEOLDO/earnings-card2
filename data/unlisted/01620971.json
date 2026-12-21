@@ -8,9 +8,10 @@
  "brand": "",
  "basis": "연결",
  "q_method": "strict",
- "updated": "2026-11-24",
+ "updated": "2026-12-22",
  "annual": [
   {
+   "fs": null,
    "p": 2022,
    "rev": 358221.9,
    "op": 16062.6,
@@ -24,6 +25,7 @@
    "dps_adj": 3369.0
   },
   {
+   "fs": null,
    "p": 2023,
    "rev": 431351.7,
    "op": 23053.2,
@@ -37,6 +39,7 @@
    "dps_adj": 6113.0
   },
   {
+   "fs": null,
    "p": 2024,
    "rev": 446440.9,
    "op": 17321.5,
@@ -44,12 +47,13 @@
    "assets": 514128.5,
    "liab": 180454.5,
    "equity": 333674.0,
-   "dps": null,
+   "dps": 6541.0,
    "payout": 58.5,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 6541.0
   },
   {
+   "fs": null,
    "p": 2025,
    "rev": 435591.4,
    "op": 22267.0,
@@ -57,10 +61,10 @@
    "assets": 502806.1,
    "liab": 160871.1,
    "equity": 341935.0,
-   "dps": null,
+   "dps": 8294.0,
    "payout": 61.53,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 8294.0
   }
  ],
  "quarterly": [

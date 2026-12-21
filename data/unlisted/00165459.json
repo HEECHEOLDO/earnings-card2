@@ -8,9 +8,10 @@
  "brand": "GS칼텍스 주유소, Kixx",
  "basis": "연결",
  "q_method": "strict",
- "updated": "2026-11-24",
+ "updated": "2026-12-22",
  "annual": [
   {
+   "fs": null,
    "p": 2023,
    "rev": 486075.5,
    "op": 16837.9,
@@ -24,6 +25,7 @@
    "dps_adj": 28458.0
   },
   {
+   "fs": null,
    "p": 2024,
    "rev": 476142.5,
    "op": 5480.4,
@@ -31,12 +33,13 @@
    "assets": 231736.4,
    "liab": 100750.2,
    "equity": 130986.3,
-   "dps": null,
+   "dps": 4619.0,
    "payout": 110.2,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 4619.0
   },
   {
+   "fs": null,
    "p": 2025,
    "rev": 446302.0,
    "op": 8840.5,
@@ -44,10 +47,10 @@
    "assets": 220747.2,
    "liab": 83203.9,
    "equity": 137543.3,
-   "dps": null,
+   "dps": 20581.0,
    "payout": 75.8,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": 20581.0
   }
  ],
  "quarterly": [
