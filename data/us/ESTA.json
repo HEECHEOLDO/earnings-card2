@@ -1,0 +1,207 @@
+{
+ "name": "ESTA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Establishment Labs Holdings Inc.",
+ "code": "ESTA",
+ "cik": [
+  "0001688757"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-22",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 34.7,
+   "op": -20.0,
+   "ni": -34.9,
+   "assets": 57.1,
+   "liab": 62.1,
+   "equity": -5.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 61.2,
+   "op": -23.9,
+   "ni": -21.1,
+   "assets": 116.6,
+   "liab": 47.1,
+   "equity": 69.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 89.6,
+   "op": -30.9,
+   "ni": -38.1,
+   "assets": 116.5,
+   "liab": 76.9,
+   "equity": 39.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 84.7,
+   "op": -27.9,
+   "ni": -38.1,
+   "assets": 156.4,
+   "liab": 81.4,
+   "equity": 75.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 126.7,
+   "op": -25.1,
+   "ni": -41.1,
+   "assets": 139.5,
+   "liab": 88.8,
+   "equity": 50.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 161.7,
+   "op": -39.7,
+   "ni": -75.2,
+   "assets": 211.1,
+   "liab": 219.2,
+   "equity": -8.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 165.2,
+   "op": -65.0,
+   "ni": -78.5,
+   "assets": 268.6,
+   "liab": 250.2,
+   "equity": 18.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 166.0,
+   "op": -50.0,
+   "ni": -84.6,
+   "assets": 346.8,
+   "liab": 293.7,
+   "equity": 53.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 211.1,
+   "op": -39.0,
+   "ni": -51.1,
+   "assets": 357.2,
+   "liab": 333.6,
+   "equity": 23.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 44.1,
+   "op": -9.3,
+   "ni": -17.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 40.2,
+   "op": -13.1,
+   "ni": -16.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 44.5,
+   "op": -18.7,
+   "ni": -34.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 41.4,
+   "op": -16.9,
+   "ni": -20.7
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 51.3,
+   "op": -14.1,
+   "ni": -16.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 53.8,
+   "op": -4.0,
+   "ni": -11.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 64.6,
+   "op": -3.9,
+   "ni": -2.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 59.9,
+   "op": -6.5,
+   "ni": -13.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 67.5,
+   "op": -4.3,
+   "ni": -11.7
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 72.0,
+   "op": -2.6,
+   "ni": -10.7
+  }
+ ]
+}

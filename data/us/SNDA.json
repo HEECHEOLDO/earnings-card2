@@ -1,0 +1,220 @@
+{
+ "name": "SNDA",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "Sonida Senior Living, Inc.",
+ "code": "SNDA",
+ "cik": [
+  "0001043000"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-22",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 447.4,
+   "op": -27.6,
+   "ni": -28.0,
+   "assets": 1145.8,
+   "liab": null,
+   "equity": 116.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 467.0,
+   "op": -41.7,
+   "ni": -44.2,
+   "assets": 1182.7,
+   "liab": null,
+   "equity": 80.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 460.0,
+   "op": -55.4,
+   "ni": -53.6,
+   "assets": 1149.1,
+   "liab": null,
+   "equity": 35.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 447.1,
+   "op": -35.6,
+   "ni": -36.0,
+   "assets": 1267.7,
+   "liab": null,
+   "equity": 14.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 383.9,
+   "op": -295.0,
+   "ni": -295.4,
+   "assets": 702.8,
+   "liab": 982.1,
+   "equity": -279.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 234.7,
+   "op": 126.2,
+   "ni": 125.6,
+   "assets": 728.6,
+   "liab": 734.1,
+   "equity": -46.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 238.4,
+   "op": -54.3,
+   "ni": -54.4,
+   "assets": 661.3,
+   "liab": 719.4,
+   "equity": -101.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 255.3,
+   "op": -20.9,
+   "ni": -21.1,
+   "assets": 621.5,
+   "liab": 688.0,
+   "equity": -115.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 304.3,
+   "op": -3.0,
+   "ni": -2.1,
+   "assets": 841.9,
+   "liab": 712.3,
+   "equity": 71.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 381.1,
+   "op": -72.2,
+   "ni": -70.8,
+   "assets": 844.8,
+   "liab": 788.6,
+   "equity": -0.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 70.2,
+   "op": -9.8,
+   "ni": -9.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 74.8,
+   "op": -14.2,
+   "ni": -13.8
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 91.9,
+   "op": -6.2,
+   "ni": -5.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 91.9,
+   "op": -12.9,
+   "ni": -12.5
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 93.5,
+   "op": -1.9,
+   "ni": -1.6
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 98.0,
+   "op": -27.3,
+   "ni": -26.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 97.7,
+   "op": -30.1,
+   "ni": -29.8
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 122.6,
+   "op": -41.2,
+   "ni": -41.2
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 207.6,
+   "op": -24.4,
+   "ni": -24.5
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 210.2,
+   "op": -34.2,
+   "ni": -34.3
+  }
+ ]
+}

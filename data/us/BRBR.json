@@ -1,0 +1,207 @@
+{
+ "name": "BRBR",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BellRing Brands, Inc.",
+ "code": "BRBR",
+ "cik": [
+  "0001772016"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 9,
+ "updated": "2026-12-22",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 827.5,
+   "op": 119.8,
+   "ni": 0.0,
+   "assets": null,
+   "liab": null,
+   "equity": 451.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 854.4,
+   "op": 162.5,
+   "ni": 0.0,
+   "assets": 594.5,
+   "liab": 108.1,
+   "equity": 486.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 988.3,
+   "op": 164.0,
+   "ni": 23.5,
+   "assets": 653.5,
+   "liab": 814.5,
+   "equity": -2182.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1247.1,
+   "op": 168.0,
+   "ni": 27.6,
+   "assets": 696.5,
+   "liab": 762.0,
+   "equity": -3062.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1371.5,
+   "op": 212.4,
+   "ni": 82.3,
+   "assets": 707.2,
+   "liab": 1083.4,
+   "equity": -376.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1666.8,
+   "op": 287.3,
+   "ni": 165.5,
+   "assets": 691.6,
+   "liab": 1015.1,
+   "equity": -323.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1996.2,
+   "op": 387.7,
+   "ni": 246.5,
+   "assets": 837.0,
+   "liab": 1042.9,
+   "equity": -205.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 2316.6,
+   "op": 357.4,
+   "ni": 216.2,
+   "assets": 941.0,
+   "liab": 1394.9,
+   "equity": -453.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 2398.4,
+   "op": 277.7,
+   "ni": 147.4,
+   "assets": 846.1,
+   "liab": 1271.6,
+   "equity": -425.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 494.6,
+   "op": 91.0,
+   "ni": 57.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 515.4,
+   "op": 111.6,
+   "ni": 73.7
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 555.8,
+   "op": 112.1,
+   "ni": 71.7
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 532.9,
+   "op": 115.3,
+   "ni": 76.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 588.0,
+   "op": 95.1,
+   "ni": 58.7
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 547.5,
+   "op": 44.8,
+   "ni": 21.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 648.2,
+   "op": 102.2,
+   "ni": 59.6
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 537.3,
+   "op": 78.5,
+   "ni": 43.7
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 598.7,
+   "op": 66.0,
+   "ni": 33.9
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 570.4,
+   "op": 65.4,
+   "ni": 34.2
+  }
+ ]
+}

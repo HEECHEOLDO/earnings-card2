@@ -2,7 +2,7 @@
  "name": "A",
  "split_adjusted": false,
  "restated_from": null,
- "legal_name": "AGILENT TECHNOLOGIES, INC.",
+ "legal_name": "Agilent Technologies, Inc.",
  "code": "A",
  "cik": "0001090872",
  "market": "미국",
@@ -10,21 +10,8 @@
  "unit": "백만달러",
  "fiscal": true,
  "fye": 10,
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "annual": [
-  {
-   "p": 2016,
-   "rev": 4202.0,
-   "op": 615.0,
-   "ni": 462.0,
-   "assets": 7794.0,
-   "liab": 3548.0,
-   "equity": 4246.0,
-   "dps": 0.46,
-   "payout": 32.5,
-   "yield": null,
-   "dps_adj": 0.46
-  },
   {
    "p": 2017,
    "rev": 4472.0,
@@ -141,16 +128,22 @@
    "payout": 21.6,
    "yield": null,
    "dps_adj": 0.992
+  },
+  {
+   "p": 2026,
+   "rev": 7551.0,
+   "op": 1705.0,
+   "ni": 1457.0,
+   "assets": 14353.0,
+   "liab": 6547.0,
+   "equity": -176.0,
+   "dps": 1.02,
+   "payout": 19.8,
+   "yield": null,
+   "dps_adj": 1.02
   }
  ],
  "quarterly": [
-  {
-   "y": 2024,
-   "q": 2,
-   "rev": 1573.0,
-   "op": 363.0,
-   "ni": 308.0
-  },
   {
    "y": 2024,
    "q": 3,
@@ -213,6 +206,13 @@
    "rev": 1878.0,
    "op": 444.0,
    "ni": 362.0
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 2040.0,
+   "op": 509.0,
+   "ni": 451.0
   }
  ]
 }
