@@ -26,6 +26,21 @@ assert.equal(us(company,'quarterly')[0].netMargin,4);
 assert.equal(ul(company,'annual').length,1);
 const quarters = [1,2,3,4].map(i => ({...q,q:i}));
 assert.equal(us({...company,quarterly:quarters.concat({...q,y:2026})},'annual')[1].rev,2400);
+// 공시 누적과 단독 분기 합은 다를 수 있다. 원본 분기와 배당은 바꾸지 않는다.
+const ytd = {src:'20261130001517',rev:133,op:0,ni:-4};
+const half = {...company,quarterly:[q,{...q,q:2,ytd,fs:'OFS'}]};
+const reported = kr(half,'annual').at(-1);
+assert.deepEqual([reported.bar1,reported.bar2,reported.ni,reported.fs,reported.summed],[133,0,-4,'OFS',false]);
+assert.equal(kr(half,'quarterly').at(-1).bar1,50);
+assert.equal(kr(half,'dividend')[0].bar1,10);
+assert.equal(kr({...half,fy_end:6},'annual').at(-1).summed,true);
+assert.equal(kr({...half,fy_end:2},'annual').length,1);
+for(const bad of [{...ytd,ni:null},{...ytd,src:''},{...ytd,rev:35}]) {
+  const fallback=kr({...company,quarterly:[q,{...q,q:2,ytd:bad}]},'annual').at(-1);
+  assert.equal(fallback.summed,true);
+  assert.equal(fallback.rev,100);
+}
+assert.equal(kr({...company,quarterly:[{...q,end_month:2}]},'quarterly')[0].short,'2월');
 const {axisFor} = api.createEarningsCharts({}, String, {});
 for (const values of [[0],[-5,0,8],[-9,-2],[0.01,0.02]]) {
   const axis = axisFor(values,4);

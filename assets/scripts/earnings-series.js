@@ -1,4 +1,14 @@
 // 시장별 결산·배당·환산 규칙을 카드와 실적 표에서 같이 사용한다.
+// 같은 회사의 마지막 분기에 붙은 공시 누적 열만 사용한다. 비교 탭도 이 조건을 공유한다.
+window.krReportedYtd = function (company, quarters) {
+  const n = quarters.length, last = quarters[n - 1];
+  if ((company.fy_end || 12) !== 12 || company.noRev || (n !== 2 && n !== 3) ||
+      !quarters.every((r, i) => r.y === last.y && r.q === i + 1)) return null;
+  const ytd = last.ytd;
+  return ytd && (!last.receipt || last.receipt === ytd.src) && /^\d{14}$/.test(ytd.src) && ['rev', 'op', 'ni'].every(k => Number.isFinite(ytd[k])) &&
+    ytd.rev > 0 && ytd.rev >= last.rev ? ytd : null;
+};
+
 window.createEarningsSeries = function (market, conv) {
   'use strict';
   if (!['kr', 'us', 'unlisted'].includes(market)) throw new Error('지원하지 않는 시장');
@@ -19,7 +29,14 @@ window.createEarningsSeries = function (market, conv) {
           line: !noRev && d.rev && d.op != null ? num(d.op) / d.rev * 100 : null,
           ni: amount(num(d.ni))
         };
-        if (domestic) row.noRev = !!noRev;
+        if (domestic) {
+          row.noRev = !!noRev;
+          row.fs = d.fs;
+          if (d.end_month && d.end_month % 3) {
+            row.short = d.end_month + '월';
+            row.label = d.y + '.' + d.end_month + '월 말';
+          }
+        }
         if (us) {
           row.restated = !!d.restated;
           if (row.restated) row.short += '*';
@@ -40,6 +57,7 @@ window.createEarningsSeries = function (market, conv) {
         yield: us && d.yield == null ? null : num(d.yield),
         margin: d.rev ? num(d.op) / d.rev * 100 : 0
       };
+      if (domestic) row.fs = d.fs;
       if (us) row.netMargin = d.rev ? num(d.ni) / d.rev * 100 : 0;
       return row;
     });
@@ -69,7 +87,7 @@ window.createEarningsSeries = function (market, conv) {
   // 국내는 연속 분기와 전년 같은 기간, 미국은 결산연도와 누락된 연간 공시를 구분한다.
   function domesticYtd(company) {
     var q = company.quarterly || [], a = company.annual || [];
-    if (!q.length) return null;
+    if (!q.length || company.fy_end % 3) return null;
     var Y = q[q.length - 1].y;
     if (a.length && a[a.length - 1].p >= Y) return null;
     if (a.length && a[a.length - 1].p !== Y - 1) return null;          // 작년 연간도 없으면 이어 붙이지 않는다
@@ -79,14 +97,18 @@ window.createEarningsSeries = function (market, conv) {
     var noOp = cur.some(function (x) { return x.op == null; });
     var sum = function (k) { return cur.reduce(function (s0, x) { return s0 + num(x[k]); }, 0); };
     var rev = sum('rev'), op = noOp ? null : sum('op'), ni = cur.every(function (x) { return x.ni != null; }) ? sum('ni') : null;
+    var reported = window.krReportedYtd(company, cur);
+    if (reported) { rev = reported.rev; op = reported.op; ni = reported.ni; }
+    var summed = n > 1 && !reported;
     var span = n === 1 ? '1분기' : '1~' + n + '분기';
     var prevQ = q.filter(function (x) { return x.y === Y - 1 && x.q <= n && x.op != null; });
     var prevOp = prevQ.length === n ? prevQ.reduce(function (s0, x) { return s0 + x.op; }, 0) : null;   // 작년 같은 기간
     return {
       label: Y + ' ' + (n === 1 ? '1Q' : '1~' + n + 'Q'), short: "'" + String(Y).slice(2),
-      yearMark: n === 4 ? '분기 합' : (n === 1 ? '1Q' : '1~' + n + 'Q') + ' 누적', partial: true, span: span, year: Y,
+      yearMark: n === 1 ? '1Q' : '1~' + n + 'Q' + (summed ? ' 합' : ' 누적'),
+      partial: true, summed: summed, span: span, year: Y, fs: reported || n === 1 ? cur[n - 1].fs : null,
       rev: (rev), op: (num(op)), ni: (num(ni)), bar1: (rev), bar2: (num(op)),
-      dps: null, dpsRaw: null, payout: null, yield: null, line: null, prevOp: prevOp,
+      dps: null, dpsRaw: null, payout: null, yield: null, line: null, prevOp: reported ? null : prevOp,
       margin: rev && op != null ? op / rev * 100 : 0,
       netMargin: rev && ni != null ? ni / rev * 100 : 0
     };

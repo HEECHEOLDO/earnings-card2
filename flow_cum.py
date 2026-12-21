@@ -71,8 +71,21 @@ def verify(cm):
         rows = (res or {}).get("list") or []
         u = 1e8 if abs(d["rev"]) < 1e9 else 1
 
+        foreign = C.foreign_fx.ISSUERS.get(d["code"])
+        if foreign:
+            src = F.jl(os.path.join("data", d["code"] + ".json"), {}) or {}
+            row = next((x for x in src.get("quarterly", []) if x.get("receipt") == d["src"]), {})
+            avg = row.get("avg_rate")
+            cumulative = (row.get("ytd") or {}).get("avg_rate")
+            if not avg or not cumulative:
+                continue
+
         def val(r, k):
             v = F.num(r.get(k))
+            if foreign and v is not None:
+                if r.get("currency") != foreign[0] or r.get("rcept_no") != d["src"]:
+                    return None
+                v *= avg if k == "thstrm_amount" else cumulative
             return None if v is None else (round(v / 1e8, 2) if u == 1e8 else v)
         best = None
         for fs in ("CFS", "OFS"):                  # 분기 매출이 카드와 같은 쪽(연결/별도)을 고른다
@@ -659,6 +672,8 @@ def main():
             continue
         if not isinstance(d, dict) or d.get("market") not in ("KR", "UL") or d.get("cum") or not d.get("src") or not d.get("end"):
             continue
+        if d.get("code") in C.foreign_fx.ISSUERS:
+            continue  # 원화 전용 보충 경로. 외화는 collect_flow에서 같은 공시의 기간별 환율로 처리한다.
         if d.get("cum_none") == d.get("src"):
             n["건너뜀"] += 1
             continue

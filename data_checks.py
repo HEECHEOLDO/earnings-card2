@@ -68,6 +68,31 @@ def annual_issues(d):
 
 
 def financial_issue(new, old):
+    if old.get("report_currency") and old["report_currency"] != new.get("report_currency"):
+        return "공시 통화 변경"
+    if new.get("report_currency"):
+        from foreign_earnings import ISSUERS
+        if ISSUERS.get(new.get("code")) != (new["report_currency"], new.get("fy_end")):
+            return "외화 공시 결산 정보"
+        for row in new.get("annual", []) + new.get("quarterly", []):
+            if not positive(row.get("avg_rate")) or not re.fullmatch(r"[0-9]{14}", row.get("receipt") or ""):
+                return "외화 공시 환율·출처 누락"
+            if "p" in row and not positive(row.get("end_rate")):
+                return "결산일 환율 누락"
+            if "q" in row:
+                m = (new["fy_end"] + row.get("fq", 0) * 3 - 1) % 12 + 1
+                if row.get("fq") not in (1, 2, 3, 4) or row.get("end_month") != m or row["q"] != (m + 2) // 3:
+                    return "외화 공시 분기 종료월"
+    for row in new.get("quarterly") or []:
+        if "ytd" not in row:
+            continue
+        total = row["ytd"]
+        if (not isinstance(total, dict) or new.get("fy_end", 12) != 12 or row["q"] not in (2, 3)
+                or not re.fullmatch(r"[0-9]{14}", str(total.get("src", "")))
+                or row.get("receipt", total["src"]) != total["src"]
+                or any(type(total.get(k)) not in (int, float) or not isfinite(total[k]) for k in ("rev", "op", "ni"))
+                or not positive(total["rev"]) or row.get("rev") is None or total["rev"] < row["rev"]):
+            return "누적 실적 기간·금액"
     for field in ("annual", "quarterly"):
         key = (lambda r: r["p"]) if field == "annual" else (lambda r: (r["y"], r["q"]))
         rows = new.get(field) or []

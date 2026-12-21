@@ -13,6 +13,7 @@ DART OpenAPI -> data/{종목코드}.json 수집기
 표준 라이브러리만 사용합니다. pip install 불필요.
 """
 
+import foreign_earnings as foreign_fx
 import calendar
 import io
 import json
@@ -214,9 +215,9 @@ def load_corp_map():
 _fs_cache = {}
 
 
-def fetch_fs(corp_code, year, reprt_code):
+def fetch_fs(corp_code, year, reprt_code, native=None):
     """단일회사 전체 재무제표. 연결(CFS) 우선, 없으면 별도(OFS)."""
-    key = (corp_code, year, reprt_code)
+    key = (corp_code, year, reprt_code, native)
     if key in _fs_cache:
         return _fs_cache[key]
 
@@ -228,13 +229,24 @@ def fetch_fs(corp_code, year, reprt_code):
         })
         if res and res.get("status") == "000" and res.get("list"):
             rows = res["list"]
+            # 연결이 없으면 개별 재무제표를 사용한다. 실제 선택한 표를 기간별로 남긴다.
+            rows[0]["fs_div"] = fs_div
             dbg("FS %s %s %s -> %s (%d행)" % (corp_code, year, reprt_code, fs_div, len(rows)))
             break
     currencies = {(r.get("currency") or "").strip().upper() for r in rows or []}
+    if native:
+        if rows and (currencies - {native, ""} or native not in currencies
+                     or any((r.get("currency") or "").strip().upper() != native
+                            for r in rows if r.get("sj_div") in ("IS", "CIS", "BS")
+                            and to_num(r.get("thstrm_amount")) is not None)):
+            raise ValueError("공시 원통화 불일치")
+        _fs_cache[key] = rows
+        return rows
     if currencies - {"", "KRW", "USD"}:
         raise ValueError("지원하지 않는 공시 통화")
     if "USD" in currencies:
         to_krw(rows, year)
+        rows[0]["converted"] = True
         log("  [통화] 달러로 공시 — 그해 평균 환율로 원화로 바꿨습니다 (%s)" % year)
     _fs_cache[key] = rows
     return rows
@@ -608,7 +620,7 @@ def collect_annual(corp_code, latest_year):
         equity = pick_account(fs, "equity", cumulative=False)
         div = fetch_dividend(corp_code, y)
         rows.append({
-            "p": y, "rev": eok(rev), "op": eok(op), "ni": eok(ni),
+            "fs": fs[0].get("fs_div"), "p": y, "rev": eok(rev), "op": eok(op), "ni": eok(ni),
             "assets": eok(assets), "liab": eok(liab), "equity": eok(equity),
             "dps": div["dps"], "payout": div["payout"], "yield": div["yield"],
         })
@@ -616,6 +628,21 @@ def collect_annual(corp_code, latest_year):
             (y, f"{eok(rev):,.0f}" if rev is not None else "-", f"{eok(op):,.0f}",
              f"{div['dps']:,.0f}원" if div["dps"] else "-"))
     return rows[-YEARS:]
+
+
+def reported_ytd(fs):
+    """원화 공시의 누적 전용 열만 인정한다. 당기 3개월 열로 대체하지 않는다."""
+    if not fs or not re.fullmatch(r"[0-9]{14}", fs[0].get("rcept_no") or ""):
+        return None
+    rows = [dict(r, thstrm_amount=r.get("thstrm_add_amount")) for r in fs
+            if r.get("sj_div") in ("IS", "CIS") and r.get("currency") == "KRW"
+            and r.get("rcept_no") == fs[0]["rcept_no"]]
+    if not rows:
+        return None
+    amounts = {k: pick_account(rows, k, cumulative=False) for k in ("rev", "op", "ni")}
+    if any(v is None or not math.isfinite(v) for v in amounts.values()) or amounts["rev"] <= 0:
+        return None
+    return dict(src=fs[0]["rcept_no"], **{k: eok(v) for k, v in amounts.items()})
 
 
 def collect_quarterly(corp_code, latest_year, years=None):
@@ -639,6 +666,7 @@ def collect_quarterly(corp_code, latest_year, years=None):
     PRIOR_Q = {}                                     # {분기: 작년 같은 분기 값} — 올해 보고서 기준
     votes = {}                                       # 결산월 추정: 보고서 접수일 → 그 보고서 기간이 끝난 달 → 회계연도 끝 달
     reports = {}
+    statements = {}
     for y in sorted(years or range(latest_year - 3, latest_year + 1)):
         cum = {}
         fin_tags = set()
@@ -647,6 +675,7 @@ def collect_quarterly(corp_code, latest_year, years=None):
             fs = fetch_fs(corp_code, y, code)
             if not fs:
                 continue
+            statements[y, tag] = fs
             fe = fy_end_from(fs[0].get("rcept_no"), tag, y)
             if fe:
                 votes[fe] = votes.pop(fe, 0) + 1
@@ -711,7 +740,15 @@ def collect_quarterly(corp_code, latest_year, years=None):
             rev, op, ni = fn("rev"), fn("op"), fn("ni")
             if op is None or (rev is None and not fin_tags):
                 continue
-            out.append({"y": y, "q": q, "rev": eok(rev), "op": eok(op), "ni": eok(ni)})
+            row = {"y": y, "q": q, "rev": eok(rev), "op": eok(op), "ni": eok(ni)}
+            fs = statements.get((y, ("Q1", "HALF", "Q3", "YEAR")[q - 1]))
+            if fs and fs[0].get("fs_div") in ("CFS", "OFS"):
+                row["fs"] = fs[0]["fs_div"]
+            if fe == 12 and q in (2, 3) and rev is not None and fs and not fs[0].get("converted"):
+                total = reported_ytd(fs)
+                if total and total["rev"] >= row["rev"]:
+                    row["ytd"] = total
+            out.append(row)
             log("  %d.%dQ  매출 %s억  영업이익 %s억" % (y, q, f"{eok(rev):,.0f}" if rev is not None else "-", f"{eok(op):,.0f}"))
 
     # 회사가 작년 분기 숫자를 다시 분류했으면(사업 매각·중단영업 등) 올해 보고서에 실린 작년 숫자로 바꾼다 —
@@ -724,6 +761,9 @@ def collect_quarterly(corp_code, latest_year, years=None):
                     if abs(nr - r["rev"]) > max(abs(r["rev"]) * 0.02, 1) or abs(no - r["op"]) > max(abs(r["op"]) * 0.05, 1):
                         log("  · %d.%dQ 를 올해 보고서의 다시 분류한 숫자로: 매출 %s → %s억, 영업이익 %s → %s억"
                             % (r["y"], q, f"{r['rev']:,.0f}", f"{nr:,.0f}", f"{r['op']:,.0f}", f"{no:,.0f}"))
+                        source = statements[latest_year, ("Q1", "HALF", "Q3")[q - 1]]
+                        r["fs"] = source[0].get("fs_div")
+                        r.pop("ytd", None)
                         r.update({"rev": nr, "op": no, "ni": eok(pv["ni"]) if pv.get("ni") is not None else r.get("ni"), "restated": True})
     if fe != 12:
         # DART 사업연도 번호는 그 보고서 기간이 끝나는 해다 (6월 결산: 1분기 7~9월 → 그해, 3분기 1~3월 → 그해).
@@ -775,10 +815,15 @@ def collect_company(code, corp_map, latest_year, alias=None):
         log("  표시명 '%s'  (DART 정식명칭: %s)" % (alias, info["name"]))
     corp_code = info["corp_code"]
 
-    log(" [연간]")
-    annual = collect_annual(corp_code, latest_year)
-    log(" [분기]")
-    quarterly = collect_quarterly(corp_code, latest_year)
+    foreign = foreign_fx.ISSUERS.get(code)
+    if foreign:
+        annual, quarterly = foreign_fx.collect(sys.modules[__name__], code, corp_code, latest_year)
+        LAST_FY_END[corp_code] = foreign[1]
+    else:
+        log(" [연간]")
+        annual = collect_annual(corp_code, latest_year)
+        log(" [분기]")
+        quarterly = collect_quarterly(corp_code, latest_year)
 
     if not annual and not quarterly:
         log("! 재무 데이터가 하나도 없습니다.")
@@ -801,6 +846,7 @@ def collect_company(code, corp_map, latest_year, alias=None):
 
     return {
         "name": display,
+        **({"report_currency": foreign[0]} if foreign else {}),
         "split_adjusted": split,
         "legal_name": info["name"],
         "code": code,
@@ -818,6 +864,8 @@ def collect_company(code, corp_map, latest_year, alias=None):
 def quick_update(code, corp_map, latest_year):
     """실적 시즌 빠른 갱신 — 이미 다 받아 둔 회사는 올해 분기만 다시 받아 끼운다 (호출 4번, 전체는 40번 안팎).
     분기·반기보고서 철(4~12월)에만. 조건이 안 맞으면 None → 전체 받기"""
+    if code in foreign_fx.ISSUERS:
+        return None  # 이전 결산 자료까지 원통화와 환산 기준을 같이 확인한다.
     if datetime.now(timezone(timedelta(hours=9))).month < 4:
         return None                                  # 1~3월은 사업보고서 철 — 연간까지 새로
     path = os.path.join(OUT_DIR, code + ".json")
@@ -955,6 +1003,18 @@ def save_company(code, data):
     if os.path.exists(path):
         with open(path, encoding="utf-8") as source:
             old = json.load(source)
+    if old.get("pending_native") and data.get("report_currency") == old.get("report_currency"):
+        # 공시 원금액이 다시 확보된 기간만 보류 목록에서 제거한다.
+        pending = {}
+        for field, rows in old["pending_native"].items():
+            def period(r):
+                return r.get("p") or r["y"] * 10 + r["q"]
+            known = {period(r) for r in data.get(field, [])}
+            remaining = [r for r in rows if period(r) not in known]
+            if remaining:
+                pending[field] = remaining
+        if pending:
+            data["pending_native"] = pending
     issue = financial_issue(data, old)
     if issue:
         log("  [갱신 보류] %s %s" % (code, issue))
@@ -1192,7 +1252,7 @@ def build_screen():
         last = a[-1]
         if last.get("p", 0) < this_year - 2:          # 2024년 사업보고서도 없으면 지금 고르기엔 낡았다
             continue
-        foreign = fn.startswith("9")
+        foreign = fn.startswith("9") and not d.get("report_currency")
 
         rev, op, ni = last.get("rev"), last.get("op"), last.get("ni")
         eq, li, asset = _equity(last), last.get("liab"), last.get("assets")
@@ -1264,7 +1324,7 @@ def build_screen():
 
         # 분기
         qRev = qOp = qMargin = qRevYoy = qOpYoy = qPeriod = qNew = qTurn = None
-        if q and (min_q is None or (q[-1]["y"], q[-1]["q"]) >= min_q):
+        if q and not (d.get("fy_end", 12) % 3) and (min_q is None or (q[-1]["y"], q[-1]["q"]) >= min_q):
             lq = q[-1]
             qPeriod = lq["y"] * 10 + lq["q"]                     # 20263 = 2026년 3분기
             qNew = 1 if (lq["y"], lq["q"]) == newest_q else 0
@@ -1629,7 +1689,7 @@ def main():
             stopped_early = True
             break
 
-        if _call_count + (6 if code in quick_set else 45) > budget:
+        if _call_count + (6 if code in quick_set and code not in foreign_fx.ISSUERS else 45) > budget:
             log("\n>> 예산 %s회에 도달했습니다. 여기서 멈추고 다음 실행에서 이어갑니다."
                 % f"{budget:,}")
             stopped_early = True

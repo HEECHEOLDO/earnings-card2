@@ -245,7 +245,7 @@
   <div class="panel">
     <div class="panel-head">
       <h2 id="chart1-title">실적 추이</h2>
-      <span class="note" id="chart1-note">연결 기준</span>
+      <span class="note" id="chart1-note">실적</span>
     </div>
     <div class="chart-box"><canvas id="chart1"></canvas></div>
   </div>
@@ -269,7 +269,7 @@
 </div>
 
 <script src="./assets/scripts/earnings-overlay.js?v=1"></script>
-<script src="./assets/scripts/earnings-series.js?v=1"></script>
+<script src="./assets/scripts/earnings-series.js?v=2"></script>
 <script src="./assets/scripts/earnings-charts.js?v=2"></script>
 <script src="./earnings-common.js?v=1221a"></script>
 <script>
@@ -356,7 +356,7 @@
       return fetch('./data/index.json', { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error('no index'); return r.json(); })
         .then(function (j) {
-          Adapter.index = (j.companies || []).filter(function (c) { return !/스팩|기업인수목적/.test(c.name || ''); });   // 스팩(기업인수목적회사)은 실적이 거의 0이라 카드에서 뺀다
+          Adapter.index = (j.companies || []).filter(function (c) { return !/스팩(?:제?\d+호)?$|기업인수목적/.test(c.name || ''); });   // 스팩(기업인수목적회사)은 실적이 거의 0이라 카드에서 뺀다
           Adapter.markets = j.markets || null;
           Adapter.source = 'dart';
           return j;
@@ -596,6 +596,12 @@
   }
 
   // 마지막 막대가 올해 누적이면: 배당 칩 대신 이익률, 기준 문구는 '\'26년 1~3분기 누적 기준'
+  function statementLabel(rows) {
+    var latest = rows[rows.length - 1].fs;
+    if (latest !== 'CFS' && latest !== 'OFS') return '';
+    return (rows.every(r => r.fs === latest) ? '' : '최근 ') + (latest === 'CFS' ? '연결' : '별도');
+  }
+
   function seriesSpec(period, rows) {
     var spec = seriesSpec0(period, rows);
     if (period !== 'dividend' && rows && rows.length && rows[0].noRev) spec = noRevSpec(spec, period, rows);
@@ -616,7 +622,7 @@
       return c;
     };
     spec.basisFmt = function (l) {
-      return "'" + String(l.year).slice(2) + '년 ' + l.span + (l.span === '1분기' ? '' : ' 누적') + ' 기준';
+      return "'" + String(l.year).slice(2) + '년 ' + l.span + (l.span === '1분기' ? '' : l.summed ? ' 합계' : ' 누적') + ' 기준';
     };
     return spec;
   }
@@ -941,7 +947,7 @@
     var adj = state.company.split_adjusted;
     var unitText = state.period === 'dividend'
       ? '보통주 · 원' + (adj ? ' · 액면분할 반영' : '')
-      : '연결 · ' + unit + (showLine && spec.unitNote ? ' · ' + spec.unitNote : '');
+      : (statementLabel(rows) ? statementLabel(rows) + ' · ' : '') + unit + (showLine && spec.unitNote ? ' · ' + spec.unitNote : '');
     ctx.fillText(unitText, CX + CWID, legendY - 2);
     ctx.textAlign = 'left';
 
@@ -1242,7 +1248,7 @@
   // 구간: 시작 ~ 끝을 고른다 (2026-11). 회사나 탭이 바뀌면 처음부터 끝(가장 최근)까지 전부로 연다.
   // 끝을 가장 최근에 두면 예전처럼 '최근 N년', 과거에서 끝나면 제목이 '2016~2020년 …' 으로 바뀐다
   function rangeLabel(r, period) {
-    if (r.partial) return r.year + ' ' + (r.span === '1분기' ? '1Q' : r.span.replace('분기', 'Q')) + ' 누적';
+    if (r.partial) return r.year + ' ' + (r.span === '1분기' ? '1Q' : r.span.replace('분기', 'Q')) + (r.summed ? ' 합' : r.span === '1분기' ? '' : ' 누적');
     return period === 'quarterly' ? r.label : r.label + '년';
   }
   function fillRangeOptions() {
@@ -1341,13 +1347,14 @@
     var L = LABELS[state.period];
 
     document.getElementById('meta').textContent =
-      [state.company.code, state.company.market, state.company.sector]
+      [state.company.code, state.company.market, state.company.sector,
+       state.company.report_currency && (state.company.fy_end + '월 결산 · ' + state.company.report_currency + ' 공시 · ECB 기간 평균 환율 적용')]
         .filter(function (s) { return s && String(s).trim(); }).join(' · ');
     document.getElementById('chart1-title').textContent = L.chart1;
     document.getElementById('chart1-note').textContent =
       state.period === 'dividend'
         ? '보통주 · 단위 원' + (state.company.split_adjusted ? ' · 액면분할 반영' : '')
-        : '연결 기준 · 단위 ' + unit;
+        : (statementLabel(state.rows) ? statementLabel(state.rows) + ' 기준 · ' : '') + '단위 ' + unit;
     document.getElementById('chart2-title').textContent = L.chart2;
     document.getElementById('chart2-note').textContent =
       state.period === 'annual' ? '주당배당금 · 배당성향'

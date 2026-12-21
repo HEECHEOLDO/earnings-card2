@@ -180,6 +180,7 @@
   @media (max-width:560px){ .modes{grid-template-columns:1fr} }
   .no-data img[alt="저장될 카드 미리보기"] { display:none !important; }
 </style>
+<script src="./assets/scripts/earnings-series.js?v=2"></script>
 <script src="./card-theme.js?v=1215a"></script>
 <link rel="stylesheet" href="./assets/styles/navigation.css?v=1">
 </head>
@@ -721,22 +722,26 @@
         var lq = q[q.length - 1], pv = run(q.length - 8);
         f.rev = t.rev * k; f.op = t.op != null ? t.op * k : null; f.ni = t.ni != null ? t.ni * k : null;
         f.growth = pv && pv.rev > 0 ? (t.rev / pv.rev - 1) * 100 : null;
-        f.ttm = true; f.tq = lq.y + '.' + lq.q + 'Q';
-        f.year = lq.y; f.period = '최근 4분기 · ~' + (it.us && d.fiscal ? '회계 ' : '') + lq.y + '.' + lq.q + 'Q';
+        f.ttm = true; f.tq = lq.y + '.' + (lq.end_month % 3 ? lq.end_month + '월' : lq.q + 'Q');
+        f.year = lq.y; f.period = '최근 4분기 · ~' + (it.us && d.fiscal ? '회계 ' : '') + f.tq;
       }
     }
-    if (basis === 'ytd' && !it.u && q.length) {      // 올해 1분기부터 수집된 마지막 분기까지 누적
+    if (basis === 'ytd' && !it.u && q.length && !(it.k && d.fy_end % 3)) {      // 올해 1분기부터 수집된 마지막 분기까지 누적
       var Y = q[q.length - 1].y, cur = q.filter(function (x) { return x.y === Y; }), ok = cur.length && cur[0].q === 1;
       cur.forEach(function (x, i) { if (x.q !== i + 1 || x.rev == null || x.op == null) ok = false; });
       if (ok) {
         var nq = cur.length, prev = q.filter(function (x) { return x.y === Y - 1 && x.q <= nq; });
         var sum = function (arr, key) { return arr.reduce(function (s0, x) { return s0 + (x[key] || 0); }, 0); };
-        f.rev = sum(cur, 'rev') * k; f.op = sum(cur, 'op') * k;
-        f.ni = cur.every(function (x) { return x.ni != null; }) ? sum(cur, 'ni') * k : null;
+        var ytd = it.k && window.krReportedYtd(d, cur);
+        f.rev = ytd ? ytd.rev : sum(cur, 'rev') * k;
+        f.op = ytd ? ytd.op : sum(cur, 'op') * k;
+        f.ni = ytd ? ytd.ni : cur.every(function (x) { return x.ni != null; }) ? sum(cur, 'ni') * k : null;
         var pr = prev.length === nq && prev.every(function (x) { return x.rev != null; }) ? sum(prev, 'rev') : null;
-        f.growth = pr > 0 ? (sum(cur, 'rev') / pr - 1) * 100 : null;
-        f.ytd = true; f.tq = Y + '.' + (nq === 1 ? '1Q' : '1~' + nq + 'Q');
-        f.year = Y; f.period = (it.us && d.fiscal ? '회계 ' : '') + Y + '년 ' + (nq === 1 ? '1분기' : nq === 4 ? '연간' : '1~' + nq + '분기 누적');
+        var prevYtd = ytd && window.krReportedYtd(d, prev);
+        if (ytd) pr = prevYtd && prev.length === nq ? prevYtd.rev : null;
+        f.growth = pr > 0 ? ((ytd ? ytd.rev : sum(cur, 'rev')) / pr - 1) * 100 : null;
+        f.ytd = true; f.summed = !!(it.k && !ytd && nq > 1); f.tq = Y + '.' + (nq === 1 ? '1Q' : '1~' + nq + 'Q');
+        f.year = Y; f.period = (it.us && d.fiscal ? '회계 ' : '') + Y + '년 ' + (nq === 1 ? '1분기' : nq === 4 ? '연간' : '1~' + nq + (it.k && !ytd ? '분기 합계' : '분기 누적'));
       }
     }
     // 미국 공시에 영업이익 태그가 없어 매출총이익이 들어간 회사(나이키·IBM 등)는 영업이익을 비운다.
@@ -923,7 +928,7 @@
     var rows = g.items.map(function (it) { return { it:it, f:facts(it, $('c-basis').value) }; });   // 상장사는 최근 4분기, 비상장사는 최근 사업연도
     var ready = rows.filter(function (r) { return r.f && !r.f.missing; });
     var years = {}; ready.forEach(function (r) { years[r.f.year] = (years[r.f.year] || 0) + 1; });
-    var bk = function (f) { return f.ttm ? 'T' + f.tq : f.ytd ? 'Q' + f.tq : 'Y' + f.year; };
+    var bk = function (f) { return f.ttm ? 'T' + f.tq : f.ytd ? (f.summed ? 'S' : 'Q') + f.tq : 'Y' + f.year; };
     var bases = {}; ready.forEach(function (r) { var k = bk(r.f); bases[k] = (bases[k] || 0) + 1; });
     var want = { ttm:'T', ytd:'Q', annual:'Y' }[$('c-basis').value];   // 고른 기준을 범례에 먼저, 다른 기준 숫자는 줄마다 작게 표시
     var keys = Object.keys(bases).sort(function (a, b) { return bases[b] - bases[a]; });
@@ -931,6 +936,7 @@
     var basisTxt = function (k, short) {
       var v = k.slice(1);
       if (k[0] === 'T') return short ? '최근 4분기' : '최근 4분기(~' + v + ')';
+      if (k[0] === 'S') { var pair = v.split('.'); return pair[0] + '년 ' + pair[1].replace('Q', '분기') + ' 합'; }
       if (k[0] === 'Q') { var p = v.split('.'); return short ? p[0] + '년 누적' : p[0] + '년 ' + p[1].replace('Q', '분기') + (p[1] === '1Q' ? '' : ' 누적'); }
       return v + (short ? '년' : '년 실적');
     };

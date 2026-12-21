@@ -5,133 +5,54 @@
  "code": "900300",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-12-18",
+ "updated": "2026-12-21",
  "annual": [
   {
-   "p": 2016,
-   "rev": 9.2,
-   "op": 2.5,
-   "ni": null,
-   "assets": 11.9,
-   "liab": 1.6,
-   "equity": 10.3,
-   "dps": 54.0,
-   "payout": 9.3,
-   "yield": 1.15,
-   "dps_adj": 54.0
-  },
-  {
-   "p": 2017,
-   "rev": 11.8,
-   "op": 3.6,
-   "ni": null,
-   "assets": 14.5,
-   "liab": 1.7,
-   "equity": 12.7,
-   "dps": 46.0,
-   "payout": 6.0,
-   "yield": 1.5,
-   "dps_adj": 46.0
-  },
-  {
-   "p": 2018,
-   "rev": 14.4,
-   "op": 3.7,
-   "ni": null,
-   "assets": 16.7,
-   "liab": 1.7,
-   "equity": 15.1,
-   "dps": 79.0,
-   "payout": 10.0,
-   "yield": 3.04,
-   "dps_adj": 79.0
-  },
-  {
-   "p": 2019,
-   "rev": 17.8,
-   "op": 2.7,
-   "ni": 1.9,
-   "assets": 18.2,
-   "liab": 1.5,
-   "equity": 16.7,
-   "dps": null,
-   "payout": null,
-   "yield": null,
-   "dps_adj": null
-  },
-  {
-   "p": 2020,
-   "rev": 17.7,
-   "op": 0.8,
-   "ni": 0.5,
-   "assets": 20.8,
-   "liab": 2.3,
-   "equity": 18.5,
-   "dps": null,
-   "payout": null,
-   "yield": null,
-   "dps_adj": null
-  },
-  {
-   "p": 2021,
-   "rev": 15.2,
-   "op": 1.0,
-   "ni": 0.4,
-   "assets": 24.0,
-   "liab": 2.5,
-   "equity": 21.5,
-   "dps": null,
-   "payout": null,
-   "yield": null,
-   "dps_adj": null
-  },
-  {
-   "p": 2022,
-   "rev": 11.8,
-   "op": -3.3,
-   "ni": -5.0,
-   "assets": 23.4,
-   "liab": 3.7,
-   "equity": 19.7,
-   "dps": null,
-   "payout": null,
-   "yield": null,
-   "dps_adj": null
-  },
-  {
+   "receipt": "20240429000929",
+   "fs": "CFS",
    "p": 2023,
-   "rev": 9.7,
-   "op": -4.0,
-   "ni": -4.3,
-   "assets": 18.8,
-   "liab": 4.5,
-   "equity": 14.3,
+   "avg_rate": 184.52279665,
+   "end_rate": 182.61091085,
+   "rev": 1781.5,
+   "op": -742.1,
+   "ni": -800.2,
+   "assets": 3435.7,
+   "liab": 827.0,
+   "equity": 2608.7,
    "dps": null,
    "payout": null,
    "yield": null,
    "dps_adj": null
   },
   {
+   "receipt": "20250430001271",
+   "fs": "CFS",
    "p": 2024,
-   "rev": 8.7,
-   "op": -3.4,
-   "ni": -2.5,
-   "assets": 16.6,
-   "liab": 3.3,
-   "equity": 13.3,
+   "avg_rate": 189.48514271,
+   "end_rate": 202.04264634,
+   "rev": 1649.9,
+   "op": -645.1,
+   "ni": -475.6,
+   "assets": 3358.2,
+   "liab": 664.1,
+   "equity": 2694.2,
    "dps": null,
    "payout": null,
    "yield": null,
    "dps_adj": null
   },
   {
+   "receipt": "20260430001581",
+   "fs": "CFS",
    "p": 2025,
-   "rev": 9.3,
-   "op": -3.1,
-   "ni": -3.9,
-   "assets": 16.0,
-   "liab": 3.0,
-   "equity": 13.0,
+   "avg_rate": 197.79932905,
+   "end_rate": 206.28479735,
+   "rev": 1833.1,
+   "op": -614.8,
+   "ni": -768.6,
+   "assets": 3298.8,
+   "liab": 609.8,
+   "equity": 2689.0,
    "dps": null,
    "payout": null,
    "yield": null,
@@ -140,76 +61,302 @@
  ],
  "quarterly": [
   {
+   "receipt": "20240829001251",
+   "fs": "CFS",
    "y": 2024,
    "q": 2,
-   "rev": 2.1,
-   "op": -1.2,
-   "ni": -1.1
+   "fq": 2,
+   "end_month": 6,
+   "avg_rate": 189.35294093,
+   "rev": 391.5,
+   "op": -226.8,
+   "ni": -210.0,
+   "ytd": {
+    "src": "20240829001251",
+    "avg_rate": 187.19790867,
+    "rev": 647.5,
+    "op": -301.3,
+    "ni": -285.9,
+    "costs": {
+     "cogs": 391.6,
+     "gross": 255.9,
+     "sga": 557.2,
+     "tax": 0.0
+    }
+   }
   },
   {
+   "receipt": "20241129001737",
+   "fs": "CFS",
    "y": 2024,
    "q": 3,
-   "rev": 2.7,
-   "op": -1.3,
-   "ni": -1.4
+   "fq": 3,
+   "end_month": 9,
+   "avg_rate": 189.23891607,
+   "rev": 512.5,
+   "op": -252.5,
+   "ni": -267.4,
+   "ytd": {
+    "src": "20241129001737",
+    "avg_rate": 187.89950496,
+    "rev": 1158.8,
+    "op": -553.1,
+    "ni": -552.6,
+    "costs": {
+     "cogs": 724.1,
+     "gross": 434.7,
+     "sga": 987.8,
+     "tax": 0.0
+    }
+   }
   },
   {
+   "receipt": "20250430001271",
+   "fs": "CFS",
+   "minus": "20241129001737",
    "y": 2024,
    "q": 4,
-   "rev": 2.5,
-   "op": -0.5,
-   "ni": 0.4
+   "fq": 4,
+   "end_month": 12,
+   "avg_rate": 194.24205597,
+   "rev": 493.4,
+   "op": -89.6,
+   "ni": 83.6
   },
   {
+   "receipt": "20250530002145",
+   "fs": "CFS",
    "y": 2025,
    "q": 1,
-   "rev": 1.6,
-   "op": -0.5,
-   "ni": -0.5
+   "fq": 1,
+   "end_month": 3,
+   "avg_rate": 199.63209158,
+   "rev": 314.1,
+   "op": -97.4,
+   "ni": -94.2
   },
   {
+   "receipt": "20250829001888",
+   "fs": "CFS",
    "y": 2025,
    "q": 2,
-   "rev": 2.3,
-   "op": -1.0,
-   "ni": -1.7
+   "fq": 2,
+   "end_month": 6,
+   "avg_rate": 193.41193171,
+   "rev": 452.6,
+   "op": -184.5,
+   "ni": -336.8,
+   "ytd": {
+    "src": "20250829001888",
+    "avg_rate": 196.54689228,
+    "rev": 769.2,
+    "op": -283.3,
+    "ni": -435.0,
+    "costs": {
+     "cogs": 459.3,
+     "gross": 309.9,
+     "sga": 593.2,
+     "tax": 0.0
+    }
+   }
   },
   {
+   "receipt": "20251201000545",
+   "fs": "CFS",
    "y": 2025,
    "q": 3,
-   "rev": 2.3,
-   "op": -1.4,
-   "ni": -1.3
+   "fq": 3,
+   "end_month": 9,
+   "avg_rate": 193.79220558,
+   "rev": 454.4,
+   "op": -275.4,
+   "ni": -245.6,
+   "ytd": {
+    "src": "20251201000545",
+    "avg_rate": 195.59501101,
+    "rev": 1224.1,
+    "op": -559.9,
+    "ni": -680.9,
+    "costs": {
+     "cogs": 741.4,
+     "gross": 482.7,
+     "sga": 1042.6,
+     "tax": 0.0
+    }
+   }
   },
   {
+   "receipt": "20260430001581",
+   "fs": "CFS",
+   "minus": "20251201000545",
    "y": 2025,
    "q": 4,
-   "rev": 3.0,
-   "op": -0.2,
-   "ni": -0.4
+   "fq": 4,
+   "end_month": 12,
+   "avg_rate": 204.37784071,
+   "rev": 615.0,
+   "op": -50.2,
+   "ni": -82.7
   },
   {
+   "receipt": "20260601001747",
+   "fs": "CFS",
    "y": 2026,
    "q": 1,
-   "rev": 2.0,
-   "op": -0.3,
-   "ni": -0.4
+   "fq": 1,
+   "end_month": 3,
+   "avg_rate": 211.74803354,
+   "rev": 413.0,
+   "op": -74.0,
+   "ni": -87.4
   },
   {
+   "receipt": "20260831001530",
+   "fs": "CFS",
    "y": 2026,
    "q": 2,
-   "rev": 3.6,
-   "op": 0.7,
-   "ni": 0.6
+   "fq": 2,
+   "end_month": 6,
+   "avg_rate": 220.79785592,
+   "rev": 804.9,
+   "op": 144.5,
+   "ni": 143.0,
+   "ytd": {
+    "src": "20260831001530",
+    "avg_rate": 216.23674544,
+    "rev": 1218.2,
+    "op": 74.1,
+    "ni": 50.8,
+    "costs": {
+     "cogs": 757.3,
+     "gross": 460.9,
+     "sga": 386.8,
+     "tax": 23.1
+    }
+   }
   },
   {
+   "receipt": "20261130001600",
+   "fs": "CFS",
    "y": 2026,
    "q": 3,
-   "rev": 3.6,
-   "op": 0.5,
-   "ni": 0.2
+   "fq": 3,
+   "end_month": 9,
+   "avg_rate": 210.42700321,
+   "rev": 762.0,
+   "op": 104.1,
+   "ni": 41.9,
+   "ytd": {
+    "src": "20261130001600",
+    "avg_rate": 214.22919054,
+    "rev": 1982.7,
+    "op": 179.4,
+    "ni": 93.0,
+    "costs": {
+     "cogs": 1249.9,
+     "gross": 732.8,
+     "sga": 553.4,
+     "tax": 34.0
+    }
+   }
   }
  ],
  "q_method": "strict",
- "fy_end": 12
+ "fy_end": 12,
+ "report_currency": "CNY",
+ "pending_native": {
+  "annual": [
+   {
+    "p": 2016,
+    "rev": 9.2,
+    "op": 2.5,
+    "ni": null,
+    "assets": 11.9,
+    "liab": 1.6,
+    "equity": 10.3,
+    "dps": 54.0,
+    "payout": 9.3,
+    "yield": 1.15,
+    "dps_adj": 54.0
+   },
+   {
+    "p": 2017,
+    "rev": 11.8,
+    "op": 3.6,
+    "ni": null,
+    "assets": 14.5,
+    "liab": 1.7,
+    "equity": 12.7,
+    "dps": 46.0,
+    "payout": 6.0,
+    "yield": 1.5,
+    "dps_adj": 46.0
+   },
+   {
+    "p": 2018,
+    "rev": 14.4,
+    "op": 3.7,
+    "ni": null,
+    "assets": 16.7,
+    "liab": 1.7,
+    "equity": 15.1,
+    "dps": 79.0,
+    "payout": 10.0,
+    "yield": 3.04,
+    "dps_adj": 79.0
+   },
+   {
+    "p": 2019,
+    "rev": 17.8,
+    "op": 2.7,
+    "ni": 1.9,
+    "assets": 18.2,
+    "liab": 1.5,
+    "equity": 16.7,
+    "dps": null,
+    "payout": null,
+    "yield": null,
+    "dps_adj": null
+   },
+   {
+    "p": 2020,
+    "rev": 17.7,
+    "op": 0.8,
+    "ni": 0.5,
+    "assets": 20.8,
+    "liab": 2.3,
+    "equity": 18.5,
+    "dps": null,
+    "payout": null,
+    "yield": null,
+    "dps_adj": null
+   },
+   {
+    "p": 2021,
+    "rev": 15.2,
+    "op": 1.0,
+    "ni": 0.4,
+    "assets": 24.0,
+    "liab": 2.5,
+    "equity": 21.5,
+    "dps": null,
+    "payout": null,
+    "yield": null,
+    "dps_adj": null
+   },
+   {
+    "p": 2022,
+    "rev": 11.8,
+    "op": -3.3,
+    "ni": -5.0,
+    "assets": 23.4,
+    "liab": 3.7,
+    "equity": 19.7,
+    "dps": null,
+    "payout": null,
+    "yield": null,
+    "dps_adj": null
+   }
+  ]
+ }
 }

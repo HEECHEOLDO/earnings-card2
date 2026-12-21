@@ -5,16 +5,20 @@
  "code": "950250",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-11-23",
+ "updated": "2026-12-21",
  "annual": [
   {
+   "receipt": "20260819000383",
+   "fs": "CFS",
    "p": 2026,
-   "rev": 0.0,
-   "op": -0.0,
-   "ni": -0.0,
-   "assets": 0.2,
-   "liab": 0.1,
-   "equity": 0.2,
+   "avg_rate": 1917.42913218,
+   "end_rate": 1995.25541126,
+   "rev": 78.2,
+   "op": -93.3,
+   "ni": -88.1,
+   "assets": null,
+   "liab": null,
+   "equity": null,
    "dps": null,
    "payout": null,
    "yield": null,
@@ -23,38 +27,47 @@
  ],
  "quarterly": [
   {
-   "y": 2025,
-   "q": 4,
-   "rev": 0.0,
-   "op": -0.0,
-   "ni": -0.0,
-   "fq": 2
-  },
-  {
-   "y": 2026,
-   "q": 1,
-   "rev": 0.0,
-   "op": -0.0,
-   "ni": -0.0,
-   "fq": 3
-  },
-  {
-   "y": 2026,
-   "q": 2,
-   "rev": 0.0,
-   "op": -0.0,
-   "ni": -0.0,
-   "fq": 4
-  },
-  {
+   "receipt": "20260923000617",
+   "fs": "CFS",
    "y": 2026,
    "q": 3,
-   "rev": 0.0,
-   "op": -0.0,
-   "ni": -0.0,
-   "fq": 1
+   "fq": 1,
+   "end_month": 7,
+   "avg_rate": 2014.5074543,
+   "rev": 15.6,
+   "op": -30.6,
+   "ni": -27.8
   }
  ],
  "q_method": "strict",
- "fy_end": 6
+ "fy_end": 4,
+ "report_currency": "GBP",
+ "pending_native": {
+  "quarterly": [
+   {
+    "y": 2025,
+    "q": 4,
+    "rev": 0.0,
+    "op": -0.0,
+    "ni": -0.0,
+    "fq": 2
+   },
+   {
+    "y": 2026,
+    "q": 1,
+    "rev": 0.0,
+    "op": -0.0,
+    "ni": -0.0,
+    "fq": 3
+   },
+   {
+    "y": 2026,
+    "q": 2,
+    "rev": 0.0,
+    "op": -0.0,
+    "ni": -0.0,
+    "fq": 4
+   }
+  ]
+ }
 }

@@ -17,6 +17,7 @@ import time
 from datetime import date, datetime, timedelta
 
 import collect as C
+import foreign_earnings as foreign_fx
 import collect_us as U
 import flow_xbrl as FX
 import xbrl_dims as XD
@@ -271,7 +272,22 @@ def xbrl_cum_diff(v, r0, rows):
     return [[n, x] for n, x in q if x > 0]
 
 
-def kr_xbrl(corp, old=None):
+def converted_flow(v, currency, expected):
+    """원문에서 확인한 당기 손익만 환산한다. 누적과 부문은 다른 기간과 섞지 않는다."""
+    if currency != expected:
+        raise ValueError("공시 통화 불일치")
+    start, end = date.fromisoformat(v["start"]), date.fromisoformat(v["end"])
+    months = (end.year - start.year) * 12 + end.month - start.month + 1
+    if months not in (3, 12) or (start, end) != foreign_fx.bounds(end.year, end.month, months):
+        raise ValueError("공시 기간 확인 필요")
+    avg, _ = foreign_fx.rates(foreign_fx.daily(), currency, start, end)
+    out = {k: v[k] for k in ("start", "end", "period") if k in v}
+    out.update({k: v[k] * avg for k in KR_IDS if v.get(k) is not None})
+    out["ccy_note"] = currency + " 공시 · ECB 기간 평균 환율"
+    return out
+
+
+def kr_xbrl(corp, old=None, foreign=None):
     res = C.api_get("list.json", {"corp_code": corp, "bgn_de": "%d0101" % (TODAY.year - 1), "pblntf_ty": "A", "page_count": 30})
     rows = [r for r in (res or {}).get("list", []) if re.search(r"(분기|반기|사업)보고서", r.get("report_nm", ""))]
     rows.sort(key=lambda r: r["rcept_dt"], reverse=True)
@@ -280,8 +296,18 @@ def kr_xbrl(corp, old=None):
     for r0 in rows[:3]:
         nm = r0["report_nm"]
         rc = "11011" if "사업" in nm else "11012" if "반기" in nm else "11014" if ".09" in nm else "11013"
+        if foreign:
+            period = re.search(r"\((\d{4})\.(\d{2})\)", nm)
+            if not period:
+                continue
+            month = int(period[2])
+            rc = {0: "11011", 3: "11013", 6: "11012", 9: "11014"}.get((month - foreign[1]) % 12)
+            if not rc:
+                continue
         blob = C.api_get("fnlttXbrl.xml", {"rcept_no": r0["rcept_no"], "reprt_code": rc}, raw=True)
         if not blob or blob[:2] != b"PK":
+            if foreign:
+                return None  # 원통화가 불확실한 대체 경로로 내려가지 않는다.
             if r0 is rows[0]:                       # 가장 최근 보고서의 XBRL 이 아직 없으면 옛 보고서로 내려가지 말고 API 로 이번 보고서를
                 v = api_card(corp, r0, rc)
                 if v:
@@ -301,6 +327,9 @@ def kr_xbrl(corp, old=None):
         v = FX.from_instance(files[inst[0]], files[lab[0]] if lab else "", us=False, caltext=files[cal[0]] if cal else "")
         if v:
             try:
+                if foreign:
+                    actual = inst_ccy(files[inst[0]])
+                    return dict(converted_flow(v, actual, foreign[0]), report=nm, src=r0["rcept_no"])
                 v = to_won(v, inst_ccy(files[inst[0]]), int(v["end"][:4]))
             except Exception:                       # noqa: BLE001
                 continue
@@ -1519,7 +1548,7 @@ def work_kr(job):
                     x = "SAME"
         else:
             FX.WHY = ""
-            x = kr_xbrl(corp, old)
+            x = kr_xbrl(corp, old, foreign_fx.ISSUERS.get(code) if mk == "KR" else None)
             why = FX.WHY
             if not x and mk == "UL":
                 # 사업보고서를 내는 비상장(두나무)인데 XBRL 에서 매출 기간을 못 찾으면 보고서 본문의 손익계산서로 (2026-12)
@@ -1529,9 +1558,24 @@ def work_kr(job):
         if x == "SAME":
             return job, "SAME", "", C._call_count - c0, time.time() - t0
         d = scaled(x, 1e8) if x else None
-        if not d and mk == "KR":
+        if mk == "KR" and code in foreign_fx.ISSUERS:
+            # 독립적으로 환산한 XBRL과 실적 탭의 같은 공시가 일치해야 갱신한다.
+            src = jl(os.path.join("data", code + ".json"), {}) or {}
+            quarter = d and (date.fromisoformat(d["end"]) - date.fromisoformat(d["start"])).days < 100
+            rows = src.get("quarterly" if quarter else "annual") or []
+            if (not d or not rows or rows[-1].get("receipt") != d.get("src")
+                    or any(d.get(k) is None or d[k] != rows[-1].get(k) for k in foreign_fx.INCOME)
+                    or old and old.get("end", "") > d["end"]):
+                return job, None, "외화 공시 기간·금액 대조 필요", C._call_count - c0, time.time() - t0
+            ytd = rows[-1].get("ytd")
+            if ytd and ytd["src"] == d["src"]:
+                d["cum"] = dict({k: ytd[k] for k in foreign_fx.INCOME},
+                                start=d["end"][:4] + "-01-01", end=d["end"],
+                                lab="1~%d월" % int(d["end"][5:7]))
+                d["cum"].update(ytd.get("costs", {}))
+        elif not d and mk == "KR":
             d = kr_one(code, corp)
-        if d and mk in ("KR", "UL") and x:          # 다른 길(DART 재무제표 API)로 같은 분기 매출·영업이익을 한 번 더 받아 맞춰 본다 (분기보고서를 내는 비상장도)
+        elif d and mk in ("KR", "UL") and x:          # 다른 길(DART 재무제표 API)로 같은 분기 매출·영업이익을 한 번 더 받아 맞춰 본다 (분기보고서를 내는 비상장도)
             try:
                 d["xcheck"] = xcheck_kr(code, corp, d)
             except Exception as e:                  # noqa: BLE001
