@@ -2271,18 +2271,27 @@
       b.innerHTML = '<span aria-hidden="true">' + c.icon + '</span> ' + c.name; (gbox[c.id] || bar.lastChild).appendChild(b);
       b.addEventListener('click', function () { pick(c.id); });
     });
+    // 검색 목록의 단추만 센다. 경제 지표 색인과 시세는 어느 쪽이 먼저 도착해도 된다.
+    var sourceReady = false;
+    function listed(b) { return b.style.display !== 'none'; }
+    function showCount() {
+      if (!sourceReady || ONLY) return;
+      var count = Array.prototype.filter.call(bar.querySelectorAll('button[data-k]'), listed).length;
+      $('src-pill').textContent = '인포그래픽 ' + count + '종 · ' + md(D.asof) + ' 기준';
+    }
     if (!ONLY) J('./data/econ/index.json').then(function (ix) {   // 수출 자료(관세청)가 아직 없으면 수출 카드 단추는 숨긴다
       var it = (ix && ix.items) || {}, any = Object.keys(it).some(function (k) { return k.indexOf('t_') === 0 && it[k].ok; });
       if (!any) ['exportboard', 'exportitem', 'kconsumer'].forEach(function (id) { var b = bar.querySelector('[data-k="' + id + '"]'); if (b) b.style.display = 'none'; });
       var kr = Object.keys(it).filter(function (k) { return k.indexOf('kr_') === 0 && it[k].ok; }).length;   // 한국 지표(한국은행)가 아직 없으면 한국 경제 카드도 숨긴다
       if (kr < 2) { var kb = bar.querySelector('[data-k="krdash"]'); if (kb) kb.style.display = 'none'; }
+      showCount();
     }).catch(function () {});
     // 검색 창 + 드롭다운 (기업 검색과 같은 모양) — 단추 묶음은 숨기고 고른 상태만 들고 있는다
     var qi = $('igq'), sg = $('igsug');
     if (qi && sg && !ONLY) {
       bar.style.display = 'none';
       var grpOf = {}; GRP.forEach(function (g) { g[1].forEach(function (id) { grpOf[id] = g[0]; }); });
-      var items = function () { return Array.prototype.map.call(bar.querySelectorAll('button'), function (b) { var c = CARDS.filter(function (x) { return x.id === b.dataset.k; })[0]; var t = ''; try { t = TITLE[c.id] ? TITLE[c.id]('', { o: {} }) : ''; } catch (e) { t = ''; } return b.style.display === 'none' ? null : { id: c.id, n: c.name, ic: c.icon, g: grpOf[c.id] || '기타', t: t.replace(/ \/ /, ' ') + ({ cashmap: ' 현금 순현금', cashco: ' 현금 빚', netcash: ' 순현금 빚' }[c.id] || '') }; }).filter(Boolean); };   // 카드 제목 글자로도 찾는다
+      var items = function () { return Array.prototype.map.call(bar.querySelectorAll('button'), function (b) { var c = CARDS.filter(function (x) { return x.id === b.dataset.k; })[0]; var t = ''; try { t = TITLE[c.id] ? TITLE[c.id]('', { o: {} }) : ''; } catch (e) { t = ''; } return !listed(b) ? null : { id: c.id, n: c.name, ic: c.icon, g: grpOf[c.id] || '기타', t: t.replace(/ \/ /, ' ') + ({ cashmap: ' 현금 순현금', cashco: ' 현금 빚', netcash: ' 순현금 빚' }[c.id] || '') }; }).filter(Boolean); };   // 카드 제목 글자로도 찾는다
       var hi = -1, shown = [];
       var esc = function (t) { return String(t).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); };
       var render = function () {
@@ -2513,7 +2522,9 @@
     })).catch(function () {});
     if (document.fonts) document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', function () { try { draw(); } catch (e) { } });   // 늦게 받아지면 다시 그린다
     loadAll().then(function () { return fontsP; }).then(function () { return document.fonts && document.fonts.ready; }).then(function () {
-      $('src-pill').textContent = ONLY ? '돈의 흐름 · 국내·미국 ' + Object.keys(D.flow || {}).length + '곳' : '인포그래픽 ' + (CARDS.length - 1) + '종 · ' + md(D.asof) + ' 기준';
+      sourceReady = true;
+      if (ONLY) $('src-pill').textContent = '돈의 흐름 · 국내·미국 ' + Object.keys(D.flow || {}).length + '곳';
+      else showCount();
       window.__ig = { ids: function () { return CARDS.map(function (c) { var l = optsOf(c); return [c.id, l ? l.map(function (o) { return o[0]; }) : null, c.name, l ? l.map(function (o) { return o[1]; }) : null, (GRP.filter(function (g) { return g[1].indexOf(c.id) >= 0; })[0] || [''])[0], !!c.draft]; }); }, go: function (k, o) { if (o != null) sel[k] = o; pick(k); } };   // 점검 도구용 (카드·선택지 목록)
       var qs = new URLSearchParams(location.search), k0 = qs.get('k'); if (qs.get('o')) sel[k0] = qs.get('o'); if (k0 && (qs.get('n') || qs.get('ord'))) { CFG[k0] = {}; if (qs.get('n')) CFG[k0].n = +qs.get('n'); if (qs.get('ord')) CFG[k0].ord = qs.get('ord'); }   // 세부 설정을 주소로도 (확인용)
       pick(ONLY || (CARDS.some(function (c) { return c.id === k0 && c.id !== 'sankey'; }) ? k0 : CARDS[0].id));

@@ -129,6 +129,15 @@ async function run(browser) {
     assert.equal(await latest('2026년', '7월 28일'), '20260728');
     assert.equal(await latest('2024-02-29', '2025.02.29'), '20240229');
   });
+  test('infographic.html', async page => {
+    await page.waitForFunction(() => window.__ig?.ids);
+    const {count, pill} = await page.evaluate(() => {
+      document.getElementById('igq').focus();
+      return {count:document.querySelectorAll('#igsug [role=option]').length, pill:document.getElementById('src-pill').textContent};
+    });
+    assert(count > 0);
+    assert(pill.startsWith('인포그래픽 ' + count + '종'));
+  });
   test('infographic.html?k=ipo', async page => {
     await page.waitForFunction(() => window.__ig?.ids);
     const results = await page.evaluate(async () => {
