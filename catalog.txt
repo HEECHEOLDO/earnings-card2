@@ -1,6 +1,6 @@
 # 돈굴돈굴 카드 목록 — AI 에이전트용 안내
 
-갱신: 2026-12-21 00:14 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
+갱신: 2026-12-21 10:37 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
 사이트: https://heecheoldo.github.io/earnings-card2/
 기계용 전체 자료: https://heecheoldo.github.io/earnings-card2/catalog.json
 
@@ -23,7 +23,7 @@
 ### 2. 해외 실적 — https://heecheoldo.github.io/earnings-card2/us.html
 만드는 카드: 미국 상장사 한 곳의 실적 카드 (SEC 공시). 원화/달러 표시 고르기. 최근 10년·10분기·배당.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/us.html?code=AAPL
-고를 수 있는 대상: 1,462개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/us.txt
+고를 수 있는 대상: 1,497개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/us.txt
 선택 — 시작 연도: 2017년 / 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년
 선택 — 끝 연도: 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년 / 2026년
 단추: 최근 10년 / 최근 10분기 / 배당금
@@ -38,7 +38,7 @@
 ### 4. 돈의 흐름 — https://heecheoldo.github.io/earnings-card2/flow.html
 만드는 카드: 회사 한 곳의 손익 흐름(매출→원가→영업이익→순이익) 생키 그림. 국내·미국·비상장. 누적 보기 가능. MP4·GIF 영상도.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/flow.html?k=sankey&o=kr:005930
-고를 수 있는 대상: 3,946개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/flow.txt
+고를 수 있는 대상: 3,968개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/flow.txt
 
 ### 5. 주가 추이 — https://heecheoldo.github.io/earnings-card2/price.html
 만드는 카드: 종목·지수·코인 주가 선 그래프 (올해·1개월~10년·전체). 여러 종목 비교 가능. MP4·GIF 영상도.
@@ -110,9 +110,9 @@
 ### 15. 인포그래픽 — https://heecheoldo.github.io/earnings-card2/infographic.html
 만드는 카드: 주제별 카드 400여 장 (한국 증시 지도·순위·시장 이벤트·실적·미국·경제). 아래 "인포그래픽 카드 전체"에 카드별 바로 가기 주소.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/infographic.html?k=treemap
-카드 104장 → 아래 "인포그래픽 카드 전체"
+카드 105장 → 아래 "인포그래픽 카드 전체"
 
-## 인포그래픽 카드 전체 (104장, 묶음별)
+## 인포그래픽 카드 전체 (105장, 묶음별)
 
 ### [한국 증시]
 - 한국 증시 지도 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=treemap
@@ -286,6 +286,9 @@
     · 노르웨이 국부펀드 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=waffle&o=norges
     · 레이 달리오 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=waffle&o=bridgewater
 - 대가들이 함께 담은 종목 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=gurucommon
+- 전설적 투자자 수익률 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=legends
+    · 기본 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=legends&o=base
+    · S&P 500 선 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=legends&o=sp
 
 ### [경제·생활]
 - 한미 기준금리 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=rates
