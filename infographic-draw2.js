@@ -409,15 +409,24 @@
         q[1] = keep[0]; q[2] = keep[1]; q[3] = keep[2]; e[2] = e2; return false;
       });
     });
-    best.res.forEach(function (e) {             /* 마지막: 선으로 이은 이름표는 막힐 때까지 제 얼굴 쪽으로 조금씩 당긴다 (가로 먼저, 다음 세로) */
-      if (!e[3]) return;
-      var p = e[0];
+    best.res.forEach(function (e) {             /* 마지막: 이름표를 막힐 때까지 제 얼굴 쪽으로 조금씩 당긴다 (가로 먼저, 다음 세로) */
+      if (!e[3] && gap(e[0], e[2]) < 2) return;
+      var p = e[0], up = 0;
       for (var st = 0; st < 60; st++) {
         var b0 = e[2], cx2 = (b0.x0 + b0.x1) / 2, cy2 = (b0.y0 + b0.y1) / 2, moved = false;
-        [[Math.sign(p.cx - cx2) * 3, 0], [0, Math.sign(p.cy - cy2) * 3]].forEach(function (d) {
+        var away = Math.sign(cy2 - p.cy) * 3;
+        [[Math.sign(p.cx - cx2) * 3, 0], [0, Math.sign(p.cy - cy2) * 3], [Math.sign(p.cx - cx2) * 3, up < 6 ? away : 0]].forEach(function (d, k) {   /* 셋째: 얼굴 쪽 가로로 가되 살짝 비켜 (최대 18px) */
           if (moved || !d[0] && !d[1]) return;
           var nb = { x0: b0.x0 + d[0], x1: b0.x1 + d[0], y0: b0.y0 + d[1], y1: b0.y1 + d[1] };
-          if (okBox(nb, p, [e], true)) { e[2] = nb; e[1] = [e[1][0] + d[0], e[1][1] + d[1]]; moved = true; }
+          if (okBox(nb, p, [e], true)) { e[2] = nb; e[1] = [e[1][0] + d[0], e[1][1] + d[1]]; moved = true; if (k === 2 && d[1]) up++; }
+          else if (k === 0) {                  /* 가로로 막았는데 막은 게 다른 이름표 하나면, 그 이름표를 위아래로 조금(최대 15px) 비켜 본다 */
+            var bl = best.res.filter(function (f) { return f !== e && !(nb.x1 < f[2].x0 || nb.x0 > f[2].x1 || nb.y1 < f[2].y0 || nb.y0 > f[2].y1); });
+            if (bl.length === 1 && (bl[0].push0 || 0) < 15) {
+              var q = bl[0], sy = (q[2].y0 + q[2].y1) / 2 < (nb.y0 + nb.y1) / 2 ? -3 : 3, qb = { x0: q[2].x0, x1: q[2].x1, y0: q[2].y0 + sy, y1: q[2].y1 + sy };
+              if (okBox(qb, q[0], [q, e], true) && !(qb.x1 < b0.x0 || qb.x0 > b0.x1 || qb.y1 < b0.y0 || qb.y0 > b0.y1)) {}   // 지금 자리와 부딪치면 안 됨
+              else if (okBox(qb, q[0], [q, e], true) && gap(q[0], qb) < 16) { q[2] = qb; q[1] = [q[1][0], q[1][1] + sy]; q.push0 = (q.push0 || 0) + 3; moved = true; }
+            }
+          }
         });
         if (!moved) break;
       }
