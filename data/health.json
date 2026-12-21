@@ -1,32 +1,32 @@
 {
- "checked": "2026-12-20 13:45",
- "status": "ok",
+ "checked": "2026-12-21 14:18",
+ "status": "warn",
  "sources": [
   {
    "key": "kr",
    "name": "국내 실적",
    "page": "index.html",
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "days": 0,
-   "status": "ok",
-   "msg": "정상",
+   "status": "warn",
+   "msg": "연간과 분기 합 차이 검토 85개 (000070, 000300, 002420)",
    "note": "3,046곳"
   },
   {
    "key": "us",
    "name": "해외 실적",
    "page": "us.html",
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "days": 0,
    "status": "ok",
    "msg": "정상",
-   "note": "645종목"
+   "note": "1,497종목"
   },
   {
    "key": "unlisted",
    "name": "비상장 실적 (정기보고서)",
    "page": "unlisted.html",
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "days": 0,
    "status": "ok",
    "msg": "정상",
@@ -36,28 +36,38 @@
    "key": "audit",
    "name": "비상장 실적 (감사보고서)",
    "page": "unlisted.html",
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": "386곳 / 목록 392곳"
   },
   {
+   "key": "holders",
+   "name": "주주 현황",
+   "page": "holders.html",
+   "last": "2026-12-21",
+   "days": 0,
+   "status": "warn",
+   "msg": "지분·공시일 검토 21개 (003610, 005390, 008870)",
+   "note": ""
+  },
+  {
    "key": "returns",
    "name": "연간 수익률",
    "page": "returns.html",
    "last": "2026-12-19",
-   "days": 1,
-   "status": "ok",
-   "msg": "정상",
-   "note": "국내 3,015 · 해외 616종목"
+   "days": 2,
+   "status": "warn",
+   "msg": "차트와 방향 반대 또는 10%p 초과 차이 검토 66개 (000640, 002320, 002710)",
+   "note": "국내 3,089 · 해외 542종목"
   },
   {
    "key": "buy_us",
    "name": "그때 샀다면 (해외 주가)",
    "page": "buy.html",
    "last": "2026-12-19",
-   "days": 1,
+   "days": 2,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -67,7 +77,7 @@
    "name": "시가총액",
    "page": "mcap.html",
    "last": "2026-12-18",
-   "days": 2,
+   "days": 3,
    "status": "ok",
    "msg": "정상",
    "note": "코스피 60 · 코스닥 60종목"
@@ -77,7 +87,7 @@
    "name": "미국 시가총액",
    "page": "mcap.html",
    "last": "2026-12-19",
-   "days": 1,
+   "days": 2,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -86,7 +96,7 @@
    "key": "rank",
    "name": "시총 순위",
    "page": "rank.html",
-   "last": "2026-12-19",
+   "last": "2026-12-20",
    "days": 1,
    "status": "ok",
    "msg": "정상",
@@ -97,7 +107,7 @@
    "name": "환율",
    "page": "buy.html",
    "last": "2026-12-19",
-   "days": 1,
+   "days": 2,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -106,7 +116,7 @@
    "key": "guru",
    "name": "포트폴리오 (13F)",
    "page": "guru.html",
-   "last": "2026-12-20",
+   "last": "2026-12-21",
    "days": 0,
    "status": "ok",
    "msg": "정상",
@@ -117,9 +127,9 @@
    "name": "국내 주가 (주가 탭)",
    "page": "price.html",
    "last": "2026-12-18",
-   "days": 2,
-   "status": "ok",
-   "msg": "정상",
+   "days": 3,
+   "status": "warn",
+   "msg": "거래 중단·갱신 지연 검토 6개 (097780, 417310, 474660)",
    "note": ""
   },
   {
@@ -127,7 +137,7 @@
    "name": "미국 주가 (주가 탭)",
    "page": "price.html",
    "last": "2026-12-18",
-   "days": 2,
+   "days": 3,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -137,14 +147,14 @@
    "name": "미국 지수",
    "page": "price.html",
    "last": "2026-12-18",
-   "days": 2,
+   "days": 3,
    "status": "ok",
    "msg": "정상",
    "note": ""
   }
  ],
  "filings": {
-  "filings": 112,
+  "filings": 113,
   "partial": false,
   "late": [],
   "missing": [],
