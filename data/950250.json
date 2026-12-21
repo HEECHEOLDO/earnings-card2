@@ -1,11 +1,12 @@
 {
  "name": "테라뷰",
+ "report_currency": "GBP",
  "split_adjusted": false,
  "legal_name": "테라뷰",
  "code": "950250",
  "market": "코스닥",
  "sector": "",
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "annual": [
   {
    "receipt": "20260819000383",
@@ -16,9 +17,9 @@
    "rev": 78.2,
    "op": -93.3,
    "ni": -88.1,
-   "assets": null,
-   "liab": null,
-   "equity": null,
+   "assets": 419.2,
+   "liab": 100.4,
+   "equity": 318.8,
    "dps": null,
    "payout": null,
    "yield": null,
@@ -26,6 +27,43 @@
   }
  ],
  "quarterly": [
+  {
+   "receipt": "20251230000585",
+   "fs": "CFS",
+   "y": 2025,
+   "q": 4,
+   "fq": 2,
+   "end_month": 10,
+   "avg_rate": 1883.75880869,
+   "rev": 14.7,
+   "op": -19.9,
+   "ni": -12.9
+  },
+  {
+   "receipt": "20260330001819",
+   "fs": "CFS",
+   "y": 2026,
+   "q": 1,
+   "fq": 3,
+   "end_month": 1,
+   "avg_rate": 1950.68703862,
+   "rev": 24.8,
+   "op": -26.1,
+   "ni": -33.0
+  },
+  {
+   "receipt": "20260819000383",
+   "fs": "CFS",
+   "minus": "20260330001819",
+   "y": 2026,
+   "q": 2,
+   "fq": 4,
+   "end_month": 4,
+   "avg_rate": 1983.96251713,
+   "rev": 20.2,
+   "op": -32.4,
+   "ni": -28.3
+  },
   {
    "receipt": "20260923000617",
    "fs": "CFS",
@@ -40,34 +78,5 @@
   }
  ],
  "q_method": "strict",
- "fy_end": 4,
- "report_currency": "GBP",
- "pending_native": {
-  "quarterly": [
-   {
-    "y": 2025,
-    "q": 4,
-    "rev": 0.0,
-    "op": -0.0,
-    "ni": -0.0,
-    "fq": 2
-   },
-   {
-    "y": 2026,
-    "q": 1,
-    "rev": 0.0,
-    "op": -0.0,
-    "ni": -0.0,
-    "fq": 3
-   },
-   {
-    "y": 2026,
-    "q": 2,
-    "rev": 0.0,
-    "op": -0.0,
-    "ni": -0.0,
-    "fq": 4
-   }
-  ]
- }
+ "fy_end": 4
 }

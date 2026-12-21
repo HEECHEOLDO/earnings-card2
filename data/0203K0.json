@@ -5,9 +5,10 @@
  "code": "0203K0",
  "market": "코넥스",
  "sector": "",
- "updated": "2026-12-04",
+ "updated": "2026-12-22",
  "annual": [
   {
+   "fs": "CFS",
    "p": 2025,
    "rev": 97.9,
    "op": 11.8,
@@ -23,5 +24,5 @@
  ],
  "quarterly": [],
  "q_method": "strict",
- "fy_end": 6
+ "fy_end": 12
 }
