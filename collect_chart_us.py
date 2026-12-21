@@ -31,6 +31,9 @@ DAYS = 400
 YEARS = 11
 PAUSE = 0.35
 
+# CNBC의 SPCX 일봉에는 상장 전·주말·휴장일 가격도 섞인다. 같은 티커의 옛 ETF도 제외한다.
+NASDAQ_STOCK_FROM = {"SPCX": "2026-06-12"}
+
 
 def log(*a):
     print(*a)
@@ -115,7 +118,10 @@ NQ = {"fail": 0, "dead": False}   # 나스닥 API 가 응답을 안 주는 날(2
 def nasdaq_bars(sym, start):
     if NQ["dead"]:
         return None
-    for cls in ("stocks", "etf"):
+    listed = NASDAQ_STOCK_FROM.get(sym)
+    if listed:
+        start = max(start, listed)
+    for cls in (("stocks",) if listed else ("stocks", "etf")):
         url = ("https://api.nasdaq.com/api/quote/%s/historical?assetclass=%s&fromdate=%s&limit=9999"
                % (urllib.parse.quote(sym.replace("-", ".")), cls, start))
         t = get(url, tries=1)
@@ -128,7 +134,10 @@ def nasdaq_bars(sym, start):
             continue
         NQ["fail"] = 0
         try:
-            rows = ((((json.loads(t).get("data") or {}).get("tradesTable")) or {}).get("rows")) or []
+            data = json.loads(t).get("data") or {}
+            rows = (data.get("tradesTable") or {}).get("rows") or []
+            if listed and (data.get("symbol") != sym or len(rows) != int(data["totalRecords"])):
+                return None
             out = []
             for r in rows:
                 m, d, y = (r.get("date") or "").split("/")
@@ -136,6 +145,12 @@ def nasdaq_bars(sym, start):
                 if c > 0:
                     out.append((int(y + m + d), c))
             out.sort()
+            if listed and out:
+                dates = [d for d, _ in out]
+                if (len(set(dates)) != len(rows) or dates[0] < n8(start)
+                        or (start == listed and dates[0] != n8(listed))
+                        or any(datetime.strptime(str(d), "%Y%m%d").weekday() >= 5 for d in dates)):
+                    return None
             if out:
                 return out
         except Exception:                         # noqa: BLE001
@@ -223,14 +238,14 @@ def build(sym, mon, today, probe=False):
     w0 = int((today - timedelta(days=int(YEARS * 365.25))).strftime("%Y%m%d"))
     daily = wk = None
     src = []
-    daily = cnbc_bars(sym, "1Y")
+    daily = None if sym in NASDAQ_STOCK_FROM else cnbc_bars(sym, "1Y")
     if daily:
         src.append("cnbc-1y")
         wk = cnbc_bars(sym, "5Y")
         if wk:
             src.append("cnbc-5y")
     time.sleep(PAUSE)
-    if not daily:
+    if not daily and sym not in NASDAQ_STOCK_FROM:
         daily = yahoo_bars(sym, "2y", "1d")
         if daily:
             src.append("yahoo-1d")
@@ -405,6 +420,8 @@ def keep_tail(path, j):
             old = json.load(f)
     except Exception:                             # noqa: BLE001
         return j
+    if os.path.splitext(os.path.basename(path))[0] in NASDAQ_STOCK_FROM and old.get("src") != "nasdaq":
+        return j  # 이전 출처의 비거래일 꼬리를 되붙이지 않는다.
     if not j.get("d") or not old.get("d"):
         return j
     last = j["d"][-1][0]
@@ -510,7 +527,7 @@ def main():
             log("  %-6s 오늘 시세 %s · 장 끝난 날 %s" % (s, q.get(s), q.get(s) and done_session(q[s][0])))
         return
     path_of = lambda s: os.path.join(OUT_DIR, s + ".json")   # noqa: E731
-    n = add_latest(syms, path_of)
+    n = add_latest([s for s in syms if s not in NASDAQ_STOCK_FROM], path_of)
     log("  마지막 거래일 종가를 붙인 종목 %d / %d (CNBC 정규장 시세 · 일별 막대가 아직 안 붙은 종목)" % (n, len(syms)))
     # 주가 추이 탭 종목 목록 — 파일이 있는 미국 종목 전부 (returns.json 에 아직 없는 새 상장사도 고를 수 있게)
     lst = {}
