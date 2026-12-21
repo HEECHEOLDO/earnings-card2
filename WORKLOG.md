@@ -11,6 +11,14 @@
 
 ## 기록
 
+### 2026-12-22 스페이스X 정규장 일봉·주봉 검증 · Codex
+
+- main `f3b79aaa`에서 점검 중 자동 현금 자료 `12ca22c1`을 병합했다. 최근 투자 인포그래픽 및 Claude의 비상장사 작업과 겹치지 않는다. 원본의 CNBC 일봉에 상장 전 3개, 주말 27개와 미국 휴장일 3개가 섞여 주가 추이·등락 순위의 기준과 수익률이 달라졌다.
+- [Nasdaq SPCX](https://api.nasdaq.com/api/quote/SPCX/historical?assetclass=stocks&fromdate=2026-06-12&limit=9999)와 [Yahoo Finance](https://query1.finance.yahoo.com/v8/finance/chart/SPCX?range=1y&interval=1d&events=div%2Csplits)의 2026-06-12~12-18 거래일 132개가 일치했다. 기존 종가와 거래소 종가는 저장 반올림 기준 전부 일치했다. Yahoo와 6월 16일, 12월 8일 가격 차이는 유지·기록했다. 12월 8일 Nasdaq 값은 135.125달러다.
+- `collect_chart_us.py`는 SPCX에 한해 나스닥 주식 이력을 사용한다. 다른 출처의 꼬리와 옛 ETF 기록이 다시 붙지 않도록 했다. 거래소 응답 실패 시 이전 파일을 보존한다. 기존 생성기로 저장한 `data/chart/us/SPCX.json`은 165일에서 132일로 바뀌었고 주봉 28개를 각 주의 마지막 거래일로 대조했다. 최근 종가는 12월 19일 154.59달러에서 12월 18일 154달러가 되었다. 수익률 산식·워크플로 변경 없음.
+- `tools/test_stock_sessions.py` 3건, `check_project.py`, `validate_data.py`(JSON 17,041·참조 16,179개), `check_earnings.js`, `check_investment_cards.js`, `git diff --cached --check` 통과. `site_check.js` 기본 탭과 SPCX price·moves 전후 및 저장 비율 45·11·75·169에서 최종 문제 0건, PNG 육안 확인. 75·169 동시 검사 시간 초과 후 개별 재검사 통과. 등락 순위 날짜 주의는 순위에 오른 날짜다.
+- 실기기와 다음 운영 수집은 미검증이다. 로컬 Chromium과 저장한 거래소 응답을 사용했다. 수동 워크플로 실행 없이 다음 정기 실행에서 거래소의 응답 여부를 확인한다. 복구는 `git revert ccbe46ce`로 하되 그 뒤 수집된 거래일은 보존한다.
+
 ### 2026-12-21 인포그래픽 투자 카드 36장과 검색·저장 검증 · Codex
 
 - main `6de531cf`에서 시작해 승인받은 6개 묶음 36장을 인포그래픽에 추가했다. 기존 105장의 ID와 주소는 유지했다. Claude의 비상장사·로고 변경은 보존했다.
