@@ -113,7 +113,7 @@ async function run(browser) {
     await page.waitForFunction(text=>document.getElementById('txt').textContent.includes(text), tab.what);
     assert(tab.what.includes('거래일'));
   });
-  test('catalog.html#dates', async page => {
+  test('about:blank', async page => {   // 목록의 비동기 응답과 분리해 캔버스만 검사한다.
     await page.setContent('<canvas width="500" height="500"></canvas>');
     await page.evaluate(init);
     async function latest(...labels) {
@@ -192,7 +192,7 @@ async function run(browser) {
     try {
       if(typeof fault==='string') await page.route(fault,fail);
       else if(fault) await fault(page);
-      await page.goto('http://site.local/'+url);
+      if (url !== 'about:blank') await page.goto('http://site.local/'+url);
       await check(page);
       assert.deepEqual(errors,[]);
       console.log('통과',url,fault||'');
