@@ -307,7 +307,7 @@
   function legendmap(X, o) {
     var R = X.__cardR || R0; head(X, o);
     var top = TOP + 30, bot = BOT - 70, x0 = L + 58, x1 = R - 10, pts = o.pts;
-    var mk = true, qd = true;   /* 시장 평균선 + 네 칸 (C안 · 아래 두 칸 이름은 뺌) */
+    var mk = false, qd = true;   /* 25년·20% 칸 나누기 (시장 평균선은 사용자 요청으로 뺌) */
     var ylo = mk ? 9 : 12, yhi = Math.max(40, Math.max.apply(null, pts.map(function (p) { return p.r; })) * 1.08);   /* 세로도 로그 — 66% 한 명 때문에 나머지가 눌리지 않게 */
     var lx = function (v) { return x0 + (Math.log(v) - Math.log(8)) / (Math.log(70) - Math.log(8)) * (x1 - x0); };
     var ly = function (v) { return bot - (Math.log(v) - Math.log(ylo)) / (Math.log(yhi) - Math.log(ylo)) * (bot - top); };
