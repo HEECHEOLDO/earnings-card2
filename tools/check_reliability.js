@@ -3,7 +3,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { ROOT, T } = require('./site_check');
+const { ROOT, T, init, analyze } = require('./site_check');
 const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
 
 async function run(browser) {
@@ -112,6 +112,38 @@ async function run(browser) {
     const tab = read('catalog.json').tabs.find(t=>t.id==='moves');
     await page.waitForFunction(text=>document.getElementById('txt').textContent.includes(text), tab.what);
     assert(tab.what.includes('거래일'));
+  });
+  test('catalog.html#dates', async page => {
+    await page.setContent('<canvas width="500" height="500"></canvas>');
+    await page.evaluate(init);
+    async function latest(...labels) {
+      await page.evaluate(labels => {
+        const ctx = document.querySelector('canvas').getContext('2d');
+        labels.forEach((s, i) => ctx.fillText(s, 15, 30 + i * 30));
+      }, labels);
+      return (await page.evaluate(analyze))[0].last;
+    }
+    assert.equal(await latest('2026.12', '1'), null);
+    assert.equal(await latest('2026.12', '1', "'26년 12월 21일 기준"), '20261221');
+    assert.equal(await latest('2026년', '7월 28일', "'25.12.19 ~ ’26.12.21"), '20261221');
+    assert.equal(await latest('2026년', '7월 28일'), '20260728');
+    assert.equal(await latest('2024-02-29', '2025.02.29'), '20240229');
+  });
+  test('infographic.html?k=ipo', async page => {
+    await page.waitForFunction(() => window.__ig?.ids);
+    const results = await page.evaluate(async () => {
+      const {rows} = (await window.testCards.find(c => c.id === 'ipo').build()).o;
+      const {pts, h1} = (await window.testCards.find(c => c.id === 'ipoline').build()).o;
+      return [h1, ...[rows, pts].map(list => list.filter(r => r.v === 0).map(r => r.lab))];
+    });
+    assert.deepEqual(results, ['10곳 중 0곳만 공모가 위', ...Array.from({length:2}, () => Array(10).fill('0%'))]);
+  }, async page => {
+    // 공모가와 현재가가 같은 경우만 담은 브라우저 내부 회귀 시험.
+    const items = read('data/market/ipo.json').items.slice(0,10).map(r => ({...r, now:r.prc}));
+    await page.route('**/data/market/ipo.json*', r => r.fulfill({json:{items}}));
+    await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+      window.testCards = window.__ig.cards;
+    }));
   });
   test('rank.html', async page => {
     await page.locator('#mk').selectOption('ul');

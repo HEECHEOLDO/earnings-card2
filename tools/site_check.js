@@ -137,7 +137,14 @@ function analyze() {   // 페이지 안에서: 보이는 카드마다 비었는�
       }
       const words = U.map(t => t.s).join(' ');
       const eng = [...new Set((words.match(/[A-Za-z][A-Za-z&.'-]{3,}/g) || []))];
-      const ds = [...words.matchAll(/(20\d\d)[.\-/년 ]\s?(\d{1,2})[.\-/월 ]\s?(\d{1,2})/g)].map(m => m[1] + String(m[2]).padStart(2, '0') + String(m[3]).padStart(2, '0'));
+      // 순위 숫자를 앞의 연월에 붙이지 않는다. '2026년'과 '7월 28일'처럼 단위가 있는 분리 표기는 허용한다.
+      const labels = U.map(t => t.s).join('\n');
+      const ds = [];
+      for (const m of labels.matchAll(/(?<!\d)(?:20|['’])(\d{2})(?:[./-] *|년\s*| +)(\d{1,2})(?:[./-] *|월\s*| +)(\d{1,2})(?!\d)/g)) {
+        const y = 2000 + Number(m[1]), month = Number(m[2]), day = Number(m[3]);
+        const date = new Date(Date.UTC(y, month - 1, day));
+        if (date.getUTCMonth() === month - 1 && date.getUTCDate() === day) ds.push(date.toISOString().slice(0, 10).replace(/-/g, ''));
+      }
       for (const t of U) {   // 이상한 값 글자: '-0억'·'0억'·NaN·undefined (안랩 '영업비용 -0억', 2026-12)
         const z = t.s.replace(/\s+/g, '');
         if (/^[-−+]?0(\.0+)?(억|조|만|원|%|억원|조원|만원)?$/.test(z) && /^[-−+]/.test(z) || /NaN|undefined|Infinity|null/.test(z)) ov.push('값 이상: ' + t.s.slice(0, 20));

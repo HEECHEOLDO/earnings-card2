@@ -443,6 +443,7 @@
   }
 
   function eok(v) { return v >= 1e4 ? (v / 1e4).toFixed(1) + '조' : Math.round(v).toLocaleString() + '억'; }
+  function ipoPct(v) { var n = Math.round(v); return (n > 0 ? '+' : '') + n + '%'; }
   function pct1(v) { return (v > 0 ? '+' : '') + v.toFixed(v !== 0 && Math.abs(v) < 0.05 ? 2 : 1) + '%'; }   // 0.05% 안쪽은 '+0.0%' 대신 두 자리
   var IDXOPT = [['KOSPI', '코스피'], ['KOSDAQ', '코스닥'], ['SPX', 'S&P 500'], ['NDX', '나스닥 100'], ['SOX', '필라델피아 반도체'], ['N225', '닛케이 225']];
   var IDXN = { IXIC: '나스닥' }; IDXOPT.forEach(function (x) { IDXN[x[0]] = x[1]; });   // 나스닥 종합(IXIC)은 하루 등락 카드에만
@@ -1498,7 +1499,7 @@
     } },
     { id: 'ipo', name: '공모주 성적표', icon: '🎟️', build: function () {
       return JJ('./data/market/ipo.json').then(function (j) {
-        var rows = j.items.map(function (r) { var v = (r.now / r.prc - 1) * 100; return { n: r.name, code: r.code, v: v, lab: (v >= 0 ? '+' : '') + Math.round(v) + '%' }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, K('ipo', 'n', 15));
+        var rows = j.items.map(function (r) { var v = (r.now / r.prc - 1) * 100; return { n: r.name, code: r.code, v: v, lab: ipoPct(v) }; }).sort(function (a, b) { return b.v - a.v; }).slice(0, K('ipo', 'n', 15));
         var up = j.items.filter(function (r) { return r.now > r.prc; }).length;
         return Promise.all(rows.map(function (r) { return img('./logo/kr/' + r.code + '.png').then(function (i) { r.logo = i; }); })).then(function () {
           return { fn: 'bars', o: { kicker: '최근 1년 새로 상장한 ' + j.items.length + '곳', h1: '공모가보다 오른 곳 ' + up + '곳', rows: rows }, asof: String(j.updated || '').replace(/^(\d{4})(\d{2})(\d{2})$/, '$1-$2-$3'), tail: '기준 · 공모가 대비 지금 (DART 증권신고서 공모가)' };
@@ -2155,9 +2156,9 @@
         if (it.length < 10) throw new Error('자료가 적어요');
         var dt = function (d) { d = String(d); return Date.UTC(+d.slice(0, 4), +d.slice(4, 6) - 1, +d.slice(6, 8)); };
         var t0 = Math.min.apply(null, it.map(function (x) { return dt(x.list); })), t1 = Math.max.apply(null, it.map(function (x) { return dt(x.now_d || x.list); }));
-        var pts = it.map(function (x) { var v = (x.now / x.prc - 1) * 100; return { t: (dt(x.list) - t0) / (t1 - t0), v: v, n: x.name, lab: (v >= 0 ? '+' : '') + Math.round(v) + '%' }; });
+        var pts = it.map(function (x) { var v = (x.now / x.prc - 1) * 100; return { t: (dt(x.list) - t0) / (t1 - t0), v: v, n: x.name, lab: ipoPct(v) }; });
         var ord = pts.map(function (p, i) { return i; }).sort(function (a, b) { return pts[b].v - pts[a].v; });
-        var marks = ord.slice(0, 3).concat(ord.slice(-2)), up = pts.filter(function (p) { return p.v >= 0; }).length;
+        var marks = ord.slice(0, 3).concat(ord.slice(-2)), up = pts.filter(function (p) { return p.v > 0; }).length;
         var ticks = [], d0 = new Date(t0); for (var m = 0; m < 14; m++) { var d = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + m, 1); if (d < t0 || d > t1) continue; var mo = new Date(d).getUTCMonth() + 1; if (mo % 3 === 0) ticks.push([(d - t0) / (t1 - t0), mo + '월']); }
         var nd = String(it[0].now_d || ''); 
         return { fn: 'timeline', o: { h1: it.length + '곳 중 ' + up + '곳만 공모가 위', pts: pts, ticks: ticks, marks: marks, note: it.length + '곳 중 ' + up + '곳만 공모가 위' },
