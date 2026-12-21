@@ -1,0 +1,143 @@
+// 실제 저장소 파일로 실행. 장애 응답은 브라우저 안에서만 재현한다.
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { ROOT, T } = require('./site_check');
+const read = file => JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
+
+async function run(browser) {
+  const context = await browser.newContext();
+  await context.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.host === 'cdnjs.cloudflare.com' && url.pathname.includes('/Chart.js/')) {
+      return route.fulfill({ contentType: 'application/javascript',
+        body: 'window.Chart=function(){return {destroy(){},update(){}}};Chart.defaults={font:{},plugins:{legend:{},tooltip:{}},scale:{grid:{},ticks:{}}};' });
+    }
+    if (url.origin !== 'http://site.local') return route.abort();
+    const file = path.join(ROOT, decodeURIComponent(url.pathname));
+    return file.startsWith(ROOT + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile()
+      ? route.fulfill({path:file, contentType:T[path.extname(file)]})
+      : route.fulfill({status:404, body:''});
+  });
+  const tests = [];
+  function test(url, check, fault) { tests.push({url, check, fault}); }
+  function fail(route) { return route.fulfill({status:503, body:''}); }
+  async function blocked(page) {
+    await page.locator('#meta button').waitFor();
+    assert(await page.locator('#btn-png').isDisabled());
+    assert(await page.locator('#btn-csv').isDisabled());
+    assert.equal(await page.locator('#tbl').textContent(), '');
+    assert(!await page.locator('#card-canvas').isVisible());
+  }
+  for (const [tab, prefix, code] of [['index','','000660'],['us','us/','AAPL'],['unlisted','unlisted/','00100090']]) {
+    test(tab+'.html?code='+code, async page => {
+      await blocked(page);
+      await page.unroute('**/data/'+prefix+code+'.json');
+      await page.locator('#meta button').click();
+      await page.locator('#btn-png:enabled').waitFor();
+      if (tab === 'unlisted') assert.match(await page.locator('#card-caption').innerText(), /LG트윈스/);
+      else assert((await page.locator('#meta').textContent()).includes(code));
+    }, '**/data/'+prefix+code+'.json');
+    test(tab+'.html', blocked, '**/data/'+prefix+'index.json');
+  }
+  test('index.html?code=UNKNOWN', blocked);
+  test('index.html?code=005930', blocked, '**/data/005930.json');
+  test('index.html?code=000660',blocked, page=>page.route('**/data/000660.json',r=>r.fulfill({json:read('data/005930.json')})));
+  test('index.html?code=060310', async page => {
+    await page.locator('#btn-png:enabled').waitFor();
+    assert.match(await page.locator('#metrics').innerText(), /평균 배당성향\s*-/);
+    await page.locator('[data-period="quarterly"]').click();
+    const q = read('data/060310.json').quarterly;
+    const last = q.at(-1);
+    const prior = q.find(r=>r.y === last.y-1 && r.q === last.q);
+    const expected = ((last.rev/prior.rev-1)*100).toFixed(1)+'%';
+    assert((await page.locator('#metrics').innerText()).includes(expected));
+  });
+  test('index.html?code=060310', async page => {
+    await page.locator('#btn-png:enabled').waitFor();
+    await page.locator('[data-period="quarterly"]').click();
+    assert.match(await page.locator('#metrics').innerText(), /매출 YoY\s*-/);
+  },page => page.route('**/data/060310.json',route=>{
+    const d=read('data/060310.json');
+    d.quarterly=d.quarterly.slice(-1);
+    return route.fulfill({json:d});
+  }));
+  test('index.html?code=095570', async page => {
+    await page.locator('#btn-png:enabled').waitFor();
+    const values = read('data/095570.json').annual.filter(d=>d.rev!=null && d.op!=null).map(d=>d.payout).filter(Number.isFinite);
+    const expected = (values.reduce((sum,v)=>sum+v,0)/values.length).toFixed(1)+'%';
+    assert((await page.locator('#metrics').innerText()).includes(expected));
+    await page.locator('[data-period="dividend"]').click();
+    assert(!/NaN|Infinity/.test(await page.locator('#metrics').innerText()));
+  });
+  test('us.html?code=AAPL', async page => {
+    await page.locator('#btn-png:enabled').waitFor();
+    assert(await page.locator('[data-cur="KRW"]').isDisabled());
+    assert.match(await page.locator('#fx-note').innerText(), /달러로만/);
+  }, '**/data/fx.json');
+  test('vs.html',async page=>{
+    await page.waitForFunction(()=>window.VS_SELECT);
+    await page.evaluate(()=>window.VS_SELECT('pair','nflx-yt'));
+    await page.locator('#c-dl:disabled').waitFor();
+    assert.match(await page.locator('#c-hint').innerText(), /환율/);
+  }, '**/data/fx.json');
+  for(const url of ['infographic.html?k=compare','infographic.html?k=rivals','flow.html?k=sankey&o=us:AAPL']) {
+    test(url,async page=>{
+      await page.locator('#c-dl:disabled').waitFor();
+      await page.waitForFunction(()=>document.getElementById('c-hint').textContent.includes('환율'));
+    },'**/data/fx.json');
+  }
+  test('mcap.html',async page=>{
+    await page.waitForFunction(()=>document.getElementById('src-pill').textContent.includes('못했습니다'));
+    assert.equal(await page.locator('#data').inputValue(),'');
+    assert(await page.locator('#dl').isDisabled());
+  },'**/data/mcap.json');
+  for (const tab of ['screen','buy']) {
+    test(tab+'.html',async page=>{
+      await page.waitForFunction(()=>document.getElementById('card-ratio'));
+      for(const width of [320,375,390,430,768,1024]) {
+        await page.setViewportSize({width,height:900});
+        await page.evaluate(()=>document.fonts.ready);
+        const extra=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+        assert.equal(extra,0,width+'px에서 '+extra+'px 넘침');
+      }
+    });
+  }
+  test('status.html', async page => {
+    await page.waitForFunction(()=>document.querySelector('#sources .row'));
+    assert(!/모든 데이터가 정상/.test(await page.locator('#hero-t').innerText()));
+  });
+  test('catalog.html', async page => {
+    const tab = read('catalog.json').tabs.find(t=>t.id==='moves');
+    await page.waitForFunction(text=>document.getElementById('txt').textContent.includes(text), tab.what);
+    assert(tab.what.includes('거래일'));
+  });
+  test('rank.html', async page => {
+    await page.locator('#mk').selectOption('ul');
+    await page.waitForFunction(()=>document.getElementById('rank-note').textContent.includes('사업연도'));
+    await page.locator('#mk').selectOption('kospi');
+    await page.waitForFunction(()=>document.getElementById('rank-note').textContent.includes('거래일'));
+  });
+  let failed=0;
+  for(const {url, check, fault} of tests){
+    const page=await context.newPage();
+    page.setDefaultTimeout(15000);
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    try {
+      if(typeof fault==='string') await page.route(fault,fail);
+      else if(fault) await fault(page);
+      await page.goto('http://site.local/'+url);
+      await check(page);
+      assert.deepEqual(errors,[]);
+      console.log('통과',url,fault||'');
+    } catch(e) {
+      failed++;
+      console.error('실패',url,e.message,errors);
+    } finally { await page.close(); }
+  }
+  console.log('전체',tests.length,'실패',failed);
+  if(failed) process.exitCode=1;
+}
+(async()=>{const browser=await chromium.launch();try{await run(browser);}finally{await browser.close();}})();

@@ -175,6 +175,7 @@
   @media (max-width:560px){ .pcat>span{width:100%} }
   .note code{font-size:11.5px;background:var(--surface-2);padding:1px 5px;border-radius:4px}
   @media (max-width:560px){ .modes{grid-template-columns:1fr} }
+  .no-data img[alt="저장될 카드 미리보기"] { display:none !important; }
 </style>
 <script src="./card-theme.js?v=1215a"></script>
 <style id="nav-wrap">
@@ -707,11 +708,12 @@
   }
   // 한 회사의 최근 연간 숫자 (억 원). 미국은 백만 달러 → 억 원
   function facts(it, basis) {
+    if (it.us && !FX) return { missing: true };
     if (basis === true) basis = 'ttm';
     var d = load(it); if (!d) return d === false ? { missing: true } : null;
     var a = d.annual || []; if (!a.length) return { missing: true };
     var l = a[a.length - 1], p = a.length > 1 ? a[a.length - 2] : null;
-    var k = it.us ? (FX || 1400) / 100 : 1;
+    var k = it.us ? FX / 100 : 1;
     var f = { year: l.p, rev: l.rev != null ? l.rev * k : null, op: l.op != null ? l.op * k : null, ni: l.ni != null ? l.ni * k : null,
               fiscal: !!(it.us && d.fiscal), basis: d.basis || '', fy: d.fy_end, period: l.p + '년' };
     f.growth = p && p.rev > 0 && l.rev != null ? (l.rev / p.rev - 1) * 100 : null;
@@ -758,7 +760,7 @@
     if (it.us && f.op != null && f.ni > 0 && f.rev > 0 && f.op > f.ni * 3.5 && f.op / f.rev > 0.25) f.op = null;
     f.margin = f.rev && f.op != null ? f.op / f.rev * 100 : null;
     if (it.k && MCAP[it.k]) f.cap = MCAP[it.k].c;
-    if (it.us && !it.s && MCAP_US[it.us]) f.cap = MCAP_US[it.us].c * (FX || 1400);   // 억 달러 × 환율 = 억 원
+    if (it.us && !it.s && MCAP_US[it.us]) f.cap = MCAP_US[it.us].c * FX;   // 억 달러 × 환율 = 억 원
     return f;
   }
 
@@ -1016,9 +1018,10 @@
     return ey + '.' + Math.ceil(em / 3);
   }
   function series(it, key, quarterly, cal) {
+    if (it.us && !FX) return { v:{}, none:true };
     var d = load(it); if (!d) return null;
     var rows = quarterly ? d.quarterly : d.annual; if (!rows || !rows.length) return { v:{}, none:true };
-    var k = it.us ? (FX || 1400) / 100 : 1, out = {}, fye = d.fye || 12;
+    var k = it.us ? FX / 100 : 1, out = {}, fye = d.fye || 12;
     rows.forEach(function (r) {
       var v = key === 'margin' ? (r.rev && r.op != null ? r.op / r.rev * 100 : null) : r[key] != null ? r[key] * k : null;
       if (v != null) out[quarterly ? (cal && fye !== 12 ? calQ(r.y, r.q, fye) : r.y + '.' + r.q) : String(r.p)] = v;
@@ -1318,6 +1321,15 @@
         .then(function () { fontsReady = true; draw(); }).catch(function () { fontsReady = true; draw(); });
       return;
     }
+    var members = MODE === 'group' ? CUR.items : [CUR.a, CUR.z];
+    var blocked = !FX && members.some(function (it) { return it && it.us; });
+    $('c-dl').disabled = blocked;
+    $('card').parentElement.classList.toggle('no-data', blocked);
+    if (blocked) {
+      ctx.clearRect(0, 0, 1080, 1350);
+      $('c-hint').textContent = '환율을 확인할 수 없어 해외 기업 비교를 중단했습니다. 새로고침해 주세요.';
+      return;
+    }
     if (MODE === 'group') drawGroup(ctx, CUR); else if ($('c-pview').value === 'trend') drawTrend(ctx, CUR); else drawPair(ctx, CUR);
   }
   window.VS_SELECT = function (mode, id) {        // 자동 점검·미리보기용
@@ -1440,17 +1452,17 @@
   });
 
   Promise.all([
-    fetch('./data/fx.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return {}; }),
+    fetch('./data/fx.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return {}; }),
     fetch('./data/mcap.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return {}; }),
     fetch('./data/mcap_us.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return {}; })
   ]).then(function (res) {
-    FX = res[0].usdkrw || null; MCAP = res[1].stocks || {}; MCAP_US = res[2].stocks || {};
-    $('src-pill').textContent = FX ? '1달러 ' + Math.round(FX).toLocaleString('ko-KR') + '원 · ' + (res[0].updated || '') : '환율 없음';
+    FX = res[0] && Number.isFinite(res[0].usdkrw) && res[0].usdkrw > 0 ? res[0].usdkrw : null; MCAP = res[1].stocks || {}; MCAP_US = res[2].stocks || {};
+    $('src-pill').textContent = FX ? '1달러 ' + Math.round(FX).toLocaleString('ko-KR') + '원 · ' + (res[0].asof || '') : '환율 없음';
     pick(GROUPS[0]);
   });
 })();
 </script>
-<script src="./health.js?v=1220c" defer></script>
-<script src="./card-ratio.js?v=1220b"></script>
+<script src="./health.js?v=1221a" defer></script>
+<script src="./card-ratio.js?v=1221c"></script>
 </body>
 </html>

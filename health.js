@@ -1,6 +1,6 @@
 /* 데이터 상태 한 줄 — 모든 화면의 메뉴 아래에 붙는다 (add_tab.py 가 넣는다).
    data/health.json (check_health.py 가 매일 아침 만든다)을 읽어
-   ● 데이터 정상 · 10.18 09:12 점검   처럼 보여주고, 누르면 status.html 로 간다.
+   ● 정기 점검 정상 · 10.18 09:12 점검   처럼 보여주고, 누르면 status.html 로 간다.
    이 화면과 관련된 탭에 문제가 있으면 그 내용을 앞에 적는다. 파일이 없으면 아무것도 안 그린다. */
 (function () {
   var nav = document.querySelector('nav.nav');
@@ -67,11 +67,11 @@
       if (stale) text = '<span class="warn">데이터 점검이 멈춰 있습니다</span>';
       else if (mine.length) text = '<span class="' + st + '">' +
         mine.map(function (s) { return s.name + ' ' + s.msg; }).join(' · ') + '</span>';
-      else if (h.status !== 'ok') text = '이 화면 데이터 정상 · 다른 화면에 확인할 것 있음';
-      else text = '데이터 정상';
+      else if (h.status !== 'ok') text = '다른 화면 점검 필요';
+      else text = '정기 점검 정상';
       var when = (h.checked || '').slice(5).replace('-', '.');
       var box = line, ha = document.createElement('a');
-      ha.href = './status.html'; ha.title = '데이터 상태 자세히 보기';
+      ha.href = './status.html'; ha.title = '정기 점검 대상과 시각 보기 · 개별 종목은 별도 확인';
       ha.innerHTML = '<span class="dot" style="background:' + color[st] + '"></span>' + text + (when ? ' · ' + when + ' 점검' : '');
       box.insertBefore(ha, rb);
       // 카드 목록 (AI 에이전트용 catalog.txt) — 맨 왼쪽 작은 링크

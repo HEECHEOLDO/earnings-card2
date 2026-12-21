@@ -67,7 +67,9 @@
   }
 
   .studio { display:grid; grid-template-columns:1fr 420px; gap:18px; align-items:start; margin-top:20px; }
-  @media (max-width:860px) { .studio { grid-template-columns:1fr; } }
+  @media (max-width:860px) { .studio { grid-template-columns:minmax(0,1fr); }
+    .studio > *, .studio .ctl-row > *, .card-ratio select { min-width:0; max-width:100%; }
+    .card-video .btn[data-act="dl"] { min-width:0; white-space:normal; height:auto; overflow-wrap:anywhere; } }
 
   .panel { background:var(--surface); border-radius:12px; padding:18px; margin-bottom:16px; }
   h3.sec { font-size:13px; font-weight:700; margin:0 0 10px; }
@@ -1377,7 +1379,7 @@ Promise.all([
   draw();
 });
 </script>
-<script src="./health.js?v=1220c" defer></script>
-<script src="./card-ratio.js?v=1220b"></script>
+<script src="./health.js?v=1221a" defer></script>
+<script src="./card-ratio.js?v=1221c"></script>
 </body>
 </html>

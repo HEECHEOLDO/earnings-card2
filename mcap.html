@@ -84,6 +84,7 @@
   @media (max-width:860px){.grid{grid-template-columns:1fr}}
   @media (max-width:560px){body{padding:14px 12px 56px}.brand h1{font-size:15px}
     select,input[type=text],input[type=number]{font-size:16px}}
+  .no-data img[alt="저장될 카드 미리보기"] { display:none !important; }
 </style>
 <script src="./card-theme.js?v=1215a"></script>
 <style id="nav-wrap">
@@ -197,7 +198,7 @@
         <p class="note">한 줄에 <b>코드 이름 시가총액(조원) 올해등락%</b>. 고치면 카드가 바로 바뀝니다. 시장이나 순위를 다시 고르면 받아둔 값으로 돌아갑니다.</p>
         <textarea id="data" spellcheck="false"></textarea>
       </details>
-      <button class="btn" id="dl">PNG 내려받기</button>
+      <button class="btn" id="dl" disabled>PNG 내려받기</button>
       <details style="margin-top:16px"><summary>변천사 영상 만들기</summary>
         <div class="row" style="margin-top:8px">
           <div><label class="f" for="mv-ratio">비율</label>
@@ -239,27 +240,6 @@
   var CW = 1080, CH = 1350;
   var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
 
-  // 모양을 보기 위한 샘플 — 실제 값 아님 (코드 이름 시총조원 올해등락%)
-  var SAMPLE = [
-    '005930 삼성전자 600 +45', '000660 SK하이닉스 320 +80', '373220 LG에너지솔루션 90 -8',
-    '207940 삼성바이오로직스 75 +12', '005380 현대차 52 +6', '034020 두산에너빌리티 50 +140',
-    '012450 한화에어로스페이스 45 +60', '105560 KB금융 42 +30', '000270 기아 40 +3',
-    '068270 셀트리온 38 -5', '329180 HD현대중공업 35 +55', '055550 신한지주 33 +25',
-    '402340 SK스퀘어 30 +90', '035420 NAVER 30 +10', '042660 한화오션 30 +70',
-    '028260 삼성물산 30 +35', '009540 HD한국조선해양 25 +40', '005490 POSCO홀딩스 25 -12',
-    '032830 삼성생명 25 +20', '015760 한국전력 25 +45', '012330 현대모비스 25 +8',
-    '086790 하나금융지주 22 +28', '138040 메리츠금융지주 22 +15', '035720 카카오 20 +18',
-    '006400 삼성SDI 20 -20', '010130 고려아연 20 -10', '000810 삼성화재 20 +12',
-    '011200 HMM 18 -3', '064350 현대로템 18 +95', '051910 LG화학 18 -15',
-    '003550 LG 17 +5', '017670 SK텔레콤 16 +10', '316140 우리금융지주 16 +30',
-    '018260 삼성에스디에스 15 +2', '010140 삼성중공업 15 +60', '267260 HD현대일렉트릭 15 +50',
-    '030200 KT 14 +15', '003670 포스코퓨처엠 14 -25', '096770 SK이노베이션 13 -8',
-    '034730 SK 13 +20', '047810 한국항공우주 13 +35', '033780 KT&G 12 +12',
-    '066570 LG전자 12 -6', '259960 크래프톤 12 +4', '024110 기업은행 11 +18',
-    '323410 카카오뱅크 11 -2', '009150 삼성전기 11 +25', '010950 S-Oil 10 -4',
-    '000100 유한양행 10 +7', '352820 하이브 10 -9'
-  ];
-  // data/mcap.json (collect_mcap.py 가 매일 만든다)을 읽는다. 없으면 샘플.
   var DATA = null, DATA_US = null, FX = null, GLOBAL = null;   // GLOBAL = 전 세계 기업 순위 (data/rank_global.json · 달러, 그때 시가총액)   // FX = 1달러 몇 원 (data/fx.json, 해외 실적 수집기가 매일 받음)
   // 조 원 → '약 3경 9,900조 원' · '약 6,770조 원' · '약 850억 원'
   function krw(jo) {
@@ -380,7 +360,7 @@
         return r.code + ' ' + (isUSmk(mk) ? r.name.replace(/\s+/g, '_') : r.name.replace(/\s+/g, '')) + ' ' + (r.cap / 10000).toFixed(4) +
           (r.ytd != null ? ' ' + (r.ytd > 0 ? '+' : '') + r.ytd : '');
       });
-    } else lines = SAMPLE;
+    } else lines = [];
     document.getElementById('data').value = lines.join('\n');
     autoText();
   }
@@ -406,7 +386,7 @@
     else if (mk === 'krus' && DATA && DATA_US) asof = [DATA.asof, DATA_US.asof].sort()[0];   // 두 시장 중 늦은 쪽(이른 날짜) 기준
     var a = asof ? asof.split('-') : null;
     var fx = pc ? pc.usdkrw : FX;              // 지난 해는 그해 연말 환율
-    var d = a ? " ('" + a[0].slice(2) + '년 ' + (+a[1]) + '월 ' + (+a[2]) + '일 기준)' : ' (샘플)';
+    var d = a ? " ('" + a[0].slice(2) + '년 ' + (+a[1]) + '월 ' + (+a[2]) + '일 기준)' : '';
     var lab = '';                              // 시장·업종·테마 이름은 제목에, 아래 줄은 날짜만
     var extra = gpart && gpart[1] ? gpart[1] : '';
     // 합계 (MCAP_SUM) — 원으로 그려지는 것과 같은 줄·같은 순서로 더한다
@@ -535,6 +515,9 @@
 
   function draw() {
     var all = parse(), n = +document.getElementById('n').value;
+    document.getElementById('dl').disabled = !all.length;
+    document.getElementById('cv').parentElement.classList.toggle('no-data', !all.length);
+    document.getElementById('data').placeholder = '표시할 시가총액 자료가 없습니다.';
     var rows = all.slice(0, n), showNames = document.getElementById('names').checked;
     var ringOn = document.getElementById('ring').checked;
     var S = T.safe, X0 = S.left, W = CW - S.left - S.right;
@@ -1132,7 +1115,7 @@
     .then(function (j) { DATA = j;
       document.getElementById('src-pill').textContent =
         '코스피·코스닥 시가총액 · ' + (j.asof || j.updated); })
-    .catch(function () { document.getElementById('src-pill').textContent = '샘플 데이터'; })
+    .catch(function () { document.getElementById('src-pill').textContent = '국내 시가총액을 불러오지 못했습니다. 새로고침해 주세요.'; })
     .then(function () { fill(); return document.fonts ? document.fonts.ready : null; })
     .then(draw);
 })();
@@ -1141,7 +1124,7 @@
   <canvas id="mv-cv" width="1080" height="1920" style="max-height:82vh;max-width:92vw;width:auto;height:auto;border-radius:10px;box-shadow:none"></canvas>
   <div style="color:#fff;font-weight:700">영상 만드는 중 <span id="mv-prog">0%</span> — 끝나면 저절로 저장돼요</div>
 </div>
-<script src="./health.js?v=1220c" defer></script>
-<script src="./card-ratio.js?v=1220b"></script>
+<script src="./health.js?v=1221a" defer></script>
+<script src="./card-ratio.js?v=1221c"></script>
 </body>
 </html>

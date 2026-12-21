@@ -324,6 +324,7 @@
   .check input { width: 17px; height: 17px; accent-color: var(--accent); }
   h3.sec { font-size: 13px; font-weight: 700; margin: 0 0 2px; }
   .divider { height: 1px; background: var(--border); margin: 2px 0; }
+  #meta[data-wait] ~ * { display:none !important; }
 </style>
 <script src="./card-theme.js?v=1215a"></script>
 <script src="./ul-title.js?v=1209a"></script>
@@ -438,7 +439,7 @@
     </div>
     <button class="btn btn-primary" id="btn-load">불러오기</button>
   </div>
-  <div class="meta" id="meta"></div>
+  <div class="meta" id="meta" role="status" data-wait="1">기업 목록을 불러오는 중입니다.</div>
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-period="annual" aria-selected="true">최근 10년</button>
@@ -609,6 +610,7 @@
 
 </div>
 
+<script src="./earnings-common.js?v=1221a"></script>
 <script>
 (function () {
   'use strict';
@@ -682,101 +684,12 @@
     return LABELS[period].suffix(n, withDiv);
   }
 
-  /* ============================================================
-     MOCK DATA — 금액은 모두 억원. Phase 2에서 어댑터가 이 모양을 뱉는다.
-     ============================================================ */
-  var MOCK = {
-    '005930': {
-      name: '삼성전자', code: '005930', market: '코스피', sector: '전기전자',
-      annual: [
-        { p: 2016, rev: 2019536, op: 292407, ni: 227261, dps: 570,  payout: 17.8, yield: 1.6 },
-        { p: 2017, rev: 2395754, op: 536450, ni: 421867, dps: 850,  payout: 14.1, yield: 1.7 },
-        { p: 2018, rev: 2437714, op: 588867, ni: 443449, dps: 1416, payout: 21.9, yield: 3.7 },
-        { p: 2019, rev: 2304009, op: 277685, ni: 217389, dps: 1416, payout: 44.7, yield: 2.5 },
-        { p: 2020, rev: 2368070, op: 359939, ni: 264078, dps: 2994, payout: 78.0, yield: 4.0 },
-        { p: 2021, rev: 2796048, op: 516339, ni: 399075, dps: 1444, payout: 25.0, yield: 1.8 },
-        { p: 2022, rev: 3022314, op: 433766, ni: 556541, dps: 1444, payout: 17.6, yield: 2.6 },
-        { p: 2023, rev: 2589355, op: 65670,  ni: 154871, dps: 1444, payout: 67.8, yield: 1.8 },
-        { p: 2024, rev: 3009000, op: 327000, ni: 345000, dps: 1446, payout: 28.0, yield: 2.7 },
-        { p: 2025, rev: 3050000, op: 350000, ni: 360000, dps: 1450, payout: 27.0, yield: 2.5 }
-      ],
-      quarterly: [
-        { y: 2024, q: 1, rev: 719000, op: 66000,  ni: 67000  },
-        { y: 2024, q: 2, rev: 741000, op: 104000, ni: 98000  },
-        { y: 2024, q: 3, rev: 791000, op: 92000,  ni: 101000 },
-        { y: 2024, q: 4, rev: 758000, op: 65000,  ni: 75000  },
-        { y: 2025, q: 1, rev: 791000, op: 67000,  ni: 82000  },
-        { y: 2025, q: 2, rev: 746000, op: 47000,  ni: 55000  },
-        { y: 2025, q: 3, rev: 860000, op: 122000, ni: 130000 },
-        { y: 2025, q: 4, rev: 884000, op: 151000, ni: 160000 },
-        { y: 2026, q: 1, rev: 853000, op: 141000, ni: 148000 },
-        { y: 2026, q: 2, rev: 902000, op: 170000, ni: 178000 }
-      ]
-    },
-    '005380': {
-      name: '현대차', code: '005380', market: '코스피', sector: '운수장비',
-      annual: [
-        { p: 2016, rev: 936490,  op: 51935,  ni: 57197,  dps: 4000,  payout: 20.4, yield: 2.7 },
-        { p: 2017, rev: 963761,  op: 45747,  ni: 45464,  dps: 4000,  payout: 21.1, yield: 2.6 },
-        { p: 2018, rev: 968126,  op: 24222,  ni: 16450,  dps: 4000,  payout: 55.2, yield: 3.4 },
-        { p: 2019, rev: 1057464, op: 36847,  ni: 31856,  dps: 4000,  payout: 30.5, yield: 3.3 },
-        { p: 2020, rev: 1039976, op: 23947,  ni: 19246,  dps: 3000,  payout: 34.4, yield: 1.6 },
-        { p: 2021, rev: 1176106, op: 66789,  ni: 56931,  dps: 5000,  payout: 22.5, yield: 2.4 },
-        { p: 2022, rev: 1425275, op: 98249,  ni: 79836,  dps: 7000,  payout: 25.0, yield: 4.6 },
-        { p: 2023, rev: 1626636, op: 151269, ni: 122000, dps: 11400, payout: 25.0, yield: 5.6 },
-        { p: 2024, rev: 1750000, op: 142000, ni: 130000, dps: 12000, payout: 26.0, yield: 5.2 },
-        { p: 2025, rev: 1800000, op: 130000, ni: 120000, dps: 12500, payout: 28.0, yield: 5.0 }
-      ],
-      quarterly: [
-        { y: 2024, q: 1, rev: 407000, op: 36300, ni: 33000 },
-        { y: 2024, q: 2, rev: 450000, op: 42000, ni: 41000 },
-        { y: 2024, q: 3, rev: 428000, op: 35800, ni: 33000 },
-        { y: 2024, q: 4, rev: 465000, op: 28000, ni: 23000 },
-        { y: 2025, q: 1, rev: 445000, op: 36000, ni: 33000 },
-        { y: 2025, q: 2, rev: 480000, op: 36000, ni: 34000 },
-        { y: 2025, q: 3, rev: 462000, op: 32000, ni: 30000 },
-        { y: 2025, q: 4, rev: 495000, op: 26000, ni: 23000 },
-        { y: 2026, q: 1, rev: 470000, op: 34000, ni: 31000 },
-        { y: 2026, q: 2, rev: 505000, op: 38000, ni: 35000 }
-      ]
-    },
-    '033780': {
-      name: 'KT&G', code: '033780', market: '코스피', sector: '음식료품',
-      annual: [
-        { p: 2016, rev: 45033, op: 14701, ni: 11902, dps: 3600, payout: 42.0, yield: 3.2 },
-        { p: 2017, rev: 46672, op: 14261, ni: 11642, dps: 4000, payout: 48.0, yield: 3.5 },
-        { p: 2018, rev: 44715, op: 12551, ni: 9704,  dps: 4000, payout: 57.0, yield: 4.0 },
-        { p: 2019, rev: 49632, op: 13114, ni: 10367, dps: 4400, payout: 58.5, yield: 4.7 },
-        { p: 2020, rev: 50553, op: 14732, ni: 11716, dps: 4800, payout: 56.4, yield: 5.8 },
-        { p: 2021, rev: 52284, op: 13383, ni: 9718,  dps: 4800, payout: 68.0, yield: 6.0 },
-        { p: 2022, rev: 58514, op: 12680, ni: 10054, dps: 5000, payout: 68.0, yield: 5.5 },
-        { p: 2023, rev: 58724, op: 11679, ni: 9000,  dps: 5200, payout: 79.0, yield: 5.9 },
-        { p: 2024, rev: 59500, op: 12000, ni: 9500,  dps: 5400, payout: 78.0, yield: 5.0 },
-        { p: 2025, rev: 61000, op: 12800, ni: 10000, dps: 5600, payout: 77.0, yield: 4.8 }
-      ],
-      quarterly: [
-        { y: 2024, q: 1, rev: 13100, op: 2400, ni: 2000 },
-        { y: 2024, q: 2, rev: 15200, op: 3200, ni: 2600 },
-        { y: 2024, q: 3, rev: 15800, op: 3600, ni: 2900 },
-        { y: 2024, q: 4, rev: 15400, op: 2800, ni: 2000 },
-        { y: 2025, q: 1, rev: 13500, op: 2500, ni: 2100 },
-        { y: 2025, q: 2, rev: 15600, op: 3300, ni: 2700 },
-        { y: 2025, q: 3, rev: 16200, op: 3700, ni: 3000 },
-        { y: 2025, q: 4, rev: 15700, op: 3300, ni: 2200 },
-        { y: 2026, q: 1, rev: 14000, op: 2600, ni: 2200 },
-        { y: 2026, q: 2, rev: 16000, op: 3400, ni: 2800 }
-      ]
-    }
-  };
 
-  /* ============================================================
-     ADAPTER — data/ 폴더의 JSON을 우선 사용하고, 없으면 MOCK으로 폴백
-     ============================================================ */
   var Adapter = {
     index: null,
     markets: null,
     loaded: {},
-    source: 'mock',
+    source: 'none',
 
     init: function () {
       return fetch('./data/index.json', { cache: 'no-cache' })
@@ -788,10 +701,7 @@
           return j;
         })
         .catch(function () {
-          Adapter.index = Object.keys(MOCK).map(function (k) {
-            return { name: MOCK[k].name, code: k, market: MOCK[k].market, sector: MOCK[k].sector };
-          });
-          Adapter.source = 'mock';
+          Adapter.index = [];
           return null;
         });
     },
@@ -831,9 +741,6 @@
 
     load: function (code) {
       if (Adapter.loaded[code]) return Promise.resolve(Adapter.loaded[code]);
-      if (Adapter.source === 'mock') {
-        return Promise.resolve(MOCK[code] || null);
-      }
       return fetch('./data/' + code + '.json', { cache: 'no-cache' })
         .then(function (r) { if (!r.ok) throw new Error('not found'); return r.json(); })
         .then(function (d) {
@@ -843,10 +750,11 @@
           var keep = d.noRev ? function (x) { return x.op != null; } : function (x) { return x.rev != null && x.op != null; };
           d.annual = (d.annual || []).filter(keep);
           d.quarterly = (d.quarterly || []).filter(keep);
+          if (d.code !== code || (!d.annual.length && !d.quarterly.length)) return null;
           Adapter.loaded[code] = d;
           return d;
         })
-        .catch(function () { return MOCK[code] || null; });
+        .catch(function () { return null; });
     },
 
     list: function () {
@@ -865,7 +773,7 @@
       return qs.map(function (d, i) {
         var showYear = (i === 0 || d.q === 1);
         return {
-          label: d.y + '.' + d.q + 'Q', short: d.q + 'Q',
+          y: d.y, q: d.q, label: d.y + '.' + d.q + 'Q', short: d.q + 'Q',
           yearMark: showYear ? d.y + '년' : null,
           bar1: company.noRev ? num(d.op) : num(d.rev), bar2: company.noRev ? num(d.ni) : num(d.op),
           line: company.noRev ? null : ((d.rev && d.op != null) ? num(d.op) / d.rev * 100 : null), ni: num(d.ni), noRev: !!company.noRev
@@ -878,7 +786,7 @@
         label: String(d.p), short: "'" + String(d.p).slice(2), yearMark: null,
         rev: num(d.rev), op: num(d.op), ni: num(d.ni),
         dps: num(d.dps_adj != null ? d.dps_adj : d.dps),
-        dpsRaw: num(d.dps), payout: num(d.payout), yield: num(d.yield),
+        dpsRaw: num(d.dps), payout: d.payout == null ? null : num(d.payout), yield: num(d.yield),
         margin: d.rev ? num(d.op) / d.rev * 100 : 0
       };
     });
@@ -953,7 +861,7 @@
           return { l: '순이익', v: Math.round(last.ni).toLocaleString('ko-KR') + '억', c: 'ink' };
         },
         chips: function (last, unit, rows) {
-          var prev = rows && rows.length > 1 ? rows[rows.length - 2].dps : 0;
+          var prev = (rows.find(function (r) { return +r.label === +last.label - 1; }) || {}).dps;
           var yoy = prev > 0 ? (last.dps / prev - 1) * 100 : null;
           return [
             { l: '주당배당금', v: won(last.dps) + '원', c: 'bar2' },
@@ -1031,9 +939,10 @@
   function noRevSpec(spec, period, rows) {
     var won = function (v) { return Math.round(v).toLocaleString('ko-KR'); };
     var pays = period === 'annual' && rows.some(function (r) { return r.dps > 0; });
-    var back = period === 'quarterly' ? 4 : 1;
     var yoy = function (l, rs) {
-      var base = l.partial ? l.prevOp : (rs[rs.length - 1 - back] || {}).bar1;
+      var prior = period === 'quarterly' ? Earnings.previous(rs, l)
+        : rs.find(function (r) { return +r.label === +l.label - 1; });
+      var base = l.partial ? l.prevOp : prior && prior.bar1;
       if (!(base > 0)) return '-';
       var v = (l.bar1 / base - 1) * 100;
       return (v >= 0 ? '+' : '') + v.toFixed(1) + '%';
@@ -2104,40 +2013,37 @@
         var yrs = paid.length - 1;
         var cagr = yrs > 0 && first.dps > 0
           ? (Math.pow(last.dps / first.dps, 1 / yrs) - 1) * 100 : 0;
-        var avgPayout = paid.reduce(function (s2, d) { return s2 + d.payout; }, 0) / paid.length;
+        var avgPayout = Earnings.mean(paid, function (d) { return d.payout; });
         var maxDps = Math.max.apply(null, paid.map(function (d) { return d.dps; }));
         var streak = 0;
         for (var k = rows.length - 1; k >= 0; k--) { if (rows[k].dps > 0) streak++; else break; }
         items = [
           ['연속 배당', streak + '년'],
           ['DPS 성장률', (cagr >= 0 ? '+' : '') + cagr.toFixed(1) + '%'],
-          ['평균 배당성향', avgPayout.toFixed(1) + '%'],
+          ['평균 배당성향', Earnings.pct(avgPayout)],
           ['최고 DPS', Math.round(maxDps).toLocaleString('ko-KR') + '원']
         ];
       }
     } else if (period === 'annual') {
-      var a = company.annual, f = a[0], l = a[a.length - 1], n = a.length - 1;
-      var rc = n > 0 && f.rev ? (Math.pow(l.rev / f.rev, 1 / n) - 1) * 100 : 0;
-      var margin = a.reduce(function (s2, d) { return s2 + (d.rev ? d.op / d.rev * 100 : 0); }, 0) / a.length;
-      var payout = a.reduce(function (s2, d) { return s2 + (d.payout || 0); }, 0) / a.length;
+      var a = company.annual, f = a[0], l = a[a.length - 1], n = f && l.p - f.p;
+      var rc = n > 0 && f.rev > 0 && Number.isFinite(l.rev) ? (Math.pow(l.rev / f.rev, 1 / n) - 1) * 100 : null;
+      var margin = Earnings.mean(a, Earnings.margin);
+      var payout = Earnings.mean(a, function (d) { return d.payout; });
       var st = 0;
       for (var i = a.length - 1; i >= 0; i--) { if (a[i].dps > 0) st++; else break; }
       items = [
-        ['매출 CAGR', rc.toFixed(1) + '%'],
-        ['평균 영업이익률', margin.toFixed(1) + '%'],
-        ['평균 배당성향', payout.toFixed(1) + '%'],
+        ['매출 CAGR', Earnings.pct(rc)],
+        ['평균 영업이익률', Earnings.pct(margin)],
+        ['평균 배당성향', Earnings.pct(payout)],
         ['연속 배당', st + '년']
       ];
     } else {
-      var q = company.quarterly, lq = q[q.length - 1], yoy = q[Math.max(0, q.length - 5)];
-      var rg = yoy.rev ? (lq.rev / yoy.rev - 1) * 100 : 0;
-      var og = yoy.op ? (lq.op / yoy.op - 1) * 100 : 0;
-      var avgM = q.reduce(function (s2, d) { return s2 + (d.rev ? d.op / d.rev * 100 : 0); }, 0) / q.length;
+      var q = company.quarterly, lq = q[q.length - 1], yoy = Earnings.previous(q, lq);
       items = [
-        ['최근 분기 영업이익률', (lq.rev ? lq.op / lq.rev * 100 : 0).toFixed(1) + '%'],
-        ['매출 YoY', (rg >= 0 ? '+' : '') + rg.toFixed(1) + '%'],
-        ['영업이익 YoY', (og >= 0 ? '+' : '') + og.toFixed(1) + '%'],
-        ['10분기 평균 이익률', avgM.toFixed(1) + '%']
+        ['최근 분기 영업이익률', Earnings.pct(Earnings.margin(lq))],
+        ['매출 YoY', Earnings.growth(lq && lq.rev, yoy && yoy.rev)],
+        ['영업이익 YoY', Earnings.growth(lq && lq.op, yoy && yoy.op)],
+        [Math.min(q.length, 10) + '분기 평균 이익률', Earnings.pct(Earnings.mean(q.slice(-10), Earnings.margin))]
       ];
     }
     box.innerHTML = items.map(function (it) {
@@ -2225,7 +2131,7 @@
       body = rows.map(function (r) {
         return ['<td>' + r.label + '</td>',
           '<td>' + Math.round(r.dps).toLocaleString('ko-KR') + '</td>',
-          '<td>' + r.payout.toFixed(1) + '%</td>',
+          '<td>' + Earnings.pct(r.payout) + '</td>',
           '<td>' + Math.round(r.ni).toLocaleString('ko-KR') + '</td>'].join('');
       });
     } else if (period === 'annual') {
@@ -2237,7 +2143,7 @@
           '<td>' + fmtAmount(r.bar2, unit) + '</td>',
           '<td>' + (r.margin == null ? '-' : r.margin.toFixed(1) + '%') + '</td>',
           '<td>' + (r.partial ? '-' : Math.round(r.dps).toLocaleString('ko-KR')) + '</td>',
-          '<td>' + (r.partial ? '-' : r.payout.toFixed(1) + '%') + '</td>'].join('');
+          '<td>' + (r.partial ? '-' : Earnings.pct(r.payout)) + '</td>'].join('');
       });
     } else {
       var nq = rows.length && rows[0].noRev;
@@ -2263,7 +2169,7 @@
      상태 & 오케스트레이션
      ============================================================ */
   var state = {
-    company: MOCK['005930'],
+    company: null,
     period: 'annual',
     counts: { annual: 10, quarterly: 10, dividend: 10 },
     showLine: { annual: true, quarterly: true, dividend: true },
@@ -2807,6 +2713,7 @@
   }
 
   function refresh() {
+    if (!state.company) return;
     fillRangeOptions();
     state.rows = rowsInRange();
 
@@ -2925,6 +2832,7 @@
   }
 
   function drawPreview() {
+    if (!state.company) return;
     var ctx = canvas.getContext('2d');
     drawCard(ctx, state);
     drawSelection(ctx);
@@ -3044,16 +2952,7 @@
     closeSuggest();
     qInput.value = '';
     qInput.blur();
-    var btn = document.getElementById('btn-load');
-    btn.disabled = true;
-    Adapter.load(hit.code).then(function (c) {
-      btn.disabled = false;
-      if (!c) { alert('데이터 파일을 불러오지 못했습니다.'); return; }
-      if (!c.market) { c.market = hit.market || ''; c.sector = hit.sector || ''; }
-      state.company = c;
-      applyLogoColor();
-      refresh();
-    });
+    companyLoader.select(hit);
   }
 
   function closeSuggest() {
@@ -3208,6 +3107,7 @@
   });
 
   document.getElementById('btn-png').addEventListener('click', function () {
+    if (!state.company || !state.rows.length) return;
     var SCALE = 3;
     var off = document.createElement('canvas');
     off.width = CW * SCALE; off.height = CH * SCALE;
@@ -3216,6 +3116,7 @@
     var snap = Object.assign({}, state, { guide: false });
     drawCard(octx, snap);
     off.toBlob(function (blob) {
+      if (state.company !== snap.company) return;
       if (!blob) { alert('이미지를 만들지 못했습니다. 새로고침 후 다시 시도해주세요.'); return; }
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -3226,6 +3127,7 @@
   });
 
   document.getElementById('btn-csv').addEventListener('click', function () {
+    if (!state.company || !state.rows.length) return;
     var rows = state.rows;
     var head, line;
     if (state.period === 'dividend') {
@@ -3248,32 +3150,19 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
   });
 
+  var companyLoader = Earnings.loader(Adapter, state, renderEmpty, function () {
+    applyLogoColor();
+    refresh();
+  });
   setupColorPicker(refresh);
   document.getElementById('q').value = '';
   Adapter.init().then(function (idx) {
-    var pill = document.getElementById('src-pill');
-    var n = (Adapter.index || []).length;
-    if (Adapter.source === 'dart') {
-      pill.textContent = badgeText(idx, n);
-      var qs = (location.search.match(/[?&]code=(\d[0-9A-Z]{5})/) || [])[1];
-      var first = (qs && Adapter.match(qs)) || Adapter.match('삼성전자') || Adapter.index[0];
-      if (first) {
-        document.getElementById('q').value = '';
-        return Adapter.load(first.code).then(function (c) {
-          if (c) state.company = c;
-          applyLogoColor();
-          refresh();
-        });
-      }
-    } else {
-      pill.textContent = '샘플 데이터';
-    }
-    refresh();
+    companyLoader.start(idx, '삼성전자', badgeText);
   });
 })();
 </script>
 <script src="./allsearch.js?v=1209n"></script>
-<script src="./health.js?v=1220c" defer></script>
-<script src="./card-ratio.js?v=1220b"></script>
+<script src="./health.js?v=1221a" defer></script>
+<script src="./card-ratio.js?v=1221c"></script>
 </body>
 </html>

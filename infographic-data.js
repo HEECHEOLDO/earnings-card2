@@ -325,7 +325,7 @@
   var D = {}, ONLY = window.__IG_ONLY || '';
   function loadAll() {
     return Promise.all([J('./data/mcap.json'), J('./data/mcap_us.json'), J('./data/rank.json'), J('./data/fx.json')]).then(function (r) {
-      D.kr = r[0]; D.us = r[1]; D.rank = r[2]; D.fx = (r[3] && r[3].usdkrw) || 1380; D.fxDay = (r[3] && r[3].asof) || '';
+      D.kr = r[0]; D.us = r[1]; D.rank = r[2]; D.fx = r[3] && Number.isFinite(r[3].usdkrw) && r[3].usdkrw > 0 ? r[3].usdkrw : null; D.fxDay = (r[3] && r[3].asof) || '';
       D.st = (D.kr && D.kr.stocks) || {};
       D.inds = ((D.kr && D.kr.groups && D.kr.groups.industry) || []).slice().sort(function (a, b) { return b.sum - a.sum; });
       D.total = D.inds.reduce(function (s, g) { return s + g.sum; }, 0);
@@ -708,6 +708,7 @@
       });
     } },
     { id: 'compare', name: '크기 비교', icon: '◯', build: function () {
+      if (!D.fx) return Promise.reject(new Error('환율 자료를 확인할 수 없습니다.'));
       var us = D.us.stocks, topUS = Object.keys(us).filter(function (k) { return us[k].c; }).sort(function (a, b) { return us[b].c - us[a].c; })[0];
       var big = us[topUS].c * 1e8 * D.fx / 1e12, kr = D.total / 1e4, sam = D.st['005930'].c / 1e4, hy = D.st['000660'].c / 1e4;
       var nm = ko(topUS, us[topUS].n), n = Object.keys(D.st).length, r1000 = Math.floor(n / 100) * 100;
@@ -726,6 +727,7 @@
     { id: 'sankey', name: '돈의 흐름', icon: '⤳', opts: function () { return SANKEY_OPTS(); }, build: function (key) {
       var us = key.slice(0, 3) === 'us:', ul = key.slice(0, 3) === 'ul:', code = key.slice(3);
       var won = function (v) { var a = Math.abs(v); return (v < 0 ? '-' : '') + (a >= 1e4 ? (a / 1e4).toFixed(a >= 1e6 - 500 ? 0 : 1) + '조' : a < 9.95 && a >= 0.05 ? a.toFixed(1).replace(/\.0$/, '') + '억' : Math.round(a).toLocaleString() + '억'); };   // 10억 아래는 소수 한 자리 (0.5억을 1억으로 올리지 않게)   // 1~99.9조는 소수 한 자리, 100조부터는 정수
+      if (us && !D.fx) return Promise.reject(new Error('환율 자료를 확인할 수 없습니다.'));
       var money = us ? function (v) { return won(v * D.fx / 100); } : won;      // 해외: 백만달러 × 오늘 환율 → 억원
       // 세부 손익(data/flow)이 있으면 매출원가·판관비·연구개발비·법인세까지 나눈 그림으로
       return JJ('./data/flow/' + code + '.json').then(function (f) {
@@ -949,6 +951,7 @@
       });
     } },
     { id: 'rivals', name: '한미 맞수 비교', icon: '⚖', build: function () {
+      if (!D.fx) return Promise.reject(new Error('환율 자료를 확인할 수 없습니다.'));
       var P = [['AI 반도체', 'NVDA', '000660'], ['스마트폰', 'AAPL', '005930'], ['자동차', 'TSLA', '005380'], ['검색·포털', 'GOOGL', '035420'], ['메신저·SNS', 'META', '035720'], ['은행', 'JPM', '105560']];
       var J2 = function (v) { return v >= 100 ? Math.round(v).toLocaleString() + '조' : v.toFixed(1) + '조'; };
       var pairs = P.filter(function (p) { return D.us.stocks[p[1]] && D.st[p[2]]; }).map(function (p) {
@@ -2382,12 +2385,16 @@
       drawOpts(c); drawCfg(c);
       var keyOf = function () { return id + (list ? '|' + sel[id] : '') + (CFG[id] ? '|' + JSON.stringify(CFG[id]) : '') + (id === 'sankey' && window.__flowCum ? '|cum' : ''); }, key = keyOf();
       try { history.replaceState(null, '', '?k=' + id + (list ? '&o=' + encodeURIComponent(sel[id]) : '')); } catch (e) { /* 미리보기 */ }
+      last = null;
+      $('c-dl').disabled = true;
       $('c-hint').textContent = '그리는 중…';
       (cache[key] || (cache[key] = c.build(list ? sel[id] : undefined))).then(function (r) {
         if (cur !== id || key !== keyOf()) return;
         // 카드 아래 한 줄은 날짜만, 제목 아래 회색 설명 줄은 넣지 않는다
         var a = r.asof || (id === 'voronoi' ? D.us.asof : D.asof) || '', p = a.split('-');
         r.o.h2 = ''; r.o.note = ''; r.o.src = r.noSrc ? '' : r.src || (p.length === 3 ? "'" + p[0].slice(2) + '년 ' + (+p[1]) + '월 ' + (+p[2]) + '일 ' + (r.tail || '종가 기준') : '');
+        cv.parentElement.classList.remove('no-data');
+        $('c-dl').disabled = false;
         last = r; last.name = c.name + (list ? '_' + list.filter(function (o) { return o[0] === sel[id]; })[0][1] : '');
         if (!r.auto) r.auto = { k: '', h: (EMOJI[id] ? EMOJI[id] + ' ' : '') + (TITLE[id] ? TITLE[id](list ? sel[id] : undefined, r) : r.o.h1) };   // 빨간 윗줄은 쓰지 않는다 · 앞에 이모지
         r.auto.src = r.o.src;
@@ -2398,6 +2405,9 @@
         fillInputs();
         draw(); $('c-hint').textContent = c.name + ' · 최신 자료로 방금 다시 계산했어요. 제목과 왼쪽 아래 글은 직접 고칠 수 있어요.';
       }).catch(function (e) {
+        if (cur !== id || key !== keyOf()) return;
+        cv.parentElement.classList.add('no-data');
+        $('c-dl').disabled = true;
         delete cache[key]; last = null; try { console.error('draw-fail', e && e.stack); } catch (_) {} $('c-hint').textContent = '이 카드를 그리지 못했어요 (' + (e && e.message || e) + ').';
         X.setTransform(1, 0, 0, 1, 0, 0); window.__vc.grainOnly(X); X.fillStyle = '#6B7078'; X.font = "800 40px 'Noto Sans KR', sans-serif"; X.textAlign = 'center'; X.fillText((e && e.message) || '자료 준비 중', 540, 680);
       });

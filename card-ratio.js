@@ -233,14 +233,14 @@
     var im = new Image(); im.onload = function () { IMG.src = im.src; busy = Date.now(); }; im.src = url;
   }
   function poke() {
-    if (cur === '45' || !BTN) return;
+    if (cur === '45' || !BTN || BTN.disabled) return;
     if (CAP) { pend = 1; return; }
     if (Date.now() - busy < 700) return;
     clearTimeout(tmr); tmr = setTimeout(refresh, 450);
   }
   var pend = 0;
   function refresh() {
-    if (cur === '45' || !BTN) return;
+    if (cur === '45' || !BTN || BTN.disabled) return;
     if (CAP) { pend = 1; return; }                // 만드는 중이면 끝난 뒤 한 번 더
     var tok = CAP = Date.now(); busy = tok; pend = 0;
     try { BTN.click(); } catch (e) { CAP = 0; }
@@ -268,6 +268,16 @@
       Object.keys(R).map(function (k) { return '<option value="' + k + '"' + (k === cur ? ' selected' : '') + '>' + R[k][2] + ' (' + R[k][0] + '×' + R[k][1] + ')' + (k === '45' ? ' · 기본' : k === '11' ? ' · 출처 없이' : '') + '</option>'; }).join('') + '</select>';
     btn.parentNode.insertBefore(w, btn);
     BTN = btn;
+    // 자료를 다시 받는 동안에는 직전 종목의 미리보기를 남기지 않는다.
+    new MutationObserver(function () {
+      if (cur === '45') return;
+      if (btn.disabled) {
+        if (IMG) IMG.removeAttribute('src');
+      } else {
+        clearTimeout(tmr);
+        tmr = setTimeout(refresh, 450);
+      }
+    }).observe(btn, { attributes: true, attributeFilter: ['disabled'] });
     DISP = ['card', 'card-canvas', 'cv'].map(function (id) { return document.getElementById(id); }).filter(function (c) { return c && c.tagName === 'CANVAS'; })[0] || null;
     var note = document.createElement('div'); note.style.cssText = 'font-size:12px;opacity:.7;margin:-2px 0 6px'; note.textContent = '4:5 가 아니면 미리보기도 그 비율로 보여요 · 사진 위치 옮기기는 4:5 에서';
     btn.parentNode.insertBefore(note, btn);

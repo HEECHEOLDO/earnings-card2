@@ -1703,7 +1703,7 @@
         });
         var n = Object.keys(j.items || {}).length;
         document.getElementById('src-note').textContent =
-          '조정종가 기준 총수익률 (배당·액면분할 반영) · ' +
+          '국내 배당 제외 · 해외 배당 재투자 포함 · ' +
           n.toLocaleString('ko-KR') + '종목 · ' + (j.updated || '');
       })
       .catch(function () {
@@ -1953,9 +1953,9 @@
   refresh();
 })();
 </script>
-<script src="./health.js?v=1220c" defer></script>
+<script src="./health.js?v=1221a" defer></script>
 <script>window.CARD_RATIO_BIGTITLE = false; window.CARD_RATIO_TB = 230;</script>
-<script src="./card-ratio.js?v=1220b"></script>
+<script src="./card-ratio.js?v=1221c"></script>
 <script src="./card-video.js?v=1130a"></script>
 </body>
 </html>

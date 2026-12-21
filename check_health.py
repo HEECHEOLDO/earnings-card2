@@ -118,6 +118,46 @@ def extra_note(key):
     return ""
 
 
+def file_issues(key):
+    """화면이 참조하는 목록과 실제 파일을 대조한다. 수집이나 외부 요청은 하지 않는다."""
+    if key in ("chart_kr", "chart_us"):
+        market = key.split("_")[1]
+        if market == "kr":
+            index = (jload("data/anchor.json") or {}).get("kr") or {}
+        else:
+            index = jload("data/chart/us_list.json") or {}
+        codes = set(index.get("items") or {}) | set(index.get("young") or [])
+        folder = "data/chart/" + market
+        chart = True
+    elif key in ("kr", "us", "unlisted", "audit"):
+        folder = {"kr": "data", "us": "data/us"}.get(key, "data/unlisted")
+        rows = (jload(folder + "/index.json") or {}).get("companies") or []
+        codes = {row.get("code") for row in rows if key in ("kr", "us")
+                 or bool(row.get("annual_only")) == (key == "audit")}
+        chart = False
+    else:
+        return ""
+    if not codes:
+        return "대상 목록 확인 필요"
+    bad = []
+    for code in codes:
+        if not isinstance(code, str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9.-]*", code):
+            bad.append("코드 오류")
+            continue
+        d = jload(os.path.join(folder, code + ".json"))
+        valid = isinstance(d, dict)
+        if valid and chart:
+            valid = any(isinstance(d.get(k), list) and d[k] for k in ("d", "w"))
+        elif valid:
+            valid = d.get("code") == code and any(
+                isinstance(d.get(k), list) and d[k] for k in ("annual", "quarterly"))
+        if not valid:
+            bad.append(code)
+    if not bad:
+        return ""
+    return "종목 파일 확인 필요 %d개 (%s)" % (len(bad), ", ".join(sorted(bad)[:3]))
+
+
 def freshness():
     out = []
     w = jload("data/watchdog.json", {}) or {}
@@ -137,6 +177,13 @@ def freshness():
                "bad": "%d일째 수집 기록 없음 — 수집이 멈춘 것 같습니다" % n}[st]
         out.append({"key": key, "name": name, "page": page, "last": d.isoformat(),
                     "days": n, "status": st, "msg": msg, "note": extra_note(key)})
+    for item in out:
+        issue = file_issues(item["key"])
+        if issue:
+            if item["status"] == "ok":
+                item.update(status="warn", msg=issue)
+            else:
+                item["msg"] += " · " + issue
     return out
 
 

@@ -237,7 +237,7 @@
         <p class="note" id="rv-note"></p>
         <canvas id="rv-cv" style="display:none;width:100%;max-width:360px;margin-top:10px;border-radius:12px"></canvas>
       </details>
-      <p class="note">해마다 <b>마지막 거래일</b>의 시가총액 순위입니다. 우선주·스팩은 빼고 셉니다. '현재'는 가장 최근 거래일 기준이고 매일 바뀝니다. 로고가 없는 회사는 이름으로 표시합니다.</p>
+      <p class="note" id="rank-note">해마다 <b>마지막 거래일</b>의 시가총액 순위입니다. 우선주·스팩은 빼고 셉니다. '현재'는 가장 최근 거래일 기준이고 매일 바뀝니다. 로고가 없는 회사는 이름으로 표시합니다.</p>
     </div>
   </div>
 </div>
@@ -457,6 +457,9 @@
   }
   function autoText() {
     var mk = $('mk').value, hi = $('hi').value;
+    var note = $('rank-note');
+    if (!note.dataset.market) note.dataset.market = note.textContent;
+    note.textContent = mk === 'ul' ? '비상장 기업의 사업연도별 매출 순위입니다.' : note.dataset.market;
     $('title').value = MK_NAME[mk] + (mk === 'ul' ? ' 매출 순위' : ' 시총 순위');
     $('sub').value = '';                       // 아래 줄은 비워 둔다 (직접 적으면 나온다)
   }
@@ -939,7 +942,7 @@
     .then(draw);
 })();
 </script>
-<script src="./health.js?v=1220c" defer></script>
-<script src="./card-ratio.js?v=1220b"></script>
+<script src="./health.js?v=1221a" defer></script>
+<script src="./card-ratio.js?v=1221c"></script>
 </body>
 </html>
