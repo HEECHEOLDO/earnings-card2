@@ -313,7 +313,7 @@
     X.textBaseline = 'middle'; X.lineWidth = 1;
     [15, 20, 30, 40, 50, 70].filter(function (t) { return t >= ylo && t <= yhi; }).forEach(function (t) { var yy = ly(t); X.strokeStyle = T.rule; X.beginPath(); X.moveTo(x0, yy); X.lineTo(x1, yy); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'right'; X.fillText(t + '%', x0 - 10, yy); });
     [10, 20, 30, 40, 60].forEach(function (v) { var xx = lx(v); X.strokeStyle = T.rule; X.beginPath(); X.moveTo(xx, top); X.lineTo(xx, bot); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'center'; X.fillText(v + '년', xx, bot + 24); });
-    X.fillStyle = T.ink; X.font = font(800, 21); X.textAlign = 'left'; X.fillText('↑ 연평균 수익률', x0, top - 22); X.textAlign = 'right'; X.fillText('운용한 기간 →', x1, bot + 54);
+    X.fillStyle = T.ink; X.font = font(800, 21); X.textAlign = 'left'; X.fillText('↑ 연평균 수익률', L, top - 22);   /* 세로축 눈금 숫자와 같은 왼쪽 선에 맞춤 */ X.textAlign = 'right'; X.fillText('운용한 기간 →', x1, bot + 54);
     var rr0 = 31, boxes = pts.map(function (p) { var cx = lx(p.yrs), cy = ly(p.r); return { x0: cx - rr0, x1: cx + rr0, y0: cy - rr0, y1: cy + rr0 }; });
     pts.forEach(function (p) { p.cx = lx(p.yrs); p.cy = ly(p.r); });
     for (var it = 0; it < 40; it++) {          // 원끼리 겹치면 조금씩 밀어 낸다 (가까운 회사 두 곳 — 루안·냅 등)
@@ -324,13 +324,16 @@
       }
       if (!moved) break;
     }
-    boxes = pts.map(function (p) { return { x0: p.cx - rr0, x1: p.cx + rr0, y0: p.cy - rr0, y1: p.cy + rr0 }; });
+    boxes = pts.map(function (p) { return { x0: p.cx - rr0, x1: p.cx + rr0, y0: p.cy - rr0, y1: p.cy + rr0, cx: p.cx, cy: p.cy }; });
+    var touch = function (q, b) {              /* 얼굴은 동그라미 그대로 따진다 (네모로 따지면 모서리 빈 곳도 막혀 이름표가 밀려난다) */
+      if (q.cx === undefined) return !(b.x1 < q.x0 || b.x0 > q.x1 || b.y1 < q.y0 || b.y0 > q.y1);
+      var gx = Math.max(b.x0 - q.cx, 0, q.cx - b.x1), gy = Math.max(b.y0 - q.cy, 0, q.cy - b.y1); return gx * gx + gy * gy < (rr0 + 2) * (rr0 + 2); };
     pts.forEach(function (p) {   // 원
       if (p.face) { X.save(); X.beginPath(); X.arc(p.cx, p.cy, rr0, 0, 7); X.clip(); X.drawImage(p.face, p.cx - rr0, p.cy - rr0, 2 * rr0, 2 * rr0); X.restore(); return; }   /* 직접 그린 캐릭터 얼굴 (img/legends) */
       X.fillStyle = o.c || '#2E9E6B'; X.beginPath(); X.arc(p.cx, p.cy, rr0, 0, 7); X.fill();
       X.fillStyle = '#ffffff'; X.font = font(900, 17); X.textAlign = 'center'; X.fillText(p.e, p.cx, p.cy + 1);
     });
-    var hit = function (b) { return boxes.some(function (q) { return !(b.x1 < q.x0 || b.x0 > q.x1 || b.y1 < q.y0 || b.y0 > q.y1); }) || b.x0 < x0 + 4 || b.x1 > R + 20 || b.y0 < top - 40 || b.y1 > bot; };
+    var hit = function (b) { return boxes.some(function (q) { return touch(q, b); }) || b.x0 < x0 + 4 || b.x1 > R + 20 || b.y0 < top - 40 || b.y1 > bot; };
     var cross = function (p, b) {             // 이름표까지 잇는 선이 다른 원을 지나가나
       var tx = Math.max(b.x0, Math.min(p.cx, b.x1)), ty = b.y0 > p.cy ? b.y0 : b.y1;
       return pts.some(function (q) { if (q === p) return false; var vx = tx - p.cx, vy = ty - p.cy, L2 = vx * vx + vy * vy || 1, t = Math.max(0, Math.min(1, ((q.cx - p.cx) * vx + (q.cy - p.cy) * vy) / L2));
@@ -338,7 +341,7 @@
         labs.some(function (q) { for (var k = 1; k < 20; k++) { var px = p.cx + (tx - p.cx) * k / 20, py = p.cy + (ty - p.cy) * k / 20; if (px > q.x0 && px < q.x1 && py > q.y0 && py < q.y1) return true; } return false; });   /* 다른 이름표도 지나가지 않게 */
     }, labs = [];
     var gap = function (q, b) { var gx = Math.max(b.x0 - q.cx, 0, q.cx - b.x1), gy = Math.max(b.y0 - q.cy, 0, q.cy - b.y1); return Math.sqrt(gx * gx + gy * gy) - rr0; };
-    var closer = function (p, b) { var me = gap(p, b); return pts.some(function (q) { return q !== p && gap(q, b) < me + 10; }); };   /* 붙인 이름표가 남의 얼굴에 더 가까우면 헷갈리니 안 씀 */
+    var closer = function (p, b) { var me = gap(p, b); return pts.some(function (q) { return q !== p && gap(q, b) < me + 1; }); };   /* 붙인 이름표가 남의 얼굴에 더 가까우면 헷갈리니 안 씀 */
     var base0 = boxes.slice();
     function place(order) {                    // 이름표 자리 정하기 (그리지 않고) — 차례를 바꿔 가며 가장 좋은 배치를 고른다
       boxes = base0.slice(); labs = []; var res = [], fail = 0, far = 0, dsum = 0;
@@ -369,7 +372,7 @@
     }
     var ov = function (a, b) { return !(a.x1 < b.x0 || a.x0 > b.x1 || a.y1 < b.y0 || a.y0 > b.y1); };
     function okBox(b, p, skip) {
-      if (base0.some(function (q) { return ov(q, b); }) || b.x0 < x0 + 4 || b.x1 > R + 20 || b.y0 < top - 40 || b.y1 > bot || closer(p, b)) return false;
+      if (base0.some(function (q) { return touch(q, b); }) || b.x0 < x0 + 4 || b.x1 > R + 20 || b.y0 < top - 40 || b.y1 > bot || closer(p, b)) return false;
       return !best.res.some(function (e) { return skip.indexOf(e) < 0 && ov(e[2], b); });
     }
     for (var pass = 0; pass < 3; pass++) best.res.forEach(function (e) {
@@ -377,7 +380,7 @@
       var p = e[0], done = false;
       nearC(p).some(function (cn) {
         var block = best.res.filter(function (f) { return f !== e && ov(f[2], cn.b); });
-        if (base0.some(function (q) { return ov(q, cn.b); }) || cn.b.x0 < x0 + 4 || cn.b.x1 > R + 20 || cn.b.y0 < top - 40 || cn.b.y1 > bot || closer(p, cn.b)) return false;
+        if (base0.some(function (q) { return touch(q, cn.b); }) || cn.b.x0 < x0 + 4 || cn.b.x1 > R + 20 || cn.b.y0 < top - 40 || cn.b.y1 > bot || closer(p, cn.b)) return false;
         if (!block.length) { e[1] = cn.c; e[2] = cn.b; e[3] = false; return (done = true); }
         if (block.length > 1) return false;
         var q = block[0], keep = [q[1], q[2], q[3]]; q[2] = { x0: -1e4, x1: -1e4, y0: -1e4, y1: -1e4 };   // 막는 이름표를 잠시 빼고
