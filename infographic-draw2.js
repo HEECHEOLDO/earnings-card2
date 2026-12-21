@@ -307,8 +307,9 @@
   function legendmap(X, o) {
     var R = X.__cardR || R0; head(X, o);
     var top = TOP + 30, bot = BOT - 70, x0 = L + 58, x1 = R - 10, pts = o.pts;
-    var SV = true, NF = 23, SF = 17;   /* 이름 크게·굵게, 숫자 작게 · 세로 눈금 줄이고 옅게 · 바탕색 설명 (B안) */
-    var mk = false, qd = true;   /* 25년·20% 칸 나누기 (시장 평균선은 사용자 요청으로 뺌) */
+    var KZ = (X.__cardR || R0) > 1300 ? 1.3 : 1;   /* 16:9·7:5 처럼 넓은 카드는 세로가 줄어 얼굴·글자가 작아지니 키운다 */
+    var SV = true, NF = 23, SF = 17, LH = Math.round(46 * KZ);   /* 글자는 비율 틀이 알아서 키운다 — 얼굴과 줄 높이만 */   /* 이름 크게·굵게, 숫자 작게 · 세로 눈금 줄이고 옅게 · 바탕색 설명 (B안) */
+    var mk = !!o.mk, qd = true;   /* mk: S&P 500 선 (옵션) */   /* 25년·20% 칸 나누기 (시장 평균선은 사용자 요청으로 뺌) */
     var ylo = mk ? 9 : 12, yhi = Math.max(40, Math.max.apply(null, pts.map(function (p) { return p.r; })) * 1.08);   /* 세로도 로그 — 66% 한 명 때문에 나머지가 눌리지 않게 */
     var lx = function (v) { return x0 + (Math.log(v) - Math.log(8)) / (Math.log(70) - Math.log(8)) * (x1 - x0); };
     var ly = function (v) { return bot - (Math.log(v) - Math.log(ylo)) / (Math.log(yhi) - Math.log(ylo)) * (bot - top); };
@@ -316,7 +317,7 @@
     [15, 20, 30, 40, 50, 70].filter(function (t) { return t >= ylo && t <= yhi; }).forEach(function (t) { var yy = ly(t); X.strokeStyle = T.rule; X.beginPath(); X.moveTo(x0, yy); X.lineTo(x1, yy); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'right'; X.fillText(t + '%', x0 - 10, yy); });
     (SV ? [10, 20, 30, 60] : [10, 20, 30, 40, 60]).forEach(function (v) { var xx = lx(v); X.strokeStyle = T.rule; if (SV) X.globalAlpha = 0.55; X.beginPath(); X.moveTo(xx, top); X.lineTo(xx, bot); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'center'; X.fillText(v + '년', xx, bot + 24); }); X.globalAlpha = 1;
     X.fillStyle = T.ink; X.font = font(800, 21); X.textAlign = 'left'; X.fillText('↑ 연평균 수익률', L, top - 22);   /* 세로축 눈금 숫자와 같은 왼쪽 선에 맞춤 */ X.textAlign = 'right'; X.fillText('운용한 기간 →', x1, bot + 54);
-    var rr0 = 31, boxes = pts.map(function (p) { var cx = lx(p.yrs), cy = ly(p.r); return { x0: cx - rr0, x1: cx + rr0, y0: cy - rr0, y1: cy + rr0 }; });
+    var rr0 = Math.round(31 * KZ), boxes = pts.map(function (p) { var cx = lx(p.yrs), cy = ly(p.r); return { x0: cx - rr0, x1: cx + rr0, y0: cy - rr0, y1: cy + rr0 }; });
     pts.forEach(function (p) { p.cx = lx(p.yrs); p.cy = ly(p.r); });
     for (var it = 0; it < 40; it++) {          // 원끼리 겹치면 조금씩 밀어 낸다 (가까운 회사 두 곳 — 루안·냅 등)
       var moved = false;
@@ -355,14 +356,14 @@
     }
     if (mk) {   /* 같은 기간 시장 평균 (S&P 500 1965~2024 연 10.4% · 버크셔 2024 주주서한) */
       var my = ly(10.4); X.strokeStyle = '#E25C4A'; X.lineWidth = 2.5; X.setLineDash([10, 7]); X.beginPath(); X.moveTo(x0, my); X.lineTo(x1, my); X.stroke(); X.setLineDash([]);
-      X.font = font(800, 19); X.fillStyle = '#E25C4A'; X.textAlign = 'right'; X.textBaseline = 'bottom'; X.fillText('시장 평균 S&P 500 연 10.4% (1965~2024 · 배당 포함)', x1, my - 6); X.textBaseline = 'middle';
-      var mw = X.measureText('시장 평균 S&P 500 연 10.4% (1965~2024 · 배당 포함)').width; boxes.push({ x0: x1 - mw, x1: x1, y0: my - 30, y1: my + 2 });
+      X.font = font(800, 19); X.fillStyle = '#E25C4A'; X.textAlign = 'right'; X.textBaseline = 'bottom'; X.lineJoin = 'round'; X.lineWidth = 7; X.strokeStyle = '#fafaf8'; X.strokeText('S&P 500 연 10.4% (1965~2024 · 배당 포함)', x1, my - 6); X.fillText('S&P 500 연 10.4% (1965~2024 · 배당 포함)', x1, my - 6); X.textBaseline = 'middle';
+      var mw = X.measureText('S&P 500 연 10.4% (1965~2024 · 배당 포함)').width; boxes.push({ x0: x1 - mw, x1: x1, y0: my - 30, y1: my + 2 });
     }
     var base0 = boxes.slice();
     function place(order) {                    // 이름표 자리 정하기 (그리지 않고) — 차례를 바꿔 가며 가장 좋은 배치를 고른다
       boxes = base0.slice(); labs = []; var res = [], fail = 0, far = 0, dsum = 0;
       order.forEach(function (p) {
-        X.font = font(SV ? 900 : 800, NF); var w1 = X.measureText(p.n).width; X.font = font(700, SF); var sub = p.r + '% · ' + p.yrs + '년', w2 = X.measureText(sub).width, w = Math.max(w1, w2), h = 46;
+        X.font = font(SV ? 900 : 800, NF); var w1 = X.measureText(p.n).width; X.font = font(700, SF); var sub = p.r + '% · ' + p.yrs + '년', w2 = X.measureText(sub).width, w = Math.max(w1, w2), h = LH;
       var cand = [], g = 6;                     /* 원 바로 옆 (붙여서) — 오른쪽·왼쪽은 위아래로, 위·아래는 좌우로 밀어 보며 */
       for (var sl = 0; sl <= 8; sl++) { var f = sl / 8, dy = (f - 0.5) * (h + 2 * rr0) * 0.9, dx = (f - 0.5) * (w + 2 * rr0) * 0.9;
         cand.push([p.cx + rr0 + g + 3, p.cy - h / 2 + dy], [p.cx - rr0 - g - 3 - w, p.cy - h / 2 + dy],   /* 옆 자리는 이름표 여백(10)보다 조금 더 띄워야 제 얼굴과 부딪치지 않는다 */
@@ -381,7 +382,7 @@
     var best = null; orders.forEach(function (od) { var r1 = place(od); if (!best || r1.score < best.score) best = r1; });
     /* 마무리: 선으로 이은 이름표를 얼굴 옆으로 — 막는 이름표 하나를 다른 옆자리로 옮겨 자리를 만든다 */
     function nearC(p) {
-      X.font = font(SV ? 900 : 800, NF); var w = X.measureText(p.n).width; X.font = font(700, SF); w = Math.max(w, X.measureText(p.r + '% · ' + p.yrs + '년').width); var h = 46, g = 6, out = [];
+      X.font = font(SV ? 900 : 800, NF); var w = X.measureText(p.n).width; X.font = font(700, SF); w = Math.max(w, X.measureText(p.r + '% · ' + p.yrs + '년').width); var h = LH, g = 6, out = [];
       for (var sl = 0; sl <= 8; sl++) { var f = sl / 8, dy = (f - 0.5) * (h + 2 * rr0) * 0.9, dx = (f - 0.5) * (w + 2 * rr0) * 0.9;
         out.push([p.cx + rr0 + g + 3, p.cy - h / 2 + dy], [p.cx - rr0 - g - 3 - w, p.cy - h / 2 + dy], [p.cx - w / 2 + dx, p.cy - rr0 - g - h], [p.cx - w / 2 + dx, p.cy + rr0 + g]); }
       return out.map(function (c) { return { c: c, b: { x0: c[0] - 7, x1: c[0] + w + 7, y0: c[1] - 1, y1: c[1] + h + 1 }, d: Math.abs(c[1] + h / 2 - p.cy) + Math.abs(c[0] + w / 2 - p.cx) * 0.3 }; }).sort(function (a, b) { return a.d - b.d; });
@@ -411,7 +412,7 @@
       if (e[3]) { X.strokeStyle = T.soft; X.lineWidth = 1.2; var tx2 = Math.max(b.x0, Math.min(p.cx, b.x1)), ty2 = b.y0 > p.cy ? b.y0 : b.y1, vl = Math.sqrt((tx2 - p.cx) * (tx2 - p.cx) + (ty2 - p.cy) * (ty2 - p.cy)) || 1;
         X.beginPath(); X.moveTo(p.cx + (tx2 - p.cx) / vl * (rr0 + 2), p.cy + (ty2 - p.cy) / vl * (rr0 + 2)); X.lineTo(tx2, ty2); X.stroke(); }
       X.textAlign = 'left'; X.textBaseline = 'middle'; X.lineJoin = 'round'; X.lineWidth = 7; X.strokeStyle = '#fafaf8';   /* 글자 둘레를 바탕색으로 감싸 눈금선·기준선이 글자를 지나가지 않게 */
-      X.font = font(SV ? 900 : 800, NF); X.strokeText(p.n, c[0], c[1] + 12); X.fillStyle = T.ink; X.fillText(p.n, c[0], c[1] + 12); X.font = font(700, SF); X.strokeText(e[4], c[0], c[1] + 36); X.fillStyle = o.c || '#2E9E6B'; X.fillText(e[4], c[0], c[1] + 36);
+      X.font = font(SV ? 900 : 800, NF); X.strokeText(p.n, c[0], c[1] + LH * 0.26); X.fillStyle = T.ink; X.fillText(p.n, c[0], c[1] + LH * 0.26); X.font = font(700, SF); X.strokeText(e[4], c[0], c[1] + LH * 0.78); X.fillStyle = o.c || '#2E9E6B'; X.fillText(e[4], c[0], c[1] + LH * 0.78);
     });
     if (SV) {   /* 바탕색 설명: 운용 방식 */
       var LG = [['#CFE3F5', '공모펀드'], ['#F6E7B8', '헤지펀드'], ['#CFE8DA', '투자조합'], ['#E9D9F2', '회사·기금']], lx2 = L; X.textBaseline = 'middle'; X.font = font(700, 19); X.textAlign = 'left';
