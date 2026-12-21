@@ -1,21 +1,27 @@
-"""시험 (출력만): 비상장 후보 회사의 DART 회사코드·상장 여부·최근 감사보고서"""
-import io, json, os, time, urllib.parse, urllib.request, zipfile, xml.etree.ElementTree as ET
-K = os.environ["DART_API_KEY"]
-z = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen("https://opendart.fss.or.kr/api/corpCode.xml?crtfc_key=" + K, timeout=60).read()))
-root = ET.fromstring(z.read(z.namelist()[0]))
-rows = [(e.findtext("corp_code"), e.findtext("corp_name"), (e.findtext("stock_code") or "").strip()) for e in root.iter("list")]
-N = ["SK매직","에스케이매직","디스이즈네버댓","팀블라인드","닥터나우","폭스바겐그룹코리아","할리스에프앤비","핫시즌","뤼이드","부릉","서브웨이인터내셔날","한화이글스","케이티스포츠","에이치디현대축구단","울산에이치디","케이티위즈","씨제이씨지브이","롯데컬처웍스","메가박스중앙","씨제이이엔엠스튜디오스","티빙","콘텐츠웨이브","왓챠","라이엇게임즈코리아","에이블리코퍼레이션","오늘의집","버킷플레이스","엘지유플러스","에스케이텔레콤","케이티","카카오페이","카카오뱅크","교보생명보험","미래에셋생명","토스인슈어런스","토스플레이스","토스페이먼츠","컬리페이","네이버파이낸셜","배민","우아한형제들","쿠팡이츠서비스","쿠팡페이","쿠팡풀필먼트서비스"]
-for n in N:
-    hit = [r for r in rows if r[1] == n] or [r for r in rows if r[1].replace("(주)", "").replace("주식회사", "").strip() == n]
-    if not hit:
-        part = [r for r in rows if n in r[1]][:4]
-        print("## MISS", n, part, flush=True); continue
-    for cc, nm, sc in hit[:2]:
-        last = ""
-        try:
-            j = json.loads(urllib.request.urlopen("https://opendart.fss.or.kr/api/list.json?" + urllib.parse.urlencode({"crtfc_key": K, "corp_code": cc, "bgn_de": "20250101", "pblntf_ty": "F", "page_count": 3}), timeout=30).read())
-            last = [(x["rcept_dt"], x["report_nm"]) for x in j.get("list", [])][:2]
-        except Exception as e:
-            last = "ERR %s" % e
-        print("## HIT", n, cc, nm, "상장" if sc else "비상장", sc, last, flush=True)
-        time.sleep(0.3)
+"""시험 (출력만): 새 비상장사 로고 후보 — 위키데이터 로고(P154)·로고 위키"""
+import json, urllib.parse, urllib.request, base64, time
+UA = {"User-Agent": "Mozilla/5.0 (earnings-card2 logo check; github HEECHEOLDO)"}
+def get(u):
+    for k in range(3):
+        try: return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or k == 2: raise
+            time.sleep(15)
+gj = lambda u: json.loads(get(u))
+T = [("01304675", "en", "Pledis Entertainment"), ("01304675", "ko", "플레디스 엔터테인먼트"), ("01753604", "en", "Source Music"), ("01753604", "ko", "쏘스뮤직"),
+     ("01086195", "en", "AHC (cosmetics)"), ("01086195", "ko", "카버코리아"), ("01291104", "ko", "피자알볼로"), ("01399804", "ko", "신전떡볶이"), ("01246885", "ko", "부릉"), ("01246885", "ko", "메쉬코리아")]
+import urllib.error
+for code, lang, t in T:
+    try:
+        j = gj("https://%s.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageprops&titles=%s" % (lang, urllib.parse.quote(t)))
+        p = list(j["query"]["pages"].values())[0]; q = p.get("pageprops", {}).get("wikibase_item")
+        if not q: print("## NOQ", code, lang, t, flush=True); continue
+        w = gj("https://www.wikidata.org/wiki/Special:EntityData/%s.json" % q)
+        cl = w["entities"][q]["claims"].get("P154", [])
+        if not cl: print("## NOLOGO", code, t, q, flush=True); continue
+        fn = cl[0]["mainsnak"]["datavalue"]["value"]
+        raw = get("https://commons.wikimedia.org/wiki/Special:FilePath/%s?width=512" % urllib.parse.quote(fn))
+        print("## IMG %s_%s %s 0 %s" % (code, lang, fn.replace(" ", "_"), base64.b64encode(raw).decode()), flush=True)
+    except Exception as e:
+        print("## ERR", code, t, e, flush=True)
+    time.sleep(2)
