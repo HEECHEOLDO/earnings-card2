@@ -314,7 +314,7 @@
     [15, 20, 30, 40, 50, 70].filter(function (t) { return t >= ylo && t <= yhi; }).forEach(function (t) { var yy = ly(t); X.strokeStyle = T.rule; X.beginPath(); X.moveTo(x0, yy); X.lineTo(x1, yy); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'right'; X.fillText(t + '%', x0 - 10, yy); });
     [10, 20, 30, 40, 60].forEach(function (v) { var xx = lx(v); X.strokeStyle = T.rule; X.beginPath(); X.moveTo(xx, top); X.lineTo(xx, bot); X.stroke(); X.fillStyle = T.soft; X.font = font(700, 20); X.textAlign = 'center'; X.fillText(v + '년', xx, bot + 24); });
     X.fillStyle = T.ink; X.font = font(800, 21); X.textAlign = 'left'; X.fillText('↑ 연평균 수익률', x0, top - 22); X.textAlign = 'right'; X.fillText('운용한 기간 →', x1, bot + 54);
-    var rr0 = 33, boxes = pts.map(function (p) { var cx = lx(p.yrs), cy = ly(p.r); return { x0: cx - rr0, x1: cx + rr0, y0: cy - rr0, y1: cy + rr0 }; });
+    var rr0 = 31, boxes = pts.map(function (p) { var cx = lx(p.yrs), cy = ly(p.r); return { x0: cx - rr0, x1: cx + rr0, y0: cy - rr0, y1: cy + rr0 }; });
     pts.forEach(function (p) { p.cx = lx(p.yrs); p.cy = ly(p.r); });
     for (var it = 0; it < 40; it++) {          // 원끼리 겹치면 조금씩 밀어 낸다 (가까운 회사 두 곳 — 루안·냅 등)
       var moved = false;
@@ -346,11 +346,12 @@
         X.font = font(800, 21); var w1 = X.measureText(p.n).width; X.font = font(700, 18); var sub = p.r + '% · ' + p.yrs + '년', w2 = X.measureText(sub).width, w = Math.max(w1, w2), h = 46;
       var cand = [], g = 6;                     /* 원 바로 옆 (붙여서) — 오른쪽·왼쪽은 위아래로, 위·아래는 좌우로 밀어 보며 */
       for (var sl = 0; sl <= 8; sl++) { var f = sl / 8, dy = (f - 0.5) * (h + 2 * rr0) * 0.9, dx = (f - 0.5) * (w + 2 * rr0) * 0.9;
-        cand.push([p.cx + rr0 + g, p.cy - h / 2 + dy], [p.cx - rr0 - g - w, p.cy - h / 2 + dy], [p.cx - w / 2 + dx, p.cy - rr0 - g - h], [p.cx - w / 2 + dx, p.cy + rr0 + g]); }
+        cand.push([p.cx + rr0 + g + 3, p.cy - h / 2 + dy], [p.cx - rr0 - g - 3 - w, p.cy - h / 2 + dy],   /* 옆 자리는 이름표 여백(10)보다 조금 더 띄워야 제 얼굴과 부딪치지 않는다 */
+           [p.cx - w / 2 + dx, p.cy - rr0 - g - h], [p.cx - w / 2 + dx, p.cy + rr0 + g]); }
       cand.sort(function (a, b) { return Math.abs(a[1] + h / 2 - p.cy) + Math.abs(a[0] + w / 2 - p.cx) * 0.3 - (Math.abs(b[1] + h / 2 - p.cy) + Math.abs(b[0] + w / 2 - p.cx) * 0.3); });
       var NEAR = cand.length;
       for (var dd = 1; dd <= 3; dd++) for (var ang = 0; ang < 16; ang++) { var th = ang / 16 * 2 * Math.PI, dist = rr0 + 14 + dd * 34; cand.push([p.cx + Math.cos(th) * dist - (Math.cos(th) < -0.3 ? w : Math.cos(th) > 0.3 ? 0 : w / 2), p.cy + Math.sin(th) * dist - h / 2, 'left']); }   // 그래도 없으면 둘레를 돌며 더 멀리
-        for (var i = 0; i < cand.length; i++) { var c = cand[i], b = { x0: c[0] - 10, x1: c[0] + w + 10, y0: c[1] - 1, y1: c[1] + h + 1 };
+        for (var i = 0; i < cand.length; i++) { var c = cand[i], b = { x0: c[0] - 7, x1: c[0] + w + 7, y0: c[1] - 1, y1: c[1] + h + 1 };
           if (!hit(b) && !(i >= NEAR && cross(p, b)) && !(i < NEAR && closer(p, b))) { boxes.push(b); labs.push(b); res.push([p, c, b, i >= NEAR, sub]); if (i >= NEAR) far++; var gx = Math.max(b.x0 - p.cx, 0, p.cx - b.x1), gy = Math.max(b.y0 - p.cy, 0, p.cy - b.y1); dsum += Math.sqrt(gx * gx + gy * gy); return; } }
         fail++;
       });
@@ -359,6 +360,33 @@
     var orders = [pts.slice().sort(function (a, b) { return b.r - a.r; }), pts.slice().sort(function (a, b) { return a.r - b.r; }), pts.slice().sort(function (a, b) { return a.yrs - b.yrs; }), pts.slice().sort(function (a, b) { return b.yrs - a.yrs; })];
     var seed = 7; for (var k = 0; k < 200; k++) { var o2 = pts.slice(); for (var m = o2.length - 1; m > 0; m--) { seed = (seed * 9301 + 49297) % 233280; var jj = Math.floor(seed / 233280 * (m + 1)), tmp = o2[m]; o2[m] = o2[jj]; o2[jj] = tmp; } orders.push(o2); }
     var best = null; orders.forEach(function (od) { var r1 = place(od); if (!best || r1.score < best.score) best = r1; });
+    /* 마무리: 선으로 이은 이름표를 얼굴 옆으로 — 막는 이름표 하나를 다른 옆자리로 옮겨 자리를 만든다 */
+    function nearC(p) {
+      X.font = font(800, 21); var w = X.measureText(p.n).width; X.font = font(700, 18); w = Math.max(w, X.measureText(p.r + '% · ' + p.yrs + '년').width); var h = 46, g = 6, out = [];
+      for (var sl = 0; sl <= 8; sl++) { var f = sl / 8, dy = (f - 0.5) * (h + 2 * rr0) * 0.9, dx = (f - 0.5) * (w + 2 * rr0) * 0.9;
+        out.push([p.cx + rr0 + g + 3, p.cy - h / 2 + dy], [p.cx - rr0 - g - 3 - w, p.cy - h / 2 + dy], [p.cx - w / 2 + dx, p.cy - rr0 - g - h], [p.cx - w / 2 + dx, p.cy + rr0 + g]); }
+      return out.map(function (c) { return { c: c, b: { x0: c[0] - 7, x1: c[0] + w + 7, y0: c[1] - 1, y1: c[1] + h + 1 }, d: Math.abs(c[1] + h / 2 - p.cy) + Math.abs(c[0] + w / 2 - p.cx) * 0.3 }; }).sort(function (a, b) { return a.d - b.d; });
+    }
+    var ov = function (a, b) { return !(a.x1 < b.x0 || a.x0 > b.x1 || a.y1 < b.y0 || a.y0 > b.y1); };
+    function okBox(b, p, skip) {
+      if (base0.some(function (q) { return ov(q, b); }) || b.x0 < x0 + 4 || b.x1 > R + 20 || b.y0 < top - 40 || b.y1 > bot || closer(p, b)) return false;
+      return !best.res.some(function (e) { return skip.indexOf(e) < 0 && ov(e[2], b); });
+    }
+    for (var pass = 0; pass < 3; pass++) best.res.forEach(function (e) {
+      if (!e[3]) return;
+      var p = e[0], done = false;
+      nearC(p).some(function (cn) {
+        var block = best.res.filter(function (f) { return f !== e && ov(f[2], cn.b); });
+        if (base0.some(function (q) { return ov(q, cn.b); }) || cn.b.x0 < x0 + 4 || cn.b.x1 > R + 20 || cn.b.y0 < top - 40 || cn.b.y1 > bot || closer(p, cn.b)) return false;
+        if (!block.length) { e[1] = cn.c; e[2] = cn.b; e[3] = false; return (done = true); }
+        if (block.length > 1) return false;
+        var q = block[0], keep = [q[1], q[2], q[3]]; q[2] = { x0: -1e4, x1: -1e4, y0: -1e4, y1: -1e4 };   // 막는 이름표를 잠시 빼고
+        var e2 = e[2]; e[2] = cn.b;
+        var mv = nearC(q[0]).filter(function (cq) { return okBox(cq.b, q[0], [q]); })[0];
+        if (mv) { q[1] = mv.c; q[2] = mv.b; q[3] = false; e[1] = cn.c; e[3] = false; return (done = true); }
+        q[1] = keep[0]; q[2] = keep[1]; q[3] = keep[2]; e[2] = e2; return false;
+      });
+    });
     best.res.forEach(function (e) {
       var p = e[0], c = e[1], b = e[2];
       if (e[3]) { X.strokeStyle = T.soft; X.lineWidth = 1.2; var tx2 = Math.max(b.x0, Math.min(p.cx, b.x1)), ty2 = b.y0 > p.cy ? b.y0 : b.y1, vl = Math.sqrt((tx2 - p.cx) * (tx2 - p.cx) + (ty2 - p.cy) * (ty2 - p.cy)) || 1;
