@@ -307,7 +307,8 @@
   function legendmap(X, o) {
     var R = X.__cardR || R0; head(X, o);
     var top = TOP + 30, bot = BOT - 70, x0 = L + 58, x1 = R - 10, pts = o.pts;
-    var ylo = 12, yhi = Math.max(40, Math.max.apply(null, pts.map(function (p) { return p.r; })) * 1.08);   /* 세로도 로그 — 66% 한 명 때문에 나머지가 눌리지 않게 */
+    var mk = true, qd = true;   /* 시장 평균선 + 네 칸 (C안 · 아래 두 칸 이름은 뺌) */
+    var ylo = mk ? 9 : 12, yhi = Math.max(40, Math.max.apply(null, pts.map(function (p) { return p.r; })) * 1.08);   /* 세로도 로그 — 66% 한 명 때문에 나머지가 눌리지 않게 */
     var lx = function (v) { return x0 + (Math.log(v) - Math.log(8)) / (Math.log(70) - Math.log(8)) * (x1 - x0); };
     var ly = function (v) { return bot - (Math.log(v) - Math.log(ylo)) / (Math.log(yhi) - Math.log(ylo)) * (bot - top); };
     X.textBaseline = 'middle'; X.lineWidth = 1;
@@ -342,6 +343,20 @@
     }, labs = [];
     var gap = function (q, b) { var gx = Math.max(b.x0 - q.cx, 0, q.cx - b.x1), gy = Math.max(b.y0 - q.cy, 0, q.cy - b.y1); return Math.sqrt(gx * gx + gy * gy) - rr0; };
     var closer = function (p, b) { var me = gap(p, b); return pts.some(function (q) { return q !== p && gap(q, b) < me + 1; }); };   /* 붙인 이름표가 남의 얼굴에 더 가까우면 헷갈리니 안 씀 */
+    if (qd) {   /* 오래·높게 칸을 옅게 칠하고 네 모서리에 짧은 이름 */
+      var qx = lx(25), qy = ly(20);
+      X.save(); X.globalAlpha = 0.07; X.fillStyle = o.c || '#2E9E6B'; X.fillRect(qx, top, x1 - qx, qy - top); X.restore();
+      X.strokeStyle = T.soft; X.lineWidth = 1.5; X.setLineDash([6, 6]); X.beginPath(); X.moveTo(qx, top); X.lineTo(qx, bot); X.moveTo(x0, qy); X.lineTo(x1, qy); X.stroke(); X.setLineDash([]);
+      X.font = font(800, 19); X.fillStyle = T.soft; X.textBaseline = 'top';
+      [['짧고 굵게', x0 + 8, top + 6, 'left']].forEach(function (t) {
+        X.textAlign = t[3]; X.fillText(t[0], t[1], t[2]); var tw = X.measureText(t[0]).width; boxes.push({ x0: t[3] === 'left' ? t[1] : t[1] - tw, x1: t[3] === 'left' ? t[1] + tw : t[1], y0: t[2], y1: t[2] + 22 }); });
+      X.textBaseline = 'middle';
+    }
+    if (mk) {   /* 같은 기간 시장 평균 (S&P 500 1965~2024 연 10.4% · 버크셔 2024 주주서한) */
+      var my = ly(10.4); X.strokeStyle = '#E25C4A'; X.lineWidth = 2.5; X.setLineDash([10, 7]); X.beginPath(); X.moveTo(x0, my); X.lineTo(x1, my); X.stroke(); X.setLineDash([]);
+      X.font = font(800, 19); X.fillStyle = '#E25C4A'; X.textAlign = 'right'; X.textBaseline = 'bottom'; X.fillText('시장 평균 S&P 500 연 10.4% (1965~2024 · 배당 포함)', x1, my - 6); X.textBaseline = 'middle';
+      var mw = X.measureText('시장 평균 S&P 500 연 10.4% (1965~2024 · 배당 포함)').width; boxes.push({ x0: x1 - mw, x1: x1, y0: my - 30, y1: my + 2 });
+    }
     var base0 = boxes.slice();
     function place(order) {                    // 이름표 자리 정하기 (그리지 않고) — 차례를 바꿔 가며 가장 좋은 배치를 고른다
       boxes = base0.slice(); labs = []; var res = [], fail = 0, far = 0, dsum = 0;
@@ -394,7 +409,8 @@
       var p = e[0], c = e[1], b = e[2];
       if (e[3]) { X.strokeStyle = T.soft; X.lineWidth = 1.2; var tx2 = Math.max(b.x0, Math.min(p.cx, b.x1)), ty2 = b.y0 > p.cy ? b.y0 : b.y1, vl = Math.sqrt((tx2 - p.cx) * (tx2 - p.cx) + (ty2 - p.cy) * (ty2 - p.cy)) || 1;
         X.beginPath(); X.moveTo(p.cx + (tx2 - p.cx) / vl * (rr0 + 2), p.cy + (ty2 - p.cy) / vl * (rr0 + 2)); X.lineTo(tx2, ty2); X.stroke(); }
-      X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillStyle = T.ink; X.font = font(800, 21); X.fillText(p.n, c[0], c[1] + 12); X.fillStyle = o.c || '#2E9E6B'; X.font = font(700, 18); X.fillText(e[4], c[0], c[1] + 36);
+      X.textAlign = 'left'; X.textBaseline = 'middle'; X.lineJoin = 'round'; X.lineWidth = 7; X.strokeStyle = '#fafaf8';   /* 글자 둘레를 바탕색으로 감싸 눈금선·기준선이 글자를 지나가지 않게 */
+      X.font = font(800, 21); X.strokeText(p.n, c[0], c[1] + 12); X.fillStyle = T.ink; X.fillText(p.n, c[0], c[1] + 12); X.font = font(700, 18); X.strokeText(e[4], c[0], c[1] + 36); X.fillStyle = o.c || '#2E9E6B'; X.fillText(e[4], c[0], c[1] + 36);
     });
     X.textBaseline = 'alphabetic'; foot(X, o.src);
   }
