@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-21",
- "count": 431,
+ "count": 439,
  "markets": {
-  "비상장": 431
+  "비상장": 439
  },
  "companies": [
   {
@@ -1113,6 +1113,15 @@
    "updated": "2026-10-26"
   },
   {
+   "name": "부릉",
+   "code": "01246885",
+   "market": "비상장",
+   "sector": "배달·커머스",
+   "brand": "부릉, 배달대행",
+   "annual_only": true,
+   "updated": "2026-12-21"
+  },
+  {
    "name": "부영주택",
    "code": "00805201",
    "market": "비상장",
@@ -1608,6 +1617,15 @@
    "updated": "2026-12-04"
   },
   {
+   "name": "신전푸드시스",
+   "code": "01399804",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "신전떡볶이",
+   "annual_only": true,
+   "updated": "2026-12-21"
+  },
+  {
    "name": "십일번가",
    "code": "01326206",
    "market": "비상장",
@@ -1615,6 +1633,15 @@
    "brand": "11번가",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "쏘스뮤직",
+   "code": "01753604",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "쏘스뮤직, 르세라핌",
+   "annual_only": true,
+   "updated": "2026-12-21"
   },
   {
    "name": "씨제이올리브네트웍스",
@@ -1741,6 +1768,15 @@
    "brand": "알리익스프레스",
    "annual_only": true,
    "updated": "2026-10-26"
+  },
+  {
+   "name": "알볼로에프앤씨",
+   "code": "01291104",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "피자알볼로",
+   "annual_only": true,
+   "updated": "2026-12-21"
   },
   {
    "name": "애플코리아",
@@ -2688,6 +2724,15 @@
    "updated": "2026-10-26"
   },
   {
+   "name": "카버코리아",
+   "code": "01086195",
+   "market": "비상장",
+   "sector": "패션·명품·뷰티",
+   "brand": "AHC",
+   "annual_only": true,
+   "updated": "2026-12-21"
+  },
+  {
    "name": "카카오VX",
    "code": "01152160",
    "market": "비상장",
@@ -3048,6 +3093,15 @@
    "updated": "2026-11-16"
   },
   {
+   "name": "토스인슈어런스",
+   "code": "01728972",
+   "market": "비상장",
+   "sector": "플랫폼·앱",
+   "brand": "토스 보험, 토스인슈어런스",
+   "annual_only": true,
+   "updated": "2026-12-21"
+  },
+  {
    "name": "토스증권",
    "code": "01527984",
    "market": "비상장",
@@ -3064,6 +3118,15 @@
    "brand": "토스페이먼츠",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "토스플레이스",
+   "code": "01825947",
+   "market": "비상장",
+   "sector": "플랫폼·앱",
+   "brand": "토스 단말기, 토스플레이스",
+   "annual_only": true,
+   "updated": "2026-12-21"
   },
   {
    "name": "투썸플레이스",
@@ -3280,6 +3343,15 @@
    "brand": "프라다",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "플레디스엔터테인먼트",
+   "code": "01304675",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "플레디스, 세븐틴",
+   "annual_only": true,
+   "updated": "2026-12-21"
   },
   {
    "name": "플렉스",
