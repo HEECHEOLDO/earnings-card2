@@ -229,7 +229,10 @@ def fetch_fs(corp_code, year, reprt_code):
             rows = res["list"]
             dbg("FS %s %s %s -> %s (%d행)" % (corp_code, year, reprt_code, fs_div, len(rows)))
             break
-    if rows and any((r.get("currency") or "").upper() == "USD" for r in rows):
+    currencies = {(r.get("currency") or "").strip().upper() for r in rows or []}
+    if currencies - {"", "KRW", "USD"}:
+        raise ValueError("지원하지 않는 공시 통화")
+    if "USD" in currencies:
         to_krw(rows, year)
         log("  [통화] 달러로 공시 — 그해 평균 환율로 원화로 바꿨습니다 (%s)" % year)
     _fs_cache[key] = rows
@@ -240,7 +243,7 @@ _FX_AVG = None
 
 
 def fx_avg(year):
-    """그해 평균 원/달러 환율 (data/fx_usdkrw.json). 없으면 가장 가까운 해."""
+    """해당 연도의 실제 원/달러 환율만 사용한다."""
     global _FX_AVG
     if _FX_AVG is None:
         _FX_AVG = {}
@@ -253,30 +256,30 @@ def fx_avg(year):
             _FX_AVG = {y: sum(v) / len(v) for y, v in acc.items()}
         except Exception:      # noqa: BLE001
             pass
-    if not _FX_AVG:
-        return 1300.0
-    if year in _FX_AVG:
-        return _FX_AVG[year]
-    near = min(_FX_AVG, key=lambda y: abs(y - year))
-    return _FX_AVG[near]
+    rate = _FX_AVG.get(year)
+    if not rate or not math.isfinite(rate) or rate <= 0:
+        raise ValueError("%s년 환율 자료 없음" % year)
+    return rate
 
 
 def to_krw(rows, year):
-    """
-    달러로 공시하는 국내 상장사(두산밥캣 2023~, 아남전자 2019~)는 숫자가 달러라
-    매출 9조가 '74.8억' 처럼 1,300분의 1로 보였다 (2026-11 점검). 금액 칸을 그해 평균 환율로 원화로 바꾼다.
-    당기·전기·전전기 금액은 각각 그해 환율을 쓴다.
-    """
+    """혼합 통화 공시에서 USD 행만 환산한다. 환산 실패 시 원본을 그대로 둔다."""
+    changes = []
     for r in rows:
-        for k, v in list(r.items()):
+        if (r.get("currency") or "").strip().upper() != "USD":
+            continue
+        fields = {"currency": "KRW"}
+        for k, v in r.items():
             if not k.endswith("_amount"):
                 continue
             n = to_num(v)
             if n is None:
                 continue
             y = year - (2 if k.startswith("bfefrmtrm") else 1 if k.startswith("frmtrm") else 0)
-            r[k] = str(n * fx_avg(y))
-        r["currency"] = "KRW"
+            fields[k] = str(n * fx_avg(y))
+        changes.append((r, fields))
+    for row, fields in changes:
+        row.update(fields)
 
 
 def to_num(v):
@@ -883,43 +886,6 @@ def data_unchanged(path, new):
     return a == b
 
 
-def clean_annual(rows):
-    """
-    연간 숫자 중 단위가 틀린 해(원·천원으로 들어와 1천 배·1백만 배로 튄 해)를 바로잡는다 (2026-11 점검:
-    엘에이티 2017 매출 68,923,935억·소프트센 2022·대산F&B 2023·네오크레마 2022·제이앤케이 2021).
-    나머지 해 중앙값의 200배 넘게 크면 1,000 또는 1,000,000 으로 나눠 중앙값에 가장 가까운 쪽을 쓴다. 반환: 고친 해 수
-    """
-    n = 0
-    vals = [abs(r["rev"]) for r in rows if r.get("rev")]
-    if len(vals) < 4:
-        return 0
-    def is_out(r):
-        v = r.get("rev")
-        if not v:
-            return False
-        others = sorted(abs(x["rev"]) for x in rows if x is not r and x.get("rev"))
-        med = others[len(others) // 2]
-        return med > 0 and abs(v) > 200 * med
-    flags = [is_out(r) for r in rows]
-    for i, r in enumerate(rows):
-        if not flags[i]:
-            continue
-        # 단위 오류는 한 해짜리다. 이웃한 해도 같이 튀면(통화가 바뀐 경우 등) 손대지 않는다
-        if (i > 0 and flags[i - 1]) or (i + 1 < len(rows) and flags[i + 1]):
-            continue
-        v = r["rev"]
-        others = sorted(abs(x["rev"]) for x in rows if x is not r and x.get("rev"))
-        med = others[len(others) // 2]
-        f = min((1e3, 1e6), key=lambda k: abs(math.log(abs(v) / k / med)))
-        if abs(math.log(abs(v) / f / med)) > math.log(20):
-            continue
-        for k in ("rev", "op", "ni", "assets", "liab", "equity"):
-            if r.get(k) is not None:
-                r[k] = round(r[k] / f, 1)
-        n += 1
-    return n
-
-
 def clean_quarters(q):
     """
     분기 숫자 중 '단위가 틀린' 칸을 비운다 (2026-11 점검).
@@ -959,11 +925,27 @@ def save_company(code, data):
     반환: True면 실제로 썼음
     """
     path = os.path.join(OUT_DIR, code + ".json")
-    if data.get("annual"):
-        clean_annual(data["annual"])
     if data.get("quarterly"):
         clean_quarters(data["quarterly"])
-    if os.path.exists(path) and data_unchanged(path, data):
+    from data_checks import financial_issue
+    old = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as source:
+            old = json.load(source)
+    issue = financial_issue(data, old)
+    if issue:
+        log("  [갱신 보류] %s %s" % (code, issue))
+        return None
+    # 직접 검산된 공시 원화 행은 같은 기간의 환산치로 덮어쓰지 않는다.
+    confirmed = {r["p"]: r for r in old.get("annual", []) if r.get("source")}
+    for row in data.get("annual", []):
+        if row["p"] in confirmed and not row.get("source"):
+            prev = confirmed[row["p"]]
+            fields = ("rev", "op", "ni", "assets", "liab", "equity", "source")
+            if any(row.get(k) != prev.get(k) for k in fields[:-1]):
+                log("  [원문 유지] %s %s년 공시 원화액과 수집액 비교 필요" % (code, row["p"]))
+            row.update({k: prev[k] for k in fields if k in prev})
+    if old and data_unchanged(path, data):
         return False
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
@@ -1143,8 +1125,6 @@ def build_screen():
                 d0 = json.load(f)
             if d0.get("annual"):          # 분할 환산은 매번 다시 — 판정 규칙을 고치면 바로 반영된다
                 adjust_for_splits(d0["annual"], fn[:-5])
-            if d0.get("annual"):          # 단위가 틀린 해는 바로잡는다
-                clean_annual(d0["annual"])
             if d0.get("quarterly"):       # 단위가 틀린 분기는 비운다
                 clean_quarters(d0["quarterly"])
             files.append((fn, d0))
@@ -1658,6 +1638,10 @@ def main():
         failed.pop(code, None)
         worst = data.pop("_worst_gap", None)
         wrote = save_company(code, data)
+        if wrote is None:
+            failed[code] = {"name": data["name"], "reason": "기간·단위 검토 필요, 갱신 보류"}
+            report.append((code, data["name"], "보류", 0, 0, "기간·단위"))
+            continue
         checked[code] = today_str
         if not wrote:
             unchanged += 1

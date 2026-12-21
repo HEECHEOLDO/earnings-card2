@@ -135,6 +135,8 @@
   /* ------------------------------------------------------------ 로고·색 */
   function logoPath(it) { if (it.coin) return './logo/coin/' + it.code + '.png'; if (it.ix) return './logo/idx/' + it.cc + '.png'; return it.kr ? './logo/kr/' + it.code + '.png' : './logo/us/' + it.code + '.png'; }
   function logoImg(it, cb) {
+    // 전용 로고가 없는 국내 지수 ETF는 종목명만 표시한다.
+    if (it.kr && /^(KODEX|TIGER|SOL) /.test(it.name)) { cb(null); return; }
     var src = logoPath(it);
     if (LOGO[src] !== undefined) { cb(LOGO[src]); return; }
     var im = new Image();

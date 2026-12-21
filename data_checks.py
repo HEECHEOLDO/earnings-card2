@@ -1,0 +1,146 @@
+"""수집기와 정기 점검이 함께 쓰는 검사. 외부 호출이나 파일 변경 없음."""
+from datetime import date
+from math import isfinite
+
+
+def positive(x):
+    return isinstance(x, (float, int)) and not isinstance(x, bool) and isfinite(x) and x > 0
+
+
+def holder_issue(d):
+    people = d.get("major") or []
+    if not people:
+        return "최대주주 없음"
+    seen = set()
+    for p in people:
+        name = "".join(p["n"].replace("㈜", "(주)").split())
+        key = name, p.get("sh")
+        if name in ("기타", "기타주주", "소액주주") or key in seen:
+            return "기타주주 또는 중복"
+        if not positive(p.get("pct")):
+            return "지분율 범위"
+        seen.add(key)
+    total = sum(p["pct"] for p in people)
+    total += sum(p["pct"] for p in d.get("five", [])[:4])
+    if d.get("issued"):
+        total += (d.get("treasury") or 0) / d["issued"] * 100
+    if total > 100.000001:
+        return "지분 합계 초과"
+    receipt = d.get("rcept_no") or ""
+    if receipt and receipt[:8] < d["asof"].replace("-", ""):
+        return "공시일보다 늦은 기준일"
+    return ""
+
+
+def annual_issues(d):
+    """정정·연결 범위 차이는 별도 검토. 100배 이상인 단위 이상만 자동 보류."""
+    issues = {}
+    for row in d.get("annual") or []:
+        y, value = row["p"], row.get("rev")
+        qs = [x for x in d.get("quarterly") or [] if x["y"] == y]
+        if (len(qs) != 4 or {x["q"] for x in qs} != {1, 2, 3, 4}
+                or not positive(value) or any(x.get("rev") is None for x in qs)):
+            continue
+        total = sum(x["rev"] for x in qs)
+        if total > 0 and abs(total - value) > max(2, value * .03):
+            issues[y] = "단위" if max(value, total) >= 100 * min(value, total) else "대조"
+    return issues
+
+
+def financial_issue(new, old):
+    for field in ("annual", "quarterly"):
+        key = (lambda r: r["p"]) if field == "annual" else (lambda r: (r["y"], r["q"]))
+        rows = new.get(field) or []
+        periods = [key(x) for x in rows]
+        if periods != sorted(set(periods)):
+            return "중복 또는 역순 " + field
+        previous = old.get(field) or []
+        if previous and (not rows or periods[-1] < key(previous[-1])):
+            return "최근 자료 누락 " + field
+        by_period = {key(x): x for x in rows}
+        for prev in previous:
+            period = key(prev)
+            if period < periods[0] and len(rows) >= len(previous):
+                continue  # 표시 기간이 한 칸 이동한 경우
+            cur = by_period.get(period)
+            if not cur or any(prev.get(k) is not None and cur.get(k) is None
+                              for k in ("rev", "op", "ni")):
+                return "기존 실적 누락 " + str(period)
+            x, y = prev.get("rev"), cur.get("rev")
+            if positive(x) and positive(y) and max(x, y) >= 100 * min(x, y):
+                return "동일 기간 단위 확인 " + str(period)
+    # 과거 비교값이 없는 새 연도도, 유독 큰 단일 연도를 임의로 나누지 않고 검토한다.
+    rows = new.get("annual") or []
+    old_years = {r["p"] for r in old.get("annual") or []}
+    for i, row in enumerate(rows):
+        value = row.get("rev")
+        if row.get("source") or row["p"] in old_years or not positive(value):
+            continue
+        others = sorted(r["rev"] for r in rows if r is not row and positive(r.get("rev")))
+        if len(others) >= 3 and value > 200 * others[len(others) // 2]:
+            neighbors = rows[max(0, i - 1):i] + rows[i + 1:i + 2]
+            if all((r.get("rev") or 0) < value / 100 for r in neighbors):
+                return "연간 단위 확인 " + str(row["p"])
+    if "단위" in annual_issues(new).values():
+        return "연간·분기 단위 확인"
+    return ""
+
+
+def valid_chart(chart):
+    if not (chart.get("d") or chart.get("w")):
+        return False
+    for name in ("d", "w"):
+        last = 0
+        for row in chart.get(name) or []:
+            if not isinstance(row, list) or len(row) != 2:
+                return False
+            day, price = row
+            if not isinstance(day, int) or day <= last or not positive(price):
+                return False
+            try:
+                date(day // 10000, day // 100 % 100, day % 100)
+            except ValueError:
+                return False
+            last = day
+    return True
+
+
+def comparable_return(item, chart):
+    """같은 연도·날짜만 비교한다. 다른 가격 기준에서 나온 차이는 오류로 단정하지 않는다."""
+    day = item.get("asof") or ""
+    if len(day) != 10 or not day.replace("-", "").isdigit():
+        return None
+    year, end = day[:4], int(day.replace("-", ""))
+    stored = item.get("years", {}).get(year)
+    rows = dict(chart.get("d") or [])
+    start = max((t for t in rows if t // 100 == (int(year) - 1) * 100 + 12), default=0)
+    if (stored is None or start % 100 < 24 or not positive(rows.get(end))
+            or not positive(rows.get(start))):
+        return None
+    return start, end, stored, (rows[end] / rows[start] - 1) * 100
+
+
+def confirmed_prices(start, end, left, right):
+    """다른 두 제공처가 같은 종목의 두 종가를 모두 확인한 경우에만 반환."""
+    prices = [left.get(t) for t in (start, end)]
+    if all(positive(x) and x == right.get(t) for t, x in zip((start, end), prices)):
+        return prices
+    return None
+
+
+def adjust_events(code, rows, actions):
+    """공시 확인된 병합만 적용. 제공처가 이미 반영했다면 다시 곱하지 않는다."""
+    if not rows or code not in actions:
+        return rows
+    out = list(rows)
+    for event in actions[code]:
+        cut, factor = event["first_trade"], event["factor"]
+        if str(out[0][0]) >= cut or str(out[-1][0]) < cut:
+            continue
+        for i in range(1, len(out)):
+            if str(out[i][0]) == cut:
+                before, after = out[i - 1][1], out[i][1]
+                if before == event["before"] and after == event["after"] and after == before * factor:
+                    out[:i] = [(t, v * factor) for t, v in out[:i]]
+                break
+    return out

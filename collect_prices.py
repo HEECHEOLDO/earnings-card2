@@ -2,8 +2,8 @@
 """
 연간 수익률 수집기 -> data/returns.json
 
-야후 파이낸스에서 월별 조정종가를 받아 연도별 수익률을 계산한다.
-조정종가라 배당과 액면분할이 모두 반영된 총수익률이다.
+국내는 네이버 수정주가로 계산하며 배당은 제외한다. 큰 차이는 별도 일봉으로 검증한다.
+미국은 알파밴티지의 배당 재투자 조정종가를 사용한다.
 
 브라우저에서 직접 부르면 CORS 에 막히지만, 여기서는 서버에서 부르므로
 그런 제약이 없다. 결과를 JSON 으로 저장해두면 화면은 그 파일만 읽으면 된다.
@@ -478,6 +478,16 @@ def from_naver(code):
             continue
     if not pairs:
         return None, "값 없음"
+    # 감자 뒤 첫 달의 시가와 직전 월말 종가가 공시 검산 때와 모두 같은 경우만
+    # 이전 종가를 환산한다. 연도가 바뀌어도 연중 값을 고정하지 않고 매번 다시 계산한다.
+    from collect_anchor import actions
+    for event in actions().get(code, []):
+        month = event["first_trade"][:6]
+        first = next((r for r in rows[1:] if str(r[0])[:6] == month), None)
+        prior = [v for d, v in pairs if d[:6] < month]
+        if (first and prior and prior[-1] == event["before"] and first[1] == event["after"]
+                and prior[-1] * event["factor"] == first[1]):
+            pairs = [(d, v * event["factor"] if d[:6] < month else v) for d, v in pairs]
     y, listed = yearly_from_pairs(pairs)
     if not y:
         return None, "기간이 짧음"
@@ -1143,6 +1153,73 @@ def attach_nc(items):
     log("월말 종가 파일에 최근 종가 연결: %d종목" % n)
 
 
+def crosscheck_kr(code, item, old, fetch_pair, chart):
+    """큰 차이만 추가 조회. 두 공급자의 일봉과 차트가 동시에 일치할 때만 월봉을 대체한다."""
+    from data_checks import comparable_return, confirmed_prices
+    if not item.get("years") or not item.get("asof"):
+        return old
+    # 30년 창이 새해에 이동하는 것은 정상이다.
+    if old and (item["asof"] < (old.get("asof") or "") or any(
+            y not in item["years"] and (y >= min(item["years"]) or len(item["years"]) < len(old["years"]))
+            for y in old["years"])):
+        return old
+    # 연중 기준일의 검산값을 이듬해에 전년도 연간 수익률로 고정하지 않는다.
+    year = item["asof"][:4]
+    previous = ((old or {}).get("verified") or {}).get(year)
+    verified = {}
+    item.pop("verified", None)
+    if previous and previous["date"] == item["asof"]:
+        item["years"][year] = previous["pct"]
+        item["verified"] = {year: previous}
+        return item
+    match = comparable_return(item, chart)
+    if not match:
+        return old if previous or year not in item["years"] else item
+    start, end, value, daily = match
+    if not previous and abs(value - daily) <= 10 and value * daily >= 0:
+        return item
+    if previous and abs(value - daily) <= .01:
+        # 새 기준일의 두 값이 일치하면 이전 검증 표시를 그대로 붙이지 않는다.
+        return item
+    first, second = fetch_pair(code, item, start, end)
+    prices = confirmed_prices(start, end, first, second)
+    if prices:
+        pct = round((prices[1] / prices[0] - 1) * 100, 2)
+        if pct == value or (pct == round(daily, 2) and prices == [dict(chart["d"])[t] for t in (start, end)]):
+            item["years"][year] = pct
+            verified[year] = {"date": item["asof"], "start": start, "prices": prices, "pct": pct,
+                              "sources": ["Naver daily", "Yahoo Finance close"]}
+            item["verified"] = verified
+            return item
+    log("  수익률 기준 대조 필요 " + code)
+    return old if old else None
+
+
+def daily_pair(code, item, start, end):
+    """같은 기준일의 종가만 사용. 배당 재투자 조정종가는 사용하지 않는다."""
+    symbol = yahoo_symbol(code, item["desc"])
+    from collect_anchor import actions
+    from data_checks import adjust_events
+    nurl = NAVER.replace("timeframe=month", "timeframe=day") % (code, start, end)
+    def stamp(day):
+        return int(datetime.strptime(str(day), "%Y%m%d").replace(tzinfo=timezone.utc).timestamp())
+    yurl = YH_DAILY % (symbol, stamp(start), stamp(end) + 86400)
+    try:
+        def get(url):
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=5) as r:
+                return r.read().decode("utf-8").strip()
+        n = json.loads(get(nurl).replace("'", '"'))[1:]
+        y = json.loads(get(yurl))["chart"]["result"][0]
+        if y["meta"]["symbol"] != symbol or y["meta"]["currency"] != "KRW":
+            return {}, {}
+        days = [int(datetime.fromtimestamp(t, timezone(timedelta(hours=9))).strftime("%Y%m%d"))
+                for t in y["timestamp"]]
+        pairs = [(int(r[0]), r[4]) for r in n]
+        return dict(adjust_events(code, pairs, actions())), dict(zip(days, y["indicators"]["quote"][0]["close"]))
+    except (OSError, ValueError, TypeError, IndexError, KeyError):
+        return {}, {}
+
+
 def main():
     global DEBUG
     argv = sys.argv[1:]
@@ -1326,6 +1403,17 @@ def main():
                            "years": years, "asof": asof, "fetched": TODAY}
             if listed:
                 items[code]["listed"] = listed
+            if mk == "KR":
+                try:
+                    with open("data/chart/kr/" + code + ".json", encoding="utf-8") as f:
+                        chart = json.load(f)
+                except (OSError, ValueError):
+                    chart = {}
+                reviewed = crosscheck_kr(code, items[code], prev.get(code), daily_pair, chart)
+                if reviewed:
+                    items[code] = reviewed
+                else:
+                    items.pop(code, None)
 
         if i % 100 == 0 or i == len(universe):
             log("  %d/%d  (%.1f분)" % (i, len(universe), (time.time()-started)/60))

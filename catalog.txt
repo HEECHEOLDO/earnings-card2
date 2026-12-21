@@ -1,20 +1,25 @@
 # 돈굴돈굴 카드 목록 — AI 에이전트용 안내
 
-갱신: 2026-12-21 11:00 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
+갱신: 2026-12-21 12:27 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
 사이트: https://heecheoldo.github.io/earnings-card2/
 기계용 전체 자료: https://heecheoldo.github.io/earnings-card2/catalog.json
 
 ## 쓰는 법
-1. 아래 탭 중 하나를 고른다 → "바로 열기" 주소를 연다 (회사·카드·선택지를 주소로 바로 고를 수 있는 탭은 주소 꼴이 적혀 있다).
-2. 화면에서 남은 선택지(기간·순위 개수 등)를 고른다.
-3. "PNG 내려받기" 단추로 카드 그림을 받는다. 카드 비율: 4:5(1080×1350, 기본) · 1:1 · 7:5 · 16:9. 일부 탭은 MP4·GIF 영상도.
-4. 모든 숫자는 공시·거래소 자료에서 매일 자동으로 갱신된다. 카드 왼쪽 아래에 기준 날짜.
+1. 요청과 가장 가까운 카드 하나를 고른 뒤 해당 주소만 연다. 회사 목록은 필요한 것만 읽는다.
+2. 종목코드와 시장, 기간, 통화, 비율을 확인한다. 주소로 지정할 수 없는 값은 해당 화면에서 고른다.
+3. 목록 갱신 시각은 자료 기준일과 다르다. 누락·불일치가 있으면 예시나 다른 회사로 대체하지 않고 원자료와 별도 출처를 대조한다.
+4. 검증할 수 없으면 저장을 중단하고 이유를 알린다. 저장 후 파일을 열어 수치와 잘림을 확인하고 파일, 기준일, 사용한 주소를 전달한다.
+이미지 비율 — 4:5 / 1:1 / 7:5 / 16:9 (기본 4:5). 파일 형식은 탭과 브라우저의 지원 여부를 확인한다.
 
 ## 탭 목록 (15개)
 
 ### 1. 국내 실적 — https://heecheoldo.github.io/earnings-card2/index.html
 만드는 카드: 국내 상장사 한 곳의 실적 카드: 매출·영업이익·순이익 막대(최근 10년 또는 최근 10분기), 배당 추이, 재무 요약.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/index.html?code=005930
+주소 매개변수 — code=국내 종목코드
+출처 — DART
+확인 — 종목의 결산 연도와 분기 · 누적과 단일 분기 구분
+저장 — PNG / CSV
 고를 수 있는 대상: 3,046개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/kr.txt
 선택 — 시작 연도: 2016년 / 2017년 / 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년
 선택 — 끝 연도: 2017년 / 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년 / 2026 1~3Q 누적
@@ -23,6 +28,10 @@
 ### 2. 해외 실적 — https://heecheoldo.github.io/earnings-card2/us.html
 만드는 카드: 미국 상장사 한 곳의 실적 카드 (SEC 공시). 원화/달러 표시 고르기. 최근 10년·10분기·배당.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/us.html?code=AAPL
+주소 매개변수 — code=미국 티커
+출처 — SEC
+확인 — 회계연도 · 원화 선택 시 환율 기준일 확인
+저장 — PNG / CSV
 고를 수 있는 대상: 1,497개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/us.txt
 선택 — 시작 연도: 2017년 / 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년
 선택 — 끝 연도: 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년 / 2026년
@@ -31,6 +40,10 @@
 ### 3. 비상장 실적 — https://heecheoldo.github.io/earnings-card2/unlisted.html
 만드는 카드: 비상장 회사(감사보고서) 실적 카드: 최근 2~3년.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/unlisted.html?code=00165459
+주소 매개변수 — code=DART 고유번호
+출처 — DART
+확인 — 공시된 결산 연도 · 회사별 제공 기간이 다름
+저장 — PNG / CSV
 고를 수 있는 대상: 431개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/unlisted.txt
 선택 — 기간: 3년 / 2년
 단추: 최근 10년 / 최근 10분기
@@ -38,31 +51,51 @@
 ### 4. 돈의 흐름 — https://heecheoldo.github.io/earnings-card2/flow.html
 만드는 카드: 회사 한 곳의 손익 흐름(매출→원가→영업이익→순이익) 생키 그림. 국내·미국·비상장. 누적 보기 가능. MP4·GIF 영상도.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/flow.html?k=sankey&o=kr:005930
+주소 매개변수 — k=sankey&o=목록의 선택값
+출처 — DART 또는 SEC
+확인 — 보고서 기간 · 누적 여부와 통화 확인
+저장 — PNG / MP4 / GIF
 고를 수 있는 대상: 3,968개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/flow.txt
 
 ### 5. 주가 추이 — https://heecheoldo.github.io/earnings-card2/price.html
-만드는 카드: 종목·지수·코인 주가 선 그래프 (올해·1개월~10년·전체). 여러 종목 비교 가능. MP4·GIF 영상도.
-바로 열기 예: https://heecheoldo.github.io/earnings-card2/price.html?code=005930
+만드는 카드: 종목·지수·코인 주가 선 그래프 (올해·1개월~10년). 여러 종목 비교 가능. MP4·GIF 영상도.
+바로 열기 예: https://heecheoldo.github.io/earnings-card2/price.html?code=005930&span=1y&cmp=000660
+주소 매개변수 — code=종목코드&span=ytd|1m|3m|6m|1y|3y|5y|10y&cmp=비교코드(쉼표 구분)
+출처 — 종목별 거래소·시세 제공처
+확인 — 선택 기간의 첫날과 마지막 거래일 · 배당 제외
+저장 — PNG / MP4 / GIF
 단추: 전체 / 국내 / 해외 / 지수 / 코인 / 코스피 / 코스닥 / S&P 500 / 나스닥 / 다우 / 반도체(SOX) / 닛케이 / 올해 / 1개월 / 3개월 / 6개월 / 1년 / 3년 / 5년 / 10년
 
 ### 6. 그때 샀다면 — https://heecheoldo.github.io/earnings-card2/buy.html
 만드는 카드: 몇 년 전에 샀다면 지금 얼마인지 (1~20년 전). 여러 종목 한 번에.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/buy.html
+출처 — 국내 수정주가 · 해외 조정종가
+확인 — 시작일과 종료일 · 국내는 배당 제외, 해외는 배당 재투자 포함
+저장 — PNG / MP4 / GIF
 
 ### 7. 연간 수익률 — https://heecheoldo.github.io/earnings-card2/returns.html
 만드는 카드: 종목의 해마다 수익률 원 그림 (시작·끝 연도 고르기).
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/returns.html
+출처 — 국내 네이버 금융 · 해외 Alpha Vantage 등
+확인 — 종목을 검색하고 불러오기. 진행 중인 해는 연초 대비. 국내 배당 제외, 해외 배당 재투자 포함
+저장 — PNG / MP4 / GIF
 선택 — 시장: 전체 / 국내 / 해외
 
 ### 8. 등락 순위 — https://heecheoldo.github.io/earnings-card2/moves.html
 만드는 카드: 한 종목이나 지수에서 고른 기간 중 하루 상승률·하락률이 큰 거래일을 순위 막대로 표시합니다.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/moves.html
+출처 — 종목별 일별 가격
+확인 — 한 종목의 거래일 순위 · 기간과 상승 또는 하락 선택
+저장 — PNG
 선택 — 개수: 3개 / 4개 / 5개 / 6개 / 7개 / 8개 / 9개 / 10개
 단추: 전체 / 국내 / 해외 / 지수 / 코스피 / 코스닥 / S&P 500 / 나스닥 / 다우 / 반도체(SOX) / 닛케이 / 하락폭 순위 / 상승폭 순위 / 올해 / 1개월 / 3개월 / 6개월 / 1년 / 2년 / 3년 / 4년 / 5년 / 6년 / 7년 / 8년 / 9년 / 10년
 
 ### 9. 시총 순위 — https://heecheoldo.github.io/earnings-card2/rank.html
 만드는 카드: 연도별 시가총액 순위 TOP 10/15 (코스피·코스닥·미국·전 세계 자산·비상장 매출). 순위 흐름 영상도.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/rank.html
+출처 — 시장별 시총 자료 · 비상장은 DART 매출
+확인 — 시장, 기준 연도와 순위 개수 확인
+저장 — PNG / MP4
 선택 — 시장: 코스피 / 코스닥 / 국내 전체 (코스피+코스닥) / 미국 (상장 전체) / 미국 (미국 회사만) / 전 세계 자산 (주식·금·은·코인) / 비상장 (매출 순위)
 선택 — 순위 개수: TOP 10 / TOP 15
 선택 — 강조할 회사: 없음 / 삼성전자 / SK하이닉스 / SK스퀘어 / LG에너지솔루션 / 삼성전기 / 삼성바이오로직스 / 현대차 / 삼성생명 / KB금융 / 셀트리온 / HD현대중공업 / 한화에어로스페이스 / 두산에너빌리티 / LG화학 / NAVER / 삼성SDI / 카카오 / 삼성물산 / 한국전력 / 아모레퍼시픽 / 현대모비스 / POSCO / 현대중공업 / 신한지주 / 기아차 / 국민은행 / 우리금융 / LG필립스LCD / SK텔레콤 / 한국통신공사 / 국민은행 / 담배인삼공사 / 주택은행 / 대우중공업 / 엘지전자 / 데이콤 / 현대건설 / 신한은행 / 조흥은행
@@ -71,6 +104,9 @@
 ### 10. 시가총액 — https://heecheoldo.github.io/earnings-card2/mcap.html
 만드는 카드: 시가총액 원(버블) 그림 TOP 10~50 (시장·업종·테마·미국 섹터, 연도별).
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/mcap.html
+출처 — 시장별 시총 자료
+확인 — 원형 비교 그림 · 기준 연도와 단위 확인
+저장 — PNG / MP4
 선택 — 시장: 코스피 / 코스닥 / 국내 전체 (코스피+코스닥) / 업종별… / 테마별… / 미국 / 국내+미국 / 전 세계 기업 / 미국 섹터별… / 미국 업종별…
 선택 — 순위 개수: TOP 10 / TOP 20 / TOP 30 / TOP 50
 선택 — 연도: 현재 / 2025년 말 / 2024년 말 / 2023년 말 / 2022년 말 / 2021년 말 / 2020년 말 / 2019년 말 / 2018년 말 / 2017년 말 / 2016년 말 / 2015년 말 / 2014년 말 / 2013년 말 / 2012년 말 / 2011년 말 / 2010년 말 / 2009년 말 / 2008년 말 / 2007년 말 / 2006년 말 / 2005년 말 / 2004년 말 / 2003년 말 / 2002년 말 / 2001년 말 / 2000년 말 / 1999년 말 / 1998년 말 / 1997년 말 / 1996년 말 / 1995년 말
@@ -78,6 +114,9 @@
 ### 11. 비교 — https://heecheoldo.github.io/earnings-card2/vs.html
 만드는 카드: 같은 업종 브랜드끼리 매출·영업이익·이익률 비교 (묶음 고르기). 숫자 비교 또는 기간별 추이.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/vs.html
+출처 — 기업 공시와 시장 자료
+확인 — 같은 기간과 통화로 비교 · 기간별 추이와 숫자 비교 구분
+저장 — PNG
 선택 — 보여줄 숫자: 영업이익률 / 영업이익 / 매출 / 순이익 / 매출 성장률 / 1만 원 팔면 남는 돈 / 시가총액 (상장사)
 선택 — 순서: 큰 숫자 큰 순 / 매출 큰 순
 선택 — 카드 형태: 숫자 비교 / 기간별 추이
@@ -89,17 +128,28 @@
 ### 12. 포트폴리오 — https://heecheoldo.github.io/earnings-card2/guru.html
 만드는 카드: 유명 투자자·기관 13F 보유 종목 도넛/막대 (워런 버핏, 국민연금 등).
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/guru.html?f=berkshire
+주소 매개변수 — f=목록의 선택값
+출처 — 미국 13F · 국내 지분 공시 등
+확인 — 보유 기준일과 공개일 구분
+저장 — PNG
 고를 수 있는 대상: 589개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/guru.txt
-선택 — 포트폴리오: 590개 (목록 파일 참고)
+선택 — 포트폴리오: 589개 (목록 파일 참고)
 선택 — 라벨: 티커 / 회사명
 
 ### 13. 주주 현황 — https://heecheoldo.github.io/earnings-card2/holders.html
 만드는 카드: 국내 상장사 한 곳의 주주 구성.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/holders.html?code=005930
+주소 매개변수 — code=국내 종목코드
+출처 — DART
+확인 — 공시 기준일 확인 · 지분 합계 100% 초과 시 저장 중단
+저장 — PNG
 
 ### 14. 종목 스크리닝 — https://heecheoldo.github.io/earnings-card2/screen.html
 만드는 카드: 조건(배당귀족·고ROE·턴어라운드 등)에 맞는 국내 종목을 골라 로고 그리드·막대 카드로.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/screen.html
+출처 — DART와 국내 주가
+확인 — 결산 연도, 최근 분기와 주가 날짜를 각각 확인
+저장 — PNG / CSV
 선택 — 정렬: 매출(억) 높은 순 / 영업이익(억) 높은 순 / 영업이익률 높은 순 / ROE 높은 순 / 부채비율 높은 순 / 매출CAGR5 높은 순 / DPS(원) 높은 순 / 배당성향 높은 순 / 배당증가 높은 순 / 분기OP YoY 높은 순 / 매출(억) 낮은 순 / 영업이익(억) 낮은 순 / 영업이익률 낮은 순 / ROE 낮은 순 / 부채비율 낮은 순 / 매출CAGR5 낮은 순 / DPS(원) 낮은 순 / 배당성향 낮은 순 / 배당증가 낮은 순 / 분기OP YoY 낮은 순
 선택 — 개수: 3 / 4 / 6 / 9 / 12
 선택 — 카드 순서: 매출 큰 순 (알 만한 회사부터) / 표 정렬 순서대로
@@ -108,8 +158,12 @@
 단추: 배당귀족 / 고ROE 우량주 / 꾸준한 성장주 / 턴어라운드 / 고배당 / 실적 서프라이즈 / 실적 쇼크 / 분기 흑자전환 / 분기 적자전환 / 저평가 알짜
 
 ### 15. 인포그래픽 — https://heecheoldo.github.io/earnings-card2/infographic.html
-만드는 카드: 주제별 카드 400여 장 (한국 증시 지도·순위·시장 이벤트·실적·미국·경제). 아래 "인포그래픽 카드 전체"에 카드별 바로 가기 주소.
+만드는 카드: 주제별 카드 (한국 증시 지도·순위·시장 이벤트·실적·미국·경제). 아래 "인포그래픽 카드 전체"에 카드별 바로 가기 주소.
 바로 열기 예: https://heecheoldo.github.io/earnings-card2/infographic.html?k=treemap
+주소 매개변수 — k=카드ID&o=선택값
+출처 — 카드별 출처
+확인 — 선택한 카드의 출처와 자료 기준일 확인
+저장 — PNG
 카드 105장 → 아래 "인포그래픽 카드 전체"
 
 ## 인포그래픽 카드 전체 (105장, 묶음별)
@@ -208,7 +262,7 @@
     · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=qtop&o=kosdaq
     · 미국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=qtop&o=us
 - 주가 vs 이익 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=pxearn
-    선택지: 회사 고르기 (o=kr:종목코드 또는 o=us:티커 — catalog/kr.txt · catalog/us.txt)
+    선택지: 국내 o=kr:종목코드 또는 미국 o=us:티커. 회사별 자료 유무 확인
 - 100원 팔면 남는 돈 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=per100
     · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=per100&o=kospi
     · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=per100&o=kosdaq
@@ -218,9 +272,9 @@
     · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=debt&o=kosdaq
     · 미국 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=debt&o=us
 - 배당 10년 기록 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=divhist
-    선택지: 회사 고르기 (o=kr:종목코드 또는 o=us:티커 — catalog/kr.txt · catalog/us.txt)
+    선택지: 국내 o=kr:종목코드 또는 미국 o=us:티커. 회사별 자료 유무 확인
 - 배당까지 받으면 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=totret
-    선택지: 회사 고르기 (o=kr:종목코드 또는 o=us:티커 — catalog/kr.txt · catalog/us.txt)
+    선택지: 국내 o=kr:종목코드 또는 미국 o=us:티커. 회사별 자료 유무 확인
 - 현금 부자 TOP 10 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashtop
     · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashtop&o=all
     · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashtop&o=kospi
@@ -245,7 +299,7 @@
     · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=netcash&o=kospi
     · 코스닥 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=netcash&o=kosdaq
 - 회사 곳간 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cashco
-    선택지: 회사 고르기 (o=kr:종목코드 또는 o=us:티커 — catalog/kr.txt · catalog/us.txt)
+    선택지: 국내 o=kr:종목코드. 현금 자료가 있는 비금융사만 지원
 - 해외에서 버는 회사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=abroad
     · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=abroad&o=all
     · 코스피 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=abroad&o=kospi

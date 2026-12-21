@@ -206,12 +206,16 @@
     X.textBaseline = 'alphabetic';
     X.strokeStyle = T.rule; X.lineWidth = 2; X.beginPath(); X.moveTo(L, 1282); X.lineTo(WR, 1282); X.stroke();
     X.textAlign = 'left'; X.fillStyle = T.footer; X.font = font(700, 23);
-    X.fillText(repBasis(h.report), L, 1318);
+    X.fillText(reportLabel(h), L, 1318);
     X.restore();
     return { segs: segs, shown: rows.map(function (x) { return [x.k, x.k]; }), top: null, bot: null, outs: 0, left: 0 };
   }
 
   // '2026 3분기보고서' → "'26년 3분기 기준" (실적 탭처럼 왼쪽 아래는 기준만)
+  function reportLabel(h) {
+    if (h.asof && (h.evidence || h.reported_asof)) return h.asof.replace(/-/g, '.') + ' 기준';
+    return repBasis(h.report);
+  }
   function repBasis(r) { var m = /^20(\d\d)\s*(.*?)\s*보고서$/.exec(r || ''); if (!m) return r || ''; var k = m[2].replace(/^사업$/, '연간').replace(/^반기$/, '2분기'); return "'" + m[1] + '년 ' + k + ' 기준'; }
   function draw(X, h, opt) {
     var color;
@@ -357,9 +361,8 @@
 
     // 바닥
     X.strokeStyle = T.rule; X.lineWidth = 2; X.beginPath(); X.moveTo(L, 1282); X.lineTo(R, 1282); X.stroke();
-    var d = (h.asof || '').split('-');
     X.textAlign = 'left'; X.fillStyle = T.footer; X.font = font(700, 23);
-    X.fillText(repBasis(h.report), L, 1318);
+    X.fillText(reportLabel(h), L, 1318);
     X.textAlign = 'right'; X.font = font(800, 24); X.fillText('@돈굴돈굴', R, 1318);
     X.restore();
     return { segs: segs, shown: shown, top: Lb.length ? Lb[0].y - Lb[0].hgt / 2 : null, bot: Lb.length ? Lb[Lb.length - 1].y + Lb[Lb.length - 1].hgt / 2 : null, outs: outs.length, left: outs.filter(function (x) { return Math.cos(x.mid) < 0.15; }).length };
@@ -420,12 +423,16 @@
         h.major.length + '명' + ((h.five || []).length ? ' · 5% 이상 주주 ' + h.five.length + '곳' : '');
     }
     function pick(it) {
+      $('c-dl').disabled = true;
       state.item = it; state.data = null; state.logo = null;
       state.name = it.name; $('c-name').value = it.name; qIn.value = '';
       var p1 = fetch('./data/holders/' + it.code + '.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; })
-        .catch(function () { return null; }).then(function (d) { state.data = d; });
-      var p2 = new Promise(function (res) { logoImg(it.code, function (im) { state.logo = im; res(); }); });
-      Promise.all([p1, p2]).then(function () {
+        .catch(function () { return null; });
+      var p2 = new Promise(function (res) { logoImg(it.code, function (im) { res(im); }); });
+      Promise.all([p1, p2]).then(function (results) {
+        if (state.item !== it) return;
+        state.data = results[0]; state.logo = results[1];
+        $('c-dl').disabled = !state.data;
         if (!state.colorUser) { state.color = logoColor(state.logo) || '#2B59C3'; $('c-color').value = state.color; }
         $('qmsg').textContent = it.name + ' · ' + it.code;
         try { history.replaceState(null, '', '?code=' + it.code); } catch (e) { /* 미리보기 */ }

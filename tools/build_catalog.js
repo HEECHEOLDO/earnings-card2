@@ -16,7 +16,7 @@ const TABS = [
   ['us', '해외 실적', '미국 상장사 한 곳의 실적 카드 (SEC 공시). 원화/달러 표시 고르기. 최근 10년·10분기·배당.', 'us.html?code=AAPL', 'us'],
   ['unlisted', '비상장 실적', '비상장 회사(감사보고서) 실적 카드: 최근 2~3년.', 'unlisted.html?code=00165459', 'unlisted'],
   ['flow', '돈의 흐름', '회사 한 곳의 손익 흐름(매출→원가→영업이익→순이익) 생키 그림. 국내·미국·비상장. 누적 보기 가능. MP4·GIF 영상도.', 'flow.html?k=sankey&o=kr:005930', 'flow'],
-  ['price', '주가 추이', '종목·지수·코인 주가 선 그래프 (올해·1개월~10년·전체). 여러 종목 비교 가능. MP4·GIF 영상도.', 'price.html?code=005930', null],
+  ['price', '주가 추이', '종목·지수·코인 주가 선 그래프 (올해·1개월~10년). 여러 종목 비교 가능. MP4·GIF 영상도.', 'price.html?code=005930&span=1y&cmp=000660', null],
   ['buy', '그때 샀다면', '몇 년 전에 샀다면 지금 얼마인지 (1~20년 전). 여러 종목 한 번에.', 'buy.html', null],
   ['returns', '연간 수익률', '종목의 해마다 수익률 원 그림 (시작·끝 연도 고르기).', 'returns.html', null],
   ['moves', '등락 순위', '한 종목이나 지수에서 고른 기간 중 하루 상승률·하락률이 큰 거래일을 순위 막대로 표시합니다.', 'moves.html', null],
@@ -26,7 +26,32 @@ const TABS = [
   ['guru', '포트폴리오', '유명 투자자·기관 13F 보유 종목 도넛/막대 (워런 버핏, 국민연금 등).', 'guru.html?f=berkshire', 'guru'],
   ['holders', '주주 현황', '국내 상장사 한 곳의 주주 구성.', 'holders.html?code=005930', null],
   ['screen', '종목 스크리닝', '조건(배당귀족·고ROE·턴어라운드 등)에 맞는 국내 종목을 골라 로고 그리드·막대 카드로.', 'screen.html', null],
-  ['infographic', '인포그래픽', '주제별 카드 400여 장 (한국 증시 지도·순위·시장 이벤트·실적·미국·경제). 아래 "인포그래픽 카드 전체"에 카드별 바로 가기 주소.', 'infographic.html?k=treemap', 'ig'],
+  ['infographic', '인포그래픽', '주제별 카드 (한국 증시 지도·순위·시장 이벤트·실적·미국·경제). 아래 "인포그래픽 카드 전체"에 카드별 바로 가기 주소.', 'infographic.html?k=treemap', 'ig'],
+];
+
+// 주소에서 지원하는 값만 노출한다. 나머지는 화면에서 선택한다.
+const GUIDE = {
+  index: ['DART', '종목의 결산 연도와 분기 · 누적과 단일 분기 구분', 'code=국내 종목코드'],
+  us: ['SEC', '회계연도 · 원화 선택 시 환율 기준일 확인', 'code=미국 티커'],
+  unlisted: ['DART', '공시된 결산 연도 · 회사별 제공 기간이 다름', 'code=DART 고유번호'],
+  flow: ['DART 또는 SEC', '보고서 기간 · 누적 여부와 통화 확인', 'k=sankey&o=목록의 선택값'],
+  price: ['종목별 거래소·시세 제공처', '선택 기간의 첫날과 마지막 거래일 · 배당 제외', 'code=종목코드&span=ytd|1m|3m|6m|1y|3y|5y|10y&cmp=비교코드(쉼표 구분)'],
+  buy: ['국내 수정주가 · 해외 조정종가', '시작일과 종료일 · 국내는 배당 제외, 해외는 배당 재투자 포함'],
+  returns: ['국내 네이버 금융 · 해외 Alpha Vantage 등', '종목을 검색하고 불러오기. 진행 중인 해는 연초 대비. 국내 배당 제외, 해외 배당 재투자 포함'],
+  moves: ['종목별 일별 가격', '한 종목의 거래일 순위 · 기간과 상승 또는 하락 선택'],
+  rank: ['시장별 시총 자료 · 비상장은 DART 매출', '시장, 기준 연도와 순위 개수 확인'],
+  mcap: ['시장별 시총 자료', '원형 비교 그림 · 기준 연도와 단위 확인'],
+  vs: ['기업 공시와 시장 자료', '같은 기간과 통화로 비교 · 기간별 추이와 숫자 비교 구분'],
+  guru: ['미국 13F · 국내 지분 공시 등', '보유 기준일과 공개일 구분', 'f=목록의 선택값'],
+  holders: ['DART', '공시 기준일 확인 · 지분 합계 100% 초과 시 저장 중단', 'code=국내 종목코드'],
+  screen: ['DART와 국내 주가', '결산 연도, 최근 분기와 주가 날짜를 각각 확인'],
+  infographic: ['카드별 출처', '선택한 카드의 출처와 자료 기준일 확인', 'k=카드ID&o=선택값']
+};
+const RULES = [
+  '요청과 가장 가까운 카드 하나를 고른 뒤 해당 주소만 연다. 회사 목록은 필요한 것만 읽는다.',
+  '종목코드와 시장, 기간, 통화, 비율을 확인한다. 주소로 지정할 수 없는 값은 해당 화면에서 고른다.',
+  '목록 갱신 시각은 자료 기준일과 다르다. 누락·불일치가 있으면 예시나 다른 회사로 대체하지 않고 원자료와 별도 출처를 대조한다.',
+  '검증할 수 없으면 저장을 중단하고 이유를 알린다. 저장 후 파일을 열어 수치와 잘림을 확인하고 파일, 기준일, 사용한 주소를 전달한다.'
 ];
 
 (async () => {
@@ -54,7 +79,15 @@ const TABS = [
     if (kind === 'ig') ui.sels = [];                       // 인포그래픽은 카드마다 선택지가 달라 아래 카드 목록에
     ui.presets = ui.presets.filter(x => !/^(불러오기|＋ 비교|전체 삭제|×|◐|새로고침)$/.test(x));
     ui.sels.forEach(s => { s.label = LAB[s.id] || s.label || s.id; });
-    const tab = { id, name, url: SITE + id + '.html', what: desc, example: SITE + example, choices: ui.sels.map(s => ({ label: s.label, options: s.opts.length > 40 ? s.opts.length + '개 (목록 파일 참고)' : s.opts.map(o => o[1]) })), presets: ui.presets.slice(0, 120) };
+    const [source, check, parameters] = GUIDE[id];
+    const formats = ['PNG'];
+    if (['buy', 'price', 'flow', 'returns'].includes(id)) formats.push('MP4', 'GIF');
+    if (['rank', 'mcap'].includes(id)) formats.push('MP4');
+    if (['index','us','unlisted','screen'].includes(id)) formats.push('CSV');
+    if (kind === 'guru') for (const s of ui.sels) {
+      if (s.id === 'f-fund') s.opts = s.opts.filter(o => o[0]);
+    }
+    const tab = { id, source, check, parameters, formats, name, url: SITE + id + '.html', what: desc, example: SITE + example, choices: ui.sels.map(s => ({ id: s.id, label: s.label, values: s.opts.length > 40 ? undefined : s.opts.map(o => o[0]), options: s.opts.length > 40 ? s.opts.length + '개 (목록 파일 참고)' : s.opts.map(o => o[1]) })), presets: ui.presets.slice(0, 120) };
     if (kind === 'ig' || kind === 'flow') {
       const ids = await p.evaluate(() => (window.__ig && window.__ig.ids) ? window.__ig.ids() : []);
       const shown = await p.evaluate(() => [...document.querySelectorAll('[data-k]')].filter(e => e.style.display !== 'none').map(e => e.dataset.k));
@@ -62,7 +95,7 @@ const TABS = [
         tab.cards = ids.filter(c => !c[5] && c[0] !== 'sankey' && c[0] !== 'owners' && shown.includes(c[0])).map(c => {
           const o = c[1], labs = c[3], co = o && o.length > 60 && o.some(v => /^(kr|us):/.test(v));
           return { id: c[0], name: c[2], group: c[4] || '기타', url: SITE + 'infographic.html?k=' + c[0],
-            options: !o ? null : co ? '회사 고르기 (o=kr:종목코드 또는 o=us:티커 — catalog/kr.txt · catalog/us.txt)' : o.map((v, i) => ({ o: v, name: labs[i] || v, url: SITE + 'infographic.html?k=' + c[0] + '&o=' + encodeURIComponent(v) })) };
+            options: !o ? null : co ? (o.some(v => v.startsWith('us:')) ? '국내 o=kr:종목코드 또는 미국 o=us:티커. 회사별 자료 유무 확인' : '국내 o=kr:종목코드. 현금 자료가 있는 비금융사만 지원') : o.map((v, i) => ({ o: v, name: labs[i] || v, url: SITE + 'infographic.html?k=' + c[0] + '&o=' + encodeURIComponent(v) })) };
         });
       } else {
         const sk = ids.find(c => c[0] === 'sankey');
@@ -91,6 +124,9 @@ const TABS = [
   // 검증: 탭이 다 읽혔고 회사 목록·인포그래픽 카드가 비지 않았는지 — 아니면 파일을 건드리지 않는다
   const ig = out.tabs.find(t => t.id === 'infographic');
   const bad = [];
+  if (out.tabs.length !== TABS.length || !lists.guru?.length || !lists.unlisted?.length) bad.push('목록 누락');
+  if (!ig?.cards?.some(c => c.id === 'cashco' && typeof c.options === 'string' && !c.options.includes('us:'))) bad.push('회사 곳간 대상');
+  if (out.tabs.some(t => !t.source || !t.check)) bad.push('출처·검증 안내 누락');
   if (!ig || !ig.cards || ig.cards.length < 100) bad.push('인포그래픽 카드 ' + (ig && ig.cards ? ig.cards.length : 0));
   if (!lists.kr || lists.kr.length < 1000) bad.push('국내 회사 목록');
   if (!lists.us || lists.us.length < 300) bad.push('미국 회사 목록');
@@ -104,15 +140,17 @@ const TABS = [
   L.push('사이트: ' + SITE);
   L.push('기계용 전체 자료: ' + SITE + 'catalog.json', '');
   L.push('## 쓰는 법');
-  L.push('1. 아래 탭 중 하나를 고른다 → "바로 열기" 주소를 연다 (회사·카드·선택지를 주소로 바로 고를 수 있는 탭은 주소 꼴이 적혀 있다).');
-  L.push('2. 화면에서 남은 선택지(기간·순위 개수 등)를 고른다.');
-  L.push('3. "PNG 내려받기" 단추로 카드 그림을 받는다. 카드 비율: 4:5(1080×1350, 기본) · 1:1 · 7:5 · 16:9. 일부 탭은 MP4·GIF 영상도.');
-  L.push('4. 모든 숫자는 공시·거래소 자료에서 매일 자동으로 갱신된다. 카드 왼쪽 아래에 기준 날짜.', '');
+  out.rules = RULES;
+  out.ratios = ['4:5', '1:1', '7:5', '16:9'];
+  RULES.forEach((rule, i) => L.push((i + 1) + '. ' + rule));
+  L.push('이미지 비율 — ' + out.ratios.join(' / ') + ' (기본 4:5). 파일 형식은 탭과 브라우저의 지원 여부를 확인한다.', '');
   L.push('## 탭 목록 (' + out.tabs.length + '개)');
   out.tabs.forEach((t, i) => {
     L.push('', '### ' + (i + 1) + '. ' + t.name + ' — ' + t.url);
     L.push('만드는 카드: ' + t.what);
     L.push('바로 열기 예: ' + t.example);
+    if (t.parameters) L.push('주소 매개변수 — ' + t.parameters);
+    L.push('출처 — ' + t.source, '확인 — ' + t.check, '저장 — ' + t.formats.join(' / '));
     if (t.count) L.push('고를 수 있는 대상: ' + t.count.toLocaleString() + '개 → 전체 목록: ' + SITE + t.list);
     t.choices.forEach(c => L.push('선택 — ' + c.label + ': ' + (Array.isArray(c.options) ? c.options.join(' / ') : c.options)));
     if (t.presets.length && !t.cards) L.push('단추: ' + t.presets.join(' / '));

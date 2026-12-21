@@ -54,6 +54,8 @@ import time
 from datetime import datetime, timedelta, timezone
 
 from krx_close import add_today, krx_fix
+from data_checks import valid_chart, adjust_events
+from functools import lru_cache
 
 KST = timezone(timedelta(hours=9))
 
@@ -91,22 +93,25 @@ CHART_YEARS = 11
 _last_rows = [None]
 
 
-def unjump(rows):
-    """네이버 수정주가에도 감자·병합 뒤 값이 안 고쳐진 날이 있다 (하루 ×5·×10·×15).
-    가격제한폭(±30%)을 넘는 하루 변화는 실제 거래로 나올 수 없으니 그 앞을 모두 그 배수만큼 맞춘다."""
-    out = [[d, v] for d, v in rows]
-    raw = [v for d, v in rows]
-    f = 1.0
-    for i in range(len(out) - 1, 0, -1):
-        r = raw[i] / raw[i - 1] if raw[i - 1] else 1
-        if r > 1.45 or r < 0.65:
-            f *= r
-        out[i - 1][1] = raw[i - 1] * f
-    return [(d, v) for d, v in out]
+@lru_cache(maxsize=1)
+def actions():
+    with open(os.path.join(os.path.dirname(__file__), "verified_actions.json"), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def usable_chart(code, base):
+    try:
+        with open(os.path.join(CHART_DIR, code + ".json"), encoding="utf-8") as f:
+            chart = json.load(f)
+        return (valid_chart(chart) and bool(chart.get("d"))
+                and chart["d"][-1][0] >= int((base - timedelta(days=14)).strftime("%Y%m%d")))
+    except (OSError, ValueError, TypeError, KeyError):
+        return False
 
 
 def chart_of(rows, base, code=None):
-    rows = unjump(rows)
+    # 레버리지 ETF 등의 실제 변동률을 병합 비율로 간주하지 않는다.
+    rows = adjust_events(code, rows, actions())
     d0 = (base - timedelta(days=CHART_DAYS)).strftime("%Y%m%d")
     w0 = years_back(base, CHART_YEARS).strftime("%Y%m%d")
     daily = [[int(d), round(v, 2) if v % 1 else int(v)] for d, v in rows if d >= d0]
@@ -143,8 +148,29 @@ def write_chart(code, rows, base):
     if not rows or len(rows) < 5:
         return False
     os.makedirs(CHART_DIR, exist_ok=True)
-    with open(os.path.join(CHART_DIR, code + ".json"), "w", encoding="utf-8") as f:
-        json.dump(chart_of(rows, base, code), f, separators=(",", ":"))
+    path = os.path.join(CHART_DIR, code + ".json")
+    chart = chart_of(rows, base, code)
+    if not valid_chart(chart) or not chart.get("d"):
+        return False
+    if os.path.isfile(path):
+        with open(path, encoding="utf-8") as f:
+            old = json.load(f)
+        # 새로 들어온 미확인 병합·감자 구간의 급변을 자동으로 소급 환산하지 않는다.
+        # 과거 구간도 이미 확인된 주가보다 큰 단절이 생기면 해당 종목만 보류.
+        for key in ("d", "w"):
+            prior = dict(old.get(key) or [])
+            for (t0, v0), (t1, v1) in zip(chart[key], chart[key][1:]):
+                if max(v1 / v0, v0 / v1) >= 1.9 and prior.get(t0):
+                    if not prior.get(t1) or max(prior[t1]/prior[t0], prior[t0]/prior[t1]) < 1.9:
+                        log("기업행위 확인 필요 " + code)
+                        return False
+            if old.get(key) and (not chart.get(key) or chart[key][-1][0] < old[key][-1][0]
+                                 or len(chart[key]) < len(old[key]) * 0.8):
+                log("차트 갱신 보류 " + code)
+                return False
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(chart, f, separators=(",", ":"))
+    os.replace(path + ".tmp", path)
     return True
 
 
@@ -263,6 +289,8 @@ def kr_one(code, base, months):
     s_all, _ = month_span(years_back(base, max(SPANS)))
     allrows, _ = naver_rows(code, s_all, base.strftime("%Y%m%d"), "day")
     _last_rows[0] = None
+    # 월말과 분할 검산은 원본끼리 수행한다. 카드용 기준점만 차트와 같은 단위로.
+    adjusted = dict(adjust_events(code, allrows, actions()) or []) if code in actions() else {}
     if allrows and months:
         # 월봉에는 있는 달인데 일별 첫 줄이 그보다 늦으면 잘린 응답 — 믿지 않는다
         first_m, mon_first = allrows[0][0][:6], min(months)
@@ -294,7 +322,7 @@ def kr_one(code, base, months):
             if abs(r - 1) > SPLIT_TOL:
                 bad.append({"ym": mk, "day": rows[-1][1], "mon": months[mk],
                             "ratio": round(r, 4)})
-        out[str(n)] = {"d": fmt(hit[0]), "v": hit[1]}
+        out[str(n)] = {"d": fmt(hit[0]), "v": adjusted.get(hit[0], hit[1])}
 
     if not out:
         _last_rows[0] = allrows               # 상장 1년 미만이어도 상장 뒤 차트는 그린다 (엘리스 등 — 주가 탭)
@@ -355,8 +383,13 @@ def collect_kr(codes, names, base, limit, fresh=False):
                 months[d[:6]] = v
             got, bad, why = kr_one(code, base, months)
             done[code] = {"got": got, "bad": bad, "why": why}
-            if ((got and not bad) or (why or "").startswith("기준점 없음")) and _last_rows[0]:
-                done[code]["chart"] = write_chart(code, _last_rows[0], base)
+            if (got and not bad) or (why or "").startswith("기준점 없음"):
+                rows = _last_rows[0]
+                if not rows and got:
+                    # 기간별 대체 조회는 기준점만 만든다. 차트용 일봉을 별도로 확보한다.
+                    rows, _ = naver_rows(code, years_back(base, CHART_YEARS + 1).strftime("%Y%m%d"),
+                                         base.strftime("%Y%m%d"), "day")
+                done[code]["chart"] = write_chart(code, rows, base)
             fresh_n += 1
             if fresh_n % 25 == 0:
                 save_cache(base, done)
@@ -569,7 +602,7 @@ def main():
                      "excluded": excluded,
                      # 상장 1년 안 된 회사 — 기준점(1년 수익률)은 없지만 상장 뒤 차트는 있다 → 주가 탭에서 고를 수 있게
                      "young": sorted(c for c, w in skip.items() if str(w).startswith("기준점 없음")
-                                     and os.path.exists(os.path.join("data", "chart", "kr", c + ".json")))}
+                                     and usable_chart(c, base))}
 
         reasons = {}
         for why in skip.values():

@@ -138,7 +138,10 @@ def latest(corp, year):
             if res and res.get("status") == "000" and res.get("list"):
                 rows = res["list"]
                 if any((r.get("currency") or "").upper() == "USD" for r in rows):
-                    C.to_krw(rows, y)
+                    try:
+                        C.to_krw(rows, y)
+                    except ValueError:
+                        return None
                 return y, tag, md, fs, rows
     return None
 

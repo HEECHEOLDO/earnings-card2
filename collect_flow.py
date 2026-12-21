@@ -169,8 +169,10 @@ def inst_ccy(text):
 
 def to_won(v, ccy, year):
     """달러 숫자를 원화로 — 실적 탭(collect.py)과 같은 그해 평균 환율"""
-    if ccy != "USD":
+    if ccy == "KRW":
         return v
+    if ccy != "USD":
+        raise ValueError("지원하지 않는 공시 통화")
     r = C.fx_avg(year)
     for k, x in list(v.items()):
         if isinstance(x, (int, float)) and not isinstance(x, bool):
@@ -250,7 +252,7 @@ def xbrl_cum_diff(v, r0, rows):
     try:
         p = to_won(p, inst_ccy(files[inst[0]]), int(p["end"][:4]))
     except Exception:                               # noqa: BLE001
-        pass
+        return None
     geo = v.get("seg_kind") == "지역"
     cur = v.get("cum_segs_geo" if geo else "cum_segs") or []
     if want == ".03":                               # 1분기 보고서는 3개월이 곧 누적
@@ -301,7 +303,7 @@ def kr_xbrl(corp, old=None):
             try:
                 v = to_won(v, inst_ccy(files[inst[0]]), int(v["end"][:4]))
             except Exception:                       # noqa: BLE001
-                pass
+                continue
             v["report"] = nm
             v["src"] = r0["rcept_no"]
             if "비중" in (v.get("seg_note") or "") and (v.get("cum_segs") or v.get("cum_segs_geo")):
@@ -1171,7 +1173,10 @@ def xcheck_kr(code, corp, d):
         al = res.get("list") or []
         rows = [r for r in al if r.get("fs_div") == "CFS"] or [r for r in al if r.get("fs_div") == "OFS"]
         if rows and any((r.get("currency") or "").upper() == "USD" for r in rows):
-            C.to_krw(rows, end.year)
+            try:
+                C.to_krw(rows, end.year)
+            except ValueError:
+                return {"err": "환율 확인 필요"}
     if not rows:
         return {"err": "API 자료 없음"}
     o = {k: kr_pick(rows, k, q) for k in ("rev", "op", "ni")}

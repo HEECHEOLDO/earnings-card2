@@ -23,6 +23,10 @@ import re
 import sys
 from datetime import datetime, timedelta, timezone
 
+if __file__ and os.path.dirname(os.path.abspath(__file__)) not in sys.path:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from data_checks import annual_issues, comparable_return, holder_issue, valid_chart
+
 KST = timezone(timedelta(hours=9))
 NOW = datetime.now(KST)
 TODAY = NOW.date()
@@ -39,6 +43,7 @@ SOURCES = [
     ("us",       "해외 실적",   "us.html",       ["data/us/_checked.json", "data/us/index.json"], 2, 4),
     ("unlisted", "비상장 실적 (정기보고서)", "unlisted.html", ["data/unlisted/_run.json", "data/unlisted/_checked.json"], 2, 4),
     ("audit",    "비상장 실적 (감사보고서)", "unlisted.html", ["data/unlisted/_audit_run.json", "data/unlisted/_audit_checked.json"], 4, 8),
+    ("holders", "주주 현황", "holders.html", ["data/holders/index.json"], 6, 10),
     ("returns",  "연간 수익률", "returns.html",  ["data/returns.json"], 2, 4),
     ("buy_us",   "그때 샀다면 (해외 주가)", "buy.html", ["data/monthly_us.json"], 3, 6),
     ("mcap",     "시가총액",    "mcap.html",     ["data/mcap.json"], 4, 7),   # 평일 장 마감 뒤에만 받는다
@@ -113,7 +118,7 @@ def extra_note(key):
     if key == "returns":
         j = jload("data/returns.json", {})
         it = j.get("items", {})
-        us = sum(1 for c in it if not c.isdigit())
+        us = sum(1 for v in it.values() if v.get("market") == "US")
         return "국내 %s · 해외 %s종목" % (format(len(it) - us, ","), us)
     return ""
 
@@ -158,6 +163,70 @@ def file_issues(key):
     return "종목 파일 확인 필요 %d개 (%s)" % (len(bad), ", ".join(sorted(bad)[:3]))
 
 
+def consistency():
+    """최신성 점검과 분리. 다른 산정 기준에서 나온 차이는 검토 대상으로 표시한다."""
+    notes = {}
+    def report(key, label, codes):
+        if codes:
+            notes.setdefault(key, []).append("%s %d개 (%s)" % (label, len(codes), ", ".join(sorted(codes)[:3])))
+    def codes(items):
+        return (c for c in items if isinstance(c, str) and re.fullmatch(r"[0-9A-Z]{6}", c))
+
+    holders = (jload("data/holders/index.json") or {}).get("items") or {}
+    errors = []
+    for c in codes(holders):
+        d = jload("data/holders/%s.json" % c) or {}
+        try:
+            if holder_issue(d) or holders[c][1] != d["asof"]:
+                errors.append(c)
+        except (KeyError, IndexError, TypeError, ValueError):
+            errors.append(c)
+    report("holders", "지분·공시일 검토", errors)
+    report("holders", "주주 목록 없음", [] if holders else ["index"])
+
+    units, gap = [], []
+    for c in codes(x.get("code") for x in (jload("data/index.json") or {}).get("companies", [])):
+        try:
+            issues = annual_issues(jload("data/%s.json" % c) or {})
+            if "단위" in issues.values():
+                units.append(c)
+            elif issues:
+                gap.append(c)
+        except (KeyError, ValueError, TypeError):
+            units.append(c)
+    report("kr", "단위·형식 검토", units)
+    report("kr", "연간과 분기 합 차이 검토", gap)
+    unusual, stale, broken = [], [], []
+    returns = (jload("data/returns.json") or {}).get("items") or {}
+    ref = day(((jload("data/anchor.json") or {}).get("kr") or {}).get("asof") or "")
+    for c in codes(returns):
+        item = returns[c]
+        if item.get("market") != "KR":
+            continue
+        chart = jload("data/chart/kr/%s.json" % c)
+        if not chart:
+            continue
+        try:
+            if not valid_chart(chart):
+                # 영업 대상에서 제외한 옛 파일은 차트 목록 검사에서 구분한다.
+                if chart.get("d") or chart.get("w"):
+                    broken.append(c)
+                continue
+            if ref and chart.get("d"):
+                last = datetime.strptime(str(chart["d"][-1][0]), "%Y%m%d").date()
+                if (ref - last).days > 14:
+                    stale.append(c)
+            match = comparable_return(item, chart)
+            if match and (match[2] * match[3] < 0 or abs(match[2] - match[3]) > 10):
+                unusual.append(c)
+        except (KeyError, TypeError, ValueError, IndexError):
+            broken.append(c)
+    report("returns", "차트와 방향 반대 또는 10%p 초과 차이 검토", unusual)
+    report("chart_kr", "거래 중단·갱신 지연 검토", stale)
+    report("chart_kr", "가격·날짜 형식 검토", broken)
+    return {k: " · ".join(v) for k, v in notes.items()}
+
+
 def freshness():
     out = []
     w = jload("data/watchdog.json", {}) or {}
@@ -177,8 +246,9 @@ def freshness():
                "bad": "%d일째 수집 기록 없음 — 수집이 멈춘 것 같습니다" % n}[st]
         out.append({"key": key, "name": name, "page": page, "last": d.isoformat(),
                     "days": n, "status": st, "msg": msg, "note": extra_note(key)})
+    checks = consistency()
     for item in out:
-        issue = file_issues(item["key"])
+        issue = " · ".join(filter(None, (file_issues(item["key"]), checks.get(item["key"]))))
         if issue:
             if item["status"] == "ok":
                 item.update(status="warn", msg=issue)

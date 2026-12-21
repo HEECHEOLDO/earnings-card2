@@ -1,0 +1,17 @@
+{
+ "266170": [
+  {
+   "first_trade": "20260109",
+   "factor": 10,
+   "before": 342,
+   "after": 3420,
+   "effective": "2025-12-20",
+   "sources": [
+    "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260407001696&dcmNo=11273764&eleId=6&offset=34475&length=5182&dtd=dart4.xsd",
+    "https://api.finance.naver.com/siseJson.naver?symbol=266170&requestType=1&startTime=20241201&endTime=20261221&timeframe=day",
+    "https://query1.finance.yahoo.com/v8/finance/chart/266170.KS?period1=1766620800&period2=1797638400&interval=1d&events=div%2Csplits",
+    "https://api.finance.naver.com/siseJson.naver?symbol=266170&requestType=1&startTime=20241201&endTime=20261221&timeframe=month"
+   ]
+  }
+ ]
+}

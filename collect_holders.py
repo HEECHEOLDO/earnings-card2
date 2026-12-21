@@ -20,6 +20,7 @@ import sys
 from datetime import date
 
 import collect as C
+from data_checks import holder_issue
 
 OUT = os.path.join("data", "holders")
 BUDGET = int(os.environ.get("HOLDERS_BUDGET", "5000"))   # 한 번에 쓰는 DART 호출 수 (하루 한도 2만 회)
@@ -88,6 +89,31 @@ def norm(s):
     return s.split("\n")[0].split("(")[0]
 
 
+def select_report(rows, fallback):
+    """같은 사업연도·보고서 구분에 여러 회차가 포함되는 리츠를 분리한다."""
+    groups = {}
+    if len({r.get("rcept_no") for r in rows}) > 1 and any(not r.get("stlm_dt") for r in rows):
+        return None  # 서로 다른 회차의 실제 결산일이 없으면 최신 회차를 추측하지 않는다.
+    for row in rows:
+        receipt = row.get("rcept_no") or ""
+        actual = (row.get("stlm_dt") or "").replace("-", "").replace(".", "")
+        if not actual:
+            actual = fallback.replace("-", "")
+        try:
+            day = date(int(actual[:4]), int(actual[4:6]), int(actual[6:]))
+        except ValueError:
+            return None
+        if not receipt or len(receipt) != 14 or not receipt.isdigit():
+            return None
+        groups.setdefault((day.isoformat(), receipt), []).append(row)
+    if not groups:
+        return None
+    day, receipt = max(groups)
+    if day.replace("-", "") > receipt[:8]:
+        return None
+    return day, receipt, groups[day, receipt]
+
+
 def one(code, cm, today, force=False):
     corp = cm[code]["corp_code"]
     path = os.path.join(OUT, code + ".json")
@@ -95,14 +121,23 @@ def one(code, cm, today, force=False):
     if os.path.exists(path):
         old = json.load(open(path, encoding="utf-8"))
 
-    if old and not force and old.get("asof") == newest_possible(today):
+    if old and not force and not holder_issue(old) and old.get("asof") == newest_possible(today):
         return old, "그대로"                      # 나올 수 있는 가장 새 보고서를 이미 받았다 — 묻지도 않는다
     major, rep = latest(corp, "hyslrSttus.json", today, has_people)
     if not major:
         return None, "최대주주 자료 없음"
     y, rc, rname, asof = rep
-    if old and not force and old.get("asof") == asof and old.get("rcept_no") == (major[0].get("rcept_no") or ""):
-        return old, "그대로"
+    report = select_report(major, asof)
+    if not report:
+        return None, "공시 기준일 확인 필요"
+    asof, receipt, major = report
+    if old and not holder_issue(old):
+        if old.get("evidence") and (receipt == old.get("rcept_no") or not major[0].get("stlm_dt")):
+            return old, "공시 원문 기준 유지"
+        if asof < old["asof"] or (asof == old["asof"] and receipt < old.get("rcept_no", "")):
+            return old, "이전 보고서 보류"
+        if not force and old["asof"] == asof and old.get("rcept_no") == receipt:
+            return old, "그대로"
 
     people = []
     for r in major:
@@ -117,6 +152,7 @@ def one(code, cm, today, force=False):
 
     tot = rows_of(C.api_get("stockTotqySttus.json", {"corp_code": corp, "bsns_year": y, "reprt_code": rc})) or []
     issued = treasury = None
+    tot = [r for r in tot if r.get("rcept_no") == receipt]
     for r in tot:
         se = (r.get("se") or "").replace(" ", "")
         if "보통" in se:
@@ -133,9 +169,12 @@ def one(code, cm, today, force=False):
     for yy, rr_, nm2, as2 in [(y, rc, rname, asof), (str(int(y) - (0 if rc == "11011" else 1)), "11011", "사업보고서",
                                                       "%d-12-31" % (int(y) - (0 if rc == "11011" else 1)))]:
         mr = rows_of(C.api_get("mrhlSttus.json", {"corp_code": corp, "bsns_year": yy, "reprt_code": rr_}))
-        if mr:
+        selected = select_report(mr or [], as2)
+        if selected and selected[0] <= asof:
+            as2, _, mr = selected
             mrep = (yy, rr_, nm2, as2)
             break
+        mr = None
     for r in mr or []:
         hc, rate = n(r.get("shrholdr_co")), n(r.get("hold_stock_rate"))
         if hc:
@@ -147,6 +186,9 @@ def one(code, cm, today, force=False):
     for r in sorted(ms, key=lambda r: r.get("rcept_dt") or ""):
         who = (r.get("repror") or "").strip()
         pct = n(r.get("stkrt"))
+        dt = (r.get("rcept_dt") or "").replace("-", "")
+        if not dt.isdigit() or len(dt) != 8 or dt > asof.replace("-", ""):
+            continue
         if who and pct is not None:
             five[who] = {"n": who, "pct": round(pct, 2), "dt": r.get("rcept_dt") or ""}
     # 5% 보고는 보고자와 특별관계자를 합친 지분이라, 최대주주 쪽 사람이 낸 보고(김성운 48.8%·삼성물산 19.7%)는 뺀다
@@ -158,8 +200,6 @@ def one(code, cm, today, force=False):
     big = [v for v in five.values() if v["pct"] >= 5 and not same(v["n"])]
     big.sort(key=lambda x: -x["pct"])
 
-    if not issued and people:                      # 주식 총수 표가 없는 보고서 — 최대주주 주식 수 ÷ 지분율로
-        issued = round(people[0]["sh"] / people[0]["pct"] * 100)
     if os.environ.get("HOLDERS_DEBUG"):
         print("  raw", code, [(r.get("nm"), r.get("stock_knd"), r.get("trmend_posesn_stock_qota_rt")) for r in major[:6]])
     out = {
@@ -168,12 +208,18 @@ def one(code, cm, today, force=False):
         "issued": int(issued) if issued else None,
         "treasury": int(treasury) if treasury is not None else None,     # 주식 총수 표가 없으면 모름(None)
         "major": people, "five": big[:8], "minor": minor,
+        "reported_asof": bool(major[0].get("stlm_dt")),
         "updated": today.isoformat(),
     }
-    return clean(out), "새로"
+    clean(out)
+    issue = holder_issue(out)
+    if issue:
+        print("주주 갱신 보류", code, issue)
+        return None, issue
+    return out, "새로"
 
 
-NOT_PERSON = ("소액주주", "자기주식", "자사주")
+NOT_PERSON = ("기타주주", "소액주주", "자기주식", "자사주")
 
 
 def clean(out):
@@ -182,7 +228,7 @@ def clean(out):
       - 5% 보고자가 최대주주 쪽과 이름이 달라도(POSCO홀딩스=포스코홀딩스, AK홀딩스=에이케이홀딩스)
         지분이 최대주주 한 명이나 최대주주 측 합계와 거의 같으면 같은 보고로 보고 뺀다
       - 그래도 합이 100%를 넘으면(보고서 뒤에 주인이 바뀐 회사·담보 보고 등) 넘치는 5% 보고는 뺀다"""
-    out["major"] = [p for p in out["major"] if not any(w in p["n"] for w in NOT_PERSON) and p["n"] != "기타"]
+    out["major"] = [p for p in out["major"] if not any(w in p["n"].replace(" ", "") for w in NOT_PERSON) and p["n"] != "기타"]
     # 우선주 줄을 '보통주'로 적지 않은 회사(코오롱글로벌·롯데칠성) — 주식 수 ÷ 지분율로 본 '전체 주식 수'가
     # 보통주보다 훨씬 작으면 다른 종류 주식 줄이다
     tots = [p["sh"] / p["pct"] * 100 for p in out["major"] if p.get("sh") and p["pct"] >= 1]
@@ -252,7 +298,8 @@ def write_index():
         if f.endswith(".json") and f[:6].isdigit():
             try:
                 j = json.load(open(os.path.join(OUT, f), encoding="utf-8"))
-                items[f[:-5]] = [j.get("name"), j.get("asof")]
+                if j.get("major"):
+                    items[f[:-5]] = [j.get("name"), j.get("asof")]
             except Exception:                     # noqa: BLE001
                 pass
     with open(os.path.join(OUT, "index.json"), "w", encoding="utf-8") as f:
