@@ -178,14 +178,20 @@ def adjust_events(code, rows, actions):
     if not rows or code not in actions:
         return rows
     out = list(rows)
-    for event in actions[code]:
+    scale = 1
+    for event in reversed(actions[code]):
         cut, factor = event["first_trade"], event["factor"]
         if str(out[0][0]) >= cut or str(out[-1][0]) < cut:
             continue
         for i in range(1, len(out)):
             if str(out[i][0]) == cut:
                 before, after = out[i - 1][1], out[i][1]
-                if before == event["before"] and after == event["after"] and after == before * factor:
+                # 거래 재개일에도 가격은 움직인다. 공시·일봉으로 확인한 경계 두 날을
+                # 모두 대조하고, 직전일 기록이 없는 기존 사례는 등가 조건을 유지한다.
+                boundary = (str(out[i - 1][0]) == event["previous_day"] if "previous_day" in event
+                            else after == before * factor)
+                if boundary and before == event["before"] * scale and after == event["after"] * scale:
                     out[:i] = [(t, v * factor) for t, v in out[:i]]
                 break
+        scale *= factor
     return out

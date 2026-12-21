@@ -478,16 +478,35 @@ def from_naver(code):
             continue
     if not pairs:
         return None, "값 없음"
-    # 감자 뒤 첫 달의 시가와 직전 월말 종가가 공시 검산 때와 모두 같은 경우만
-    # 이전 종가를 환산한다. 연도가 바뀌어도 연중 값을 고정하지 않고 매번 다시 계산한다.
+    # 병합이 월중이면 월 시가는 병합 전일 수도 있다. 검증 당시 월봉과
+    # 전년 말 종가까지 맞을 때만 이전 달을 환산한다. 당해 종가는 고정하지 않는다.
     from collect_anchor import actions
-    for event in actions().get(code, []):
-        month = event["first_trade"][:6]
-        first = next((r for r in rows[1:] if str(r[0])[:6] == month), None)
-        prior = [v for d, v in pairs if d[:6] < month]
-        if (first and prior and prior[-1] == event["before"] and first[1] == event["after"]
-                and prior[-1] * event["factor"] == first[1]):
-            pairs = [(d, v * event["factor"] if d[:6] < month else v) for d, v in pairs]
+    # 최신 병합부터 환산하면 과거 경계의 양쪽 가격은 이후 병합 배수만큼 커진다.
+    scale = 1
+    for event in reversed(actions().get(code, [])):
+        cut, factor = event["first_trade"], event["factor"]
+        if not pairs[0][0] < cut <= last_dt:
+            continue
+        month = cut[:6]
+        first = next((r for r in rows[1:] if r and str(r[0])[:6] == month), None)
+        prior = [(d, v) for d, v in pairs if d[:6] < month]
+        if "month_before" in event:
+            end, price = event["year_end"]
+            base = dict(pairs).get(end)
+            date, value = event["month_before"]
+            price *= scale
+            value *= scale
+            if base == price * factor and prior and prior[-1] == (date, value * factor):
+                scale *= factor
+                continue  # 공급처가 소급 조정한 월봉
+            if (base != price or not prior or prior[-1] != (date, value) or not first
+                    or len(first) < 5 or str(first[0]) < cut or first[1] not in (event["month_open"], event["month_open"] * scale)):
+                return None, "병합 기준 확인 필요"
+        elif not (first and prior and prior[-1][1] == event["before"] and first[1] == event["after"]
+                  and prior[-1][1] * factor == first[1]):
+            continue
+        pairs = [(d, v * factor if d[:6] < month else v) for d, v in pairs]
+        scale *= factor
     y, listed = yearly_from_pairs(pairs)
     if not y:
         return None, "기간이 짧음"

@@ -79,6 +79,58 @@ class Checks(unittest.TestCase):
         with patch.object(R, "get_text", return_value=(json.dumps(rows[:-1]),None)):
             self.assertEqual(R.from_naver("266170")[0]["2026"], -12.57)
 
+    def test_split_with_trading_on_resumption(self):
+        # 네이버 일봉·월봉 일부. 아센디오는 거래 재개 전인 8월 초에 시가가 정해졌다.
+        for code, base, prior, op, before, after, end, pct in [
+            ("003060", 519, 251, 4000, 251, 3480, 1066, -86.31),
+            ("007460", 697, 293, 5070, 293, 4530, 1345, -87.14),
+            ("012170", 1691, 648, 651, 748, 3705, 3100, -63.34),
+        ]:
+            with self.subTest(code=code):
+                aug = code == "012170"
+                factor = 5 if aug else 15
+                daily = [("20251230", base), ("20260827" if aug else "20260507", before),
+                         ("20260828" if aug else "20260508", after), ("20261221", end)]
+                fixed = Q.adjust_events(code, daily, A.actions())
+                self.assertEqual(fixed, [(t,v*factor) for t,v in daily[:2]] + daily[2:])
+                self.assertEqual(Q.adjust_events(code, fixed, A.actions()), fixed)
+                self.assertEqual(R.yearly_from_pairs(fixed)[0]["2026"], pct)
+                gap = [daily[0], ("20260331", before)] + daily[2:]
+                self.assertEqual(Q.adjust_events(code, gap, A.actions()), gap)
+                rows = [[], ["20251230",0,0,0,base], ["20260731" if aug else "20260430",0,0,0,prior],
+                        ["20260831" if aug else "20260529",op,0,0,after], ["20261221",0,0,0,end]]
+
+                def monthly():
+                    with patch.object(R, "get_text", return_value=(json.dumps(rows),None)):
+                        return R.from_naver(code)[0]
+
+                self.assertEqual(monthly()["2026"], pct)
+                rows[-1] = ["20261222",0,0,0,end+1]
+                next_pct = round(((end+1)/(base*factor)-1)*100,2)
+                self.assertEqual(monthly()["2026"], next_pct)
+                rows[1][-1] *= factor
+                self.assertIsNone(monthly())  # 월봉 일부만 조정된 경우 보류
+                rows[2][-1] *= factor
+                self.assertEqual(monthly()["2026"], next_pct)
+
+    def test_two_reverse_splits(self):
+        # 아센디오 2025년 감자와 2026년 병합. 원시·일부 소급·전부 소급된 입력.
+        days = [("20241230",390), ("20250305",230), ("20250306",2065),
+                ("20251230",1691), ("20260827",748), ("20260828",3705), ("20261221",3100)]
+        months = [[], ["20241230",395,0,0,390], ["20250228",250,0,0,230],
+                  ["20250331",230,0,0,3730], ["20251230",1745,0,0,1691],
+                  ["20260731",667,0,0,648], ["20260831",651,0,0,3125], ["20261221",3300,0,0,3100]]
+        expected = [(t, v*(50 if i < 2 else 5 if i < 5 else 1)) for i,(t,v) in enumerate(days)]
+        for early, late in [(1,1),(10,1),(1,5),(10,5)]:
+            raw = [(t, v*(early*late if i < 2 else late if i < 5 else 1)) for i,(t,v) in enumerate(days)]
+            self.assertEqual(Q.adjust_events("012170",raw,A.actions()),expected)
+            partial = copy.deepcopy(months)
+            for i in range(1,6):
+                partial[i][4] *= early*late if i < 3 else late
+            with patch.object(R,"get_text",return_value=(json.dumps(partial),None)):
+                got = R.from_naver("012170")[0]
+                self.assertEqual((got["2025"],got["2026"]),(-56.64,-63.34))
+
     def test_chart(self):
         for bad in [[], [[20250229,2]], [[20251230,0]], [[20251230,2]]*2]:
             self.assertFalse(Q.valid_chart(dict(d=bad)))

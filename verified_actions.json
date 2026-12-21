@@ -13,5 +13,102 @@
     "https://api.finance.naver.com/siseJson.naver?symbol=266170&requestType=1&startTime=20241201&endTime=20261221&timeframe=month"
    ]
   }
+ ],
+ "003060": [
+  {
+   "first_trade": "20260508",
+   "factor": 15,
+   "before": 251,
+   "after": 3480,
+   "previous_day": "20260507",
+   "year_end": [
+    "20251230",
+    519
+   ],
+   "month_before": [
+    "20260430",
+    251
+   ],
+   "month_open": 4000,
+   "effective": "2026-04-14",
+   "sources": [
+    "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260223003828&dcmNo=11042636&eleId=0&offset=0&length=0&dtd=dart4.xsd",
+    "https://api.finance.naver.com/siseJson.naver?symbol=003060&requestType=1&startTime=20241201&endTime=20261221&timeframe=day",
+    "https://query1.finance.yahoo.com/v8/finance/chart/003060.KS?period1=1766620800&period2=1797897600&interval=1d&events=div%2Csplits",
+    "https://api.finance.naver.com/siseJson.naver?symbol=003060&requestType=1&startTime=19900101&endTime=20261221&timeframe=month"
+   ]
+  }
+ ],
+ "007460": [
+  {
+   "first_trade": "20260508",
+   "factor": 15,
+   "before": 293,
+   "after": 4530,
+   "previous_day": "20260507",
+   "year_end": [
+    "20251230",
+    697
+   ],
+   "month_before": [
+    "20260430",
+    293
+   ],
+   "month_open": 5070,
+   "effective": "2026-04-15",
+   "sources": [
+    "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260223003860&dcmNo=11042650&eleId=0&offset=0&length=0&dtd=dart4.xsd",
+    "https://api.finance.naver.com/siseJson.naver?symbol=007460&requestType=1&startTime=20241201&endTime=20261221&timeframe=day",
+    "https://query1.finance.yahoo.com/v8/finance/chart/007460.KS?period1=1766620800&period2=1797897600&interval=1d&events=div%2Csplits",
+    "https://api.finance.naver.com/siseJson.naver?symbol=007460&requestType=1&startTime=19900101&endTime=20261221&timeframe=month"
+   ]
+  }
+ ],
+ "012170": [
+  {
+   "first_trade": "20250306",
+   "factor": 10,
+   "before": 230,
+   "after": 2065,
+   "previous_day": "20250305",
+   "year_end": [
+    "20241230",
+    390
+   ],
+   "month_before": [
+    "20250228",
+    230
+   ],
+   "month_open": 230,
+   "effective": "2025-02-17",
+   "sources": [
+    "https://dart.fss.or.kr/report/viewer.do?rcpNo=20250113000362&dcmNo=10263379&eleId=0&offset=0&length=0&dtd=dart4.xsd",
+    "https://api.finance.naver.com/siseJson.naver?symbol=012170&requestType=1&startTime=20061201&endTime=20261221&timeframe=day",
+    "https://query1.finance.yahoo.com/v8/finance/chart/012170.KS?period1=1733011200&period2=1797897600&interval=1d&events=div%2Csplits",
+    "https://api.finance.naver.com/siseJson.naver?symbol=012170&requestType=1&startTime=19900101&endTime=20261221&timeframe=month"
+   ]
+  },
+  {
+   "first_trade": "20260828",
+   "factor": 5,
+   "before": 748,
+   "after": 3705,
+   "previous_day": "20260827",
+   "year_end": [
+    "20251230",
+    1691
+   ],
+   "month_before": [
+    "20260731",
+    648
+   ],
+   "month_open": 651,
+   "sources": [
+    "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260730800494&dcmNo=11502154&eleId=0&offset=0&length=0&dtd=HTML",
+    "https://api.finance.naver.com/siseJson.naver?symbol=012170&requestType=1&startTime=20241201&endTime=20261221&timeframe=day",
+    "https://query1.finance.yahoo.com/v8/finance/chart/012170.KS?period1=1766620800&period2=1797897600&interval=1d&events=div%2Csplits",
+    "https://api.finance.naver.com/siseJson.naver?symbol=012170&requestType=1&startTime=19900101&endTime=20261221&timeframe=month"
+   ]
+  }
  ]
 }
