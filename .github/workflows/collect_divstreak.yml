@@ -34,4 +34,4 @@ jobs:
           git add data/us_divstreak.json
           git diff --cached --quiet && exit 0
           git commit -m "미국 배당 연속 인상 연수 갱신"
-          for i in 1 2 3; do git pull --rebase -X theirs origin main && git push origin HEAD:main && break; sleep 5; done
+          python3 -I tools/publish_data.py collect_divstreak

@@ -47,11 +47,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/health.json data/updates.json || true
+          git add data/health.json data/updates.json
           if git diff --staged --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "데이터 상태 점검 $(date -u +'%Y-%m-%d')"
-          for i in 1 2 3 4 5; do
-            git pull --rebase --autostash origin main && git push && exit 0
-            echo "푸시 재시도 $i"; sleep 10
-          done
-          echo "푸시 실패"; exit 1
+          python3 -I tools/publish_data.py health

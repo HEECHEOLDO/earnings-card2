@@ -32,7 +32,9 @@
 |---|---|
 | [README.md](README.md) · [개발 안내](docs/development.md) | 로컬 실행, 새 탭 추가, 검사 방법 |
 | `config/tabs.json` · `add_tab.py` | 공통 메뉴·실적 하위 메뉴·카드 목록·화면 검사 대상. 설정 변경 후 `python3 -I add_tab.py` 실행 |
-| `assets/styles/` · `assets/scripts/earnings-overlay.js` | 메뉴 및 실적 화면 공통 스타일, 사진 편집과 복원 |
+| `assets/styles/` · `assets/scripts/earnings-*.js` | 공통 스타일, 실적 계산(series)·차트(charts)·이미지 편집(overlay) |
+| `tools/new_tab.py` | 국내 연간 실적 탭 템플릿. 기본 실행은 미리보기, 로컬 생성은 `--write` |
+| `config/collectors.json` · `tools/publish_data.py` | 수집 작업별 출력 범위와 충돌 방지. 자료 검사는 `python3 -I tools/validate_data.py` 사용 |
 | `tools/check_project.py` | Python·JS·탭·공통 파일 경로·워크플로·단위 테스트 검사. `--write-map`은 [자동화 안내서](docs/workflows.md)를 갱신 |
 | `tools/legacy/` | 과거 일회성 스크립트 보관. 새 탭 생성에 쓰지 않는다 |
 | `*.html` | 탭(페이지). index=국내 실적, us=해외 실적, unlisted=비상장, flow=돈의 흐름, price=주가 추이, mcap=시가총액(+변천사 영상), rank=시총 순위, returns=연간 수익률, moves=등락 순위, buy=그때 샀다면, guru=포트폴리오(13F), holders=주주 현황, screen=스크리닝, vs=비교, infographic=인포그래픽, catalog=카드 목록(AI용), status=데이터 상태 |
@@ -76,6 +78,11 @@
 - 올리기 직전에 다시 최신 `main` 을 받아, 그 사이 다른 AI 가 같은 파일을 바꿨으면 덮어쓰지 말고 합치거나 사용자에게 알린다.
 - `.github/workflows/` 를 바꿀 때는 특히 조심한다 (자료 수집이 멈출 수 있다). 바꾸면 PR 설명에 무엇이 언제 도는지 적는다.
 - 수집 스크립트를 고칠 때는 받아 둔 원문으로 오프라인 시험을 만들어 **고치기 전·후 숫자를 비교**한다. 합계가 맞지 않는 값은 싣지 않는다.
+
+### 자동 수집을 변경할 때
+
+- 수집 결과를 main에 올릴 때는 [게시 절차](docs/development.md#자동-수집-결과-게시)를 따른다. 새 수집기는 담당 파일을 등록하고 임시 저장소에서 충돌과 오류를 시험한다. 강제 푸시하거나 충돌 점검을 해제하지 않는다.
+- 실적 숫자나 그래프에 영향을 줄 때는 `node tools/check_earnings.js`와 기존 카드의 같은 종목·기간·비율 비교를 추가한다. 구조 검사는 공시 원문 대조를 대신하지 않는다.
 
 ## 6. 데이터 출처 원칙 (요약)
 

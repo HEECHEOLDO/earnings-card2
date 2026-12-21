@@ -3,7 +3,7 @@ on:
   pull_request:
   push:
     branches: [main]
-    paths: ['**.py', '**.js', '**.html', '**.css', 'config/**', '.github/workflows/**', 'requirements-dev.txt']
+    paths: ['**.py', '**.js', '**.html', '**.css', 'config/**', 'tools/_templates/**', '.github/workflows/**', 'requirements-dev.txt']
   workflow_dispatch:
 permissions:
   contents: read
@@ -26,6 +26,8 @@ jobs:
           node-version: '20'
       - run: python3 -m pip install -r requirements-dev.txt
       - run: python3 -I tools/check_project.py
+      - run: python3 -I tools/validate_data.py
+      - run: node tools/check_earnings.js
       - name: 브라우저에서 누락·지연 응답과 편집 상태 검사
         run: |
           npm install --no-save --package-lock=false playwright@1.47.2

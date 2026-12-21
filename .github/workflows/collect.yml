@@ -100,15 +100,4 @@ jobs:
           fi
           COUNT=$(ls data/*.json 2>/dev/null | wc -l | tr -d ' ')
           git commit -m "데이터 갱신 — 총 ${COUNT}개 파일"
-          # 돌아가는 동안 다른 커밋이 올라왔을 수 있으므로 합쳐서 재시도
-          for i in 1 2 3 4 5; do
-            if git push; then
-              echo "푸시 성공"
-              exit 0
-            fi
-            echo "푸시 거부됨 — 원격 변경분을 가져와 재시도 ($i/5)"
-            git pull --rebase --autostash origin main || exit 1
-            sleep 5
-          done
-          echo "5회 시도 후에도 푸시하지 못했습니다."
-          exit 1
+          python3 -I tools/publish_data.py collect

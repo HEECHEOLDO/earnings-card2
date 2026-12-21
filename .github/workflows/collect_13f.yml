@@ -4,7 +4,7 @@ name: 13F 보유 현황 수집
 on:
   push:
     branches: [main]
-    paths: ['collect_13f.py', '.github/workflows/collect_13f.yml']
+    paths: ['collect_13f.py']
   workflow_dispatch:
 
 concurrency:
@@ -36,5 +36,4 @@ jobs:
           git add data/13f.json; [ -f data/cusip_ticker.json ] && git add data/cusip_ticker.json
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "13F 보유 현황 $(date -u +'%Y-%m-%d')"
-          for i in 1 2 3 4 5; do git pull --rebase -X theirs --autostash && git push && exit 0; sleep 10; done
-          exit 1
+          python3 -I tools/publish_data.py collect_13f

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title · 돈굴돈굴</title>
+  <link rel="stylesheet" href="./assets/styles/earnings.css?v=1">
+  <script defer src="./card-ratio.js?v=1221c"></script>
+</head>
+<body>
+  <main class="shell">
+    <h1>$title</h1>
+    <nav class="nav" aria-label="메뉴"></nav>
+    <p id="result" role="status">실적을 불러오는 중입니다.</p>
+    <div style="max-width:540px">
+      <canvas id="card" hidden width="1080" height="1350" style="width:100%;height:auto"></canvas>
+      <button class="btn" type="button" id="btn-png" disabled>PNG 저장</button>
+    </div>
+  </main>
+  <script>
+  // 새 카드의 입력 형식과 단위에 맞춰 load와 draw를 함께 검토한다.
+  (async function load() {
+    const canvas = document.getElementById('card');
+    const button = document.getElementById('btn-png');
+    const result = document.getElementById('result');
+    try {
+      const response = await fetch('./data/$code.json', {cache:'no-cache'});
+      if (!response.ok) throw new Error('데이터 없음');
+      const company = await response.json();
+      const row = company.annual.at(-1);
+      if (company.code !== '$code' || !company.name || !Number.isInteger(row.p) ||
+          !Number.isFinite(row.$field)) throw new Error('데이터 확인 필요');
+      function draw(target, scale) {
+        const ctx = target.getContext('2d');
+        ctx.scale(scale, scale);
+        ctx.fillStyle = '#101319';
+        ctx.fillRect(0, 0, 1080, 1350);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 68px sans-serif';
+        ctx.fillText(company.name, 70, 160, 940);
+        ctx.fillStyle = '#bac1cc';
+        ctx.font = '44px sans-serif';
+        ctx.fillText(row.p + '년 $metric', 70, 240);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 84px sans-serif';
+        ctx.fillText(row.$field.toLocaleString('ko-KR', {maximumFractionDigits: 6}) + '억원', 70, 700, 930);
+        ctx.font = '32px sans-serif';
+        ctx.fillText(row.p + '년 기준', 70, 1220);
+        ctx.textAlign = 'right';
+        ctx.fillText('@돈굴돈굴', 1010, 1220);
+      }
+      draw(canvas, 1);
+      result.textContent = company.name + ' · ' + row.p + '년 사업연도 · DART';
+      button.onclick = function () {
+        const output = document.createElement('canvas');
+        output.width = 3240;
+        output.height = 4050;
+        draw(output, 3);
+        const link = document.createElement('a');
+        link.href = output.toDataURL('image/png');
+        link.download = '$code-' + row.p + '-$field.png';
+        link.click();
+      };
+      canvas.hidden = false;
+      button.disabled = false;
+    } catch (error) {
+      result.textContent = '확인된 실적이 없어 카드를 만들 수 없습니다.';
+    }
+  })();
+  </script>
+</body>
+</html>

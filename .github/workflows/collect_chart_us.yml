@@ -61,11 +61,6 @@ jobs:
           if [ -z "$(git status --porcelain -- data/chart/us data/chart/idx data/returns.json data/monthly_us.json)" ]; then echo "변경 없음"; exit 0; fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/chart/us data/chart/us_list.json data/chart/idx data/returns.json data/monthly_us.json; git add logo/coin 2>/dev/null || true
+          git add data/chart/us data/chart/us_list.json data/chart/idx data/returns.json data/monthly_us.json; git add logo/coin
           git commit -m "해외 주가 추이 $(TZ=Asia/Seoul date +%F)"
-          for i in 1 2 3 4 5; do
-            git pull --rebase -X theirs --autostash && git push && exit 0
-            git rebase --abort 2>/dev/null || true
-            sleep 10
-          done
-          exit 1
+          python3 -I tools/publish_data.py collect_chart_us

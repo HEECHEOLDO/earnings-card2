@@ -1,0 +1,179 @@
+{
+  "app_icons": [
+    "logo/app"
+  ],
+  "collect": [
+    "data/[0-9]?????.json",
+    "data/index.json",
+    "data/_checked.json",
+    "data/_failed.json",
+    "data/screen.json",
+    "data/extra_kr.json"
+  ],
+  "collect_13f": [
+    "data/13f.json",
+    "data/cusip_ticker.json"
+  ],
+  "collect_anchor_kr": [
+    "data/anchor.json",
+    "data/chart",
+    "data/krx",
+    "logo/coin"
+  ],
+  "collect_anchor_us": [
+    "data/anchor.json"
+  ],
+  "collect_assets": [
+    "data/assets",
+    "data/pol.json"
+  ],
+  "collect_cash": [
+    "data/cash.json"
+  ],
+  "collect_chart_us": [
+    "data/chart/us",
+    "data/chart/us_list.json",
+    "data/chart/idx",
+    "data/returns.json",
+    "data/monthly_us.json",
+    "logo/coin"
+  ],
+  "collect_coins": [
+    "data/chart/idx",
+    "logo/coin"
+  ],
+  "collect_divstreak": [
+    "data/us_divstreak.json"
+  ],
+  "collect_econ": [
+    "data/econ"
+  ],
+  "collect_emp": [
+    "data/emp.json"
+  ],
+  "collect_flow": [
+    "data/flow"
+  ],
+  "collect_fx_kr": [
+    "data/fx_kr.json"
+  ],
+  "collect_global_rank": [
+    "data/rank_global.json",
+    "data/_global_monthly_hist.json",
+    "logo/global"
+  ],
+  "collect_holders": [
+    "data/holders"
+  ],
+  "collect_kr5": [
+    "data/[0-9]?????.json",
+    "data/index.json",
+    "data/_checked.json",
+    "data/_failed.json",
+    "data/screen.json",
+    "data/extra_kr.json",
+    "data/kr5.json",
+    "data/kr5_raw.json"
+  ],
+  "collect_krcorp": [
+    "data/krcorp.json",
+    "data/krcorp_scan.json"
+  ],
+  "collect_market": [
+    "data/market"
+  ],
+  "collect_mcap": [
+    "data/mcap.json"
+  ],
+  "collect_prices": [
+    "data/returns.json",
+    "data/monthly_us.json",
+    "data/fx_usdkrw.json"
+  ],
+  "collect_rank": [
+    "data/rank.json",
+    "data/rank_half.json"
+  ],
+  "collect_seg_us": [
+    "data/seg",
+    "logo/seg"
+  ],
+  "collect_statcounter": [
+    "data/statcounter"
+  ],
+  "collect_unlisted": [
+    "data/unlisted",
+    "data/rank_unlisted.json"
+  ],
+  "collect_us": [
+    "data/us",
+    "data/fx.json",
+    "data/13f.json",
+    "us_tickers_auto.txt"
+  ],
+  "collect_us_ifrs": [
+    "data/us"
+  ],
+  "collect_us_mcap": [
+    "data/mcap_us.json",
+    "data/rank.json",
+    "data/rank_half.json"
+  ],
+  "collect_vc": [
+    "data/vc.json",
+    "logo/vc"
+  ],
+  "div_fix": [
+    "data/[0-9]?????.json",
+    "data/screen.json"
+  ],
+  "flow_cum": [
+    "data/flow"
+  ],
+  "health": [
+    "data/health.json",
+    "data/updates.json"
+  ],
+  "krx_fix": [
+    "data/krx",
+    "data/chart/kr",
+    "data/anchor.json"
+  ],
+  "logos_fund": [
+    "logo/fund"
+  ],
+  "logos_kr": [
+    "logo/kr",
+    "logos_check_kr.html"
+  ],
+  "logos_private": [
+    "logo/unlisted",
+    "private_logos.json",
+    "logos_check_private.html",
+    "data/krcorp.json"
+  ],
+  "logos_unlisted": [
+    "logo/unlisted",
+    "logos_check_unlisted.html"
+  ],
+  "logos_us": [
+    "logo/us"
+  ],
+  "rank_monthly": [
+    "data/rank_monthly.json"
+  ],
+  "rank_monthly_us": [
+    "data/fx_monthly.json",
+    "data/rank_monthly_us.json"
+  ],
+  "split_confirm": [
+    "data/splits.json",
+    "data/splits_checked.json"
+  ],
+  "watchdog": [
+    "data/watchdog.json"
+  ],
+  "wiseapp_watch": [
+    "data/wiseapp/seen.json"
+  ]
+}

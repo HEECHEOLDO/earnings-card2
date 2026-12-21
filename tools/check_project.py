@@ -94,7 +94,7 @@ def check_workflows():
         scripts = set()
         for job in obj["jobs"].values():
             for step in job.get("steps", []):
-                for path in re.findall(r'(?:^|\s)(?:python3?|node)\s+(?:-I\s+)?([\w./-]+\.(?:py|js))\b', step.get("run", "")):
+                for path in re.findall(r'(?:^|\s)(?:python3?|node|bash)\s+(?:-[Iu]+\s+)*([\w./-]+\.(?:py|js|sh))\b', step.get("run", "")):
                     if not (ROOT / path).is_file():
                         raise ValueError(f"{file.name}: {path} 파일이 없음")
                     scripts.add(path)
