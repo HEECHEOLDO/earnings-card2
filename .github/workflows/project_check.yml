@@ -1,0 +1,33 @@
+name: 코드와 탭 구성 검사
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths: ['**.py', '**.js', '**.html', '**.css', 'config/**', '.github/workflows/**', 'requirements-dev.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: project-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: python3 -m pip install -r requirements-dev.txt
+      - run: python3 -I tools/check_project.py
+      - name: 브라우저에서 누락·지연 응답과 편집 상태 검사
+        run: |
+          npm install --no-save --package-lock=false playwright@1.47.2
+          npx playwright install --with-deps chromium
+          node tools/check_reliability.js

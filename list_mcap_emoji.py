@@ -11,7 +11,7 @@ import re
 s = open("mcap.html", encoding="utf-8").read()
 m = re.search(r"var MCAP_EMOJI = \{ upjong: (\{.*?\}),\s*theme: (\[.*?\]\]), other: '([^']*)' \};", s, re.S)
 if not m:
-    raise SystemExit("!! mcap.html 에 MCAP_EMOJI 표가 없습니다. patch_mcap_emoji.py 를 먼저 돌리세요.")
+    raise SystemExit("!! mcap.html 에 MCAP_EMOJI 표가 없습니다. 현재 시가총액 화면의 이모지 자료 위치를 확인하세요.")
 up, th, other = json.loads(m.group(1)), json.loads(m.group(2)), m.group(3)
 j = json.load(open("data/mcap.json", encoding="utf-8"))
 

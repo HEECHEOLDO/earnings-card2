@@ -6,47 +6,10 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const SITE = 'https://heecheoldo.github.io/earnings-card2/';
+const {site: SITE, tabs: TABS} = require('../config/tabs.json');
 const T = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.css': 'text/css', '.txt': 'text/plain', '.woff2': 'font/woff2' };
 const J = f => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')); } catch (e) { return null; } };
 
-// 탭 설명 — 무엇을 만드는 탭인지, 어떻게 고르는지 (사람이 쓴 부분)
-const TABS = [
-  ['index', '국내 실적', '국내 상장사 한 곳의 실적 카드: 매출·영업이익·순이익 막대(최근 10년 또는 최근 10분기), 배당 추이, 재무 요약.', 'index.html?code=005930', 'kr'],
-  ['us', '해외 실적', '미국 상장사 한 곳의 실적 카드 (SEC 공시). 원화/달러 표시 고르기. 최근 10년·10분기·배당.', 'us.html?code=AAPL', 'us'],
-  ['unlisted', '비상장 실적', '비상장 회사(감사보고서) 실적 카드: 최근 2~3년.', 'unlisted.html?code=00165459', 'unlisted'],
-  ['flow', '돈의 흐름', '회사 한 곳의 손익 흐름(매출→원가→영업이익→순이익) 생키 그림. 국내·미국·비상장. 누적 보기 가능. MP4·GIF 영상도.', 'flow.html?k=sankey&o=kr:005930', 'flow'],
-  ['price', '주가 추이', '종목·지수·코인 주가 선 그래프 (올해·1개월~10년). 여러 종목 비교 가능. MP4·GIF 영상도.', 'price.html?code=005930&span=1y&cmp=000660', null],
-  ['buy', '그때 샀다면', '몇 년 전에 샀다면 지금 얼마인지 (1~20년 전). 여러 종목 한 번에.', 'buy.html', null],
-  ['returns', '연간 수익률', '종목의 해마다 수익률 원 그림 (시작·끝 연도 고르기).', 'returns.html', null],
-  ['moves', '등락 순위', '한 종목이나 지수에서 고른 기간 중 하루 상승률·하락률이 큰 거래일을 순위 막대로 표시합니다.', 'moves.html', null],
-  ['rank', '시총 순위', '연도별 시가총액 순위 TOP 10/15 (코스피·코스닥·미국·전 세계 자산·비상장 매출). 순위 흐름 영상도.', 'rank.html', null],
-  ['mcap', '시가총액', '시가총액 원(버블) 그림 TOP 10~50 (시장·업종·테마·미국 섹터, 연도별).', 'mcap.html', null],
-  ['vs', '비교', '같은 업종 브랜드끼리 매출·영업이익·이익률 비교 (묶음 고르기). 숫자 비교 또는 기간별 추이.', 'vs.html', null],
-  ['guru', '포트폴리오', '유명 투자자·기관 13F 보유 종목 도넛/막대 (워런 버핏, 국민연금 등).', 'guru.html?f=berkshire', 'guru'],
-  ['holders', '주주 현황', '국내 상장사 한 곳의 주주 구성.', 'holders.html?code=005930', null],
-  ['screen', '종목 스크리닝', '조건(배당귀족·고ROE·턴어라운드 등)에 맞는 국내 종목을 골라 로고 그리드·막대 카드로.', 'screen.html', null],
-  ['infographic', '인포그래픽', '주제별 카드 (한국 증시 지도·순위·시장 이벤트·실적·미국·경제). 아래 "인포그래픽 카드 전체"에 카드별 바로 가기 주소.', 'infographic.html?k=treemap', 'ig'],
-];
-
-// 주소에서 지원하는 값만 노출한다. 나머지는 화면에서 선택한다.
-const GUIDE = {
-  index: ['DART', '종목의 결산 연도와 분기 · 누적과 단일 분기 구분', 'code=국내 종목코드'],
-  us: ['SEC', '회계연도 · 원화 선택 시 환율 기준일 확인', 'code=미국 티커'],
-  unlisted: ['DART', '공시된 결산 연도 · 회사별 제공 기간이 다름', 'code=DART 고유번호'],
-  flow: ['DART 또는 SEC', '보고서 기간 · 누적 여부와 통화 확인', 'k=sankey&o=목록의 선택값'],
-  price: ['종목별 거래소·시세 제공처', '선택 기간의 첫날과 마지막 거래일 · 배당 제외', 'code=종목코드&span=ytd|1m|3m|6m|1y|3y|5y|10y&cmp=비교코드(쉼표 구분)'],
-  buy: ['국내 수정주가 · 해외 조정종가', '시작일과 종료일 · 국내는 배당 제외, 해외는 배당 재투자 포함'],
-  returns: ['국내 네이버 금융 · 해외 Alpha Vantage 등', '종목을 검색하고 불러오기. 진행 중인 해는 연초 대비. 국내 배당 제외, 해외 배당 재투자 포함'],
-  moves: ['종목별 일별 가격', '한 종목의 거래일 순위 · 기간과 상승 또는 하락 선택'],
-  rank: ['시장별 시총 자료 · 비상장은 DART 매출', '시장, 기준 연도와 순위 개수 확인'],
-  mcap: ['시장별 시총 자료', '원형 비교 그림 · 기준 연도와 단위 확인'],
-  vs: ['기업 공시와 시장 자료', '같은 기간과 통화로 비교 · 기간별 추이와 숫자 비교 구분'],
-  guru: ['미국 13F · 국내 지분 공시 등', '보유 기준일과 공개일 구분', 'f=목록의 선택값'],
-  holders: ['DART', '공시 기준일 확인 · 지분 합계 100% 초과 시 저장 중단', 'code=국내 종목코드'],
-  screen: ['DART와 국내 주가', '결산 연도, 최근 분기와 주가 날짜를 각각 확인'],
-  infographic: ['카드별 출처', '선택한 카드의 출처와 자료 기준일 확인', 'k=카드ID&o=선택값']
-};
 const RULES = [
   '요청과 가장 가까운 카드 하나를 고른 뒤 해당 주소만 연다. 회사 목록은 필요한 것만 읽는다.',
   '종목코드와 시장, 기간, 통화, 비율을 확인한다. 주소로 지정할 수 없는 값은 해당 화면에서 고른다.',
@@ -63,9 +26,11 @@ const RULES = [
   const out = { site: SITE, updated: new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' ') + ' KST', tabs: [] };
   const lists = {};
 
-  for (const [id, name, desc, example, kind] of TABS) {
+  for (const {id, name, catalog} of TABS) {
+    const {what: desc, example, source, check, parameters, formats, kind} = catalog;
     const p = await ctx.newPage();
-    try { await p.goto('http://site.local/' + id + '.html', { timeout: 60000 }); } catch (e) { /* 그래도 읽어 본다 */ }
+    const response = await p.goto('http://site.local/' + id + '.html', { timeout: 60000 });
+    if (!response.ok()) throw Error(id + ' 화면 응답 ' + response.status());
     await p.waitForTimeout(+process.env.WAIT || 6000);
     const ui = await p.evaluate(() => {
       const vis = e => e && e.offsetParent !== null;
@@ -76,22 +41,17 @@ const RULES = [
       return { sels, presets: [...new Set(presets)] };
     });
     const LAB = { 'range-from': '시작 연도', 'range-to': '끝 연도', 'range-n': '기간', mk: '시장', n: '순위 개수', hi: '강조할 회사', yr: '연도', 'c-n': '개수', sort: '정렬', 'f-fund': '포트폴리오', 'f-label': '라벨', 'f-market': '시장', 'c-metric': '보여줄 숫자', 'c-sort': '순서', 'c-pview': '카드 형태', 'c-tmetric': '추이 지표', 'c-tunit': '단위', 'c-basis': '실적 기준', 'c-order': '카드 순서', 'c-layout': '카드 모양', grp: '묶음' };
-    if (kind === 'ig') ui.sels = [];                       // 인포그래픽은 카드마다 선택지가 달라 아래 카드 목록에
+    if (kind === 'infographic') ui.sels = [];                       // 인포그래픽은 카드마다 선택지가 달라 아래 카드 목록에
     ui.presets = ui.presets.filter(x => !/^(불러오기|＋ 비교|전체 삭제|×|◐|새로고침)$/.test(x));
     ui.sels.forEach(s => { s.label = LAB[s.id] || s.label || s.id; });
-    const [source, check, parameters] = GUIDE[id];
-    const formats = ['PNG'];
-    if (['buy', 'price', 'flow', 'returns'].includes(id)) formats.push('MP4', 'GIF');
-    if (['rank', 'mcap'].includes(id)) formats.push('MP4');
-    if (['index','us','unlisted','screen'].includes(id)) formats.push('CSV');
     if (kind === 'guru') for (const s of ui.sels) {
       if (s.id === 'f-fund') s.opts = s.opts.filter(o => o[0]);
     }
     const tab = { id, source, check, parameters, formats, name, url: SITE + id + '.html', what: desc, example: SITE + example, choices: ui.sels.map(s => ({ id: s.id, label: s.label, values: s.opts.length > 40 ? undefined : s.opts.map(o => o[0]), options: s.opts.length > 40 ? s.opts.length + '개 (목록 파일 참고)' : s.opts.map(o => o[1]) })), presets: ui.presets.slice(0, 120) };
-    if (kind === 'ig' || kind === 'flow') {
+    if (kind === 'infographic' || kind === 'flow') {
       const ids = await p.evaluate(() => (window.__ig && window.__ig.ids) ? window.__ig.ids() : []);
       const shown = await p.evaluate(() => [...document.querySelectorAll('[data-k]')].filter(e => e.style.display !== 'none').map(e => e.dataset.k));
-      if (kind === 'ig') {
+      if (kind === 'infographic') {
         tab.cards = ids.filter(c => !c[5] && c[0] !== 'sankey' && c[0] !== 'owners' && shown.includes(c[0])).map(c => {
           const o = c[1], labs = c[3], co = o && o.length > 60 && o.some(v => /^(kr|us):/.test(v));
           return { id: c[0], name: c[2], group: c[4] || '기타', url: SITE + 'infographic.html?k=' + c[0],
@@ -173,10 +133,30 @@ const RULES = [
   L.push('- 돈의 흐름 회사 (선택값 · 이름 · 카드 주소): ' + SITE + 'catalog/flow.txt');
   L.push('- 포트폴리오 (선택값 · 이름 · 카드 주소): ' + SITE + 'catalog/guru.txt');
 
+  if (process.argv.includes('--check')) {
+    const old = J('catalog.json');
+    const current = { ...out, lists: Object.fromEntries(Object.entries(lists).map(([k, v]) => [k, v.length])) };
+    // undefined인 선택 필드는 실제 파일을 만들 때 생략된다. 저장될 JSON끼리 비교한다.
+    const equal = require('node:util').isDeepStrictEqual;
+    const actual = JSON.parse(JSON.stringify(current));
+    const same = old && equal({...old, updated: out.updated}, actual);
+    if (!same) {
+      for (const tab of actual.tabs) {
+        const prior = old?.tabs?.find(t => t.id === tab.id);
+        if (!equal(tab, prior)) {
+          const fields = Object.keys({...prior, ...tab}).filter(k => !equal(prior?.[k], tab[k]));
+          console.warn('차이', tab.id, fields.join(', '));
+        }
+      }
+    }
+    console.log('저장 없이 검사', out.tabs.length, '탭', ig.cards.length, '장', same ? '기존 JSON과 일치' : '기존 JSON과 차이 있음');
+    if (!same) process.exitCode = 1;
+    return;
+  }
   fs.mkdirSync(path.join(ROOT, 'catalog'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'catalog.txt'), L.join('\n') + '\n');
   fs.writeFileSync(path.join(ROOT, 'catalog.json'), JSON.stringify({ ...out, lists: Object.fromEntries(Object.entries(lists).map(([k, v]) => [k, v.length])) }));
   const head = { kr: '종목코드\t이름\t시장\t실적 카드 주소', us: '티커\t이름\t영문 이름\t실적 카드 주소', unlisted: 'DART코드\t이름\t대표 브랜드·분야\t실적 카드 주소', flow: '선택값(o)\t이름\t돈의 흐름 카드 주소', guru: '선택값(f)\t이름\t포트폴리오 카드 주소' };
   for (const [k, v] of Object.entries(lists)) fs.writeFileSync(path.join(ROOT, 'catalog', k + '.txt'), '# ' + head[k] + ' · 갱신 ' + out.updated + ' · ' + v.length + '개\n' + v.map(r => r.join('\t')).join('\n') + '\n');
   console.log('카드 목록 저장 — 탭 %d · 인포그래픽 %d장 · 국내 %d · 미국 %d · 비상장 %d · 흐름 %d · 포트폴리오 %d', out.tabs.length, ig.cards.length, lists.kr.length, lists.us.length, (lists.unlisted || []).length, lists.flow.length, (lists.guru || []).length);
-})();
+})().catch(e => { console.error('목록 생성 실패', e); process.exit(1); });

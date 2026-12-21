@@ -13,7 +13,8 @@ const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const T = { '.html': 'text/html', '.js': 'application/javascript', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml', '.css': 'text/css', '.woff2': 'font/woff2', '.txt': 'text/plain' };
-const ALL = ['index', 'price', 'buy', 'returns', 'flow', 'infographic', 'us', 'moves', 'rank', 'mcap', 'vs', 'guru', 'holders', 'unlisted', 'screen', 'bubble'];
+const registry = require('../config/tabs.json');
+const ALL = [...registry.tabs, ...registry.utility.filter(t => t.card)].map(t => t.id);
 const SHOT = process.env.SHOT;
 // 알고 있는 빈 파일 — 받기 전이라 없는 게 정상 (사이트는 없으면 그 카드를 숨긴다)
 //   경제 지표: data/econ/index.json 에 ok:false 로 적힌 것 (키·활용신청 없음 등 — 이유가 index 에 있다)
@@ -56,13 +57,15 @@ function init() {   // 페이지 스크립트보다 먼저: fillText 자리 모�
     P0.stroke = function () {
       try {
         const c = cur.get(this), t = this.getTransform(), lw = this.lineWidth * Math.hypot(t.a, t.b);
-        if (c && c.segs.length && lw >= 3 && !(this.getLineDash() || []).length && this.globalAlpha > 0.3)
+        // 고해상도 저장에서 두께 1.5인 격자선을 굵은 데이터 선으로 오인하지 않도록 원래 좌표 단위로 선별한다.
+        if (c && c.segs.length && this.lineWidth >= 3 && !(this.getLineDash() || []).length && this.globalAlpha > 0.3)
           { const q = ++window.__seq, clip = this.__clip || null; for (const s of c.segs) SG.push({ c: this.canvas, s, lw, q, clip }); }
       } catch (e) { /* 넘긴다 */ }
       return st.apply(this, arguments);
     };
   }
-  const P = CanvasRenderingContext2D.prototype, f0 = P.fillText;
+  // card-ratio.js는 레이아웃을 계산할 때 글자 크기를 보정한다. 실제 그리기 직전에는 이미 보정된 폰트다.
+  const P = CanvasRenderingContext2D.prototype, f0 = P.fillText, measure = P.measureText;
   for (const k of ['clearRect', 'fillRect']) {   // 캔버스 전체를 지우면(다시 그리기) 그 캔버스 글 목록도 비운다
     const o = P[k];
     P[k] = function (x, y, w, h) {
@@ -72,7 +75,7 @@ function init() {   // 페이지 스크립트보다 먼저: fillText 자리 모�
   }
   P.fillText = function (s, x, y, mw) {
     try {
-      const t = this.getTransform(), m = this.measureText(String(s));
+      const t = this.getTransform(), m = measure.call(this, String(s));
       let w = m.width; if (mw && w > mw) w = mw;
       const a = this.textAlign, b = this.textBaseline;
       const asc = m.actualBoundingBoxAscent || 0, dsc = m.actualBoundingBoxDescent || 0;
@@ -87,8 +90,14 @@ function init() {   // 페이지 스크립트보다 먼저: fillText 자리 모�
 function analyze() {   // 페이지 안에서: 보이는 카드마다 비었는지·글자 겹침·선 겹침·영어·날짜
 
     const out = [];
-    for (const c of document.querySelectorAll('canvas')) {
-      if (c.width < 300 || c.height < 300 || !c.offsetParent) continue;
+    const cards = [...document.querySelectorAll('canvas')].filter(c => c.width >= 300 && c.height >= 300 && c.offsetParent);
+    // 비율 변경 시 화면의 원래 캔버스가 숨겨진다. 실제로 보이는 저장용 PNG와 그 크기로 글자를 그린 캔버스를 검사한다.
+    const preview = document.querySelector('img[alt="저장될 카드 미리보기"]');
+    if (!cards.length && preview?.offsetParent && preview.complete && preview.naturalWidth > 0) {
+      const trace = (window.__texts || []).findLast(t => t.c.width === preview.naturalWidth && t.c.height === preview.naturalHeight);
+      if (trace) cards.push(trace.c);
+    }
+    for (const c of cards) {
       let blank = null;
       try {   // 비었는지: 64칸 표본에서 서로 다른 색 수
         const g = c.getContext('2d'), seen = new Set();
@@ -133,7 +142,7 @@ function analyze() {   // 페이지 안에서: 보이는 카드마다 비었는�
         const z = t.s.replace(/\s+/g, '');
         if (/^[-−+]?0(\.0+)?(억|조|만|원|%|억원|조원|만원)?$/.test(z) && /^[-−+]/.test(z) || /NaN|undefined|Infinity|null/.test(z)) ov.push('값 이상: ' + t.s.slice(0, 20));
       }
-      out.push({ id: c.id || '(이름 없음)', w: c.width, h: c.height, blank, n: U.length, ov: [...new Set(ov)].slice(0, 8), eng: eng.slice(0, 12), last: ds.sort().pop() || null });
+      out.push({ id: c.id || (c.isConnected ? '(이름 없음)' : 'PNG'), w: c.width, h: c.height, blank, n: U.length, ov: [...new Set(ov)].slice(0, 8), eng: eng.slice(0, 12), last: ds.sort().pop() || null });
     }
     (window.__texts || []).length = 0; (window.__segs || []).length = 0; (window.__fills || []).length = 0;   // 같은 배열을 비운다 (갈아 끼우면 가로채기가 옛 배열에 쓴다)
     return out;
@@ -149,10 +158,20 @@ async function check(page, tab) {
   const url = 'http://site.local/' + (tab.includes('.') || tab.includes('?') ? tab.replace(/^([^?]+)(\?|$)/, (m, a, q) => (a.endsWith('.html') ? a : a + '.html') + q) : tab + '.html');
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
   await page.waitForTimeout(+process.env.WAIT || 6000);
+  if (process.env.RATIO && process.env.RATIO !== '45') {
+    await page.waitForFunction(() => {
+      const image = document.querySelector('img[alt="저장될 카드 미리보기"]');
+      return image && image.offsetParent && image.complete && image.naturalWidth;
+    }, null, { timeout: 15000 });
+  }
   const r = await page.evaluate(analyze);
+  if (process.env.RATIO) {
+    const ratio = {45: 4 / 5, 11: 1, 75: 7 / 5, 169: 16 / 9}[process.env.RATIO];
+    if (!ratio || r.some(c => Math.abs(c.w - c.h * ratio) > 1)) errs.push('저장 비율 불일치');
+  }
   if (SHOT) {
     fs.mkdirSync(SHOT, { recursive: true });
-    const el = await page.$('canvas#card, canvas#card-canvas, canvas#cv');
+    const el = await page.$('img[alt="저장될 카드 미리보기"]:visible, canvas#card:visible, canvas#card-canvas:visible, canvas#cv:visible');
     if (el) await el.screenshot({ path: path.join(SHOT, tab.replace(/[^\w.-]+/g, '_') + '.png') }).catch(() => {});
   }
   return { tab, errs, miss: [...new Set(miss)].filter(f => !KNOWN_404.test(f.split('?')[0])), ext: [...new Set(ext)], cards: r };
@@ -173,14 +192,14 @@ if (require.main === module) (async () => {
     else r.fulfill({ status: 404, body: '' });
   });
   const page = await ctx.newPage();
-  let bad = 0, warn = 0;
+  let bad = 0, warn = 0, skipped = 0;
   const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '');
   for (const tab of tabs) {
     let res;
     try { res = await check(page, tab); } catch (e) { console.log('✗', tab, '열기 실패', String(e.message).slice(0, 100)); bad++; continue; }
     const lines = [];
     if (res.ext.length && res.errs.some(e => /is not defined/.test(e))) {   // 바깥 라이브러리(차트 등)를 못 받은 환경 — 사이트 문제가 아니다
-      console.log('… ' + tab + '  바깥 라이브러리를 못 받아 확인 못 함 (' + res.ext.join(', ') + ')'); continue;
+      skipped++; console.log('… ' + tab + '  바깥 라이브러리를 못 받아 확인 못 함 (' + res.ext.join(', ') + ')'); continue;
     }
     if (res.errs.length) { lines.push('  ✗ 스크립트 오류: ' + res.errs.slice(0, 3).join(' / ')); bad++; }
     if (res.miss.length) { lines.push('  ✗ 못 받은 파일: ' + res.miss.slice(0, 5).join(', ')); bad++; }
@@ -198,7 +217,7 @@ if (require.main === module) (async () => {
     console.log((lines.some(l => l.includes('✗')) ? '✗ ' : lines.length ? '△ ' : '✓ ') + tab + '  (카드 ' + res.cards.map(c => `${c.id} ${c.w}×${c.h} 글 ${c.n}`).join(', ') + ')');
     lines.forEach(l => console.log(l));
   }
-  console.log(`\n== 끝: 탭 ${tabs.length} · 문제 ${bad} · 주의 ${warn}`);
+  console.log(`\n== 끝: 탭 ${tabs.length} · 문제 ${bad} · 주의 ${warn} · 확인 못함 ${skipped}`);
   await b.close();
-  process.exit(bad ? 1 : 0);
+  process.exit(bad || skipped ? 1 : 0);
 })();

@@ -23,13 +23,16 @@ jobs:
           npm i --no-save playwright@1.47.2 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
       - name: 점검
+        id: inspect
         env:
           TABS: ${{ inputs.tabs }}
         run: |
           mkdir -p /tmp/out
-          WAIT=7000 node tools/site_check.js $TABS > /tmp/out/result.txt 2>&1 || true
-          tail -5 /tmp/out/result.txt
+          read -ra tabs <<< "$TABS"
+          set -o pipefail
+          WAIT=7000 STUB_CHART=0 node tools/site_check.js "${tabs[@]}" 2>&1 | tee /tmp/out/result.txt
       - name: check-out 가지에 올리기
+        if: ${{ !cancelled() && (steps.inspect.outcome == 'success' || steps.inspect.outcome == 'failure') }}
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

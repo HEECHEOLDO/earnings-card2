@@ -12,11 +12,6 @@ __pycache__/
 /kr/
 /us/
 /us_etf/
-
-# 로고 원본 (정리본만 logo/ 에 올립니다)
-/kr/
-/us/
-/us_etf/
 data/anchor_kr_cache.json
 /datago_key.txt
 /krx_key.txt
@@ -27,3 +22,9 @@ data/anchor_kr_cache.json
 # Claude 올리기 도구 (내 컴퓨터에서만 씀)
 /_push/
 /올리기.command
+
+# 개발 및 화면 점검 환경
+node_modules/
+.venv/
+playwright-report/
+test-results/

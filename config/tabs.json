@@ -1,0 +1,320 @@
+{
+  "site": "https://heecheoldo.github.io/earnings-card2/",
+  "tabs": [
+    {
+      "id": "index",
+      "name": "국내 실적",
+      "menu": {
+        "order": 10,
+        "short": "실적",
+        "icon": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><path d=\"M7 16v-4M12 16V8M17 16v-6\"/>",
+        "label": "실적"
+      },
+      "updates": "kr",
+      "catalog": {
+        "what": "국내 상장사 한 곳의 실적 카드: 매출·영업이익·순이익 막대(최근 10년 또는 최근 10분기), 배당 추이, 재무 요약.",
+        "source": "DART",
+        "check": "종목의 결산 연도와 분기 · 누적과 단일 분기 구분",
+        "parameters": "code=국내 종목코드",
+        "formats": [
+          "PNG",
+          "CSV"
+        ],
+        "example": "index.html?code=005930"
+      },
+      "subLabel": "국내"
+    },
+    {
+      "id": "us",
+      "name": "해외 실적",
+      "parent": "index",
+      "updates": "us",
+      "catalog": {
+        "what": "미국 상장사 한 곳의 실적 카드 (SEC 공시). 원화/달러 표시 고르기. 최근 10년·10분기·배당.",
+        "source": "SEC",
+        "check": "회계연도 · 원화 선택 시 환율 기준일 확인",
+        "parameters": "code=미국 티커",
+        "formats": [
+          "PNG",
+          "CSV"
+        ],
+        "example": "us.html?code=AAPL"
+      },
+      "subLabel": "해외"
+    },
+    {
+      "id": "unlisted",
+      "name": "비상장 실적",
+      "parent": "index",
+      "updates": "unlisted",
+      "catalog": {
+        "what": "비상장 회사(감사보고서) 실적 카드: 최근 2~3년.",
+        "source": "DART",
+        "check": "공시된 결산 연도 · 회사별 제공 기간이 다름",
+        "parameters": "code=DART 고유번호",
+        "formats": [
+          "PNG",
+          "CSV"
+        ],
+        "example": "unlisted.html?code=00165459"
+      },
+      "subLabel": "비상장"
+    },
+    {
+      "id": "flow",
+      "name": "돈의 흐름",
+      "menu": {
+        "order": 90,
+        "short": "흐름",
+        "icon": "<path d=\"M3 6h5c4 0 4 6 8 6h5\"/><path d=\"M3 6h5c4 0 4 12 8 12h5\"/><path d=\"M3 4v4\"/>"
+      },
+      "catalog": {
+        "what": "회사 한 곳의 손익 흐름(매출→원가→영업이익→순이익) 생키 그림. 국내·미국·비상장. 누적 보기 가능. MP4·GIF 영상도.",
+        "source": "DART 또는 SEC",
+        "check": "보고서 기간 · 누적 여부와 통화 확인",
+        "parameters": "k=sankey&o=목록의 선택값",
+        "formats": [
+          "PNG",
+          "MP4",
+          "GIF"
+        ],
+        "example": "flow.html?k=sankey&o=kr:005930",
+        "kind": "flow"
+      }
+    },
+    {
+      "id": "price",
+      "name": "주가 추이",
+      "menu": {
+        "order": 40,
+        "short": "주가",
+        "icon": "<path d=\"M3 3v18h18\"/><path d=\"M6 15l4-5 3 3 5-7\"/>"
+      },
+      "catalog": {
+        "what": "종목·지수·코인 주가 선 그래프 (올해·1개월~10년). 여러 종목 비교 가능. MP4·GIF 영상도.",
+        "source": "종목별 거래소·시세 제공처",
+        "check": "선택 기간의 첫날과 마지막 거래일 · 배당 제외",
+        "parameters": "code=종목코드&span=ytd|1m|3m|6m|1y|3y|5y|10y&cmp=비교코드(쉼표 구분)",
+        "formats": [
+          "PNG",
+          "MP4",
+          "GIF"
+        ],
+        "example": "price.html?code=005930&span=1y&cmp=000660"
+      }
+    },
+    {
+      "id": "buy",
+      "name": "그때 샀다면",
+      "menu": {
+        "order": 30,
+        "short": "그때",
+        "icon": "<path d=\"M3 12a9 9 0 103-6.7\"/><path d=\"M3 4v5h5\"/><path d=\"M12 8v4.5l3 1.8\"/>"
+      },
+      "updates": "prices",
+      "catalog": {
+        "what": "몇 년 전에 샀다면 지금 얼마인지 (1~20년 전). 여러 종목 한 번에.",
+        "source": "국내 수정주가 · 해외 조정종가",
+        "check": "시작일과 종료일 · 국내는 배당 제외, 해외는 배당 재투자 포함",
+        "formats": [
+          "PNG",
+          "MP4",
+          "GIF"
+        ],
+        "example": "buy.html"
+      }
+    },
+    {
+      "id": "returns",
+      "name": "연간 수익률",
+      "menu": {
+        "order": 20,
+        "short": "수익률",
+        "icon": "<path d=\"M3 17l6-6 4 4 8-8\"/><path d=\"M14 7h7v7\"/>"
+      },
+      "updates": "prices",
+      "catalog": {
+        "what": "종목의 해마다 수익률 원 그림 (시작·끝 연도 고르기).",
+        "source": "국내 네이버 금융 · 해외 Alpha Vantage 등",
+        "check": "종목을 검색하고 불러오기. 진행 중인 해는 연초 대비. 국내 배당 제외, 해외 배당 재투자 포함",
+        "formats": [
+          "PNG",
+          "MP4",
+          "GIF"
+        ],
+        "example": "returns.html"
+      }
+    },
+    {
+      "id": "moves",
+      "name": "등락 순위",
+      "menu": {
+        "order": 50,
+        "short": "등락",
+        "icon": "<path d=\"M5 20V9M10 20V4M15 20v-7M20 20v-4\"/><path d=\"M3 20h18\"/>"
+      },
+      "catalog": {
+        "what": "한 종목이나 지수에서 고른 기간 중 하루 상승률·하락률이 큰 거래일을 순위 막대로 표시합니다.",
+        "source": "종목별 일별 가격",
+        "check": "한 종목의 거래일 순위 · 기간과 상승 또는 하락 선택",
+        "formats": [
+          "PNG"
+        ],
+        "example": "moves.html"
+      }
+    },
+    {
+      "id": "rank",
+      "name": "시총 순위",
+      "menu": {
+        "order": 80,
+        "short": "순위",
+        "icon": "<path d=\"M4 20v-8h5v8M9 20V5h6v15M15 20v-11h5v11\"/>"
+      },
+      "updates": "mcap",
+      "catalog": {
+        "what": "연도별 시가총액 순위 TOP 10/15 (코스피·코스닥·미국·전 세계 자산·비상장 매출). 순위 흐름 영상도.",
+        "source": "시장별 시총 자료 · 비상장은 DART 매출",
+        "check": "시장, 기준 연도와 순위 개수 확인",
+        "formats": [
+          "PNG",
+          "MP4"
+        ],
+        "example": "rank.html"
+      }
+    },
+    {
+      "id": "mcap",
+      "name": "시가총액",
+      "menu": {
+        "order": 70,
+        "short": "시총",
+        "icon": "<circle cx=\"9\" cy=\"10\" r=\"6\"/><circle cx=\"17.5\" cy=\"15.5\" r=\"4\"/><circle cx=\"16\" cy=\"5\" r=\"2.2\"/>"
+      },
+      "updates": "mcap",
+      "catalog": {
+        "what": "시가총액 원(버블) 그림 TOP 10~50 (시장·업종·테마·미국 섹터, 연도별).",
+        "source": "시장별 시총 자료",
+        "check": "원형 비교 그림 · 기준 연도와 단위 확인",
+        "formats": [
+          "PNG",
+          "MP4"
+        ],
+        "example": "mcap.html"
+      }
+    },
+    {
+      "id": "vs",
+      "name": "비교",
+      "menu": {
+        "order": 110,
+        "short": "비교",
+        "icon": "<path d=\"M4 7h10M10 3l4 4-4 4\"/><path d=\"M20 17H10M14 13l-4 4 4 4\"/>"
+      },
+      "catalog": {
+        "what": "같은 업종 브랜드끼리 매출·영업이익·이익률 비교 (묶음 고르기). 숫자 비교 또는 기간별 추이.",
+        "source": "기업 공시와 시장 자료",
+        "check": "같은 기간과 통화로 비교 · 기간별 추이와 숫자 비교 구분",
+        "formats": [
+          "PNG"
+        ],
+        "example": "vs.html"
+      }
+    },
+    {
+      "id": "guru",
+      "name": "포트폴리오",
+      "menu": {
+        "order": 130,
+        "short": "포폴",
+        "icon": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3v9l6.4 6.4\"/>"
+      },
+      "catalog": {
+        "what": "유명 투자자·기관 13F 보유 종목 도넛/막대 (워런 버핏, 국민연금 등).",
+        "source": "미국 13F · 국내 지분 공시 등",
+        "check": "보유 기준일과 공개일 구분",
+        "parameters": "f=목록의 선택값",
+        "formats": [
+          "PNG"
+        ],
+        "example": "guru.html?f=berkshire",
+        "kind": "guru"
+      }
+    },
+    {
+      "id": "holders",
+      "name": "주주 현황",
+      "menu": {
+        "order": 60,
+        "short": "주주",
+        "icon": "<path d=\"M12 3a9 9 0 109 9h-9z\"/><path d=\"M15 2.6A9 9 0 0121.4 9H15z\"/>"
+      },
+      "catalog": {
+        "what": "국내 상장사 한 곳의 주주 구성.",
+        "source": "DART",
+        "check": "공시 기준일 확인 · 지분 합계 100% 초과 시 저장 중단",
+        "parameters": "code=국내 종목코드",
+        "formats": [
+          "PNG"
+        ],
+        "example": "holders.html?code=005930"
+      }
+    },
+    {
+      "id": "screen",
+      "name": "종목 스크리닝",
+      "menu": {
+        "order": 120,
+        "short": "스크리닝",
+        "icon": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/>"
+      },
+      "updates": "screen",
+      "catalog": {
+        "what": "조건(배당귀족·고ROE·턴어라운드 등)에 맞는 국내 종목을 골라 로고 그리드·막대 카드로.",
+        "source": "DART와 국내 주가",
+        "check": "결산 연도, 최근 분기와 주가 날짜를 각각 확인",
+        "formats": [
+          "PNG",
+          "CSV"
+        ],
+        "example": "screen.html"
+      }
+    },
+    {
+      "id": "infographic",
+      "name": "인포그래픽",
+      "menu": {
+        "order": 100,
+        "short": "인포",
+        "icon": "<rect x=\"3\" y=\"3\" width=\"8\" height=\"11\" rx=\"1.5\"/><rect x=\"13\" y=\"3\" width=\"8\" height=\"6\" rx=\"1.5\"/><rect x=\"13\" y=\"11\" width=\"8\" height=\"10\" rx=\"1.5\"/><rect x=\"3\" y=\"16\" width=\"8\" height=\"5\" rx=\"1.5\"/>"
+      },
+      "catalog": {
+        "what": "주제별 카드 (한국 증시 지도·순위·시장 이벤트·실적·미국·경제). 아래 \"인포그래픽 카드 전체\"에 카드별 바로 가기 주소.",
+        "source": "카드별 출처",
+        "check": "선택한 카드의 출처와 자료 기준일 확인",
+        "parameters": "k=카드ID&o=선택값",
+        "formats": [
+          "PNG"
+        ],
+        "example": "infographic.html?k=treemap",
+        "kind": "infographic"
+      }
+    }
+  ],
+  "utility": [
+    {
+      "id": "status",
+      "name": "데이터 상태",
+      "nav": true
+    },
+    {
+      "id": "catalog",
+      "name": "카드 목록 (AI용)"
+    },
+    {
+      "id": "bubble",
+      "name": "시총 버블 (테스트)",
+      "card": true
+    }
+  ]
+}

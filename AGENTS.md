@@ -30,6 +30,11 @@
 
 | 위치 | 내용 |
 |---|---|
+| [README.md](README.md) · [개발 안내](docs/development.md) | 로컬 실행, 새 탭 추가, 검사 방법 |
+| `config/tabs.json` · `add_tab.py` | 공통 메뉴·실적 하위 메뉴·카드 목록·화면 검사 대상. 설정 변경 후 `python3 -I add_tab.py` 실행 |
+| `assets/styles/` · `assets/scripts/earnings-overlay.js` | 메뉴 및 실적 화면 공통 스타일, 사진 편집과 복원 |
+| `tools/check_project.py` | Python·JS·탭·공통 파일 경로·워크플로·단위 테스트 검사. `--write-map`은 [자동화 안내서](docs/workflows.md)를 갱신 |
+| `tools/legacy/` | 과거 일회성 스크립트 보관. 새 탭 생성에 쓰지 않는다 |
 | `*.html` | 탭(페이지). index=국내 실적, us=해외 실적, unlisted=비상장, flow=돈의 흐름, price=주가 추이, mcap=시가총액(+변천사 영상), rank=시총 순위, returns=연간 수익률, moves=등락 순위, buy=그때 샀다면, guru=포트폴리오(13F), holders=주주 현황, screen=스크리닝, vs=비교, infographic=인포그래픽, catalog=카드 목록(AI용), status=데이터 상태 |
 | `infographic-data.js` | 인포그래픽 카드 정의 (`CARDS`: id·이름·옵션·build) — 데이터를 읽어 `{fn, o, src}` 를 돌려준다 |
 | `infographic-draw*.js` | 그리는 함수(`window.__vc[fn]`) — bars, logowall, yrbars, legendmap 등 |
@@ -37,7 +42,7 @@
 | `card-ratio.js` | 저장할 때 비율(4:5·1:1·7:5·16:9)에 맞게 다시 그림. 가로를 아는 그림은 `CARD_RATIO_FLEX` 목록에 넣는다 |
 | `price.js`, `holders.js`, `us_ko.js` … | 탭별 스크립트, 미국 회사 한국어 이름 |
 | `collect_*.py`, `build_*.py`, `fx_monthly.py` … | 자료 수집 (GitHub Actions 에서만 실행 — 외부 사이트 접속) |
-| `.github/workflows/*.yml` | 자동 작업 (50개, 36개가 시간표). 대부분 끝에 `git pull --rebase` 후 커밋·푸시 |
+| `.github/workflows/*.yml` | [자동 작업과 실행 경로](docs/workflows.md). 실제 수집 시각과 쓰기 권한은 해당 파일에서 확인 |
 | `data/` | 수집된 JSON (사이트가 읽는 것). 손으로 고치지 말고 수집 스크립트를 고친다 |
 | `logo/kr`, `logo/us`, `logo/…` | 회사 로고 PNG (흰 원 안에 로고) |
 | `img/legends/` | 전설적 투자자 캐릭터 얼굴 |

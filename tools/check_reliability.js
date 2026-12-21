@@ -119,6 +119,29 @@ async function run(browser) {
     await page.locator('#mk').selectOption('kospi');
     await page.waitForFunction(()=>document.getElementById('rank-note').textContent.includes('거래일'));
   });
+  for (const [tab, code] of [['index', '005930'], ['us', 'AAPL'], ['unlisted', '00100090']]) {
+    test(tab + '.html?code=' + code, async page => {
+      await page.locator('#btn-png:enabled').waitFor();
+      await page.locator('#ov-input').setInputFiles(path.join(ROOT, 'logo/kr/005930.png'));
+      await page.waitForFunction(() => document.querySelector('#overlay-edit').style.display === 'flex');
+      const key = 'fincard.ov./' + tab + '.html';
+      await page.waitForFunction(k => sessionStorage.getItem(k), key);
+      await page.evaluate(() => {
+        for (const [id, value] of [['ov-size', 300], ['ov-rot', 17], ['ov-opacity', 60]]) {
+          const slider = document.getElementById(id);
+          slider.value = value;
+          slider.dispatchEvent(new Event('input'));
+        }
+      });
+      await page.reload();
+      await page.waitForFunction(() => document.querySelector('#overlay-edit').style.display === 'flex');
+      for (const [field, value] of [['size','300'],['rot','17'],['opacity','60']]) {
+        assert.equal(await page.inputValue('#ov-' + field), value);
+      }
+      await page.evaluate(() => document.querySelector('#ov-clear').click());
+      await page.waitForFunction(k => !sessionStorage.getItem(k), key);
+    });
+  }
   let failed=0;
   for(const {url, check, fault} of tests){
     const page=await context.newPage();
