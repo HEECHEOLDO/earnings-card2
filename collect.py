@@ -13,6 +13,7 @@ DART OpenAPI -> data/{종목코드}.json 수집기
 표준 라이브러리만 사용합니다. pip install 불필요.
 """
 
+import calendar
 import io
 import json
 import math
@@ -637,7 +638,8 @@ def collect_quarterly(corp_code, latest_year, years=None):
     out = []
     PRIOR_Q = {}                                     # {분기: 작년 같은 분기 값} — 올해 보고서 기준
     votes = {}                                       # 결산월 추정: 보고서 접수일 → 그 보고서 기간이 끝난 달 → 회계연도 끝 달
-    for y in (years or range(latest_year - 3, latest_year + 1)):
+    reports = {}
+    for y in sorted(years or range(latest_year - 3, latest_year + 1)):
         cum = {}
         fin_tags = set()
         for tag, code in (("Q1", REPRT["Q1"]), ("HALF", REPRT["HALF"]),
@@ -645,9 +647,9 @@ def collect_quarterly(corp_code, latest_year, years=None):
             fs = fetch_fs(corp_code, y, code)
             if not fs:
                 continue
-            fe = fy_end_from(fs[0].get("rcept_no"), tag)
+            fe = fy_end_from(fs[0].get("rcept_no"), tag, y)
             if fe:
-                votes[fe] = votes.get(fe, 0) + 1
+                votes[fe] = votes.pop(fe, 0) + 1
             use_cum = tag != "YEAR"
             rv = pick_account(fs, "rev", cumulative=use_cum)
             if rv is None and _GROSS_OK.get(corp_code):          # 연간에서 맞는지 확인된 금융사만
@@ -671,7 +673,17 @@ def collect_quarterly(corp_code, latest_year, years=None):
                 # 누적과 3개월이 다르게 나와야(=두 칸이 다 있는 보고서) 3개월 숫자로 믿는다
                 if three["rev"] is not None and rv is not None and three["op"] is not None and abs(three["rev"] - rv) > abs(rv) * 0.01:
                     cum[tag + "3M"] = three
+                elif tag in fin_tags and all(three[k] is not None and cum[tag][k] is not None
+                                              and three[k] != cum[tag][k] for k in ("op", "ni")):
+                    # 매출 합계가 없는 보험사도 두 이익의 3개월·누적 열이 구별되면 단독 수치를 쓴다.
+                    cum[tag + "3M"] = dict(three, rev=None)
 
+        reports[y] = cum, fin_tags
+
+    # 정정공시 한 건으로 앞선 해의 계산 방식이 바뀌지 않도록 전체 표결 후 차감한다.
+    # 득표수가 같으면 마지막으로 조회한 보고서의 결산월을 우선한다.
+    fe = max(reversed(votes), key=votes.get) if votes else 12
+    for y, (cum, fin_tags) in sorted(reports.items()):
         def diff(a, b):
             if a is None or b is None:
                 return None              # 앞 보고서가 없으면 이 분기를 만들 수 없다
@@ -680,13 +692,20 @@ def collect_quarterly(corp_code, latest_year, years=None):
         def grab(tag, k):
             return cum.get(tag, {}).get(k)
 
-        # 결산월이 12월이 아니면 같은 사업연도 번호 안의 3분기와 반기가 서로 다른 회계연도라 누적끼리 빼면 안 된다
-        nondec = bool(votes) and max(votes, key=votes.get) != 12
+        # 보고서가 끝나는 해로 조회하므로 3월 결산의 1~3월은 전년 12월 누적을 뺀다.
+        # 6월 결산의 1~3월, 9월 결산의 1~3월도 같은 원리다. 전년 자료가 없으면 계산하지 않는다.
+        def preceding(tag, boundary, k):
+            if fe != boundary:
+                return grab(tag, k)
+            if y - 1 in reports:
+                return reports[y - 1][0].get(tag, {}).get(k)
+            return None
+
         steps = [
             (1, lambda k: grab("Q1", k)),
-            (2, lambda k: grab("HALF3M", k) if "HALF3M" in cum else diff(grab("HALF", k), grab("Q1", k))),
-            (3, lambda k: grab("Q33M", k) if "Q33M" in cum else (None if nondec else diff(grab("Q3", k), grab("HALF", k)))),
-            (4, lambda k: diff(grab("YEAR", k), grab("Q3", k))),
+            (2, lambda k: grab("HALF3M", k) if "HALF3M" in cum else diff(grab("HALF", k), preceding("Q1", 9, k))),
+            (3, lambda k: grab("Q33M", k) if "Q33M" in cum else diff(grab("Q3", k), preceding("HALF", 6, k))),
+            (4, lambda k: diff(grab("YEAR", k), preceding("Q3", 3, k))),
         ]
         for q, fn in steps:
             rev, op, ni = fn("rev"), fn("op"), fn("ni")
@@ -695,7 +714,6 @@ def collect_quarterly(corp_code, latest_year, years=None):
             out.append({"y": y, "q": q, "rev": eok(rev), "op": eok(op), "ni": eok(ni)})
             log("  %d.%dQ  매출 %s억  영업이익 %s억" % (y, q, f"{eok(rev):,.0f}" if rev is not None else "-", f"{eok(op):,.0f}"))
 
-    fe = max(votes, key=votes.get) if votes else 12
     # 회사가 작년 분기 숫자를 다시 분류했으면(사업 매각·중단영업 등) 올해 보고서에 실린 작년 숫자로 바꾼다 —
     # 그래야 '1년 전 같은 분기 대비'가 같은 기준이 된다 (동진쎄미켐 2025 등). 12월 결산만.
     if fe == 12:
@@ -722,7 +740,7 @@ def collect_quarterly(corp_code, latest_year, years=None):
 LAST_FY_END = {}
 
 
-def fy_end_from(rcept_no, tag):
+def fy_end_from(rcept_no, tag, year=None):
     """접수일로 보고서 기간이 끝난 달을 짐작 → 회계연도 끝 달 (12 = 12월 결산). 분기·반기는 45~60일, 사업보고서는 90일 안에 낸다."""
     try:
         d = datetime.strptime(str(rcept_no)[:8], "%Y%m%d")
@@ -734,7 +752,10 @@ def fy_end_from(rcept_no, tag):
         if mm % 3:
             continue
         yy = d.year - (1 if d.month - back <= 0 else 0)
-        end = datetime(yy, mm, 28)
+        # 3월 31일에 제출한 12월 결산 사업보고서를 3월 결산으로 오인하지 않는다.
+        end = datetime(yy, mm, calendar.monthrange(yy, mm)[1])
+        if year is not None and yy != year:
+            continue  # 다른 해로 이월된 정정공시에는 접수일로 투표하지 않는다.
         if 0 < (d - end).days <= lim:
             off = {"Q1": 3, "HALF": 6, "Q3": 9, "YEAR": 0}[tag]
             return (mm - off - 1) % 12 + 1
@@ -808,6 +829,8 @@ def quick_update(code, corp_map, latest_year):
             old = json.load(f)
     except Exception:      # noqa: BLE001
         return None
+    if old.get("fy_end", 12) != 12:
+        return None  # 전년 누적이 필요할 수 있고 달력 연도 합계로 검산할 수 없다.
     if old.get("q_method") != "strict" or not any(a.get("p") == latest_year - 1 for a in old.get("annual") or []):
         return None
     # 작년 분기 합이 연간과 2% 넘게 어긋나면(분할·재작성 등) 빠른 갱신 대신 전체를 새로 받는다

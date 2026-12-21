@@ -174,7 +174,15 @@ def return_delays(items, domestic, foreign):
             yield "%s 수익률 최근 기준일 %s · 주가 %s" % (name, latest or "없음", reference)
 
 
-def consistency():
+def confirmed_delisting(record, name, last, ref):
+    """공시·종목명·차트 끝 날짜가 일치할 때만 거래 종료로 분리한다."""
+    if not isinstance(record, dict) or not name or record.get("name") != name:
+        return False
+    closed = day(record.get("delisted"))
+    return bool(record.get("source") and closed and day(record.get("last")) == last and last < closed <= ref)
+
+
+def consistency(info=None):
     """최신성 점검과 분리. 다른 산정 기준에서 나온 차이는 검토 대상으로 표시한다."""
     notes = {}
     def report(key, label, codes):
@@ -210,7 +218,8 @@ def consistency():
     report("kr", "단위·형식 검토", units)
     report("kr", "연간과 분기 합 차이 검토", gap)
     report("kr", "재분류 분기 포함 · 연간과 기준 다름", restated)
-    unusual, stale, broken = [], [], []
+    unusual, stale, broken, closed = [], [], [], []
+    delisted = jload("config/delisted_kr.json") or {}
     returns = (jload("data/returns.json") or {}).get("items") or {}
     ref = day(((jload("data/anchor.json") or {}).get("kr") or {}).get("asof") or "")
     us_ref, _ = last_date(["data/chart/us/AAPL.json"])
@@ -232,13 +241,18 @@ def consistency():
             if ref and chart.get("d"):
                 last = datetime.strptime(str(chart["d"][-1][0]), "%Y%m%d").date()
                 if (ref - last).days > 14:
-                    stale.append(c)
+                    if confirmed_delisting(delisted.get(c), item.get("name"), last, ref):
+                        closed.append(c)
+                    else:
+                        stale.append(c)
             match = comparable_return(item, chart)
             if match and (match[2] * match[3] < 0 or abs(match[2] - match[3]) > 10):
                 unusual.append(c)
         except (KeyError, TypeError, ValueError, IndexError):
             broken.append(c)
     report("returns", "차트와 방향 반대 또는 10%p 초과 차이 검토", unusual)
+    if closed and info is not None:
+        info["chart_kr"] = "상장폐지 공시 확인 %d개 · 과거 시세 보존" % len(closed)
     report("chart_kr", "거래 중단·갱신 지연 검토", stale)
     report("chart_kr", "가격·날짜 형식 검토", broken)
     return {k: " · ".join(v) for k, v in notes.items()}
@@ -263,8 +277,11 @@ def freshness():
                "bad": "%d일째 수집 기록 없음 — 수집이 멈춘 것 같습니다" % n}[st]
         out.append({"key": key, "name": name, "page": page, "last": d.isoformat(),
                     "days": n, "status": st, "msg": msg, "note": extra_note(key)})
-    checks = consistency()
+    info = {}
+    checks = consistency(info)
     for item in out:
+        if item["key"] in info:
+            item["note"] = " · ".join(filter(None, (item["note"], info[item["key"]])))
         issue = " · ".join(filter(None, (file_issues(item["key"]), checks.get(item["key"]))))
         if issue:
             if item["status"] == "ok":
