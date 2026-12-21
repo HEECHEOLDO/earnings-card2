@@ -2260,6 +2260,7 @@
     var GRP = [['한국 증시', ['treemap', 'ranked', 'sectors', 'tiers', 'breadth', 'contrib', 'concentration', 'range52', 'rotation', 'dumbbell', 'radial', 'compare', 'kqrel']], ['순위·역사', ['bump', 'slope', 'thennow', 'drawdown', 'monthly', 'calendar', 'king']], ['시장 이벤트', ['closing', 'movers', 'idxyear', 'limits', 'advdec', 'hilo', 'crash', 'vix', 'curve', 'investor', 'buyback', 'insider', 'ipo', 'ipoline']], ['투자 상식', ['intra', 'holdloss', 'dca', 'missed', 'corr']],
       ['실적·배당', ['sankey', 'salary', 'turn', 'club', 'ulop', 'season', 'qtop', 'pxearn', 'per100', 'debt', 'cashtop', 'netcash', 'cashco', 'cashmap', 'heatq', 'abroad', 'divhist', 'divking', 'divaris', 'totret', 'indgrowth', 'marginchg', 'surprise', 'margin', 'profit', 'profitshare', 'scatter', 'dividend', 'revgrowth', 'roe', 'streak', 'unlisted', 'vcwall']], ['미국·세계', ['voronoi', 'usmap', 'usranked', 'world', 'rivals', 'cloud3', 'fx']],
       ['투자·주주', ['quilt', 'growth', 'waffle', 'gurucommon', 'legends', 'holders', 'owners']], ['앱 사용', ['appusers', 'apptime', 'apppercap']], ['웹 점유율', ['scai', 'scai3', 'scyoy', 'scsearch', 'scsearch3', 'scvendor', 'scmobileos', 'scbrowser', 'scsocial', 'scplatform']], ['경제·생활', ['krdash', 'usdash', 'exportboard', 'exportitem', 'kconsumer', 'rates', 'fedpath', 'inflation', 'goldkrw', 'commod', 'race1y', 'travel']]], gbox = {};
+    if (!ONLY && window.InvestmentCards) window.InvestmentCards.install({ cards: CARDS, menu: GRP, read: JJ, img: img, market: D, titlesById: TITLE });
     if (ONLY) bar.style.display = 'none';
     GRP.forEach(function (g) { var d = document.createElement('div'); d.className = 'kgrp'; d.innerHTML = '<span>' + g[0] + '</span>'; bar.appendChild(d); g[1].forEach(function (id) { gbox[id] = d; }); });
     CARDS.forEach(function (c) {
@@ -2403,7 +2404,7 @@
         if (r.o.ans == null) r.o.ans = r.o.h1;   // 만든 쪽이 쓴 '답' 문장 (제목은 질문형으로 바뀌어도 남겨 둔다 — 시안의 답 줄)
         r.o.kicker = ''; r.o.h1 = ed ? ed.h : sv || r.auto.h; r.o.src = ed ? ed.src : r.auto.src; last.key = key; last.skey = skey(id, list);
         fillInputs();
-        draw(); $('c-hint').textContent = c.name + ' · 최신 자료로 방금 다시 계산했어요. 제목과 왼쪽 아래 글은 직접 고칠 수 있어요.';
+        draw(); $('c-hint').textContent = r.info || c.name + ' · 최신 자료로 방금 다시 계산했어요. 제목과 왼쪽 아래 글은 직접 고칠 수 있어요.';
       }).catch(function (e) {
         if (cur !== id || key !== keyOf()) return;
         cv.parentElement.classList.add('no-data');

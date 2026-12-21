@@ -1,6 +1,6 @@
 # 돈굴돈굴 카드 목록 — AI 에이전트용 안내
 
-갱신: 2026-12-21 12:27 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
+갱신: 2026-12-21 23:30 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
 사이트: https://heecheoldo.github.io/earnings-card2/
 기계용 전체 자료: https://heecheoldo.github.io/earnings-card2/catalog.json
 
@@ -22,7 +22,7 @@
 저장 — PNG / CSV
 고를 수 있는 대상: 3,046개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/kr.txt
 선택 — 시작 연도: 2016년 / 2017년 / 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년
-선택 — 끝 연도: 2017년 / 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년 / 2026 1~3Q 누적
+선택 — 끝 연도: 2017년 / 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년 / 2026 1~3Q 합
 단추: 최근 10년 / 최근 10분기 / 배당금
 
 ### 2. 해외 실적 — https://heecheoldo.github.io/earnings-card2/us.html
@@ -44,7 +44,7 @@
 출처 — DART
 확인 — 공시된 결산 연도 · 회사별 제공 기간이 다름
 저장 — PNG / CSV
-고를 수 있는 대상: 431개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/unlisted.txt
+고를 수 있는 대상: 439개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/unlisted.txt
 선택 — 기간: 3년 / 2년
 단추: 최근 10년 / 최근 10분기
 
@@ -55,7 +55,7 @@
 출처 — DART 또는 SEC
 확인 — 보고서 기간 · 누적 여부와 통화 확인
 저장 — PNG / MP4 / GIF
-고를 수 있는 대상: 3,968개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/flow.txt
+고를 수 있는 대상: 3,969개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/flow.txt
 
 ### 5. 주가 추이 — https://heecheoldo.github.io/earnings-card2/price.html
 만드는 카드: 종목·지수·코인 주가 선 그래프 (올해·1개월~10년). 여러 종목 비교 가능. MP4·GIF 영상도.
@@ -98,7 +98,7 @@
 저장 — PNG / MP4
 선택 — 시장: 코스피 / 코스닥 / 국내 전체 (코스피+코스닥) / 미국 (상장 전체) / 미국 (미국 회사만) / 전 세계 자산 (주식·금·은·코인) / 비상장 (매출 순위)
 선택 — 순위 개수: TOP 10 / TOP 15
-선택 — 강조할 회사: 없음 / 삼성전자 / SK하이닉스 / SK스퀘어 / LG에너지솔루션 / 삼성전기 / 삼성바이오로직스 / 현대차 / 삼성생명 / KB금융 / 셀트리온 / HD현대중공업 / 한화에어로스페이스 / 두산에너빌리티 / LG화학 / NAVER / 삼성SDI / 카카오 / 삼성물산 / 한국전력 / 아모레퍼시픽 / 현대모비스 / POSCO / 현대중공업 / 신한지주 / 기아차 / 국민은행 / 우리금융 / LG필립스LCD / SK텔레콤 / 한국통신공사 / 국민은행 / 담배인삼공사 / 주택은행 / 대우중공업 / 엘지전자 / 데이콤 / 현대건설 / 신한은행 / 조흥은행
+선택 — 강조할 회사: 없음 / 삼성전자 / SK하이닉스 / SK스퀘어 / LG에너지솔루션 / 삼성전기 / 삼성바이오로직스 / 현대차 / 삼성생명 / 삼성물산 / KB금융 / HD현대중공업 / 한화에어로스페이스 / 두산에너빌리티 / LG화학 / 셀트리온 / NAVER / 삼성SDI / 카카오 / 한국전력 / 아모레퍼시픽 / 현대모비스 / POSCO / 현대중공업 / 신한지주 / 기아차 / 국민은행 / 우리금융 / LG필립스LCD / SK텔레콤 / 한국통신공사 / 국민은행 / 담배인삼공사 / 주택은행 / 대우중공업 / 엘지전자 / 데이콤 / 현대건설 / 신한은행 / 조흥은행
 단추: 1995 / 1996 / 1997 / 1998 / 1999 / 2000 / 2001 / 2002 / 2003 / 2004 / 2005 / 2006 / 2007 / 2008 / 2009 / 2010 / 2011 / 2012 / 2013 / 2014 / 2015 / 2016 / 2017 / 2018 / 2019 / 2020 / 2021 / 2022 / 2023 / 2024 / 2025 / 현재
 
 ### 10. 시가총액 — https://heecheoldo.github.io/earnings-card2/mcap.html
@@ -164,9 +164,9 @@
 출처 — 카드별 출처
 확인 — 선택한 카드의 출처와 자료 기준일 확인
 저장 — PNG
-카드 105장 → 아래 "인포그래픽 카드 전체"
+카드 141장 → 아래 "인포그래픽 카드 전체"
 
-## 인포그래픽 카드 전체 (105장, 묶음별)
+## 인포그래픽 카드 전체 (141장, 묶음별)
 
 ### [한국 증시]
 - 한국 증시 지도 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=treemap
@@ -454,6 +454,54 @@
     · 전체 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apppercap&o=all
     · 5개 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apppercap&o=5
     · 3개 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=apppercap&o=3
+
+### [한국 시총]
+- 01 코스피 시총 2위의 역사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=secondcap
+- 02 10년 뒤에도 시총 10위 안에 남은 기업 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=topretention
+- 03 시총 1·2위 집중도 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=toptwoshare
+- 04 5년 전과 지금 시총 TOP 10 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=topbridge
+- 05 시총 5위 안에 든 횟수 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=topfrequency
+- 06 코스피·코스닥 같은 순위의 시총 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=capgap
+
+### [글로벌 기업]
+- 07 미국 증시 시총 1위의 역사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=usleader
+- 08 미국 시총 상위 5곳의 변천사 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=usleaders
+- 09 반도체 기업 8곳 시총 비교 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=chipcaps
+- 10 빅테크 7곳 시총 비중 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=sevenweights
+- 11 애플과 MS 시총 역전 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=applems
+- 12 시총 1조 달러 클럽 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=trillionclub
+
+### [투자 기간]
+- 13 SPY 월 수익률 분포 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=spyhist
+- 14 SPY 매수 연도별 보유 수익률 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=spygrid
+- 15 SPY 급락과 전고점 회복 기간 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=spyrecovery
+- 16 SPY 보유 기간별 최고·최저 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=spyrange
+- 17 SPY 전월 등락과 다음 달 상승 비율 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=spynext
+- 18 손실 만회에 필요한 상승률 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=breakgain
+
+### [시장 비교]
+- 19 한미 증시 같은 100에서 출발 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=indexrace
+- 20 한미일 월별 지수 성적표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=indexmonths
+- 21 코스피와 코스닥의 동반 상승·하락 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=together
+- 22 세계 지수 변동성 순위 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=indexrisk
+- 23 세계 지수 최고·최저 월 수익률 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=indexextremes
+- 24 코스피 일별 등락 달력 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=kospidays
+
+### [기업 실적]
+- 25 삼성전자 매출에서 영업이익까지 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=samsungbridge
+- 26 삼성전자와 SK하이닉스 영업이익률 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=chipmargins
+- 27 매출과 영업이익 증감 비교 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=growthmix
+- 28 삼성전자 주당 배당금 10년 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=samsungdps
+- 29 주요 기업 자산 중 부채와 자본 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=balanceparts
+- 30 현대차와 기아 매출 성장 속도 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=autogrowth
+
+### [투자 전략]
+- 31 SPY 원화와 달러 수익률 비교 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=spywon
+- 32 미국 주식 하락 연도의 금과 장기채 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=defenseyears
+- 33 미국 업종 ETF 수익률 순위 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=sectorrace
+- 34 최고·최저 수익률을 기록한 달을 빼면 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=missmonths
+- 35 SPY 일시 매수와 분할 매수 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=spyentry
+- 36 미국 주식과 장기채 비중별 성과 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=stockbond
 
 ## 목록 파일
 - 국내 상장사 (종목코드 · 이름 · 시장 · 실적 카드 주소): https://heecheoldo.github.io/earnings-card2/catalog/kr.txt
