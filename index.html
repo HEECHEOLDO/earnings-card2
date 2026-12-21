@@ -1724,7 +1724,7 @@
       if (!blob) { alert('이미지를 만들지 못했습니다. 새로고침 후 다시 시도해주세요.'); return; }
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = state.company.name + '_' + state.period + '_' + (CW * SCALE) + 'x' + (CH * SCALE) + '.png';
+      a.download = state.company.name + '_' + state.period + '_' + off.width + 'x' + off.height + '.png';
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
     }, 'image/png');

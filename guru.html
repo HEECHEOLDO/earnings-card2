@@ -1695,6 +1695,9 @@
     state._auto = state.chart === 'bar' ? null : { items: items, topN: topN, label: document.getElementById('f-label').value };
     state.rows = normalize(items, topN, document.getElementById('f-label').value,
                            state.chart === 'bar' ? 0 : parseFloat(document.getElementById('f-min').value));   // 막대는 작은 것도 상위 N개를 그대로
+    // 비율 변경으로 빈 카드의 자동 저장이 시작되지 않도록 실제 저장 조건과 맞춘다.
+    var png = document.getElementById('btn-png'), blocked = state.rows.length === 0;
+    if (png.disabled !== blocked) png.disabled = blocked;
     state.colors = ramp(document.getElementById('color-base').value,
                         state.rows.length, state.rows);
     renderList();
@@ -2322,7 +2325,7 @@
       if (!blob) { alert('이미지를 만들지 못했습니다.'); return; }
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = (state.name || 'portfolio') + '_' + (CW*SCALE) + 'x' + (CH*SCALE) + '.png';
+      a.download = (state.name || 'portfolio') + '_' + off.width + 'x' + off.height + '.png';
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
     }, 'image/png');

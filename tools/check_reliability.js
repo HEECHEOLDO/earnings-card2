@@ -183,6 +183,52 @@ async function run(browser) {
       await page.waitForFunction(k => !sessionStorage.getItem(k), key);
     });
   }
+  test('guru.html', async page => {
+    const holdings = await page.inputValue('#f-data');
+    assert(holdings.trim());
+    await page.fill('#f-data', '');
+    assert(await page.isDisabled('#btn-png'));
+    await page.fill('#f-data', holdings);
+    assert(await page.isEnabled('#btn-png'));
+  });
+  test('buy.html', async page => {
+    await page.waitForSelector('#picked .pk-x');
+    assert(await page.isEnabled('#btn-png'));
+    await page.evaluate(() => {
+      const count = document.querySelectorAll('#picked .pk-x').length;
+      for (let i = 1; i < count; i++) {
+        document.querySelector('#picked .pk-x').click();
+      }
+    });
+    assert(await page.isDisabled('#btn-png'));
+  });
+  test('returns.html', async page => {
+    // 종목보다 비율을 먼저 골라도 빈 자동 미리보기가 첫 실제 저장을 가로채면 안 된다.
+    const alerts = [];
+    page.on('dialog', async dialog => { alerts.push(dialog.message()); await dialog.dismiss(); });
+    await page.selectOption('#card-ratio', '11');
+    assert(await page.isDisabled('#btn-png'));
+    await page.fill('#f-symbol', '005930');
+    await page.click('#btn-fetch');
+    await page.waitForSelector('#preview-list tr');
+    const preview = 'img[alt="저장될 카드 미리보기"]';
+    await page.waitForFunction(sel => {
+      const im = document.querySelector(sel);
+      return im && im.complete && im.naturalWidth > 0 && im.naturalWidth === im.naturalHeight;
+    }, preview);
+    assert.deepEqual(alerts, []);
+    const [download] = await Promise.all([page.waitForEvent('download'), page.click('#btn-png')]);
+    assert.equal(await download.failure(), null);
+    assert.match(download.suggestedFilename(), /_3240x3240\.png$/);
+    await download.delete();
+    await page.evaluate(() => {
+      const input = document.getElementById('f-data');
+      input.value = '';
+      input.dispatchEvent(new Event('input'));
+    });
+    assert(await page.isDisabled('#btn-png'));
+    await page.waitForFunction(sel => !document.querySelector(sel).hasAttribute('src'), preview);
+  });
   let failed=0;
   for(const {url, check, fault} of tests){
     const page=await context.newPage();

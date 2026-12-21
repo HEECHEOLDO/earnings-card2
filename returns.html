@@ -968,6 +968,9 @@
     state.market = document.getElementById('f-color').value;
     var all = parseRows(document.getElementById('f-data').value);
     state.rows = all.slice(-MAX_YEARS);
+    // 비율 미리보기도 저장 버튼을 사용한다. 빈 요청이 다음 실제 다운로드를 가로채지 않게 한다.
+    var png = document.getElementById('btn-png'), empty = state.rows.length === 0;
+    if (png.disabled !== empty) png.disabled = empty;
     state.trimmed = all.length - state.rows.length;
     // 상장 첫해면 '몇 월부터' 인지 달아둔다
     state.rows.forEach(function (r) { r.partial = null; });
@@ -1895,7 +1898,7 @@
       if (!blob) { alert('이미지를 만들지 못했습니다.'); return; }
       var a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = (state.name || 'returns') + '_' + (CW*SCALE) + 'x' + (CH*SCALE) + '.png';
+      a.download = (state.name || 'returns') + '_' + off.width + 'x' + off.height + '.png';
       a.click();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
     }, 'image/png');

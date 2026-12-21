@@ -1187,6 +1187,9 @@ function note(t){
   el.textContent = t; el.className = 'note' + (t ? ' on' : '');
 }
 function renderPicked(){
+  // 비율 변경으로 빈 카드의 자동 저장이 시작되지 않도록 실제 저장 조건과 맞춘다.
+  var png = document.getElementById('btn-png'), blocked = state.picked.length < 2;
+  if (png.disabled !== blocked) png.disabled = blocked;
   var box = document.getElementById('picked');
   box.innerHTML = '';
   // 카드에 들어가는 순서(금액 큰 순) 뒤에, 쉬고 있는 종목을 붙인다
@@ -1286,7 +1289,7 @@ document.getElementById('btn-png').addEventListener('click', function(){
     if (!b) { alert('이미지를 만들지 못했습니다.'); return; }
     var a = document.createElement('a');
     a.href = URL.createObjectURL(b);
-    a.download = '그때샀다면_' + MK[state.mkt].nm + '_' + state.span + '년_' + (CW*S) + 'x' + (CH*S) + '.png';
+    a.download = '그때샀다면_' + MK[state.mkt].nm + '_' + state.span + '년_' + off.width + 'x' + off.height + '.png';
     a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 5000);
   }, 'image/png');
