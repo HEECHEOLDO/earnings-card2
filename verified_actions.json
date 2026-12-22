@@ -110,5 +110,30 @@
     "https://api.finance.naver.com/siseJson.naver?symbol=012170&requestType=1&startTime=19900101&endTime=20261221&timeframe=month"
    ]
   }
+ ],
+ "238500": [
+  {
+   "first_trade": "20260508",
+   "previous_day": "20260507",
+   "factor": 2.5,
+   "before": 190,
+   "after": 475,
+   "year_end": [
+    "20251230",
+    190
+   ],
+   "month_before": [
+    "20260430",
+    190
+   ],
+   "month_open": 0,
+   "sources": [
+    "https://m.stock.naver.com/api/stock/238500/disclosure/1638870",
+    "https://dart.fss.or.kr/report/viewer.do?rcpNo=20261126600907&dcmNo=11677708&eleId=0&offset=0&length=0&dtd=HTML",
+    "https://api.finance.naver.com/siseJson.naver?symbol=238500&requestType=1&startTime=20251201&endTime=20261221&timeframe=day",
+    "https://query1.finance.yahoo.com/v8/finance/chart/238500.KS?period1=1764547200&period2=1797897600&interval=1d&events=div%2Csplits",
+    "https://api.finance.naver.com/siseJson.naver?symbol=238500&requestType=1&startTime=19900101&endTime=20261208&timeframe=month"
+   ]
+  }
  ]
 }

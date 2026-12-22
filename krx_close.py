@@ -17,6 +17,7 @@
 import glob
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -49,7 +50,11 @@ def load():
         for f in sorted(glob.glob(os.path.join(DIR, "2*.json"))):
             d = os.path.basename(f)[:8]
             try:
-                c = json.load(open(f, encoding="utf-8")).get("c") or {}
+                with open(f, encoding="utf-8") as stream:
+                    data = json.load(stream)
+                if data.get("naver"):  # 차트에서 만든 임시값을 같은 차트의 검증에 재사용하지 않는다.
+                    continue
+                c = data["c"]
             except Exception:                 # noqa: BLE001
                 continue
             for k, v in c.items():
@@ -70,7 +75,7 @@ def add_today(codes):
             req = urllib.request.Request(POLL % ",".join(part), headers={"User-Agent": UA, "Accept": "application/json"})
             j = json.loads(urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace"))
         except Exception as e:                # noqa: BLE001
-            log("  정규장 시세 못 받음 (%s) — 건너뜀" % str(e)[:80])
+            log("  정규장 시세 못 받음 (%s) — 건너뜀" % type(e).__name__)
             time.sleep(1)
             continue
         for x in j.get("datas") or []:
@@ -83,8 +88,10 @@ def add_today(codes):
                 continue
             if c > 0 and len(d) == 8:
                 mm = m.setdefault(code, {})
-                mm[d] = c
-                mm["prev:" + d] = c - ch     # d 바로 전 거래일의 KRX 종가 (그 날짜는 고칠 때 정한다)
+                mm.setdefault(d, c)
+                if (x.get("compareToPreviousClosePriceRaw") is not None or
+                        x.get("compareToPreviousClosePrice") not in (None, "")) and c - ch > 0:
+                    mm["prev:" + d] = c - ch     # d 바로 전 거래일의 KRX 종가 (그 날짜는 고칠 때 정한다)
                 n += 1
         time.sleep(0.25)
     log("  오늘 정규장 시세 %d종목" % n)
@@ -120,6 +127,24 @@ def krx_fix(code, rows):
         v = km[rows[i][0]] / f
         if abs(v / rows[i][1] - 1) < 0.15:    # 애프터마켓 차이는 보통 몇 % — 그 이상이면 다른 문제라 두고 본다
             out[i] = (rows[i][0], round(v) if f == 1.0 else round(v, 2))
+    # 빅텐츠의 공급자 수정주가는 정지 직전 1,552원, 거래소는 2,345원.
+    # 2026-08-20 변경상장(200원 → 500원). 과거 수정주가의 단위도 함께 맞춘다.
+    # https://m.stock.naver.com/api/stock/210120/disclosure/108125649
+    # https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008900935
+    if (code == "210120" and rows[-1][0] >= "20261008" and rows[-1][1] == 2345
+            and m.get("20251230") == 1154 and m.get("20260819") == 930
+            and m.get("20260820") == 1992 and m.get("20261008") == 2345):
+        original = dict(rows)
+        # 거래 재개 전일의 두 수정 기준(1,991원과 930×2.5원)이 확인될 때만.
+        # 이미 환산한 일봉은 다시 곱하지 않는다. 이후 다른 기업행위가 생기면 제외.
+        if (original.get("20260819") == 1991 and original.get("20260820") == 1992
+                and original.get("20261008") == 1552 and original.get("20251230") == 2470
+                and all(v == 2345 for day, v in rows if day > "20261008")):
+            for i, (day, price) in enumerate(rows):
+                if day < s0:
+                    out[i] = (day, round(price * (930 * 2.5) / 1991, 2))
+                elif day <= "20261008" and day in m:
+                    out[i] = (day, m[day] * 2.5 if day < "20260820" else m[day])
     return out
 
 
@@ -135,7 +160,7 @@ def get_key():
 
 
 def day_close(key, d):
-    out, page = {}, 1
+    out, page, expected = {}, 1, None
     while True:
         q = urllib.parse.urlencode({"serviceKey": key, "resultType": "json", "basDt": d.strftime("%Y%m%d"),
                                     "numOfRows": 1000, "pageNo": page})
@@ -146,21 +171,33 @@ def day_close(key, d):
                 break
             except Exception as e:            # noqa: BLE001
                 if wait is None:
-                    raise RuntimeError("공공데이터포털 응답 이상: %r" % e)
+                    raise RuntimeError("공공데이터포털 응답 이상: " + type(e).__name__) from None
                 time.sleep(wait)
-        body = j.get("response", {}).get("body", {})
-        items = (body.get("items") or {}).get("item") or []
-        if isinstance(items, dict):
-            items = [items]
-        for r in items:
-            try:
-                c = int(float(r.get("clpr") or 0))
-            except Exception:                 # noqa: BLE001
-                c = 0
-            if c > 0 and r.get("srtnCd"):
-                out[r["srtnCd"]] = c
-        total = int(body.get("totalCount") or 0)
-        if not items or len(out) >= total:
+        try:
+            response = j["response"]
+            if str(response["header"]["resultCode"]) not in ("00", "0"):
+                raise ValueError
+            body = response["body"]
+            total = int(body["totalCount"])
+            if total < 0 or (expected is not None and expected != total):
+                raise ValueError
+            expected = total
+            items = (body["items"] or {}).get("item") or []
+            if isinstance(items, dict):
+                items = [items]
+            if not isinstance(items, list) or (not items and total):
+                raise ValueError
+            for r in items:
+                code, price = r["srtnCd"], int(str(r["clpr"]))
+                if (r["basDt"] != d.strftime("%Y%m%d") or not re.fullmatch(r"[A-Z0-9]{6}", code)
+                        or code in out or price <= 0):
+                    raise ValueError
+                out[code] = price
+            if len(out) > total:
+                raise ValueError
+        except (KeyError, ValueError, TypeError, AttributeError):
+            raise RuntimeError("공공데이터포털 상태·기준일·수량·종가 확인 필요") from None
+        if len(out) == total:
             return out
         page += 1
         time.sleep(0.3)
@@ -178,18 +215,23 @@ def fetch():
     while d < today:
         ds = d.strftime("%Y%m%d")
         fp = os.path.join(DIR, ds + ".json")
-        if d.weekday() < 5 and ds not in none and (not os.path.exists(fp) or is_stopgap(fp)):
+        temporary = os.path.exists(fp) and is_stopgap(fp)
+        if d.weekday() < 5 and (temporary or (ds not in none and not os.path.exists(fp))):
             try:
                 c = day_close(key, d)
             except RuntimeError as e:
                 log("::warning::%s 못 받음 — 다음에 다시 (%s)" % (ds, e))
                 break
             calls += 1
+            if c and len(c) < 1500:  # 임시 파일과 동일한 최소 시장 범위
+                log("::warning::%s 종목 수 부족 — 다음에 다시" % ds)
+                continue
             if c:
-                with open(os.path.join(DIR, ds + ".json"), "w", encoding="utf-8") as f:
+                none.discard(ds)
+                with open(fp, "w", encoding="utf-8") as f:
                     json.dump({"c": c}, f, separators=(",", ":"), sort_keys=True)
                 got += 1
-            elif (today - d).days > 5:        # 최근 며칠은 아직 안 올라온 것일 수 있다
+            elif not temporary and (today - d).days > 5:        # 최근 며칠은 아직 안 올라온 것일 수 있다
                 none.add(ds)
             if calls % 20 == 0:
                 log("  %s 까지 · 새로 %d일" % (ds, got))

@@ -19,6 +19,7 @@ import json
 import os
 import sys
 import time
+from data_checks import US_LAST_SESSION, valid_chart
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -466,6 +467,18 @@ def append_quote(path, q):
     return True
 
 
+def can_update(path, candidate):
+    """시세 한 종목의 역행·훼손 때문에 다른 종목의 게시도 실패하지 않게 한다."""
+    if not valid_chart(candidate):
+        return False
+    if not os.path.exists(path):
+        return True
+    with open(path, encoding="utf-8") as stream:
+        old = json.load(stream)
+    return all(not old.get(key) or (candidate.get(key) and candidate[key][-1][0] >= old[key][-1][0])
+               for key in ("d", "w"))
+
+
 def main():
     argv = [a for a in sys.argv[1:]]
     probe = "--probe" in argv
@@ -495,6 +508,7 @@ def main():
         except Exception:                         # noqa: BLE001
             pass
         syms = sorted(c for c in allc if c and all(ch.isalnum() or ch in ".-" for ch in c))
+    syms = [s for s in syms if s not in US_LAST_SESSION]
     today = date.today()
     os.makedirs(OUT_DIR, exist_ok=True)
     ok = fail = 0
@@ -507,7 +521,13 @@ def main():
             continue
         if got and len(got["d"]) >= 2:
             got = keep_tail(os.path.join(OUT_DIR, s + ".json"), got)
-            with open(os.path.join(OUT_DIR, s + ".json"), "w", encoding="utf-8") as f:
+            path = os.path.join(OUT_DIR, s + ".json")
+            if not can_update(path, got):
+                log("::warning::%s 주가 형식 또는 기준일 후퇴 — 기존 차트 유지" % s)
+                fail += 1
+                failed.append(s)
+                continue
+            with open(path, "w", encoding="utf-8") as f:
                 json.dump(got, f, separators=(",", ":"))
             ok += 1
             srcs[src] = srcs.get(src, 0) + 1

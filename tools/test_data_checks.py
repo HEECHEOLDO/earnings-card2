@@ -68,6 +68,7 @@ class Checks(unittest.TestCase):
         self.assertEqual(Q.adjust_events("122630", rows, A.actions()), rows)
         self.assertEqual(Q.adjust_events("266170", rows[:-2]+rows[-1:], A.actions()), rows[:-2]+rows[-1:])
 
+    @patch.object(R, "kr_close_limit", lambda: "20261222")
     def test_monthly_reverse_split(self):
         # 네이버 월봉의 첫 시가와 종가. 기말 수익률은 마지막 월봉 종가에 따라 바뀐다.
         rows = [["날짜","시가","고가","저가","종가"],["20251230",300,345,255,342],
@@ -79,6 +80,7 @@ class Checks(unittest.TestCase):
         with patch.object(R, "get_text", return_value=(json.dumps(rows[:-1]),None)):
             self.assertEqual(R.from_naver("266170")[0]["2026"], -12.57)
 
+    @patch.object(R, "kr_close_limit", lambda: "20261222")
     def test_split_with_trading_on_resumption(self):
         # 네이버 일봉·월봉 일부. 아센디오는 거래 재개 전인 8월 초에 시가가 정해졌다.
         for code, base, prior, op, before, after, end, pct in [
@@ -113,6 +115,7 @@ class Checks(unittest.TestCase):
                 rows[2][-1] *= factor
                 self.assertEqual(monthly()["2026"], next_pct)
 
+    @patch.object(R, "kr_close_limit", lambda: "20261222")
     def test_two_reverse_splits(self):
         # 아센디오 2025년 감자와 2026년 병합. 원시·일부 소급·전부 소급된 입력.
         days = [("20241230",390), ("20250305",230), ("20250306",2065),

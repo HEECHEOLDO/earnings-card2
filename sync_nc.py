@@ -9,10 +9,11 @@
   · nc = [기준일 종가, 최근 종가, 최근 날짜] 에서 '최근 종가·날짜'만 바꾼다.
   · 같은 기준(수정주가)인지: 일별 파일의 기준일(ncb) 종가가 nc 의 기준일 종가와 0.5% 안에서 같을 때만.
   · 같은 날이어도 값이 다르면 일별(장 마감 종가)로 바꾼다 — 03:00 수집이 장중 값을 넣었을 수 있다.
-  · 올해 수익률(years[올해])은 (1+옛 값) × 새 종가/옛 종가 − 1 로 같이 옮긴다. 해가 바뀐 뒤 첫날은 건드리지 않는다.
+  · 해당 연도 원본 수익률과 기준 종가로 매번 다시 계산해 반올림 누적을 피한다. 해가 바뀐 뒤 첫날은 건드리지 않는다.
 
   python3 sync_nc.py
 """
+from data_checks import US_LAST_SESSION, positive
 import json
 import os
 
@@ -27,18 +28,29 @@ def ds(n):
 
 
 def main():
-    r = json.load(open(RET, encoding="utf-8"))
-    m = json.load(open(MON, encoding="utf-8"))
+    with open(RET, encoding="utf-8") as stream:
+        r = json.load(stream)
+    with open(MON, encoding="utf-8") as stream:
+        m = json.load(stream)
     n = bad = 0
     for code, it in (r.get("items") or {}).items():
         nc = it.get("nc")
         if it.get("market") != "US" or not nc or len(nc) != 3:
             continue
         try:
-            d = json.load(open(os.path.join(CH, code + ".json"), encoding="utf-8"))["d"]
+            with open(os.path.join(CH, code + ".json"), encoding="utf-8") as stream:
+                d = json.load(stream)["d"]
         except Exception:                         # noqa: BLE001
             continue
-        if not d or ds(d[-1][0]) < nc[2] or (ds(d[-1][0]) == nc[2] and d[-1][1] == nc[1]):
+        if (not d or not positive(d[-1][1]) or not positive(nc[0]) or not positive(nc[1])
+                or nc[2] != it.get("asof") or ds(d[-1][0]) < nc[2]
+                or (code in US_LAST_SESSION and ds(d[-1][0]) > US_LAST_SESSION[code])):
+            continue
+        same = ds(d[-1][0]) == nc[2] and d[-1][1] == nc[1]
+        av = it.get("av") or {}
+        anchored = (av.get("asof") == it.get("ncb") and (av.get("asof") or "")[:4] == nc[2][:4]
+                    and type(av.get("y")) in (int, float))
+        if same and not anchored:
             continue
         at = {ds(a): b for a, b in d}
         b0 = at.get(it.get("ncb") or "")
@@ -49,8 +61,14 @@ def main():
         if new_d[:4] != nc[2][:4]:                # 해가 바뀌었다 — collect_prices 가 연말 종가로 다시 나눈다
             continue
         y = (it.get("years") or {}).get(new_d[:4])
-        if y is not None:
-            it["years"][new_d[:4]] = round(((1 + y / 100) * new_p / nc[1] - 1) * 100, 2)
+        if y is None:
+            continue
+        # 전년 기준이거나 원본이 없으면 종전 방식으로 같은 연도 안에서만 연장.
+        base_y, base_price = (av["y"], nc[0]) if anchored else (y, nc[1])
+        pct = round(((1 + base_y / 100) * (new_p / base_price) - 1) * 100, 2)
+        if same and (pct == y or b0 != nc[0]):
+            continue
+        it["years"][new_d[:4]] = pct
         it["nc"] = [nc[0], new_p, new_d]
         it["asof"] = new_d
         o = (m.get("items") or {}).get(code)
@@ -58,8 +76,9 @@ def main():
             o["nc"] = it["nc"]
         n += 1
     if n:
-        json.dump(r, open(RET, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-        json.dump(m, open(MON, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        for path, data in ((RET, r), (MON, m)):
+            with open(path, "w", encoding="utf-8") as stream:
+                json.dump(data, stream, ensure_ascii=False, separators=(",", ":"))
     print("해외 최근 종가 최신화: %d종목 · 기준이 안 맞아 둔 종목 %d" % (n, bad))
 
 

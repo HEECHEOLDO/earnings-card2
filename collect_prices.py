@@ -458,9 +458,21 @@ def yearly_from_pairs(pairs):
     return out, listed
 
 
+def kr_close_limit(now=None):
+    """지연된 예약 수집이 장중 시세를 당일 종가로 게시하지 않게 한다."""
+    now = now or datetime.now(timezone(timedelta(hours=9)))
+    day = now.date()
+    if (now.hour, now.minute) < (15, 40):
+        day -= timedelta(days=1)
+    while day.weekday() >= 5:
+        day -= timedelta(days=1)
+    return day.strftime("%Y%m%d")
+
+
 def from_naver(code):
     """국내 — 네이버 월봉. 수정주가라 액면분할이 반영돼 있다."""
-    url = NAVER % (code, "19900101", datetime.now().strftime("%Y%m%d"))
+    close_limit = kr_close_limit()
+    url = NAVER % (code, "19900101", close_limit)
     txt, why = get_text(url)
     if not txt:
         return None, why
@@ -478,6 +490,8 @@ def from_naver(code):
             continue
     if not pairs:
         return None, "값 없음"
+    if any(d > close_limit for d, _ in pairs):
+        return None, "마감 전 시세 제외"
     # 병합이 월중이면 월 시가는 병합 전일 수도 있다. 검증 당시 월봉과
     # 전년 말 종가까지 맞을 때만 이전 달을 환산한다. 당해 종가는 고정하지 않는다.
     from collect_anchor import actions
@@ -864,7 +878,7 @@ def status():
 # 원래 값은 items[code]["av"] 에 두고 매일 거기서 다시 계산한다.
 # ------------------------------------------------------------------
 NQ_HIST = ("https://api.nasdaq.com/api/quote/%s/historical?assetclass=%s"
-           "&fromdate=%s&todate=%s&limit=60")
+           "&fromdate=%s&todate=%s&limit=400")
 NQ_HEAD = {"User-Agent": UA, "Accept": "application/json, text/plain, */*",
            "Accept-Language": "en-US,en;q=0.9",
            "Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}
@@ -872,22 +886,23 @@ NQ_HEAD = {"User-Agent": UA, "Accept": "application/json, text/plain, */*",
 
 def _nq_rows(sym, cls, d0, d1):
     url = NQ_HIST % (urllib.parse.quote(sym), cls, d0, d1)
-    for t in range(2):
-        try:
-            raw = urllib.request.urlopen(urllib.request.Request(url, headers=NQ_HEAD), timeout=30).read()
-            j = json.loads(raw.decode("utf-8", "replace"))
-            rows = (((j.get("data") or {}).get("tradesTable") or {}).get("rows")) or []
-            out = []
-            for r in rows:
-                try:
-                    m, d, y = r["date"].split("/")
-                    out.append(("%s-%s-%s" % (y, m, d), float(str(r["close"]).replace("$", "").replace(",", ""))))
-                except Exception:                 # noqa: BLE001
-                    continue
-            return sorted(out)
-        except Exception:                         # noqa: BLE001
-            time.sleep(2)
-    return []
+    try:
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers=NQ_HEAD), timeout=8).read()
+        j = json.loads(raw.decode("utf-8", "replace"))
+        data = j.get("data") or {}
+        if (data.get("symbol") or "").upper().replace("-", ".") != sym.upper().replace("-", "."):
+            return []
+        rows = (data.get("tradesTable") or {}).get("rows") or []
+        out = []
+        for r in rows:
+            try:
+                m, d, y = r["date"].split("/")
+                out.append(("%s-%s-%s" % (y, m, d), float(str(r["close"]).replace("$", "").replace(",", ""))))
+            except Exception:                 # noqa: BLE001
+                continue
+        return sorted(out)
+    except Exception:                         # noqa: BLE001
+        return []
 
 
 YH_DAILY = "https://query1.finance.yahoo.com/v8/finance/chart/%s?period1=%d&period2=%d&interval=1d"
@@ -898,23 +913,24 @@ def _yh_rows(sym, d0, d1):
     t0 = int(datetime.strptime(d0, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp())
     t1 = int((datetime.strptime(d1, "%Y-%m-%d") + timedelta(days=1)).replace(tzinfo=timezone.utc).timestamp())
     url = YH_DAILY % (urllib.parse.quote(sym.replace(".", "-")), t0, t1)
-    for t in range(2):
-        try:
-            raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=20).read()
-            r = (json.loads(raw.decode("utf-8", "replace")).get("chart") or {}).get("result") or []
-            if not r:
-                return []
-            r = r[0]
-            off = int((r.get("meta") or {}).get("gmtoffset") or 0)
-            closes = ((r.get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
-            out = []
-            for ts, c in zip(r.get("timestamp") or [], closes):
-                if c:
-                    out.append((datetime.fromtimestamp(ts + off, timezone.utc).strftime("%Y-%m-%d"), float(c)))
-            return sorted(out)
-        except Exception:                         # noqa: BLE001
-            time.sleep(2)
-    return []
+    try:
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=8).read()
+        r = (json.loads(raw.decode("utf-8", "replace")).get("chart") or {}).get("result") or []
+        if not r:
+            return []
+        r = r[0]
+        meta = r.get("meta") or {}
+        if meta.get("currency") != "USD" or meta.get("symbol") != sym.replace(".", "-"):
+            return []
+        off = int((r.get("meta") or {}).get("gmtoffset") or 0)
+        closes = ((r.get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
+        out = []
+        for ts, c in zip(r.get("timestamp") or [], closes):
+            if c:
+                out.append((datetime.fromtimestamp(ts + off, timezone.utc).strftime("%Y-%m-%d"), float(c)))
+        return sorted(out)
+    except Exception:                         # noqa: BLE001
+        return []
 
 
 CNBC_Q = ("https://quote.cnbc.com/quote-html-webservice/restQuote/symbolType/symbol?symbols=%s"
@@ -1001,18 +1017,29 @@ def current_close(code, item, day):
 
 
 def _nowcast_worker(batch, path):
-    nowcast_us(batch)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(batch, f, allow_nan=False)
+    # 한 공급처가 멈춰도 이미 끝낸 종목을 잃지 않는다. 부모는 완전히 쓴 묶음만 읽는다.
+    codes = sorted(batch, key=lambda code: batch[code]["asof"])
+    unavailable = set()
+    completed = {}
+    inputs = _cmc_prices(), _monthly_snapshot()
+    for start in range(0, len(codes), 40):
+        group = {code: batch[code] for code in codes[start:start + 40]}
+        nowcast_us(group, unavailable, inputs)
+        completed.update(group)
+        with open(path + ".tmp", "w", encoding="utf-8") as stream:
+            json.dump(completed, stream, allow_nan=False)
+        os.replace(path + ".tmp", path)
+        log("해외 종가 처리 %d/%d" % (len(completed), len(batch)))
 
 
 def bounded_nowcast(items, seconds):
     """외부 호출이 멈춰도 부모의 수집 결과는 보존. 완료된 해외 묶음만 합친다."""
     from multiprocessing import Process
     from tempfile import TemporaryDirectory
+    from data_checks import US_LAST_SESSION
     day = last_closed_weekday()
     batch = {c: it for c, it in items.items()
-             if it.get("market") == "US" and not current_close(c, it, day)}
+             if it.get("market") == "US" and c not in US_LAST_SESSION and not current_close(c, it, day)}
     log("해외 종가 갱신 대상 %d개 · 기준 %s · 남은 시간 %d초" % (len(batch), day, seconds))
     if not batch:
         return
@@ -1024,32 +1051,58 @@ def bounded_nowcast(items, seconds):
         process = Process(target=_nowcast_worker, args=(batch, path))
         process.start()
         process.join(seconds)
-        if process.is_alive():
+        expired = process.is_alive()
+        if expired:
             process.kill()
             process.join()
-            log("::warning::해외 종가 갱신 시간 초과 · 기존 종가 유지")
-            return
-        if process.exitcode:
-            log("::warning::해외 종가 작업 실패 · 기존 종가 유지")
-            return
-        with open(path, encoding="utf-8") as f:
-            updated = json.load(f)
-        if updated.keys() != batch.keys():
+        try:
+            with open(path, encoding="utf-8") as stream:
+                updated = json.load(stream)
+        except (OSError, ValueError):
+            updated = {}
+        if not isinstance(updated, dict) or not updated.keys() <= batch.keys():
             raise ValueError("해외 종가 결과 종목 불일치")
+        if expired or process.exitcode or len(updated) != len(batch):
+            why = "시간 초과" if expired else "작업 중단"
+            log("::warning::해외 종가 %s · 처리 완료 %d/%d · 나머지 기존 종가 유지"
+                % (why, len(updated), len(batch)))
+        from data_checks import positive
+        applied = 0
         for code, row in updated.items():
             old = batch[code]
-            if row["asof"] < old["asof"] or row["asof"] > day or (old.get("nc") and not row.get("nc")):
+            if not isinstance(row, dict) or row.get("market") != "US":
                 continue
+            stamp = row.get("asof") or ""
+            nc = row.get("nc")
+            if (not old["asof"] <= stamp <= day or not isinstance(nc, list) or len(nc) != 3
+                    or not positive(nc[0]) or not positive(nc[1]) or nc[2] != stamp
+                    or row.get("ncb") != (row.get("av") or {}).get("asof")
+                    or stamp[:4] not in (row.get("years") or {})):
+                continue
+            applied += row != old
             items[code] = row
+        log("해외 종가 반영 %d개" % applied)
 
 
-def nowcast_us(items):
+def _monthly_snapshot():
+    try:
+        with open(OUT_M, encoding="utf-8") as stream:
+            return json.load(stream).get("items") or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def nowcast_us(items, unavailable=None, inputs=None):
     from concurrent.futures import ThreadPoolExecutor
+    from data_checks import US_LAST_SESSION, positive
+    if unavailable is None:
+        unavailable = set()
+    et_closed = last_closed_weekday()
     today = datetime.now(timezone(timedelta(hours=9)))
     cur = today.year
     todo = []
     for code, it in items.items():
-        if it.get("market") != "US":
+        if it.get("market") != "US" or code in US_LAST_SESSION:
             continue
         av = it.get("av")
         # 알파밴티지에서 새로 받은 종목은 av 가 없다 — 지금 값이 원본이다
@@ -1064,40 +1117,50 @@ def nowcast_us(items):
             continue
         todo.append((code, it, av))
 
-    def one(job):
+    def fetch(job, source):
         code, it, av = job
         sym = code.replace("-", ".")
-        d0 = (datetime.strptime(av["asof"], "%Y-%m-%d") - timedelta(days=10)).strftime("%Y-%m-%d")
-        d1 = today.strftime("%Y-%m-%d")
+        base = av["asof"]
+        d0 = (datetime.strptime(base, "%Y-%m-%d") - timedelta(days=10)).strftime("%Y-%m-%d")
         cls = it.get("ac") or "stocks"
-        rows = _nq_rows(sym, cls, d0, d1)
-        if not rows and not it.get("ac"):
-            cls = "etf"
-            rows = _nq_rows(sym, cls, d0, d1)
+        if source == "nasdaq":
+            rows = _nq_rows(sym, cls, d0, et_closed)
+            if not rows and not it.get("ac"):
+                cls = "etf"
+                rows = _nq_rows(sym, cls, d0, et_closed)
+        else:
+            rows = _yh_rows(code, d0, et_closed)
+        # 오래된 기준일이 응답에서 잘렸을 때 다른 날의 종가로 이어 붙이지 않는다.
+        rows = [(d, v) for d, v in rows if base <= d <= et_closed and positive(v)]
+        if not rows or rows[0][0] != base or len(dict(rows)) != len(rows):
+            return None
         return code, it, av, cls, rows
 
-    # 나스닥이 막혀 빈 종목은 야후 → 시가총액 표 현재가 순으로 메운다 (2026-11)
-    log("나스닥 종가 조회 시작 %d개" % len(todo))
-    with ThreadPoolExecutor(max_workers=6) as ex:
-        got = list(ex.map(one, todo))
-    nq_ok = {g[0] for g in got if g[4]}           # 나스닥에서 받은 종목만 종류(ac: 주식/ETF)를 기억한다
-    empty = [g for g in got if not g[4]]
-    yh_ok = yh_try = 0
-    if empty:
-        log("나스닥 일별 종가를 못 받은 종목 %d개 — 야후로 다시" % len(empty))
-        d1 = today.strftime("%Y-%m-%d")
-        for k, (code, it, av, cls, rows) in enumerate(empty):
-            if yh_try >= 8 and yh_ok == 0:
-                log("  야후도 막힘 (%d번 연속 실패) — 그만" % yh_try)
-                break
-            d0 = (datetime.strptime(av["asof"], "%Y-%m-%d") - timedelta(days=10)).strftime("%Y-%m-%d")
-            r2 = _yh_rows(code, d0, d1)
-            yh_try += 1
-            if r2:
-                yh_ok += 1
-                rows[:] = r2
-            time.sleep(0.4)
-        log("  야후로 받은 종목 %d / %d" % (yh_ok, yh_try))
+    # 모든 요청을 한꺼번에 예약하면 장애 중에도 수백 번 시간 초과를 기다린다.
+    # 연속 두 묶음이 모두 실패하면 이번 실행에서만 해당 출처를 중단한다.
+    found = {}
+    nq_ok = set()
+    for source, width in (("nasdaq", 6), ("yahoo", 4)):
+        pending = [job for job in todo if job[0] not in found]
+        if not pending or source in unavailable:
+            continue
+        failures = 0
+        with ThreadPoolExecutor(max_workers=width) as pool:
+            for offset in range(0, len(pending), width):
+                part = pending[offset:offset + width]
+                results = list(pool.map(lambda job: fetch(job, source), part))
+                for result in results:
+                    if result:
+                        found[result[0]] = result
+                        if source == "nasdaq":
+                            nq_ok.add(result[0])
+                failures = 0 if any(results) else failures + len(part)
+                if failures >= width * 2:
+                    unavailable.add(source)
+                    log("::warning::%s 종가 %d개 연속 미확인 · 다음 출처 사용" % (source, failures))
+                    break
+    got = [found.get(c, (c, it, av, None, [])) for c, it, av in todo]
+    yh_ok = len(found) - len(nq_ok)
     # CNBC: 나스닥·야후가 둘 다 못 준 종목 (ETF 포함) — 시가총액 표보다 먼저 쓴다
     still = [g[0] for g in got if not g[4]]
     # 나스닥 일별 종가는 장 마감 뒤 몇 시간 늦게 올라온다 — CNBC 시세로 마지막 날을 하나 더 잇는다 (2026-12)
@@ -1106,19 +1169,9 @@ def nowcast_us(items):
     cnbc = _cnbc_quotes([g[0] for g in got])
     if still:
         log("  CNBC 로 받은 종목 %d / %d" % (len([c for c in still if c.upper() in cnbc]), len(still)))
-    try:
-        from zoneinfo import ZoneInfo
-        _et = datetime.now(ZoneInfo("America/New_York"))
-    except Exception:                             # noqa: BLE001
-        _et = datetime.utcnow() - timedelta(hours=5)
-    et_closed = _et.strftime("%Y-%m-%d") if (_et.hour, _et.minute) >= (16, 30) else (_et - timedelta(days=1)).strftime("%Y-%m-%d")
+    cnbc = {k: q for k, q in cnbc.items() if q[0] <= et_closed and positive(q[1])}
     tail_n = 0
-    cmc_d, cmc = _cmc_prices()
-    try:
-        with open(OUT_M, encoding="utf-8") as f:
-            MON = json.load(f).get("items") or {}
-    except Exception:                             # noqa: BLE001
-        MON = {}
+    (cmc_d, cmc), MON = inputs if inputs is not None else (_cmc_prices(), _monthly_snapshot())
 
     def base_close(code, av):
         o = MON.get(code) or {}
@@ -1146,7 +1199,7 @@ def nowcast_us(items):
         (알파밴티지가 받은 날의 종가 = 그날의 수정 전 종가와 같다)."""
         p = cmc.get(code) or cmc.get(code.replace("-", ".")) or cmc.get(code.replace(".", "-"))
         o = MON.get(code) or {}
-        if not p or not cmc_d or cmc_d <= av["asof"] or o.get("asof") != av["asof"]:
+        if not p or not cmc_d or cmc_d > et_closed or cmc_d <= av["asof"] or o.get("asof") != av["asof"]:
             return []
         s0, v = o.get("s") or "", o.get("v") or []
         try:
@@ -1323,7 +1376,7 @@ def main():
     if "--nowcast" in argv:                       # 알파밴티지 없이 올해 값만 최신화
         with open(OUT, encoding="utf-8") as f:
             j = json.load(f)
-        nowcast_us(j["items"])
+        bounded_nowcast(j["items"], 100 * 60)
         with open(OUT, "w", encoding="utf-8") as f:
             json.dump(j, f, ensure_ascii=False, separators=(",", ":"))
         attach_nc(j["items"])
@@ -1434,6 +1487,8 @@ def main():
             return (2, prev.get(code, {}).get("fetched") or "")  # 오래된 것부터
         return (3, "")                          # 국내는 한도가 없으니 맨 뒤
 
+    from data_checks import US_LAST_SESSION
+    universe = [row for row in universe if row[0] not in US_LAST_SESSION]
     universe.sort(key=order)
     if limit:
         universe = universe[:limit]
@@ -1486,6 +1541,8 @@ def main():
                         log("   python3 collect_prices.py --check 로 원문을 확인하세요.\n")
         else:
             asof = years.pop("_asof", "")
+            if mk == "KR" and asof.replace("-", "") > kr_close_limit():
+                continue
             listed = years.pop("_listed", None)
             pr = years.pop("_pairs", None)
             if pr and mk == "US":

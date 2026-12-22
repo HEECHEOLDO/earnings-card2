@@ -1525,6 +1525,26 @@ def load_tickers(args):
     return [(t, None) for t in DEFAULT_TICKERS]
 
 
+def save_company(path, ticker, data):
+    """게시 전 검사와 같은 기준으로 누락된 회사만 보류한다. 기존 파일은 유지한다."""
+    from data_checks import financial_issue
+    previous = {}
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as stream:
+            previous = json.load(stream)
+    if not data or data.get("code") != ticker or not (data.get("annual") or data.get("quarterly")):
+        issue = "종목코드 또는 실적 누락"
+    else:
+        issue = financial_issue(data, previous)
+    if issue:
+        log("::warning::%s 실적 보류 — %s" % (ticker, issue))
+        return issue
+    encoded = json.dumps(data, ensure_ascii=False, indent=1, allow_nan=False)
+    with open(path, "w", encoding="utf-8") as stream:
+        stream.write(encoded)
+    return ""
+
+
 def rebuild_index():
     items = []
     for fn in sorted(os.listdir(OUT_DIR)):
@@ -1576,7 +1596,7 @@ def main():
             del argv[i:i + 2]
     args = [a for a in argv if not a.startswith("--")]
     DEBUG = "--debug" in argv
-    log("User-Agent: %s" % UA)
+    log("SEC 요청 준비")
 
     if "--fx" in argv:
         update_fx()
@@ -1623,19 +1643,19 @@ def main():
             continue
         if not data:
             report.append((t, "실패", 0, 0, reason))
-            old = os.path.join(OUT_DIR, t + ".json")
-            if reason == "매출 태그를 못 찾음" and os.path.exists(old):
-                # 예전 규칙으로 엉뚱한 태그(인수 가정 매출 등)를 매출로 썼던 파일 — 남겨 두면 틀린 숫자가 계속 보인다
-                os.remove(old)
-                log("  ! %s: 쓸 수 있는 매출이 없어 예전 파일을 지웁니다" % t)
+            log("::warning::%s 새 실적 없음 — 기존 파일 유지" % t)
             continue
-        with open(os.path.join(OUT_DIR, t + ".json"), "w", encoding="utf-8") as f:
-            json.dump(data, f, ensure_ascii=False, indent=1)
+        issue = save_company(os.path.join(OUT_DIR, t + ".json"), t, data)
+        if issue:
+            report.append((t, "보류", 0, 0, issue))
+            continue
         na, nq = len(data["annual"]), len(data["quarterly"])
         status = "정상" if (na >= YEARS and nq >= QUARTERS) else "부분"
         note = "" if status == "정상" else "연간 %d/%d, 분기 %d/%d" % (na, YEARS, nq, QUARTERS)
         report.append((t, status, na, nq, note))
 
+    if report and all(row[1] in ("실패", "보류") for row in report):
+        raise SystemExit("검증을 통과한 해외 실적이 없습니다")
     fx = update_fx()
     total = rebuild_index()
 

@@ -21,7 +21,10 @@ def krx():
         _KRX = {}
         for f in glob.glob(os.path.join("data", "krx", "2*.json")):
             try:
-                _KRX[int(os.path.basename(f)[:8])] = json.load(open(f, encoding="utf-8"))["c"]
+                with open(f, encoding="utf-8") as stream:
+                    data = json.load(stream)
+                if not data.get("naver"):
+                    _KRX[int(os.path.basename(f)[:8])] = data["c"]
             except Exception:                    # noqa: BLE001
                 pass
     return _KRX

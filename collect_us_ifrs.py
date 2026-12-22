@@ -123,9 +123,7 @@ def run(t, cik):
                 break
     if why:
         print("  %-5s 싣지 않음 — %s" % (t, why))
-        path = os.path.join(OUT, t + ".json")
-        if os.path.exists(path) and json.load(open(path, encoding="utf-8")).get("ifrs"):
-            os.remove(path)                                        # 예전에 이 수집기가 쓴 파일은 지운다
+        print("::warning::%s 새 연간 실적 보류 — 기존 파일 유지" % t)
         return False
     fye = date.fromisoformat(ann[-1]["end"]).month
     for a in ann:
@@ -137,7 +135,8 @@ def run(t, cik):
            "code": t, "cik": str(cik).zfill(10), "market": "미국", "currency": "USD", "unit": "백만달러", "fiscal": fye != 12, "fye": fye,
            "updated": datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d"), "ifrs": True, "ccy_note": note,
            "annual": ann, "quarterly": []}
-    json.dump(doc, open(os.path.join(OUT, t + ".json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if U.save_company(os.path.join(OUT, t + ".json"), t, doc):
+        return False
     print("  %-5s %-10s %d년 (%s~%s) · 마지막 매출 %.0f · 영업이익 %.0f %s" % (t, TARGETS[t], len(ann), ann[0]["p"], ann[-1]["p"], ann[-1]["rev"], ann[-1]["op"], "· " + "·".join(sorted(curs)) if curs else ""))
     return True
 

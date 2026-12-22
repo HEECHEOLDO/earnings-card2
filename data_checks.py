@@ -4,6 +4,11 @@ from math import isfinite
 import re
 
 
+# AES의 합병 후 같은 기호로 들어오는 타 종목 시세를 섞지 않는다.
+# https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm
+US_LAST_SESSION = {"AES": "2026-12-01"}
+
+
 def other_holders(name):
     """실명 대신 적힌 집계 행. '기타(*1)' 같은 공시 각주도 포함한다."""
     return bool(re.fullmatch(r"(기타|기타주주|기타소액주주|소액주주)(?:\((?:주)?\*?\d+\)|\*\d*)?",
