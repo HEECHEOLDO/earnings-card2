@@ -5,9 +5,10 @@
  "code": "357430",
  "market": "코스피",
  "sector": "",
- "updated": "2026-11-23",
+ "updated": "2026-12-23",
  "annual": [
   {
+   "fs": "CFS",
    "p": 2022,
    "rev": 34.3,
    "op": 4.1,
@@ -21,6 +22,7 @@
    "dps_adj": 111.0
   },
   {
+   "fs": "CFS",
    "p": 2023,
    "rev": 40.8,
    "op": -54.5,
@@ -34,6 +36,7 @@
    "dps_adj": 152.0
   },
   {
+   "fs": "CFS",
    "p": 2024,
    "rev": 43.4,
    "op": 17.0,
@@ -47,6 +50,7 @@
    "dps_adj": 86.0
   },
   {
+   "fs": "CFS",
    "p": 2025,
    "rev": 41.3,
    "op": 27.6,
@@ -60,6 +64,7 @@
    "dps_adj": 61.0
   },
   {
+   "fs": "CFS",
    "p": 2026,
    "rev": 35.2,
    "op": -25.1,
@@ -67,13 +72,13 @@
    "assets": 1502.3,
    "liab": 560.2,
    "equity": 942.0,
-   "dps": 46.0,
+   "dps": 24.0,
    "payout": null,
-   "yield": 3.2,
-   "dps_adj": 46.0
+   "yield": 2.7,
+   "dps_adj": 24.0
   }
  ],
  "quarterly": [],
  "q_method": "strict",
- "fy_end": 6
+ "fy_end": 9
 }
