@@ -65,6 +65,33 @@ class Concurrent(unittest.TestCase):
         self.assertEqual(git(self.job, 'status', '--short'), '')
         return result
 
+    def test_index_tracks_png_files(self):
+        # 임시 저장소에서 정상 목록과 누락을 각각 검사한다.
+        commit(self.writer, {'data/logos.json': dict(kr=['A'], us=['B']),
+                             'logo/kr/A.png': 'stub', 'logo/us/B.png': 'stub'})
+        git(self.writer, 'push', 'origin', 'main')
+        git(self.job, 'pull', '--ff-only', 'origin', 'main')
+        self.run_job({'data/logos.json': dict(kr=['A'], us=['B'], updated='2026-12-22')}, job='logos_kr')
+        self.run_job({'data/logos.json': dict(kr=[], us=['B'])}, job='logos_kr', ok=False)
+
+    def test_market_boundary(self):
+        self.assertTrue(pub.allowed('collect_anchor_kr', 'data/chart/idx/KOSPI.json'))
+        self.assertTrue(pub.allowed('collect_anchor_kr', 'data/chart/kr/005930.json'))
+        self.assertFalse(pub.allowed('collect_anchor_kr', 'data/chart/us_list.json'))
+        self.run_job({'data/chart/us/AAPL.json': {'u': 'USD', 'd': [[20261221, 13]]}},
+                     job='collect_anchor_kr', ok=False)
+
+    def test_unchanged_counterpart(self):
+        day = '2026-12-01'
+        r, m = 'data/returns.json', 'data/monthly_us.json'
+        row = dict(market='US', years={'2026': 5}, asof=day)
+        month = dict(s='2026-12', asof=day, v=[100])
+        self.run_job({r: dict(count=1, items={'A': row}), m: dict(count=1, items={'A': month})},
+                     job='collect_chart_us')
+        row.update(asof='2026-12-02')
+        res = self.run_job({r: dict(count=1, items={'A': row})}, job='collect_chart_us', ok=False)
+        self.assertIn('기준일 불일치', res.stderr)
+
     def test_normal(self):
         self.run_job({CASH: MINE})
         self.assertEqual(json.loads(git(self.remote, 'show', 'main:'+CASH)), MINE)

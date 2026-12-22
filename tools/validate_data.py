@@ -8,7 +8,10 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from data_checks import financial_issue, valid_chart
+from data_checks import financial_issue
+sys.path.insert(0, str(ROOT / "tools"))
+from logo_index import INDEX as LOGOS, verify_logos
+from market_integrity import chart_issue, verify_prices, RETURNS, MONTHLY
 
 COMPANY = re.compile(r'data/(?:[0-9][A-Z0-9]{5}|us/[A-Z0-9.-]+|unlisted/\d{8})\.json')
 CHART = re.compile(r'data/chart/(kr|us|idx)/([^/]+)\.json')
@@ -53,12 +56,9 @@ def verify(path, data, previous=None):
         if issue:
             raise ValueError(issue)
     elif CHART.fullmatch(path):
-        if not valid_chart(data):
-            raise ValueError("비어 있거나 잘못된 차트")
-        for field in ('d', 'w'):
-            before, after = (previous or {}).get(field), data.get(field)
-            if before and (not after or after[-1][0] < before[-1][0]):
-                raise ValueError("차트 최종일 후퇴 " + field)
+        issue = chart_issue(CHART.fullmatch(path)[1], data, previous)
+        if issue:
+            raise ValueError(issue)
     elif path in INDEX:
         rows = data['companies']
         if previous and len(rows)*10 < len(previous['companies'])*9:
@@ -113,6 +113,10 @@ def audit(root):
     referenced = set()
     for path in indexes:
         referenced.update(references(path, decode((root/path).read_bytes())))
+    if (root/LOGOS).exists():
+        verify_logos(decode((root/LOGOS).read_bytes()),
+                     (p.relative_to(root).as_posix() for p in (root/'logo').glob('*/*.png')))
+    verify_prices(decode((root/RETURNS).read_bytes()), decode((root/MONTHLY).read_bytes()))
     errors, skipped = [], []
     for path in sorted(paths):
         try:

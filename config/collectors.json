@@ -16,7 +16,8 @@
   ],
   "collect_anchor_kr": [
     "data/anchor.json",
-    "data/chart",
+    "data/chart/kr",
+    "data/chart/idx",
     "data/krx",
     "logo/coin"
   ],
@@ -143,6 +144,7 @@
     "logo/fund"
   ],
   "logos_kr": [
+    "data/logos.json",
     "logo/kr",
     "logos_check_kr.html"
   ],
@@ -157,6 +159,7 @@
     "logos_check_unlisted.html"
   ],
   "logos_us": [
+    "data/logos.json",
     "logo/us"
   ],
   "rank_monthly": [

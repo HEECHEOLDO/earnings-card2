@@ -112,13 +112,13 @@ class ReturnTests(unittest.TestCase):
             out = Path(tmp,"returns.json")
             mon = Path(tmp,"monthly.json")
             before = dict(items={"AAA":self.us,"000000":self.kr})
-            prices = dict(items={"AAA":dict(s="2026-12",v=[100],nc=self.us["nc"])})
+            prices = dict(items={"AAA":dict(s="2026-12",asof="2026-12-01",v=[100],nc=self.us["nc"])})
             out.write_text(json.dumps(before))
             mon.write_text(json.dumps(prices))
             entries = [("AAA","AAA","US",""),("000000","시험 종목","KR","")]
             def fresh(*args):
                 return {"2026":5,"_asof":"2026-12-18"},None
-            with (patch.object(R,"OUT",str(out)), patch.object(R,"OUT_M",str(mon)),
+            with (patch.object(R,"AV_KEY","test-only"), patch.object(R,"OUT",str(out)), patch.object(R,"OUT_M",str(mon)),
                   patch.object(R,"load_universe",return_value=entries),
                   patch.object(R,"daily_pair", side_effect=AssertionError("외부 호출 금지")), patch.object(R,"from_naver",fresh),
                   patch.object(R,"from_alpha",return_value=({"2026":1,"_asof":"2026-12-02",

@@ -1072,16 +1072,20 @@
     document.getElementById('f-name').value = it.name || code;
     state.asof = it.asof || '';
     state.listed = it.listed || '';           // 첫해가 상장 후 일부일 때 그 시작일
-    // 기준을 적어둔다 — 해외는 배당 재투자 포함, 국내는 배당 제외(주가 기준).
+    // 최근 종가 연장분에는 기준일 이후 배당이 들어가지 않는다.
     // 직접 적어둔 문구가 있으면 건드리지 않는다.
     var AUTO = { US: '배당 재투자 포함', KR: '배당 제외' };
     var src = document.getElementById('f-source');
     var cur = src.value.trim();
-    var isAuto = !cur || cur === AUTO.US || cur === AUTO.KR;
+    var isAuto = !cur || cur === AUTO.US || cur === AUTO.KR || /^\d{2}\.\d{2}\.\d{2}까지 배당 반영$/.test(cur);
+    var extended = it.market === 'US' && it.nc && it.ncb && it.ncb < it.asof &&
+      lines[lines.length-1].slice(0,4) >= it.ncb.slice(0,4);
+    if (extended) AUTO.US = it.ncb.slice(2).replace(/-/g,'.') + '까지 배당 반영';
     if (isAuto) src.value = AUTO[it.market] || '';
     refresh();
 
     var msg = state.rows.length + '개 연도를 불러왔습니다.';
+    if (extended) msg += ' ' + it.ncb + ' 이후는 주가 변동만 반영합니다.';
     if (from && +all[0] > from) msg += ' ' + all[0] + '년부터 자료가 있습니다.';
     say(msg, 'ok');
   });
@@ -1687,7 +1691,7 @@
         });
         var n = Object.keys(j.items || {}).length;
         document.getElementById('src-note').textContent =
-          '국내 배당 제외 · 해외 배당 재투자 포함 · ' +
+          '국내 배당 제외 · 해외 조정종가 이후 배당 제외 · ' +
           n.toLocaleString('ko-KR') + '종목 · ' + (j.updated || '');
       })
       .catch(function () {

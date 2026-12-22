@@ -391,7 +391,7 @@ var MK = {
   // 시리즈 안에서 색의 뜻이 바뀌지 않게 한다.
   us: { nm:'해외', dir:'./logo/us/', up:T.upKR, down:T.downKR,
         foot:'배당 재투자',
-        hint:'해외는 과거는 월말 종가, 지금은 최근 종가입니다. 배당을 재투자한 조정종가이고, 그날 환율로 원화로 바꿉니다.' }
+        hint:'해외는 과거는 월말 종가, 지금은 최근 종가입니다. 배당 재투자는 조정종가 기준일까지 반영하고 이후는 주가 변동만 적용합니다. 환율은 해당일 또는 직전 고시일 기준입니다.' }
 };
 function M(){ return MK[state.mkt]; }
 
@@ -616,7 +616,7 @@ function rowsNow(){
     var a = amount(code, state.span); if (a === null) return;
     var an = DB.items[code].y[String(state.span)];
     out.push({ code:code, name:DB.items[code].disp, full:DB.items[code].name, amt:a,
-               back:an.d, p0:an.v, p1:DB.items[code].now.v,
+               back:an.d, end:DB.items[code].now.d || DB.asof, p0:an.v, p1:DB.items[code].now.v,
                f0:an.fx || 0, f1:DB.items[code].now.fx || 0 });
   });
   out.sort(function(a,b){ return b.amt - a.amt; });
@@ -653,6 +653,10 @@ function modeDate(rows){
     if (cnt[r.back] > n) { n = cnt[r.back]; best = r.back; } });
   return best;
 }
+function endDate(rows){
+  if (!rows.length) return '';
+  return rows.every(function(r){ return r.end === rows[0].end; }) ? rows[0].end : '종목별 상이';
+}
 function dot(d){ return (d||'').replace(/-/g,'.'); }
 function days(a,b){ return Math.abs(new Date(a) - new Date(b)) / 864e5; }
 
@@ -665,7 +669,9 @@ function drawCard(c, A){
 
   var rows = rowsNow(), n = rows.length;
   paintTicks(rows.map(function(r){ return r.code; }));
-  var back = modeDate(rows) || '', now = DB.asof || '';
+  var back = modeDate(rows) || '', now = endDate(rows);
+  var foot = state.mkt === 'us' && rows.some(function(r){ return DB.items[r.code].extended; })
+    ? '조정종가 이후 배당 제외' : M().foot;
   var L1 = state.title || (state.span + '년 전'), L2 = '1억원 투자했다면?';
   var CHIP = '';   // 제목 옆 기간 칩은 뺀다 (기간은 아래 날짜에 있다)
 
@@ -729,7 +735,7 @@ function drawCard(c, A){
     return;
   }
 
-  var FOOT = dot(back) + ' ~ ' + dot(now) + ' · ' + M().foot;
+  var FOOT = dot(back) + ' ~ ' + dot(now) + ' · ' + foot;
 
   /* 2~3종목 — 줄형. 격자로 깔면 한 줄이 허공에 뜬다.
      넓은 비율(7:5·16:9 저장)에서는 줄이 너무 길어져 이름과 금액 사이가 비므로 나란히 칸으로 그린다. */
@@ -988,6 +994,8 @@ function adoptUS(mj, fj, ij){
       if (!n || !n[2] || n[2] > NOWD || (Date.parse(NOWD) - Date.parse(n[2])) / 864e5 > 7 || !(n[0] > 0) || !(n[1] > 0)) return;
       var vA = at(o, mkey(String(o.asof || '').slice(0,7)));
       if (vA === null) return;
+      var fxAtClose = fxOn(n[2]);
+      if (!fxAtClose || n[2] < o.asof) return;
       var pNow = vA * n[1] / n[0];
       var y = {};
       S.spans.forEach(function(s){
@@ -998,12 +1006,12 @@ function adoptUS(mj, fj, ij){
       if (!Object.keys(y).length) return;
       var up = c.toUpperCase();
       S.items[c] = { name: USN[up] || up, disp: USN[up] || up, en: USFULL[up] || '',
-                     now: { d: n[2], v: pNow, fx: fxOn(n[2]) || fxD }, y: y };
+                     extended: n[2] > o.asof, now: { d: n[2], v: pNow, fx: fxAtClose }, y: y };
       S.order.push(c);
     });
     sortOrder();
     S.asof = NOWD;
-    S.basis = '조정종가(과거 월말 · 지금 최근 종가) · 배당 재투자 · 원화 환산';
+    S.basis = '조정종가 이후 배당 제외 · 원화 환산';
     if (S.order.length) return;
     S.items = {}; S.order = [];                      // 비면 예전 방식으로
   }
@@ -1228,12 +1236,12 @@ function renderPicked(){
                         won(r.f0) + ' → <b>' + won(r.f1) + '원</b> · 연 ' + cs;
         sub.title = (DB.items[r.code].en ? DB.items[r.code].en + '\n' : '') +
           r.back + ' 말  ' + usd(r.p0) + ' × ' + comma(r.f0) + '원\n' +
-          DB.asof + (DB.asof.length > 7 ? '  ' : ' 말  ') + usd(r.p1) + ' × ' + comma(r.f1) + '원\n' +
+          r.end + (r.end.length > 7 ? '  ' : ' 말  ') + usd(r.p1) + ' × ' + comma(r.f1) + '원\n' +
           '주가 ' + (r.p1 / r.p0).toFixed(3) + '배 × 환율 ' + (r.f1 / r.f0).toFixed(3) + '배' +
           ' = ' + (r.amt / SEED).toFixed(3) + '배';
       } else {
         sub.innerHTML = comma(r.p0) + ' → <b>' + comma(r.p1) + '원</b> · 연 ' + cs;
-        sub.title = r.back + ' ' + comma(r.p0) + '원  →  ' + DB.asof + ' ' + comma(r.p1) + '원';
+        sub.title = r.back + ' ' + comma(r.p0) + '원  →  ' + r.end + ' ' + comma(r.p1) + '원';
       }
     }
     mid.appendChild(sub);
@@ -1254,7 +1262,7 @@ function renderPicked(){
   });
   var cap = document.getElementById('cap');
   cap.textContent = rows.length
-    ? rows.length + '종목 · ' + dot(modeDate(rows)) + ' ~ ' + dot(DB.asof) +
+    ? rows.length + '종목 · ' + dot(modeDate(rows)) + ' ~ ' + dot(endDate(rows)) +
       (rest.length ? ' · ' + rest.length + '종목 쉬는 중' : '')
     : '종목을 2개 이상 고르세요';
 }

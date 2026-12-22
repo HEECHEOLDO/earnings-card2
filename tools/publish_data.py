@@ -11,6 +11,8 @@ import time
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from validate_data import decode, references, verify, INDEX
+from logo_index import INDEX as LOGOS, verify_logos
+from market_integrity import PAIR, RETURNS, MONTHLY, verify_prices
 
 POLICY = json.loads((HERE.parent / 'config/collectors.json').read_text(encoding='utf-8'))
 ANCHOR = 'data/anchor.json'
@@ -93,6 +95,15 @@ def check_commit(job, base, candidate):
                 raise ValueError('객체 읽기 실패')
             return content
         try:
+            # 변경하지 않은 짝 파일도 후보 커밋에서 읽는다. 작업 사본이나 이전 main과 섞지 않는다.
+            if any(p == LOGOS or p.startswith(('logo/us/', 'logo/kr/')) for p in records[1::2]):
+                if LOGOS not in files:
+                    raise ValueError('로고 목록 누락')
+                verify_logos(decode(read(candidate + ':' + LOGOS)), files)
+            if PAIR.intersection(records[1::2]):
+                if PAIR - files:
+                    raise ValueError('수익률·월봉 파일 누락')
+                verify_prices(*(decode(read(candidate + ':' + name)) for name in (RETURNS, MONTHLY)))
             for meta, path in zip(records[::2], records[1::2]):
                 _, mode, before, after, status = meta.split()
                 if not allowed(job, path):

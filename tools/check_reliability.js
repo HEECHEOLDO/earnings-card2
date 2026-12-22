@@ -248,6 +248,54 @@ async function run(browser) {
     assert(await page.isDisabled('#btn-png'));
     await page.waitForFunction(sel => !document.querySelector(sel).hasAttribute('src'), preview);
   });
+  for (const tab of ['price','moves']) {
+    test(tab+'.html?code=005930', async page => {
+      const go = code => page.evaluate(k => window.__pc.go(k), code);
+      const settled = () => page.waitForFunction(() => window.__pc?.state.item && !window.__pc.state.loading);
+      await settled();
+      let release;
+      const hold = new Promise(resolve => { release = resolve; });
+      const apple = '**/data/chart/us/AAPL.json';
+      await page.route(apple, async route => { await hold; await route.fallback(); });
+      const received = page.waitForResponse(apple);
+      await Promise.all([page.waitForRequest(apple), go('AAPL')]);
+      try {
+        assert(await page.isDisabled('#c-dl'));
+        await go('MSFT');
+        await settled();
+      } finally { release(); }
+      await (await received).finished();
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const result = await page.evaluate(() => {
+        const s = window.__pc.state;
+        return [s.item.code, s.data.d.at(-1)];
+      });
+      assert.deepEqual(result, ['MSFT', read('data/chart/us/MSFT.json').d.at(-1)]);
+      if (tab === 'moves') {
+        await page.evaluate(() => {
+          const data = window.__pc.state.data;
+          data.d = [[20261218, 100], [20261221, 90]];
+          data.r = {end: 20261218, '3y': {up: [], dn: [[20261217,-5]]}};
+        });
+        await page.click('#spans [data-s="3y"]');
+        assert.match(await page.innerText('#c-hint'), /2026\.12\.18/);
+        assert(await page.isEnabled('#c-dl'));
+        await page.evaluate(() => { window.__pc.state.data.r.end = 20261222; });
+        await page.click('#spans [data-s="3y"]');
+        assert(await page.isDisabled('#c-dl'));
+        await page.click('#spans [data-s="1y"]');
+      }
+      await page.route('**/data/chart/us/COST.json', fail);
+      await go('COST');
+      await settled();
+      if (tab === 'moves') {
+        assert(await page.isDisabled('#c-dl'));
+        assert(!await page.evaluate(() => window.__pc.state.data));
+      } else {
+        assert(await page.evaluate(() => window.__pc.state.data?.coarse));
+      }
+    });
+  }
   let failed=0;
   for(const {url, check, fault} of tests){
     const page=await context.newPage();

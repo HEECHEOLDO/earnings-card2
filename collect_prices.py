@@ -18,6 +18,7 @@
 표준 라이브러리만 사용한다.
 """
 
+from market_integrity import save_json_files, verify_prices
 import gzip
 import http.cookiejar
 import json
@@ -294,6 +295,8 @@ def av_get(url, tries=2):
     get_text 를 그대로 쓰면 SLEEP(0.12초) 간격으로 날아가 바로 거절당한다.
     여기서 직전 호출 시각을 기억해 모자란 만큼만 더 쉰다.
     """
+    if not AV_KEY:
+        return None, "AV_KEY 미설정"
     why = "실패"
     for _ in range(tries):
         gap = time.time() - _av_last[0]
@@ -368,7 +371,7 @@ def alpha_weekly(code):
         return None
     kind, msg = av_trouble(j)
     if kind:
-        log("  !! 주별(WEEKLY_ADJUSTED) %s — %s" % (kind, str(msg)[:140]))
+        log("  !! 주별(WEEKLY_ADJUSTED) %s" % kind)
         return "LIMIT"
     ts = j.get("Weekly Adjusted Time Series")
     if not ts:
@@ -605,7 +608,7 @@ def from_alpha(code):
     kind, msg = av_trouble(j)
     if kind:
         if kind != "한도 초과":
-            log("  !! 알파밴티지 %s — %s" % (kind, str(msg)[:160]))
+            log("  !! 알파밴티지 %s" % kind)
         return None, kind
     ts = j.get("Monthly Adjusted Time Series")
     if not ts:
@@ -783,22 +786,21 @@ def load_universe(args, only):
 
 
 def check():
-    """알파밴티지가 실제로 무슨 답을 주는지 한 번만 불러 그대로 보여준다.
-       한도인지, 유료 전용으로 바뀐 건지, 키가 막힌 건지 여기서 갈린다."""
-    log("키 %s…%s 로 AAPL 월별 조정종가를 한 번 부릅니다\n"
-        % (AV_KEY[:4], AV_KEY[-4:]))
+    """진단에는 키나 응답 원문을 남기지 않는다."""
+    if not AV_KEY:
+        log("AV_KEY 미설정")
+        return
     txt, why = av_get(AV % ("AAPL", AV_KEY))
     if not txt:
         log("연결 실패: %s" % why); return
     try:
         j = json.loads(txt)
     except Exception:                         # noqa: BLE001
-        log("JSON 이 아닙니다. 앞부분:\n%s" % txt[:400]); return
+        log("JSON 형식 오류"); return
 
     kind, msg = av_trouble(j)
     if kind:
         log("판정: %s\n" % kind)
-        log("원문: %s\n" % msg)
         if kind == "한도 초과":
             log("→ 오늘 25회를 다 썼습니다. 정상입니다. 내일 이어서 받습니다.")
         elif kind == "유료 전용":
@@ -823,11 +825,10 @@ def check():
     try:
         j2 = json.loads(txt2)
     except Exception:                         # noqa: BLE001
-        log("주별(WEEKLY_ADJUSTED)   JSON 아님: %s" % txt2[:200]); return
+        log("주별(WEEKLY_ADJUSTED) JSON 형식 오류"); return
     k2, m2 = av_trouble(j2)
     if k2:
         log("주별(WEEKLY_ADJUSTED)   %s" % k2)
-        log("  원문: %s" % m2)
         if k2 == "유료 전용":
             log("  → 주별은 유료입니다. 첫해 정밀화는 포기하고 월별만 씁니다.")
             log("     (새 판에서는 이래도 월별 수집이 계속됩니다)")
@@ -1180,7 +1181,7 @@ def nowcast_us(items, unavailable=None, inputs=None):
         s0, v = o.get("s") or "", o.get("v") or []
         try:
             i = (int(av["asof"][:4]) - int(s0[:4])) * 12 + int(av["asof"][5:7]) - int(s0[5:7])
-            return v[i]
+            return v[i] if 0 <= i < len(v) and positive(v[i]) else None
         except Exception:                         # noqa: BLE001
             return None
 
@@ -1198,16 +1199,9 @@ def nowcast_us(items, unavailable=None, inputs=None):
         """[(기준일, 기준일 종가), (표 날짜, 현재가)] — 기준일 종가는 월말 종가 파일의 진행 중인 달 값
         (알파밴티지가 받은 날의 종가 = 그날의 수정 전 종가와 같다)."""
         p = cmc.get(code) or cmc.get(code.replace("-", ".")) or cmc.get(code.replace(".", "-"))
-        o = MON.get(code) or {}
-        if not p or not cmc_d or cmc_d > et_closed or cmc_d <= av["asof"] or o.get("asof") != av["asof"]:
-            return []
-        s0, v = o.get("s") or "", o.get("v") or []
-        try:
-            i = (int(av["asof"][:4]) - int(s0[:4])) * 12 + int(av["asof"][5:7]) - int(s0[5:7])
-            b = v[i]
-        except Exception:                         # noqa: BLE001
-            return []
-        if not b or not (0.5 < p / b < 2.0):      # 그 사이 액면분할 등 — 쓰지 않는다
+        b = base_close(code, av)
+        if (not positive(p) or not cmc_d or cmc_d > et_closed or cmc_d <= av["asof"]
+                or not b or not 0.5 < p / b < 2.0):
             return []
         return [(av["asof"], float(b)), (cmc_d, float(p))]
 
@@ -1229,6 +1223,12 @@ def nowcast_us(items, unavailable=None, inputs=None):
                 tail_n += 1
             base = _close_on(rows, av["asof"])
             last = rows[-1] if rows else None
+            previous = it.get("nc")
+            if (base and it.get("ncb") == av["asof"] and previous and positive(previous[0])
+                    and abs(base[1] / previous[0] - 1) > 0.005):
+                log("::warning::%s 같은 기준일의 종가 변경 — 분할·배당 기준 검토 전까지 기존 값 유지" % code)
+                kept += 1
+                continue
             if base and last and last[0] == av["asof"]:
                 fresh += 1                        # 알파밴티지 값이 이미 최신
                 it["years"][av["asof"][:4]] = av["y"]
@@ -1279,23 +1279,19 @@ def nowcast_us(items, unavailable=None, inputs=None):
     log("  CNBC 로 마지막 날(%s) 종가를 이어 붙인 종목 %d" % (et_closed, tail_n))
 
 
-def attach_nc(items):
-    """nowcast 결과(nc)를 월말 종가 파일에도 붙인다 — buy.html 은 그 파일만 읽는다."""
-    try:
-        with open(OUT_M, encoding="utf-8") as f:
-            m = json.load(f)
-    except Exception:                             # noqa: BLE001
-        return
-    n = 0
-    for code, o in (m.get("items") or {}).items():
-        nc = (items.get(code) or {}).get("nc")
-        if nc:
-            o["nc"] = nc; n += 1
-        else:
-            o.pop("nc", None)
-    with open(OUT_M, "w", encoding="utf-8") as f:
-        json.dump(m, f, ensure_ascii=False, separators=(",", ":"))
-    log("월말 종가 파일에 최근 종가 연결: %d종목" % n)
+def save_prices(result, monthly=None):
+    """같은 스냅샷을 사용해 두 탭을 검증한 뒤 저장한다."""
+    files = {OUT: result}
+    if monthly is not None:
+        for code, row in monthly["items"].items():
+            nc = result["items"].get(code, {}).get("nc")
+            if nc:
+                row["nc"] = nc
+            else:
+                row.pop("nc", None)
+        verify_prices(result, monthly)
+        files[OUT_M] = monthly
+    save_json_files(files)
 
 
 def crosscheck_kr(code, item, old, fetch_pair, chart):
@@ -1377,9 +1373,8 @@ def main():
         with open(OUT, encoding="utf-8") as f:
             j = json.load(f)
         bounded_nowcast(j["items"], 100 * 60)
-        with open(OUT, "w", encoding="utf-8") as f:
-            json.dump(j, f, ensure_ascii=False, separators=(",", ":"))
-        attach_nc(j["items"])
+        with open(OUT_M, encoding="utf-8") as f:
+            save_prices(j, json.load(f))
         return
     # GitHub Actions 제한 120분 중 마지막 20분은 저장·환율·검사·게시용으로 남긴다.
     deadline = time.monotonic() + 100 * 60
@@ -1410,7 +1405,9 @@ def main():
         # Stooq 는 2026-10 부터 자바스크립트 검증을 걸어 스크립트로는
         # 뚫을 수 없다(probe_sources.py 에 근거). 부르지 않는다.
         stooq_blocked[0] = True
-        checks.append(("해외(알파밴티지)", True, ""))
+        if not AV_KEY:
+            log("::warning::AV_KEY 미설정 — 새 월봉 수집은 보류하고 기존 월봉과 최근 종가를 사용합니다.")
+        checks.append(("해외(알파밴티지)" if AV_KEY else "해외(기존 월봉)", True, ""))
     if only in (None, "KR"):
         p, w = from_naver("005930")
         checks.append(("국내(네이버)", p, w))
@@ -1446,7 +1443,7 @@ def main():
     try:
         with open(OUT, encoding="utf-8") as f:
             prev = json.load(f).get("items", {})
-    except Exception:                         # noqa: BLE001
+    except FileNotFoundError:
         pass
 
     # 월말 종가도 같은 방식으로 이어 붙인다 (못 받은 종목은 옛 값 유지)
@@ -1454,15 +1451,15 @@ def main():
     try:
         with open(OUT_M, encoding="utf-8") as f:
             prevm = json.load(f).get("items", {})
-    except Exception:                         # noqa: BLE001
+    except FileNotFoundError:
         pass
-    series = dict(prevm)
+    series = {code: dict(row) for code, row in prevm.items()}
 
     # 이미 받아둔 종목은 그대로 유지하고, 이번에 받은 것만 덮어쓴다.
     # (국내만·해외만 돌려도 나머지가 날아가지 않도록)
     items, fails = dict(prev), []
     av_left = _av_extra                          # 같은 리스트 — 정밀화 호출도 여기서 뺀다
-    av_left[0] = max(0, AV_BUDGET - av_used[0])
+    av_left[0] = max(0, AV_BUDGET - av_used[0]) if AV_KEY else 0
     stooq_miss, stooq_dead = [0], [stooq_blocked[0]]
     av_dry, warned, av_stop = [False], [False], [""]
     started = time.time()
@@ -1589,27 +1586,16 @@ def main():
                     series.pop(code, None)
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({
-            "updated": datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d"),
-            "source": "네이버 금융(국내 수정주가) · 알파밴티지(해외 조정종가)",
-            "count": len(items),
-            "items": items,
-        }, f, ensure_ascii=False, separators=(",", ":"))
-
+    result = {
+        "updated": datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d"),
+        "source": "네이버 금융(국내 수정주가) · 알파밴티지(해외 조정종가)",
+        "count": len(items), "items": items,
+    }
+    monthly = None
     if series and only != "KR":
-        with open(OUT_M, "w", encoding="utf-8") as f:
-            json.dump({
-                "updated": TODAY,
-                "note": "해외 월말 조정종가 · 배당 재투자 포함 · 21년치",
-                "count": len(series),
-                "items": series,
-            }, f, ensure_ascii=False, separators=(",", ":"))
-        log("월말 종가 %d종목 · %.1fMB -> %s"
-            % (len(series), os.path.getsize(OUT_M) / 1024 / 1024, OUT_M))
-
-    if only != "KR":
-        attach_nc(items)
+        monthly = {"updated": TODAY, "note": "해외 월말 조정종가 · 배당 재투자 포함 · 21년치",
+                   "count": len(series), "items": series}
+    save_prices(result, monthly)
 
     size = os.path.getsize(OUT) / 1024 / 1024
     log("\n" + "=" * 52)

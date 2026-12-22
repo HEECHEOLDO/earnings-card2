@@ -32,7 +32,8 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add logo/kr logos_check_kr.html
+          python3 -I tools/logo_index.py --write
+          git add data/logos.json logo/kr logos_check_kr.html
           if git diff --staged --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "국내 로고 자동 수집 $(date -u +'%Y-%m-%d')"
           python3 -I tools/publish_data.py logos_kr

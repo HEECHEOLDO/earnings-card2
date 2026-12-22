@@ -25,6 +25,21 @@ class StockSessions(unittest.TestCase):
             self.assertIn("SPCX/historical?assetclass=stocks&fromdate=2026-06-12", fetch.call_args.args[0])
             return data, source
 
+    def test_exchange_only_after_global_failure(self):
+        with patch.dict(chart.NQ, fail=5, dead=True), patch.object(chart, "get", return_value=payload()) as fetch, \
+                patch.object(chart, "PAUSE", 0), patch.object(chart, "long_rank", return_value=None):
+            self.assertIsNone(chart.nasdaq_bars("AAPL", "2026-06-12"))
+            self.assertEqual(chart.build("SPCX", {}, date(2026, 6, 16))[1], "nasdaq")
+            self.assertTrue(chart.NQ["dead"])
+            fetch.assert_called_once()
+
+    def test_mixed_quote_batch(self):
+        quotes = [None, dict(symbol="BAD", last="NaN"), dict(symbol="OTHER", last="1"),
+                  dict(symbol="BRK.B", last="490", last_time="2026-12-21T16:05", change="-2")]
+        body = json.dumps({"FormattedQuoteResult": {"FormattedQuote": quotes}})
+        with patch.object(chart, "get", return_value=body), patch.object(chart, "PAUSE", 0):
+            self.assertEqual(chart.cnbc_quotes(["BAD", "BRK.B"]), {"BRK.B": (20261221, 490, -2, 965)})
+
     def test_regular_session(self):
         data, src = self.collect(payload())
         self.assertEqual(src, "nasdaq")

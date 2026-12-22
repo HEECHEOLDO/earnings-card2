@@ -14,6 +14,7 @@
   python3 sync_nc.py
 """
 from data_checks import US_LAST_SESSION, positive
+from market_integrity import save_json_files, verify_prices
 import json
 import os
 
@@ -55,6 +56,8 @@ def main():
         at = {ds(a): b for a, b in d}
         b0 = at.get(it.get("ncb") or "")
         if not b0 or not nc[0] or abs(b0 / nc[0] - 1) > 0.005:   # 기준일 종가가 같아야 같은 수정주가 기준
+            print("::warning::%s 기준일 %s 종가 대조 필요 (저장 %s, 일봉 %s) — 기존 수익률 유지"
+                  % (code, it.get("ncb"), nc[0], b0))
             bad += 1
             continue
         new_d, new_p = ds(d[-1][0]), d[-1][1]
@@ -76,9 +79,8 @@ def main():
             o["nc"] = it["nc"]
         n += 1
     if n:
-        for path, data in ((RET, r), (MON, m)):
-            with open(path, "w", encoding="utf-8") as stream:
-                json.dump(data, stream, ensure_ascii=False, separators=(",", ":"))
+        verify_prices(r, m)
+        save_json_files({RET: r, MON: m})
     print("해외 최근 종가 최신화: %d종목 · 기준이 안 맞아 둔 종목 %d" % (n, bad))
 
 

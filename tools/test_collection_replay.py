@@ -98,7 +98,7 @@ class Replay(unittest.TestCase):
                      nc=[171.57, 148.74, '2026-12-18'], ncb='2026-10-15', years={'2026': 48.42})
             ret, mon = p/'returns.json', p/'monthly.json'
             ret.write_text(json.dumps(dict(items={'SOXX': r})))
-            mon.write_text(json.dumps(dict(items={'SOXX': {}})))
+            mon.write_text(json.dumps(dict(items={'SOXX': dict(s='2026-10', asof='2026-10-15', v=[171.57])})))
             (p/'SOXX.json').write_text(json.dumps(dict(d=[[20261015, 171.57], [20261218, 148.74]])))
             with patch.multiple(sync_nc, RET=ret, MON=mon, CH=p):
                 sync_nc.main()
@@ -138,6 +138,16 @@ class Replay(unittest.TestCase):
             self.assertEqual(batch["AES"],sample())
             self.assertTrue(all(r["years"]["2026"]==48.43 and r["asof"]=="2026-12-18"
                                 for k,r in batch.items() if k!="AES"))
+
+    def test_changed_base_keeps_previous_return(self):
+        row = dict(market='US', asof='2026-12-18', years={'2026': 10},
+                   nc=[100, 110, '2026-12-18'], ncb='2026-10-15', av={'asof':'2026-10-15','y':0})
+        with (patch.object(prices, "last_closed_weekday", return_value="2026-12-21"),
+              patch.object(prices, "_nq_rows", return_value=[("2026-10-15",97), ("2026-12-21",115)]),
+              patch.object(prices, "_cnbc_quotes", return_value={})):
+            prices.nowcast_us({"TEST": row}, inputs=(("", {}), {}))
+        self.assertEqual(row["nc"], [100, 110, '2026-12-18'])
+        self.assertEqual(row["years"]["2026"], 10)
 
     def test_wrong_symbol_currency_and_missing_anchor(self):
         for fetch, args, data in [

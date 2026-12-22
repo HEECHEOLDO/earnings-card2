@@ -81,6 +81,8 @@ def check_workflows():
              "스크립트 열은 경로를 확인할 수 있는 직접 호출만 담는다. 변수나 셸로 실행하는 세부 작업은 파일 링크에서 확인한다.", "",
              "| 작업 | 실행 조건 | 예약 (UTC) | 직접 호출 | 쓰기 권한 |",
              "| --- | --- | --- | --- | --- |"]
+    policy = json.loads((ROOT / 'config/collectors.json').read_text(encoding='utf-8'))
+    publishers = set()
     jobs = 0
     for file in sorted((ROOT / ".github/workflows").glob("*.y*ml")):
         # BaseLoader는 YAML 1.1에서 on을 참/거짓으로 바꾸지 않는다.
@@ -94,6 +96,10 @@ def check_workflows():
         scripts = set()
         for job in obj["jobs"].values():
             for step in job.get("steps", []):
+                for key in re.findall(r'tools/publish_data\.py\s+([\w-]+)', step.get("run", "")):
+                    if not policy.get(key):
+                        raise ValueError(f"{file.name}: 게시 담당 경로 미등록 {key}")
+                    publishers.add(key)
                 for path in re.findall(r'(?:^|\s)(?:python3?|node|bash)\s+(?:-[Iu]+\s+)*([\w./-]+\.(?:py|js|sh))\b', step.get("run", "")):
                     if not (ROOT / path).is_file():
                         raise ValueError(f"{file.name}: {path} 파일이 없음")
@@ -103,6 +109,8 @@ def check_workflows():
         paths = "<br>".join(f"[`{s}`](../{s})" for s in sorted(scripts))
         times = "<br>".join(f"`{s}`" for s in cron)
         lines.append(f"| [{obj.get('name', file.stem)}](../.github/workflows/{file.name}) | {events} | {times or '—'} | {paths or '—'} | {write or '—'} |")
+    if policy.keys() - publishers:
+        raise ValueError(f"게시 작업이 없는 담당 경로: {sorted(policy.keys() - publishers)}")
     print(f"워크플로 {len(lines)-6}개 · 작업 {jobs}개")
     return "\n".join(lines) + "\n"
 

@@ -16,10 +16,12 @@
 (CNBC '5Y' 는 실제로 약 10년 치 주별을 준다. 월말 종가는 배당 반영 기준이라 섞지 않는다)
 """
 import json
+import math
 import os
 import sys
 import time
-from data_checks import US_LAST_SESSION, valid_chart
+from data_checks import US_LAST_SESSION, positive, valid_chart
+from market_integrity import chart_issue, save_json_files
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -34,6 +36,8 @@ PAUSE = 0.35
 
 # CNBC의 SPCX 일봉에는 상장 전·주말·휴장일 가격도 섞인다. 같은 티커의 옛 ETF도 제외한다.
 NASDAQ_STOCK_FROM = {"SPCX": "2026-06-12"}
+# 특별배당을 과거 가격에서 뺀 CNBC 자료와 일반 종가를 섞지 않는다.
+NASDAQ_ONLY = set(NASDAQ_STOCK_FROM) | {"COST"}
 
 
 def log(*a):
@@ -99,7 +103,10 @@ def yahoo_bars(sym, rng, itv):
             if not r:
                 continue
             r = r[0]
-            off = int((r.get("meta") or {}).get("gmtoffset") or 0)
+            meta = r.get("meta") or {}
+            if meta.get("symbol", "").upper() != sym.replace(".", "-").upper() or meta.get("currency") != "USD":
+                continue
+            off = int(meta.get("gmtoffset") or 0)
             closes = ((r.get("indicators") or {}).get("quote") or [{}])[0].get("close") or []
             out = []
             for ts, c in zip(r.get("timestamp") or [], closes):
@@ -117,27 +124,30 @@ NQ = {"fail": 0, "dead": False}   # 나스닥 API 가 응답을 안 주는 날(2
 
 
 def nasdaq_bars(sym, start):
-    if NQ["dead"]:
+    if NQ["dead"] and sym not in NASDAQ_ONLY:
         return None
     listed = NASDAQ_STOCK_FROM.get(sym)
     if listed:
         start = max(start, listed)
-    for cls in (("stocks",) if listed else ("stocks", "etf")):
+    for cls in (("stocks",) if sym in NASDAQ_ONLY else ("stocks", "etf")):
         url = ("https://api.nasdaq.com/api/quote/%s/historical?assetclass=%s&fromdate=%s&limit=9999"
                % (urllib.parse.quote(sym.replace("-", ".")), cls, start))
         t = get(url, tries=1)
         if not t:
+            if sym in NASDAQ_ONLY:
+                return None
             NQ["fail"] += 1
             if NQ["fail"] >= 5:
                 NQ["dead"] = True
                 log("  나스닥 API 가 연달아 응답이 없어 이번 실행에서는 더 부르지 않음")
                 return None
             continue
-        NQ["fail"] = 0
+        if sym not in NASDAQ_ONLY:
+            NQ["fail"] = 0
         try:
             data = json.loads(t).get("data") or {}
             rows = (data.get("tradesTable") or {}).get("rows") or []
-            if listed and (data.get("symbol") != sym or len(rows) != int(data["totalRecords"])):
+            if sym in NASDAQ_ONLY and (data.get("symbol") != sym or len(rows) != int(data["totalRecords"])):
                 return None
             out = []
             for r in rows:
@@ -146,10 +156,11 @@ def nasdaq_bars(sym, start):
                 if c > 0:
                     out.append((int(y + m + d), c))
             out.sort()
-            if listed and out:
+            if sym in NASDAQ_ONLY and out:
                 dates = [d for d, _ in out]
                 if (len(set(dates)) != len(rows) or dates[0] < n8(start)
-                        or (start == listed and dates[0] != n8(listed))
+                        or (listed and start == listed and dates[0] != n8(listed))
+                        or (sym == "COST" and len(dates) < 2000)
                         or any(datetime.strptime(str(d), "%Y%m%d").weekday() >= 5 for d in dates)):
                     return None
             if out:
@@ -176,8 +187,11 @@ def cnbc_quotes(syms):
             q = ((json.loads(t).get("FormattedQuoteResult") or {}).get("FormattedQuote")) or []
             if isinstance(q, dict):
                 q = [q]
+            requested = {s.replace(".", "-").upper(): s for s in part}
             for x in q:
-                sym = str(x.get("symbol") or "").replace(".", "-").upper()
+                if not isinstance(x, dict):
+                    continue
+                sym = requested.get(str(x.get("symbol") or "").replace(".", "-").upper())
                 try:                                    # 한 종목 값이 비어 있어도 묶음 전체를 버리지 않는다 (2026-11-24·25 LEN~MKC 40종목이 통째로 빠지던 것)
                     p = float(str(x.get("last") or "").replace(",", ""))
                 except ValueError:
@@ -188,8 +202,8 @@ def cnbc_quotes(syms):
                     ch = float(str(x.get("change") or "").replace(",", "").replace("+", ""))
                 except ValueError:
                     ch = None
-                hm = int(lt[11:13]) * 60 + int(lt[14:16]) if len(lt) >= 16 and lt[11:13].isdigit() else 0
-                if sym and p > 0 and d:
+                hm = int(lt[11:13]) * 60 + int(lt[14:16]) if len(lt) >= 16 and (lt[11:13]+lt[14:16]).isdigit() else 0
+                if sym and positive(p) and d and (ch is None or math.isfinite(ch)):
                     out[sym] = (d, p, ch, hm)          # 날짜, 정규장 종가, 전일 대비, 시세 시각(뉴욕 분)
         except Exception:                         # noqa: BLE001
             continue
@@ -239,14 +253,14 @@ def build(sym, mon, today, probe=False):
     w0 = int((today - timedelta(days=int(YEARS * 365.25))).strftime("%Y%m%d"))
     daily = wk = None
     src = []
-    daily = None if sym in NASDAQ_STOCK_FROM else cnbc_bars(sym, "1Y")
+    daily = None if sym in NASDAQ_ONLY else cnbc_bars(sym, "1Y")
     if daily:
         src.append("cnbc-1y")
         wk = cnbc_bars(sym, "5Y")
         if wk:
             src.append("cnbc-5y")
     time.sleep(PAUSE)
-    if not daily and sym not in NASDAQ_STOCK_FROM:
+    if not daily and sym not in NASDAQ_ONLY:
         daily = yahoo_bars(sym, "2y", "1d")
         if daily:
             src.append("yahoo-1d")
@@ -261,6 +275,11 @@ def build(sym, mon, today, probe=False):
     if probe:
         return {"daily": len(daily or []), "weekly": len(wk or []),
                 "first_d": (daily or [[0]])[0][0], "last_d": (daily or [[0]])[-1][0]}, "+".join(src)
+    if not daily:
+        return None, ""
+    # 수동 점검이나 늦은 응답으로 당일 장중 값이 들어오더라도 종가에 포함하지 않는다.
+    today8 = int(today.strftime("%Y%m%d"))
+    daily = [(a, v) for a, v in daily if a < today8 or (a == today8 and done_session(a))]
     if not daily:
         return None, ""
     d = [[a, rnd(b)] for a, b in daily if a >= d0]
@@ -281,7 +300,8 @@ def build(sym, mon, today, probe=False):
     if rs and sum(1 for r in rs if not 0.5 <= r <= 2) * 2 > len(rs) and max(rs) / min(rs) > 1.05:
         log("  %-6s 일별 자료가 월말 종가와 2배 넘게 달라 버림 (다른 종목 자료로 보임)" % sym)
         return None, ""
-    d, w = fix_jumps(d, w, mm)
+    if sym not in NASDAQ_ONLY:
+        d, w = fix_jumps(d, w, mm)
     out = {"u": "USD", "d": d, "w": w, "src": "+".join(src)}
     r = long_rank(sym, today, daily if "nasdaq" in src else None, w)
     if r:
@@ -372,6 +392,11 @@ def done_session(d):
     except Exception:                             # noqa: BLE001
         now = datetime.now(timezone.utc) - timedelta(hours=5)
     t = int(now.strftime("%Y%m%d"))
+    try:
+        if date(d // 10000, d // 100 % 100, d % 100).weekday() >= 5:
+            return False
+    except (TypeError, ValueError):
+        return False
     return d < t or (d == t and now.hour * 60 + now.minute >= 16 * 60 + 20)
 
 
@@ -421,7 +446,7 @@ def keep_tail(path, j):
             old = json.load(f)
     except Exception:                             # noqa: BLE001
         return j
-    if os.path.splitext(os.path.basename(path))[0] in NASDAQ_STOCK_FROM and old.get("src") != "nasdaq":
+    if os.path.splitext(os.path.basename(path))[0] in NASDAQ_ONLY and old.get("src") != "nasdaq":
         return j  # 이전 출처의 비거래일 꼬리를 되붙이지 않는다.
     if not j.get("d") or not old.get("d"):
         return j
@@ -449,7 +474,7 @@ def append_quote(path, q):
     except Exception:                             # noqa: BLE001
         return False
     d, p = q
-    if not j.get("d") or j["d"][-1][0] >= d:
+    if not positive(p) or not done_session(d) or not j.get("d") or j["d"][-1][0] >= d:
         return False
     j["d"].append([d, rnd(p)])
     j["d"] = j["d"][-300:]
@@ -462,14 +487,15 @@ def append_quote(path, q):
         else:
             w.append([d, rnd(p)])
     j["w"] = w
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(j, f, separators=(",", ":"))
+    if not can_update(path, j):
+        return False
+    save_json_files({path: j})
     return True
 
 
 def can_update(path, candidate):
     """시세 한 종목의 역행·훼손 때문에 다른 종목의 게시도 실패하지 않게 한다."""
-    if not valid_chart(candidate):
+    if not valid_chart(candidate) or (candidate.get("u") == "USD" and chart_issue("us", candidate)):
         return False
     if not os.path.exists(path):
         return True
@@ -511,11 +537,20 @@ def main():
     syms = [s for s in syms if s not in US_LAST_SESSION]
     today = date.today()
     os.makedirs(OUT_DIR, exist_ok=True)
+    skip_general = False
+    skipped = 0
     ok = fail = 0
     srcs = {}
     failed = []
     for i, s in enumerate(syms, 1):
-        got, src = build(s, mon, today, probe)
+        if skip_general and s not in NASDAQ_ONLY:
+            skipped += 1
+            continue
+        try:
+            got, src = build(s, mon, today, probe)
+        except (ValueError, TypeError, KeyError, IndexError, OverflowError, ZeroDivisionError) as err:
+            log("::warning::%s 시세 변환 실패 (%s) — 기존 차트 유지" % (s, type(err).__name__))
+            got, src = None, ""
         if probe:
             log("  %-6s %-24s %s" % (s, src or "(막힘)", got))
             continue
@@ -527,8 +562,7 @@ def main():
                 fail += 1
                 failed.append(s)
                 continue
-            with open(path, "w", encoding="utf-8") as f:
-                json.dump(got, f, separators=(",", ":"))
+            save_json_files({path: got})
             ok += 1
             srcs[src] = srcs.get(src, 0) + 1
         else:
@@ -539,15 +573,19 @@ def main():
         # 처음 15종목이 전부 실패면 출처가 다 막힌 것 — 오래 돌지 말고 시세 한 줄 붙이기로 넘어간다
         if i == 15 and ok == 0:
             log("  처음 15종목이 모두 실패 — 과거 시세 출처가 막혔습니다. 오늘 시세만 붙입니다.")
-            failed = syms
-            break
+            skip_general = True
+    if skipped:
+        log("::warning::일반 공급처 장애로 %d종목 이력 조회 생략" % skipped)
     if probe:
         q = cnbc_quotes(syms)
         for s in syms:
             log("  %-6s 오늘 시세 %s · 장 끝난 날 %s" % (s, q.get(s), q.get(s) and done_session(q[s][0])))
         return
     path_of = lambda s: os.path.join(OUT_DIR, s + ".json")   # noqa: E731
-    n = add_latest([s for s in syms if s not in NASDAQ_STOCK_FROM], path_of)
+    if failed:
+        for pos in range(0, len(failed), 40):
+            log("::warning::일봉 이력 조회 실패 또는 보류 — " + ", ".join(failed[pos:pos+40]))
+    n = add_latest([s for s in syms if s not in NASDAQ_ONLY], path_of)
     log("  마지막 거래일 종가를 붙인 종목 %d / %d (CNBC 정규장 시세 · 일별 막대가 아직 안 붙은 종목)" % (n, len(syms)))
     # 주가 추이 탭 종목 목록 — 파일이 있는 미국 종목 전부 (returns.json 에 아직 없는 새 상장사도 고를 수 있게)
     lst = {}
@@ -562,8 +600,11 @@ def main():
     for c, n in old.items():
         if c in lst and lst[c] == c:
             lst[c] = n
-    with open(os.path.join("data", "chart", "us_list.json"), "w", encoding="utf-8") as f:
-        json.dump({"updated": today.isoformat(), "count": len(lst), "items": lst}, f, ensure_ascii=False, separators=(",", ":"))
+    missing = sorted(set(syms) - set(lst))
+    if missing:
+        log("::warning::수집 대상 중 저장 파일 없음 — " + ", ".join(missing))
+    save_json_files({os.path.join("data", "chart", "us_list.json"):
+                     {"updated": today.isoformat(), "count": len(lst), "items": lst}})
     log("끝: 새로 받은 종목 %d · 출처 %s · 목록 %d종목" % (ok, srcs, len(lst)))
 
 

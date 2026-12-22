@@ -627,26 +627,32 @@ def norm_name(raw):
                r"SHS|SHARES|ORD|ORDINARY|SPONSORED|COMMON|STOCK|THE|OF|&|AND)\b", " ", t)
     return re.sub(r"\s+", " ", t).strip()
 
+def ticker_snapshot(cache):
+    """새 체크아웃의 수정 시각은 파일을 받은 시각이다. 실행마다 SEC를 한 번 확인한다."""
+    try:
+        with open(cache, encoding="utf-8") as f:
+            old = json.load(f)
+        if not isinstance(old, dict):
+            old = {}
+    except (OSError, ValueError):
+        old = {}
+    fresh, _ = get("https://www.sec.gov/files/company_tickers.json")
+    if (isinstance(fresh, dict) and fresh and len(fresh) * 10 >= len(old) * 9
+            and all(isinstance(row, dict) and all(isinstance(row.get(k), str) and row[k].strip()
+                    for k in ("title", "ticker")) for row in fresh.values())):
+        return fresh
+    if not old:
+        raise ValueError("SEC 티커 원본과 보관 자료 모두 사용 불가")
+    log("::warning::SEC 티커 조회 실패 또는 불완전 응답 — 보관 목록 사용")
+    return old
+
+
 def load_tickers():
-    """SEC 회사·티커 목록 (약 1만 개). 하루 한 번 받아 캐시한다."""
+    """13F 한 번의 실행에서는 모든 발행사에 같은 티커 표를 사용한다."""
     global _tickers
     if _tickers is not None:
         return _tickers
-    cache = "data/sec_tickers.json"
-    j = None
-    try:
-        st = os.stat(cache)
-        if time.time() - st.st_mtime < 7 * 86400:
-            with open(cache, encoding="utf-8") as f:
-                j = json.load(f)
-    except Exception:                         # noqa: BLE001
-        j = None
-    if j is None:
-        j, _ = get("https://www.sec.gov/files/company_tickers.json")
-        if j:
-            os.makedirs("data", exist_ok=True)
-            with open(cache, "w", encoding="utf-8") as f:
-                json.dump(j, f)
+    j = ticker_snapshot("data/sec_tickers.json")
     _tickers = []
     for v in (j or {}).values():
         try:
