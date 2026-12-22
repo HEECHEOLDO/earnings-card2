@@ -9,8 +9,18 @@
  "currency": "USD",
  "unit": "백만달러",
  "fiscal": true,
+ "interim": [
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 22855.0,
+   "op": 1067.0,
+   "ni": 290.0
+  }
+ ],
+ "calendar_change": "2026-05-31",
  "fye": 5,
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "annual": [
   {
    "p": 2017,
@@ -123,7 +133,7 @@
    "ni": 4092.0,
    "assets": 87627.0,
    "liab": null,
-   "equity": 27838.0,
+   "equity": 28074.0,
    "dps": 5.52,
    "payout": 32.7,
    "yield": null,
@@ -134,9 +144,9 @@
    "rev": 94720.0,
    "op": 5463.0,
    "ni": 4433.0,
-   "assets": 92926.0,
+   "assets": 98937.0,
    "liab": null,
-   "equity": 34568.0,
+   "equity": 31647.0,
    "dps": 5.8,
    "payout": 31.0,
    "yield": null,
@@ -213,16 +223,6 @@
    "rev": 25007.0,
    "op": 1551.0,
    "ni": 1597.0
-  }
- ],
- "calendar_change": "2026-05-31",
- "interim": [
-  {
-   "y": 2026,
-   "q": 3,
-   "rev": 22855.0,
-   "op": 1067.0,
-   "ni": 290.0
   }
  ]
 }

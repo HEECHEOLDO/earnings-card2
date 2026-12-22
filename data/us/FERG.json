@@ -9,8 +9,9 @@
  "currency": "USD",
  "unit": "백만달러",
  "fiscal": true,
+ "calendar_change": "2025-07-31",
  "fye": 7,
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "annual": [
   {
    "p": 2022,
@@ -56,9 +57,9 @@
    "rev": 30762.0,
    "op": 2606.0,
    "ni": 1856.0,
-   "assets": 17152.0,
-   "liab": 11295.0,
-   "equity": 5857.0,
+   "assets": 17729.0,
+   "liab": 11897.0,
+   "equity": 5832.0,
    "dps": 3.28,
    "payout": 26.3,
    "yield": null,
@@ -136,6 +137,5 @@
    "op": 885.0,
    "ni": 598.0
   }
- ],
- "calendar_change": "2025-07-31"
+ ]
 }

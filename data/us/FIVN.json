@@ -1,0 +1,220 @@
+{
+ "name": "FIVN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Five9, Inc.",
+ "code": "FIVN",
+ "cik": [
+  "0001288847"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-23",
+ "annual": [
+  {
+   "p": 2016,
+   "rev": 162.1,
+   "op": -6.5,
+   "ni": -11.9,
+   "assets": 105.2,
+   "liab": 74.9,
+   "equity": 30.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2017,
+   "rev": 200.2,
+   "op": -5.7,
+   "ni": -9.0,
+   "assets": 128.2,
+   "liab": 81.4,
+   "equity": 46.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 257.7,
+   "op": 7.0,
+   "ni": -0.2,
+   "assets": 394.7,
+   "liab": 251.9,
+   "equity": 142.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 328.0,
+   "op": 3.3,
+   "ni": -4.6,
+   "assets": 482.4,
+   "liab": 285.9,
+   "equity": 196.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 434.9,
+   "op": -12.3,
+   "ni": -42.1,
+   "assets": 1063.7,
+   "liab": 784.6,
+   "equity": 279.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 609.6,
+   "op": -56.2,
+   "ni": -53.0,
+   "assets": 1192.9,
+   "liab": 981.8,
+   "equity": 211.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 778.8,
+   "op": -87.6,
+   "ni": -94.7,
+   "assets": 1244.5,
+   "liab": 934.5,
+   "equity": 310.0,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 910.5,
+   "op": -98.6,
+   "ni": -81.8,
+   "assets": 1494.6,
+   "liab": 956.5,
+   "equity": 538.1,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1041.9,
+   "op": -51.3,
+   "ni": -12.8,
+   "assets": 2051.2,
+   "liab": 1429.0,
+   "equity": 622.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1149.1,
+   "op": 28.9,
+   "ni": 39.4,
+   "assets": 1790.1,
+   "liab": 1004.3,
+   "equity": 785.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 252.1,
+   "op": -19.4,
+   "ni": -12.8
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 264.2,
+   "op": -15.4,
+   "ni": -4.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 278.7,
+   "op": 4.2,
+   "ni": 11.6
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 279.7,
+   "op": -5.4,
+   "ni": 0.6
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 283.3,
+   "op": -1.6,
+   "ni": 1.2
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 285.8,
+   "op": 16.0,
+   "ni": 18.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 300.3,
+   "op": 19.8,
+   "ni": 19.7
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 305.3,
+   "op": 18.5,
+   "ni": 18.4
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 312.4,
+   "op": 2.0,
+   "ni": 3.4
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 323.3,
+   "op": 14.3,
+   "ni": 14.5
+  }
+ ]
+}

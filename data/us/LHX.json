@@ -10,7 +10,7 @@
  "unit": "백만달러",
  "fiscal": true,
  "fye": 12,
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "annual": [
   {
    "p": 2016,
@@ -53,14 +53,14 @@
   },
   {
    "p": 2019,
-   "rev": 12856.0,
+   "rev": 6801.0,
    "op": 1446.0,
-   "ni": 1345.0,
-   "assets": 38336.0,
+   "ni": 949.0,
+   "assets": 10117.0,
    "liab": null,
-   "equity": 22744.0,
+   "equity": 3363.0,
    "dps": null,
-   "payout": 24.2,
+   "payout": 34.2,
    "yield": null,
    "dps_adj": null
   },
@@ -136,7 +136,7 @@
    "ni": 1606.0,
    "assets": 41195.0,
    "liab": 21560.0,
-   "equity": 19532.0,
+   "equity": 19635.0,
    "dps": 4.8,
    "payout": 56.2,
    "yield": null,

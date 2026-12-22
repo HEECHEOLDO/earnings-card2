@@ -1,0 +1,220 @@
+{
+ "name": "BTU",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "PEABODY ENERGY CORP",
+ "code": "BTU",
+ "cik": [
+  "0001064728"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-23",
+ "annual": [
+  {
+   "p": 2015,
+   "rev": 5609.2,
+   "op": -1464.8,
+   "ni": -1958.2,
+   "assets": 10946.9,
+   "liab": 10195.2,
+   "equity": 751.7,
+   "dps": 0.075,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.0107
+  },
+  {
+   "p": 2016,
+   "rev": 4715.3,
+   "op": -276.9,
+   "ni": -721.4,
+   "assets": 11777.7,
+   "liab": 11596.2,
+   "equity": 181.5,
+   "dps": 0,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0
+  },
+  {
+   "p": 2018,
+   "rev": 5581.8,
+   "op": 661.6,
+   "ni": 663.8,
+   "assets": 7423.7,
+   "liab": 3972.1,
+   "equity": 3451.6,
+   "dps": 0.485,
+   "payout": 9.0,
+   "yield": null,
+   "dps_adj": 0.485
+  },
+  {
+   "p": 2019,
+   "rev": 4623.4,
+   "op": 61.7,
+   "ni": -185.1,
+   "assets": 6542.8,
+   "liab": 3870.3,
+   "equity": 2672.5,
+   "dps": 2.41,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 2.41
+  },
+  {
+   "p": 2020,
+   "rev": 2881.1,
+   "op": -1728.3,
+   "ni": -1873.8,
+   "assets": 4667.1,
+   "liab": 3685.8,
+   "equity": 981.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 3318.3,
+   "op": 432.2,
+   "ni": 371.4,
+   "assets": 4949.8,
+   "liab": 3129.0,
+   "equity": 1820.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 4981.9,
+   "op": 1381.6,
+   "ni": 1319.1,
+   "assets": 5610.8,
+   "liab": 2316.0,
+   "equity": 3294.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 4946.7,
+   "op": 1074.7,
+   "ni": 815.6,
+   "assets": 5962.1,
+   "liab": 2354.6,
+   "equity": 3607.5,
+   "dps": 0.225,
+   "payout": 3.8,
+   "yield": null,
+   "dps_adj": 0.225
+  },
+  {
+   "p": 2024,
+   "rev": 4236.7,
+   "op": 445.3,
+   "ni": 403.5,
+   "assets": 5953.7,
+   "liab": 2244.9,
+   "equity": 3708.8,
+   "dps": 0.225,
+   "payout": 9.3,
+   "yield": null,
+   "dps_adj": 0.225
+  },
+  {
+   "p": 2025,
+   "rev": 3861.5,
+   "op": -80.1,
+   "ni": -42.5,
+   "assets": 5807.2,
+   "liab": 2225.0,
+   "equity": 3582.2,
+   "dps": 0.3,
+   "payout": null,
+   "yield": null,
+   "dps_adj": 0.3
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 1042.0,
+   "op": 233.9,
+   "ni": 209.2
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 1088.0,
+   "op": 120.1,
+   "ni": 111.5
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 1123.1,
+   "op": 40.1,
+   "ni": 37.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 937.0,
+   "op": 31.9,
+   "ni": 38.0
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 890.1,
+   "op": -38.4,
+   "ni": -26.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 1012.1,
+   "op": -81.4,
+   "ni": -66.9
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 1022.3,
+   "op": 7.8,
+   "ni": 12.4
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 973.3,
+   "op": -44.2,
+   "ni": -25.6
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 1003.2,
+   "op": -105.4,
+   "ni": -86.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 1096.3,
+   "op": -42.4,
+   "ni": -28.9
+  }
+ ]
+}

@@ -10,7 +10,7 @@
  "unit": "백만달러",
  "fiscal": true,
  "fye": 12,
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "annual": [
   {
    "p": 2016,
@@ -31,7 +31,7 @@
    "op": -346.0,
    "ni": -103.0,
    "assets": 56500.0,
-   "liab": 0.0,
+   "liab": null,
    "equity": 38410.0,
    "dps": null,
    "payout": null,
