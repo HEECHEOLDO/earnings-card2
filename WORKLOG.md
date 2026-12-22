@@ -11,6 +11,17 @@
 
 ## 기록
 
+### 2026-12-22 종가·수익률 검산 및 수집 중 누락 방지 · Codex
+
+- 사용자 승인으로 main 직접 반영. 검토본 기준 `bcb65e23` 이후 `d3f13ef1`까지 수집된 미국 34개 추가와 해외 매수 기준가 등 유지. 열린 PR 0건. 화면 디자인과 워크플로 변경 없음. 복구 시 `git revert ced06990`을 사용하고 이후 수집분과 겹치면 최신 자료를 보존하면서 해당 종목만 병합한다.
+- 2025-12-30 공공데이터포털 종가와 병합 공시, 네이버 일봉·Yahoo 종가를 종목별로 대조. 국내는 배당 제외, 원화. 빅텐츠 12/22 거래정지 중 [기준가](https://polling.finance.naver.com/api/realtime/domestic/stock/210120) 유지([정지 공시](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261008900935), 신규 체결 아님) 2,345 ÷ (1,154 × 2.5) − 1 = −18.72%, 솔루믹스 12/8 기준 6 ÷ (190 × 2.5) − 1 = −98.74%, 신한제12호스팩 11/17 기준 2,095 ÷ 2,100 − 1 = −0.24%. `data/returns.json` verified에 출처와 산식 입력값 기록. 앞 두 회사 차트와 매수 기준점도 수정. [빅텐츠 변경상장](https://m.stock.naver.com/api/stock/210120/disclosure/108125649), [솔루믹스 기준가](https://m.stock.naver.com/api/stock/238500/disclosure/1638870), [스팩 상장폐지](https://m.stock.naver.com/api/stock/474660/disclosure/180936335). 빅텐츠 2025-03-04 이전은 정규장 원자료가 없어 기존 수정주가를 거래 재개 전일 기준 2,325/1,991로 환산. 과거 모든 날짜를 거래소와 대조한 것은 아니다.
+- `krx_close.py` 및 `fix_close.py`에서 차트로 만든 12/7~18 임시값을 거래소 확정 종가로 재사용하지 않게 함. 정상 응답 여부·날짜·중복·페이지 누락·종가 검사. `verified_actions.json`에 솔루믹스 병합 추가. 원문 기준일과 단위가 다른 컴투스는 미수정.
+- [AES 합병 공시](https://www.sec.gov/Archives/edgar/data/874761/000114036126046489/ef20086798_8k.htm)와 [시세](https://query1.finance.yahoo.com/v8/finance/chart/AES?range=2y&interval=1d)로 상장 종료와 가격 확인. 9월 28일 $260으로 끝난 15행을 [기존 이력](https://github.com/HEECHEOLDO/earnings-card2/blob/463df373/data/chart/us/AES.json) 274행으로 복구. 최종 12월 1일 $15.04. 미국 종가를 연장할 때 `sync_nc.py`에서 기준 수익률을 사용해 반올림 누적 제거. AES +8.69→+8.70%, SOXL +7.77→+7.78%, SOXX +48.42→+48.43%. ETF 두 개는 Nasdaq·Yahoo의 기준일과 12/18 달러 종가 대조. 분배금 재투자 실적 전수 검증은 아님.
+- [MKTX 일봉 후퇴](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/50936457160), [INFQ 2024년 누락](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/50936482229)으로 전체 게시 중단. `collect_chart_us.py`·`collect_us.py`·`collect_us_ifrs.py`에서 개별 누락 시 보류하고 최종 게시 검사는 유지. SEC companyfacts 9개사 재생 시 INFQ만 보류, 나머지 8개 통과. INFQ 합병 전후 10-K·10-Q 비교 범위와 기존 재무상태표는 추가 검토. [손익 흐름 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/50936467895)은 미국 게시 뒤 국내 동시 변경으로 보류, 충돌 정책 유지.
+- [정기 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/50963384050/job/157331036770)에서 국내 자료를 게시했으나 해외 종가 조회가 시간 초과. `collect_prices.py`는 응답이 계속 없으면 대체 출처로 전환하고 완료한 40종목 단위로 저장. 심볼·통화·기준일·마감 여부를 확인하고 장중 국내 시세는 한국시간 15:40 전까지 보류. `tools/test_data_checks.py`의 병합 시험은 실제 실행 시각과 독립되도록 마감일 고정. Nasdaq 응답 지연과 빈 결과, 정상 대체 응답을 모의한 599종목 시험(1.8초)에서 갱신 0→599건. 별도 중간 중단 시험으로 완료 묶음 보존 확인. 실제 공급처 성능은 다음 정기 수집에서 확인해야 한다.
+- `tools/test_collection_replay.py` 10건 포함 프로젝트 79건, JSON 17,056개·참조 16,193개(미사용 빈 차트 103160 별도), 변경 데이터 5파일 전후 검사, 실적 계산·투자 카드·diff 검사 통과. 미국 연결식 540건 일치, 59건 미대조. 월봉 대조 9,752건 일치, 15건 추가 확인. 장중에 이미 게시된 국내 12/22 기준 2,689건을 일괄 덮어쓰지 않았다. 국내 수익률 2,612건은 같은 날짜 일봉이 없어 마감 자료 수집 뒤 재대조가 필요하다. 이전 검토본의 실적 4,987건 중 연간·분기 합계 차이 276행도 재분류 여부 등 확인 필요.
+- 로컬 Chromium·Chart.js·Noto Sans KR 모의 카드 16탭 문제 0, 주의 1(영문 티커). 11조건 × 4비율 PNG 44개 저장, 빈 그림·스크립트 오류 0. 4:5 수익률 제목 경고는 저장 그림에서 좌우 분리 확인. SOXL·신한제12호스팩 로고 누락. 실제 기기는 없어 미검사. 중복 수집을 피하기 위해 워크플로 수동 실행 없이 보관 응답과 모의 자료로 검증. Pages는 푸시 후 확인.
+
 ### 2026-12-22 목돈·환율·은퇴 인포그래픽 3종 시안 적용 · Codex
 
 - 사용자 승인으로 main 직접 반영. 6730d829에서 시작했고 관련 변경이나 열린 PR은 없었다. `assets/scripts/infographic-studies.js`의 37·41·57번과 `infographic.html`의 캐시 버전만 변경했다. 카드 수와 제목, 자료·산식·기간, 공통 안전 영역은 유지했다.
