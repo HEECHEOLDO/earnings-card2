@@ -712,7 +712,15 @@ def collect_quarterly(corp_code, latest_year, years=None):
     # 정정공시 한 건으로 앞선 해의 계산 방식이 바뀌지 않도록 전체 표결 후 차감한다.
     # 득표수가 같으면 마지막으로 조회한 보고서의 결산월을 우선한다.
     fe = max(reversed(votes), key=votes.get) if votes else 12
+    # 현대약품은 2·5·8·11월에 마감한다. 접수일을 분기 말에 맞추면 12월로 잘못 추정한다.
+    if corp_code == "00164706":
+        fe = 11
+    # 아시아종묘는 2025년 9월 결산 뒤 10~12월 단기 결산. 구 달력은 아래에서 따로 보존.
+    if corp_code == "00867478":
+        fe = 12
     for y, (cum, fin_tags) in sorted(reports.items()):
+        if corp_code == "00867478" and y <= 2025:
+            continue
         def diff(a, b):
             if a is None or b is None:
                 return None              # 앞 보고서가 없으면 이 분기를 만들 수 없다
@@ -771,6 +779,8 @@ def collect_quarterly(corp_code, latest_year, years=None):
         for r in out:
             m = (fe + 3 * r["q"] - 1) % 12 + 1
             r["fq"], r["q"] = r["q"], (m - 1) // 3 + 1
+            if m % 3:
+                r["end_month"] = m
         log("  · 결산월 %d월 — 분기를 달력 기준으로 바꿔 적음" % fe)
         out.sort(key=lambda r: (r["y"], r["q"]))
     LAST_FY_END[corp_code] = fe
@@ -802,6 +812,19 @@ def fy_end_from(rcept_no, tag, year=None):
     return None
 
 
+def merge_seed_transition(verified, annual, quarterly):
+    """아시아종묘의 12개월 결산은 2025년 9월까지. 이후 3개월은 4분기에 한 번만 표시."""
+    full = next((r for r in verified["annual"] if r["p"] == 2025), None)
+    need = any(r["p"] <= 2025 for r in annual)
+    if need and (not full or full.get("end_month") != 9 or not full.get("source")
+                 or full.get("transition", {}).get("receipt") != "20260320000001"):
+        raise ValueError("아시아종묘 결산 전환기 원문 확인 필요")
+    if need:
+        annual = sorted([r for r in annual if r["p"] != 2025] + [full], key=lambda r: r["p"])[-YEARS:]
+    past = [r for r in verified["quarterly"] if r["y"] <= 2025]
+    return annual, (past + [r for r in quarterly if r["y"] >= 2026])[-QUARTERS:]
+
+
 def collect_company(code, corp_map, latest_year, alias=None):
     info = corp_map.get(code)
     if not info:
@@ -824,6 +847,18 @@ def collect_company(code, corp_map, latest_year, alias=None):
         annual = collect_annual(corp_code, latest_year)
         log(" [분기]")
         quarterly = collect_quarterly(corp_code, latest_year)
+        if code == "154030":
+            # 같은 사업연도 번호로 두 결산이 조회된다. 검산한 전환기 원문을 유지하고
+            # 2026년부터 새 달력으로 갱신한다. 자료가 없으면 단기 결산을 연간으로 쓰지 않는다.
+            path = os.path.join(OUT_DIR, code + ".json")
+            if not os.path.isfile(path):
+                return None, "결산 전환기 원문 필요"
+            with open(path, encoding="utf-8") as source:
+                verified = json.load(source)
+            try:
+                annual, quarterly = merge_seed_transition(verified, annual, quarterly)
+            except ValueError as exc:
+                return None, str(exc)
 
     if not annual and not quarterly:
         log("! 재무 데이터가 하나도 없습니다.")
@@ -831,7 +866,9 @@ def collect_company(code, corp_map, latest_year, alias=None):
         log("  은행·보험·증권·금융지주는 이 API로 안 나올 수 있습니다.")
         return None, "재무 데이터 없음(금융업?)"
 
-    worst = check_quarters_vs_annual(annual, quarterly) if LAST_FY_END.get(corp_code, 12) == 12 else None   # 결산월이 다르면 달력 분기 합 ≠ 회계연도
+    # 달력연도와 일치하는 결산만 같은 해의 1~4분기와 비교한다.
+    comparable = [r for r in annual if r.get("end_month", 12) == 12]
+    worst = check_quarters_vs_annual(comparable, quarterly) if LAST_FY_END.get(corp_code, 12) == 12 else None
 
     for r in annual:                                    # 검증: 매출이 음수인 해는 공시 정정·중단영업 재작성 흔적 — 그리지 않는다 (솔브레인홀딩스 2023, 2026-12)
         if r.get("rev") is not None and r["rev"] < 0:
@@ -877,7 +914,7 @@ def quick_update(code, corp_map, latest_year):
             old = json.load(f)
     except Exception:      # noqa: BLE001
         return None
-    if old.get("fy_end", 12) != 12:
+    if code == "154030" or old.get("fy_end", 12) != 12:
         return None  # 전년 누적이 필요할 수 있고 달력 연도 합계로 검산할 수 없다.
     if old.get("q_method") != "strict" or not any(a.get("p") == latest_year - 1 for a in old.get("annual") or []):
         return None

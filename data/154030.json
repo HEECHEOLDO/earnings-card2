@@ -100,27 +100,37 @@
   },
   {
    "p": 2025,
-   "rev": 35.2,
-   "op": -9.9,
-   "ni": -13.7,
-   "assets": 415.0,
-   "liab": 174.0,
-   "equity": 241.0,
+   "rev": 278.1,
+   "op": 9.2,
+   "ni": 19.1,
+   "assets": null,
+   "liab": null,
+   "equity": null,
    "dps": null,
    "payout": null,
    "yield": null,
-   "dps_adj": null
+   "dps_adj": null,
+   "source": "https://dart.fss.or.kr/report/viewer.do?rcpNo=20260320000001&dcmNo=11153964&eleId=21&offset=314824&length=25120&dtd=dart4.xsd",
+   "end_month": 9,
+   "transition": {
+    "p": 2025,
+    "rev": 35.2,
+    "op": -9.9,
+    "ni": -13.7,
+    "assets": 415.0,
+    "liab": 174.0,
+    "equity": 241.0,
+    "dps": null,
+    "payout": null,
+    "yield": null,
+    "dps_adj": null,
+    "start": "2025-10-01",
+    "end": "2025-12-31",
+    "receipt": "20260320000001"
+   }
   }
  ],
  "quarterly": [
-  {
-   "y": 2024,
-   "q": 1,
-   "rev": 79.8,
-   "op": 3.0,
-   "ni": 14.0,
-   "fq": 2
-  },
   {
    "y": 2024,
    "q": 2,
@@ -164,36 +174,42 @@
   {
    "y": 2025,
    "q": 3,
-   "rev": null,
-   "op": null,
-   "ni": null,
-   "fq": 4
+   "rev": 87.8,
+   "op": 10.1,
+   "ni": 13.3,
+   "fq": 4,
+   "receipt": "20261116002130"
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 35.2,
+   "op": -9.9,
+   "ni": -13.7,
+   "receipt": "20260320000001"
   },
   {
    "y": 2026,
    "q": 1,
-   "rev": 67.5,
-   "op": -2.6,
-   "ni": -2.9,
-   "fq": 2
+   "rev": 88.4,
+   "op": 12.2,
+   "ni": 15.0
   },
   {
    "y": 2026,
    "q": 2,
-   "rev": 75.0,
-   "op": -0.1,
-   "ni": -6.9,
-   "fq": 3
+   "rev": 67.5,
+   "op": -2.6,
+   "ni": -2.9
   },
   {
    "y": 2026,
-   "q": 4,
-   "rev": 88.4,
-   "op": 12.2,
-   "ni": 15.0,
-   "fq": 1
+   "q": 3,
+   "rev": 75.0,
+   "op": -0.1,
+   "ni": -6.9
   }
  ],
  "q_method": "strict",
- "fy_end": 9
+ "fy_end": 12
 }

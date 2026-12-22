@@ -251,7 +251,7 @@
   var DISP = null, IMG = null, BTN = null, CAP = 0, busy = 0, tmr = 0;
   var aclick = HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click = function () {
-    if (CAP && this.download) { CAP = 0; show(this.href); if (pend) setTimeout(refresh, 50); return; }
+    if (CAP && /\.png$/i.test(this.download)) { CAP = 0; show(this.href); if (pend) setTimeout(refresh, 50); return; }
     return aclick.apply(this, arguments);
   };
   function show(url) {

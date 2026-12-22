@@ -471,7 +471,39 @@ def annual_series(facts, kind, periods=None):
     return out
 
 
-def quarter_series(facts, kind, fy_end_month=12):
+# SEC 원문에서 확인한 결산 변경. 기존 연도에 새 달력의 비교분기를 섞지 않는다.
+# CIK → (기존 연간 종료일, 기존 결산월, 새 달력 최초 정규 분기 시작일)
+CALENDAR_CHANGES = {
+    1048911: ("2026-05-31", 5, "2026-07-01"),  # FedEx 0001048911-26-000131
+    2011641: ("2025-07-31", 7, "2026-01-01"),  # Ferguson 10-KT
+}
+
+
+def quarter_slot(end, fy_end_month, change=None):
+    """52/53주 결산은 다음 달 초까지 허용. 비교용으로 겹치는 분기는 배제."""
+    y, m, day = map(int, end.split("-"))
+    if change:
+        close, old_month, first = change
+        if end <= close:
+            fy_end_month = old_month
+            if (m - old_month) % 3:
+                return None
+        elif end < first:
+            return None
+        else:
+            fy_end_month = 12
+            if m % 3:
+                return None
+    if day <= 10:
+        if m == 1:
+            y -= 1
+            m = 12
+        else:
+            m -= 1
+    return y + int(m > fy_end_month), ((m - fy_end_month - 1) % 12) // 3 + 1
+
+
+def quarter_series(facts, kind, fy_end_month=12, change=None):
     """분기별 값. {(fy, q): val}"""
     groups = pick_units(facts, kind)
     if not groups:
@@ -519,15 +551,26 @@ def quarter_series(facts, kind, fy_end_month=12):
             elif k not in byend:
                 byend[k], tagof[k] = v, tag
 
-    def q_fy(end):
-        y, m = int(end[:4]), int(end[5:7])
-        if m == 1 and int(end[8:10]) <= 10 and fy_end_month == 12:
-            return y - 1                  # 1월 초에 끝난 분기 = 지난해 4분기 (52/53주 회계연도)
-        return y + 1 if m > fy_end_month else y
-
-    groups2 = {}
+    # 같은 분기의 실제 주말·달력 말일이 함께 있더라도 다음 분기 칸으로 밀지 않는다.
+    # 10-K의 연간 분기표와 실제 종료월 말일에 가까운 자료를 우선한다.
+    slots = {}
     for end, val in byend.items():
-        groups2.setdefault(q_fy(end), []).append((end, val))
+        slot = quarter_slot(end, fy_end_month, change)
+        if slot is None:
+            continue
+        if change and change[0][:4] == end[:4] and end > change[0]:
+            # 같은 해에 이미 FY 4분기가 끝난 경우. 새 달력의 분기는 별도 보관.
+            slot = (int(end[:4]), 4 + slot[1])
+        month = change[1] if change and end <= change[0] else (12 if change else fy_end_month)
+        offset = (int(end[5:7]) - month) % 3
+        rank = (offset == 0 or (offset == 1 and int(end[8:]) <= 10),
+                formof.get(end, "").startswith("10-K"), end)
+        if slot not in slots or rank > slots[slot][0]:
+            slots[slot] = (rank, end, val)
+    groups2 = {}
+    for (fy, qn), (_, end, val) in slots.items():
+        groups2.setdefault(fy, []).append((end, val))
+    numbers = {end: qn for (_, qn), (_, end, _) in slots.items()}
     if kind == "rev":
         # 3개월 칸에 연간 값을 적은 경우 (L3해리스 FY2025 10-K: 연간 매출 21,865 를 10~12월 기간으로 태그) —
         # 같은 해 다른 분기 중앙값의 3배가 넘는 칸은 버린다 (계절성이 큰 인튜이트 3분기도 2배 남짓)
@@ -545,19 +588,10 @@ def quarter_series(facts, kind, fy_end_month=12):
                     continue
                 keep.append((end, val))
             groups2[fy] = keep
-    def q_no(end):                        # 결산월 기준 몇 분기인지 — 끝난 달로 센다 (빠진 분기가 있어도 뒤 분기가 밀리지 않게)
-        m, d = int(end[5:7]), int(end[8:10])
-        if d <= 10:                       # 52/53주 회계연도: 다음 달 초에 끝난 분기
-            m = 12 if m == 1 else m - 1
-        return ((m - fy_end_month - 1) % 12) // 3 + 1
-
     out = {}
     for fy, items in groups2.items():
-        items.sort()
-        for i, (end, val) in enumerate(items[:4]):
-            qn = q_no(end)
-            if (fy, qn) in out:           # 같은 분기 칸이 둘이면(드문 기간) 앞 순서대로
-                qn = i + 1
+        for end, val in sorted(items):
+            qn = numbers[end]
             out[(fy, qn)] = val
             QTAG[(kind, fy, qn)] = tagof.get(end)
             # 나중 공시가 그 분기를 25% 넘게 고쳐 적었으면(사업 분할·매각 후 기준) 표시한다 — 하니웰 2025·2026년 3분기
@@ -1188,6 +1222,56 @@ def blank_bad_revenue(rows):
     return n
 
 
+def reconcile_fourth_quarter(facts, periods, annual, quarters):
+    """연간·누적 9개월·단독 3개 분기의 계정과 금액이 모두 일치할 때만 차감한다."""
+    # 4분기 리스 수익(SCI)·부분 매출(TEVA)·비지배 포함 손익(HCI)은
+    # 연간 및 앞 세 분기와 같은 계정의 단독 분기 값이 아니다.
+    for key in ("rev", "ni"):
+        for fy, q in list(quarters[key]):
+            if q != 4:
+                continue
+            tags = {QTAG.get((key, fy, i)) for i in (1, 2, 3)}
+            tag = QTAG.get((key, fy, 4))
+            if len(tags) != 1 or None in tags or tag in tags:
+                continue
+            prior = tags.pop()
+            if (prior, tag) not in {
+                ("Revenues", "OperatingLeaseLeaseIncome"),
+                ("RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues"),
+                ("NetIncomeLoss", "ProfitLoss"),
+            }:
+                continue
+            values = annual_cands_of_tag(facts, prior, fy, periods)
+            if not values or values[-1][1] != annual[key].get(fy) or fy not in periods:
+                continue
+            # 누적 9개월 공시와 단독 분기 합을 공시 원단위로 대조한다.
+            first, last = periods[fy]
+            rows = facts["facts"]["us-gaap"][prior]["units"]["USD"]
+            subtotal = sum(quarters[key][fy, i] for i in (1, 2, 3))
+            if not any(r.get("start") == first and r.get("end") and 80 <= _days(r["end"], last) <= 100
+                       and r.get("form") in ("10-Q", "10-Q/A") and r.get("val") == subtotal for r in rows):
+                continue
+            rest = values[-1][1] - subtotal
+            if key == "rev":
+                if rest > 0 and quarters[key][fy, 4] < rest * .5 and len({v for _, v in values}) == 1:
+                    del quarters[key][fy, 4]  # 아래 같은 계정의 4분기 계산을 사용
+            else:
+                quarters[key][fy, 4] = rest
+
+
+# 10-K 손익계산서에 연결 영업이익이 없는 경우. GNW의 구 영업이익 태그도
+# 연결 기준과 일치하지 않아 2025년 상반기까지는 사용하지 않는다.
+DIRECT_OP_ONLY = {
+    1137774,  # PRU
+    91576,    # KEY
+    1564708,  # NWS / NWSA
+    22444,    # CMC
+    1108134,  # BBT
+    1276520,  # GNW
+    1400810,  # HCI
+}
+
+
 def collect_one(ticker, info):
     log("\n=== %s (%s) ===" % (ticker, info["name"]))
     ciks = info["cik"] if isinstance(info["cik"], list) else [info["cik"]]
@@ -1198,6 +1282,13 @@ def collect_one(ticker, info):
         patch_recent_filings(facts, ciks)
     except Exception as e:                # noqa: BLE001
         log("  ! 최근 공시 보충 실패: %r" % e)
+    # 거래 상대방 재무제표를 첨부한 Essential Utilities 8-K. 제출 회사가 같아도
+    # 첨부된 American Water의 매출·이익·자산·배당은 자사 자료가 아니다.
+    cik = int(ciks[-1] or 0)
+    if cik == 78128:
+        for node in facts.get("facts", {}).get("us-gaap", {}).values():
+            for unit, rows in node.get("units", {}).items():
+                node["units"][unit] = [r for r in rows if r.get("accn") != "0001193125-26-124163"]
     add_bank_revenue(facts)
     ent = facts.get("entityName")
     if ent:
@@ -1207,6 +1298,17 @@ def collect_one(ticker, info):
     periods = fiscal_periods(facts)
     A = {k: annual_series(facts, k, periods) for k in
          ("rev", "op", "ni", "assets", "liab", "equity", "dps", "shares", "divpaid")}
+    # 연결 영업이익 대신 투자펀드 손익, 세전·세후 손익이 섞였던 공시.
+    # 영업이익 행이 검증되지 않은 기간에는 기존 순이익 카드로 표시한다.
+    direct_only = cik in DIRECT_OP_ONLY
+    if direct_only:
+        # 영업이익으로 확인된 계정만 남긴다. 추후 정식 계정을 공시하면 자동 수집한다.
+        direct = facts.get("facts", {}).get("us-gaap", {}).get("OperatingIncomeLoss", {})
+        eligible = [r for r in direct.get("units", {}).get("USD", [])
+                    if r.get("form") in ("10-K", "10-K/A") and r.get("end")
+                    and (r.get("start"), r["end"]) == periods.get(fy_of(r["end"]))
+                    and not (cik == 1276520 and r["end"] <= "2025-06-30")]
+        A["op"] = {fy_of(r["end"]): r["val"] for r in sorted(eligible, key=lambda r: r.get("filed", ""))}
     A["shares"] = normalize_shares(A["shares"])
     for fy, v in recover_misdated_annual(facts).items():
         A["rev"].setdefault(fy, v)
@@ -1263,11 +1365,21 @@ def collect_one(ticker, info):
     QTAG.clear()
     Q4FILED.clear()
     QRESTATED.clear()
-    Q = {k: quarter_series(facts, k, fem) for k in ("rev", "op", "ni")}
+    change = CALENDAR_CHANGES.get(cik)
+    Q = {k: quarter_series(facts, k, fem, change) for k in ("rev", "op", "ni")}
+    if direct_only:
+        Q["op"] = {key: value for key, value in Q["op"].items()
+                   if QTAG.get(("op", *key)) == "OperatingIncomeLoss"
+                   and not (cik == 1276520 and key <= (2025, 2))}
+    interim = []
+    for fy, q in sorted(Q["rev"]):
+        if q > 4:
+            interim.append(dict(y=fy, q=q - 4, **{k: mil(Q[k].get((fy, q))) for k in Q}))
+    reconcile_fourth_quarter(facts, periods, A, Q)
     quarterly = []
     fys = sorted(set(k[0] for k in Q["rev"].keys()))[-5:]
     for fy in fys:
-        have = sorted(q for (y, q) in Q["rev"].keys() if y == fy)
+        have = sorted(q for (y, q) in Q["rev"].keys() if y == fy and q <= 4)
         for q in have:
             quarterly.append({"y": fy, "q": q, "rev": mil(Q["rev"].get((fy, q))),
                               "op": mil(Q["op"].get((fy, q))),
@@ -1344,6 +1456,8 @@ def collect_one(ticker, info):
         "currency": "USD",
         "unit": "백만달러",
         "fiscal": True,
+        **({"interim": interim} if interim else {}),
+        **({"calendar_change": change[0]} if change else {}),
         "fye": fem,                       # 결산월 (12가 아니면 카드에 'N월 결산' 표시)
         "updated": datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d"),
         "annual": annual,

@@ -53,7 +53,7 @@ def annual_issues(d):
     for row in d.get("annual") or []:
         y, value = row["p"], row.get("rev")
         # collect.py는 비12월 결산도 달력 분기로 저장한다. 같은 회계연도만 묶는다.
-        month = d.get("fy_end") or 12
+        month = row.get("end_month") or d.get("fy_end") or 12
         if month not in (3, 6, 9, 12):
             continue  # 분기 경계와 결산일이 다르면 달력 분기만으로 복원할 수 없다.
         end = int(y) * 4 + month // 3
@@ -88,6 +88,23 @@ def financial_issue(new, old):
                 m = (new["fy_end"] + row.get("fq", 0) * 3 - 1) % 12 + 1
                 if row.get("fq") not in (1, 2, 3, 4) or row.get("end_month") != m or row["q"] != (m + 2) // 3:
                     return "외화 공시 분기 종료월"
+    # 결산월 전환기 분기를 일반 회계연도와 섞어 합산하거나 잃지 않도록 별도로 확인한다.
+    if old.get("interim") or "interim" in new:
+        change = new.get("calendar_change")
+        if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", change or ""):
+            return "결산 전환 기준일 누락"
+        extra = new.get("interim") or []
+        if not extra or any(r.get("y") != int(change[:4]) or r.get("q") not in (1, 2, 3, 4)
+                            or (r["q"] - 1) * 3 < int(change[5:7]) or not positive(r.get("rev"))
+                            or any(r.get(k) is not None and (type(r[k]) not in (int, float) or
+                                   not isfinite(r[k])) for k in ("op", "ni")) for r in extra):
+            return "결산 전환 분기 확인"
+        if [r["q"] for r in extra] != sorted({r["q"] for r in extra}):
+            return "결산 전환 분기 중복 또는 역순"
+        if any(not any(r["y"] == prev["y"] and r["q"] == prev["q"] and
+                       all(prev.get(k) is None or r.get(k) is not None for k in ("op", "ni"))
+                       for r in extra) for prev in old.get("interim", [])):
+            return "이전 결산 전환 분기 누락"
     for row in new.get("quarterly") or []:
         if "ytd" not in row:
             continue

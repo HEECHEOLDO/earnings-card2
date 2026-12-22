@@ -704,8 +704,11 @@
     f.growth = p && p.rev > 0 && l.rev != null ? (l.rev / p.rev - 1) * 100 : null;
     // 상장사는 최근 4분기 합계로 — 회계연도가 다른 회사끼리(하이닉스 1~12월 · 마이크론 9~8월) 기간을 맞춘다
     var q = d.quarterly || [];
+    var changed = d.calendar_change && Number(d.calendar_change.slice(0, 4));
     function run(s) {                              // q[s..s+3] 가 이어진 4분기면 합계
       if (s < 0 || s + 4 > q.length) return null;
+      // 결산월 전환으로 실제 개월 수가 다른 기간을 12개월로 더하지 않는다.
+      if (changed && q[s].y <= changed && (q[s + 3].y > changed || (d.interim || []).length)) return null;
       for (var i = s + 1; i < s + 4; i++) {
         var a0 = q[i - 1], a1 = q[i];
         if (!(a1.y * 4 + a1.q === a0.y * 4 + a0.q + 1)) return null;
@@ -1453,6 +1456,6 @@
 })();
 </script>
 <script src="./health.js?v=1221r" defer></script>
-<script src="./card-ratio.js?v=1222h"></script>
+<script src="./card-ratio.js?v=1222i"></script>
 </body>
 </html>

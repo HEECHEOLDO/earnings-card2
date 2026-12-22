@@ -28,6 +28,29 @@ class PeriodTest(unittest.TestCase):
                 patch.object(C, "log"), patch.dict(C.LAST_FY_END):
             return C.collect_quarterly("test", 2026, [2025, 2024])
 
+    def test_november_close(self):
+        with patch.object(C, "fetch_fs", return_value=[{"rcept_no": "20260213002543"}]), \
+                patch.object(C, "pick_account", return_value=100000000), \
+                patch.object(C, "log"), patch.dict(C.LAST_FY_END):
+            q = C.collect_quarterly("00164706", 2026, [2025])
+            self.assertEqual(C.LAST_FY_END["00164706"], 11)
+            self.assertEqual([r["end_month"] for r in q], [2, 5, 8, 11])
+
+    def test_september_to_december(self):
+        full = dict(p=2025, rev=278.1, end_month=9, source="DART", transition={"receipt": "20260320000001"})
+        old = dict(annual=[full], quarterly=[dict(y=2025, q=4, rev=35.2)])
+        new = [dict(y=2026, q=1, rev=88.4)]
+        a, q = C.merge_seed_transition(old, [dict(p=2025, rev=35.2)], new)
+        self.assertEqual(a, [full])
+        self.assertEqual([r["rev"] for r in q], [35.2, 88.4])
+        with self.assertRaises(ValueError):
+            C.merge_seed_transition(dict(annual=[]), [dict(p=2025)], new)
+        with patch.object(C, "fetch_fs", return_value=[{"rcept_no": "20250512"}]), \
+                patch.object(C, "pick_account", return_value=100000000), \
+                patch.object(C, "log"), patch.dict(C.LAST_FY_END):
+            rows = C.collect_quarterly("00867478", 2027, [2025, 2026])
+            self.assertEqual([(r["y"],r["q"]) for r in rows], [(2026, i) for i in (1,2,3,4)])
+
     def test_march(self):
         # 3S의 2025년 3월 결산액에서 같은 사업연도의 9개월 누적만 뺀다.
         reports = {(2025, C.REPRT["YEAR"]): ("20250618000208", 29022184967),

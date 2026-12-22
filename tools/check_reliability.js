@@ -31,6 +31,25 @@ async function run(browser) {
     assert(!await page.locator('#card-canvas').isVisible());
   }
   for (const [tab, prefix, code] of [['index','','000660'],['us','us/','AAPL'],['unlisted','unlisted/','00100090']]) {
+    // 비율 변경으로 미리보기 PNG를 만드는 동안에도 CSV를 가로채면 안 된다.
+    test(tab+'.html', async page => {
+      await page.waitForSelector('#btn-png:enabled');
+      await page.waitForSelector('#tbl tbody tr');
+      await page.waitForSelector('#card-ratio');
+      const [file] = await Promise.all([page.waitForEvent('download'), page.evaluate(() => {
+        const ratio = document.querySelector('#card-ratio');
+        ratio.value = '11';
+        ratio.dispatchEvent(new Event('change'));
+        document.querySelector('#btn-csv').click();
+      })]);
+      assert.match(file.suggestedFilename(), /\.csv$/i);
+      assert.match(fs.readFileSync(await file.path(), 'utf8'), /매출/);
+      await file.delete();
+      await page.waitForFunction(() => {
+        const img = document.querySelector('img[alt="저장될 카드 미리보기"]');
+        return img && img.complete && img.naturalWidth > 0 && img.naturalWidth === img.naturalHeight;
+      });
+    });
     test(tab+'.html?code='+code, async page => {
       await blocked(page);
       await page.unroute('**/data/'+prefix+code+'.json');

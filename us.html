@@ -502,7 +502,32 @@
   /* ============================================================
      정규화 모델 — 카드와 대시보드가 동일하게 소비하는 형태
      ============================================================ */
-  var { buildSeries, maxCount } = window.createEarningsSeries('us', conv);
+  var series = window.createEarningsSeries('us', conv);
+  function displayQuarters(company) {
+    var regular = company.quarterly || [];
+    if (!company.interim || !company.interim.length) return regular;
+    var year = Number(company.calendar_change.slice(0, 4));
+    // 결산월 전환기의 실제 3개월은 보여 주되 끝난 회계연도 합계에는 넣지 않는다.
+    return regular.filter(x => x.y <= year).concat(
+      company.interim.map(x => Object.assign({ transition: true }, x)),
+      regular.filter(x => x.y > year)
+    ).slice(-10);
+  }
+  function buildSeries(company, period, count) {
+    var quarterly = period === 'quarterly';
+    var shown = quarterly ? displayQuarters(company) : [];
+    var input = quarterly ? Object.assign({}, company, { quarterly: shown }) : company;
+    var rows = series.buildSeries(input, period, count);
+    if (quarterly) {
+      shown.slice(-rows.length).forEach(function (q, i) {
+        if (!q.transition) return;
+        rows[i].label = q.y + '.' + (q.q * 3) + '월 말';
+        rows[i].short = q.q * 3 + '월';
+        rows[i].yearMark = q.y + '년';
+      });
+    }
+    return rows;
+  }
 
   function seriesSpec0(period, rows) {
     var won = function (v) { return Math.round(v).toLocaleString('ko-KR'); };
@@ -648,6 +673,11 @@
       out.chips = function (l, unit, rs) {
         return spec.chips(l, unit, rs).map(function (c, i) { return i === 0 ? { l: c.l, v: c.v, c: 'mid' } : c; });
       };
+      return out;
+    }
+    if (state.company && (state.period === 'annual' ? state.company.noOp : state.company.noOpQ)) {
+      out.bars = [{ key: 'bar1', label: '매출', color: 'mid' },
+                  { key: 'ni', label: '순이익', color: 'ni' }];
       return out;
     }
     out.bars = [{ key: 'bar1', label: '매출', color: 'mid' },
@@ -1069,7 +1099,9 @@
     var basisTxt = spec.basisFmt(last);
     if (rows.some(function (r) { return r.restated; })) basisTxt += '  ·  * 분할·매각 후 다시 적은 분기';
     // 12월 결산이 아닌 회사는 결산월을 밝힌다 — 스타벅스 '26 = 2025.10~2026.9 (이미 끝난 해), 나이키 '27 1분기 = 2026.6~8
-    var fye = state.company.fye;
+    var changed = state.company.calendar_change;
+    var fye = changed ? (parseInt(last.label, 10) > Number(changed.slice(0, 4))
+      ? 12 : Number(changed.slice(5, 7))) : state.company.fye;
     if (fye && fye !== 12 && state.period !== 'quarterly') basisTxt += '  ·  회계연도 ' + fye + '월 결산';
     // 기준은 왼쪽 아래 바닥 줄에 적는다 (위 기준 줄은 두지 않는다)
 
@@ -1169,7 +1201,9 @@
         ['연속 배당', st + '년']
       ];
     } else {
-      var q = company.quarterly, lq = q[q.length - 1], yoy = Earnings.previous(q, lq);
+      var q = displayQuarters(company), lq = q[q.length - 1], yoy = Earnings.previous(q, lq);
+      if (company.calendar_change && lq && lq.y <= Number(company.calendar_change.slice(0, 4)) + 1 &&
+          (lq.transition || lq.y > Number(company.calendar_change.slice(0, 4)))) yoy = null;
       items = [
         ['최근 분기 영업이익률', Earnings.pct(Earnings.margin(lq))],
         ['매출 YoY', Earnings.growth(lq && lq.rev, yoy && yoy.rev)],
@@ -1235,8 +1269,8 @@
            backgroundColor: colors.line, borderRadius: 3, yAxisID: 'y' },
          { type: 'line', label: '배당성향(%)', data: rows.map(function (r) { return r.payout; }),
            borderColor: colors.bar2, backgroundColor: colors.bar2, tension: .3, yAxisID: 'y1' }]
-      : [{ type: 'line', label: '영업이익률(%)',
-           data: rows.map(function (r) { return r.line == null ? null : +r.line.toFixed(1); }),
+      : [{ type: 'line', label: spec.line.label + '(%)',
+           data: rows.map(function (r) { var v = r[spec.line.key]; return v == null ? null : +v.toFixed(1); }),
            borderColor: colors.line, backgroundColor: colors.line, tension: .3, yAxisID: 'y' }];
 
     chart2 = new Chart(document.getElementById('chart2'), {
@@ -1256,6 +1290,7 @@
 
   function renderTable(rows, spec, period, unit) {
     var t = document.getElementById('tbl');
+    var noOp = period === 'annual' ? state.company.noOp : state.company.noOpQ;
     var head, body;
     if (period === 'dividend') {
       // 배당 탭의 막대는 달러(주당)라 unit 이 '달러'다.
@@ -1273,8 +1308,8 @@
       body = rows.map(function (r) {
         return ['<td>' + r.label + '</td>',
           '<td>' + fmtAmount(r.bar1, unit) + '</td>',
-          '<td>' + fmtAmount(r.bar2, unit) + '</td>',
-          '<td>' + r.margin.toFixed(1) + '%</td>',
+          '<td>' + (noOp ? '-' : fmtAmount(r.bar2, unit)) + '</td>',
+          '<td>' + (noOp ? '-' : r.margin.toFixed(1) + '%') + '</td>',
           '<td>' + usd(r.dps) + '</td>',
           '<td>' + payoutText(r) + '</td>'].join('');
       });
@@ -1283,7 +1318,7 @@
       body = rows.map(function (r) {
         return ['<td>' + r.label + '</td>',
           '<td>' + fmtAmount(r.bar1, unit) + '</td>',
-          '<td>' + fmtAmount(r.bar2, unit) + '</td>',
+          '<td>' + (noOp ? '-' : fmtAmount(r.bar2, unit)) + '</td>',
           '<td>' + fmtAmount(r.ni, unit) + '</td>',
           '<td>' + (r.line == null ? '-' : r.line.toFixed(1) + '%') + '</td>'].join('');
       });
@@ -1852,10 +1887,10 @@
       line = function (r) { return [r.label, r.dps, r.payout, r.ni].join(','); };
     } else if (state.period === 'annual') {
       head = ['회계연도', '매출', '영업이익', '순이익', 'DPS($)', '배당성향(%)'];
-      line = function (r) { return [r.label, r.bar1, r.bar2, r.ni, r.dps, r.payout].join(','); };
+      line = function (r) { return [r.label, r.bar1, state.company.noOp ? null : r.bar2, r.ni, r.dps, r.payout].join(','); };
     } else {
       head = ['분기', '매출', '영업이익', '순이익', '영업이익률(%)'];
-      line = function (r) { return [r.label, r.bar1, r.bar2, r.ni, r.line == null ? '' : r.line.toFixed(1)].join(','); };
+      line = function (r) { return [r.label, r.bar1, state.company.noOpQ ? null : r.bar2, r.ni, r.line == null ? '' : r.line.toFixed(1)].join(','); };
     }
     var lines = [head.join(',')];
     rows.forEach(function (r) { lines.push(line(r)); });
@@ -1881,6 +1916,6 @@
 </script>
 <script src="./allsearch.js?v=1209n"></script>
 <script src="./health.js?v=1221r" defer></script>
-<script src="./card-ratio.js?v=1222h"></script>
+<script src="./card-ratio.js?v=1222i"></script>
 </body>
 </html>
