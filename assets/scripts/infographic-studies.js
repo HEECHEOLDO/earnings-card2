@@ -255,21 +255,20 @@
     const baseDca = 'SPY · 원화 · 세전 모의실험';
     if (i === 37) {
       unit('2013~2025년', baseDca);
-      label(L, 442, '10년 적립 구간 37개');
-      rt(R, 442, '월 납입액', 30, G);
-      sep(481);
-      const z = [0, 9, 18, 27, 36],
-        txt = ['최소', '하위 25%', '중앙값', '상위 25%', '최대'];
-      z.forEach((j, k) => {
-        const y = 542 + k * 106,
-          u = a[j][0],
-          c = k === 2 ? green : blue;
-        t(L, y, txt[k], 36);
-        rect(310, y - 21, (391 * u) / last[0], 42, c, 5);
-        rt(R, y, num(u) + '원', 38, k === 2 ? green : W, 260);
+      // 한 달 간격으로 시작한 구간을 월 납입액 순으로 정렬한 자료.
+      const mid = Math.floor(a.length / 2);
+      ct(C, 460, '10년씩 적립한 ' + a.length + '개 구간의 중앙값', 34, soft, 850);
+      ct(C, 565, '월 ' + num(a[mid][0]) + '원', 102, green, 860, 900);
+      a.forEach(([v], j) => {
+        const height = (262 * v) / last[0];
+        const color = j === mid ? green : j === 0 || j === a.length - 1 ? blue : gray;
+        rect(pos(j, a.length, 115, 965) - 8, 927 - height, 16, height, color, 4);
       });
-      sep(1040);
-      note('월말 매수·분배금 재투자 · 시작은 한 달 간격', 1106);
+      line(L, 928, R, 928);
+      t(L, 977, '최소  ' + num(a[0][0]) + '원', 34);
+      rt(R, 977, '최대  ' + num(last[0]) + '원', 34);
+      sep(1036);
+      note('시작 월을 한 달씩 이동 · 월말 매수 · 분배금 재투자', 1104);
     }
     if (i === 38) {
       unit('2025년 말 목표', baseDca);
@@ -323,17 +322,22 @@
     }
     if (i === 41) {
       unit('2013~2025년', 'SPY · 월수익률 · 분배금 재투자');
-      label(L, 446, '달러 기준');
-      label(428, 446, '원화 기준');
-      rt(R, 446, '156개월 중', 30, G);
-      sep(485);
-      ['++', '+-', '-+', '--'].forEach((k, j) => {
-        let y = 550 + j * 130;
-        [L, 428].forEach((x, k0) => t(x, y, k[k0] === '+' ? '▲ 수익' : '▼ 손실', 37, k[k0] === '+' ? red : blue));
-        rt(R, y, h[k] + '개월', 40);
-        rect(L, y + 42, (880 * h[k]) / a.length, 11, j === 1 || j === 2 ? gold : gray, 3);
+      ct(C, 461, a.length + '개월 중 손익이 뒤집힌 기간', 34, soft, 850);
+      ct(C, 564, h['+-'] + h['-+'] + '개월', 104, W, 850, 900);
+      // 각 열은 한 해, 각 행은 1~12월. 두 통화의 손익 방향이 다른 달만 강조한다.
+      const years = [...new Set(a.map(([date]) => date.slice(0, 4)))];
+      const x = (j) => pos(j, years.length, 131, 949);
+      a.forEach(([date, , , k]) => {
+        const color = k === '+-' ? blue : k === '-+' ? red : gray;
+        const month = Number(date.slice(5, 7)) - 1;
+        rect(x(years.indexOf(date.slice(0, 4))) - 23, 660 + month * 21, 46, 16, color, 3);
       });
-      summary('손익이 바뀐 달', h['+-'] + h['-+'] + '개월', gold);
+      years.forEach((year, j) => ct(x(j), 948, short(year), 26, G, 61));
+      sep(989);
+      key(L, 1040, blue, '달러 수익 → 원화 손실', 365);
+      rt(R, 1040, h['+-'] + '개월', 34, blue);
+      key(L, 1113, red, '달러 손실 → 원화 수익', 365);
+      rt(R, 1113, h['-+'] + '개월', 34, red);
     }
     if (i === 42) {
       unit('단위 · 만 원', 'SPY · 연 600만 원 · 모의실험');
@@ -651,35 +655,22 @@
       note('두 이익을 각각 매출로 나눠 비교');
     }
     if (i === 57) {
-      unit('단위 · 억 원', 'SPY 원화 · 월말 150만 원 인출 모의실험');
-      dual('실제 월별 순서', '월수익률 역순');
+      unit('13년 모의실험', 'SPY 원화 · 월말 150만 원 인출');
+      ct(C, 460, '수익률 순서만 바꿨을 때 잔액 차이', 34, soft, 850);
+      ct(C, 564, '약 ' + man(Math.abs(last[1] - last[2])), 98, W, 850, 900);
       axes(
-        190,
-        931,
-        522,
-        940,
-        0,
-        18,
-        [0, 5, 10, 15, 18],
+        192, 926, 669, 924, 0, 18, [0, 6, 12, 18],
         [0, 3, 6, 9, 13].map((n) => [n / 13, n ? n + '년' : '시작']),
+        (v) => v + '억',
       );
       [1, 2].forEach((j) =>
-        plot(
-          a.map((r) => r[j] / 1e8),
-          j === 1 ? blue : green,
-          190,
-          931,
-          522,
-          940,
-          0,
-          18,
-          6,
-          true,
-        ),
+        plot(a.map((r) => r[j] / 1e8), j === 1 ? blue : green, 192, 926, 669, 924, 0, 18, 7),
       );
-      sep(1044);
-      t(L, 1107, eok(last[1]), 44, blue);
-      t(545, 1107, eok(last[2]), 44, green);
+      sep(1010);
+      key(L, 1063, blue, '실제 순서');
+      key(552, 1063, green, '역순');
+      t(L, 1127, eok(last[1]), 46, blue);
+      t(552, 1127, eok(last[2]), 46, green);
     }
     if (i === 58) {
       unit('2013~2025년', '3억 원 · SPY 원화 · 모의실험');
