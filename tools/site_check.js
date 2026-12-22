@@ -103,6 +103,21 @@ function analyze() {   // 페이지 안에서: 보이는 카드마다 비었는�
         const g = c.getContext('2d'), seen = new Set();
         for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const d = g.getImageData((i + .5) * c.width / 8 | 0, (j + .5) * c.height / 8 | 0, 1, 1).data; seen.add(d.join(',')); }
         blank = seen.size <= 2;
+        // 단색 바탕의 선 차트나 표는 8×8 표본이 모두 빈 여백에 떨어질 수 있다.
+        // 의심될 때만 제목·바닥글을 제외한 본문을 다시 읽고 실제 대비가 있는 여러 줄을 찾는다.
+        if (blank) {
+          let hits = 0;
+          for (let i = 0; i < 48 && hits < 3; i++) {
+            const y = Math.floor(c.height * (0.26 + (i + 0.5) * 0.55 / 48));
+            const row = g.getImageData(0, y, c.width, 1).data;
+            let pixels = 0;
+            for (let j = 4; j < row.length; j += 4) {
+              const contrast = Math.max(...[0, 1, 2, 3].map(k => Math.abs(row[j+k] - row[k])));
+              if (contrast >= 48 && ++pixels >= 4) { hits++; break; }
+            }
+          }
+          blank = hits < 3;
+        }
       } catch (e) { /* 다른 출처 그림 */ }
       const T = (window.__texts || []).filter(t => t.c === c && t.s.trim() && t.al > 0.05 && !t.rot);
       // 같은 자리에 두 번 그린 글(그림자·테두리)은 하나로

@@ -135,6 +135,18 @@ async function run(browser) {
   test('about:blank', async page => {   // 목록의 비동기 응답과 분리해 캔버스만 검사한다.
     await page.setContent('<canvas width="500" height="500"></canvas>');
     await page.evaluate(init);
+    await page.evaluate(() => {
+      const g = document.querySelector('canvas').getContext('2d');
+      g.fillRect(0, 0, 500, 500);
+      g.fillStyle = '#fff';
+      g.fillText('제목만 있는 카드', 25, 50);
+    });
+    assert.equal((await page.evaluate(analyze))[0].blank, true);
+    await page.evaluate(() => {
+      const g = document.querySelector('canvas').getContext('2d');
+      for (let i = 0; i < 5; i++) g.fillRect(110 + i * 60, 200, 7, 150);
+    });
+    assert.equal((await page.evaluate(analyze))[0].blank, false);
     async function latest(...labels) {
       await page.evaluate(labels => {
         const ctx = document.querySelector('canvas').getContext('2d');

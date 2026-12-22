@@ -76,6 +76,14 @@
   .pick>b{width:100%}
   .pick small{padding-left:0}
   #kinds{flex-direction:column;gap:8px!important;width:100%}
+  #finance-open{min-height:44px}
+  #opts.finance-options ~ small{display:none}
+  #finance-open[hidden],#finance-credit[hidden]{display:none}
+  #opts.finance-options{width:100%;min-width:0;margin-top:0}
+  .finance-options select{width:100%;min-width:0;height:43px;padding:0 10px;border:1px solid var(--border-strong);background:var(--surface);border-radius:8px;color:var(--text);font:inherit;font-size:16px}
+  .finance-nav{width:100%;display:flex;align-items:center;justify-content:space-between;color:var(--text-soft);font-size:14px;font-variant-numeric:tabular-nums}
+  .finance-nav .chip{min-height:44px;font-size:15px;width:32%}
+  #finance-credit{color:var(--text-soft);font-size:13px}
   .igsearch{position:relative;width:100%}
   .igsearch input{width:100%;box-sizing:border-box;height:44px;font-family:inherit;font-size:15px;color:var(--text);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:0 14px}
   .igsearch input:focus{outline:none;border-color:var(--accent)}
@@ -289,7 +297,8 @@
 
   <div class="pick">
     <b style="width:100%">인포그래픽</b>
-    <div class="igsearch"><input type="text" id="igq" placeholder="카드 이름으로 찾기 (눌러서 전체 보기)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="인포그래픽 카드 찾기"><ul id="igsug" role="listbox"></ul></div>
+    <div class="igsearch"><input type="text" id="igq" placeholder="카드·회사명으로 찾기 (눌러서 전체 보기)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="인포그래픽 카드 찾기"><ul id="igsug" role="listbox"></ul></div>
+    <button type="button" class="chip" hidden id="finance-open">기업 재무 136장 보기 ›</button>
     <div class="presets" id="kinds" role="group" aria-label="인포그래픽 종류" style="display:flex;flex-wrap:wrap;gap:6px"></div>
     <div id="opts" role="group" aria-label="세부 선택" hidden></div>
     <small style="padding-left:0">사이트에 모인 시가총액·실적·지수·수익률·주주·포트폴리오 자료로 그린 그림 카드예요. 열 때마다 최신 자료로 다시 계산하고, 제목도 숫자에 맞춰 바뀝니다.</small>
@@ -305,6 +314,7 @@
       <button class="btn" id="c-reset">처음 글로 되돌리기</button>
       <button class="btn btn-primary" id="c-dl">PNG 내려받기 (3240×4050)</button>
       <p class="hint" id="c-hint"></p>
+      <a id="finance-credit" hidden href="./docs/finance-sources.html" target="_blank" rel="noopener">재무 자료와 사진 출처 · 이용 조건</a>
     </div>
   </div>
 
@@ -323,7 +333,9 @@
 <script src="./assets/scripts/infographic-invest.js?v=1221invest"></script>
 <script src="./assets/scripts/infographic-invest-draw.js?v=1221invest"></script>
 <script src="./assets/scripts/infographic-studies.js?v=1222i"></script>
-<script src="./infographic-data.js?v=1222h"></script>
+<script src="./assets/scripts/infographic-finance.js?v=1223a"></script>
+<script src="./assets/scripts/infographic-finance-draw.js?v=1223a"></script>
+<script src="./infographic-data.js?v=1223a"></script>
 <script src="./health.js?v=1221r" defer></script>
 <script src="./card-ratio.js?v=1222i"></script>
 </body>

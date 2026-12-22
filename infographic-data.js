@@ -2283,6 +2283,7 @@
       ['투자·주주', ['quilt', 'growth', 'waffle', 'gurucommon', 'legends', 'holders', 'owners']], ['앱 사용', ['appusers', 'apptime', 'apppercap']], ['웹 점유율', ['scai', 'scai3', 'scyoy', 'scsearch', 'scsearch3', 'scvendor', 'scmobileos', 'scbrowser', 'scsocial', 'scplatform']], ['경제·생활', ['krdash', 'usdash', 'exportboard', 'exportitem', 'kconsumer', 'rates', 'fedpath', 'inflation', 'goldkrw', 'commod', 'race1y', 'travel']]], gbox = {};
     if (!ONLY && window.HistoryCards) window.HistoryCards.install({ cards: CARDS, menu: GRP, read: JJ, img: img, titlesById: TITLE });
     if (!ONLY && window.InvestmentCards) window.InvestmentCards.install({ cards: CARDS, menu: GRP, read: JJ, img: img, market: D, titlesById: TITLE });
+    if (!ONLY && window.FinanceCards) window.FinanceCards.install({ cards: CARDS, menu: GRP, read: JJ, img: img });
     if (ONLY) bar.style.display = 'none';
     GRP.forEach(function (g) { var d = document.createElement('div'); d.className = 'kgrp'; d.innerHTML = '<span>' + g[0] + '</span>'; bar.appendChild(d); g[1].forEach(function (id) { gbox[id] = d; }); });
     CARDS.forEach(function (c) {
@@ -2318,13 +2319,19 @@
       var render = function () {
         var q = qi.value.trim().toLowerCase().replace(/\s+/g, ''), all = items();
         shown = q ? all.filter(function (x) { return (x.n + x.g + x.t).toLowerCase().replace(/\s+/g, '').indexOf(q) >= 0; }) : all;
+        if (q && window.FinanceCards) {
+          var detail = window.FinanceCards.list.filter(function (r) {
+            return (r.label + ' ' + r.terms).toLowerCase().replace(/\s+/g, '').includes(q) || String(r.id) === q;
+          }).map(function (r) { return { id: 'finance', code: r.code, n: r.label, ic: '', g: '기업 재무' }; });
+          shown = detail.concat(shown);
+        }
         var html = '', lastG = '';
         if (!q) html += '<li class="head">' + all.length + '가지 카드 · 이름으로 찾기</li>';
-        shown.forEach(function (x, i) { if (x.g !== lastG) { html += '<li class="grp">' + esc(x.g) + '</li>'; lastG = x.g; } html += '<li role="option" data-i="' + i + '"' + (i === hi ? ' aria-selected="true"' : '') + (x.id === cur ? ' class="on"' : '') + '><span><span class="ic" aria-hidden="true">' + x.ic + '</span> ' + esc(x.n) + '</span></li>'; });
+        shown.forEach(function (x, i) { if (x.g !== lastG) { html += '<li class="grp">' + esc(x.g) + '</li>'; lastG = x.g; } html += '<li role="option" data-i="' + i + '"' + (i === hi ? ' aria-selected="true"' : '') + (x.id === cur && (!x.code || sel[x.id] === x.code) ? ' class="on"' : '') + '><span><span class="ic" aria-hidden="true">' + x.ic + '</span> ' + esc(x.n) + '</span></li>'; });
         if (!shown.length) html = '<li class="empty">찾는 카드가 없어요</li>';
         sg.innerHTML = html; sg.style.display = 'block';
       };
-      var choose = function (i) { var x = shown[i]; if (!x) return; qi.value = ''; qi.placeholder = x.ic + ' ' + x.n + ' (눌러서 다른 카드)'; sg.style.display = 'none'; qi.blur(); pick(x.id); };
+      var choose = function (i) { var x = shown[i]; if (!x) return; qi.value = ''; qi.placeholder = x.ic + ' ' + x.n + ' (눌러서 다른 카드)'; sg.style.display = 'none'; qi.blur(); if (x.code) sel[x.id] = x.code; pick(x.id); };
       qi.addEventListener('focus', function () { hi = -1; render(); });
       qi.addEventListener('input', function () { hi = shown.length ? 0 : -1; render(); hi = shown.length ? 0 : -1; render(); });
       qi.addEventListener('keydown', function (e) {
@@ -2346,6 +2353,14 @@
     function drawOpts(c) {
       if (typeof c.opts === 'function' && !_qv) QIDX().then(function () { if (cur === c.id) drawOpts(c); });   // 회사 목록은 실적 자료가 있는 회사만 — 목록을 받으면 다시 그린다
       var box = $('opts'), list = optsOf(c); box.innerHTML = ''; box.hidden = !list;
+      var finance = c.id === 'finance';
+      box.classList.toggle('finance-options', finance);
+      if ($('finance-open')) $('finance-open').hidden = finance;
+      if ($('finance-credit')) $('finance-credit').hidden = !finance;
+      if (finance) {
+        window.FinanceCards.controls(box, sel[c.id], function (code) { sel[c.id] = code; pick(c.id); });
+        return;
+      }
       if (!list) return;
       if ((ONLY && c.id === 'sankey') || c.co) {   // 회사가 많아서 (돈의 흐름 · 회사 고르는 인포그래픽) 국내/해외/비상장 + 찾기 + 고르기 상자
         var mk = sel.__mk || 'all';                // 찾는 범위: 전체(기본) · 국내 · 해외 · 비상장
@@ -2427,6 +2442,7 @@
         r.o.h2 = ''; r.o.note = ''; r.o.src = r.noSrc ? '' : r.src || (p.length === 3 ? "'" + p[0].slice(2) + '년 ' + (+p[1]) + '월 ' + (+p[2]) + '일 ' + (r.tail || '종가 기준') : '');
         cv.parentElement.classList.remove('no-data');
         $('c-dl').disabled = false;
+        if (r.fn === 'finance' && OV) r.o.paintBack = function (g) { OV.paintBack(g); };
         last = r; last.name = c.name + (list ? '_' + list.filter(function (o) { return o[0] === sel[id]; })[0][1] : '');
         if (!r.auto) r.auto = { k: '', h: (EMOJI[id] ? EMOJI[id] + ' ' : '') + (TITLE[id] ? TITLE[id](list ? sel[id] : undefined, r) : r.o.h1) };   // 빨간 윗줄은 쓰지 않는다 · 앞에 이모지
         r.auto.src = r.o.src;
@@ -2498,13 +2514,14 @@
     $('c-dl').addEventListener('click', function () {
       if (!last) return;
       if (last.skey) keep(last.skey, last.o.h1 !== last.auto.h ? { h: last.o.h1, base: last.auto.h } : null);   // 고친 제목으로 받았으면 기억 · 기본 제목이면 지운다
-      window.CARD_RATIO_TB = last.fn === 'study' ? 314 : 285;
-      window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi)$/.test(last.fn) ? 1 : 0;
+      window.CARD_RATIO_TB = /^(study|finance)$/.test(last.fn) ? 314 : 285;
+      window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi|finance)$/.test(last.fn) ? 1 : 0;
       window.CARD_RATIO_FLEX = /^(bars|waffle|radial|compare|calendar|growth|line|lines|columns|multiples|hist|butterfly|heatgrid|underwater|scatter|slope|range|tiles|timedots|oneline|diag|swing|logowall|logostack|yrbars|legendmap)$/.test(last.fn);   // 축이 있는 그림(막대·선·열지도 등): 넓은 비율에서 글자는 그대로, 그림만 오른쪽 끝까지 넓힌다 · 원·네모 칸 그림은 펼치지 않는다 (CAP)
       var mk = function () { var cv = document.createElement('canvas'); cv.width = 1080 * 3; cv.height = 1350 * 3; var gg = cv.getContext('2d'); gg.scale(3, 3); window.__vc[last.fn](gg, last.o); if (OV) OV.paintFront(gg); return [cv, gg]; };
       var mm = mk();
       if (window.CardRatio && window.CardRatio.overlap(mm[1])) { window.CARD_RATIO_NOBOOST = 1; try { mm = mk(); } finally { window.CARD_RATIO_NOBOOST = 0; } }   // 넓은 비율에서 키운 글자가 겹치면 키우지 않고 다시 그린다
-      var big = mm[0], fname = '돈굴돈굴_' + last.name + '_' + D.asof + '.png';   // 받는 사이 다른 카드로 바꿔도 이름이 남게
+      var suffix = last.fn === 'finance' ? last.auto.src.replace(/ 기준$/, '') + '_' + mm[0].width + 'x' + mm[0].height : D.asof;
+      var big = mm[0], fname = '돈굴돈굴_' + (last.fn === 'finance' ? last.name.replace(/[?*:/\\<>|"]/g, '') : last.name) + '_' + suffix + '.png';   // 받는 사이 다른 카드로 바꿔도 이름이 남게
       big.toBlob(function (blob) {
         if (!blob) { alert('그림을 만들지 못했습니다. 새로고침 후 다시 눌러 주세요.'); return; }
         var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
@@ -2523,8 +2540,8 @@
         duration: function (v) { return 0.6 + v.dur + v.hold; },
         wipe: function (t, v) { return ease(window.CardVideo.prog(t, 0.6, v.dur)); },
         draw: function (g, t, v, mode) {
-          window.CARD_RATIO_TB = last.fn === 'study' ? 314 : 285;
-          window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi)$/.test(last.fn) ? 1 : 0; window.CARD_RATIO_FLEX = false;
+          window.CARD_RATIO_TB = /^(study|finance)$/.test(last.fn) ? 314 : 285;
+          window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi|finance)$/.test(last.fn) ? 1 : 0; window.CARD_RATIO_FLEX = false;
           var T0 = window.__vcTitle, F0 = window.__vcFoot, clipped = 0;
           if (mode === 'blank') {                      // 제목·바닥 글만: 제목을 그린 뒤부터 바닥 글 전까지 아무것도 안 보이게
             window.__vcTitle = function (X) { var r = T0.apply(this, arguments); if (X === g && !clipped) { X.save(); X.beginPath(); X.rect(0, 0, 0, 0); X.clip(); clipped = 1; } return r; };
@@ -2550,6 +2567,11 @@
       else showCount();
       window.__ig = { ids: function () { return CARDS.map(function (c) { var l = optsOf(c); return [c.id, l ? l.map(function (o) { return o[0]; }) : null, c.name, l ? l.map(function (o) { return o[1]; }) : null, (GRP.filter(function (g) { return g[1].indexOf(c.id) >= 0; })[0] || [''])[0], !!c.draft]; }); }, go: function (k, o) { if (o != null) sel[k] = o; pick(k); } };   // 점검 도구용 (카드·선택지 목록)
       var qs = new URLSearchParams(location.search), k0 = qs.get('k'); if (qs.get('o')) sel[k0] = qs.get('o'); if (k0 && (qs.get('n') || qs.get('ord'))) { CFG[k0] = {}; if (qs.get('n')) CFG[k0].n = +qs.get('n'); if (qs.get('ord')) CFG[k0].ord = qs.get('ord'); }   // 세부 설정을 주소로도 (확인용)
+      if (!ONLY && $('finance-open') && window.FinanceCards) {
+        $('finance-open').textContent = '기업 재무 ' + window.FinanceCards.list.length + '장 보기 ›';
+        $('finance-open').hidden = false;
+        $('finance-open').onclick = function () { pick('finance'); };
+      }
       pick(ONLY || (CARDS.some(function (c) { return c.id === k0 && c.id !== 'sankey'; }) ? k0 : CARDS[0].id));
       // 경제·생활 카드는 자료가 아직 안 모인 게 있을 수 있다 → 미리 그려 보고 안 되면 단추를 숨긴다
       CARDS.forEach(function (c) {
