@@ -1,4 +1,12 @@
-# 돈굴돈굴 · 재무 카드 124장
+# 돈굴돈굴 · 재무 카드 136장
+
+## 추가 시안 12장
+
+[125~128　하루 매출과 순이익](fresh/part1.jpg) · [129~132　수익성의 반전](fresh/part2.jpg) · [133~136　성장률과 규모](fresh/part3.jpg)
+
+[12장 PDF](fresh/12.pdf) · [원본 PNG 모음](fresh/cards.zip) · [계산 근거](sources.md) · [기존 시안 수정 예시 3장](mobile/clean.jpg)
+
+## 기존 124장
 
 [휴대폰에서 먼저 볼 5장](series/first.jpg) · [추천 10장](series/picks.jpg) · [기업 비교 아이디어 2,400개](ideas.xlsx)
 
@@ -11,7 +19,7 @@
 
 ## 기존 24장 · 제목과 숫자 수정본
 
-[한눈에 보기](overview.jpg) · [PDF](finance.pdf) · [원본 PNG](originals.zip) · [두 줄 제목 전후 비교](titles.md)
+[한눈에 보기](overview.jpg) · [PDF](finance.pdf) · [원본 PNG](originals.zip) · [124장 제목 전후 비교](titles.md)
 
 [01~06](mobile/part1.jpg) · [07~12](mobile/part2.jpg) · [13~18](mobile/part3.jpg) · [19~24](mobile/part4.jpg)
 
