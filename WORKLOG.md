@@ -11,6 +11,11 @@
 
 ## 기록
 
+### 2026-12-24 · Codex · Pages 문서 배포의 저장소 정보 의존 제거
+
+- fix/actions-retry-1224, 기준 df3b4fb7. [실패 1](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51093211272)과 [실패 2](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51112466495)는 Jekyll 문서 처리 중 저장소 정보 API가 503을 반환했다. _config.yml에 제목과 설명, 기존 주소를 지정하고 Primer의 저장소 부가 정보 조회도 비활성화한다. Jekyll 자체와 기존 문서 경로는 유지한다.
+- metadata 2.16.1의 제목·설명 기본 처리 및 Primer 0.6.0 템플릿 확인. 설정 구문과 로컬 메타데이터 시험 통과, 정적 HTML·JS·데이터는 변경하지 않았다. GitHub 서비스 장애 자체는 재현하지 못했다. 배포 후 실제 홈페이지와 문서 확인 예정. 복구는 git revert 605ae258.
+
 ### 2026-12-23 · Codex · 정규장 재수집과 국내 실적 공시 대조
 
 - 브랜치 fix/kr-market-v3-1223, 기준 4e29b906. [재현 조건·근거·70개사 공시](docs/recovery-20261223.md). krx_close.py는 예비 수집에서 공식 파일만 고쳐 일봉·주봉·기준점이 뒤처지던 경로를 보완했다. 가격·일자·수정 기준을 확인한 부분만 동기화한다. collect_rank.py와 함께 수신 실패를 정상 변경 없음과 분리하고 포털 오류 코드를 선별했다.
