@@ -44,7 +44,7 @@ async function run() {
     windowMock.__vc[res.fn](ctx, res.o);
     assert(text.length > 1 && !text.some((t) => /undefined|null|Infinity|NaN|\d\.\d\d/.test(t)), id);
   }
-  assert.equal(seen.size, 136);
+  assert.equal(seen.size, 144);
   const change = (mutate) =>
     setup((name) => {
       const d = read(name);
@@ -77,6 +77,32 @@ async function run() {
   assert.equal(next.o.year, 2026);
   assert.equal(next.o.D.KO[1][0], current.o.D.KO[1][0] + 1);
   assert.equal((await change(future).build('129')).o.year, 2025);
+  for (const id of ['137', '138', '139', '140', '141', '142']) {
+    assert.equal((await change(future).build(id)).o.year, 2026);
+    await assert.rejects(change((d) => (d.unit = '달러')).build(id));
+  }
+  const q4 = (d) => {
+    d.quarterly = d.quarterly.filter((r) => r.y < 2026 || (r.y === 2026 && r.q <= 3));
+    const prior = d.quarterly.find((r) => r.y === 2025 && r.q === 4);
+    d.quarterly.push({ ...prior, y: 2026, op: 1234 });
+  };
+  for (const id of ['143', '144']) {
+    const single = await change((d) => {
+      q4(d);
+      if (d.code === '000660') d.quarterly.pop();
+    }).build(id);
+    assert.equal(single.src, '2026년 3분기 기준');
+    const both = await change(q4).build(id);
+    assert.equal(both.src, '2026년 4분기 기준');
+    assert.equal(both.o.D['005930'][1][1], 1234);
+    for (const mutate of [
+      (d) => (d.fy_end = 9),
+      (d) => (d.quarterly.at(-1).op = null),
+      (d) => (d.quarterly.at(-1).end_month = 9),
+      (d) => d.quarterly.push({ ...d.quarterly.at(-1) }),
+      (d) => (d.quarterly = d.quarterly.filter((r) => r.y !== 2025 || r.q !== 4)),
+    ]) await assert.rejects(change((d) => { q4(d); mutate(d); }).build(id));
+  }
   console.log('기업 재무', seen.size, '장, 결측·중복·단위·결산 기간 및 갱신 검사 통과');
 }
 run().catch((error) => {

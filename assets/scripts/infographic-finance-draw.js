@@ -1,7 +1,7 @@
 // 기업 재무 카드. 화면 미리보기와 모든 해상도의 PNG가 같은 좌표와 계산식을 사용한다.
 (function () {
   'use strict';
-  function draw(x, { id, keys, names, D, img, year, h1, src, paintBack }) {
+  function draw(x, { id, keys, names, D, img, year, quarter, h1, src, paintBack }) {
     const k = keys[0],
       pool = keys;
     const dark = window.CardTheme.isDark();
@@ -13,7 +13,7 @@
     if (paintBack) paintBack(x);
     x.fillStyle = '#101216';
     const branded =
-      [2, 3, 4, 6, 11, 12, 22, 131, 135].includes(id) ||
+      [2, 3, 4, 6, 11, 12, 22, 131, 135, 137, 141].includes(id) ||
       (id >= 35 && id <= 54) ||
       (id >= 95 && id <= 104) ||
       (id >= 115 && id <= 124);
@@ -1155,33 +1155,155 @@
 
           return;
         }
-        // 하루 평균
+        // 동일한 0 기준선에서 하루 평균 순이익을 비교한다.
         case 127: {
-          [gg, am, mt].forEach((k, i) => {
-            let y = 435 + i * 232;
-            row(k, y, money(ni(k) / dayCount), [M, Y, B][i]);
-            bar(y + 68, ni(k) / ni(gg), [M, Y, B][i]);
+          const sorted = keys.slice().sort((a, b) => ni(b) - ni(a));
+          const lead = ni(sorted[0]);
+          sorted.forEach((sym, i) => {
+            const cx = 249 + i * 291, height = 390 * ni(sym) / lead, color = colors[sym];
+            mid(money(ni(sym) / dayCount), cx, 863 - height, 47, color, 900, 275);
+            box(cx - 93, 910 - height, 186, height, color, 9);
+            logo(sym, cx, 981, 80);
+            mid(names[sym], cx, 1067, 40);
           });
-
+          line(105, 911, 975, 911);
           return;
         }
-        // 달력 환산
+        // 1칸이 하루인 달력. 제목과 금액은 그대로 두고 답을 눈에 먼저 띄게 한다.
         case 128: {
-          const days = (rv(nf) / rv(am)) * dayCount;
-          ids([nf], 249, 423, 94);
-          t('넷플릭스', 317, 422, 39);
-          rt(money(rv(nf)), 941, 422, 47);
-          ids([am], 249, 563, 94);
-          t('아마존 하루 평균', 317, 563, 39);
-          rt(money(rv(am) / dayCount), 941, 563, 47, Y);
+          const days = rv(nf) / rv(am) * dayCount;
+          if (days > 28) throw Error('달력 범위 초과');
+          t('약 ' + f(days, 0) + '일', 100, 516, 114, Y, 900, 'left', 375);
           for (let i = 0; i < 28; i++) {
-            let a = 112 + (i % 14) * 62,
-              b = 706 + Math.floor(i / 14) * 73;
-            box(a, b, 50, 58, L, 5);
-            if (i < Math.round(days)) box(a, b, 50, 58, Y, 4);
+            const x0 = 517 + (i % 7) * 67, y0 = 386 + Math.floor(i / 7) * 68;
+            box(x0, y0, 55, 55, i < Math.round(days) ? Y : L, 8);
           }
-          center('약 ' + f(days, 0) + '일', 988, 99, Y);
-
+          sep(719);
+          label(nf, 108, 838, 75);
+          rt(money(rv(nf)), 972, 838, 53);
+          logo(am, 145, 1002, 75);
+          t('아마존 하루 평균', 198, 1002, 36);
+          rt(money(rv(am) / dayCount), 972, 1002, 53, Y);
+          return;
+        }
+        // 영업이익과 순이익의 방향이 갈릴 수 있어 부호와 색상을 함께 쓴다.
+        case 137:
+        case 142: {
+          const rates = id === 137;
+          const items = rates ? ['매출', '영업이익', '순이익'] : keys.slice().sort((a, b) => delta(b, 2) - delta(a, 2));
+          const vals = items.map((sym, i) => rates ? growth(k, i) : delta(sym, 2) / 100);
+          const min = Math.min(0, ...vals), max = Math.max(0, ...vals);
+          const scale = 858 / (max - min || 1), origin = 111 - min * scale;
+          t('전년 대비 ' + (rates ? '증감률' : '증감액'), 105, 370, 34, G);
+          items.forEach((sym, i) => {
+            const y = 480 + 220 * i, val = vals[i], color = val > 0 ? M : val < 0 ? O : G;
+            if (rates) t(sym, 105, y, 44);
+            else label(sym, 105, y, 62);
+            rt(sg(val) + (rates ? '%' : '억 달러'), 971, y, 58, color, 900, 515);
+            const end = origin + val * scale;
+            line(111, y + 85, 969, y + 85, L, 4);
+            if (rates) box(Math.min(end, origin), y + 66, Math.abs(end - origin), 38, color, 5);
+            else {
+              line(origin, y + 85, end, y + 85, color, 11);
+              dot(end, y + 85, 13, color);
+            }
+            line(origin, y + 56, origin, y + 114, W, 3);
+          });
+          return;
+        }
+        case 138: {
+          tag(am, 279, 390, 41);
+          tag(mt, 801, 390, 41);
+          ['매출', '영업이익', '순이익'].forEach((title, i) => {
+            const y = 560 + i * 203, a = R(am, i), b = R(mt, i), width = 862 * a / (a + b);
+            t(money(a), 105, y, 42, Y, 900, 'left', 323);
+            mid(title, 540, y, 32, G);
+            rt(money(b), 975, y, 42, B, 900, 323);
+            box(105, y + 58, width, 48, Y, 6);
+            box(113 + width, y + 58, 862 - width, 48, B, 6);
+          });
+          return;
+        }
+        case 139: {
+          [ko, mc].forEach((sym, i) => {
+            const cx = 316 + 448 * i, color = i ? Y : colors[ko];
+            const hours = 100 * dayCount * 24 / ni(sym);
+            pic(i ? 'bigmac' : 'bottle', cx - 163, 502 - (i ? 124 : 158), 326, i ? 248 : 316);
+            tag(sym, cx, 749, 40);
+            mid(f(hours) + '시간', cx, 876, 70, color, 900, 407);
+            const longest = 100 * dayCount * 24 / Math.min(ni(ko), ni(mc));
+            box(cx - 172, 988, 344, 29, L, 6);
+            box(cx - 172, 988, 344 * hours / longest, 29, color, 6);
+          });
+          line(540, 370, 540, 1020);
+          return;
+        }
+        case 140: {
+          const parts = [0, 2].map((m) => {
+            const total = keys.reduce((s, sym) => s + R(sym, m), 0);
+            return keys.map((sym) => R(sym, m) / total);
+          });
+          parts.forEach((shares, i) => {
+            const y = 365 + 151 * i;
+            t(i ? '순이익' : '매출', 106, y, 35, G);
+            let left = 105;
+            shares.forEach((v, j) => {
+              box(left, y + 42, 858 * v, 57, colors[keys[j]], 5);
+              left += 858 * v + 6;
+            });
+          });
+          mid('매출 비중', 585, 717, 32, G);
+          mid('순이익 비중', 855, 717, 32, G);
+          keys.forEach((sym, i) => {
+            const y = 810 + 111 * i;
+            dot(114, y, 10, colors[sym]);
+            label(sym, 151, y, 58);
+            mid(pct(parts[0][i] * 100), 585, y, 46);
+            mid(pct(parts[1][i] * 100), 855, y, 46, colors[sym]);
+          });
+          return;
+        }
+        case 141: {
+          const values = [m(k, 1, 0), m(k)];
+          values.forEach((v, i) => {
+            const cx = 313 + i * 454, color = i ? colors[nf] : G;
+            mid(year - 1 + i + '년', cx, 401, 39, color);
+            arc(cx, 657, 159, 1, 39, L);
+            arc(cx, 657, 159, v / 100, 39, color);
+            mid(f(v) + '달러', cx, 657, 57, W, 900, 252);
+          });
+          mid('영업이익률 변화', 540, 934, 35, G);
+          center(sg(values[1] - values[0]) + '%p', 1037, 83, W);
+          return;
+        }
+        case 143: {
+          const days = (Date.UTC(year, quarter * 3, 1) - Date.UTC(year, quarter * 3 - 3, 1)) / 86400000;
+          const rates = kr.map((sym) => R(sym, 1) / days);
+          kr.forEach((sym, i) => {
+            const y = 411 + 382 * i;
+            label(sym, 112, y, 80);
+            t(f(rates[i]) + '억 원', 105, y + 127, 79, colors[sym], 900, 'left', 830);
+            const width = 866 * rates[i] / Math.max(...rates);
+            box(108, y + 216, 866, 46, F, 6);
+            box(108, y + 216, width, 46, colors[sym], 6);
+          });
+          return;
+        }
+        case 144: {
+          t(year - 1 + '년 ' + quarter + '분기', 105, 365, 34, G);
+          rt(year + '년 ' + quarter + '분기', 975, 365, 34, W);
+          kr.forEach((sym, i) => {
+            const y = 496 + i * 336, prev = m(sym, 1, 0), now = m(sym), c = colors[sym];
+            label(sym, 104, y, 71);
+            rt(sg(now - prev) + '%p', 974, y, 55, c);
+            const l = 119, r = 961, a = l + (r - l) * prev / 100, b = l + (r - l) * now / 100;
+            line(l, y + 115, r, y + 115, L, 6);
+            line(a, y + 115, b, y + 115, c, 14);
+            dot(a, y + 115, 17, G);
+            dot(b, y + 115, 17, c);
+            t(pct(prev), 105, y + 204, 46, G);
+            rt(pct(now), 975, y + 204, 46, c);
+          });
           return;
         }
         // 순위 교차

@@ -131,6 +131,48 @@
     .tablewrap{overflow-x:auto}
     table{white-space:nowrap}
   }
+  #hero{padding:20px;display:block;border:1px solid var(--border)}
+  .hero-head,.watch-tools,.watch-line,.watch-foot{display:flex;align-items:center;gap:10px}
+  .hero-head h2{font-size:21px;letter-spacing:-.04em;line-height:1.4}
+  .hero .big{height:10px;width:10px}
+  #hero-p{line-height:1.55;margin:6px 0 0;word-break:keep-all}
+  .counts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 14px}
+  #watch button,#watch input,.counts button{font:inherit;color:inherit;cursor:pointer;background:var(--surface);border:1px solid var(--border-strong);border-radius:9px}
+  .counts button{padding:10px 14px;text-align:left;min-width:0;font-size:13px;font-weight:700;color:var(--text-soft)}
+  .counts button[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-text)}
+  .counts b{display:block;font-size:28px;line-height:1.35;color:var(--text);font-variant-numeric:tabular-nums}
+  #fil-link{font-weight:600;color:var(--accent-text);font-size:13px;text-decoration:none;display:block}
+  .watch-tools{margin:18px 0 12px;flex-wrap:wrap}
+  #watch input{flex:1;min-width:0;width:100%;height:44px;padding:0 12px;cursor:text;font-size:16px}
+  #watch button{font-weight:700;font-size:13px;min-height:44px;padding:0 13px}
+  #watch button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-text);border-color:var(--accent)}
+  .watch-foot{font-size:13px;font-weight:700;justify-content:space-between;color:var(--text-soft);margin:12px 0 9px}
+  .watch-foot a{color:var(--accent-text);text-decoration:none}
+  #sources{border:1px solid var(--border)}
+  #sources .row{display:block;padding:16px 20px;overflow-wrap:anywhere}
+  .watch-line{flex-wrap:wrap;gap:6px 10px}
+  .watch-line .nm{font-size:15px}
+  .watch-line time{margin-left:auto;font-size:12px;color:var(--text-soft)}
+  .watch-line .state{padding:4px 9px;font-weight:700;background:var(--pos-soft);color:var(--pos);border-radius:6px;font-size:12px}
+  .watch-line .warn{background:var(--warn-soft);color:var(--warn)}
+  .watch-line .bad{background:var(--neg-soft);color:var(--neg)}
+  #sources .msg{font-size:13px;line-height:1.6;margin:9px 0 0;color:var(--text);padding-left:18px;word-break:keep-all}
+  #sources .msg li+li{margin-top:4px}
+  #sources .msg li::marker{color:var(--text-mute)}
+  #sources .supplement{margin-top:7px;font-size:12px;color:var(--text-soft)}
+  #watch[hidden],.counts[hidden],#fil-link[hidden]{display:none}
+  @media(max-width:600px){
+    #hero,#sources .row{padding:14px}
+    .hero-head h2{font-size:18px}
+    .counts{gap:5px;margin:14px 0 12px}
+    .counts button{padding:8px 4px;text-align:center;font-size:12px}
+    .counts b{font-size:23px}
+    .watch-tools{gap:6px}
+    #watch button{padding:0 9px}
+    #watch input{padding:0 8px}
+    .watch-line time{font-size:11px}
+    .watch-line .nm{font-size:14px}
+  }
 </style>
 <script src="./card-theme.js?v=1215a"></script>
 <link rel="stylesheet" href="./assets/styles/navigation.css?v=1">
@@ -201,10 +243,21 @@
       </a>
     </nav>
 
-  <div class="hero" id="hero">
-    <span class="big" id="hero-dot" style="background:var(--text-mute)"></span>
-    <div><h2 id="hero-t">불러오는 중…</h2><p id="hero-p"></p></div>
-  </div>
+  <section class="hero" id="hero" aria-labelledby="hero-t">
+    <div class="hero-head"><span class="big" id="hero-dot"></span><h2 id="hero-t">수집 상태 확인 중…</h2></div>
+    <p id="hero-p"></p>
+    <div class="counts" id="counts" role="group" aria-label="수집 상태별로 보기" hidden></div>
+    <a id="fil-link" href="#fil-h" hidden></a>
+  </section>
+  <section id="watch" aria-label="화면별 수집" hidden>
+    <div class="watch-tools">
+      <input type="search" id="filter-text" placeholder="화면명·종목코드" aria-label="점검 내용에서 화면명, 종목코드, 사유 찾기">
+      <button type="button" id="attention">주의·문제</button>
+      <button type="button" id="clear-filter">초기화</button>
+    </div>
+    <div class="watch-foot"><span role="status" id="result-count"></span><a href="#updates">업데이트 보기 ↓</a></div>
+  </section>
+  <div class="list" id="sources"></div>
 
   <div class="upd-head" id="updates">
     <h3 id="upd-h">오늘의 업데이트</h3>
@@ -212,8 +265,7 @@
   </div>
   <div class="upd" id="upd"><div class="empty">불러오는 중…</div></div>
 
-  <h3 class="sec">화면별 수집</h3>
-  <div class="list" id="sources"></div>
+
 
   <h3 class="sec" id="fil-h">새 공시 반영</h3>
   <div class="list tablewrap" id="filings"></div>
@@ -231,7 +283,7 @@
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var COLOR = { ok: 'var(--pos)', warn: '#C8900A', bad: 'var(--neg)' };
+  var COLOR = { ok: 'var(--pos)', warn: 'var(--warn)', bad: 'var(--neg)' };
   var WORD = { ok: '정상', warn: '주의', bad: '문제' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -244,11 +296,12 @@
 
   /* ---------- 오늘의 업데이트 (data/updates.json — make_updates.py 가 매일 아침 만든다) ---------- */
   var UPD = null;
+  var today = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
   function md(d) { var a = (d || '').split('-'); return a.length === 3 ? (+a[1]) + '.' + (+a[2]) : d; }
   function showDay(i) {
     var d = UPD.days[i];
     Array.prototype.forEach.call($('upd-days').children, function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
-    $('upd-h').textContent = (i === 0 ? '오늘의 업데이트' : md(d.date) + ' 업데이트') + ' · ' + md(d.from.slice(0, 10)) + ' ' + d.from.slice(11, 16) + ' 이후';
+    $('upd-h').textContent = (d.date === today ? '오늘의 업데이트' : md(d.date) + ' 업데이트') + ' · ' + md(d.from.slice(0, 10)) + ' ' + d.from.slice(11, 16) + ' 이후';
     if (!d.sections.length) { $('upd').innerHTML = '<div class="empty">이날은 새로 들어온 것이 없습니다</div>'; return; }
     $('upd').innerHTML = d.sections.map(function (s, j) {
       var li = s.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') +
@@ -264,7 +317,7 @@
     .then(function (j) {
       UPD = j; if (!j.days || !j.days.length) throw 0;
       $('upd-days').innerHTML = j.days.slice(0, 7).map(function (d, i) {
-        return '<button type="button" data-i="' + i + '">' + (i === 0 ? '오늘' : md(d.date)) + '</button>'; }).join('');
+        return '<button type="button" data-i="' + i + '">' + (d.date === today ? '오늘' : md(d.date)) + '</button>'; }).join('');
       $('upd-days').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) showDay(+b.dataset.i); });
       showDay(0);
     })
@@ -274,8 +327,8 @@
     .then(function (r) { if (!r.ok) throw 0; return r.json(); })
     .then(render)
     .catch(function () {
-      $('hero-t').textContent = '아직 점검 기록이 없습니다';
-      $('hero-p').textContent = '매일 아침 점검이 한 번 돌면 여기에 나옵니다.';
+      $('hero-t').textContent = '점검 기록을 불러오지 못했어요';
+      $('hero-p').textContent = '연결을 확인한 뒤 새로고침해 주세요.';
       $('src-pill').textContent = '기록 없음';
       $('sources').innerHTML = '<div class="empty">점검 기록 없음</div>';
       $('filings').innerHTML = '<div class="empty">점검 기록 없음</div>';
@@ -284,33 +337,67 @@
   function render(h) {
     var ck = new Date((h.checked || '').replace(' ', 'T') + ':00+09:00');
     var stale = isNaN(ck) || (Date.now() - ck.getTime()) > 2 * 864e5;
-    var st = stale ? 'warn' : h.status;
-    var srcs = h.sources || [];
-    var bad = srcs.filter(function (s) { return s.status !== 'ok'; });
-    $('src-pill').textContent = (h.checked || '').replace(/^\d{4}-/, '').replace('-', '.') + ' 점검';
-    $('hero-dot').style.background = COLOR[st];
-    $('hero-t').textContent = stale ? '점검이 멈춰 있습니다'
-      : st === 'ok' ? '정기 점검 대상이 정상입니다' : '확인할 것이 ' + bad.length + '건 있습니다';
-    $('hero-p').textContent = stale
-      ? '마지막 점검 ' + h.checked + ' · 점검 작업이 이틀 넘게 돌지 않았습니다.'
-      : '마지막 점검 ' + h.checked + (st === 'ok' ? ' · 수집 기록과 파일 점검 기준입니다. 모든 수치의 정확성을 보증하지 않습니다.'
-          : ' · ' + bad.map(function (s) { return s.name; }).join(', '));
-
-    $('sources').innerHTML = srcs.map(function (s) {
-      return '<div class="row"><span class="dot" style="background:' + COLOR[s.status] + '"></span>' +
-        '<div class="nm"><a href="./' + esc(s.page) + '">' + esc(s.name) + '</a>' +
-        (s.note ? '<small>' + esc(s.note) + '</small>' : '') + '</div>' +
-        '<div class="when">' + (s.last ? esc(s.last.slice(5).replace('-', '.')) + ' · ' + ago(s.days) : '-') + '</div>' +
-        '<div class="msg' + (s.status === 'ok' ? '' : ' ' + s.status) + '">' + esc(s.msg) + '</div></div>';
-    }).join('');
-
+    var srcs = h.sources;
+    if (!Array.isArray(srcs) || !srcs.length || srcs.some(function (s) {
+      return !s || !['bad', 'warn', 'ok'].includes(s.status) || typeof s.name !== 'string';
+    })) throw Error('점검 자료 형식');
+    var counts = {all:srcs.length, bad:0, warn:0, ok:0};
+    srcs.forEach(function (s) { counts[s.status]++; });
+    var pending = counts.bad + counts.warn;
     var f = h.filings;
+    var invalid = !f || f.error || !Number.isInteger(f.filings) || f.filings < 0 || !Array.isArray(f.late) || !Array.isArray(f.missing);
+    var problem = invalid || f.partial || f.late.length || f.missing.length;
+    var st = counts.bad ? 'bad' : stale || counts.warn || problem ? 'warn' : 'ok';
+    $('src-pill').textContent = stale ? '점검 지연' : h.checked.slice(5).replace('-', '.') + ' 점검';
+    $('hero-dot').style.background = COLOR[st];
+    $('hero-t').textContent = stale ? '점검 기록을 갱신해야 해요' :
+      pending ? '수집 항목 ' + pending + '개 확인 필요' : problem ? '공시 점검을 확인해 주세요' : '수집 항목이 모두 정상이에요';
+    $('hero-p').textContent = (h.checked || '시각 미상') + ' 점검 당시 · 한국시간' +
+      (stale ? ' · 48시간 내 점검 기록 없음' : '');
+    $('fil-link').hidden = false;
+    $('fil-link').textContent = !f ? '공시 점검 기록 없음 ↓' : invalid ? '공시 점검 실패 ↓' :
+      '공시 ' + (f.partial ? '일부 ' : '') + (f.filings || 0) + '건 점검 · 지연 ' + (f.late || []).length +
+      '건 · 수치 누락 ' + (f.missing || []).length + '건 ↓';
+    var labels = {all:'전체',ok:'정상',warn:'주의',bad:'문제'};
+    var mode = pending ? 'attention' : 'all';
+    $('counts').innerHTML = Object.keys(labels).map(function (key) {
+      return '<button type="button" data-mode-filter="' + key + '">' + labels[key] +
+        '<b style="color:' + (COLOR[key] || 'var(--text)') + '">' + counts[key] + '</b></button>';
+    }).join('');
+    $('watch').hidden = $('counts').hidden = false;
+    var levels = {bad:0,warn:1,ok:2};
+    function draw() {
+      var q = $('filter-text').value.replace(/\s+/g, '').toLowerCase();
+      var results = srcs.filter(function (s) {
+        return (mode === 'all' || mode === s.status || (mode === 'attention' && s.status !== 'ok')) &&
+          [s.name,s.note,s.msg,s.last].join('').replace(/\s+/g,'').toLowerCase().includes(q);
+      }).sort(function (a,b) { return levels[a.status] - levels[b.status]; });
+      $('attention').setAttribute('aria-pressed', String(mode === 'attention'));
+      Array.from($('counts').children).forEach(function (b) {
+        b.setAttribute('aria-pressed', String(mode === b.dataset.modeFilter));
+      });
+      $('result-count').textContent = (labels[mode] || '주의·문제') + ' · ' + results.length + '개 항목';
+      $('sources').innerHTML = results.map(function (s) {
+        var details = (s.msg || '').split(/ · (?!연간과 기준 다름|네이버 임시값)/).filter(function (v) { return v && v !== '정상'; });
+        var page = /^[a-z0-9_-]+\.html$/.test(s.page) ? '<a href="./' + esc(s.page) + '">' + esc(s.name) + ' ↗</a>' : esc(s.name);
+        return '<article class="row"><div class="watch-line"><span class="state ' + s.status + '">' + WORD[s.status] +
+          '</span><div class="nm">' + page + '</div><time>' + (s.last ? '수집 ' + esc(s.last.slice(5).replace('-', '.')) : '수집일 미상') +
+          '</time></div>' + (details.length ? '<ul class="msg">' + details.map(function (v) { return '<li>' + esc(v) + '</li>'; }).join('') + '</ul>' : '') +
+          (s.note ? '<div class="supplement">' + esc(s.note) + '</div>' : '') + '</article>';
+      }).join('') || '<div class="empty">조건에 맞는 점검 항목이 없습니다</div>';
+    }
+    $('counts').onclick = function (e) { var b = e.target.closest('button'); if (b) { mode = b.dataset.modeFilter; draw(); } };
+    $('attention').onclick = function () { mode = mode === 'attention' ? 'all' : 'attention'; draw(); };
+    $('filter-text').oninput = function () { if (this.value && mode === 'attention') mode = 'all'; draw(); };
+    $('clear-filter').onclick = function () { mode = 'all'; $('filter-text').value = ''; draw(); };
+    draw();
+
     if (!f) {
       $('filings').innerHTML = '<div class="empty">이번 점검에서는 공시를 보지 않았습니다</div>';
       return;
     }
-    if (f.error) {
-      $('filings').innerHTML = '<div class="empty">공시 점검 실패 — ' + esc(f.error) + '</div>';
+    if (invalid) {
+      $('filings').innerHTML = '<div class="empty">공시 점검에 실패했습니다. 다음 점검에서 다시 확인해 주세요.</div>';
       return;
     }
     $('fil-h').textContent = '새 공시 반영 · 최근 3주 정기공시 ' + (f.filings || 0).toLocaleString('ko-KR') + '건 확인' +
@@ -318,7 +405,7 @@
     var rows = (f.late || []).map(function (x) { x.k = 'late'; return x; })
       .concat((f.missing || []).map(function (x) { x.k = 'miss'; return x; }));
     if (!rows.length) {
-      $('filings').innerHTML = '<div class="empty">반영이 늦은 공시가 없습니다</div>';
+      $('filings').innerHTML = '<div class="empty">확인한 공시에서 지연·수치 누락이 발견되지 않았습니다</div>';
       return;
     }
     $('filings').innerHTML = '<table><thead><tr><th>상태</th><th>회사</th><th>화면</th><th>공시</th>' +

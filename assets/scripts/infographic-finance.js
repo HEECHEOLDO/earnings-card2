@@ -175,10 +175,19 @@
     [134, '알파벳 vs 팔란티어', '매출 성장률과 증가액', 'GOOGL PLTR'],
     [135, '넷플릭스', '매출 100달러 늘 때 이익은?', 'NFLX'],
     [136, '순이익 2배 이상', '25곳 중 딱 3곳', 'pool'],
+    [137, '메타의 성적표', '매출과 이익, 얼마나 변했나?', 'META'],
+    [138, '아마존 vs 메타', '매출부터 순이익까지', 'AMZN META'],
+    [139, '코카콜라 vs 맥도날드', '순이익 1억 달러당 평균 시간', 'KO MCD'],
+    [140, '빅테크 3사', '매출 비중과 순이익 비중', 'AMZN GOOGL META'],
+    [141, '넷플릭스', '매출 100달러당 영업이익', 'NFLX'],
+    [142, '빅테크 3사', '순이익은 얼마나 늘었나?', 'GOOGL AMZN META'],
+    [143, '삼성전자 vs SK하이닉스', '하루 평균 영업이익', '005930 000660'],
+    [144, '삼성전자 vs SK하이닉스', '영업이익률, 1년 전과 비교', '005930 000660'],
   ];
   // 카드별 원자료만 읽는다. 결산일과 단위가 다른 숫자는 한 그래프에 섞지 않는다.
   const topics = [
     ['추천 비교', [128, 125, 129, 130, 133, 126, 127, 134, 135, 131, 132, 136]],
+    ['실적 한 컷', [137, 138, 139, 140, 141, 142, 143, 144]],
     ['한눈에 보는 실적', [1, 5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12]],
     ['실적 비교와 추이', [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]],
     ...[
@@ -240,6 +249,7 @@
   function annualPeriod(id, files) {
     const rolling =
       [1, 3, 5, 7, 10, 11, 14, 16, 17, 19, 22, 125, 126, 127, 130, 133, 134].includes(id) ||
+      (id >= 137 && id <= 142) ||
       (id >= 25 && id <= 44) ||
       (id >= 65 && id <= 94) ||
       (id >= 105 && id <= 114);
@@ -256,7 +266,7 @@
     return Math.max(...years);
   }
   function annual(d, id, year) {
-    const op = [3, 5, 7, 8, 10, 11, 14, 15, 16, 17, 22, 135].includes(id) || (id >= 95 && id <= 102);
+    const op = [3, 5, 7, 8, 10, 11, 14, 15, 16, 17, 22, 135, 137, 138, 141].includes(id) || (id >= 95 && id <= 102);
     return [year - 1, year].map((y) => {
       const r = one(d.annual, (row) => row.p === y);
       ensure(Number.isFinite(r.rev) && r.rev > 0 && Number.isFinite(r.ni) && (!op || Number.isFinite(r.op)));
@@ -276,10 +286,38 @@
           (kr ? Array.isArray(d.quarterly) : d.currency === 'USD' && d.unit === '백만달러' && d.fye === 12),
       ),
     );
+    if (id === 143 || id === 144) {
+      // 두 회사가 모두 공시한 가장 최근 분기만 사용한다. 한쪽의 전년 동기 누락도 차단한다.
+      ensure(files.every((d) => d.fy_end === 12 && !d.calendar_change && !d.noRev));
+      const periods = files[0].quarterly.filter(({ y, q }) =>
+        Number.isInteger(y) && Number.isInteger(q) && q >= 1 && q <= 4 &&
+        files.every((d) => d.quarterly.some((r) => r.y === y && r.q === q)));
+      ensure(periods.length);
+      const { y, q } = periods.sort((a, b) => b.y - a.y || b.q - a.q)[0];
+      const D = {};
+      files.forEach((d) => {
+        D[d.code] = [y - 1, y].map((yr) => {
+          const row = one(d.quarterly, (r) => r.y === yr && r.q === q);
+          ensure(Number.isFinite(row.rev) && row.rev > 0 && Number.isFinite(row.op) &&
+            row.op > 0 && row.op <= row.rev && (!row.end_month || row.end_month === q * 3));
+          return [row.rev, row.op]; // 억원
+        });
+      });
+      const img = {};
+      await Promise.all(keys.map(async (k) => {
+        img[k] = await image('./logo/kr/' + k + '.png');
+        ensure(img[k]);
+      }));
+      const src = y + '년 ' + q + '분기 기준';
+      return { fn: 'finance', o: { id, keys, names, D, img, year: y, quarter: q, h1: title + ' / ' + sub },
+        src, info: '국내 연결 실적 · ' + src };
+    }
     const year = kr ? 2026 : annualPeriod(id, files);
     const D = Object.fromEntries(keys.map((k, i) => [k, kr ? domestic(files[i]) : annual(files[i], id, year)]));
+    if (id === 141) ensure(D.NFLX.every(([rev, op]) => op >= 0 && op <= rev));
+    if (id === 137 || id === 138) ensure(keys.every((k) => D[k].every((r) => r[1] > 0)));
     const paths = keys.map((k) => [k, './logo/' + (kr ? 'kr' : 'us') + '/' + k + '.png']);
-    const photo = [1, 19, 25, 26, 35, 36, 69, 126].includes(id);
+    const photo = [1, 19, 25, 26, 35, 36, 69, 126, 139].includes(id);
     if (photo) {
       if (keys.includes('KO')) paths.push(['bottle', './img/finance/bottle.png']);
       if (keys.includes('MCD')) paths.push(['bigmac', './img/finance/bigmac.png']);
