@@ -203,49 +203,56 @@ def day_close(key, d):
         time.sleep(0.3)
 
 
-def fetch():
+def fetch(retry=False):
     key = get_key()
     os.makedirs(DIR, exist_ok=True)
     try:
-        none = set(json.load(open(NONE)))
+        with open(NONE, encoding="utf-8") as stream:
+            none = set(json.load(stream))
     except Exception:                         # noqa: BLE001
         none = set()
     today = datetime.now(KST).date()
-    d, got, calls = START, 0, 0
-    while d < today:
+    # 예비 실행에서는 이미 차트로 채운 임시 파일만 교체한다.
+    d, got, failures = today, 0, 0
+    while d > START:
+        d -= timedelta(days=1)
         ds = d.strftime("%Y%m%d")
         fp = os.path.join(DIR, ds + ".json")
         temporary = os.path.exists(fp) and is_stopgap(fp)
-        if d.weekday() < 5 and (temporary or (ds not in none and not os.path.exists(fp))):
-            try:
-                c = day_close(key, d)
-            except RuntimeError as e:
-                log("::warning::%s 못 받음 — 다음에 다시 (%s)" % (ds, e))
+        if d.weekday() >= 5 or (not temporary and (retry or ds in none or os.path.exists(fp))):
+            continue
+        try:
+            c = day_close(key, d)
+        except RuntimeError as e:
+            log("::warning::%s 못 받음 — 다음에 다시 (%s)" % (ds, e))
+            # 한 날짜가 막혀도 다른 날을 확인하되 공급처 장애가 길어지면 멈춘다.
+            failures += 1
+            if failures >= 3:
+                log("::warning::정규장 종가 연속 3일 요청 실패 — 다음 실행에서 재시도")
                 break
-            calls += 1
-            if c and len(c) < 1500:  # 임시 파일과 동일한 최소 시장 범위
-                log("::warning::%s 종목 수 부족 — 다음에 다시" % ds)
-                continue
-            if c:
-                none.discard(ds)
-                with open(fp, "w", encoding="utf-8") as f:
-                    json.dump({"c": c}, f, separators=(",", ":"), sort_keys=True)
-                got += 1
-            elif not temporary and (today - d).days > 5:        # 최근 며칠은 아직 안 올라온 것일 수 있다
-                none.add(ds)
-            if calls % 20 == 0:
-                log("  %s 까지 · 새로 %d일" % (ds, got))
-            time.sleep(0.2)
-        d += timedelta(days=1)
+            continue
+        failures = 0
+        if c and len(c) < 1500:
+            log("::warning::%s 종목 수 부족 — 다음에 다시" % ds)
+        elif c:
+            none.discard(ds)
+            with open(fp, "w", encoding="utf-8") as f:
+                json.dump({"c": c}, f, separators=(",", ":"), sort_keys=True)
+            got += 1
+        elif not temporary and (today - d).days > 5:
+            none.add(ds)
+        time.sleep(0.2)
     with open(NONE, "w") as f:
         json.dump(sorted(none), f)
     log("KRX 종가: 새로 받은 날 %d · 모두 %d일" % (got, len(glob.glob(os.path.join(DIR, "2*.json")))))
-    stopgap(none)
+    if not retry:
+        stopgap(none)
 
 
 def is_stopgap(fp):
     try:
-        return bool(json.load(open(fp)).get("naver"))
+        with open(fp, encoding="utf-8") as stream:
+            return bool(json.load(stream).get("naver"))
     except Exception:                         # noqa: BLE001
         return False
 
@@ -256,7 +263,7 @@ def stopgap(none):
     have = sorted(os.path.basename(f)[:-5] for f in glob.glob(os.path.join(DIR, "2*.json")))
     if not have:
         return
-    last = datetime.strptime(have[-1], "%Y%m%d").date()
+    known = set(have)
     by = {}
     for f in glob.glob(os.path.join("data", "chart", "kr", "*.json")):
         try:
@@ -265,7 +272,7 @@ def stopgap(none):
             continue
         code = os.path.basename(f)[:-5]
         for a, b in d[-15:]:
-            if str(a) > have[-1] and b:
+            if str(a) not in known and str(a) >= START.strftime("%Y%m%d") and b:
                 by.setdefault(str(a), {})[code] = int(b) if float(b).is_integer() else b
     n = 0
     for ds in sorted(by):
@@ -275,7 +282,7 @@ def stopgap(none):
             json.dump({"c": by[ds], "naver": 1}, f, separators=(",", ":"), sort_keys=True)
         n += 1
     if n:
-        log("::notice::KRX 종가가 아직 안 올라온 %d일(%s 뒤)은 네이버 일별 종가로 임시로 채움 — KRX 값이 오면 바꿔 씀" % (n, last.strftime("%Y-%m-%d")))
+        log("::notice::KRX 종가가 아직 안 올라온 %d일은 네이버 일별 종가로 임시로 채움 — KRX 값이 오면 바꿔 씀" % n)
 
 
 # ---------------------------------------------------------------- 이미 만든 파일 고치기
@@ -336,4 +343,4 @@ if __name__ == "__main__":
     elif "--show" in sys.argv:
         show(sys.argv[-1])
     else:
-        fetch()
+        fetch(retry="--retry" in sys.argv)

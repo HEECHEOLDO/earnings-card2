@@ -1294,6 +1294,29 @@ def save_prices(result, monthly=None):
     save_json_files(files)
 
 
+def regular_start(code, start, end, first, second, chart):
+    """정규장 원종가가 차트와 Yahoo에 일치하고 끝 종가도 일치한 경우만 사용한다."""
+    from data_checks import positive
+    from collect_anchor import actions
+    if code in actions() or not positive(first.get(start)) or not positive(first.get(end)):
+        return None
+    if first[end] != second.get(end) or first[start] == second.get(start):
+        return None
+    try:
+        with open("data/krx/%d.json" % start, encoding="utf-8") as stream:
+            daily = json.load(stream)
+        base = daily["c"].get(code)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+    # 임시 파일이나 분할·병합 가능성이 있는 조정 구간은 종전처럼 보류한다.
+    if daily.get("naver") or not positive(base) or abs(base / first[start] - 1) > .015:
+        return None
+    rows = dict(chart["d"])
+    if base == second.get(start) == rows.get(start) and rows.get(end) == first[end]:
+        return [base, first[end]]
+    return None
+
+
 def crosscheck_kr(code, item, old, fetch_pair, chart):
     """큰 차이만 추가 조회. 두 공급자의 일봉과 차트가 동시에 일치할 때만 월봉을 대체한다."""
     from data_checks import comparable_return, confirmed_prices
@@ -1324,12 +1347,17 @@ def crosscheck_kr(code, item, old, fetch_pair, chart):
         return item
     first, second = fetch_pair(code, item, start, end)
     prices = confirmed_prices(start, end, first, second)
+    sources = ["Naver daily", "Yahoo Finance close"]
+    if not prices:
+        prices = regular_start(code, start, end, first, second, chart)
+        if prices:
+            sources.append("data/krx/%d.json" % start)
     if prices:
         pct = round((prices[1] / prices[0] - 1) * 100, 2)
         if pct == value or (pct == round(daily, 2) and prices == [dict(chart["d"])[t] for t in (start, end)]):
             item["years"][year] = pct
             verified[year] = {"date": item["asof"], "start": start, "prices": prices, "pct": pct,
-                              "sources": ["Naver daily", "Yahoo Finance close"]}
+                              "sources": sources}
             item["verified"] = verified
             return item
     log("  수익률 기준 대조 필요 " + code)

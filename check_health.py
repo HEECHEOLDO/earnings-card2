@@ -203,10 +203,13 @@ def consistency(info=None):
     report("holders", "지분·공시일 검토", errors)
     report("holders", "주주 목록 없음", [] if holders else ["index"])
 
-    units, gap, restated = [], [], []
+    units, gap, restated, dividends = [], [], [], []
     for c in codes(x.get("code") for x in (jload("data/index.json") or {}).get("companies", [])):
         try:
-            issues = annual_issues(jload("data/%s.json" % c) or {})
+            company = jload("data/%s.json" % c) or {}
+            issues = annual_issues(company)
+            if any((r.get(key) or 0) < 0 for r in company.get("annual", []) for key in ("dps", "dps_adj", "yield")):
+                dividends.append(c)
             if "단위" in issues.values():
                 units.append(c)
             if "대조" in issues.values():
@@ -216,6 +219,7 @@ def consistency(info=None):
         except (KeyError, ValueError, TypeError):
             units.append(c)
     report("kr", "단위·형식 검토", units)
+    report("kr", "음수 배당금·배당수익률 보류", dividends)
     report("kr", "연간과 분기 합 차이 검토", gap)
     report("kr", "재분류 분기 포함 · 연간과 기준 다름", restated)
     unusual, stale, broken, closed = [], [], [], []
@@ -258,9 +262,39 @@ def consistency(info=None):
     return {k: " · ".join(v) for k, v in notes.items()}
 
 
+def provisional_days(directory="data/krx"):
+    from pathlib import Path
+    return sorted(p.stem for p in Path(directory).glob("2???????.json")
+                  if (jload(str(p)) or {}).get("naver"))
+
+
+def watchdog_updates(previous, snapshot):
+    """실패가 목록에서 사라지는 것만으로 복구로 간주하지 않는다."""
+    failed = {"wd_" + r["workflow"] for r in snapshot.get("gave_up", [])}
+    progress = {r["workflow"] for k in ("running", "rerun") for r in snapshot.get(k, [])}
+    for row in previous.get("sources", []):
+        key = row.get("key", "")
+        if not key.startswith("wd_") or key in failed or row.get("status") == "ok":
+            continue
+        name = key[3:]
+        last = snapshot.get("succeeded", {}).get(name)
+        try:
+            success = datetime.fromisoformat(last.replace("Z", "+00:00")).astimezone(KST)
+            checked = datetime.strptime(row.get("failed_at") or previous["checked"], "%Y-%m-%d %H:%M").replace(tzinfo=KST)
+            recovered = success > checked and name not in progress
+        except (ValueError, TypeError, KeyError, AttributeError):
+            recovered = False
+        if recovered:
+            yield dict(row, last=success.date().isoformat(), status="ok", msg="이후 실행 성공 · 자료 기준일은 별도 확인")
+        else:
+            yield dict(row, status="warn", failed_at=row.get("failed_at") or previous.get("checked"),
+                       msg="재실행 확인 중" if name in progress else "이후 성공 여부 미확인")
+
+
 def freshness():
     out = []
     w = jload("data/watchdog.json", {}) or {}
+    out.extend(watchdog_updates(jload(OUT, {}) or {}, w))
     for g in w.get("gave_up", []):         # 수집 지킴이가 하루 3번 다시 돌렸는데도 안 된 것
         out.append({"key": "wd_" + g["workflow"], "name": "자동 수집 " + g["workflow"], "page": "", "last": (g.get("last_ok") or "")[:10] or None,
                     "days": None, "status": "bad", "msg": "다시 돌려도 안 됨 — " + g.get("why", ""), "note": ""})
@@ -279,6 +313,10 @@ def freshness():
                     "days": n, "status": st, "msg": msg, "note": extra_note(key)})
     info = {}
     checks = consistency(info)
+    pending = provisional_days()
+    if pending:
+        msg = "KRX 정규장 종가 대기 · 네이버 임시값 %d일 (%s~%s)" % (len(pending), pending[0], pending[-1])
+        checks["chart_kr"] = " · ".join(filter(None, (checks.get("chart_kr"), msg)))
     for item in out:
         if item["key"] in info:
             item["note"] = " · ".join(filter(None, (item["note"], info[item["key"]])))

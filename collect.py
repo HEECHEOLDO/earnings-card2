@@ -465,6 +465,7 @@ def fetch_dividend(corp_code, year):
 
     out = {"dps": None, "payout": None, "yield": None}
     parts = []
+    invalid_part = False
     for r in res.get("list", []):
         se = (r.get("se") or "").replace(" ", "")
         knd = (r.get("stock_knd") or "").replace(" ", "")
@@ -479,10 +480,13 @@ def fetch_dividend(corp_code, year):
             continue
         is_common = (not knd) or ("보통" in knd) or ("의결권있" in knd)
         if "주당현금배당금" in se and ("기말" in knd or "결산" in knd or "중간" in knd or "분기" in knd):   # 기말·중간 배당을 나눠 적은 회사 (매일홀딩스) — 한 해 합계
-            parts.append(val)
+            if val < 0:
+                invalid_part = True
+            else:
+                parts.append(val)
             continue
 
-        if "주당현금배당금" in se and is_common:
+        if "주당현금배당금" in se and is_common and val >= 0:
             if out["dps"] is None:          # 먼저 찾은 값을 지킨다 (덮어쓰지 않음)
                 out["dps"] = val
                 dbg("DPS <- se='%s' stock_knd='%s' thstrm=%s"
@@ -490,10 +494,10 @@ def fetch_dividend(corp_code, year):
         elif "현금배당성향" in se:
             if out["payout"] is None:
                 out["payout"] = val
-        elif "현금배당수익률" in se and is_common:
+        elif "현금배당수익률" in se and is_common and val >= 0:
             if out["yield"] is None:
                 out["yield"] = val
-    if out["dps"] is None and parts:
+    if out["dps"] is None and parts and not invalid_part:
         out["dps"] = sum(parts)
     return out
 

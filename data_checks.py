@@ -47,17 +47,22 @@ def holder_issue(d):
     return ""
 
 
+def fiscal_quarters(d, row):
+    y = row["p"]
+    # collect.py는 비12월 결산도 달력 분기로 저장한다. 같은 회계연도만 묶는다.
+    month = row.get("end_month") or d.get("fy_end") or 12
+    if month not in (3, 6, 9, 12):
+        return []  # 분기 경계와 결산일이 다르면 달력 분기만으로 복원할 수 없다.
+    end = int(y) * 4 + month // 3
+    return [x for x in d.get("quarterly") or [] if end - 4 < int(x["y"]) * 4 + x["q"] <= end]
+
+
 def annual_issues(d):
     """정정·연결 범위 차이는 별도 검토. 100배 이상인 단위 이상만 자동 보류."""
     issues = {}
     for row in d.get("annual") or []:
         y, value = row["p"], row.get("rev")
-        # collect.py는 비12월 결산도 달력 분기로 저장한다. 같은 회계연도만 묶는다.
-        month = row.get("end_month") or d.get("fy_end") or 12
-        if month not in (3, 6, 9, 12):
-            continue  # 분기 경계와 결산일이 다르면 달력 분기만으로 복원할 수 없다.
-        end = int(y) * 4 + month // 3
-        qs = [x for x in d.get("quarterly") or [] if end - 4 < int(x["y"]) * 4 + x["q"] <= end]
+        qs = fiscal_quarters(d, row)
         if (len(qs) != 4 or {x["q"] for x in qs} != {1, 2, 3, 4}
                 or not positive(value) or any(x.get("rev") is None for x in qs)):
             continue
