@@ -1,0 +1,170 @@
+{
+ "name": "DRVN",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "Driven Brands Holdings Inc.",
+ "code": "DRVN",
+ "cik": [
+  "0001804745"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-24",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 600.3,
+   "op": 70.0,
+   "ni": 7.8,
+   "assets": null,
+   "liab": null,
+   "equity": 289.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 904.2,
+   "op": 94.7,
+   "ni": -4.2,
+   "assets": 4655.1,
+   "liab": 3548.8,
+   "equity": 1106.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1467.3,
+   "op": 177.1,
+   "ni": 9.5,
+   "assets": 5857.4,
+   "liab": 4212.1,
+   "equity": 1645.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 2033.2,
+   "op": 199.6,
+   "ni": 43.2,
+   "assets": 6499.9,
+   "liab": 4846.3,
+   "equity": 1653.6,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1752.5,
+   "op": 199.8,
+   "ni": -297.5,
+   "assets": 5251.8,
+   "liab": 4708.0,
+   "equity": 543.8,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1862.4,
+   "op": 231.1,
+   "ni": 140.2,
+   "assets": 4159.9,
+   "liab": 3392.7,
+   "equity": 767.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 1,
+   "rev": 425.4,
+   "op": 63.5,
+   "ni": 5.9,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 2,
+   "rev": 454.5,
+   "op": 72.4,
+   "ni": 21.6,
+   "restated": true
+  },
+  {
+   "y": 2024,
+   "q": 3,
+   "rev": 445.3,
+   "op": 48.2,
+   "ni": -18.2
+  },
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 427.2,
+   "op": 15.8,
+   "ni": -306.8
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 447.6,
+   "op": 54.8,
+   "ni": 9.9
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 475.2,
+   "op": 47.0,
+   "ni": 54.0
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 479.5,
+   "op": 51.1,
+   "ni": 55.0
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 460.1,
+   "op": 78.2,
+   "ni": 21.2
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 484.4,
+   "op": 67.4,
+   "ni": 54.8
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 507.4,
+   "op": 73.0,
+   "ni": 34.2
+  }
+ ]
+}
