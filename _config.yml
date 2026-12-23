@@ -1,0 +1,7 @@
+# Jekyll 문서용 기본값. 저장소 API가 중단돼도 제목·설명과 절대 주소를 만들 수 있다.
+title: earnings-card2
+description: ""
+url: https://heecheoldo.github.io
+baseurl: /earnings-card2
+# Primer 테마의 저장소 정보 요청도 끈다. 실제 카드와 데이터는 정적 파일이다.
+github: []
