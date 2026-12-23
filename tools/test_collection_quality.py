@@ -36,6 +36,24 @@ class Quality(unittest.TestCase):
                 self.assertEqual(health.provisional_days(p), ['20261208'])
                 self.assertEqual(json.loads((p / '20261207.json').read_text()), {'c': response})
 
+    def test_incomplete_market_does_not_replace_provisional(self):
+        original = {str(i).zfill(6): 200 for i in range(2000)}
+        response = {str(i).zfill(6): 300 for i in range(500, 2500)}
+        self.assertFalse(krx.sufficient_coverage(response, original))
+        self.assertFalse(krx.sufficient_coverage(dict(list(original.items())[:1499]), {}))
+        self.assertTrue(krx.sufficient_coverage(dict(list(original.items())[:1900]), original))
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder) / "20261207.json"
+            prior = json.dumps({"naver": 1, "c": original})
+            p.write_text(prior)
+            with patch.object(krx, "DIR", folder), patch.object(krx, "NONE", str(p.parent / "_none.json")), \
+                    patch.object(krx, "START", date(2026, 12, 7)), patch.object(krx, "datetime") as clock, \
+                    patch.object(krx, "get_key", return_value="test"), patch.object(krx.time, "sleep"), \
+                    patch.object(krx, "day_close", return_value=response):
+                clock.now.return_value.date.return_value = date(2026, 12, 8)
+                krx.fetch(retry=True)
+            self.assertEqual(p.read_text(), prior)
+
     def test_flow_writers_share_lock(self):
         def lock(name):
             return yaml.safe_load((ROOT / '.github/workflows' / name).read_text())['concurrency']

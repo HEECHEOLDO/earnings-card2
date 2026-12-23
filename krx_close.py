@@ -258,6 +258,15 @@ def day_close(key, d):
         time.sleep(0.3)
 
 
+def sufficient_coverage(prices, provisional):
+    """응답 totalCount 자체가 줄어든 경우에도 대규모 누락을 막는다."""
+    if len(prices) < 1500:
+        return False
+    # 신규·정지·상폐 종목을 감안해 같은 날짜의 임시본 대비 5% 초과 누락은 보류한다.
+    # 소규모 표본은 시장 전체를 대표하지 않으므로 비교에 사용하지 않는다.
+    return len(provisional) < 1500 or len(prices.keys() & provisional.keys()) * 100 >= 95 * len(provisional)
+
+
 def fetch(retry=False):
     key = get_key()
     os.makedirs(DIR, exist_ok=True)
@@ -287,13 +296,23 @@ def fetch(retry=False):
                 break
             continue
         failures = 0
-        if c and len(c) < 1500:
-            log("::warning::%s 종목 수 부족 — 다음에 다시" % ds)
+        provisional = {}
+        if c and temporary:
+            with open(fp, encoding="utf-8") as stream:
+                provisional = json.load(stream)["c"]
+        if c and not sufficient_coverage(c, provisional):
+            log("::warning::%s 정규장 종목 부족 — 수신 %d · 임시본 %d · 공통 %d · 교체 보류" %
+                (ds, len(c), len(provisional), len(c.keys() & provisional.keys())))
         elif c:
             none.discard(ds)
             with open(fp + ".tmp", "w", encoding="utf-8") as f:
                 json.dump({"c": c}, f, separators=(",", ":"), sort_keys=True)
             os.replace(fp + ".tmp", fp)
+            if temporary:
+                common = c.keys() & provisional.keys()
+                changed = sum(c[k] != provisional[k] for k in common)
+                log("%s 정규장 임시본 교체 · 공통 %d · 가격 차이 %d · 임시본에만 존재 %d" %
+                    (ds, len(common), changed, len(provisional) - len(common)))
             got += 1
         elif temporary:
             log("::warning::%s 정규장 원본 0건 — 임시본 유지" % ds)

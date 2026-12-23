@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import collect_prices as prices
 import fix_close
 import krx_close as krx
+from tools.recheck_regular_close import classify
 
 
 class RegularClose(unittest.TestCase):
@@ -55,6 +56,18 @@ class RegularClose(unittest.TestCase):
     def test_error_kind_only(self):
         self.assertEqual(krx.error_kind(urllib.error.HTTPError('private', 403, 'private', {}, None)), 'HTTP 403')
         self.assertEqual(krx.error_kind(urllib.error.URLError(TimeoutError('private'))), 'URLError/TimeoutError')
+
+    def test_fixed_snapshot_does_not_reuse_later_prices(self):
+        row = {"코드": "000140", "구분": "차이", "기초KRX": "9790", "기초네이버": "9790",
+               "기초Yahoo": "9790.0", "기초수정함수": "9790", "기말네이버전일가": "7590",
+               "기말Yahoo": "7590", "기말수정함수": "7590", "저장수익률(%)": "-22.78",
+               "정규장검산(%)": "-22.47"}
+        start, end = {"000140": 9790}, {"000140": 7590}
+        self.assertEqual(classify(row, start, {}, {}), ("공식 종가 대기", None))
+        self.assertEqual(classify(row, start, end, {}), ("공식 대조 차이", -22.47))
+        self.assertIsNone(classify(row, start, {"000140": 7560}, {})[1])
+        self.assertIsNone(classify(row, start, end, {"000140"})[1])
+        self.assertIsNone(classify(dict(row, 구분="거래정지"), start, end, {})[1])
 
     def test_annual_requires_official_and_same_unit(self):
         chart = dict(d=[[20251230, 9790], [20261222, 7590]])
