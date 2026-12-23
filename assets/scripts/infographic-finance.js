@@ -306,11 +306,17 @@
   function won(million, fx, signed = false) {
     if (!Number.isFinite(million) || !Number.isFinite(fx?.rate) || fx.rate <= 0) throw Error('환산 자료 누락');
     const v = million * fx.rate;
+    // 1분 순이익처럼 작은 금액은 억 단위 반올림으로 순위가 같아 보이지 않게 한다.
+    if (Math.abs(v) >= 100 && Math.abs(v) < 1000) {
+      const man = Math.round(Math.abs(v) * 100), rest = man % 10000;
+      const sign = v < 0 ? '-' : signed ? '+' : '';
+      return sign + Math.floor(man / 10000) + '억' +
+        (rest ? ' ' + rest.toLocaleString('ko-KR') + '만' : '') + ' 원';
+    }
     const [divisor, unit] = Math.abs(v) >= 1e6 ? [1e6, '조 원'] :
       Math.abs(v) >= 100 ? [100, '억 원'] : Math.abs(v) >= .01 ? [.01, '만 원'] : [.000001, '원'];
-    const digits = divisor === 1e6 || divisor === 100 && Math.abs(v) < 10000 ? 1 : 0;
     return (signed && v > 0 ? '+' : '') + (v / divisor).toLocaleString('ko-KR', {
-      minimumFractionDigits: digits, maximumFractionDigits: digits,
+      maximumFractionDigits: 0,
     }) + unit;
   }
   async function build(code, read, image, snapshot) {

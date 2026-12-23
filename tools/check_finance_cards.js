@@ -49,7 +49,13 @@ async function run() {
   const ref = Date.parse('2026-12-23T01:00:00Z');
   const fx = quote({rates:{'2026-12-22': 1300, '2026-12-24': 1400}}, ref);
   assert.equal(fx.rate,1300);
-  assert.equal(won(1000,fx),'1.3조 원');
+  assert.equal(won(1000,fx),'1조 원');
+  assert.equal(won(1200,fx),'2조 원');
+  assert.equal(won(.2,fx),'2억 6,000만 원');
+  assert.equal(won(-.2,fx),'-2억 6,000만 원');
+  assert.equal(won(.1,{rate:1000},true),'+1억 원');
+  assert.equal(won(.999999,{rate:1000}),'10억 원');
+  assert.equal(won(402836,{rate:1339.4}),'540조 원');
   assert.equal(won(-10,fx),'-130억 원');
   for (const r of [0, null, -1, '1300', NaN]) assert.throws(() => quote({rates:{'2026-12-23':r}},ref));
   assert.throws(() => quote({rates:{'2026-12-01':1300}}, ref));
@@ -60,7 +66,7 @@ async function run() {
     windowMock.__vc[res.fn](ctx, res.o);
     for (const code of res.o.keys) {
       const [revenue, , profit] = res.o.D[code][1];
-      assert(text.includes((revenue * rate / 1e6).toLocaleString('ko-KR', {minimumFractionDigits:1,maximumFractionDigits:1}) + '조 원'));
+      assert(text.includes((revenue * rate / 1e6).toLocaleString('ko-KR', {maximumFractionDigits:0}) + '조 원'));
       assert(text.includes((profit / revenue * 100).toFixed(1) + '%'));
     }
   }
