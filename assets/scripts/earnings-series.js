@@ -47,14 +47,19 @@ window.createEarningsSeries = function (market, conv) {
       });
     }
 
+    // 음수 배당금·수익률은 확인 전 숨긴다. 적자 기업의 음수 배당성향은 유효하다.
+    function dividendValue(value) {
+      if (domestic && (value == null || value < 0)) return null;
+      return num(value);
+    }
     let rows = company.annual.map(function (d) {
       const row = {
         label: String(d.p), short: "'" + String(d.p).slice(2), yearMark: null,
         rev: amount(num(d.rev)), op: amount(num(d.op)), ni: amount(num(d.ni)),
         // 주당배당금은 화폐 환산 없이 분할 보정값을 우선한다.
-        dps: num(d.dps_adj != null ? d.dps_adj : d.dps), dpsRaw: num(d.dps),
+        dps: dividendValue(d.dps_adj != null ? d.dps_adj : d.dps), dpsRaw: dividendValue(d.dps),
         payout: d.payout == null ? null : num(d.payout),
-        yield: us && d.yield == null ? null : num(d.yield),
+        yield: us && d.yield == null ? null : dividendValue(d.yield),
         margin: d.rev ? num(d.op) / d.rev * 100 : 0
       };
       if (domestic) row.fs = d.fs;

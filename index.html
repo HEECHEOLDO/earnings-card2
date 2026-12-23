@@ -269,7 +269,7 @@
 </div>
 
 <script src="./assets/scripts/earnings-overlay.js?v=1"></script>
-<script src="./assets/scripts/earnings-series.js?v=2"></script>
+<script src="./assets/scripts/earnings-series.js?v=3"></script>
 <script src="./assets/scripts/earnings-charts.js?v=2"></script>
 <script src="./earnings-common.js?v=1221a"></script>
 <script>
@@ -443,9 +443,9 @@
         },
         chips: function (last, unit, rows) {
           var prev = (rows.find(function (r) { return +r.label === +last.label - 1; }) || {}).dps;
-          var yoy = prev > 0 ? (last.dps / prev - 1) * 100 : null;
+          var yoy = prev > 0 && last.dps != null ? (last.dps / prev - 1) * 100 : null;
           return [
-            { l: '주당배당금', v: won(last.dps) + '원', c: 'bar2' },
+            { l: '주당배당금', v: last.dps == null ? '-' : won(last.dps) + '원', c: 'bar2' },
             { l: '전년 대비', v: yoy === null ? '-' : (yoy >= 0 ? '+' : '') + yoy.toFixed(1) + '%', c: 'ink' },
             { l: '배당성향', v: pct(last.payout), c: 'line' }
           ];
@@ -509,7 +509,7 @@
         return [
           { l: '매출', v: fmtChip(last.bar1, unit), c: 'ink' },
           { l: '영업이익', v: fmtChip(last.bar2, unit), c: 'bar2' },
-          { l: '주당배당금', v: won(last.dps) + '원', c: 'line' }
+          { l: '주당배당금', v: last.dps == null ? '-' : won(last.dps) + '원', c: 'line' }
         ];
       },
       basisFmt: yearBasis
@@ -537,7 +537,7 @@
       return [
         { l: '영업이익', v: fmtChip(l.bar1, unit), c: 'ink' },
         { l: '순이익', v: fmtChip(l.bar2, unit), c: 'bar2' },
-        pays && !l.partial ? { l: '주당배당금', v: won(l.dps) + '원', c: 'line' }
+        pays && !l.partial ? { l: '주당배당금', v: l.dps == null ? '-' : won(l.dps) + '원', c: 'line' }
                            : { l: period === 'quarterly' ? '전년 동기 대비' : '전년 대비', v: yoy(l, rs), c: 'ink' }
       ];
     };
@@ -858,7 +858,7 @@
 
   function logoListFor(state) {
     var code = state.company && state.company.code;
-    if (!code) return null;
+    if (!code || (code.length === 6 && Adapter.logos && !Adapter.logos.has(code))) return null;
     // 8자리는 비상장(DART 회사코드), 6자리는 상장사
     return ['./logo/' + (code.length === 8 ? 'unlisted/' : 'kr/') + code + '.png'];
   }
@@ -1176,7 +1176,7 @@
       head = ['연도', '주당배당금(원)', '배당성향', '순이익(억원)'];
       body = rows.map(function (r) {
         return ['<td>' + r.label + '</td>',
-          '<td>' + Math.round(r.dps).toLocaleString('ko-KR') + '</td>',
+          '<td>' + (r.dps == null ? '-' : Math.round(r.dps).toLocaleString('ko-KR')) + '</td>',
           '<td>' + Earnings.pct(r.payout) + '</td>',
           '<td>' + Math.round(r.ni).toLocaleString('ko-KR') + '</td>'].join('');
       });
@@ -1188,7 +1188,7 @@
           '<td>' + fmtAmount(r.bar1, unit) + '</td>',
           '<td>' + fmtAmount(r.bar2, unit) + '</td>',
           '<td>' + (r.margin == null ? '-' : r.margin.toFixed(1) + '%') + '</td>',
-          '<td>' + (r.partial ? '-' : Math.round(r.dps).toLocaleString('ko-KR')) + '</td>',
+          '<td>' + (r.partial || r.dps == null ? '-' : Math.round(r.dps).toLocaleString('ko-KR')) + '</td>',
           '<td>' + (r.partial ? '-' : Earnings.pct(r.payout)) + '</td>'].join('');
       });
     } else {
@@ -1760,8 +1760,13 @@
   });
   setupColorPicker(refresh);
   document.getElementById('q').value = '';
-  Adapter.init().then(function (idx) {
-    companyLoader.start(idx, '삼성전자', badgeText);
+  // 로고가 없는 회사는 이름만 표시한다. 목록이 늦거나 누락되면 기존 직접 조회를 유지한다.
+  var logos = fetch('./data/logos.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (j && Array.isArray(j.kr) && j.kr.length) Adapter.logos = new Set(j.kr); })
+    .catch(function () {});
+  Promise.all([Adapter.init(), Promise.race([logos, new Promise(function (resolve) { setTimeout(resolve, 1200); })])]).then(function (result) {
+    companyLoader.start(result[0], '삼성전자', badgeText);
   });
 })();
 </script>

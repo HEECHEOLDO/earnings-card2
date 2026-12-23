@@ -39,6 +39,17 @@ async function check() {
     [0, 1, 3, -40],
     [4, 6, null, (84 / 105 - 1) * 100],
   ]);
+  // 순위표 이탈은 누락이 아니다. 두 표에서 모두 빠지거나 서로 다르면 그리지 않는다.
+  for (const [i, code] of [[9, 'LRCX'], [10, 'TSLA']]) {
+    const us = structuredClone(market.us);
+    us.us = us.us.filter((row) => row.code !== code);
+    assert.deepEqual((await cards.build(i, load, { us })).s, built[i].s);
+    us.us.push({ code, cap: us.stocks[code].c + 1 });
+    await assert.rejects(cards.build(i, load, { us }), /시가총액 불일치/);
+    us.us.pop();
+    delete us.stocks[code];
+    await assert.rejects(cards.build(i, load, { us }), /시가총액 누락/);
+  }
   // 원금 회복 구간을 월간 자료에서 다시 추적한다.
   for (const [hi, lo, recovered, fall, rise, drop] of built[15].events) {
     const idx = (d) => Number(d.slice(0, 4)) * 12 + Number(d.slice(5));

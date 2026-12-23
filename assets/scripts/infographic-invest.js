@@ -136,7 +136,18 @@
     }
     if (i === 9 || i === 10) {
       asof(a, market.us.asof);
-      const caps = (a.caps = Object.fromEntries(market.us.us.map((r) => [r.code, r.cap])));
+      // 고정 종목은 상위 60위에서 빠질 수 있다. 같은 기준일 파일에 든 종목별 시총을 함께 확인한다.
+      const ranked = new Map(market.us.us.map((r) => [r.code, r.cap]));
+      const caps = (a.caps = {});
+      function useCaps(codes) {
+        for (const k of codes) {
+          const stock = market.us.stocks?.[k]?.c;
+          const rank = ranked.get(k);
+          check(stock == null || rank == null || stock === rank, k + ' 시가총액 불일치');
+          caps[k] = stock ?? rank;
+          check(positive(caps[k]), k + ' 시가총액 누락');
+        }
+      }
       if (i === 9) {
         a.chips = [
           ['설계', ['NVDA', 'AVGO', 'AMD']],
@@ -145,7 +156,7 @@
           ['장비', ['ASML', 'AMAT', 'LRCX']],
         ];
         a.codes = a.chips.flatMap((r) => r[1]);
-        check(a.codes.every((k) => positive(caps[k])));
+        useCaps(a.codes);
         const total = sum(a.codes.map((k) => caps[k]));
         a.chips.forEach(([title, ids]) => {
           const v = sum(ids.map((k) => caps[k]));
@@ -153,8 +164,9 @@
         });
         a.info = '미국 상장 8개사의 전체 시총을 주력 사업으로 분류했습니다. 산업 전체 점유율과 다릅니다.';
       } else {
-        a.codes = a.big = 'AAPL MSFT GOOGL AMZN META NVDA TSLA'.split(' ').sort((x, y) => caps[y] - caps[x]);
-        check(a.big.every((k) => positive(caps[k])));
+        a.codes = a.big = 'AAPL MSFT GOOGL AMZN META NVDA TSLA'.split(' ');
+        useCaps(a.big);
+        a.big.sort((x, y) => caps[y] - caps[x]);
         const total = sum(a.big.map((k) => caps[k]));
         for (const k of a.big) s.push(names[k], fmt(caps[k]) + '억 달러', ((caps[k] / total) * 100).toFixed(1) + '%');
       }
