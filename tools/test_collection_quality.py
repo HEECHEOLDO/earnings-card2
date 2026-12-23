@@ -31,6 +31,7 @@ class Quality(unittest.TestCase):
                     patch.object(krx, 'get_key', return_value='test'), \
                     patch.object(krx.time, 'sleep'), patch.object(krx, 'day_close', side_effect=[RuntimeError('test'), response]) as fetch:
                 clock.now.return_value.date.return_value = date(2026, 12, 10)
+                clock.now.return_value.hour = 14
                 krx.fetch(retry=True)
                 self.assertEqual([call.args[1].day for call in fetch.call_args_list], [8, 7])
                 self.assertEqual(health.provisional_days(p), ['20261208'])
@@ -51,6 +52,7 @@ class Quality(unittest.TestCase):
                     patch.object(krx, "get_key", return_value="test"), patch.object(krx.time, "sleep"), \
                     patch.object(krx, "day_close", return_value=response):
                 clock.now.return_value.date.return_value = date(2026, 12, 8)
+                clock.now.return_value.hour = 14
                 krx.fetch(retry=True)
             self.assertEqual(p.read_text(), prior)
 

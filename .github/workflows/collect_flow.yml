@@ -47,6 +47,9 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 대기 중 앞 작업이 게시한 자료를 포함한다. push와 다른 브랜치는 지정 커밋을 보존한다.
+          ref: ${{ github.ref == 'refs/heads/main' && github.event_name != 'push' && 'refs/heads/main' || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'

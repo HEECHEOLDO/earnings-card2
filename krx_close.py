@@ -377,6 +377,14 @@ def sync_recovered(recovered, folder=Path("data/chart/kr"), anchor=Path("data/an
     save_json_files(updated)
 
 
+def release_day(trading_day, closed):
+    """금융위 주식시세는 다음 영업일 오후 1시 이후 제공된다 (공공데이터 15094808)."""
+    day = trading_day + timedelta(days=1)
+    while day.weekday() >= 5 or day.strftime("%Y%m%d") in closed:
+        day += timedelta(days=1)
+    return day
+
+
 def fetch(retry=False):
     key = get_key()
     os.makedirs(DIR, exist_ok=True)
@@ -385,7 +393,8 @@ def fetch(retry=False):
             none = set(json.load(stream))
     except Exception:                         # noqa: BLE001
         none = set()
-    today = datetime.now(KST).date()
+    now = datetime.now(KST)
+    today = now.date()
     # 예비 실행에서는 이미 차트로 채운 임시 파일만 교체한다.
     d, got, failures = today, 0, 0
     recovered, blocked = {}, 0
@@ -395,6 +404,10 @@ def fetch(retry=False):
         fp = os.path.join(DIR, ds + ".json")
         temporary = os.path.exists(fp) and is_stopgap(fp)
         if d.weekday() >= 5 or (not temporary and (retry or ds in none or os.path.exists(fp))):
+            continue
+        release = release_day(d, none)
+        if today < release or (today == release and now.hour < 13):
+            log("::notice::%s 정규장 공개 대기 (%s 13시 이후 KST) — 요청 생략" % (ds, release))
             continue
         try:
             c = day_close(key, d)

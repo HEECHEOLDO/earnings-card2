@@ -110,6 +110,7 @@ class MarketRecovery(unittest.TestCase):
                         patch.object(krx, 'day_close', side_effect=[updated if response is None else response]), \
                         patch.object(krx, 'sync_recovered') as sync, patch.object(krx, 'log'):
                     clock.now.return_value.date.return_value = date(2026, 12, 23)
+                    clock.now.return_value.hour = 14
                     self.assertEqual(krx.fetch(retry=True), expected)
                     if expected:
                         self.assertEqual(path.read_text(), original)

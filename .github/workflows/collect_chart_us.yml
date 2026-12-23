@@ -28,6 +28,9 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+        with:
+          # 대기 중 앞 작업이 게시한 자료를 포함한다. push와 다른 브랜치는 지정 커밋을 보존한다.
+          ref: ${{ github.ref == 'refs/heads/main' && github.event_name != 'push' && 'refs/heads/main' || github.sha }}
       - name: 이미 받았으면 건너뛰기 (예비 예약 실행용)
         id: done
         run: |
@@ -52,6 +55,9 @@ jobs:
       - name: 주요 지수
         if: steps.done.outputs.skip != '1'
         run: pip install -q pillow || true; python3 collect_chart_idx.py || true
+      - name: 수집 중 게시된 수익률과 월봉 대조
+        if: steps.done.outputs.skip != '1' && github.ref == 'refs/heads/main'
+        run: python3 -I tools/refresh_chart_base.py
       - name: '그때 샀다면·수익률 탭 해외 최근 종가 최신화 (03:00 수집은 미국 장중이라 하루 늦다)'
         if: steps.done.outputs.skip != '1'
         run: python3 sync_nc.py || true

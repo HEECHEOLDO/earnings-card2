@@ -92,6 +92,80 @@ class Concurrent(unittest.TestCase):
         res = self.run_job({r: dict(count=1, items={'A': row})}, job='collect_chart_us', ok=False)
         self.assertIn('기준일 불일치', res.stderr)
 
+    def test_refresh_chart_base(self):
+        # 일봉을 수집하는 사이 연간 작업이 두 파일을 게시했다. 새 기준일로 동기화해야 한다.
+        r, m = 'data/returns.json', 'data/monthly_us.json'
+        chart = 'data/chart/us/A.json'
+        def pair(price):
+            day = '2026-12-01'
+            nc = [100, price, '2026-12-02']
+            row = dict(market='US', years={'2026': price-100}, asof=nc[2], ncb=day,
+                       nc=nc, av={'asof':day, 'y':0})
+            month = dict(s='2026-12', asof=day, v=[100], nc=nc)
+            return {r: dict(count=1, items={'A': row}), m: dict(count=1, items={'A': month})}
+
+        def advance(changes):
+            commit(self.writer, changes)
+            git(self.writer, 'push', 'origin', 'main')
+
+        def refresh(ok=True):
+            p = subprocess.run([sys.executable, '-I', str(HERE/'refresh_chart_base.py')],
+                               cwd=self.job, capture_output=True, text=True, timeout=30)
+            self.assertEqual(p.returncode == 0, ok, p.stderr)
+            self.assertEqual(json.loads((self.job/chart).read_text())['d'][-1][1], 110)
+
+        advance(dict(pair(100), **{chart:{'d':[[20261201,100]]}}))
+        git(self.job, 'pull', '--ff-only', 'origin', 'main')
+        (self.job/chart).write_text(json.dumps({'d':[[20261201,100],[20261203,110]]}))
+        before = git(self.job, 'rev-parse', 'HEAD')
+        advance(pair(105))
+        (self.job/r).write_text('local')
+        refresh(False)
+        self.assertEqual((self.job/r).read_text(), 'local')
+        self.assertEqual(git(self.job, 'rev-parse', 'HEAD'), before)
+        git(self.job, 'restore', '--', r)
+        refresh()
+        self.assertEqual(git(self.job, 'rev-parse', 'HEAD'), git(self.remote, 'rev-parse', 'main'))
+        self.assertEqual(json.loads((self.job/r).read_text()), pair(105)[r])
+        refresh()
+        # 불완전한 한쪽 갱신, 대상 종목 변경, 같은 일봉 편집과 코드 갱신을 따라가지 않는다.
+        before = git(self.job, 'rev-parse', 'HEAD')
+        advance({r:pair(106)[r]})
+        refresh(False)
+        self.assertEqual(git(self.job, 'rev-parse', 'HEAD'), before)
+        revised = pair(107)
+        revised[m]['items']['A']['v'] = [99]
+        advance(revised)
+        refresh(False)
+        self.assertEqual(git(self.job, 'rev-parse', 'HEAD'), before)
+        extra = pair(107)
+        for data in extra.values():
+            data['items']['B'] = data['items']['A']
+            data['count'] = 2
+        advance(extra)
+        refresh(False)
+        self.assertEqual(git(self.job, 'rev-parse', 'HEAD'), before)
+        (self.job/'data/chart/us_list.json').write_text(json.dumps({'items': {'B': 'B'}}))
+        added = self.job/'data/chart/us/B.json'
+        def put_chart(weeks):
+            added.write_text(json.dumps({'u':'USD', 'd':weeks, 'w':weeks}))
+        put_chart([[20261106, 500], [20261113, 100], [20261202, 107]])
+        refresh(False)  # 월봉 검사에서 고쳐야 하는 주봉
+        self.assertEqual(git(self.job, 'rev-parse', 'HEAD'), before)
+        put_chart([[20261106, 100], [20261113, 100], [20261202, 107]])
+        refresh()
+        before = git(self.job, 'rev-parse', 'HEAD')
+        self.assertEqual(before, git(self.remote, 'rev-parse', 'main'))
+        advance(pair(107))
+        refresh(False)  # 앞서 반영한 종목이 사라짐
+        self.assertEqual(git(self.job, 'rev-parse', 'HEAD'), before)
+        advance(dict(pair(108), **{chart:{'d':[[20261201,100],[20261203,112]]}}))
+        refresh(False)
+        self.assertEqual(git(self.job, 'rev-parse', 'HEAD'), before)
+        advance(dict(pair(109), **{chart:{'d':[[20261201,100]]}, 'sync_nc.py':'# 바뀐 코드'}))
+        refresh(False)
+        self.assertEqual(git(self.job, 'rev-parse', 'HEAD'), before)
+
     def test_normal(self):
         self.run_job({CASH: MINE})
         self.assertEqual(json.loads(git(self.remote, 'show', 'main:'+CASH)), MINE)
