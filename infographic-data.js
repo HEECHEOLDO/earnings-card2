@@ -2516,7 +2516,7 @@
       if (last.skey) keep(last.skey, last.o.h1 !== last.auto.h ? { h: last.o.h1, base: last.auto.h } : null);   // 고친 제목으로 받았으면 기억 · 기본 제목이면 지운다
       window.CARD_RATIO_TB = /^(study|finance)$/.test(last.fn) ? 314 : 285;
       window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi|finance)$/.test(last.fn) ? 1 : 0;
-      window.CARD_RATIO_FLEX = /^(bars|waffle|radial|compare|calendar|growth|line|lines|columns|multiples|hist|butterfly|heatgrid|underwater|scatter|slope|range|tiles|timedots|oneline|diag|swing|logowall|logostack|yrbars|legendmap)$/.test(last.fn);   // 축이 있는 그림(막대·선·열지도 등): 넓은 비율에서 글자는 그대로, 그림만 오른쪽 끝까지 넓힌다 · 원·네모 칸 그림은 펼치지 않는다 (CAP)
+      window.CARD_RATIO_FLEX = /^(bars|waffle|radial|compare|calendar|growth|line|lines|columns|multiples|hist|butterfly|heatgrid|underwater|scatter|slope|range|tiles|timedots|oneline|diag|swing|logowall|logostack|yrbars|legendmap|finance)$/.test(last.fn);   // 축이 있는 그림(막대·선·열지도 등): 넓은 비율에서 글자는 그대로, 그림만 오른쪽 끝까지 넓힌다 · 원·네모 칸 그림은 펼치지 않는다 (CAP)
       var mk = function () { var cv = document.createElement('canvas'); cv.width = 1080 * 3; cv.height = 1350 * 3; var gg = cv.getContext('2d'); gg.scale(3, 3); window.__vc[last.fn](gg, last.o); if (OV) OV.paintFront(gg); return [cv, gg]; };
       var mm = mk();
       if (window.CardRatio && window.CardRatio.overlap(mm[1])) { window.CARD_RATIO_NOBOOST = 1; try { mm = mk(); } finally { window.CARD_RATIO_NOBOOST = 0; } }   // 넓은 비율에서 키운 글자가 겹치면 키우지 않고 다시 그린다

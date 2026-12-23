@@ -17,9 +17,56 @@
       (id >= 35 && id <= 54) ||
       (id >= 95 && id <= 104) ||
       (id >= 115 && id <= 124);
-    window.__vcTitle(x, h1, branded ? img[k] : null);
-    window.__vcFoot(x, src);
-    window.CardTheme.raw(paint)();
+    const logo = branded ? img[k] : null;
+    // 4:5는 기존 안전 여백을 유지한다. 가로 저장은 CardRatio의 실제 오른쪽 경계로 두 열을 나눈다.
+    if (x.__cardR > 980) {
+      const wide = x.__cardAR > 1.6;
+      const size = wide ? 1.35 : 1.1;
+      const leftWidth = x.__cardR - 100 - 880 * size - (wide ? 90 : 62);
+      // 짧은 제목은 굳이 줄이지 않는다. 공통 제목의 최대 글꼴과 로고 폭을 기준으로 잡는다.
+      const [title, sub = ''] = String(h1).split(' / ');
+      x.save();
+      x.font = "900 92px 'Noto Sans KR', sans-serif";
+      const titleWidth = x.measureText(title).width + (logo ? 98 : 0);
+      x.font = "900 60px 'Noto Sans KR', sans-serif";
+      const needed = Math.min(880, Math.max(titleWidth, x.measureText(sub).width));
+      const scale = Math.min(wide ? 1.2 : 1.05, leftWidth / Math.max(1, needed));
+      x.translate(100, 610 - 80 * scale);
+      x.scale(scale, scale);
+      x.translate(-100, -135);
+      window.__vcTitle(x, h1, logo);
+      x.restore();
+      dateLine(leftWidth, 610 + 80 * scale + 50, wide ? 39 : 34);
+      // 원, 사진, 숫자를 같은 배율로 키워 원래 차트의 비례와 간격을 보존한다.
+      x.save();
+      x.translate(x.__cardR - 440 * size, 665);
+      x.scale(size, size);
+      x.translate(-540, -725);
+      window.CardTheme.raw(paint)();
+      x.restore();
+    } else {
+      window.__vcTitle(x, h1, logo);
+      if (x.__cardAR === 1) dateLine(880, 1130, 27);
+      else window.__vcFoot(x, src);
+      window.CardTheme.raw(paint)();
+    }
+
+    function dateLine(width, y, px) {
+      if (!src) return;
+      x.save();
+      x.strokeStyle = '#E6E4DD';
+      x.lineWidth = 2;
+      x.beginPath();
+      x.moveTo(100, y);
+      x.lineTo(100 + width, y);
+      x.stroke();
+      x.fillStyle = '#3A3E46';
+      x.font = "700 " + px + "px 'Noto Sans KR', sans-serif";
+      x.textAlign = 'left';
+      x.textBaseline = 'middle';
+      x.fillText(src, 100, y + px * 1.05, width);
+      x.restore();
+    }
     function paint() {
       const [W, G, L, B, O, Y, M, V, P, F] = dark
           ? [
