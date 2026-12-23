@@ -705,7 +705,9 @@ def collect_quarterly(corp_code, latest_year, years=None):
             # 반기·3분기 보고서에는 '이번 3개월' 숫자(thstrm_amount)가 따로 있다 — 누적끼리 빼면, 앞 보고서 뒤에
             # 사업을 팔아 지난 숫자를 다시 쓴 회사(중단영업 재분류: 한화시스템 2026.3Q 4,390억 ↔ 실제 8,316억)에서 틀린다
             if tag in ("Q1", "HALF", "Q3") and y == latest_year:     # 올해 보고서에 실린 '작년 같은 분기' (다시 분류한 숫자)
-                pv = {k: pick_account(fs, k, cumulative=False, prior=True) for k in ("rev", "op", "ni")}
+                # 반기·3분기 전기 금액은 누적일 수 있다. 명시된 전년 동기 3개월 열만 쓴다.
+                comparables = fs if tag == "Q1" else [dict(r, frmtrm_amount=None) for r in fs]
+                pv = {k: pick_account(comparables, k, cumulative=False, prior=True) for k in ("rev", "op", "ni")}
                 if pv["rev"] is not None and pv["op"] is not None:
                     PRIOR_Q[{"Q1": 1, "HALF": 2, "Q3": 3}[tag]] = pv
             if tag in ("HALF", "Q3"):
@@ -744,10 +746,29 @@ def collect_quarterly(corp_code, latest_year, years=None):
         # 보고서가 끝나는 해로 조회하므로 3월 결산의 1~3월은 전년 12월 누적을 뺀다.
         # 6월 결산의 1~3월, 9월 결산의 1~3월도 같은 원리다. 전년 자료가 없으면 계산하지 않는다.
         def preceding(tag, boundary, k):
-            if fe != boundary:
-                return grab(tag, k)
-            if y - 1 in reports:
-                return reports[y - 1][0].get(tag, {}).get(k)
+            prev_year = y - 1 if fe == boundary else y
+            current_tag = {"Q1": "HALF", "HALF": "Q3", "Q3": "YEAR"}[tag]
+            source = statements.get((prev_year, tag))
+            target = statements.get((y, current_tag))
+            if not source or not target:
+                return None
+            left, right = source[0].get("fs_div"), target[0].get("fs_div")
+            previous = reports[prev_year][0][tag][k]
+            if left == right:
+                return previous
+            # 연결·별도 변경 시 임의로 차감하지 않는다. 다음 해 같은 범위의
+            # 전년 누적 열이 기존 값과 원 단위로 일치할 때만 근거로 사용한다.
+            later = statements.get((y + 1, tag))
+            if (fe == 12 and tag == "Q3" and right in ("CFS", "OFS") and later
+                    and later[0].get("fs_div") == right and not later[0].get("converted")
+                    and not source[0].get("converted") and not target[0].get("converted")):
+                rows = [dict(r, thstrm_amount=r.get("frmtrm_add_amount")) for r in later
+                        if r.get("sj_div") in ("IS", "CIS") and r.get("currency") == "KRW"]
+                prior = pick_account(rows, k, cumulative=False) if rows else None
+                if prior is not None and prior == previous:
+                    return prior
+            log("  [차감 보류] %s %d %s %s · %s/%s 기준 다름" %
+                (corp_code, y, current_tag, k, left, right))
             return None
 
         steps = [
@@ -782,6 +803,8 @@ def collect_quarterly(corp_code, latest_year, years=None):
                         log("  · %d.%dQ 를 올해 보고서의 다시 분류한 숫자로: 매출 %s → %s억, 영업이익 %s → %s억"
                             % (r["y"], q, f"{r['rev']:,.0f}", f"{nr:,.0f}", f"{r['op']:,.0f}", f"{no:,.0f}"))
                         source = statements[latest_year, ("Q1", "HALF", "Q3")[q - 1]]
+                        # 비교 공시로 바뀐 경우 처음 보고한 분기도 검산할 수 있게 보존한다.
+                        r["reported"] = {k: r[k] for k in ("rev", "op", "ni", "fs") if k in r}
                         r["fs"] = source[0].get("fs_div")
                         r.pop("ytd", None)
                         r.update({"rev": nr, "op": no, "ni": eok(pv["ni"]) if pv.get("ni") is not None else r.get("ni"), "restated": True})

@@ -24,6 +24,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
 KST = timezone(timedelta(hours=9))
 DIR = os.path.join("data", "krx")
@@ -213,6 +214,26 @@ def error_kind(exc):
     return type(exc).__name__
 
 
+# 공공데이터포털의 공개 오류 코드만 남긴다. URL·키·응답 본문은 로그에 쓰지 않는다.
+PORTAL_ERRORS = {
+    "INVALID_REQUEST_PARAMETER_ERROR": "10", "NO_OPENAPI_SERVICE_ERROR": "12",
+    "SERVICE_KEY_IS_NULL": "20", "PERMISSION_DENIED": "20", "SERVICE_ACCESS_DENIED_ERROR": "20",
+    "LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR": "22",
+    "LIMITED_NUMBER_OF_SERVICE_REQUESTS_PER_SECOND_EXCEEDS_ERROR": "23",
+    "BLACKLIST_IP_ACCESS_ERROR": "29", "SERVICE_KEY_IS_NOT_REGISTERED_ERROR": "30",
+    "DEADLINE_HAS_EXPIRED_ERROR": "31",
+}
+
+
+def portal_reason(raw):
+    text = raw[:8192].decode("utf-8", "replace")
+    for name, code in PORTAL_ERRORS.items():
+        if name in text:
+            return " · 포털 " + code + " " + name
+    match = re.search(r'(?:returnReasonCode|resultCode)(?:>\s*|"\s*:\s*"?)([0-9]{1,4})(?=[\s<",}])', text)
+    return " · 포털 " + match[1] if match else ""
+
+
 def stock_rows(key, d, calls=None):
     """정규장 종가와 시총이 같은 일자의 완전한 주식시세 V3 응답을 사용한다."""
     out, page, expected = {}, 1, None
@@ -224,11 +245,21 @@ def stock_rows(key, d, calls=None):
             try:
                 if calls is not None:
                     calls[0] += 1
-                j = json.loads(urllib.request.urlopen(URL + "?" + q, timeout=40).read().decode("utf-8", "replace"))
+                raw = urllib.request.urlopen(URL + "?" + q, timeout=40).read()
+                j = json.loads(raw.decode("utf-8", "replace"))
                 break
             except Exception as e:            # noqa: BLE001
-                if wait is None or (isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403)):
-                    raise RuntimeError("공공데이터포털 응답 이상 " + error_kind(e)) from None
+                reason = ""
+                if isinstance(e, urllib.error.HTTPError):
+                    try:
+                        reason = portal_reason(e.read(8192))
+                    except (OSError, ValueError, AttributeError):
+                        pass
+                elif isinstance(e, json.JSONDecodeError):
+                    reason = portal_reason(raw)
+                if (wait is None or (isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403, 404))
+                        or re.match(r" · 포털 (10|12|20|22|29|30|31)\b", reason)):
+                    raise RuntimeError("공공데이터포털 응답 이상 " + error_kind(e) + reason) from None
                 time.sleep(wait)
         try:
             response = j.get("response", j)
@@ -276,6 +307,76 @@ def sufficient_coverage(prices, provisional):
     return len(provisional) < 1500 or len(prices.keys() & provisional.keys()) * 100 >= 95 * len(provisional)
 
 
+def recovered_prices(code, daily, recovered):
+    """회수한 날 중 기존 임시본과 일치하는 미조정 가격만 반영한다."""
+    candidates = {}
+    for stamp, old in daily:
+        day = str(stamp)
+        if day not in recovered:
+            continue
+        provisional, official = recovered[day]
+        price = official.get(code)
+        if (price and old == provisional.get(code) and price != old
+                and abs(price - old) <= old * 0.05):
+            candidates[day] = (old, price)
+    if not candidates:
+        return {}
+    fixed = dict(krx_fix(code, [(str(d), v) for d, v in daily]))
+    return {day: pair for day, pair in candidates.items() if fixed.get(day) == pair[1]}
+
+
+def sync_recovered(recovered, folder=Path("data/chart/kr"), anchor=Path("data/anchor.json")):
+    """예비 실행에서 공식 파일만 고치고 차트를 건너뛰는 문제를 막는다."""
+    from market_integrity import chart_issue, save_json_files
+    if not recovered or not folder.is_dir():
+        return
+    with anchor.open(encoding="utf-8") as f:
+        data = json.load(f)
+    items = data["kr"]["items"]
+    updated, points = {}, 0
+    actions_path = Path("verified_actions.json")
+    actions = json.loads(actions_path.read_text(encoding="utf-8")) if actions_path.exists() else {}
+    for code in sorted(set().union(*(old.keys() & new.keys() for old, new in recovered.values()))):
+        if not re.fullmatch(r"[A-Z0-9]{6}", code):
+            continue
+        path = folder / (code + ".json")
+        if not path.is_file():
+            continue
+        chart = json.loads(path.read_text(encoding="utf-8"))
+        if not chart.get("d") or chart_issue("kr", chart):
+            continue
+        changes = recovered_prices(code, chart["d"], recovered)
+        for action in actions.get(code, []):
+            changes = {d: pair for d, pair in changes.items() if d >= action["first_trade"]}
+        # 주봉이나 기준점에 다른 수정 단위가 있으면 그 날짜는 건너뛴다.
+        refs = [v for v in items.get(code, {}).values() if isinstance(v, dict) and v.get("d")]
+        for day, value in chart.get("w", []):
+            if str(day) in changes and value != changes[str(day)][0]:
+                del changes[str(day)]
+        for ref in refs:
+            day = ref["d"].replace("-", "")
+            if day in changes and ref.get("v") != changes[day][0]:
+                del changes[day]
+        if not changes:
+            continue
+        for key in ("d", "w"):
+            for row in chart.get(key, []):
+                if str(row[0]) in changes:
+                    row[1] = changes[str(row[0])][1]
+        if chart_issue("kr", chart):
+            raise ValueError("정규장 반영 후 차트 점검 실패 " + code)
+        updated[path] = chart
+        for ref in refs:
+            day = ref["d"].replace("-", "")
+            if day in changes:
+                ref["v"] = changes[day][1]
+                points += 1
+    log("정규장 재수집 반영 · 차트 %d종목 · 기준점 %d개" % (len(updated), points))
+    if points:
+        updated[anchor] = data
+    save_json_files(updated)
+
+
 def fetch(retry=False):
     key = get_key()
     os.makedirs(DIR, exist_ok=True)
@@ -287,6 +388,7 @@ def fetch(retry=False):
     today = datetime.now(KST).date()
     # 예비 실행에서는 이미 차트로 채운 임시 파일만 교체한다.
     d, got, failures = today, 0, 0
+    recovered, blocked = {}, 0
     while d > START:
         d -= timedelta(days=1)
         ds = d.strftime("%Y%m%d")
@@ -300,6 +402,7 @@ def fetch(retry=False):
             log("::warning::%s 못 받음 — 다음에 다시 (%s)" % (ds, e))
             # 한 날짜가 막혀도 다른 날을 확인하되 공급처 장애가 길어지면 멈춘다.
             failures += 1
+            blocked += 1
             if failures >= 3:
                 log("::warning::정규장 종가 연속 3일 요청 실패 — 다음 실행에서 재시도")
                 break
@@ -310,6 +413,7 @@ def fetch(retry=False):
             with open(fp, encoding="utf-8") as stream:
                 provisional = json.load(stream)["c"]
         if c and not sufficient_coverage(c, provisional):
+            blocked += 1
             log("::warning::%s 정규장 종목 부족 — 수신 %d · 임시본 %d · 공통 %d · 교체 보류" %
                 (ds, len(c), len(provisional), len(c.keys() & provisional.keys())))
         elif c:
@@ -318,12 +422,14 @@ def fetch(retry=False):
                 json.dump({"c": c}, f, separators=(",", ":"), sort_keys=True)
             os.replace(fp + ".tmp", fp)
             if temporary:
+                recovered[ds] = provisional, c
                 common = c.keys() & provisional.keys()
                 changed = sum(c[k] != provisional[k] for k in common)
                 log("%s 정규장 임시본 교체 · 공통 %d · 가격 차이 %d · 임시본에만 존재 %d" %
                     (ds, len(common), changed, len(provisional) - len(common)))
             got += 1
         elif temporary:
+            blocked += 1
             log("::warning::%s 정규장 원본 0건 — 임시본 유지" % ds)
         elif (today - d).days > 5:
             none.add(ds)
@@ -331,8 +437,15 @@ def fetch(retry=False):
     with open(NONE, "w") as f:
         json.dump(sorted(none), f)
     log("KRX 종가: 새로 받은 날 %d · 모두 %d일" % (got, len(glob.glob(os.path.join(DIR, "2*.json")))))
+    if got:
+        _KRX[0] = None
     if not retry:
         stopgap(none)
+    elif recovered:
+        sync_recovered(recovered)
+    if blocked:
+        log("::warning::정규장 수신 보류 %d일 · 정상 수신 %d일" % (blocked, got))
+    return 1 if blocked and not got else 0
 
 
 def is_stopgap(fp):
@@ -458,4 +571,4 @@ if __name__ == "__main__":
     elif "--show" in sys.argv:
         show(sys.argv[-1])
     else:
-        fetch(retry="--retry" in sys.argv)
+        sys.exit(fetch(retry="--retry" in sys.argv))

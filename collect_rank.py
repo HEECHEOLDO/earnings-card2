@@ -143,7 +143,7 @@ def main():
     # 현재 — 공공데이터포털은 하루 늦게 올라온다. 어제부터 거꾸로 찾는다.
     try:
         d, rows = last_trading(key, today - timedelta(days=1))
-    except RuntimeError as e:                  # 서버가 끝내 응답 없음 → 실패로 끝내지 않고 어제 자료 그대로 (내일 다시)
+    except RuntimeError as e:
         log("::warning::공공데이터포털이 응답하지 않아 오늘은 건너뜁니다 — '현재'는 지난 자료 그대로 (%s)" % e)
         d, rows = None, []
     if rows and d.isoformat() < ((cols.get("now") or {}).get("date") or ""):
@@ -161,8 +161,11 @@ def main():
         log("  ! 최근 자료를 못 찾아 '현재'는 그대로 둡니다")
 
     if not changed:
-        log("국내 순위 변경 없음 · 기존 기준일 유지")
-        return
+        if not rows:
+            log("::error::국내 순위 수신 실패 · 기존 기준일 유지")
+            return 1
+        log("국내 순위 변경 없음 · 같은 기준일과 값 확인")
+        return 0
     j.update({"updated": today.isoformat(), "unit": "억원",
               "source": "공공데이터포털 금융위원회_주식시세정보", "top": TOP})
     os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
@@ -173,4 +176,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

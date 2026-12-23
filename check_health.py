@@ -189,6 +189,39 @@ def confirmed_delisting(record, name, last, ref):
     return bool(record.get("source") and closed and day(record.get("last")) == last and last < closed <= ref)
 
 
+def matches_sales_review(company, year, evidence):
+    """원 공시 기준의 연간·분기·9개월 누적과 재분류 대상이 모두 일치할 때만 안내로 분리한다."""
+    if not isinstance(evidence, dict) or evidence.get("year") != year or company.get("fy_end", 12) != 12:
+        return False
+    try:
+        annual = next(r for r in company["annual"] if r["p"] == year)
+        quarters = [r for r in company["quarterly"] if r["y"] == year]
+        if (annual.get("end_month", 12) != 12 or [r["q"] for r in quarters] != [1, 2, 3, 4]
+                or [r["q"] for r in quarters if r.get("restated")] != evidence["restated"]):
+            return False
+        receipts = evidence["receipts"]
+        if len(receipts) != 5 or not all(re.fullmatch(r"[0-9]{14}", r) for r in receipts):
+            return False
+        for row, receipt in zip([annual, *quarters], [receipts[0], *receipts[2:], receipts[0]]):
+            if row.get("receipt", receipt) != receipt:
+                return False
+        if annual.get("fs") and quarters[3].get("fs") and annual["fs"] != quarters[3]["fs"]:
+            return False
+        currency = evidence.get("currency", "KRW")
+        if currency not in ("KRW", "USD") or company.get("report_currency", currency) != currency:
+            return False
+        rate = evidence["rate"] if currency == "USD" else 1
+        values = [evidence["annual"], *evidence["quarters"], evidence["annual"] - evidence["nine"]]
+        if [round(v * rate / 1e8, 1) for v in values] != [r["rev"] for r in [annual, *quarters]]:
+            return False
+        ytd = quarters[2].get("ytd")
+        if ytd and (ytd.get("src") != receipts[1] or ytd.get("rev") != round(evidence["nine"] * rate / 1e8, 1)):
+            return False
+        return True
+    except (KeyError, TypeError, ValueError, StopIteration, AttributeError, OverflowError):
+        return False
+
+
 def consistency(info=None):
     """최신성 점검과 분리. 다른 산정 기준에서 나온 차이는 검토 대상으로 표시한다."""
     notes = {}
@@ -211,10 +244,24 @@ def consistency(info=None):
     report("holders", "주주 목록 없음", [] if holders else ["index"])
 
     units, gap, restated, dividends = [], [], [], []
+    confirmed = 0
+    reviews = jload("config/reviewed_sales.json") or {}
     for c in codes(x.get("code") for x in (jload("data/index.json") or {}).get("companies", [])):
         try:
             company = jload("data/%s.json" % c) or {}
             issues = annual_issues(company)
+            # 확인 당시 금액이 바뀌면 합계 차이가 작아진 경우에도 검토 대상으로 되돌린다.
+            review = reviews.get(c) if isinstance(reviews, dict) else None
+            if isinstance(review, dict) and isinstance(review.get("year"), int):
+                y = review["year"]
+                matched = matches_sales_review(company, y, review)
+                if matched and issues.get(y) in ("대조", "재분류"):
+                    confirmed += 1
+                    del issues[y]
+                elif (any(r.get("p") == y for r in company.get("annual", []))
+                      and any(r.get("y") == y for r in company.get("quarterly", []))
+                      and not matched):
+                    issues.setdefault(y, "대조")
             if any((r.get(key) or 0) < 0 for r in company.get("annual", []) for key in ("dps", "dps_adj", "yield")):
                 dividends.append(c)
             if "단위" in issues.values():
@@ -225,6 +272,8 @@ def consistency(info=None):
                 restated.append(c)
         except (KeyError, ValueError, TypeError):
             units.append(c)
+    if confirmed and info is not None:
+        info["kr"] = "공시 매출 대조 %d개 · 분기 합과 연간 기준 차이 확인" % confirmed
     report("kr", "단위·형식 검토", units)
     report("kr", "음수 배당금·배당수익률 보류", dividends)
     report("kr", "연간과 분기 합 차이 검토", gap)

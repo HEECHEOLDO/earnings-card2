@@ -34,5 +34,19 @@
     "last": "2026-11-30",
     "delisted": "2026-12-01",
     "source": "https://m.stock.naver.com/api/stock/475250/disclosure/194393270"
+  },
+  "238500": {
+    "name": "솔루믹스",
+    "last": "2026-12-08",
+    "delisted": "2026-12-09",
+    "source": "https://m.stock.naver.com/api/stock/238500/disclosure/203930362",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261126600907"
+  },
+  "474490": {
+    "name": "유안타제16호기업인수목적",
+    "last": "2026-12-07",
+    "delisted": "2026-12-08",
+    "source": "https://m.stock.naver.com/api/stock/474490/disclosure/201941535",
+    "dart": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261208000221"
   }
 }
