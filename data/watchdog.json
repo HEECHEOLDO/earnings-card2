@@ -1,6 +1,23 @@
 {
- "checked": "2026-12-24 04:04",
- "rerun": [],
+ "checked": "2026-12-24 05:15",
+ "rerun": [
+  {
+   "workflow": "collect_prices.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-23 18:00 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-23T08:54:10Z",
+   "last_ok": "2026-12-23T08:54:10Z"
+  },
+  {
+   "workflow": "collect_us.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-23 17:30 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-22T22:14:02Z",
+   "last_ok": "2026-12-22T22:14:02Z"
+  }
+ ],
  "succeeded": {
   "catalog.yml": "2026-12-23T16:34:48Z",
   "collect.yml": "2026-12-22T21:48:15Z",
@@ -12,20 +29,18 @@
   "collect_divstreak.yml": "2026-12-23T01:43:01Z",
   "collect_econ.yml": "2026-12-23T03:36:32Z",
   "collect_emp.yml": "2026-12-20T22:50:28Z",
-  "collect_flow.yml": "2026-12-23T18:59:49Z",
+  "collect_flow.yml": "2026-12-23T19:04:06Z",
   "collect_fx_kr.yml": "2026-12-23T16:44:24Z",
   "collect_global_rank.yml": "2026-12-23T02:55:22Z",
   "collect_holders.yml": "2026-12-23T01:27:25Z",
-  "collect_kr5.yml": "2026-12-22T20:42:18Z",
+  "collect_kr5.yml": "2026-12-23T18:59:51Z",
   "collect_krcorp.yml": "2026-12-23T01:45:13Z",
   "collect_market.yml": "2026-12-23T18:08:23Z",
   "collect_mcap.yml": "2026-12-23T14:58:35Z",
-  "collect_prices.yml": "2026-12-23T08:54:10Z",
   "collect_rank.yml": "2026-12-23T12:14:29Z",
   "collect_seg_us.yml": "2026-12-23T03:29:30Z",
   "collect_statcounter.yml": "2026-12-21T07:14:58Z",
   "collect_unlisted.yml": "2026-12-23T18:59:53Z",
-  "collect_us.yml": "2026-12-22T22:14:02Z",
   "collect_us_ifrs.yml": "2026-12-21T00:41:40Z",
   "collect_us_mcap.yml": "2026-12-23T10:47:24Z",
   "collect_vc.yml": "2026-12-20T03:10:50Z",
@@ -38,15 +53,6 @@
   "wiseapp_watch.yml": "2026-12-21T07:24:22Z"
  },
  "gave_up": [],
- "running": [
-  {
-   "workflow": "collect_anchor_kr.yml",
-   "status": "running",
-   "why": "마지막 실행 실패 (2026-12-23T18:56:44Z)",
-   "reruns_today": 1,
-   "last": "2026-12-23T18:56:44Z",
-   "last_ok": "2026-12-23T17:31:52Z"
-  }
- ],
+ "running": [],
  "total": 35
 }
