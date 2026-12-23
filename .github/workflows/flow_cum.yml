@@ -15,7 +15,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: flow-cum
+  group: flow-${{ github.ref }}   # collect_flow.yml과 같은 종목 파일을 수정한다
   cancel-in-progress: false
 
 jobs:

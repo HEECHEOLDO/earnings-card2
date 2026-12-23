@@ -1,5 +1,8 @@
 """데이터 전수 검사 (읽기만) — 숫자끼리 안 맞거나 단위가 튀거나 오래된 것 찾기. python3 tools/data_audit.py [자세히=1]"""
 import json, glob, os, sys, collections, datetime
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from data_checks import annual_issues, fiscal_quarters
 P = collections.defaultdict(list)
 def J(f):
     try: return json.load(open(f, encoding="utf-8"))
@@ -14,15 +17,17 @@ for f in glob.glob("data/[0-9A-Z]*.json"):
     Q = collections.defaultdict(dict)
     for r in d.get("quarterly") or []:
         if "y" in r: Q[r["y"]][r["q"]] = r
+    issues = annual_issues(d)
     for y, r in A.items():
         rev, op, ni = r.get("rev"), r.get("op"), r.get("ni")
         if rev is not None and rev < 0: P["연간 매출 음수"].append((c, n, y, rev))
         if rev and op is not None and op > rev * 1.01 and rev > 10: P["영업이익 > 매출"].append((c, n, y, rev, op))
-        qs = Q.get(y, {})
-        if len(qs) == 4 and rev and all(qs[k].get("rev") is not None for k in qs):
-            s = sum(qs[k]["rev"] for k in qs)
-            if abs(s - rev) > max(2, abs(rev) * 0.03): P["분기 매출 합 ≠ 연간"].append((c, n, y, round(s, 1), rev))
-        if r.get("dps") and r["dps"] < 0: P["배당 음수"].append((c, n, y))
+        if y in issues:
+            total = sum(t["rev"] for t in fiscal_quarters(d, r))
+            P["분기 매출 합 ≠ 연간 · " + issues[y]].append((c, n, y, round(total, 1), rev))
+        for field in ("dps", "dps_adj", "yield"):
+            if (r.get(field) or 0) < 0:
+                P["배당 음수 · " + field].append((c, n, y, r[field]))
     ys = sorted(A)
     for a, b in zip(ys, ys[1:]):
         ra, rb = A[a].get("rev"), A[b].get("rev")

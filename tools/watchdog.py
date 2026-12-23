@@ -35,13 +35,17 @@ def gh(args):
 
 
 def runs(wf, n=12):
-    out = gh(["run", "list", "-w", wf, "-L", str(n), "--json", "status,conclusion,event,createdAt,databaseId"])
+    out = gh(["run", "list", "--branch", "main", "-w", wf, "-L", str(n), "--json", "status,conclusion,event,createdAt,databaseId"])
     try:
-        rs = json.loads(out or "[]")
-    except ValueError:
-        return []
-    for r in rs:
-        r["t"] = datetime.strptime(r["createdAt"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        rs = json.loads(out)
+        if not isinstance(rs, list):
+            return None
+        for r in rs:
+            if not all(k in r for k in ("status", "event", "conclusion", "createdAt")):
+                return None
+            r["t"] = datetime.strptime(r["createdAt"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (ValueError, TypeError, KeyError):
+        return None
     return rs
 
 
@@ -83,11 +87,17 @@ def main():
         wf = os.path.basename(f)
         if wf in SKIP:
             continue
-        txt = open(f, encoding="utf-8").read()
+        with open(f, encoding="utf-8") as stream:
+            txt = stream.read()
         crons = re.findall(r"cron:\s*['\"]([^'\"]+)['\"]", txt)
         if not crons:
             continue
         rs = runs(wf)
+        if rs is None:
+            # API 장애를 예약 누락으로 오인해 수십 개의 작업을 재실행하지 않는다.
+            print("::warning::%s 실행 목록 조회 실패 — 재실행 보류" % wf, file=sys.stderr)
+            report.append(dict(workflow=wf, status="unknown"))
+            continue
         busy = any(r["status"] in ("queued", "in_progress", "waiting", "pending", "requested") for r in rs)
         mine_today = sum(1 for r in rs if r["event"] == "workflow_dispatch" and r["t"].astimezone(KST).date() == TODAY_KST)
         why = None
@@ -124,9 +134,11 @@ def main():
 if __name__ == "__main__":
     want, report = main()
     if "--json" in sys.argv:
+        succeeded = {r["workflow"]: r["last_ok"] for r in report
+                     if r["status"] == "ok" and r["last_ok"] and r["last"] == r["last_ok"]}
         bad = [r for r in report if r["status"] == "gave_up"]
         json.dump({"checked": NOW.astimezone(KST).strftime("%Y-%m-%d %H:%M"), "rerun": [r for r in report if r["status"] == "rerun"],
-                   "gave_up": bad, "running": [r for r in report if r["status"] == "running"], "total": len(report)},
+                   "succeeded": succeeded, "gave_up": bad, "running": [r for r in report if r["status"] == "running"], "total": len(report)},
                   open("data/watchdog.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for w, why in want.items():
         print(w)

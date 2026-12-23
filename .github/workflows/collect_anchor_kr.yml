@@ -12,7 +12,7 @@ on:
   schedule:
     - cron: "40 7 * * 1-5"     # UTC 07:40 = KST 16:40, 월~금
     - cron: "40 10 * * 1-5"    # 예비 KST 19:40 — GitHub 예약 실행이 밀리거나 빠지는 날이 있어서 (2026-11-23 월 빠짐)
-    - cron: "40 13 * * 1-5"    # 예비 KST 22:40 · 오늘 자료가 이미 있으면 바로 끝난다
+    - cron: "40 13 * * 1-5"    # 예비 KST 22:40 · 차트가 최신이면 임시 종가만 재확인
     - cron: "10 12 * * 1-5"    # 예비 KST 21:10 (2026-11-24 16:40·19:40 둘 다 빠짐)
     - cron: "50 14 * * 1-5"    # 예비 KST 23:50
   workflow_dispatch: {}        # Actions 탭에서 수동 실행 버튼
@@ -41,18 +41,22 @@ jobs:
           if t.hour*60+t.minute < 15*60+40: d-=D.timedelta(days=1)
           while d.weekday()>4: d-=D.timedelta(days=1)
           print(d.strftime('%Y%m%d'))")
-          if [ "${{ github.event_name }}" = "schedule" ] && python3 -c "import json,sys;d=json.load(open('data/chart/kr/005930.json'))['d'];sys.exit(0 if d[-1][0]>=int('$T') else 1)"; then echo "받을 날($T) 자료 있음 — 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          if [ "${{ github.event_name }}" = "schedule" ] && python3 -c "import json,sys;d=json.load(open('data/chart/kr/005930.json'))['d'];sys.exit(0 if d[-1][0]>=int('$T') else 1)"; then echo "받을 날($T) 자료 있음 — 차트 생략, 임시 종가만 확인"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/setup-python@v5
-        if: steps.done.outputs.skip != '1'
         with:
           python-version: "3.11"
 
       - name: KRX 정규장 종가 (공공데이터포털 — 넥스트레이드 애프터마켓 값 바로잡기용)
-        if: steps.done.outputs.skip != '1'
         env:
           DATA_GO_KEY: ${{ secrets.DATA_GO_KEY }}
-        run: python3 krx_close.py || true
+        run: |
+          # 차트가 최신이어도 정규장 원본 도착이 늦은 날짜는 별도로 다시 받는다.
+          if [ "${{ steps.done.outputs.skip }}" = "1" ]; then
+            python3 krx_close.py --retry
+          else
+            python3 krx_close.py || echo "::warning::정규장 종가 수집 실패, 차트 수집은 계속"
+          fi
 
       - name: 국내 기준점 수집
         if: steps.done.outputs.skip != '1'
@@ -67,7 +71,6 @@ jobs:
         run: pip install -q pillow || true; python3 collect_chart_idx.py || true
 
       - name: 바뀌었으면 커밋      # 앞 단계가 실패하면 건너뛴다
-        if: steps.done.outputs.skip != '1'
         run: |
           if git diff --quiet -- data/anchor.json && [ -z "$(git status --porcelain -- data/chart data/krx)" ]; then
             echo "변경 없음"; exit 0
