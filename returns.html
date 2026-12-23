@@ -720,9 +720,19 @@
     };
     Object.keys(g).forEach(function (k) { g[k].split(' ').forEach(function (t) { ISSUER[t] = k; }); });
   })();
+  // 스팩 등 로고가 없는 국내 종목은 이미지 요청 없이 기존 글자 제목을 쓴다.
+  // 목록을 못 읽는 경우에는 종전의 개별 파일 로딩을 유지한다.
+  var krLogoCodes = null;
+  fetch('./data/logos.json', { cache: 'no-cache' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (j && Array.isArray(j.kr) && j.kr.length) krLogoCodes = new Set(j.kr);
+    }).catch(function () {});
+
   function logoListFor(state) {
     var code = state.code, it = code && RET.items && RET.items[code];
     if (!it) return null;
+    if (it.market === 'KR' && krLogoCodes && !krLogoCodes.has(code)) return null;
     if (it.market === 'KR') return /^\d[0-9A-Z]{5}$/.test(code) ? ['./logo/kr/' + code + '.png'] : null;
     var out = ['./logo/us/' + code + '.png'];
     if (ISSUER[code]) out.push('./logo/us/' + ISSUER[code] + '.png');

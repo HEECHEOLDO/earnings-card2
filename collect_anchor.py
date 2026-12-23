@@ -144,6 +144,53 @@ def chart_of(rows, base, code=None):
     return out
 
 
+def extend_confirmed_days(old, candidate, closes):
+    """과거 단절은 보류하고, 보유 이력 뒤의 검증된 거래일만 순서대로 잇는다.
+
+    closes는 날짜별 정규장 종가다. 공백이나 새 단절을 건너뛰지 않는다.
+    장기 등락 순위(r)는 전체 이력을 다시 검증할 때까지 원래 집계일을 지킨다.
+    """
+    from market_integrity import chart_issue
+    from data_checks import positive
+    if not all(x.get("d") and x.get("w") for x in (old, candidate)):
+        return None
+    if chart_issue("kr", old) or chart_issue("kr", candidate):
+        return None
+    last, previous = old["d"][-1]
+    recent = dict(candidate["d"])
+    if last not in recent or not 0.695 <= recent[last] / previous <= 1.305:
+        return None
+    # 과거 이상 구간을 새 가격에 맞춰 재작성하지 않는다.
+    days, weeks = old["d"][:], old["w"][:]
+    def week(day):
+        return datetime.strptime(str(day), "%Y%m%d").isocalendar()[:2]
+    end = candidate["d"][-1][0]
+    for day in sorted(t for t in recent.keys() | closes.keys() if last < t <= end):
+        price = closes.get(day)
+        if not positive(price) or recent.get(day) != price or not 0.695 <= price / previous <= 1.305:
+            break
+        point = [day, price]
+        days.append(point)
+        if week(weeks[-1][0]) == week(day):
+            weeks[-1] = point
+        else:
+            weeks.append(point)
+        previous = price
+    if days[-1][0] == last:
+        return None
+    return dict(old, d=days, w=weeks)
+
+
+def historical_break(old, chart):
+    for key in ("d", "w"):
+        prior = dict(old.get(key) or [])
+        for (t0, v0), (t1, v1) in zip(chart[key], chart[key][1:]):
+            if max(v1 / v0, v0 / v1) >= 1.9 and prior.get(t0):
+                if not prior.get(t1) or max(prior[t1]/prior[t0], prior[t0]/prior[t1]) < 1.9:
+                    return True
+    return False
+
+
 def write_chart(code, rows, base):
     if not rows or len(rows) < 5:
         return False
@@ -155,19 +202,22 @@ def write_chart(code, rows, base):
     if os.path.isfile(path):
         with open(path, encoding="utf-8") as f:
             old = json.load(f)
-        # 새로 들어온 미확인 병합·감자 구간의 급변을 자동으로 소급 환산하지 않는다.
-        # 과거 구간도 이미 확인된 주가보다 큰 단절이 생기면 해당 종목만 보류.
         for key in ("d", "w"):
-            prior = dict(old.get(key) or [])
-            for (t0, v0), (t1, v1) in zip(chart[key], chart[key][1:]):
-                if max(v1 / v0, v0 / v1) >= 1.9 and prior.get(t0):
-                    if not prior.get(t1) or max(prior[t1]/prior[t0], prior[t0]/prior[t1]) < 1.9:
-                        log("기업행위 확인 필요 " + code)
-                        return False
             if old.get(key) and (not chart.get(key) or chart[key][-1][0] < old[key][-1][0]
                                  or len(chart[key]) < len(old[key]) * 0.8):
                 log("차트 갱신 보류 " + code)
                 return False
+        if historical_break(old, chart):
+            # 차트에서 생성한 임시 파일은 fix_close.krx()에서 제외된다.
+            import fix_close
+            last = old["d"][-1][0] if old.get("d") else 0
+            closes = {day: prices.get(code) for day, prices in fix_close.krx().items()
+                      if day > last}
+            chart = extend_confirmed_days(old, chart, closes)
+            if not chart:
+                log("기업행위 확인 필요 " + code)
+                return False
+            log("과거 기업행위 보류 · 정규장 일봉만 연장 %s %s" % (code, chart["d"][-1][0]))
     with open(path + ".tmp", "w", encoding="utf-8") as f:
         json.dump(chart, f, separators=(",", ":"))
     os.replace(path + ".tmp", path)
