@@ -11,30 +11,18 @@
  "updated": "2026-10-23",
  "annual": [
   {
-   "p": 2017,
-   "rev": 4763.3,
-   "op": null,
-   "ni": null,
-   "assets": null,
-   "liab": null,
-   "equity": null,
-   "dps": null,
-   "payout": null,
-   "yield": null,
-   "_cfs": false
-  },
-  {
    "p": 2018,
-   "rev": null,
-   "op": null,
-   "ni": null,
+   "rev": 4763.3,
+   "op": 328.8,
+   "ni": 256.8,
    "assets": null,
    "liab": null,
    "equity": null,
    "dps": null,
    "payout": null,
    "yield": null,
-   "_cfs": false
+   "_cfs": false,
+   "period_start": "2018-06-01"
   },
   {
    "p": 2019,
@@ -130,7 +118,6 @@
  ],
  "quarterly": [],
  "reports": {
-  "2017": "전기:20190410000165",
   "2018": "20190410000165",
   "2019": "20200330003074",
   "2020": "20210319000540",

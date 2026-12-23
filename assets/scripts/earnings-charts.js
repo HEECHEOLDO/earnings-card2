@@ -109,6 +109,7 @@ window.createEarningsCharts = function (TOKENS, fmtAmount, options) {
     rows.forEach(function (r, i) {
       var gx = plotL + slot * i + (slot - gw) / 2;
       barDefs.forEach(function (b, j) {
+        if (unlisted && r[b.key] == null) return;
         var v = r[b.key] || 0, y = yA(v);
         var top = v >= 0 ? y : zero, h = Math.abs(zero - y);
         if (h < 1) h = 1;
@@ -131,6 +132,7 @@ window.createEarningsCharts = function (TOKENS, fmtAmount, options) {
       rows.forEach(function (r, i) {
         var gx = plotL + slot * i + (slot - gw) / 2;
         barDefs.forEach(function (b, j) {
+          if (unlisted && r[b.key] == null) return;
           var v = r[b.key] || 0, y = yA(v), top = v >= 0 ? y : zero, h = Math.max(1, Math.abs(zero - y));
           bars.push({ i: i, j: j, x: gx + bw * j, y: top, w: bw - (nBars === 1 ? 0 : 4), h: h });
         });
@@ -209,7 +211,9 @@ window.createEarningsCharts = function (TOKENS, fmtAmount, options) {
           var bs = [cx - w / 2 + dirX * sh, base, w, vh];
           if (dotOk(bs)) { placedB.push(bs); labelOps.push([txt, bs, colors[bdef.color], false]); return; }
         }
-        if (lineOk0([cx - w / 2, base, w, vh])) { var bl = [cx - w / 2, base, w, vh]; placedB.push(bl); labelOps.push([txt, bl, colors[bdef.color], true]); return; }   // 그래도 걸리면 막대 바로 위에 바탕을 깔고
+        if (!unlisted && lineOk0([cx - w / 2, base, w, vh])) { var bl = [cx - w / 2, base, w, vh]; placedB.push(bl); labelOps.push([txt, bl, colors[bdef.color], true]); return; }   // 그래도 걸리면 막대 바로 위에 바탕을 깔고
+        // 비상장 가로형은 확대된 숫자가 점을 덮을 수 있어 바탕을 깔기 전에 반 칸 더 확인한다.
+        if (unlisted) closeC.push([cx - w / 2, base + step * 1.5]);
         for (var c0 = 0; c0 < closeC.length; c0++) {
           var b0 = [closeC[c0][0], closeC[c0][1], w, vh];
           if (freeB(b0, q)) { placedB.push(b0); labelOps.push([txt, b0, colors[bdef.color], false]); return; }

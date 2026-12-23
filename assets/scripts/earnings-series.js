@@ -15,6 +15,8 @@ window.createEarningsSeries = function (market, conv) {
   const us = market === 'us', domestic = market === 'kr';
   if (us && typeof conv !== 'function') throw new Error('해외 실적 환산 함수 필요');
   const amount = us ? conv : value => value;
+  const unlisted = market === 'unlisted';
+  const netIncome = v => unlisted && v == null ? null : amount(num(v));
   function num(v) { return (v === null || v === undefined || isNaN(v)) ? 0 : v; }
 
   function buildSeries(company, period, count) {
@@ -27,7 +29,7 @@ window.createEarningsSeries = function (market, conv) {
           yearMark: (i === 0 || d.q === 1) ? d.y + '년' : null,
           bar1: amount(num(noRev ? d.op : d.rev)), bar2: amount(num(noRev ? d.ni : d.op)),
           line: !noRev && d.rev && d.op != null ? num(d.op) / d.rev * 100 : null,
-          ni: amount(num(d.ni))
+          ni: netIncome(d.ni)
         };
         if (domestic) {
           row.noRev = !!noRev;
@@ -42,26 +44,30 @@ window.createEarningsSeries = function (market, conv) {
           if (row.restated) row.short += '*';
           row.netMargin = d.rev ? num(d.ni) / d.rev * 100 : 0;
         }
-        if (market === 'unlisted') row.line = d.rev ? num(d.op) / d.rev * 100 : 0;
         return row;
       });
     }
 
     // 음수 배당금·수익률은 확인 전 숨긴다. 적자 기업의 음수 배당성향은 유효하다.
     function dividendValue(value) {
-      if (domestic && (value == null || value < 0)) return null;
+      if (!us && (value == null || value < 0)) return null;
       return num(value);
     }
     let rows = company.annual.map(function (d) {
       const row = {
         label: String(d.p), short: "'" + String(d.p).slice(2), yearMark: null,
-        rev: amount(num(d.rev)), op: amount(num(d.op)), ni: amount(num(d.ni)),
+        rev: amount(num(d.rev)), op: amount(num(d.op)), ni: netIncome(d.ni),
         // 주당배당금은 화폐 환산 없이 분할 보정값을 우선한다.
         dps: dividendValue(d.dps_adj != null ? d.dps_adj : d.dps), dpsRaw: dividendValue(d.dps),
         payout: d.payout == null ? null : num(d.payout),
         yield: us && d.yield == null ? null : dividendValue(d.yield),
-        margin: d.rev ? num(d.op) / d.rev * 100 : 0
+        margin: unlisted && (!d.rev || d.op == null) ? null : d.rev ? num(d.op) / d.rev * 100 : 0
       };
+      if (unlisted && company.fy_end === 12 && /^\d{4}-\d{2}-\d{2}$/.test(d.period_start) &&
+          +d.period_start.slice(0, 4) === d.p && d.period_start.slice(5) !== '01-01') {
+        row.yearMark = '첫 결산';
+        row.periodLabel = row.label + ' (' + d.period_start.slice(5).replace('-', '.') + '~12.31)';
+      }
       if (domestic) row.fs = d.fs;
       if (us) row.netMargin = d.rev ? num(d.ni) / d.rev * 100 : 0;
       return row;

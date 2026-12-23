@@ -148,9 +148,17 @@ def pick2(rows, cands, loose):
     """(계정명, 당기, 전기) — 전기는 금액이 딱 둘일 때만 (아니면 None)"""
     # 머리줄에 '주석' 칸이 있으면 그 칸은 금액이 아니다 — 전기 칸이 비어 금액이 하나뿐인 줄에서 주석 번호(20)를 당기 금액으로 읽던 것 (로앤컴퍼니 법인세)
     note = next((r.index("주석") for r in rows[:4] if r and "주석" in r[1:]), None)
+    # 열 경계가 명확한 비교표에서는 빈 당기 칸을 제거하면 전기 금액이 당기로 당겨진다.
+    paired = note == 1 and any(
+        len(h) == 4 and h[1] == "주석" and (h[2] == "당기" or "(당)" in h[2])
+        and (h[3] == "전기" or "(전)" in h[3]) for h in rows[:4])
     names = {}
     for r in rows:
         if r:
+            if paired and len(r) in (4, 6):
+                width = (len(r) - 2) // 2
+                if all(c in ("", "-") for c in r[2:2 + width]):
+                    continue
             if note is not None and len(r) > note and re.fullmatch(r"\d{1,2}(,\d{1,2})*", r[note] or ""):
                 r = r[:note] + r[note + 1:]
             names.setdefault(P.acct(r[0]), r)
@@ -350,6 +358,12 @@ def collect_one(item, old):
     annual = [{"p": y, "rev": rows[y]["rev"], "op": rows[y]["op"], "ni": rows[y]["ni"],
                "assets": None, "liab": None, "equity": None,
                "dps": None, "payout": None, "yield": None, "_cfs": kinds[y]} for y in years]
+    # 12개월 미만 첫 결산은 같은 원문일 때만 검토한 시작일을 이어받는다.
+    for row in annual:
+        y = row["p"]
+        start = have.get(y, {}).get("period_start")
+        if start and srcs.get(str(y)) and srcs[str(y)] == old.get("reports", {}).get(str(y)):
+            row["period_start"] = start
     return {
         "name": item["name"],
         "legal_name": item["name"],

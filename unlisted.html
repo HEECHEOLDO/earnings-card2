@@ -256,8 +256,8 @@
 </div>
 
 <script src="./assets/scripts/earnings-overlay.js?v=1"></script>
-<script src="./assets/scripts/earnings-series.js?v=3"></script>
-<script src="./assets/scripts/earnings-charts.js?v=2"></script>
+<script src="./assets/scripts/earnings-series.js?v=4"></script>
+<script src="./assets/scripts/earnings-charts.js?v=3"></script>
 <script src="./earnings-common.js?v=1221a"></script>
 <script>
 (function () {
@@ -417,8 +417,8 @@
   var { buildSeries, maxCount } = window.createEarningsSeries('unlisted');
 
   function seriesSpec(period, rows) {
-    var won = function (v) { return Math.round(v).toLocaleString('ko-KR'); };
-    var pct = function (v) { return v.toFixed(1) + '%'; };
+    var won = function (v) { return fmtAmount(v, '원'); };
+    var pct = function (v) { return v == null ? '-' : v.toFixed(1) + '%'; };
     var yearBasis = function (last) { return "'" + last.label.slice(2) + '년 기준'; };
 
     if (period === 'dividend') {
@@ -427,13 +427,13 @@
         line: { key: 'line', label: '배당성향', fmt: pct, chipFmt: pct },
         barUnit: 'won', unitNote: '배당 원',
         altChip: function (last) {
-          return { l: '순이익', v: Math.round(last.ni).toLocaleString('ko-KR') + '억', c: 'ink' };
+          return { l: '순이익', v: fmtChip(last.ni, '억원'), c: 'ink' };
         },
         chips: function (last, unit, rows) {
           var prev = (rows.find(function (r) { return +r.label === +last.label - 1; }) || {}).dps;
-          var yoy = prev > 0 ? (last.dps / prev - 1) * 100 : null;
+          var yoy = last.dps != null && prev > 0 ? (last.dps / prev - 1) * 100 : null;
           return [
-            { l: '주당배당금', v: won(last.dps) + '원', c: 'bar2' },
+            { l: '주당배당금', v: fmtChip(last.dps, '원'), c: 'bar2' },
             { l: '전년 대비', v: yoy === null ? '-' : (yoy >= 0 ? '+' : '') + yoy.toFixed(1) + '%', c: 'ink' },
             { l: '배당성향', v: pct(last.payout), c: 'line' }
           ];
@@ -488,7 +488,7 @@
     return {
       bars: bars,
       line: { key: 'line', label: '주당배당금', fmt: won,
-              chipFmt: function (v) { return won(v) + '원'; } },
+              chipFmt: function (v) { return fmtChip(v, '원'); } },
       barUnit: 'auto', unitNote: '배당 원',
       altChip: function (last) {
         return { l: '영업이익률', v: pct(last.margin), c: 'bar2' };
@@ -497,7 +497,7 @@
         return [
           { l: '매출', v: fmtChip(last.bar1, unit), c: 'ink' },
           { l: '영업이익', v: fmtChip(last.bar2, unit), c: 'bar2' },
-          { l: '주당배당금', v: won(last.dps) + '원', c: 'line' }
+          { l: '주당배당금', v: fmtChip(last.dps, '원'), c: 'line' }
         ];
       },
       basisFmt: yearBasis
@@ -527,6 +527,7 @@
     return Math.round(v).toLocaleString('ko-KR');
   }
   function fmtChip(v, unit) {
+    if (v == null) return '-';
     if (unit === '원') return Math.round(v).toLocaleString('ko-KR') + '원';
     return unit === '조원' ? fmtAmount(v, unit) + '조' : fmtAmount(v, unit) + '억';
   }
@@ -919,7 +920,8 @@
         ];
       }
     } else if (period === 'annual') {
-      var a = company.annual, f = a[0], l = a[a.length - 1], n = f && l.p - f.p;
+      var a = company.annual, f = a.find(function (r) { return !r.period_start; });
+      var l = a[a.length - 1], n = f && !l.period_start && l.p - f.p;
       var rc = n > 0 && f.rev > 0 && Number.isFinite(l.rev) ? (Math.pow(l.rev / f.rev, 1 / n) - 1) * 100 : null;
       var margin = Earnings.mean(a, Earnings.margin);
       var payout = Earnings.mean(a, function (d) { return d.payout; });
@@ -953,7 +955,7 @@
 
   function renderCharts(rows, spec, period, unit, colors) {
     var grid = cssVar('--border'), tick = cssVar('--text-mute'), lab = cssVar('--text-soft');
-    var labels = rows.map(function (r) { return r.label; });
+    var labels = rows.map(function (r) { return r.periodLabel || r.label; });
     var F = { family: 'Noto Sans KR' };
     var axes = function (extra) {
       return Object.assign({
@@ -1005,7 +1007,7 @@
          { type: 'line', label: '배당성향(%)', data: rows.map(function (r) { return r.payout; }),
            borderColor: colors.bar2, backgroundColor: colors.bar2, tension: .3, yAxisID: 'y1' }]
       : [{ type: 'line', label: '영업이익률(%)',
-           data: rows.map(function (r) { return +r.line.toFixed(1); }),
+           data: rows.map(function (r) { return r.line == null ? null : +r.line.toFixed(1); }),
            borderColor: colors.line, backgroundColor: colors.line, tension: .3, yAxisID: 'y' }];
 
     chart2 = new Chart(document.getElementById('chart2'), {
@@ -1029,29 +1031,29 @@
     if (period === 'dividend') {
       head = ['연도', '주당배당금(원)', '배당성향', '순이익(억원)'];
       body = rows.map(function (r) {
-        return ['<td>' + r.label + '</td>',
-          '<td>' + Math.round(r.dps).toLocaleString('ko-KR') + '</td>',
+        return ['<td>' + (r.periodLabel || r.label) + '</td>',
+          '<td>' + fmtAmount(r.dps, '원') + '</td>',
           '<td>' + Earnings.pct(r.payout) + '</td>',
-          '<td>' + Math.round(r.ni).toLocaleString('ko-KR') + '</td>'].join('');
+          '<td>' + fmtAmount(r.ni, '억원') + '</td>'].join('');
       });
     } else if (period === 'annual') {
       head = ['연도', '매출(' + unit + ')', '영업이익(' + unit + ')', '영업이익률', 'DPS(원)', '배당성향'];
       body = rows.map(function (r) {
-        return ['<td>' + r.label + '</td>',
+        return ['<td>' + (r.periodLabel || r.label) + '</td>',
           '<td>' + fmtAmount(r.bar1, unit) + '</td>',
           '<td>' + fmtAmount(r.bar2, unit) + '</td>',
-          '<td>' + r.margin.toFixed(1) + '%</td>',
-          '<td>' + Math.round(r.dps).toLocaleString('ko-KR') + '</td>',
+          '<td>' + Earnings.pct(r.margin) + '</td>',
+          '<td>' + fmtAmount(r.dps, '원') + '</td>',
           '<td>' + Earnings.pct(r.payout) + '</td>'].join('');
       });
     } else {
       head = ['분기', '매출(' + unit + ')', '영업이익(' + unit + ')', '순이익(' + unit + ')', '영업이익률'];
       body = rows.map(function (r) {
-        return ['<td>' + r.label + '</td>',
+        return ['<td>' + (r.periodLabel || r.label) + '</td>',
           '<td>' + fmtAmount(r.bar1, unit) + '</td>',
           '<td>' + fmtAmount(r.bar2, unit) + '</td>',
           '<td>' + fmtAmount(r.ni, unit) + '</td>',
-          '<td>' + r.line.toFixed(1) + '%</td>'].join('');
+          '<td>' + Earnings.pct(r.line) + '</td>'].join('');
       });
     }
     t.innerHTML = '<thead><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') +
@@ -1533,13 +1535,13 @@
     var head, line;
     if (state.period === 'dividend') {
       head = ['연도', 'DPS(원)', '배당성향(%)', '순이익(억원)'];
-      line = function (r) { return [r.label, r.dps, r.payout, r.ni].join(','); };
+      line = function (r) { return [r.periodLabel || r.label, r.dps, r.payout, r.ni].join(','); };
     } else if (state.period === 'annual') {
       head = ['연도', '매출(억원)', '영업이익(억원)', '순이익(억원)', 'DPS(원)', '배당성향(%)'];
-      line = function (r) { return [r.label, r.bar1, r.bar2, r.ni, r.dps, r.payout].join(','); };
+      line = function (r) { return [r.periodLabel || r.label, r.bar1, r.bar2, r.ni, r.dps, r.payout].join(','); };
     } else {
       head = ['분기', '매출(억원)', '영업이익(억원)', '순이익(억원)', '영업이익률(%)'];
-      line = function (r) { return [r.label, r.bar1, r.bar2, r.ni, r.line.toFixed(1)].join(','); };
+      line = function (r) { return [r.periodLabel || r.label, r.bar1, r.bar2, r.ni, r.line == null ? null : r.line.toFixed(1)].join(','); };
     }
     var lines = [head.join(',')];
     rows.forEach(function (r) { lines.push(line(r)); });

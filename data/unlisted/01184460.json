@@ -12,7 +12,7 @@
  "annual": [
   {
    "p": 2017,
-   "rev": 329.9,
+   "rev": null,
    "op": -100.6,
    "ni": -99.8,
    "assets": null,
@@ -25,9 +25,9 @@
   },
   {
    "p": 2018,
-   "rev": null,
-   "op": null,
-   "ni": null,
+   "rev": 329.9,
+   "op": -418.6,
+   "ni": -415.7,
    "assets": null,
    "liab": null,
    "equity": null,

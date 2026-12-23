@@ -27,6 +27,18 @@ assert.equal(us(company,'annual')[0].rev,1200);
 assert.equal(us(company,'dividend')[0].bar1,10);
 assert.equal(us(company,'quarterly')[0].netMargin,4);
 assert.equal(ul(company,'annual').length,1);
+const firstPeriod = ul({fy_end:12,annual:[{...a,period_start:'2024-11-01'}]},'annual')[0];
+assert.equal(firstPeriod.periodLabel, '2024 (11.01~12.31)');
+assert.equal(firstPeriod.yearMark, '첫 결산');
+// 비상장 공시의 빈칸, 실제 0, 매출이 없어 정의되지 않는 이익률을 구분한다.
+const missing = {...a, ni:null, dps:null, dps_adj:null, rev:0};
+const zero = {...missing, ni:0, dps:0, rev:100, op:0};
+const [blankRow, zeroRow] = ul({annual:[missing,zero]},'annual');
+assert.deepEqual([blankRow.ni,blankRow.dps,blankRow.line,blankRow.margin],[null,null,null,null]);
+assert.deepEqual([zeroRow.ni,zeroRow.dps,zeroRow.line,zeroRow.margin],[0,0,0,0]);
+const noSales = ul({quarterly:[{...q, ni:null, rev:0}]},'quarterly')[0];
+assert.deepEqual([noSales.ni,noSales.line],[null,null]);
+assert.equal(ul({annual:[a,missing]},'dividend')[1].bar1,null);
 const quarters = [1,2,3,4].map(i => ({...q,q:i}));
 assert.equal(us({...company,quarterly:quarters.concat({...q,y:2026})},'annual')[1].rev,2400);
 // 공시 누적과 단독 분기 합은 다를 수 있다. 원본 분기와 배당은 바꾸지 않는다.

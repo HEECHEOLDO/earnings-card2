@@ -43,6 +43,17 @@ class Recovery(unittest.TestCase):
             self.assertIsNone(audit.reconcile_pair(curr, doc, False))
         self.assertIsNone(audit.parse(statement("100,000,000", unit="EUR"))[0])
 
+    def test_empty_current_is_not_prior_or_note(self):
+        for header, cells in [
+            (["당기", "전기"], ["-", "1,000,000"]),
+            (["제2(당)기", "제1(전)기"], ["", "", "", "1,000,000"]),
+        ]:
+            rows = [["과목", "주석", *header], ["매출액", "14", *cells]]
+            self.assertIsNone(audit.pick2(rows, ["매출액"], False))
+        self.assertEqual(audit.pick2([["과목", "주석", "당기", "전기"],
+                                     ["매출액", "14", "0", "1,000,000"]], ["매출액"], False),
+                         ("매출액", 0, 1000000))
+
     def test_unit_closest_to_the_statement(self):
         doc = "<p>단위 : 백만원</p>" + statement("100,000,000")
         self.assertEqual(audit.parse(doc, require_krw=True)[0]["rev"], 100000000)
@@ -59,7 +70,7 @@ class Recovery(unittest.TestCase):
     def test_cached_zero_rechecked_without_overwriting_valid_results(self):
         item = dict(code="00000000", name="검사", codes=["00000000"], sector="", brand="")
         old = dict(source="audit", reports={"2021":"one", "2022":"two"}, annual=[
-            dict(p=2021, rev=0, op=1, ni=.5, _cfs=False), dict(p=2022, rev=30, op=1, ni=.5, _cfs=False)])
+            dict(p=2021, rev=0, op=1, ni=.5, _cfs=False, period_start="2021-06-01"), dict(p=2022, rev=30, op=1, ni=.5, _cfs=False)])
         docs = {(y,12):[dict(report_nm="감사보고서",rcept_dt=str(y),rcept_no=r,_kind="F")]
                 for y,r in [(2021,"one"),(2022,"two")]}
         with patch.object(audit, "list_reports", return_value=docs), patch.object(audit, "BUDGET", 30), \
@@ -67,6 +78,7 @@ class Recovery(unittest.TestCase):
                     statement("3,000,000,000","2,537,308,500")]) as fetch:
             restored, _ = audit.collect_one(item, old)
             self.assertEqual(restored["annual"][0]["rev"], 25.4)
+            self.assertEqual(restored["annual"][0]["period_start"], "2021-06-01")
             self.assertEqual(restored, audit.collect_one(item, restored)[0])
             self.assertEqual(fetch.call_count, 2)
         with patch.object(audit, "list_reports", return_value=docs), patch.object(audit, "BUDGET", 0), \
