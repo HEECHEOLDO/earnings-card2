@@ -53,6 +53,18 @@ class Quality(unittest.TestCase):
         self.assertIsNone(run([('주당현금배당금','기말','-5'),('주당현금배당금','중간','15')])['dps'])
         self.assertEqual(run([('주당현금배당금','보통주','0')])['dps'], 0)
 
+    def test_dividend_sign_requires_same_filing_and_amounts(self):
+        def read(number='20170331004082', dps=8, year=2016, rate=-.3):
+            rows = [dict(rcept_no=number, se=label, stock_knd='-', thstrm=str(value)) for label, value in
+                    [('주당현금배당금(원)', dps), ('현금배당수익률(%)', rate), ('(연결)현금배당성향(%)', -1)]]
+            with patch.object(collect, 'api_get', return_value=dict(status='000', list=rows)):
+                return collect.fetch_dividend('test', year)
+        self.assertEqual(read(), dict(dps=8, payout=-1, **{'yield': .3}))
+        self.assertIsNone(read('other')['yield'])
+        self.assertIsNone(read(year=2017)['yield'])
+        self.assertIsNone(read(dps=9)['yield'])
+        self.assertEqual(read(rate=.4)['yield'], .4)
+
     def test_regular_start_requires_independent_closes(self):
         # 468760 · 2025-12-30, 2026-12-22. 거래소·네이버·Yahoo 보관 자료.
         a, b = 20251230, 20261222

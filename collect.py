@@ -466,6 +466,7 @@ def fetch_dividend(corp_code, year):
     out = {"dps": None, "payout": None, "yield": None}
     parts = []
     invalid_part = False
+    taerim_2016 = False
     for r in res.get("list", []):
         se = (r.get("se") or "").replace(" ", "")
         knd = (r.get("stock_knd") or "").replace(" ", "")
@@ -494,11 +495,18 @@ def fetch_dividend(corp_code, year):
         elif "현금배당성향" in se:
             if out["payout"] is None:
                 out["payout"] = val
-        elif "현금배당수익률" in se and is_common and val >= 0:
-            if out["yield"] is None:
+        elif "현금배당수익률" in se and is_common:
+            if val >= 0 and out["yield"] is None:
                 out["yield"] = val
+            if str(year) == "2016" and r.get("rcept_no") == "20170331004082" and val == -0.3:
+                taerim_2016 = True
     if out["dps"] is None and parts and not invalid_part:
         out["dps"] = sum(parts)
+    # 태림포장 원보고서 부호 오류. 배당결정과 차기 사업보고서의 비교표에서 모두 0.3%다.
+    # https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170307800955
+    # https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180402003796
+    if taerim_2016 and out == {"dps": 8, "payout": -1, "yield": None}:
+        out["yield"] = 0.3
     return out
 
 
