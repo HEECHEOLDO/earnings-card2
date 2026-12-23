@@ -29,7 +29,8 @@ KST = timezone(timedelta(hours=9))
 DIR = os.path.join("data", "krx")
 NONE = os.path.join(DIR, "_none.json")        # 장이 안 열린 날 (다시 묻지 않게)
 START = date(2025, 3, 4)                      # 넥스트레이드 첫날 — 그 전은 네이버 값이 곧 KRX 종가
-URL = "https://apis.data.go.kr/1160100/service/GetStockSecuritiesInfoService/getStockPriceInfo"
+# 금융위원회 주식시세정보 https://www.data.go.kr/data/15094808/openapi.do
+URL = "https://apis.data.go.kr/1160100/GetStockSecuritiesInfoService_V3/getStockPriceInfo_V3"
 POLL = "https://polling.finance.naver.com/api/realtime/domestic/stock/%s"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/124.0 Safari/537.36")
@@ -212,7 +213,8 @@ def error_kind(exc):
     return type(exc).__name__
 
 
-def day_close(key, d):
+def stock_rows(key, d, calls=None):
+    """정규장 종가와 시총이 같은 일자의 완전한 주식시세 V3 응답을 사용한다."""
     out, page, expected = {}, 1, None
     while True:
         q = urllib.parse.urlencode({"serviceKey": key, "resultType": "json", "basDt": d.strftime("%Y%m%d"),
@@ -220,6 +222,8 @@ def day_close(key, d):
         j = None
         for wait in (5, 15, 30, 60, None):
             try:
+                if calls is not None:
+                    calls[0] += 1
                 j = json.loads(urllib.request.urlopen(URL + "?" + q, timeout=40).read().decode("utf-8", "replace"))
                 break
             except Exception as e:            # noqa: BLE001
@@ -227,14 +231,15 @@ def day_close(key, d):
                     raise RuntimeError("공공데이터포털 응답 이상 " + error_kind(e)) from None
                 time.sleep(wait)
         try:
-            response = j["response"]
+            response = j.get("response", j)
             status = str(response["header"]["resultCode"])
             if status not in ("00", "0"):
                 safe = status if re.fullmatch(r"[0-9]{1,4}", status) else "기타"
                 raise RuntimeError("공공데이터포털 응답 코드 " + safe)
             body = response["body"]
             total = int(body["totalCount"])
-            if total < 0 or (expected is not None and expected != total):
+            if (total < 0 or int(body.get("pageNo", page)) != page
+                    or (expected is not None and expected != total)):
                 raise ValueError
             expected = total
             items = (body["items"] or {}).get("item") or []
@@ -247,7 +252,7 @@ def day_close(key, d):
                 if (r["basDt"] != d.strftime("%Y%m%d") or not re.fullmatch(r"[A-Z0-9]{6}", code)
                         or code in out or price <= 0):
                     raise ValueError
-                out[code] = price
+                out[code] = r
             if len(out) > total:
                 raise ValueError
         except (KeyError, ValueError, TypeError, AttributeError):
@@ -256,6 +261,10 @@ def day_close(key, d):
             return out
         page += 1
         time.sleep(0.3)
+
+
+def day_close(key, d):
+    return {code: int(row["clpr"]) for code, row in stock_rows(key, d).items()}
 
 
 def sufficient_coverage(prices, provisional):

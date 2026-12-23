@@ -186,6 +186,26 @@ async function run(browser) {
     }));
   });
   test('rank.html', async page => {
+    await page.waitForFunction(() => document.querySelector('#src-pill').textContent.includes('데이터 없음'));
+    assert(await page.isDisabled('#dl'));
+    await page.selectOption('#card-ratio', '11');
+    assert(!await page.isVisible('img[alt="저장될 카드 미리보기"]'));
+  }, '**/data/rank.json');
+  test('rank.html', async page => {
+    await page.locator('#dl:enabled').waitFor();
+    await page.selectOption('#card-ratio', '11');
+    const preview = page.locator('img[alt="저장될 카드 미리보기"]');
+    await preview.waitFor();
+    assert.deepEqual(await preview.evaluate(el => [el.naturalWidth, el.naturalHeight]), [1080, 1080]);
+    await page.click('[data-p="none"]');
+    assert(await page.isDisabled('#dl'));
+    await preview.waitFor({state:'hidden'});
+    await page.click('[data-p="r5"]');
+    await preview.waitFor();
+    assert(await page.isEnabled('#dl'));
+    await page.selectOption('#card-ratio', '45');
+  });
+  test('rank.html', async page => {
     await page.locator('#mk').selectOption('ul');
     await page.waitForFunction(()=>document.getElementById('rank-note').textContent.includes('사업연도'));
     await page.locator('#mk').selectOption('kospi');

@@ -84,6 +84,11 @@ def last_date(paths):
             ds = [d for d in ds if d]
             if ds:
                 return max(ds), p
+        elif p == "data/rank.json":
+            # 미국 순위 수집도 같은 파일을 갱신한다. 국내 기준일만 확인한다.
+            cols = j.get("cols")
+            current = cols.get("now") if isinstance(cols, dict) else None
+            return (day(current.get("date")) if isinstance(current, dict) else None), p
         elif day(j.get("updated")):
             return day(j.get("updated")), p
         elif isinstance(j.get("d"), list) and j["d"]:          # 주가 파일: 마지막 거래일 (YYYYMMDD)
@@ -112,6 +117,8 @@ def extra_note(key):
                             if re.match(r"\s*\d{8}", ln))
             return "%d곳" % n + (" / 목록 %d곳" % total if total else "")
         return "%d곳" % n
+    if key == "rank":
+        return "국내 공공데이터 기준 · 화면은 더 최신인 시총 자료 사용 가능"
     if key == "mcap":
         j = jload("data/mcap.json", {})
         return "코스피 %d · 코스닥 %d종목" % (len(j.get("kospi", [])), len(j.get("kosdaq", [])))
@@ -309,6 +316,8 @@ def freshness():
         st = "bad" if n > bad else "warn" if n > warn else "ok"
         msg = {"ok": "정상", "warn": "%d일째 수집 기록 없음" % n,
                "bad": "%d일째 수집 기록 없음 — 수집이 멈춘 것 같습니다" % n}[st]
+        if key == "rank" and st != "ok":
+            msg = "국내 공식 순위 기준일이 %d일 전입니다" % n
         out.append({"key": key, "name": name, "page": page, "last": d.isoformat(),
                     "days": n, "status": st, "msg": msg, "note": extra_note(key)})
     info = {}

@@ -193,7 +193,7 @@
       <input type="text" id="title" value="코스피 시총 순위">
       <label class="f" for="sub">아래 줄</label>
       <input type="text" id="sub" value="" placeholder="비워 두면 안 나옵니다">
-      <button class="btn" id="dl">PNG 내려받기</button>
+      <button class="btn" id="dl" disabled>PNG 내려받기</button>
       <details style="margin-top:16px"><summary>순위 변동 영상 만들기</summary>
         <div class="row" style="margin-top:8px">
           <div><label class="f" for="rv-ratio">비율</label>
@@ -410,6 +410,8 @@
     pick.forEach(function (k) { ON[k] = true; });
   }
   function chips() {
+    // 자료가 아직 없거나 연도를 모두 끈 상태로 제목만 저장하지 않는다.
+    $('dl').disabled = !chosen().length;
     $('years').innerHTML = keys().map(function (k) {
       return '<button type="button" class="chip' + (ON[k] ? ' on' : '') + (k === 'now' ? ' now' : '') +
              '" data-k="' + k + '">' + (k === 'now' ? '현재' : k) + '</button>';
@@ -625,12 +627,23 @@
     var r = document.documentElement;
     r.setAttribute('data-mode', r.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'); draw();   // 카드도 어두운/밝은 바탕으로 다시
   });
-  $('dl').addEventListener('click', function () {
-    var SCALE = 3, big = document.createElement('canvas');
-    big.width = CW * SCALE; big.height = CH * SCALE;
+  // 비율 미리보기는 내려받기와 분리한다. 같은 순위를 화면용 1배, 저장용 3배로 그린다.
+  function renderRank(setup) {
+    if (!chosen().length) return null;
+    var scale = setup ? 1 : 3, big = document.createElement('canvas');
+    big.width = CW * scale; big.height = CH * scale;
     var keep = ctx;
-    ctx = big.getContext('2d'); ctx.scale(SCALE, SCALE);
-    try { draw(); } finally { ctx = keep; }
+    try {
+      ctx = big.getContext('2d');
+      if (setup) setup(ctx); else ctx.scale(scale, scale);
+      draw();
+    } finally { ctx = keep; }
+    return big;
+  }
+  $('dl').renderPreview = renderRank;
+  $('dl').addEventListener('click', function () {
+    var big = renderRank();
+    if (!big) return;
     var name = ($('title').value || '시총 순위').replace(/[\s\/\\:*?"<>|]+/g, '_') + '_' +
                chosen().join('-') + '_' + big.width + 'x' + big.height + '.png';
     big.toBlob(function (blob) {

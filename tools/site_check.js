@@ -129,9 +129,14 @@ function analyze() {   // 페이지 안에서: 보이는 카드마다 비었는�
         const ix = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x), iy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
         if (ix > 4 && iy > 4 && ix * iy > 0.08 * Math.min(a.w * a.h, b.w * b.h)) ov.push(a.s.slice(0, 20) + ' ⟷ ' + b.s.slice(0, 20));   // 조금만 걸쳐도 잡는다
       }
-      // 제목 자리 침범: 그래프 이름표(작은 글)가 카드 위 제목 칸(높이의 24% 안)으로 올라오면 — 제목은 따로 그려 목록에 없어서 자리로 본다
-      const tb = Math.max(0, ...U.filter(t => t.h >= 50 && t.y < c.height * 0.2 && t.x < c.width * 0.4).map(t => t.y + t.h));   // 제목(큰 글) 아래 끝
-      if (tb) for (const t of U) if (t.h < 30 && t.y < tb + 2 && t.y + t.h > c.height * 0.08 && t.x < c.width * 0.92) ov.push('제목 ⟷ ' + t.s.slice(0, 20));
+      // 제목과 가로 영역을 공유할 때만 침범으로 본다. 오른쪽 기간·수익률은 같은 높이에 놓일 수 있다.
+      const titles = U.filter(t => t.h >= 50 && t.y < c.height * 0.2 && t.x < c.width * 0.4);
+      for (const t of U) {
+        if (t.h < 30 && t.y + t.h > c.height * 0.08 &&
+            titles.some(a => t.x < a.x + a.w && t.x + t.w > a.x && t.y < a.y + a.h + 2 && t.y + t.h > a.y - 2)) {
+          ov.push('제목 ⟷ ' + t.s.slice(0, 20));
+        }
+      }
       // 그래프 선이 글자를 가로지르는지 (선 굵기 절반만큼 넓혀서)
       const segHit = (s, b, m) => {
         const L2 = b.x - m, R2 = b.x + b.w + m, T2 = b.y - m, B2 = b.y + b.h + m, [x1, y1, x2, y2] = s;
@@ -180,6 +185,15 @@ async function check(page, tab) {
   const url = 'http://site.local/' + (tab.includes('.') || tab.includes('?') ? tab.replace(/^([^?]+)(\?|$)/, (m, a, q) => (a.endsWith('.html') ? a : a + '.html') + q) : tab + '.html');
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
   await page.waitForTimeout(+process.env.WAIT || 6000);
+  // 수익률은 처음에 빈 편집기다. 저장 비율 검사 전에 실제 종목을 불러온다.
+  if (process.env.RATIO && /^returns(?:\.html)?$/.test(tab)) {
+    await page.waitForFunction(() => /[0-9]종목/.test(document.querySelector('#src-note').textContent));
+    await page.fill('#f-symbol', '005930');
+    // 종목 선택 전 안내 문구와 실제 결과가 겹친 것으로 집계되지 않게 한다.
+    await page.evaluate(() => { window.__texts.length = window.__segs.length = window.__fills.length = 0; });
+    await page.click('#btn-fetch');
+    await page.waitForSelector('#preview-list tr');
+  }
   if (process.env.RATIO && process.env.RATIO !== '45') {
     await page.waitForFunction(() => {
       const image = document.querySelector('img[alt="저장될 카드 미리보기"]');
