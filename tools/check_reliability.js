@@ -308,6 +308,27 @@ async function run(browser) {
       }
     });
   }
+  test('infographic.html?k=divaris&o=bars', async page => {
+    await page.setViewportSize({ width:390, height:844 });
+    await page.waitForSelector('#c-dl:enabled');
+    // 미리보기는 저장용 이미지 생성 장애나 비율 연속 변경에도 원본을 잃지 않는다.
+    await page.evaluate(() => {
+      HTMLCanvasElement.prototype.toBlob = () => { throw Error('저장용 PNG 호출'); };
+      localStorage.removeItem('cardRatio');
+      for (const key of ['45','11','169','75','11']) CardRatio.choose(key);
+    });
+    await page.waitForFunction(() => {
+      const img = document.querySelector('img[alt="저장될 카드 미리보기"]');
+      return img?.offsetWidth && img.naturalWidth === 1080 && img.naturalHeight === 1080;
+    });
+    await page.evaluate(() => {
+      document.querySelector('#c-dl').renderPreview = () => { throw Error('미리보기 실패'); };
+      CardRatio.choose('75');
+    });
+    assert(await page.isVisible('#card'));
+    await page.selectOption('#card-ratio','45');
+    assert(await page.isVisible('#card'));
+  });
   let failed=0;
   for(const {url, check, fault} of tests){
     const page=await context.newPage();

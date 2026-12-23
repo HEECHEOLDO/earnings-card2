@@ -44,11 +44,33 @@ async function run() {
     windowMock.__vc[res.fn](ctx, res.o);
     assert(text.length > 1 && !text.some((t) => /undefined|null|Infinity|NaN|\d\.\d\d/.test(t)), id);
   }
-  assert.equal(seen.size, 144);
+  assert.equal(seen.size, 153);
+  const {quote, won} = windowMock.FinanceCards;
+  const ref = Date.parse('2026-12-23T01:00:00Z');
+  const fx = quote({rates:{'2026-12-22': 1300, '2026-12-24': 1400}}, ref);
+  assert.equal(fx.rate,1300);
+  assert.equal(won(1000,fx),'1.3조 원');
+  assert.equal(won(-10,fx),'-130억 원');
+  for (const r of [0, null, -1, '1300', NaN]) assert.throws(() => quote({rates:{'2026-12-23':r}},ref));
+  assert.throws(() => quote({rates:{'2026-12-01':1300}}, ref));
+  // 같은 결산 자료에 바뀐 환율을 적용해도 이익률은 유지한다.
+  for (const rate of [1200, 1400]) {
+    const res = await card.build('028', quote({rates:{'2026-12-23':rate}},ref));
+    text.length = 0;
+    windowMock.__vc[res.fn](ctx, res.o);
+    for (const code of res.o.keys) {
+      const [revenue, , profit] = res.o.D[code][1];
+      assert(text.includes((revenue * rate / 1e6).toLocaleString('ko-KR', {minimumFractionDigits:1,maximumFractionDigits:1}) + '조 원'));
+      assert(text.includes((profit / revenue * 100).toFixed(1) + '%'));
+    }
+  }
+  const withoutFX = setup(name => name.includes('fx_kr') ? {} : read(name));
+  await assert.rejects(withoutFX.build('028'));
+  assert.equal((await withoutFX.build('001')).o.fx, null);
   const change = (mutate) =>
     setup((name) => {
       const d = read(name);
-      mutate(d);
+      if (d.code) mutate(d);
       return d;
     });
   for (const mutate of [
@@ -77,7 +99,7 @@ async function run() {
   assert.equal(next.o.year, 2026);
   assert.equal(next.o.D.KO[1][0], current.o.D.KO[1][0] + 1);
   assert.equal((await change(future).build('129')).o.year, 2025);
-  for (const id of ['137', '138', '139', '140', '141', '142']) {
+  for (const id of ['137', '138', '139', '140', '141', '142', '145', '146', '147', '148', '149', '150', '151', '152', '153']) {
     assert.equal((await change(future).build(id)).o.year, 2026);
     await assert.rejects(change((d) => (d.unit = '달러')).build(id));
   }

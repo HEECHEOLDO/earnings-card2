@@ -222,6 +222,24 @@
   #suggest .head{padding:6px 12px 8px;font-size:12px;color:var(--text-mute);border-bottom:1px solid var(--border);margin-bottom:4px}
   @media (max-width:640px){.qrow{margin-left:0}.pick>b{width:100%}.pick small{padding-left:0}.pick input{font-size:16px}}
   .no-data img[alt="저장될 카드 미리보기"] { display:none !important; }
+  #lib-tools{width:100%;font-size:14px}
+  #lib-tools[hidden]{display:none}
+  .lib-actions,#lib-tools summary{display:flex;align-items:center;gap:6px}
+  .lib-actions>*{flex:1;min-width:0}
+  #lib-tools .chip,#lib-mode,#lib-tools summary{min-height:44px;font-size:14px;justify-content:center;text-align:center}
+  #lib-tools .chip{width:100%;padding:6px 4px}
+  #lib-star[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+  #finance-library summary{cursor:pointer;color:var(--accent);font-weight:700}
+  #finance-library summary:after{content:"⌄"}
+  #finance-library[open] summary:after{content:"⌃"}
+  #lib-mode{width:100%;font-family:inherit;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px}
+  #lib-list{max-height:238px;overflow:auto;margin:6px 0 12px;line-height:1.6;color:var(--text-soft)}
+  #lib-list>div{display:flex;align-items:center;gap:6px;padding:4px 0;border-bottom:1px solid var(--border)}
+  #lib-list button{font:inherit;text-align:left;color:var(--text);background:none;border:none;cursor:pointer;min-height:44px;flex:1}
+  #lib-list input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+  #lib-tools small{padding:0;display:block;margin:8px 0;color:var(--text-soft);line-height:1.55}
+  #lib-progress{color:var(--accent)}
+  #lib-tools button:disabled{opacity:.55}
 </style>
 <script src="./card-theme.js?v=1215a"></script>
 <script src="./ul-title.js?v=1209a"></script>
@@ -298,9 +316,31 @@
   <div class="pick">
     <b style="width:100%">인포그래픽</b>
     <div class="igsearch"><input type="text" id="igq" placeholder="카드·회사명으로 찾기 (눌러서 전체 보기)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="인포그래픽 카드 찾기"><ul id="igsug" role="listbox"></ul></div>
-    <button type="button" class="chip" hidden id="finance-open">기업 재무 144장 보기 ›</button>
+    <button type="button" class="chip" hidden id="finance-open">기업 재무 153장 보기 ›</button>
     <div class="presets" id="kinds" role="group" aria-label="인포그래픽 종류" style="display:flex;flex-wrap:wrap;gap:6px"></div>
     <div id="opts" role="group" aria-label="세부 선택" hidden></div>
+    <section id="lib-tools" hidden aria-label="기업 재무 카드 보관함">
+      <div class="lib-actions">
+        <button type="button" id="lib-star" class="chip">☆ 즐겨찾기</button>
+        <button type="button" id="lib-add" class="chip">＋ 담기</button>
+      </div>
+      <details id="finance-library">
+        <summary>내 보관함<span id="lib-number"></span></summary>
+        <select id="lib-mode" aria-label="보관함 목록">
+          <option value="stars">즐겨찾기</option>
+          <option value="saved">이 기기에서 많이 저장한 카드</option>
+          <option value="chosen">묶음에 담은 카드</option>
+        </select>
+        <div id="lib-list"></div>
+        <div class="lib-actions">
+          <button type="button" class="chip" id="lib-clear">선택 비우기</button>
+          <button type="button" class="btn btn-primary" id="lib-zip">ZIP 저장</button>
+        </div>
+        <small>최대 10장 · 선택한 비율과 기본 제목으로 저장해요. 직접 편집한 내용은 개별 PNG에만 적용돼요.</small>
+        <small id="lib-storage">즐겨찾기와 저장 횟수는 이 브라우저에만 남아요.</small>
+        <div role="status" id="lib-progress"></div>
+      </details>
+    </section>
     <small style="padding-left:0">사이트에 모인 시가총액·실적·지수·수익률·주주·포트폴리오 자료로 그린 그림 카드예요. 열 때마다 최신 자료로 다시 계산하고, 제목도 숫자에 맞춰 바뀝니다.</small>
   </div>
 
@@ -326,17 +366,18 @@
 </div>
 <script src="./us_ko.js?v=1220d"></script>
 <script src="./infographic-draw.js?v=1222h"></script>
-<script src="./infographic-draw2.js?v=1221m"></script>
+<script src="./infographic-draw2.js?v=1223div"></script>
 <script src="./infographic-draw3.js?v=1220b"></script>
 <script src="./infographic-draw4.js?v=1210e"></script>
 <script src="./card-overlay.js?v=1202a"></script>
 <script src="./assets/scripts/infographic-invest.js?v=1223cap"></script>
 <script src="./assets/scripts/infographic-invest-draw.js?v=1221invest"></script>
 <script src="./assets/scripts/infographic-studies.js?v=1222i"></script>
-<script src="./assets/scripts/infographic-finance.js?v=1223c"></script>
-<script src="./assets/scripts/infographic-finance-draw.js?v=1223c"></script>
-<script src="./infographic-data.js?v=1223b"></script>
+<script src="./assets/scripts/infographic-finance.js?v=1223krw"></script>
+<script src="./assets/scripts/infographic-finance-draw.js?v=1223krw"></script>
+<script src="./assets/scripts/infographic-library.js?v=1223krw"></script>
+<script src="./infographic-data.js?v=1223krw"></script>
 <script src="./health.js?v=1221r" defer></script>
-<script src="./card-ratio.js?v=1222i"></script>
+<script src="./card-ratio.js?v=1223preview"></script>
 </body>
 </html>

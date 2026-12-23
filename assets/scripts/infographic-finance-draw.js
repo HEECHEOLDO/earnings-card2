@@ -1,7 +1,7 @@
 // 기업 재무 카드. 화면 미리보기와 모든 해상도의 PNG가 같은 좌표와 계산식을 사용한다.
 (function () {
   'use strict';
-  function draw(x, { id, keys, names, D, img, year, quarter, h1, src, paintBack }) {
+  function draw(x, { id, keys, names, D, img, year, fx, quarter, h1, src, paintBack }) {
     const k = keys[0],
       pool = keys;
     const dark = window.CardTheme.isDark();
@@ -13,7 +13,7 @@
     if (paintBack) paintBack(x);
     x.fillStyle = '#101216';
     const branded =
-      [2, 3, 4, 6, 11, 12, 22, 131, 135, 137, 141].includes(id) ||
+      [2, 3, 4, 6, 11, 12, 22, 131, 135, 137, 141, 148, 149, 150].includes(id) ||
       (id >= 35 && id <= 54) ||
       (id >= 95 && id <= 104) ||
       (id >= 115 && id <= 124);
@@ -64,7 +64,13 @@
       x.font = "700 " + px + "px 'Noto Sans KR', sans-serif";
       x.textAlign = 'left';
       x.textBaseline = 'middle';
-      x.fillText(src, 100, y + px * 1.05, width);
+      const lines = x.__cardAR > 1.2 ? src.split(/ · (?=환율 )/) : [src];
+      lines.forEach((str,i) => {
+        let size = px;
+        while (size > 20 && x.measureText(str).width > width)
+          x.font = '700 ' + (--size) + 'px "Noto Sans KR", sans-serif';
+        x.fillText(str, 100, y + px * (1.05 + 1.35 * i), width);
+      });
       x.restore();
     }
     function paint() {
@@ -212,7 +218,6 @@
       const nm = (k) => m(k, 2),
         prev = (k) => m(k, 2, 0),
         jump = (k) => nm(k) - prev(k),
-        usd = (v) => f(v / 100) + '억',
         delta = (k, i) => R(k, i) - D[k][0][i],
         ph = (k) => k === 'KO' || k === 'MCD';
       function sep(y) {
@@ -237,7 +242,7 @@
       const dayCount = (Date.UTC(year + 1, 0, 1) - Date.UTC(year, 0, 1)) / 86400000;
       const ni = (k) => R(k, 2),
         rv = (k) => R(k),
-        money = (n) => f(n / 100) + '억 달러';
+        money = (n, signed = false) => window.FinanceCards.won(n, fx, signed);
       function ids(arr, cx, y, d) {
         let gap = d * 1.21;
         arr.forEach((k, i) => logo(k, cx + (i - (arr.length - 1) / 2) * gap, y, d));
@@ -299,7 +304,7 @@
             if (i) line(a - 150, 742, a - 150, 989, L);
             mid(u, a, 769, 38, G);
             mid(sg(growth('NFLX', i)) + '%', a, 870, 62, i == 1 ? '#ff6269' : W, 900, 265);
-            mid(f(R('NFLX', i) / 100) + '억 달러', a, 965, 33, G);
+            mid(money(R('NFLX', i)), a, 965, 33, G);
           });
 
           return;
@@ -333,8 +338,8 @@
               b = R('META', i) / 100,
               y = 774 + 153 * i;
             mid(r, 540, y, 35, G);
-            t(f(a) + '억 달러', 100, y, 44, Y, 800, 'left', 319);
-            rt(f(b) + '억 달러', 978, y, 44, B, 800, 319);
+            t(money(a * 100), 100, y, 44, Y, 800, 'left', 319);
+            rt(money(b * 100), 978, y, 44, B, 800, 319);
             let k = 428 / Math.max(a, b);
             box(534 - a * k, y + 46, a * k, 37, Y, 5);
             box(546, y + 46, b * k, 37, B, 5);
@@ -457,8 +462,8 @@
             rt(pct(100 * v), 978, b, 37, colors[k]);
           });
           mid('영업이익 합계', 323, 644, 34, G);
-          mid(f(sum / 100, 0) + '억', 323, 710, 57);
-          mid('달러', 323, 780, 31, G);
+          mid(money(sum).split(' ')[0], 323, 710, 57, W, 900, 278);
+          mid('원', 323, 780, 31, G);
 
           return;
         }
@@ -604,7 +609,7 @@
             let rad = 184 * Math.sqrt(R(k) / R('AMZN'));
             dot(a, 642, rad, colors[k]);
             logo(k, a, 642, Math.min(100, rad));
-            mid(f(R(k) / 100, 0) + '억 달러', a, 906, 41, G);
+            mid(money(R(k)), a, 906, 41, G);
             mid(pct(m(k)), a, 994, 64, colors[k]);
           });
 
@@ -649,8 +654,8 @@
               b = R('NFLX', k),
               y = 795 + 151 * i;
             mid(s, 540, y, 32, G);
-            mid(f(a / 100, 1) + '억 달러', 286, y, 47, a > b ? M : W, 800, 342);
-            mid(f(b / 100, 1) + '억 달러', 794, y, 47, b > a ? M : W, 800, 342);
+            mid(money(a), 286, y, 47, a > b ? M : W, 800, 342);
+            mid(money(b), 794, y, 47, b > a ? M : W, 800, 342);
           });
 
           return;
@@ -705,7 +710,7 @@
           ].forEach(([n, v], i) => {
             let b = [642, 764, 957][i];
             t(n, 108, b, i == 2 ? 56 : 42, i == 2 ? W : G);
-            rt(f(v / 100, 2) + '억 달러', 971, b, i == 2 ? 68 : 52, i == 2 ? M : W);
+            rt(money(v), 971, b, i == 2 ? 68 : 52, i == 2 ? M : W);
           });
           line(101, 844, 979, 844, G, 3, [14, 10]);
 
@@ -779,7 +784,7 @@
             mid(s, 540, y, 36, G);
             [a, b].forEach((k, j) =>
               mid(
-                i === 2 ? pct(nm(k)) : usd(R(k, i ? 2 : 0)) + ' 달러',
+                i === 2 ? pct(nm(k)) : money(R(k, i ? 2 : 0)),
                 j ? 784 : 281,
                 y,
                 i === 2 ? 59 : 49,
@@ -840,7 +845,7 @@
             line(540, y + 68, 540, y + 169, G, 2);
             box(Math.min(540, 540 + size * v), y + 93, Math.abs(v) * size, 50, c, 6);
             mid(
-              '2024년 ' + usd(D[k][0][j]) + ' 달러     →     2025년 ' + usd(R(k, j)) + ' 달러',
+              '2024년 ' + money(D[k][0][j]) + '     →     2025년 ' + money(R(k, j)),
               540,
               y + 223,
               35,
@@ -884,7 +889,7 @@
             t(j + 1, 102, y, 33, clr);
             label(k, 155, y, 49);
             box(423, y - 16, Math.max(3, (333 * fn(k)) / fn(ks[0])), 32, clr, 4);
-            rt(f(fn(k)) + (u[0] == '%' ? u : ''), 975, y, 42, j === 0 ? Y : W, 800, 204);
+            rt(u ? f(fn(k)) + u : money(fn(k) * 100).replace(' ', ''), 975, y, 42, j === 0 ? Y : W, 800, 204);
           });
 
           return;
@@ -905,8 +910,8 @@
             let b = 518 + i * 365;
             who(k, 247, b, 219);
             t(names[k], 415, b - 89, 41, G);
-            t('+' + f(R(k) / 10000, 2) + '억 달러', 411, b + 5, 68, i ? O : B, 900, 'left', 565);
-            t('매출 ' + usd(R(k)) + ' 달러 기준', 415, b + 103, 33, G);
+            t('+' + money(R(k) / 100), 411, b + 5, 68, i ? O : B, 900, 'left', 565);
+            t('매출 ' + money(R(k)) + ' 기준', 415, b + 103, 33, G);
           });
           sep(701);
 
@@ -929,7 +934,7 @@
             clr = ch >= 0 ? M : B;
 
           t('1년간 순이익 변화', 103, 397, 35, G);
-          t(sg(ch) + '억 달러', 100, 504, 79, clr, 900, 'left', 862);
+          t(money(ch * 100, true), 100, 504, 79, clr, 900, 'left', 862);
           sep(605);
           [
             [g, '매출 변화의 몫'],
@@ -938,7 +943,7 @@
             let y = 696 + i * 184,
               c = n > 0 ? M : B;
             t(s, 102, y, 38, W);
-            rt(sg(n) + '억 달러', 978, y, 47, c);
+            rt(money(n * 100, true), 978, y, 47, c);
             let l = (404 * n) / Math.max(0.01, Math.abs(g), Math.abs(h));
             line(540, y + 41, 540, y + 111, G, 2);
             box(540 + Math.min(l, 0), y + 56, Math.abs(l), 40, c, 5);
@@ -970,11 +975,11 @@
             logo(k, 614, b - 29, 48);
             t(names[k], 653, b - 29, 36);
             rt(pct(v * 100), 977, b - 29, 44, cl[i], 900, 134);
-            t(usd(R(k, 2)) + ' 달러', 593, b + 36, 32, G);
+            t(money(R(k, 2)), 593, b + 36, 32, G);
           });
           mid('순이익 합계', 320, 634, 33, G);
-          mid(usd(sum), 320, 707, 48, W, 900, 274);
-          mid('달러', 320, 773, 33, G);
+          mid(money(sum).split(' ')[0], 320, 707, 48, W, 900, 274);
+          mid('원', 320, 773, 33, G);
 
           return;
         }
@@ -991,7 +996,7 @@
         case 104: {
           const ix = D[k][0][1] === null || D[k][0][2] < 0 ? [0, 2, 4] : [0, 1, 2, 3, 4];
 
-          t('항목 (억 달러)', 101, 397, 35, G);
+          t('항목', 101, 397, 35, G);
           rt(year - 1 + '년', 610, 397, 36, G);
           rt(year + '년', 977, 397, 36, Y);
           sep(458);
@@ -999,8 +1004,8 @@
             let y = 460 + ((i + 0.5) * 548) / ix.length;
             t(['매출', '영업이익', '순이익', '영업이익률', '순이익률'][j], 102, y, 38, G);
             [0, 1].forEach((r) => {
-              let n = j < 3 ? D[k][r][j] / 100 : m(k, j - 2, r);
-              rt(j < 3 ? f(n) : pct(n), r ? 977 : 610, y, 46, n < 0 ? B : r ? W : G, 850, 283);
+              let n = j < 3 ? D[k][r][j] : m(k, j - 2, r);
+              rt(j < 3 ? money(n) : pct(n), r ? 977 : 610, y, 46, n < 0 ? B : r ? W : G, 850, 283);
             });
             sep(y + 274 / ix.length);
           });
@@ -1199,7 +1204,7 @@
             const y = 480 + 220 * i, val = vals[i], color = val > 0 ? M : val < 0 ? O : G;
             if (rates) t(sym, 105, y, 44);
             else label(sym, 105, y, 62);
-            rt(sg(val) + (rates ? '%' : '억 달러'), 971, y, 58, color, 900, 515);
+            rt(rates ? sg(val) + '%' : money(val * 100, true), 971, y, 58, color, 900, 515);
             const end = origin + val * scale;
             line(111, y + 85, 969, y + 85, L, 4);
             if (rates) box(Math.min(end, origin), y + 66, Math.abs(end - origin), 38, color, 5);
@@ -1227,11 +1232,11 @@
         case 139: {
           [ko, mc].forEach((sym, i) => {
             const cx = 316 + 448 * i, color = i ? Y : colors[ko];
-            const hours = 100 * dayCount * 24 / ni(sym);
+            const hours = 100000 * dayCount * 24 / (ni(sym) * fx.rate);
             pic(i ? 'bigmac' : 'bottle', cx - 163, 502 - (i ? 124 : 158), 326, i ? 248 : 316);
             tag(sym, cx, 749, 40);
             mid(f(hours) + '시간', cx, 876, 70, color, 900, 407);
-            const longest = 100 * dayCount * 24 / Math.min(ni(ko), ni(mc));
+            const longest = 100000 * dayCount * 24 / (Math.min(ni(ko), ni(mc)) * fx.rate);
             box(cx - 172, 988, 344, 29, L, 6);
             box(cx - 172, 988, 344 * hours / longest, 29, color, 6);
           });
@@ -1388,7 +1393,7 @@
             dot(xx + 7, y, 10, c);
             logo(k, xx + 58, y, 47);
             t(names[k], xx + 98, y, 32);
-            rt(f(rv(k) / 100) + '억', xx + 411, y, 32, c);
+            rt(money(rv(k)), xx + 411, y, 32, c);
           });
 
           return;
@@ -1442,6 +1447,56 @@
             if (i < 2) sep(y + 161);
           });
 
+          return;
+        }
+        case 145:
+        case 146:
+        case 147: {
+          const sorted = keys.slice().sort((a, b) => ni(b) - ni(a));
+          const perMinute = (key) => ni(key) / (dayCount * 1440);
+          const lead = sorted[0];
+          tag(lead, 540, 423, 49);
+          center(money(perMinute(lead)), 574, 106, colors[lead]);
+          sep(674);
+          sorted.slice(1).forEach((sym, i) => {
+            const y = 776 + i * 196;
+            label(sym, 108, y, 64);
+            rt(money(perMinute(sym)), 970, y, 56, colors[sym], 900, 460);
+            box(108, y + 62, 862, 23, L, 6);
+            box(108, y + 62, 862 * ni(sym) / ni(lead), 23, colors[sym], 6);
+          });
+          return;
+        }
+        case 148:
+        case 149:
+        case 150: {
+          ['매출', '영업이익', '순이익'].forEach((name, j) => {
+            const y = 392 + 252 * j, a = D[k][0][j], b = R(k, j);
+            const color = b >= a ? M : O;
+            t(name, 105, y, 45);
+            rt(sg(growth(k, j)) + '%', 975, y, 52, color);
+            [a, b].forEach((v, i) => {
+              const cy = y + 76 + i * 62;
+              t(year - 1 + i, 105, cy, 34, i ? W : G);
+              box(240, cy - 15, 392 * v / Math.max(a,b), 30, i ? color : '#666f7d', 4);
+              rt(money(v), 974, cy, 39, i ? W : G, 850, 320);
+            });
+          });
+          return;
+        }
+        case 151:
+        case 152:
+        case 153: {
+          const [a,b] = keys.slice().sort((l,r) => ni(r) - ni(l));
+          const gap = (ni(a) - ni(b)) / dayCount;
+          center(money(gap), 446, 107, Y);
+          [a,b].forEach((sym,i) => {
+            const cx = 304 + 472 * i, height = ni(sym) / ni(a) * 280;
+            mid(money(ni(sym) / dayCount), cx, 826 - height, 45, colors[sym], 850, 390);
+            box(cx - 112, 880 - height, 224, height, colors[sym], 8);
+            tag(sym, cx, 998, 42);
+          });
+          line(105, 880, 975, 880);
           return;
         }
         default:

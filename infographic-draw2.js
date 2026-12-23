@@ -12,7 +12,7 @@
     if (!im) return;
     X.save(); X.beginPath(); X.arc(x, y, r, 0, 7); X.clip(); X.fillStyle = '#fff'; X.fillRect(x - r, y - r, 2 * r, 2 * r); X.drawImage(im, x - r, y - r, 2 * r, 2 * r); X.restore();
   }
-  function head(X, o) { base.grainOnly(X); X.fillStyle = T.ink; window.__vcTitle(X, o.h1, null, o.tail ? { tail: o.tail } : undefined); }   // o.tail: 첫 줄 끝 조사(가·은·는)를 작게
+  function head(X, o) { base.grainOnly(X); X.fillStyle = T.ink; return window.__vcTitle(X, o.h1, null, o.tail ? { tail: o.tail } : undefined); }   // o.tail: 첫 줄 끝 조사(가·은·는)를 작게
   function foot(X, src) { window.__vcFoot(X, src); }
   function fit(X, s, w) { var f = X.font, mm = f.match(/(\d+)px/), px = mm ? +mm[1] : 20; while (px > 15 && X.measureText(s).width > w) { px -= 1; X.font = f.replace(/\d+px/, px + 'px'); } if (X.measureText(s).width <= w) return s; while (s.length > 1 && X.measureText(s + '…').width > w) s = s.slice(0, -1); return s + '…'; }
 
@@ -218,8 +218,13 @@
   base.diag = diag;
 
   /* 로고 벽 — 묶음(VC 등)마다 이름 한 줄 + 로고 격자 (groups: [{n, sub, items:[{n, logo, exit}]}]) */
+  // 배당 카드는 편집한 제목의 마지막 기준선부터 본문을 배치한다.
+  function bodyStart(X, o, fallback, gap) {
+    var line = head(X, o);
+    return o.dividend ? Math.ceil(line + gap) : fallback;
+  }
   function logowall(X, o) {
-    var R = X.__cardR || R0; head(X, o); var TOP = /\//.test(o.h1 || '') ? TOP0 : TOP0 - 60;   // 제목이 한 줄이면 격자를 그만큼 위로
+    var R = X.__cardR || R0; var TOP = bodyStart(X, o, /\//.test(o.h1 || '') ? TOP0 : TOP0 - 60, 42);   // 제목이 한 줄이면 격자를 그만큼 위로
     var cols = o.cols || 7, cw = (R - L) / cols, rows = 0; o.groups.forEach(function (g) { rows += Math.ceil(g.items.length / cols); });
     var heads = o.groups.filter(function (g) { return g.n; }).length, avail = BOT - TOP - 20 - heads * 46 - (o.legend ? 40 : 0), rh = Math.min(o.groups.length === 1 ? 230 : 118, avail / Math.max(1, rows)), lr = Math.min(o.groups.length === 1 ? 72 : 34, rh * 0.32, cw * 0.36), y = TOP + 10;
     var sub = o.groups.some(function (g) { return g.items.some(function (it) { return it.sub; }); }), nf0 = o.groups.length === 1 ? 22 : 17;
@@ -256,18 +261,19 @@
   base.logowall = logowall;
   /* 로고 쌓기 — 묶음(연대 등)마다 세로 칸에 로고를 쌓는다 (cols: [{n, sub, items:[{logo, n}]}]) · 칸 높이 = 회사 수 */
   function logostack(X, o) {
-    var R = X.__cardR || R0; head(X, o);
-    var top = TOP + 10, bot = BOT - 70, k = o.cols.length, cw = (R - L) / k, mxN = Math.max.apply(null, o.cols.map(function (c) { return c.items.length; })) || 1;
+    var R = X.__cardR || R0;
+    var top = bodyStart(X, o, TOP + 10, 58), bot = BOT - 70, k = o.cols.length, cw = (R - L) / k, mxN = Math.max.apply(null, o.cols.map(function (c) { return c.items.length; })) || 1;
     var r = 66, per = 1, rows = mxN;
     for (; r >= 12; r--) { per = Math.max(1, Math.floor((cw - 8) / (2 * r + 4))); rows = Math.ceil(mxN / per); if (rows * (2 * r + 4) + 40 <= bot - top) break; }
+    var pitch = o.dividend && rows > 1 ? (bot - top - 44 - 2 * r) / (rows - 1) : 2 * r + 4;
     o.cols.forEach(function (c, ci) {
       var cx = L + cw * ci + cw / 2, n = c.items.length, nr = Math.ceil(n / per);
       c.items.forEach(function (it, i) {
         var row = Math.floor(i / per), inRow = row === nr - 1 ? n - row * per : per, col = i % per;
-        var x = cx + (col - (inRow - 1) / 2) * (2 * r + 4), y = bot - r - row * (2 * r + 4);
+        var x = cx + (col - (inRow - 1) / 2) * (2 * r + 4), y = bot - r - row * pitch;
         if (it.logo) logoAt(X, it.logo, x, y, r); else { X.fillStyle = T.rule; X.beginPath(); X.arc(x, y, r, 0, 7); X.fill(); }
       });
-      var yTop = bot - nr * (2 * r + 4);
+      var yTop = bot - (nr - 1) * pitch - 2 * r - 4;
       X.textAlign = 'center'; X.fillStyle = o.c || T.up; X.font = font(900, 30); X.fillText(n + '곳', cx, yTop - 12);
       X.fillStyle = T.ink; X.font = font(800, 24); X.fillText(c.n, cx, bot + 36);
       if (c.sub) { X.fillStyle = T.soft; X.font = font(700, 18); X.fillText(c.sub, cx, bot + 60); }
@@ -279,8 +285,8 @@
 
   /* 같은 연수끼리 한 줄 — 왼쪽 'N년', 막대 길이 = 연수, 막대 안에 그 연수 회사 로고들, 끝에 'M곳'. o: {rows:[{lab, v, items:[{logo}]}], mx, c} */
   function yrbars(X, o) {
-    var R = X.__cardR || R0; head(X, o);
-    var rows = o.rows, n = rows.length, top = TOP + 6, bot = BOT - 10;
+    var R = X.__cardR || R0;
+    var rows = o.rows, n = rows.length, top = bodyStart(X, o, TOP + 6, 52), bot = BOT - 10;
     var rowH = Math.min(78, (bot - top) / n), bh = Math.max(24, rowH * 0.8), r = bh / 2 - 3;
     X.font = font(900, Math.min(30, Math.round(rowH * 0.5))); var labW = Math.max.apply(null, rows.map(function (q) { return X.measureText(q.lab).width; }));
     var x0 = L + labW + 22, cntF = font(900, Math.min(26, Math.round(rowH * 0.44))); X.font = cntF;
@@ -289,12 +295,13 @@
       var cy = top + i * rowH + rowH / 2, need = q.items.length * (2 * r + 4) + 8, w = Math.max(bw * q.v / mx, need);
       X.save(); X.globalAlpha = 0.32; X.fillStyle = o.c || '#2E9E6B'; rr(X, x0, cy - bh / 2, w, bh, bh / 2); X.fill(); X.restore();
       var nmF = font(800, Math.min(24, Math.round(rowH * 0.4))); X.font = nmF;     // 회사가 적어 자리가 남으면 로고 옆에 이름도
-      var wid = function (key) { return q.items.reduce(function (t, it) { return t + 2 * r + 28 + X.measureText(it[key] || it.n || '').width; }, 8); };
+      var pad = o.dividend ? 15 : 24;
+      var wid = function (key) { return q.items.reduce(function (t, it) { return t + 2 * r + 4 + pad + X.measureText(it[key] || it.n || '').width; }, 8); };
       var key = wid('full') <= w - 6 ? 'full' : 'n', named = wid(key) <= w - 6, x = x0 + 4;   // 긴 이름이 들어가면 긴 이름, 아니면 짧은 이름, 그래도 안 되면 로고만
       q.items.forEach(function (it) { var cx = x + r;
         if (it.logo) logoAt(X, it.logo, cx, cy, r); else { X.fillStyle = T.gray; X.beginPath(); X.arc(cx, cy, r, 0, 7); X.fill(); }
         x += 2 * r + 4;
-        if (named) { X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillStyle = T.ink; X.font = nmF; X.fillText(it[key] || it.n || '', x + 4, cy + 1); x += X.measureText(it[key] || it.n || '').width + 24; } });
+        if (named) { X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillStyle = T.ink; X.font = nmF; X.fillText(it[key] || it.n || '', x + 4, cy + 1); x += X.measureText(it[key] || it.n || '').width + pad; } });
       X.textBaseline = 'middle'; X.textAlign = 'right'; X.fillStyle = T.ink; X.font = font(900, Math.min(30, Math.round(rowH * 0.5))); X.fillText(q.lab, x0 - 14, cy + 1);
       if (q.items.length > 1) { X.textAlign = 'left'; X.fillStyle = o.c || '#2E9E6B'; X.font = cntF; X.fillText(q.items.length + '곳', x0 + w + 10, cy + 1); }   // 한 곳뿐이면 숫자 없이
     });

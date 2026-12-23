@@ -254,19 +254,44 @@
     if (CAP && /\.png$/i.test(this.download)) { CAP = 0; show(this.href); if (pend) setTimeout(refresh, 50); return; }
     return aclick.apply(this, arguments);
   };
+  // 미리보기가 완성되기 전에는 원본을 유지한다. 늦게 온 이전 비율은 표시하지 않는다.
+  var generation = 0, retry;
+  function original(failed) {
+    generation++;
+    if (IMG) { IMG.style.display = 'none'; IMG.removeAttribute('src'); }
+    if (DISP) DISP.style.display = '';
+    if (retry) retry.hidden = !failed;
+  }
   function show(url) {
-    if (!IMG) return;
-    var im = new Image(); im.onload = function () { IMG.src = im.src; busy = Date.now(); }; im.src = url;
+    if (!IMG || cur === '45' || BTN.disabled) return;
+    var id = ++generation, im = new Image();
+    im.onload = function () {
+      if (id !== generation || cur === '45' || BTN.disabled) return;
+      IMG.src = im.src; IMG.style.display = 'block'; DISP.style.display = 'none';
+      retry.hidden = true; busy = Date.now();
+    };
+    im.onerror = function () { if (id === generation) original(true); };
+    im.src = url;
   }
   function poke() {
     if (cur === '45' || !BTN || BTN.disabled) return;
     if (CAP) { pend = 1; return; }
-    if (Date.now() - busy < 700) return;
+    if (!BTN.renderPreview && Date.now() - busy < 700) return;
     clearTimeout(tmr); tmr = setTimeout(refresh, 450);
   }
   var pend = 0;
   function refresh() {
     if (cur === '45' || !BTN || BTN.disabled) return;
+    // 인포그래픽은 저장용 3배 PNG와 다운로드 동작 없이 동일한 좌표계로 한 번만 그린다.
+    if (BTN.renderPreview) {
+      clearTimeout(tmr);
+      try {
+        var cv = BTN.renderPreview(function (ctx) { setup(ctx, 1); });
+        if (!cv) return original(false);
+        show(cv.toDataURL('image/png'));
+      } catch (e) { original(true); }
+      return;
+    }
     if (CAP) { pend = 1; return; }                // 만드는 중이면 끝난 뒤 한 번 더
     var tok = CAP = Date.now(); busy = tok; pend = 0;
     try { BTN.click(); } catch (e) { CAP = 0; }
@@ -281,7 +306,7 @@
       IMG.style.width = '100%'; IMG.style.height = 'auto'; IMG.style.display = 'none';
       DISP.parentNode.insertBefore(IMG, DISP.nextSibling);
     }
-    DISP.style.display = on ? 'none' : ''; IMG.style.display = on ? 'block' : 'none';
+    clearTimeout(tmr); original(false);
     if (on) refresh();
   }
 
@@ -298,7 +323,7 @@
     new MutationObserver(function () {
       if (cur === '45') return;
       if (btn.disabled) {
-        if (IMG) IMG.removeAttribute('src');
+        clearTimeout(tmr); original(false);
       } else {
         clearTimeout(tmr);
         tmr = setTimeout(refresh, 450);
@@ -307,6 +332,10 @@
     DISP = ['card', 'card-canvas', 'cv'].map(function (id) { return document.getElementById(id); }).filter(function (c) { return c && c.tagName === 'CANVAS'; })[0] || null;
     var note = document.createElement('div'); note.style.cssText = 'font-size:12px;opacity:.7;margin:-2px 0 6px'; note.textContent = '4:5 가 아니면 미리보기도 그 비율로 보여요 · 사진 위치 옮기기는 4:5 에서';
     btn.parentNode.insertBefore(note, btn);
+    retry = document.createElement('button'); retry.type = 'button'; retry.hidden = true;
+    retry.textContent = '원본 4:5 표시 중 · 선택한 비율 다시 보기';
+    retry.onclick = refresh;
+    if (DISP) DISP.parentNode.insertBefore(retry, DISP.nextSibling);
     w.querySelector('select').addEventListener('change', function () { choose(this.value); });
     // 사진 비율과 영상 비율은 하나로 움직인다 — 어느 쪽에서 바꿔도 같이 (2026-11)
     choose = function (k, quiet) {

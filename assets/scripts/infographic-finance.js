@@ -93,15 +93,15 @@
     [52, '액손', '매출은 늘고 순이익은 줄었다', 'AXON'],
     [53, '화이자', '매출과 순이익 모두 감소', 'PFE'],
     [54, 'UPS', '매출과 순이익 모두 감소', 'UPS'],
-    [55, '매출', '25곳 중 상위 6곳 (억 달러)', 'pool'],
-    [56, '순이익', '25곳 중 상위 6곳 (억 달러)', 'pool'],
+    [55, '매출', '25곳 중 상위 6곳', 'pool'],
+    [56, '순이익', '25곳 중 상위 6곳', 'pool'],
     [57, '매출 증가율', '25곳 중 상위 6곳', 'pool'],
     [58, '순이익률', '25곳 중 상위 6곳', 'pool'],
     [59, '순이익률 상승폭', '25곳 중 상위 6곳', 'pool'],
     [60, '순이익률 하락폭', '25곳 중 상위 6곳', 'pool'],
-    [61, '매출 증가액', '25곳 중 상위 6곳 (억 달러)', 'pool'],
-    [62, '순이익 증가액', '25곳 중 상위 6곳 (억 달러)', 'pool'],
-    [63, '순이익 감소액', '25곳 중 상위 6곳 (억 달러)', 'pool'],
+    [61, '매출 증가액', '25곳 중 상위 6곳', 'pool'],
+    [62, '순이익 증가액', '25곳 중 상위 6곳', 'pool'],
+    [63, '순이익 감소액', '25곳 중 상위 6곳', 'pool'],
     [64, '순이익 증가율', '25곳 중 상위 6곳', 'pool'],
     [65, '아마존 vs 알파벳', '순이익률이 1%p 오르면?', 'AMZN GOOGL'],
     [66, '메타 vs 넷플릭스', '순이익률이 1%p 오르면?', 'META NFLX'],
@@ -177,16 +177,28 @@
     [136, '순이익 2배 이상', '25곳 중 딱 3곳', 'pool'],
     [137, '메타의 성적표', '매출과 이익, 얼마나 변했나?', 'META'],
     [138, '아마존 vs 메타', '매출부터 순이익까지', 'AMZN META'],
-    [139, '코카콜라 vs 맥도날드', '순이익 1억 달러당 평균 시간', 'KO MCD'],
+    [139, '코카콜라 vs 맥도날드', '순이익 1천억 원까지 몇 시간?', 'KO MCD'],
     [140, '빅테크 3사', '매출 비중과 순이익 비중', 'AMZN GOOGL META'],
     [141, '넷플릭스', '매출 100달러당 영업이익', 'NFLX'],
     [142, '빅테크 3사', '순이익은 얼마나 늘었나?', 'GOOGL AMZN META'],
     [143, '삼성전자 vs SK하이닉스', '하루 평균 영업이익', '005930 000660'],
     [144, '삼성전자 vs SK하이닉스', '영업이익률, 1년 전과 비교', '005930 000660'],
+    [145, '빅테크 3사', '1분마다 남기는 순이익', 'GOOGL AMZN META'],
+    [146, '일상 속 세 기업', '1분마다 남기는 순이익', 'NFLX KO MCD'],
+    [147, '온라인 플랫폼 3사', '1분마다 남기는 순이익', 'AMZN META NFLX'],
+    [148, '메타의 1년', '매출부터 순이익까지', 'META'],
+    [149, '넷플릭스의 1년', '매출부터 순이익까지', 'NFLX'],
+    [150, '아마존의 1년', '매출부터 순이익까지', 'AMZN'],
+    [151, '알파벳 vs 메타', '하루 순이익 차이는?', 'GOOGL META'],
+    [152, '아마존 vs 알파벳', '하루 순이익 차이는?', 'AMZN GOOGL'],
+    [153, '넷플릭스 vs 메타', '하루 순이익 차이는?', 'NFLX META'],
   ];
   // 카드별 원자료만 읽는다. 결산일과 단위가 다른 숫자는 한 그래프에 섞지 않는다.
   const topics = [
     ['추천 비교', [128, 125, 129, 130, 133, 126, 127, 134, 135, 131, 132, 136]],
+    ['분당 순이익', [145, 146, 147]],
+    ['기업의 1년', [148, 149, 150]],
+    ['하루 격차', [151, 152, 153]],
     ['실적 한 컷', [137, 138, 139, 140, 141, 142, 143, 144]],
     ['한눈에 보는 실적', [1, 5, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12]],
     ['실적 비교와 추이', [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]],
@@ -249,7 +261,7 @@
   function annualPeriod(id, files) {
     const rolling =
       [1, 3, 5, 7, 10, 11, 14, 16, 17, 19, 22, 125, 126, 127, 130, 133, 134].includes(id) ||
-      (id >= 137 && id <= 142) ||
+      (id >= 137 && id <= 142) || id >= 145 ||
       (id >= 25 && id <= 44) ||
       (id >= 65 && id <= 94) ||
       (id >= 105 && id <= 114);
@@ -266,7 +278,7 @@
     return Math.max(...years);
   }
   function annual(d, id, year) {
-    const op = [3, 5, 7, 8, 10, 11, 14, 15, 16, 17, 22, 135, 137, 138, 141].includes(id) || (id >= 95 && id <= 102);
+    const op = [3, 5, 7, 8, 10, 11, 14, 15, 16, 17, 22, 135, 137, 138, 141, 148, 149, 150].includes(id) || (id >= 95 && id <= 102);
     return [year - 1, year].map((y) => {
       const r = one(d.annual, (row) => row.p === y);
       ensure(Number.isFinite(r.rev) && r.rev > 0 && Number.isFinite(r.ni) && (!op || Number.isFinite(r.op)));
@@ -274,7 +286,34 @@
       return [r.rev, op ? r.op : null, r.ni];
     });
   }
-  async function build(code, read, image) {
+  // 과거 실적도 열람 시점의 한 환율로 환산한다. 비율과 순위는 원자료에서 계산한다.
+  function needsRate(id) {
+    return [3, 5, 10, 17, 19, 22, 55, 56, 61, 62, 63, 125, 126, 127, 128, 130, 131,
+      133, 134, 135, 136, 138, 139, 142].includes(id) || (id >= 25 && id <= 34) ||
+      (id >= 45 && id <= 54) || (id >= 65 && id <= 104) || id >= 145;
+  }
+  function quote(doc, now = Date.now()) {
+    const today = new Date(now + 9 * 3600e3).toISOString().slice(0, 10);
+    const dates = Object.keys(doc?.rates || {}).filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day) &&
+      day <= today && Number.isFinite(Date.parse(day)) && new Date(day).toISOString().startsWith(day));
+    const day = dates.sort().pop(), rate = doc?.rates?.[day];
+    if (!day || !Number.isFinite(rate) || rate <= 0 || Date.parse(today) - Date.parse(day) > 7 * 864e5)
+      throw Error('최근 원·달러 환율을 확인할 수 없습니다.');
+    return {day, rate, label: '환율 ' + day.slice(2).replaceAll('-', '.') + ' ' +
+      rate.toLocaleString('ko-KR', {maximumFractionDigits: 2}) + '원'};
+  }
+  // 입력은 SEC 백만 달러. 단위를 고르기 전에는 반올림하지 않는다.
+  function won(million, fx, signed = false) {
+    if (!Number.isFinite(million) || !Number.isFinite(fx?.rate) || fx.rate <= 0) throw Error('환산 자료 누락');
+    const v = million * fx.rate;
+    const [divisor, unit] = Math.abs(v) >= 1e6 ? [1e6, '조 원'] :
+      Math.abs(v) >= 100 ? [100, '억 원'] : Math.abs(v) >= .01 ? [.01, '만 원'] : [.000001, '원'];
+    const digits = divisor === 1e6 || divisor === 100 && Math.abs(v) < 10000 ? 1 : 0;
+    return (signed && v > 0 ? '+' : '') + (v / divisor).toLocaleString('ko-KR', {
+      minimumFractionDigits: digits, maximumFractionDigits: digits,
+    }) + unit;
+  }
+  async function build(code, read, image, snapshot) {
     const { id, title, sub, keys } = list.find((r) => r.code === code);
     const kr = keys[0].startsWith('0');
     const files = await Promise.all(keys.map((k) => read('./data/' + (kr ? '' : 'us/') + k + '.json')));
@@ -315,7 +354,7 @@
     const year = kr ? 2026 : annualPeriod(id, files);
     const D = Object.fromEntries(keys.map((k, i) => [k, kr ? domestic(files[i]) : annual(files[i], id, year)]));
     if (id === 141) ensure(D.NFLX.every(([rev, op]) => op >= 0 && op <= rev));
-    if (id === 137 || id === 138) ensure(keys.every((k) => D[k].every((r) => r[1] > 0)));
+    if (id === 137 || id === 138 || (id >= 148 && id <= 150)) ensure(keys.every((k) => D[k].every((r) => r[1] > 0)));
     const paths = keys.map((k) => [k, './logo/' + (kr ? 'kr' : 'us') + '/' + k + '.png']);
     const photo = [1, 19, 25, 26, 35, 36, 69, 126, 139].includes(id);
     if (photo) {
@@ -331,12 +370,13 @@
         }),
       ),
     );
-    const src = kr ? (id === 13 ? '2026년 1~3분기 기준' : '2026년 3분기 기준') : year + '년 12월 결산 기준';
+    const fx = needsRate(id) ? snapshot || quote(await read('./data/fx_kr.json')) : null;
+    const src = kr ? (id === 13 ? '2026년 1~3분기 기준' : '2026년 3분기 기준') : year + '년 12월 결산 기준' + (fx ? ' · ' + fx.label : '');
     return {
       fn: 'finance',
-      o: { id, keys, names, D, img, year, h1: title + ' / ' + sub },
+      o: { id, keys, names, D, img, year, fx, h1: title + ' / ' + sub },
       src,
-      info: kr ? '국내 연결 실적 · 2026년 3분기 비교' : '미국 SEC 연간 실적 · ' + year + '년 12월 결산',
+      info: kr ? '국내 연결 실적 · 2026년 3분기 비교' : '미국 SEC 연간 실적 · ' + year + '년 12월 결산' + (fx ? ' · 하나은행 매매기준율 · ' + fx.label : ''),
     };
   }
   function install({ cards, menu, read, img }) {
@@ -345,7 +385,7 @@
       name: '기업 재무',
       icon: '📊',
       opts: list.map((r) => [r.code, r.label]),
-      build: (code) => build(code, read, img),
+      build: (code, snapshot) => build(code, read, img, snapshot),
     });
     menu.unshift(['기업 재무', ['finance']]);
   }
@@ -383,5 +423,5 @@
     nav.append(button(-1), count, button(1));
     box.append(category, card, nav);
   }
-  window.FinanceCards = { install, controls, list };
+  window.FinanceCards = { install, controls, list, quote, won, needsRate };
 })();

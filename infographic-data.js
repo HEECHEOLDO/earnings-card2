@@ -341,6 +341,9 @@
   }
 
   var MEMO = {};
+  async function earningsQuote() {
+    return window.FinanceCards.quote(await JJ('./data/fx_kr.json'));
+  }
   function JJ(u) { return MEMO[u] || (MEMO[u] = J(u)); }
   var _qidx = null, _qv = null;
   function QIDX() {     // 실적 탭에 분기 자료가 있는 회사 — {kr: {코드:1}, us: {티커:1}}
@@ -594,14 +597,14 @@
           var G = [], by = {};
           rows.forEach(function (r, i) { if (!by[r.n]) { by[r.n] = { lab: r.n + '년', v: r.n, items: [] }; G.push(by[r.n]); } by[r.n].items.push({ n: items[i].n, full: DIV_SHORT[r.t] || ko(r.t, nm[r.t] || r.t), logo: items[i].logo }); });
           var NG = Math.min(G.length, K(lo >= 50 ? 'divking' : 'divaris', 'n', 18));
-          return { fn: 'yrbars', o: { cnt: rows.length, rows: G.slice(0, NG), c: '#2E9E6B' }, src: src + (NG < G.length ? ' · 오래 올린 ' + NG + '개 연수' : '') };
+          return { fn: 'yrbars', o: { dividend: true, cnt: rows.length, rows: G.slice(0, NG), c: '#2E9E6B' }, src: src + (NG < G.length ? ' · 오래 올린 ' + NG + '개 연수' : '') };
         }
         if (form === 'decade') {  // 언제부터 올렸나 — 연속 인상이 시작된 연대별로 로고를 쌓는다
           var Y = +j.asof.slice(0, 4) - 1, g = {};
           rows.forEach(function (r, i) { var d = Math.floor((Y - r.n + 1) / 10) * 10; (g[d] = g[d] || []).push(items[i]); });
-          return { fn: 'logostack', o: { cnt: rows.length, c: '#2E9E6B', cols: Object.keys(g).sort().map(function (d) { return { n: d + '년대', sub: '부터', items: g[d] }; }) }, src: src };
+          return { fn: 'logostack', o: { dividend: true, cnt: rows.length, c: '#2E9E6B', cols: Object.keys(g).sort().map(function (d) { return { n: d + '년대', sub: '부터', items: g[d] }; }) }, src: src };
         }
-        return { fn: 'logowall', o: { left: true, cnt: rows.length, more: rows.length - items.length, cols: Math.max(5, Math.ceil(Math.sqrt(items.length * 1.25))), groups: [{ n: '', items: items }],   // 배당귀족과 같은 격자 (회사가 많으면 칸을 늘린다)
+        return { fn: 'logowall', o: { left: true, dividend: true, cnt: rows.length, more: rows.length - items.length, cols: Math.max(5, Math.ceil(Math.sqrt(items.length * 1.25))), groups: [{ n: '', items: items }],   // 배당귀족과 같은 격자 (회사가 많으면 칸을 늘린다)
             legend: rows.some(function (r) { return r.cap; }) ? "'+' = 확인된 기록 동안 줄곧 올림 (실제로는 더 길 수 있음)" : '' },
           src: "'" + j.asof.slice(2, 4) + '.' + (+j.asof.slice(5, 7)) + '.' + (+j.asof.slice(8)) + ' 기준' };
       });
@@ -1560,7 +1563,8 @@
         var codes = list.map(function (x) { return x.code || x.t || x.ticker; }).filter(function (c) { return c && (us ? QI.us : QI.kr)[c]; }).slice(0, 25);
         return Promise.all(codes.map(function (c) { return JJ(us ? './data/us/' + c + '.json' : './data/' + c + '.json').then(function (d) { return { c: c, d: d }; }, function () { return null; }); }));
         });
-      }).then(function (all) {
+      }).then(async function (all) {
+        var quote = us ? await earningsQuote() : null;
         all = all.filter(function (x) { return x && x.d && (x.d.quarterly || []).length && !(us && x.d.fiscal && +x.d.fye !== 12); });   // 미국은 12월 결산만 (회계 분기가 달력 분기와 같은 회사)
         var key = function (x) { return x.y * 10 + x.q; };
         var lastK = {}; all.forEach(function (x) { var q = x.d.quarterly[x.d.quarterly.length - 1]; var k = key(q); lastK[k] = (lastK[k] || 0) + 1; });
@@ -1573,7 +1577,7 @@
           var g = b && b.op > 0 ? (a.op / b.op - 1) * 100 : null;
           var turn = b && b.op <= 0 && a.op > 0 ? '흑자 전환' : b && b.op > 0 && a.op <= 0 ? '적자 전환' : b && b.op <= 0 && a.op <= 0 ? '적자 지속' : null;
           var v = us ? a.op / 100 : a.op / 1e4;
-          var amt = us ? (Math.abs(v) >= 100 ? Math.round(v).toLocaleString() : v.toFixed(1)) + '억$' : Math.abs(a.op) >= 1e4 ? (a.op / 1e4).toFixed(1) + '조' : Math.round(a.op).toLocaleString() + '억';
+          var amt = us ? window.FinanceCards.won(a.op, quote) : Math.abs(a.op) >= 1e4 ? (a.op / 1e4).toFixed(1) + '조' : Math.round(a.op).toLocaleString() + '억';
           var gl = turn || (g != null ? (g >= 0 ? '+' : '') + (Math.abs(g) >= 100 ? Math.round(g).toLocaleString() : g.toFixed(0)) + '%' : '');
           rows.push({ code: x.c, n: us ? ko(x.c, enShort((D.us.stocks[x.c] || {}).n || x.d.name)) : (D.st[x.c] || {}).n || x.d.name, v: v, lab: amt + (gl ? ' · ' + gl : ''), c: (turn ? a.op > 0 : g != null && g >= 0) ? '#D6362C' : g == null && !turn ? '#9AA0A8' : '#2B6CD9' });
         });
@@ -1582,7 +1586,7 @@
         return Promise.all(rows.map(function (r) { return logo(r, us).catch(function () { return r; }); })).then(function () {
           return { fn: 'bars', o: { kicker: (us ? '미국' : mk === 'kospi' ? '코스피' : '코스닥') + ' 시총 상위 ' + rows.length + '곳 · ' + qq + '분기 영업이익', h1: (us ? '미국' : mk === 'kospi' ? '코스피' : '코스닥') + ' 시총 상위 ' + rows.length + '곳의 ' + qq + '분기, ' + up + '곳이 이익 늘었다', qq: qq, rows: rows,
             legend: [['1년 전보다 늘어남', '#D6362C'], ['줄어듦', '#2B6CD9']] },
-            src: "'" + yq.slice(2) + '년 ' + qq + '분기 · 연결 · ' + (us ? 'SEC 공시 · 12월 결산 회사만' : 'DART 공시') + ' · 시총 순' };
+            src: us ? yq + '년 ' + qq + '분기 · ' + quote.label : "'" + yq.slice(2) + '년 ' + qq + '분기 · 연결 · ' + (us ? 'SEC 공시 · 12월 결산 회사만' : 'DART 공시') + ' · 시총 순' };
         });
       });
     } },
@@ -2060,20 +2064,21 @@
     { id: 'cloud3', name: '클라우드 3사', icon: '☁️', build: function () {
       // SEC 공시: AWS·구글 클라우드는 사업부문 매출, 애저는 마이크로소프트 매출 세부 표 ('26년 9월 분기부터 따로 공시) — 결산 달이 달라 달력 분기로 맞춘다
       var K = [['AMZN-AWS', 'AWS', '#FF9900'], ['MSFT-AZURE', '애저', '#0078D4'], ['GOOGL-CLOUD', '구글 클라우드', '#34A853']];
-      return Promise.all(K.map(function (k) { return JJ('./data/seg/' + k[0] + '.json'); })).then(function (ds) {
+      return Promise.all(K.map(function (k) { return JJ('./data/seg/' + k[0] + '.json'); })).then(async function (ds) {
         var cal = function (y, q, fye) { var em = (fye + 3 * q - 1) % 12 + 1, ey = y - (fye + 3 * q <= 12 ? 1 : 0); if (em % 3 === 1) { em -= 1; if (em === 0) { em = 12; ey -= 1; } } return ey * 10 + Math.ceil(em / 3); };
         var M = ds.map(function (d) { var m = {}; if (d && d.quarterly) d.quarterly.forEach(function (r) { m[cal(r.y, r.q, d.fye || 12)] = r.rev; }); return m; });
         var ago = function (c) { return c - 10; };
         var both = Object.keys(M[0]).map(Number).filter(function (c) { return M.every(function (m) { return m[c] != null && m[ago(c)] != null; }); }).sort();
         if (!both.length) throw new Error('세 회사 같은 분기 자료 준비 중');
         var c = both[both.length - 1], ql = function (c) { return "'" + String(Math.floor(c / 10)).slice(2) + '년 ' + (c % 10) + '분기'; };
-        var amt = function (v) { var e = v / 100; return (e >= 100 ? Math.round(e).toLocaleString() : e.toFixed(0)) + '억$'; };   // 백만 달러 → 억 달러
+        var quote = await earningsQuote();
+        var amt = function (v) { return window.FinanceCards.won(v, quote); };
         var rows = K.map(function (k, i) { var a = M[i][ago(c)], b = M[i][c]; return { k: k[0], n: k[1], c: k[2], a: a, b: b, g: (b / a - 1) * 100 }; }).sort(function (x, y) { return y.b - x.b; });
         var LGC = {}; return Promise.all(K.map(function (k) { return img('./logo/seg/' + k[0] + '.png').then(function (i) { LGC[k[0]] = i; }, function () {}); })).then(function () { return { fn: 'columns', o: { h1: '클라우드 3사', noAxis: true, pillTop: true, big: true, fmt: function (v) { return amt(v); },
           stats: rows.map(function (r) { return [amt(r.b), r.n + ' · 1년 새 ' + (r.g >= 0 ? '+' : '') + r.g.toFixed(0) + '%', r.c]; }),
           bars: rows.map(function (r) { return { v: r.a, v2: r.b, c: 'rgba(140,140,140,0.35)', c2: r.c, lab1: amt(r.a), lab2: amt(r.b), hi: true, tick: r.n, logo: LGC[r.k],
             pill: (r.g >= 0 ? '+' : '') + r.g.toFixed(0) + '%', pillC: r.g >= 0 ? '#D6362C' : '#2B6CD9' }; }),
-          legend: [[ql(ago(c)), 'rgba(140,140,140,0.35)'], [ql(c), '#8A94A6']] }, src: ql(c) + ' 기준 (달력 분기)' } });
+          legend: [[ql(ago(c)), 'rgba(140,140,140,0.35)'], [ql(c), '#8A94A6']] }, src: ql(c) + ' 기준 · ' + quote.label } });
       });
     } },
     { id: 'scsearch3', name: '검색 한국·미국·세계', icon: '🔎', build: function () {
@@ -2284,6 +2289,28 @@
     if (!ONLY && window.HistoryCards) window.HistoryCards.install({ cards: CARDS, menu: GRP, read: JJ, img: img, titlesById: TITLE });
     if (!ONLY && window.InvestmentCards) window.InvestmentCards.install({ cards: CARDS, menu: GRP, read: JJ, img: img, market: D, titlesById: TITLE });
     if (!ONLY && window.FinanceCards) window.FinanceCards.install({ cards: CARDS, menu: GRP, read: JJ, img: img });
+    var library;
+    if (!ONLY && window.FinanceLibrary) {
+      library = window.FinanceLibrary.mount({
+        build: CARDS.find(function (c) { return c.id === 'finance'; }).build,
+        getQuote: earningsQuote,
+        pick: function (code) { sel.finance = code; pick('finance'); }
+      });
+      // 페이지를 오래 열어 두어도 같은 날 새로 고시된 환율을 반영한다.
+      var checkedFX = Date.now();
+      function refreshFX() {
+        if (document.hidden || Date.now() - checkedFX < 600000) return;
+        checkedFX = Date.now();
+        delete MEMO['./data/fx_kr.json'];
+        for (var k in cache) {
+          if (/^(cloud3|qtop\|us|fx\||finance\|)/.test(k)) delete cache[k];
+        }
+        if (cur === 'cloud3' || cur === 'qtop' && sel.qtop === 'us' ||
+            cur === 'finance' && window.FinanceCards.needsRate(+sel.finance)) pick(cur);
+      }
+      document.addEventListener('visibilitychange', refreshFX);
+      setInterval(refreshFX, 60000);
+    }
     if (ONLY) bar.style.display = 'none';
     GRP.forEach(function (g) { var d = document.createElement('div'); d.className = 'kgrp'; d.innerHTML = '<span>' + g[0] + '</span>'; bar.appendChild(d); g[1].forEach(function (id) { gbox[id] = d; }); });
     CARDS.forEach(function (c) {
@@ -2355,6 +2382,7 @@
       var box = $('opts'), list = optsOf(c); box.innerHTML = ''; box.hidden = !list;
       var finance = c.id === 'finance';
       box.classList.toggle('finance-options', finance);
+      if (library) library.show(finance ? sel[c.id] : null);
       if ($('finance-open')) $('finance-open').hidden = finance;
       if ($('finance-credit')) $('finance-credit').hidden = !finance;
       if (finance) {
@@ -2493,6 +2521,7 @@
     function keep(k, v) { try { var m = kept(); if (v) m[k] = v; else delete m[k]; localStorage.setItem(TK, JSON.stringify(m)); } catch (e) { /* 저장 안 되는 브라우저 */ } }
     function keptTitle(k, auto) {
       var v = kept()[k]; if (!v || !v.h) return null;
+      if (k.startsWith('finance|') && /억 달러/.test(v.h) && !/억 달러/.test(auto)) return null;
       if (v.base === auto) return v.h;
       var sp = function (t) { return t.split(/(\s+|\s\/\s)/).filter(function (x) { return x.trim() && x.trim() !== '/'; }); };
       var a = sp(v.base), b = sp(auto); if (a.length !== b.length) { keep(k, null); return null; }
@@ -2504,28 +2533,39 @@
     function fillInputs() { var t = split2(last.o.h1 || ''); $('c-title1').value = t[0]; $('c-title2').value = t[1]; $('c-src').value = last.o.src || ''; }
     function onEdit() {
       if (!last) return; var a = $('c-title1').value.trim(), b = $('c-title2').value.trim();
-      last.o.h1 = b ? a + ' / ' + b : a; last.o.src = $('c-src').value; edits[last.key] = { h: last.o.h1, src: last.o.src }; draw();
+      last.o.h1 = b ? a + ' / ' + b : a; last.o.src = $('c-src').value; edits[last.key] = { h: last.o.h1, src: last.o.src, customSource: last.o.src !== last.auto.src }; draw();
     }
     ['c-title1', 'c-title2', 'c-src'].forEach(function (i) { $(i).addEventListener('input', onEdit); });
     if ($('c-margin')) { window.__flowMargin = $('c-margin').checked = true;      // 이익률은 기본으로 보인다 (끄면 그 브라우저에서 기억)
       try { if (localStorage.getItem('flowMargin2') === '0') window.__flowMargin = $('c-margin').checked = false; } catch (e) {}
       $('c-margin').addEventListener('change', function () { window.__flowMargin = this.checked; try { localStorage.setItem('flowMargin2', this.checked ? '1' : '0'); } catch (e) {} draw(); }); }
     $('c-reset').addEventListener('click', function () { if (!last) return; delete edits[last.key]; if (last.skey) keep(last.skey, null); last.o.h1 = last.auto.h; last.o.src = last.auto.src; fillInputs(); draw(); });
-    $('c-dl').addEventListener('click', function () {
-      if (!last) return;
-      if (last.skey) keep(last.skey, last.o.h1 !== last.auto.h ? { h: last.o.h1, base: last.auto.h } : null);   // 고친 제목으로 받았으면 기억 · 기본 제목이면 지운다
-      window.CARD_RATIO_TB = /^(study|finance)$/.test(last.fn) ? 314 : 285;
+    function renderCard(preview) {
+      if (!last) return null;
+      window.CARD_RATIO_TB = last.o.dividend ? 244 : /^(study|finance)$/.test(last.fn) ? 314 : 285;
       window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi|finance)$/.test(last.fn) ? 1 : 0;
       window.CARD_RATIO_FLEX = /^(bars|waffle|radial|compare|calendar|growth|line|lines|columns|multiples|hist|butterfly|heatgrid|underwater|scatter|slope|range|tiles|timedots|oneline|diag|swing|logowall|logostack|yrbars|legendmap|finance)$/.test(last.fn);   // 축이 있는 그림(막대·선·열지도 등): 넓은 비율에서 글자는 그대로, 그림만 오른쪽 끝까지 넓힌다 · 원·네모 칸 그림은 펼치지 않는다 (CAP)
-      var mk = function () { var cv = document.createElement('canvas'); cv.width = 1080 * 3; cv.height = 1350 * 3; var gg = cv.getContext('2d'); gg.scale(3, 3); window.__vc[last.fn](gg, last.o); if (OV) OV.paintFront(gg); return [cv, gg]; };
+      var mk = function () { var cv = document.createElement('canvas'); var gg = cv.getContext('2d');
+        if (preview) preview(gg);
+        else { cv.width = 1080 * 3; cv.height = 1350 * 3; gg.scale(3, 3); }
+        window.__vc[last.fn](gg, last.o); if (OV) OV.paintFront(gg); return [cv, gg]; };
       var mm = mk();
-      if (window.CardRatio && window.CardRatio.overlap(mm[1])) { window.CARD_RATIO_NOBOOST = 1; try { mm = mk(); } finally { window.CARD_RATIO_NOBOOST = 0; } }   // 넓은 비율에서 키운 글자가 겹치면 키우지 않고 다시 그린다
-      var suffix = last.fn === 'finance' ? last.auto.src.replace(/ 기준$/, '') + '_' + mm[0].width + 'x' + mm[0].height : D.asof;
-      var big = mm[0], fname = '돈굴돈굴_' + (last.fn === 'finance' ? last.name.replace(/[?*:/\\<>|"]/g, '') : last.name) + '_' + suffix + '.png';   // 받는 사이 다른 카드로 바꿔도 이름이 남게
+      if (window.CardRatio && window.CardRatio.overlap(mm[1])) { window.CARD_RATIO_NOBOOST = 1; try { mm[0].width = 1; mm = mk(); } finally { window.CARD_RATIO_NOBOOST = 0; } }   // 넓은 비율에서 키운 글자가 겹치면 키우지 않고 다시 그린다
+      return mm[0];
+    }
+    $('c-dl').renderPreview = renderCard;
+    $('c-dl').addEventListener('click', function (event) {
+      if (!last) return;
+      var recordCode = event.isTrusted && last.fn === 'finance' ? sel.finance : null;
+      if (last.skey) keep(last.skey, last.o.h1 !== last.auto.h ? { h: last.o.h1, base: last.auto.h } : null);   // 고친 제목으로 받았으면 기억 · 기본 제목이면 지운다
+      var big = renderCard();
+      var suffix = last.fn === 'finance' ? last.auto.src.replace(/ 기준$/, '') + '_' + big.width + 'x' + big.height : D.asof;
+      var fname = '돈굴돈굴_' + (last.fn === 'finance' ? last.name.replace(/[?*:/\\<>|"]/g, '') : last.name) + '_' + suffix + '.png';   // 받는 사이 다른 카드로 바꿔도 이름이 남게
       big.toBlob(function (blob) {
         if (!blob) { alert('그림을 만들지 못했습니다. 새로고침 후 다시 눌러 주세요.'); return; }
         var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
         a.download = fname;
+        if (library && recordCode) library.record(recordCode);
         document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 10000);
       }, 'image/png');
     });
@@ -2540,7 +2580,7 @@
         duration: function (v) { return 0.6 + v.dur + v.hold; },
         wipe: function (t, v) { return ease(window.CardVideo.prog(t, 0.6, v.dur)); },
         draw: function (g, t, v, mode) {
-          window.CARD_RATIO_TB = /^(study|finance)$/.test(last.fn) ? 314 : 285;
+          window.CARD_RATIO_TB = last.o.dividend ? 244 : /^(study|finance)$/.test(last.fn) ? 314 : 285;
           window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi|finance)$/.test(last.fn) ? 1 : 0; window.CARD_RATIO_FLEX = false;
           var T0 = window.__vcTitle, F0 = window.__vcFoot, clipped = 0;
           if (mode === 'blank') {                      // 제목·바닥 글만: 제목을 그린 뒤부터 바닥 글 전까지 아무것도 안 보이게
