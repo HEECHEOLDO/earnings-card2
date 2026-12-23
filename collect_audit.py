@@ -167,7 +167,7 @@ def pick2(rows, cands, loose):
     return None
 
 
-def parse(doc):
+def parse(doc, *, require_krw=False):
     """probe_audit.parse_income 과 같은 순서로 찾되 전기 숫자와 연결 여부까지 돌려준다"""
     tabs = list(re.finditer(r"<TABLE[^>]*>(.*?)</TABLE>", doc, re.S | re.I))
     rowsets = [P.rows_of(m.group(1)) for m in tabs]
@@ -193,7 +193,15 @@ def parse(doc):
             continue
         m = tabs[i]
         before = doc[max(0, m.start() - 1500):m.start()]
-        u = P.unit_of(before + doc[m.start():m.start() + 400])
+        header = before + doc[m.start():m.start() + 400]
+        # 외화 금액을 단위 미상 기본값인 원으로 읽지 않는다.
+        labels = re.findall(r"단위\s*[:：]\s*([^\s)）]+)", re.sub(r"<[^>]+>", " ", header))
+        unit = labels[-1].rstrip(",.").upper() if labels else ""
+        if require_krw and unit not in ("원", "천원", "백만원", "KRW"):
+            return None, None, None
+        if unit != "KRW" and re.match(r"(?:천|백만)?(?:[A-Z]{3}|미화|달러|유로|엔화|위안|[$€¥])", unit):
+            return None, None, None
+        u = {"원": 1, "KRW": 1, "천원": 1000, "백만원": 1000000}.get(unit) or P.unit_of(header)
         cfs = bool(re.search(r"연결|종속기업", re.sub(r"<[^>]+>", "", before)[-400:]))
 
         def val(x, j):
@@ -215,6 +223,19 @@ def sane(row):
 
 
 # ------------------------------------------------------------ 한 회사
+
+def reconcile_pair(current_doc, following_doc, consolidated):
+    """원화 감사보고서의 당기와 차기 비교표가 같은 경우만 억원 단위로 돌려준다."""
+    if type(consolidated) is not bool or current_doc == following_doc:
+        return None
+    cur, _, kind = parse(current_doc, require_krw=True)
+    _, other, kind2 = parse(following_doc, require_krw=True)
+    if not cur or not other or kind != consolidated or kind2 != kind or not sane(cur):
+        return None
+    if any(cur.get(k) is None or cur[k] != other.get(k) for k in ("rev", "op", "ni")):
+        return None
+    return {k: C.eok(cur[k]) for k in ("rev", "op", "ni")}
+
 
 def collect_one(item, old):
     latest = datetime.now().year
@@ -242,7 +263,23 @@ def collect_one(item, old):
         if y in have and srcs.get(str(y)) == r["rcept_no"]:
             rows[y] = {k: have[y].get(k) for k in ("rev", "op", "ni")}
             kinds[y] = have[y].get("_cfs", want_cfs)
-            continue                          # 이미 읽은 보고서는 다시 받지 않는다
+            # 주석 번호를 매출로 읽은 옛 자료는 접수 번호가 같아도 재검증한다.
+            # 직전 해에 옮겨진 값이나 주석 0이 있으면 두 해를 함께 검토해야 하므로 보류한다.
+            # 원문 누락이나 예산 부족 때는 기존 값을 그대로 둔다.
+            if (rows[y]["rev"] in (None, 0) and not U.held_year(old, have[y])
+                    and not srcs.get(str(y - 1), "").startswith("전기:")
+                    and (y - 1 not in have or have[y - 1].get("rev") != 0)
+                    and (y + 1, per[1]) in by and C._call_count + 2 <= BUDGET):
+                following = choose(by[(y + 1, per[1])], kinds[y])
+                if following["rcept_no"] == srcs.get(str(y + 1)) and following["rcept_no"] != r["rcept_no"]:
+                    doc = P.fetch_doc(r["rcept_no"])
+                    second = P.fetch_doc(following["rcept_no"]) if doc and not C.ABORT else None
+                    if C.ABORT:
+                        return None, "중단"
+                    fixed = reconcile_pair(doc, second, kinds[y]) if second else None
+                    if fixed and all(rows[y][k] is None or rows[y][k] == fixed[k] for k in ("op", "ni")):
+                        rows[y] = fixed
+            continue
         if C._call_count + 1 > BUDGET:
             break
         doc = P.fetch_doc(r["rcept_no"])

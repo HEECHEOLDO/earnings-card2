@@ -89,16 +89,40 @@ def jload(path, default):
 BAD_YEARS = {"00156628": 2018, "00364625": 2023}
 
 
+# 종전 차단 범위 중 당기와 다음 해 비교표의 세 금액이 원 단위로 일치한 공시만 허용한다.
+# 같은 해라도 정정 공시나 다른 수치라면 재검토한다. 금액을 채우는 용도로 쓰지 않는다.
+_REVIEWED = {
+    ('00156628', '20190430001410', '20200429000135'): (3373.7, 462.2, 322.6),
+    ('00156628', '20200429000135', '20210429000533'): (3385.8, 477.5, 392.3),
+    ('00156628', '20210429000533', '20220429001499'): (3305.9, 444.7, 351.2),
+    ('00156628', '20220429001499', '20230502000051'): (3835.2, 705.4, 562.0),
+    ('00156628', '20230502000051', '20240429001276'): (3882.8, 553.5, 539.8),
+    ('00156628', '20250430000757', '20260430000595'): (4150.1, 274.7, 348.2),
+}
+
+
+def held_year(obj, row):
+    code = str(obj.get("code", ""))
+    cut = BAD_YEARS.get(code)
+    if not cut:
+        return False
+    year = int(str(row["p"])[:4])
+    if year < cut:
+        return False
+    reports = obj.get("reports") or {}
+    pair = (code, reports.get(str(year)), reports.get(str(year + 1)))
+    return _REVIEWED.get(pair) != tuple(row.get(k) for k in ("rev", "op", "ni"))
+
+
 def sanitize(obj):
     """저장 직전 숫자 점검: 매출 0 으로 읽힌 해(앞뒤 해는 수백억 이상)와 BAD_YEARS 의 해를 비운다."""
     a = obj.get("annual") if isinstance(obj, dict) else None
     if not a:
         return obj
-    cut = BAD_YEARS.get(str(obj.get("code", "")))
     for i, r in enumerate(a):
         nb = [x.get("rev") for x in a[max(0, i - 1):i] + a[i + 1:i + 2] if x.get("rev")]
         zero = r.get("rev") == 0 and nb and min(nb) > 100
-        if zero or (cut and int(str(r.get("p"))[:4]) >= cut):
+        if zero or held_year(obj, r):
             for k in ("rev", "op", "ni"):
                 r[k] = None
     return obj
