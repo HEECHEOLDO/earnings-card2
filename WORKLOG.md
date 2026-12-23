@@ -11,6 +11,15 @@
 
 ## 기록
 
+### 2026-12-24 · Codex · 공개 전 정규장 요청과 대기열의 이전 자료 사용 방지
+
+- fix/actions-retry-1224, 기준 55b8dfe4. GitHub main에서 12월 21일 UTC부터 점검 시점까지 실패한 19건의 단계·로그를 읽었다. 게시 충돌 4건, 실행 중 코드 변경 4건, MKTX 최종일 후퇴·INFQ 연도 누락 방어 6건, 정규장 공개 전 요청 2건, Pages 503 두 건, 목록 검사 1건이었다. MKTX·INFQ와 목록 검사는 기존 후속 수정 및 [해외 차트](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51320099996)·[해외 실적](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51448075784)·[프로젝트](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51342759039) 성공 확인. Pages 설정은 [배포 성공](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51463150079) 후 홈과 주가·흐름·수익률 HTML 동일, 개발 안내·작업 일지·실행 경로 문서 HTTP 200 확인.
+- [금융위 주식시세](https://www.data.go.kr/data/15094808/openapi.do)의 다음 영업일 오후 1시 이후 제공 기준을 krx_close.py에서 확인한다. [03:56 빈 응답](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51412638876)과 [05:34 시간 초과](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51428318643)의 같은 날짜 조건을 재현했다. 수정 후 공개 전 요청 0회, 이전 일자는 계속 조회. 주말과 확인된 휴장일은 건너뛰며 미등록 휴일·공개 지연은 여전히 외부 응답을 확인한다. 공개 후 전체 수신 실패는 오류로 유지한다.
+- [국내 종가](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51365284921)와 [흐름](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51209058243)의 동시 변경을 확인했다. collect_anchor_kr·collect_flow·collect_chart_us·collect_prices는 main 예약·수동 작업이 대기한 뒤 시작할 때 최신 main을 받는다. push와 타 브랜치는 기존 커밋을 따른다. [미국 일봉과 연간 작업의 충돌](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/50970072136)에 대비해 tools/refresh_chart_base.py가 sync_nc 직전 새 월봉·수익률을 대조한다. 기존 종목과 기준 월봉을 보존하고 새 종목의 일봉·주봉이 같은 검사에서 통과해 안전하게 전진할 때만 두 파일의 새 기준을 사용한다. 게시 단계의 원본 보호와 충돌 검사는 유지한다.
+- tools/test_action_timing.py·test_collection_quality.py·test_market_recovery.py·test_publish_data.py 및 docs/workflows.md 갱신. 임시 Git 원격에서 정상 전진, 중복, 로컬 수정·한쪽 파일 불일치·월봉·종목·차트·코드 변경 보류 확인. 보관본 7d688c5c 전후의 두 파일로 구버전 2개가 0개로 줄고 로컬 차트 보존. 55b8dfe4에서 추가된 21개 월봉을 재검증하고, collect_chart_us.py에서 분리한 동일 검사를 보관 차트 1,699개에 적용해 일봉·주봉 변동 0개를 확인했다. 213cc835→d3f13ef1의 과거 조합은 당시 SOXL 검산이 맞지 않아 차단, 최신 조합은 통과했다.
+- 프로젝트 시험 153개, 워크플로 51개·셸 155개, 데이터 JSON 17,073개, 실적 검사와 브라우저 장애 시험 40개 통과. 주가·흐름·수익률·그때 샀다면 대표 화면 4비율 확인. 주가 첫 로딩 1:1·7:5·16:9는 15초를 넘긴 뒤 흐름 탭 다음에 같은 제한으로 재검사해 통과했다. 초기 로딩 시간 초과 원인은 미확정이다.
+- 실제 외부 공급처 장애와 향후 정기 실행은 재현하지 않았다. 수동 수집, 키·알림·수집 일정·권한·자동 생성 자료·수익률 산식 변경 없음. 같은 자료의 실제 충돌이나 실행 중 수집 코드 변경은 중단될 수 있다. 복구는 git revert 11aa867e로 하고 이후 데이터와 기록은 보존한다.
+
 ### 2026-12-24 · Codex · Pages 문서 배포의 저장소 정보 의존 제거
 
 - fix/actions-retry-1224, 기준 df3b4fb7. [실패 1](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51093211272)과 [실패 2](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51112466495)는 Jekyll 문서 처리 중 저장소 정보 API가 503을 반환했다. _config.yml에 제목과 설명, 기존 주소를 지정하고 Primer의 저장소 부가 정보 조회도 비활성화한다. Jekyll 자체와 기존 문서 경로는 유지한다.
