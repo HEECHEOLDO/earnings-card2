@@ -532,6 +532,11 @@ def from_naver(code):
         y, listed = refine_first_year(y, listed, lambda yr: naver_daily(code, yr))
     y["_asof"] = "%s-%s-%s" % (last_dt[:4], last_dt[4:6], last_dt[6:8])
     y["_listed"] = listed
+    # 전년 말과 현재 월봉이 같은 주식 단위인지 검증할 때만 사용한다.
+    year = int(last_dt[:4])
+    base = next(((int(d), v) for d, v in reversed(pairs) if d[:4] == str(year - 1)), None)
+    if base:
+        y["_kr_bounds"] = (base, (int(last_dt), pairs[-1][1]))
     return y, None
 
 
@@ -1317,7 +1322,35 @@ def regular_start(code, start, end, first, second, chart):
     return None
 
 
-def crosscheck_kr(code, item, old, fetch_pair, chart):
+def regular_year(code, match, bounds, chart):
+    """거래소 양 끝 종가와 일봉, 월봉의 주식 단위가 확인될 때만 정규장 기준으로 맞춘다."""
+    import fix_close
+    from collect_anchor import actions
+    from data_checks import positive
+    if not match or not bounds or code in actions():
+        return None
+    start, end, value, daily = match
+    (t0, opening), (t1, last) = bounds
+    if (t0, t1) != (start, end) or not positive(opening) or not positive(last):
+        return None
+    # 차트에서 만든 임시본, 장중 실시간 시세는 검증에 사용하지 않는다.
+    official = fix_close.krx()
+    left = official.get(start, {}).get(code)
+    right = official.get(end, {}).get(code)
+    if not positive(left) or not positive(right):
+        return None
+    rows = dict(chart["d"])
+    if left != opening or left != rows.get(start) or right != rows.get(end):
+        return None
+    if (abs(last / right - 1) > .10 or abs(value - daily) > 10 or
+            round((last / opening - 1) * 100, 2) != value):
+        return None
+    return {"date": datetime.strptime(str(end), "%Y%m%d").date().isoformat(),
+            "start": start, "prices": [left, right], "pct": round(daily, 2),
+            "sources": ["data/krx/%d.json" % start, "data/krx/%d.json" % end, "Naver monthly"]}
+
+
+def crosscheck_kr(code, item, old, fetch_pair, chart, bounds=None):
     """큰 차이만 추가 조회. 두 공급자의 일봉과 차트가 동시에 일치할 때만 월봉을 대체한다."""
     from data_checks import comparable_return, confirmed_prices
     if not item.get("years") or not item.get("asof"):
@@ -1332,11 +1365,16 @@ def crosscheck_kr(code, item, old, fetch_pair, chart):
     previous = ((old or {}).get("verified") or {}).get(year)
     verified = {}
     item.pop("verified", None)
-    if previous and previous["date"] == item["asof"]:
+    match = comparable_return(item, chart)
+    regular = regular_year(code, match, bounds, chart)
+    if regular and item["years"][year] != regular["pct"]:
+        item["years"][year] = regular["pct"]
+        item["verified"] = {year: regular}
+        return item
+    if previous and previous["date"] == item["asof"] and not regular:
         item["years"][year] = previous["pct"]
         item["verified"] = {year: previous}
         return item
-    match = comparable_return(item, chart)
     if not match:
         return old if previous or year not in item["years"] else item
     start, end, value, daily = match
@@ -1569,6 +1607,7 @@ def main():
             if mk == "KR" and asof.replace("-", "") > kr_close_limit():
                 continue
             listed = years.pop("_listed", None)
+            bounds = years.pop("_kr_bounds", None)
             pr = years.pop("_pairs", None)
             if pr and mk == "US":
                 ms = month_end_series(pr)
@@ -1585,7 +1624,7 @@ def main():
                         chart = json.load(f)
                 except (OSError, ValueError):
                     chart = {}
-                reviewed = crosscheck_kr(code, items[code], prev.get(code), daily_pair, chart)
+                reviewed = crosscheck_kr(code, items[code], prev.get(code), daily_pair, chart, bounds)
                 if reviewed:
                     items[code] = reviewed
                 else:

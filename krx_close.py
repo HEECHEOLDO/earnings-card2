@@ -20,6 +20,7 @@ import os
 import re
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -63,6 +64,33 @@ def load():
     return _KRX[0]
 
 
+def regular_quote(row, now):
+    """현재 장의 종가는 마감 뒤에만, 장중에는 확인된 전일 가격만 반환한다."""
+    try:
+        if (row.get("marketSessionType") != "regularMarket" or
+                (row.get("currencyType") or {}).get("code") != "KRW" or
+                (row.get("tradeStopType") or {}).get("name") == "HALTED"):
+            return None
+        stamp = datetime.fromisoformat(row["localTradedAt"])
+        if stamp.tzinfo is None:
+            return None
+        stamp = stamp.astimezone(KST)
+        if stamp > now or stamp.weekday() >= 5:
+            return None
+        price = int(str(row.get("closePriceRaw") or row.get("closePrice")).replace(",", ""))
+        change = row.get("compareToPreviousClosePriceRaw")
+        if change is None:
+            change = row.get("compareToPreviousClosePrice")
+        prior = price - int(str(change).replace(",", "")) if change not in (None, "") else None
+    except (KeyError, ValueError, TypeError, AttributeError):
+        return None
+    if price <= 0:
+        return None
+    closed = ((stamp.hour, stamp.minute) >= (15, 30) and
+              (stamp.date() < now.date() or (now.hour, now.minute) >= (15, 40)))
+    return stamp.strftime("%Y%m%d"), price if closed else None, prior if prior and prior > 0 else None
+
+
 def add_today(codes):
     """네이버 실시간 시세의 정규장 종가(closePrice — 애프터마켓은 overMarketPriceInfo 로 따로 온다)를 더한다.
     전일 종가(closePrice − 전일 대비)도 같이 — 공공데이터포털은 하루 늦게 올라오니 어제 값은 이걸로 채운다."""
@@ -78,21 +106,23 @@ def add_today(codes):
             log("  정규장 시세 못 받음 (%s) — 건너뜀" % type(e).__name__)
             time.sleep(1)
             continue
-        for x in j.get("datas") or []:
-            try:
-                code = x["itemCode"]
-                c = int(str(x["closePriceRaw"] if x.get("closePriceRaw") else x["closePrice"]).replace(",", ""))
-                ch = int(str(x.get("compareToPreviousClosePriceRaw") or x.get("compareToPreviousClosePrice") or "0").replace(",", ""))
-                d = str(x.get("localTradedAt") or "")[:10].replace("-", "")
-            except Exception:                 # noqa: BLE001
+        now = datetime.now(KST)
+        if not isinstance(j, dict) or not isinstance(j.get("datas"), list):
+            log("  정규장 시세 응답 형식 확인 필요")
+            continue
+        for x in j["datas"]:
+            if not isinstance(x, dict) or x.get("itemCode") not in part:
                 continue
-            if c > 0 and len(d) == 8:
-                mm = m.setdefault(code, {})
-                mm.setdefault(d, c)
-                if (x.get("compareToPreviousClosePriceRaw") is not None or
-                        x.get("compareToPreviousClosePrice") not in (None, "")) and c - ch > 0:
-                    mm["prev:" + d] = c - ch     # d 바로 전 거래일의 KRX 종가 (그 날짜는 고칠 때 정한다)
+            quote = regular_quote(x, now)
+            if not quote:
+                continue
+            d, close, prior = quote
+            mm = m.setdefault(x["itemCode"], {})
+            if close:
+                mm.setdefault(d, close)
                 n += 1
+            if prior:
+                mm["prev:" + d] = prior
         time.sleep(0.25)
     log("  오늘 정규장 시세 %d종목" % n)
     return n
@@ -109,7 +139,11 @@ def krx_fix(code, rows):
     for k in [k for k in km if k.startswith("prev:")]:
         d = k[5:]
         before = [r[0] for r in rows if r[0] < d]
-        if before and before[-1] not in km:
+        # 휴장·정지나 응답 누락을 건너뛰어 전일 가격을 과거 날짜로 옮기지 않는다.
+        prior = datetime.strptime(d, "%Y%m%d").date() - timedelta(days=1)
+        while prior.weekday() >= 5:
+            prior -= timedelta(days=1)
+        if before and before[-1] == prior.strftime("%Y%m%d") and before[-1] not in km:
             km[before[-1]] = km[k]
     idx = [i for i, r in enumerate(rows) if r[0] >= s0 and r[0] in km and r[1] > 0]
     if not idx:
@@ -122,8 +156,18 @@ def krx_fix(code, rows):
         if abs(r / f - 1) > 0.015:
             nxt = sorted(km[rows[j][0]] / rows[j][1] for j in idx[max(0, p - 4):p + 1])
             med = nxt[len(nxt) // 2]
-            if abs(med / f - 1) > 0.015 and len(nxt) >= 3:
-                f = med                       # 무상증자·분할 뒤라 배수가 바뀐 구간
+            # 시간외 등락이 사흘 이상 같은 방향이어도 가격 비율은 제각각이다.
+            # 같은 비율이 반복될 때만 조정 단위가 바뀐 것으로 본다.
+            support = sum(abs(v / med - 1) <= 0.001 for v in nxt)
+            if abs(med / f - 1) > 0.015 and support >= 3:
+                f = med
+        # 두 원문이 같은 가격인 날은 추정 배율로 다시 바꾸지 않는다.
+        if r == 1:
+            out[i] = rows[i]
+            if f != 1 and sum(km[rows[j][0]] == rows[j][1]
+                              for j in idx[max(0, p - 4):p + 1]) >= 3:
+                f = 1.0
+            continue
         v = km[rows[i][0]] / f
         if abs(v / rows[i][1] - 1) < 0.15:    # 애프터마켓 차이는 보통 몇 % — 그 이상이면 다른 문제라 두고 본다
             out[i] = (rows[i][0], round(v) if f == 1.0 else round(v, 2))
@@ -159,6 +203,15 @@ def get_key():
     return urllib.parse.unquote(k)
 
 
+def error_kind(exc):
+    # 예외 본문이나 URL에는 인증 정보가 포함될 수 있다.
+    if isinstance(exc, urllib.error.HTTPError):
+        return "HTTP %d" % exc.code
+    if isinstance(exc, urllib.error.URLError):
+        return "URLError/" + type(exc.reason).__name__
+    return type(exc).__name__
+
+
 def day_close(key, d):
     out, page, expected = {}, 1, None
     while True:
@@ -170,13 +223,15 @@ def day_close(key, d):
                 j = json.loads(urllib.request.urlopen(URL + "?" + q, timeout=40).read().decode("utf-8", "replace"))
                 break
             except Exception as e:            # noqa: BLE001
-                if wait is None:
-                    raise RuntimeError("공공데이터포털 응답 이상: " + type(e).__name__) from None
+                if wait is None or (isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403)):
+                    raise RuntimeError("공공데이터포털 응답 이상 " + error_kind(e)) from None
                 time.sleep(wait)
         try:
             response = j["response"]
-            if str(response["header"]["resultCode"]) not in ("00", "0"):
-                raise ValueError
+            status = str(response["header"]["resultCode"])
+            if status not in ("00", "0"):
+                safe = status if re.fullmatch(r"[0-9]{1,4}", status) else "기타"
+                raise RuntimeError("공공데이터포털 응답 코드 " + safe)
             body = response["body"]
             total = int(body["totalCount"])
             if total < 0 or (expected is not None and expected != total):
@@ -236,10 +291,13 @@ def fetch(retry=False):
             log("::warning::%s 종목 수 부족 — 다음에 다시" % ds)
         elif c:
             none.discard(ds)
-            with open(fp, "w", encoding="utf-8") as f:
+            with open(fp + ".tmp", "w", encoding="utf-8") as f:
                 json.dump({"c": c}, f, separators=(",", ":"), sort_keys=True)
+            os.replace(fp + ".tmp", fp)
             got += 1
-        elif not temporary and (today - d).days > 5:
+        elif temporary:
+            log("::warning::%s 정규장 원본 0건 — 임시본 유지" % ds)
+        elif (today - d).days > 5:
             none.add(ds)
         time.sleep(0.2)
     with open(NONE, "w") as f:
@@ -302,8 +360,11 @@ def stopgap(none):
             if added:
                 log("임시 종가 누락 보충 %s · %d종목" % (ds, added))
             continue
-        if len(by[ds]) < 1500 or ds in none:      # 거의 전 종목이 있는 날만 (장이 열린 날)
+        if len(by[ds]) < 1500:      # 거의 전 종목이 있는 날만 (장이 열린 날)
             continue
+        # 종가 응답 0건으로 휴장 목록에 들어갔더라도 시장 전체에 실제 일봉이 있으면 재검토한다.
+        if ds in none:
+            log("::warning::%s 휴장 목록과 일봉 충돌 — 임시본 재확인" % ds)
         with open(os.path.join(DIR, ds + ".json"), "w", encoding="utf-8") as f:
             json.dump({"c": by[ds], "naver": 1}, f, separators=(",", ":"), sort_keys=True)
         n += 1
