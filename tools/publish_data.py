@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from fnmatch import fnmatchcase
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -212,6 +213,13 @@ def publish(job, attempts=5):
         raise ValueError('등록되지 않은 작업')
     mine = git('rev-parse', 'HEAD')
     base = git('rev-parse', 'HEAD^')
+    if job in ('collect_flow', 'flow_cum'):
+        # 실패해도 게시 후보를 재대조할 수 있게 코드만 남긴다. 파일 내용·임의 경로는 출력하지 않는다.
+        paths = diff(base, mine)
+        codes = sorted(Path(p).stem for p in paths if re.fullmatch(r'data/flow/[A-Z0-9][A-Z0-9.-]{0,15}\.json', p))
+        print('손익 흐름 게시 전 후보', mine[:12], '파일', len(paths), '종목', len(codes), flush=True)
+        for start in range(0, len(codes), 50):
+            print('후보 코드', ' '.join(codes[start:start + 50]), flush=True)
     for i in range(attempts):
         git('fetch', '--no-tags', 'origin', 'main')
         tip = git('rev-parse', 'FETCH_HEAD')

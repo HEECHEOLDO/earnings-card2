@@ -136,9 +136,11 @@ class Concurrent(unittest.TestCase):
         self.assertEqual(json.loads(git(self.remote, 'show', 'main:'+CASH)), BASE)
 
     def test_list_and_file_conflict(self):
-        self.run_job({'data/flow/AAPL.json':{'code':'AAPL'}},
+        result = self.run_job({'data/flow/AAPL.json':{'code':'AAPL'}},
                      {'data/flow/index.json':{'items':{'AAPL':{'p':'new'}}}},
                      job='collect_flow', ok=False)
+        self.assertIn('후보 코드 AAPL', result.stdout)
+        self.assertNotIn('검증 후 게시', result.stdout)
 
     def test_both_markets(self):
         self.run_job({'data/flow/AAPL.json':{'code':'AAPL'},'data/flow/index.json':{'items':{'AAPL':{}}}},
