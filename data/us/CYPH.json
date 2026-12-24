@@ -1,0 +1,109 @@
+{
+ "name": "CYPH",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "CYPHERPUNK TECHNOLOGIES INC.",
+ "code": "CYPH",
+ "cik": [
+  "0001509745"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2026-12-25",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 1.5,
+   "op": -28.5,
+   "ni": -27.5,
+   "assets": 54.4,
+   "liab": 7.7,
+   "equity": 46.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1.5,
+   "op": -41.4,
+   "ni": -40.6,
+   "assets": 117.9,
+   "liab": 10.0,
+   "equity": 107.9,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2020,
+   "q": 1,
+   "rev": 0.4,
+   "op": -6.4,
+   "ni": -7.2
+  },
+  {
+   "y": 2020,
+   "q": 2,
+   "rev": 0.4,
+   "op": -7.5,
+   "ni": -6.5
+  },
+  {
+   "y": 2020,
+   "q": 3,
+   "rev": 0.4,
+   "op": -7.5,
+   "ni": -7.1
+  },
+  {
+   "y": 2020,
+   "q": 4,
+   "rev": 0.4,
+   "op": -7.2,
+   "ni": -6.7
+  },
+  {
+   "y": 2021,
+   "q": 1,
+   "rev": 0.4,
+   "op": -9.2,
+   "ni": -9.1
+  },
+  {
+   "y": 2021,
+   "q": 2,
+   "rev": 0.4,
+   "op": -9.6,
+   "ni": -9.5
+  },
+  {
+   "y": 2021,
+   "q": 3,
+   "rev": 0.4,
+   "op": -12.1,
+   "ni": -11.1
+  },
+  {
+   "y": 2021,
+   "q": 4,
+   "rev": 0.4,
+   "op": -10.5,
+   "ni": -10.8
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 9.9,
+   "op": 2.6,
+   "ni": 306.0
+  }
+ ]
+}
