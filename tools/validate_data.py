@@ -40,6 +40,33 @@ def decode(raw):
     return obj
 
 
+def verify_mcap(data):
+    # rank.html의 국내 현재 순위 50개가 한 시장만으로 갱신되지 않도록 게시 전에 확인한다.
+    stocks = data.get("stocks") if isinstance(data, dict) else None
+    if not isinstance(stocks, dict) or not stocks:
+        raise ValueError("시총 종목 목록 누락")
+    seen = set()
+    for market in ("kospi", "kosdaq"):
+        rows = data.get(market)
+        if not isinstance(rows, list):
+            raise ValueError(market + " 시총 순위 누락")
+        ordinary = 0
+        for row in rows:
+            code = row.get("code") if isinstance(row, dict) else None
+            if not isinstance(code, str) or not re.fullmatch("[0-9][A-Z0-9]{5}", code) or code in seen:
+                raise ValueError(market + " 시총 종목코드 오류 또는 중복")
+            seen.add(code)
+            cap = row.get("cap")
+            if type(cap) not in (int, float) or not isfinite(cap) or cap <= 0:
+                raise ValueError(market + " 시총 값 오류")
+            stock = stocks.get(code)
+            if not isinstance(stock, dict) or stock.get("m") != market or stock.get("c") != cap:
+                raise ValueError(market + " 시총 순위와 종목 원본 불일치")
+            ordinary += code.endswith("0")
+        if ordinary < 50:
+            raise ValueError(market + " 시총 순위 50종목 미달")
+
+
 def verify(path, data, previous=None):
     if previous is not None and type(previous) is not type(data):
         raise ValueError("최상위 자료형 변경")
@@ -55,6 +82,8 @@ def verify(path, data, previous=None):
         issue = financial_issue(data, previous or {})
         if issue:
             raise ValueError(issue)
+    elif path == "data/mcap.json":
+        verify_mcap(data)
     elif CHART.fullmatch(path):
         issue = chart_issue(CHART.fullmatch(path)[1], data, previous)
         if issue:

@@ -61,11 +61,11 @@ class ScheduledClose(unittest.TestCase):
 
 class QueueAndPages(unittest.TestCase):
     def test_queued_checkouts(self):
-        for name in ('collect_anchor_kr', 'collect_flow', 'collect_prices', 'collect_chart_us'):
+        for name in ('collect_anchor_kr', 'collect_flow', 'collect_prices', 'collect_chart_us', 'collect_indices'):
             with self.subTest(name=name):
                 config = yaml.load((ROOT / '.github/workflows' / (name + '.yml')).read_text(),
                                    Loader=yaml.BaseLoader)
-                checkouts = [s for job in config['jobs'].values() for s in job['steps']
+                checkouts = [s for job in config['jobs'].values() for s in job.get('steps', [])
                              if s.get('uses', '').startswith('actions/checkout@')]
                 self.assertEqual(len(checkouts), 1)
                 ref = checkouts[0].get('with', {}).get('ref', '')

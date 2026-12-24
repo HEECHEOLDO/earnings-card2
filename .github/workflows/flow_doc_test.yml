@@ -11,6 +11,8 @@ on:
         default: 'flow_doc_test.py'
 permissions:
   contents: read
+env:
+  DG_CAPTURE: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
 jobs:
   t:
     runs-on: ubuntu-latest
@@ -25,3 +27,13 @@ jobs:
           DART_API_KEY: ${{ secrets.DART_API_KEY }}
           CODES: ${{ inputs.codes }}
         run: python3 tools/${{ inputs.script }} || echo "::warning::시험 스크립트가 오류로 끝남 (시험용이라 실패로 표시하지 않음 — 로그 확인)"
+      - name: 확장 자료와 호출 계수 전달
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-v1-flow_doc_test-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-v1/*.jsonl
+          if-no-files-found: ignore
+          retention-days: 7

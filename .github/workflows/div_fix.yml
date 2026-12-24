@@ -11,6 +11,8 @@ concurrency:
   group: dart-collect
   cancel-in-progress: false
 
+env:
+  DG_CAPTURE: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
 jobs:
   fix:
     runs-on: ubuntu-latest
@@ -32,3 +34,13 @@ jobs:
           git diff --cached --quiet && { echo "변경 없음"; exit 0; }
           git commit -m "주당배당금 빠진 해 채우기 $(TZ=Asia/Seoul date +%F)"
           python3 -I tools/publish_data.py div_fix
+      - name: 확장 자료와 호출 계수 전달
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-v1-div_fix-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-v1/*.jsonl
+          if-no-files-found: ignore
+          retention-days: 7

@@ -16,6 +16,7 @@
 """
 import glob
 import json
+import source_capture as capture
 import os
 import re
 import sys
@@ -245,6 +246,7 @@ def stock_rows(key, d, calls=None):
             try:
                 if calls is not None:
                     calls[0] += 1
+                capture.meter('fsc','attempt' if wait == 5 else 'retry')
                 raw = urllib.request.urlopen(URL + "?" + q, timeout=40).read()
                 j = json.loads(raw.decode("utf-8", "replace"))
                 break
@@ -257,7 +259,9 @@ def stock_rows(key, d, calls=None):
                         pass
                 elif isinstance(e, json.JSONDecodeError):
                     reason = portal_reason(raw)
-                if (wait is None or (isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403, 404))
+                limited = getattr(e, 'code', None) == 429 or reason.startswith(" · 포털 22")
+                capture.meter('fsc', 'limited' if limited else 'failure')
+                if (limited or wait is None or (isinstance(e, urllib.error.HTTPError) and e.code in (400, 401, 403, 404))
                         or re.match(r" · 포털 (10|12|20|22|29|30|31)\b", reason)):
                     raise RuntimeError("공공데이터포털 응답 이상 " + error_kind(e) + reason) from None
                 time.sleep(wait)
@@ -265,6 +269,7 @@ def stock_rows(key, d, calls=None):
             response = j.get("response", j)
             status = str(response["header"]["resultCode"])
             if status not in ("00", "0"):
+                capture.meter('fsc','limited' if status in ('22','429') else 'failure')
                 safe = status if re.fullmatch(r"[0-9]{1,4}", status) else "기타"
                 raise RuntimeError("공공데이터포털 응답 코드 " + safe)
             body = response["body"]
@@ -287,8 +292,13 @@ def stock_rows(key, d, calls=None):
             if len(out) > total:
                 raise ValueError
         except (KeyError, ValueError, TypeError, AttributeError):
+            capture.meter('fsc','failure')
             raise RuntimeError("공공데이터포털 상태·기준일·수량·종가 확인 필요") from None
         if len(out) == total:
+            if not out:
+                capture.meter('fsc','empty')
+            else:
+                capture.prices(d, out)
             return out
         page += 1
         time.sleep(0.3)

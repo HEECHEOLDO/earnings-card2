@@ -65,6 +65,16 @@ class Concurrent(unittest.TestCase):
         self.assertEqual(git(self.job, 'status', '--short'), '')
         return result
 
+    def test_source_inbox_conflict(self):
+        path='data/metadata/usage.json'
+        self.run_job({path:{'schema':1}}, {path:{'schema':2}}, job='data_api', ok=False)
+
+    def test_source_inbox_boundary(self):
+        self.run_job({CASH:{'items':{'x':1}}}, job='data_api', ok=False)
+
+    def test_source_inbox_publish(self):
+        self.run_job({'data/metadata/usage.json':{'schema':1}}, job='data_api')
+
     def test_index_tracks_png_files(self):
         # 임시 저장소에서 정상 목록과 누락을 각각 검사한다.
         commit(self.writer, {'data/logos.json': dict(kr=['A'], us=['B']),
@@ -75,11 +85,69 @@ class Concurrent(unittest.TestCase):
         self.run_job({'data/logos.json': dict(kr=[], us=['B'])}, job='logos_kr', ok=False)
 
     def test_market_boundary(self):
-        self.assertTrue(pub.allowed('collect_anchor_kr', 'data/chart/idx/KOSPI.json'))
+        self.assertTrue(pub.allowed('collect_indices', 'data/chart/idx/KOSPI.json'))
+        self.assertFalse(pub.allowed('collect_anchor_kr', 'data/chart/idx/KOSPI.json'))
         self.assertTrue(pub.allowed('collect_anchor_kr', 'data/chart/kr/005930.json'))
         self.assertFalse(pub.allowed('collect_anchor_kr', 'data/chart/us_list.json'))
         self.run_job({'data/chart/us/AAPL.json': {'u': 'USD', 'd': [[20261221, 13]]}},
                      job='collect_anchor_kr', ok=False)
+
+    def test_mcap_incomplete_market(self):
+        path = 'data/mcap.json'
+        original = json.loads((HERE.parent / path).read_text(encoding='utf-8'))
+        verify(path, original)
+        for change in (dict(kospi=[]), dict(kosdaq=None), dict(kosdaq=original['kosdaq'][:25]),
+                       dict(kospi=original['kosdaq'], kosdaq=original['kospi']),
+                       dict(kosdaq=original['kosdaq'][:-1] + original['kosdaq'][:1]),
+                       dict(kospi=[dict(original['kospi'][0], cap=0)] + original['kospi'][1:])):
+            with self.assertRaises(ValueError):
+                verify(path, dict(original, **change), original)
+        self.run_job({path: original}, job='collect_mcap')
+        self.run_job({path: dict(original, kosdaq=[])}, job='collect_mcap', ok=False)
+        self.assertEqual(json.loads(git(self.remote, 'show', 'main:' + path)), original)
+
+    def test_index_ownership(self):
+        sys.path.insert(0, str(HERE.parent))
+        import collect_chart_idx as idx
+        for codes, expected in [(idx.INDICES, 'collect_indices'), (idx.COINS, 'collect_coins')]:
+            for code in codes:
+                path = f'data/chart/idx/{code}.json'
+                self.assertEqual([key for key in pub.POLICY if pub.allowed(key, path)], [expected], path)
+
+    def test_separate_stock_and_index_publish(self):
+        stock, index = 'data/chart/kr/005930.json', 'data/chart/idx/SOX.json'
+        load = lambda path: json.loads((HERE.parent / path).read_text(encoding='utf-8'))
+        self.run_job({stock: load(stock)}, {index: load(index)}, job='collect_anchor_kr')
+        for path in (stock, index):
+            self.assertEqual(json.loads(git(self.remote, 'show', 'main:' + path)), load(path))
+
+    def test_index_publish_preserves_other_updates(self):
+        path = 'data/chart/idx/SOX.json'
+        sox = json.loads((HERE.parent / path).read_text(encoding='utf-8'))
+        self.run_job({path: sox}, {CASH: MINE}, job='collect_indices')
+        self.assertEqual(json.loads(git(self.remote, 'show', 'main:' + CASH)), MINE)
+        self.assertEqual(json.loads(git(self.remote, 'show', 'main:' + path)), sox)
+
+    def test_index_callers(self):
+        def config(name):
+            f = HERE.parent / '.github/workflows' / (name + '.yml')
+            return yaml.load(f.read_text(encoding='utf-8'), Loader=yaml.BaseLoader)
+        index = config('collect_indices')
+        self.assertEqual(list(index['on']), ['workflow_call'])
+        self.assertEqual(index['concurrency']['cancel-in-progress'], 'false')
+        for workflow in ('collect_chart_us', 'collect_anchor_kr'):
+            caller = config(workflow)
+            self.assertNotEqual(caller['concurrency']['group'], index['concurrency']['group'])
+            call = caller['jobs']['indices']
+            self.assertEqual(call['uses'], './.github/workflows/collect_indices.yml')
+            job = caller['jobs'][call['needs']]
+            self.assertIn('steps.done.outputs.skip', job['outputs']['skip'])
+            self.assertEqual(call['if'], "needs." + call['needs'] + ".outputs.skip != '1'")
+            for step in job['steps']:
+                self.assertNotIn('collect_chart_idx.py', step.get('run', ''))
+                for line in step.get('run', '').splitlines():
+                    if 'git add ' in line:
+                        self.assertNotIn('data/chart/idx', line)
 
     def test_unchanged_counterpart(self):
         day = '2026-12-01'

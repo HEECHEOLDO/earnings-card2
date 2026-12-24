@@ -10,8 +10,6 @@ import sys
 import urllib.parse
 import urllib.request
 
-from PIL import Image, ImageDraw
-
 sys.path.insert(0, os.getcwd())
 SIZE = 256
 UA = {"User-Agent": "Mozilla/5.0 (fincard personal project)"}
@@ -22,6 +20,8 @@ def get(u):
 
 
 def circle(raw):
+    from PIL import Image, ImageDraw
+
     im = Image.open(io.BytesIO(raw)).convert("RGBA")
     k = int(min(im.size) * 0.06)                       # 둥근 네모 아이콘 — 귀퉁이를 조금 걷고 원으로 채운다
     im = im.crop((k, k, im.width - k, im.height - k)).resize((SIZE, SIZE), Image.LANCZOS)
@@ -37,10 +37,13 @@ def circle(raw):
 
 
 def main():
-    apps = json.load(open("data/wiseapp/apps.json", encoding="utf-8"))["apps"]
+    with open("data/wiseapp/apps.json", encoding="utf-8") as f:
+        apps = json.load(f)["apps"]
     force = "--force" in sys.argv
     os.makedirs("logo/app", exist_ok=True)
     for name, a in apps.items():
+        if a.get("none") is True:  # 검수에서 제외한 로고는 강제 갱신 때도 요청하지 않는다.
+            continue
         dst = os.path.join("logo/app", a["slug"] + ".png")
         if os.path.exists(dst) and not force:
             continue

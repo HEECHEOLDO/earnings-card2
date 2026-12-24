@@ -17,6 +17,7 @@ User-Agent 헤더와 초당 10회 제한만 지키면 됩니다.
 
 import io
 import json
+import source_capture as capture
 import math
 import re
 import os
@@ -149,6 +150,7 @@ def get(url, tries=3):
     for i in range(tries):
         try:
             _calls += 1
+            capture.meter('sec','retry' if i else 'attempt')
             with urllib.request.urlopen(req, timeout=40) as r:
                 raw = r.read()
                 if r.headers.get("Content-Encoding") == "gzip":
@@ -157,18 +159,19 @@ def get(url, tries=3):
             time.sleep(SLEEP)
             return raw
         except urllib.error.HTTPError as e:
+            capture.meter('sec','limited' if e.code==429 else 'failure')
             last = e
             if e.code == 404:
                 return None
             if e.code == 403:
                 log("\n! SEC 가 403(거부)을 돌려줬습니다.")
                 log("  User-Agent 에 이메일 형식 연락처가 있어야 합니다.")
-                log("  현재 값: %s" % UA)
                 log("  해결: collect_us.py 위쪽 UA 를 \"이름 본인메일@example.com\" 으로 바꾸거나")
                 log("        SEC_UA=\"이름 본인메일@example.com\" python3 collect_us.py 로 실행하세요.")
                 sys.exit(1)
             time.sleep(1.5 + i)
         except Exception as e:            # noqa: BLE001
+            capture.meter('sec','failure')
             last = e
             time.sleep(1.5 + i)
     log("  ! 호출 실패:", url.split("/")[-1], last)

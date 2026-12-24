@@ -24,6 +24,8 @@ concurrency:
 
 jobs:
   collect:
+    outputs:
+      skip: ${{ steps.done.outputs.skip }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -52,9 +54,6 @@ jobs:
         env:
           ARGS: ${{ github.event.inputs.args }}
         run: python3 collect_chart_us.py $ARGS
-      - name: 주요 지수
-        if: steps.done.outputs.skip != '1'
-        run: pip install -q pillow || true; python3 collect_chart_idx.py || true
       - name: 수집 중 게시된 수익률과 월봉 대조
         if: steps.done.outputs.skip != '1' && github.ref == 'refs/heads/main'
         run: python3 -I tools/refresh_chart_base.py
@@ -64,9 +63,14 @@ jobs:
       - name: 커밋
         if: steps.done.outputs.skip != '1'
         run: |
-          if [ -z "$(git status --porcelain -- data/chart/us data/chart/idx data/returns.json data/monthly_us.json)" ]; then echo "변경 없음"; exit 0; fi
+          if [ -z "$(git status --porcelain -- data/chart/us data/returns.json data/monthly_us.json)" ]; then echo "변경 없음"; exit 0; fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add data/chart/us data/chart/us_list.json data/chart/idx data/returns.json data/monthly_us.json; git add logo/coin
+          git add data/chart/us data/chart/us_list.json data/returns.json data/monthly_us.json
           git commit -m "해외 주가 추이 $(TZ=Asia/Seoul date +%F)"
           python3 -I tools/publish_data.py collect_chart_us
+
+  indices:
+    needs: collect
+    if: needs.collect.outputs.skip != '1'
+    uses: ./.github/workflows/collect_indices.yml

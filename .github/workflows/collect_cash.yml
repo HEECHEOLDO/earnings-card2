@@ -28,6 +28,8 @@ concurrency:
   group: collect-cash
   cancel-in-progress: false
 
+env:
+  DG_CAPTURE: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
 jobs:
   gate:          # 백업 예약(18:13)일 때: 오늘 아침(08:41) 수집이 성공했으면 건너뛴다 — DART 호출 아끼기
     runs-on: ubuntu-latest
@@ -76,3 +78,13 @@ jobs:
           git diff --cached --quiet && { echo "변경 없음"; exit 0; }
           git commit -m "현금·순현금 $(TZ=Asia/Seoul date +%F)"
           python3 -I tools/publish_data.py collect_cash
+      - name: 확장 자료와 호출 계수 전달
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-v1-collect_cash-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-v1/*.jsonl
+          if-no-files-found: ignore
+          retention-days: 7

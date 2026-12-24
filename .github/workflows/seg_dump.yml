@@ -11,6 +11,8 @@ on:
         default: '0'
 permissions:
   contents: read
+env:
+  DG_CAPTURE: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
 jobs:
   d:
     runs-on: ubuntu-latest
@@ -31,3 +33,13 @@ jobs:
         with:
           path: out/
           key: segdocs-${{ github.run_id }}
+      - name: 확장 자료와 호출 계수 전달
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-v1-seg_dump-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-v1/*.jsonl
+          if-no-files-found: ignore
+          retention-days: 7

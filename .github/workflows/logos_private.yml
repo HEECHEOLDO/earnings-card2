@@ -18,6 +18,8 @@ concurrency:
   group: krcorp
   cancel-in-progress: false
 
+env:
+  DG_CAPTURE: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
 jobs:
   find:
     runs-on: ubuntu-latest
@@ -51,3 +53,13 @@ jobs:
           git diff --cached --quiet && { echo "변경 없음"; exit 0; }
           git commit -m "비상장·해외 투자 종목 로고 $(TZ=Asia/Seoul date +%F)"
           python3 -I tools/publish_data.py logos_private
+      - name: 확장 자료와 호출 계수 전달
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-v1-logos_private-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-v1/*.jsonl
+          if-no-files-found: ignore
+          retention-days: 7

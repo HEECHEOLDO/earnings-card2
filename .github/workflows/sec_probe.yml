@@ -12,6 +12,8 @@ on:
         required: true
         default: 'NVDA TPL FAST APH ODFL KLAC LHX HON OXY'
 
+env:
+  DG_CAPTURE: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
 jobs:
   probe:
     runs-on: ubuntu-latest
@@ -28,3 +30,13 @@ jobs:
           TICKERS: ${{ github.event.inputs.tickers }}
         run: |
           if [ "$MODE" = "net" ]; then python3 net_probe.py $TICKERS; else python3 sec_probe.py $TICKERS; fi
+      - name: 확장 자료와 호출 계수 전달
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-v1-sec_probe-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-v1/*.jsonl
+          if-no-files-found: ignore
+          retention-days: 7

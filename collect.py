@@ -17,6 +17,7 @@ import foreign_earnings as foreign_fx
 import calendar
 import io
 import json
+import source_capture as capture
 import math
 import os
 import re
@@ -111,7 +112,7 @@ def get_key():
         sys.exit(1)
     if len(k) != 40:
         log("! 키 길이가 40자가 아닙니다(%d자). 오타일 수 있습니다." % len(k))
-    log("API 키: %s…%s (%s)" % (k[:6], k[-4:], src))
+    log("API 인증 설정 확인")
     return k
 
 
@@ -131,6 +132,11 @@ def api_get(endpoint, params, raw=False, tries=3):
     global _call_count, ABORT
     if ABORT:
         return None
+    plain = dict(params)
+    if not raw:
+        hit = capture.cached(endpoint, plain)
+        if hit is not None:
+            return hit
     params = dict(params)
     params["crtfc_key"] = API_KEY
     url = API + "/" + endpoint + "?" + urllib.parse.urlencode(params)
@@ -138,6 +144,7 @@ def api_get(endpoint, params, raw=False, tries=3):
     for attempt in range(tries):
         try:
             _call_count += 1
+            capture.meter('dart','retry' if attempt else 'attempt')
             with urllib.request.urlopen(url, timeout=30) as r:
                 body = r.read()
             time.sleep(SLEEP)
@@ -145,13 +152,22 @@ def api_get(endpoint, params, raw=False, tries=3):
                 return body
             res = json.loads(body.decode("utf-8"))
             st = str(res.get("status", ""))
+            if st == "000":
+                capture.remember(endpoint, plain, res)
+                capture.dart(endpoint, plain, res)
+            else:
+                capture.meter('dart', {'020':'limited','013':'empty'}.get(st, 'failure'))
             if st in FATAL_STATUS:
                 ABORT = "%s (status %s)" % (FATAL_STATUS[st], st)
                 log("\n!! %s" % ABORT)
                 return None
             return res
         except Exception as e:      # noqa: BLE001
-            last = e
+            capture.meter('dart','limited' if getattr(e,'code',None)==429 else 'failure')
+            if getattr(e,'code',None)==429:
+                ABORT = "DART HTTP 호출 제한"
+                return None
+            last = type(e).__name__
             time.sleep(1.0 + attempt)
     log("  ! 호출 실패:", endpoint, params.get("bsns_year", ""), last)
     return None
@@ -188,7 +204,7 @@ def load_corp_map():
         elif blob is None:
             raise RuntimeError("corpCode 다운로드 실패 (DART 하루 한도일 수 있음)")
         if blob is not None and blob[:2] != b"PK":
-            raise RuntimeError("ZIP이 아닌 응답입니다. API 키를 확인하세요: " + blob[:200].decode("utf-8", "replace"))
+            raise RuntimeError("ZIP이 아닌 응답입니다. API 인증 설정을 확인하세요.")
         if blob is not None:
             with zipfile.ZipFile(io.BytesIO(blob)) as z:
                 name = z.namelist()[0]
@@ -206,6 +222,7 @@ def load_corp_map():
             "corp_code": (node.findtext("corp_code") or "").strip(),
             "name": (node.findtext("corp_name") or "").strip(),
         }
+    capture.mapping(m)
     log("상장사 매핑 %d건" % len(m))
     return m
 
