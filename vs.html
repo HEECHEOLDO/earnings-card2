@@ -182,6 +182,7 @@
 </style>
 <script src="./assets/scripts/earnings-series.js?v=4"></script>
 <script src="./card-theme.js?v=1215a"></script>
+<script src="./assets/scripts/vs-annual.js?v=1224a"></script>
 <link rel="stylesheet" href="./assets/styles/navigation.css?v=1">
 </head>
 <body>
@@ -257,6 +258,7 @@
     <button class="mode" data-m="group" aria-pressed="true"><b>브랜드 대결</b><span>같은 업종 여러 브랜드 · 누가 크고 누가 남기나</span></button>
     <button class="mode" data-m="pair" aria-pressed="false"><b>1:1 대결</b><span>국내 vs 해외 · 국내끼리 · 해외끼리 · 한국 지사 vs 본사</span></button>
   </div>
+  <div class="pcat" id="vs-stories"></div>
   <div class="custom" id="custom">
     <b>직접 고르기</b>
     <input id="ca" list="clist" placeholder="회사 A — 삼성전자, 애플, 스타벅스…" autocomplete="off">
@@ -1293,18 +1295,107 @@
     $('custom').style.display = MODE === 'group' ? 'none' : '';
     if (MODE !== 'group') loadPick();
   }
-  function pick(g) {
+  // 추천 단추는 기존 선택값을 설정한다. 신규 3종은 기간과 비교 대상이 정해져 있다.
+  var stories = {
+    entnow: ['group', 'ent', '엔터 이익률', '🎤 엔터 4사, 누가 더 남길까', 'margin'],
+    ramennow: ['group', 'ramen', '라면 1만 원', '🍜 라면 4사, 1만 원 팔면', 'won1'],
+    shnow: ['pair', 'sh', '반도체 실적'],
+    hknow: ['pair', 'hk', '자동차 실적'],
+    shtrend: ['pair', 'sh', '반도체 영업이익', '', 'op'],
+    nktrend: ['pair', 'nk', '플랫폼 매출', '', 'rev'],
+    swap: ['group', 'ent', '엔터 순위 교차', '🎤 엔터 4사 순위'],
+    swing: ['group', 'ramen', '삼양식품 vs 농심', '삼양식품 vs 농심'],
+    growth: ['group', 'ramen', '라면 매출 배수', '🍜 라면 4사 매출']
+  };
+  var special = '', annualModel = null, capDate = '', defaultHint = '';
+  function chooseStory(key) {
+    if (!Object.hasOwn(stories, key) || !window.VSAnnual) return;
+    var s = stories[key];
+    $('c-basis').value = 'annual';
+    if (s[0] === 'group') {
+      $('c-metric').value = s[4] || 'margin';
+      $('c-sort').value = 'metric';
+    } else {
+      $('c-pview').value = s[4] ? 'trend' : 'now';
+      $('c-tunit').value = 'y';
+      $('c-tmetric').value = s[4] || 'rev';
+      TREND_UNIT = null;
+    }
+    window.VS_SELECT(s[0], s[1], ['swap','swing','growth'].includes(key) ? key : '');
+  }
+  $('vs-stories').innerHTML = '<span>추천 비교</span>' + Object.keys(stories).map(function (k) {
+    return '<button class="preset" data-story="' + k + '">' + stories[k][2] + '</button>';
+  }).join('');
+  $('vs-stories').addEventListener('click', function (e) {
+    if (e.target.dataset.story) chooseStory(e.target.dataset.story);
+  });
+
+  function currentStory() {
+    if (special) return special;
+    if (MODE === 'group') {
+      if ($('c-sort').value !== 'metric' || $('c-basis').value !== 'annual') return '';
+      if (CUR.id === 'ent' && $('c-metric').value === 'margin') return 'entnow';
+      if (CUR.id === 'ramen' && $('c-metric').value === 'won1') return 'ramennow';
+    } else if ($('c-pview').value === 'now') {
+      if (['sh','hk'].includes(CUR.id) && $('c-basis').value === 'annual') return CUR.id + 'now';
+    } else if ($('c-tunit').value === 'y') {
+      var metric = $('c-tmetric').value;
+      if ((CUR.id === 'sh' && metric === 'op') || (CUR.id === 'nk' && metric === 'rev')) return CUR.id + 'trend';
+    }
+    return '';
+  }
+  function annualCard(key, members) {
+    if (key === 'swing') members = ['003230','004370'].map(function (code) { return members.find(function (it) { return it.k === code; }); });
+    if (!window.VSAnnual) return false;
+    var model = members.every(Boolean) && VSAnnual.prepare(key, members, load, logoImg, MCAP, capDate);
+    if (model && model.rows && key.endsWith('trend')) {
+      var field = stories[key][4], seriesA = series(members[0],field,false), seriesB = series(members[1],field,false);
+      var range = pickRange(Object.keys(seriesA.v).filter(function (y) { return seriesB.v[y] != null; }), false);
+      if (range.length !== 5 || +range[4] !== model.year) return false;
+    }
+    if (!model && !special && key.endsWith('trend')) return false;
+    if (!titleEdited) $('c-title').value = stories[key][3] || CUR.title;
+    if (!model || model.pending) {
+      ctx.clearRect(0,0,CW,CH);
+      $('c-hint').textContent = model ? '비교 자료를 불러오는 중입니다.' : '공통 결산 자료가 부족해 비교할 수 없습니다.';
+      $('c-dl').disabled = true;
+      return true;
+    }
+    annualModel = model;
+    $('c-hint').textContent = (key === 'swing' || key.endsWith('trend') || key === 'growth' ? (model.year-4) + '~' : '') +
+      model.year + '년 결산 실적' + (key.endsWith('now') && MODE==='pair' ? ' · 시가총액 ' + capDate + ' 기준' : '');
+    $('c-dl').renderPreview = function () { return renderAnnual(1); };
+    VSAnnual.render(ctx,model,$('c-title').value,CW,CH);
+    return true;
+  }
+  // 비율에 맞춰 선과 글자 좌표를 직접 정한다. 미리보기와 PNG는 배율만 다르다.
+  function renderAnnual(scale) {
+    var ratio = CardRatio.sizes[CardRatio.get()], canvas = document.createElement('canvas');
+    canvas.width = ratio[0]*scale; canvas.height = ratio[1]*scale;
+    var context = canvas.getContext('2d');
+    context.setTransform(scale,0,0,scale,0,0);
+    VSAnnual.render(context,annualModel,$('c-title').value,ratio[0],ratio[1]);
+    return canvas;
+  }
+
+  function pick(g, story) {
+    special = story || '';
+    $('c-basis').parentElement.style.display = special ? 'none' : '';
     CUR = g; titleEdited = false; $('c-chip').value = g.chip; $('c-title').value = g.title;
     $('c-hint').textContent = MODE === 'group'
       ? '막대는 매출, 오른쪽 큰 숫자는 위에서 고른 지표입니다. 실적 기준은 아래에서 고를 수 있어요. 비상장사는 분기 실적을 공시하지 않아 항상 최근 사업연도 숫자입니다.'
       : '이긴 쪽이 빨간색입니다. 비상장사는 항상 최근 사업연도 숫자이고, 미국 회사는 오늘 환율로 원화로 바꿉니다.';
-    buildPresets(); draw();
+    defaultHint = $('c-hint').textContent;
+    buildPresets();
+    if (special) $('ctl-group').style.display = 'none';
+    draw();
   }
   // 점검 도구(tools/line_sweep.js vs)가 묶음 카드를 하나씩 그려 보게 한다
   window.__ig = { ids: function () { return GROUPS.map(function (g) { return ['group|' + g.id, null]; })
       .concat(GROUPS.map(function (g) { return ['group|' + g.id + '|won1', null]; }))
-      .concat(PAIRS.map(function (g) { return ['pair|' + g.id, null]; })); },
-    go: function (k) { var p = k.split('|'); $('c-metric').value = p[2] || 'margin'; window.VS_SELECT(p[0], p[1]); } };
+      .concat(PAIRS.map(function (g) { return ['pair|' + g.id, null]; }))
+      .concat(Object.keys(stories).map(function (k) { return ['story|' + k, null]; })); },
+    go: function (k) { var p = k.split('|'); if (p[0] === 'story') return chooseStory(p[1]); $('c-metric').value = p[2] || 'margin'; window.VS_SELECT(p[0], p[1]); } };
   var _t = null;
   function drawSoon() { if (_t) return; _t = requestAnimationFrame(function () { _t = null; draw(); }); }
   var fontsReady = false;
@@ -1316,6 +1407,9 @@
     }
     var members = MODE === 'group' ? CUR.items : [CUR.a, CUR.z];
     var blocked = !FX && members.some(function (it) { return it && it.us; });
+    annualModel = null;
+    delete $('c-dl').renderPreview;
+    $('c-hint').textContent = defaultHint;
     $('c-dl').disabled = blocked;
     $('card').parentElement.classList.toggle('no-data', blocked);
     if (blocked) {
@@ -1323,11 +1417,17 @@
       $('c-hint').textContent = '환율을 확인할 수 없어 해외 기업 비교를 중단했습니다. 새로고침해 주세요.';
       return;
     }
+    var key = currentStory();
+    var used = key && annualCard(key, members);
+    $('vs-stories').querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(!!used && b.dataset.story === key));
+    });
+    if (used) return;
     if (MODE === 'group') drawGroup(ctx, CUR); else if ($('c-pview').value === 'trend') drawTrend(ctx, CUR); else drawPair(ctx, CUR);
   }
-  window.VS_SELECT = function (mode, id) {        // 자동 점검·미리보기용
+  window.VS_SELECT = function (mode, id, story) {        // 자동 점검·미리보기용
     MODE = mode; document.querySelectorAll('.mode').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.m === mode)); });
-    pick(list().filter(function (g) { return g.id === id; })[0] || list()[0]);
+    pick(list().filter(function (g) { return g.id === id; })[0] || list()[0], story);
   };
 
   $('modes').addEventListener('click', function (e) {
@@ -1429,10 +1529,14 @@
   $('c-chip').addEventListener('input', draw);
   $('c-title').addEventListener('input', function () { titleEdited = true; draw(); });
   $('c-dl').addEventListener('click', function () {
-    var SCALE = 3, big = document.createElement('canvas'), keep = ctx;
-    big.width = CW * SCALE; big.height = CH * SCALE;
-    ctx = big.getContext('2d'); ctx.scale(SCALE, SCALE);
-    try { draw(); } finally { ctx = keep; }
+    var SCALE = 3, big, keep = ctx;
+    if (annualModel) big = renderAnnual(SCALE);
+    else {
+      big = document.createElement('canvas');
+      big.width = CW * SCALE; big.height = CH * SCALE;
+      ctx = big.getContext('2d'); ctx.scale(SCALE, SCALE);
+      try { draw(); } finally { ctx = keep; }
+    }
     var name = ($('c-title').value || '비교').replace(/[\s\/\\:*?"<>|,]+/g, '_') + '_' + big.width + 'x' + big.height + '.png';
     big.toBlob(function (blob) {
       if (!blob) { alert('그림을 만들지 못했습니다. 새로고침 후 다시 눌러 주세요.'); return; }
@@ -1449,9 +1553,14 @@
     fetch('./data/mcap.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return {}; }),
     fetch('./data/mcap_us.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).catch(function () { return {}; })
   ]).then(function (res) {
+    capDate = res[1].asof || '';
     FX = res[0] && Number.isFinite(res[0].usdkrw) && res[0].usdkrw > 0 ? res[0].usdkrw : null; MCAP = res[1].stocks || {}; MCAP_US = res[2].stocks || {};
     $('src-pill').textContent = FX ? '1달러 ' + Math.round(FX).toLocaleString('ko-KR') + '원 · ' + (res[0].asof || '') : '환율 없음';
-    pick(GROUPS[0]);
+    var initial = new URLSearchParams(location.search).get('story');
+    if (!window.VSAnnual) $('vs-stories').style.display = 'none';
+    if (initial && window.VSAnnual && Object.hasOwn(stories,initial) && !defaultHint) chooseStory(initial);
+    else if (!defaultHint) pick(GROUPS[0]);
+    else draw();
   });
 })();
 </script>

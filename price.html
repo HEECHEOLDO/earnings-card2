@@ -161,6 +161,15 @@
     border-radius:10px;border:1px solid var(--border-strong);background:var(--bg);color:var(--text)}
   .pick small{flex-basis:100%;font-size:12px;color:var(--text-mute);padding-left:60px}
   .spans{display:flex;flex-wrap:wrap;gap:6px}
+  #chart-choice[hidden]{display:none}
+  #chart-choice>b{width:48px}
+  #chart-choice .spans{flex:1}
+  #chart-choice button{flex:1;min-height:41px;display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 2px;font-size:14px}
+  #chart-choice svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  @media(max-width:640px){
+    .five-periods #spans{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+    .five-periods #spans button{padding:8px 1px;min-height:36px}
+  }
   .qrow{display:flex;gap:8px;flex:1 1 100%;margin-left:60px;min-width:0}
   .search-wrap{position:relative;flex:1;min-width:0}
   .search-wrap input{width:100%;box-sizing:border-box}
@@ -279,6 +288,7 @@
   <div class="pick">
     <b>지수</b>
     <div class="spans" id="ixs">
+      <button class="preset" id="five-indices" aria-pressed="false" disabled>한·미 5대 지수</button>
       <button class="preset" data-c="KOSPI">코스피</button>
       <button class="preset" data-c="KOSDAQ">코스닥</button>
       <button class="preset" data-c="SPX">S&amp;P 500</button>
@@ -299,6 +309,14 @@
       <button class="preset" data-s="3y" aria-pressed="false">3년</button>
       <button class="preset" data-s="5y" aria-pressed="false">5년</button>
       <button class="preset" data-s="10y" aria-pressed="false">10년</button>
+    </div>
+  </div>
+
+  <div class="pick" id="chart-choice" hidden>
+    <b>그래프</b>
+    <div class="spans" role="group" aria-label="5대 지수 그래프">
+      <button class="preset" data-chart="line" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 15L7 9L12 12L18 4"/></svg>선 그래프</button>
+      <button class="preset" data-chart="bar" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 4H17M2 10H12M2 16H6"/></svg>막대 그래프</button>
     </div>
   </div>
 
@@ -323,7 +341,7 @@
 <script src="./us_ko.js?v=1220d"></script>
 <script src="./card-overlay.js?v=1202a"></script>
 <script src="./card-video.js?v=1130a"></script>
-<script src="./price.js?v=1222j"></script>
+<script src="./price.js?v=1224bars"></script>
 <script src="./health.js?v=1221r" defer></script>
 <script src="./card-ratio.js?v=1223preview"></script>
 </body>

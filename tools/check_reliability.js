@@ -95,6 +95,23 @@ async function run(browser) {
     assert(await page.locator('[data-cur="KRW"]').isDisabled());
     assert.match(await page.locator('#fx-note').innerText(), /달러로만/);
   }, '**/data/fx.json');
+  test('vs.html?story=swap',async page=>{
+    await page.waitForFunction(()=>!!document.querySelector('#c-dl').renderPreview);
+    assert.match(await page.inputValue('#c-title'), /엔터/);
+    await page.selectOption('#card-ratio','11');
+    await page.waitForFunction(()=>[...document.images].some(im=>im.alt==='저장될 카드 미리보기' && im.naturalWidth===1080 && im.naturalHeight===1080));
+    await page.click('[data-story="shnow"]');
+    await page.waitForFunction(()=>!!document.querySelector('#c-dl').renderPreview && document.querySelector('#c-title').value.includes('삼성전자'));
+    await page.selectOption('#c-basis','ttm');
+    assert.equal(await page.evaluate(()=>!!document.querySelector('#c-dl').renderPreview), false);
+  });
+  test('vs.html?story=growth',async page=>{
+    await page.waitForFunction(()=>document.querySelector('#c-hint').textContent.includes('자료가 부족'));
+    assert(await page.locator('#c-dl').isDisabled());
+    await page.click('[data-story="swing"]');
+    await page.waitForFunction(()=>!!document.querySelector('#c-dl').renderPreview);
+    assert(await page.locator('#c-dl').isEnabled());
+  }, '**/data/unlisted/00227643.json');
   test('vs.html',async page=>{
     await page.waitForFunction(()=>window.VS_SELECT);
     await page.evaluate(()=>window.VS_SELECT('pair','nflx-yt'));
@@ -370,4 +387,8 @@ async function run(browser) {
   console.log('전체',tests.length,'실패',failed);
   if(failed) process.exitCode=1;
 }
-(async()=>{const browser=await chromium.launch();try{await run(browser);}finally{await browser.close();}})();
+(async () => {
+  const executablePath = process.env.DG_TEST_BROWSER || undefined;
+  const browser = await chromium.launch({ executablePath });
+  try { await run(browser); } finally { await browser.close(); }
+})();

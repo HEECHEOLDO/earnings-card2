@@ -11,6 +11,40 @@
 
 ## 기록
 
+### 2026-12-25 · Codex · PR #5 작업 일지 충돌 해소 및 새 정규장 자료 대조
+
+- fix/kr-verified-closes-1224 · [PR #5](https://github.com/HEECHEOLDO/earnings-card2/pull/5)와 main da7d10a6의 WORKLOG.md 상단 충돌만 해소했다. 양쪽 기록을 보존했다. 기존 PR의 산식·검사·설정은 2f8a88a6과 동일하며 운영에 병합하지 않았다. 이 동기화의 기록을 되돌릴 때는 이 항목만 삭제하고 두 쪽의 기존 일지는 유지한다. PR 기능 자체의 복구 대상은 c80ce6ef다.
+- [정기 수집](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51611158154) 6d6cdc33 → [ce22ca58](https://github.com/HEECHEOLDO/earnings-card2/commit/ce22ca58). 12/23 정규장 2,882종목으로 임시본이 교체됐다. 12/24는 임시본이다. 12/7~22 동일 종목·일자 32,124건 중 31,958건 일치, 166건 차이. 아이텍 12/18은 자동으로 5,400원 일치. 기존 16종목 중 현재 15종목 76건이 보정 대상이며 나머지 차이 90건은 원인 미확정으로 유지한다. Pages 33개와 main 대조 일치.
+- 보관한 35종목의 동일한 장기 일봉으로 변경 전후 재생. 대상 192건 전부 정규장 일치. 12거래일 중 일봉 77건·주봉 11건 차이. 종전 구간 밖 변경 없음 검사는 새로 확정된 12/23의 후처리 결과 2건으로 실패했다. 두 건은 [069330](https://stockanalysis.com/quote/kosdaq/069330/history/) 1,132원과 [098070](https://stockanalysis.com/quote/kosdaq/098070/history/) 16,290원으로, 모두 운영 차트·정규장·Yahoo 종가 및 수정주가·Stock Analysis와 일치한다. 두 건 외 구간 밖 차이 0건 확인. 재생값과 운영값 구분, 원본 편집 없음.
+- 정규장 시험 10개, 프로젝트, JSON 17,349개·참조 16,206개, 실적 검사 통과. Chromium 모의 화면에서 PR 대상 16종목 × 4비율 저장 검사 64건과 한텍 4비율 전후 재생 통과. 7:5 한텍 미리보기 첫 15초 시간 초과 후 같은 코드로 75초 한도에서 통과. 468760 연간 수익률 4비율 통과. 별도 468760 주가 추이에서는 main에도 없는 logo/kr/468760.png를 요청해 네 비율에 404가 발생한다. 기존 종목명 표시 유지, 해당 로고 처리와 실기기는 범위 밖이다.
+- 468760은 12/22 기준 +0.24% 게시 상태. [Yahoo](https://finance.yahoo.com/quote/468760.KQ/history/)·[Stock Analysis](https://stockanalysis.com/quote/kosdaq/468760/history/)·정규장 자료에서 12/23 종가 2,115원, 2025/12/30 정규장 2,115원 대비 배당 제외 0.00%. [합병 철회](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900679) 및 [거래 재개](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900687) 확인. 12/24 공식본과 차기 국내 포함 정기 실행 및 PR 검토·병합 후 게시 확인 대기. 수동 수집 미실행.
+
+### 2026-12-24 · Codex · 한·미 5대 지수 기간 수익률 가로 막대
+
+- main · 주가 추이에서 매번 5개 지수를 조합하지 않아도 되도록 코스피·코스닥·S&P 500·나스닥 종합·다우존스를 한 번에 고르고 기존 선과 승인된 가로 막대를 전환한다. price.html?indices=5&chart=bar&span=1y로 바로 열 수 있다. price.js와 이를 부르는 price.html·moves.html 버전, AI 목록 원본 config/tabs.json, 전용 검사 tools/line_sweep.js를 변경했다. 목록 출력물은 다음 정기 생성 때 갱신된다.
+- 기존 data/chart/idx의 각 지수별 기간 시작 종가 대비 마지막 종가 등락률을 내림차순으로 표시한다. 배당·환산 제외, 시장별 실제 기간은 편집 화면에서 확인한다. 5개 자료가 부족하면 막대 저장을 막는다. 수집·원자료·산식 변경 없음. 기존 선 그래프에서도 001570 1년의 ‘− 0.0%’를 재현하고 동일 자료로 ‘0.0%’ 확인.
+- 로컬 Chromium에서 선→막대→선 전환 8개 기간, 별도 종가 검산 40건 일치(2026-12-23 종가 기준). RATIO=45·11·75·169 각각 node tools/line_sweep.js price-bars 8장씩 문제 0. 막대와 글자 겹침·빈 화면·정렬·테두리, 320·390·768·1440px 가로 넘침, 빠른 전환 및 SPX 누락 시 저장 차단 확인. 1년 PNG 4종 실제 다운로드 해상도와 미리보기 눈 점검. site_check.js price moves 및 기본 price 표본 3종목 × 4비율 문제 0.
+- 프로젝트 검사와 JSON 17,127개·참조 16,206개 검사 통과(기존 미사용 빈 차트 103160 유지). 실기기 Safari와 제공처 원시세 재대조는 미실행, 저장된 종가를 사용한 표시 변경이다. 배포 후 Pages와 원격 검사 확인. 복구는 git revert 8bd75fa4으로 위 변경만 되돌린다.
+
+### 2026-12-24 · Codex · 원격 코드 검사에서 불필요한 시스템 설치 제거
+
+- main · [코드 검사 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51586373347)에서 프로젝트·데이터·실적 검사는 통과했다. 12:37:46 UTC부터 apt 글꼴 설치가 지연되어 12:46:50 작업이 취소됐고 브라우저 검사는 시작하지 못했다.
+- .github/workflows/project_check.yml에서 기존 Chrome 또는 Chromium을 25초 안에 기동할 수 있으면 tools/check_reliability.js가 해당 실행 파일로 검사한다. 없거나 기동 실패 시 Playwright 브라우저를 설치한다. 전체 OS 패키지 설치를 매번 반복하지 않는다. 테스트 자체의 실패는 숨기지 않는다. 기존 main 코드 푸시·PR·수동 트리거, 읽기 권한, 10분 제한, 수집 일정은 유지한다.
+- 로컬 Playwright 1.47.2와 /usr/bin/chromium에서 실행 환경의 브라우저 우선 선택 및 전체 42건 통과. 미설치·기동 오류·정상·검사 실패 전파를 모의 시험했다. 대체 설치 다운로드 자체는 미실행이다. actionlint(외부 shellcheck·pyflakes 제외), 프로젝트 191개, 실적, JSON 17,127개, diff 검사 통과. 375·390·820·1440px 모의 화면에서 추천 카드 바로가기·테마 전환도 통과했다. 푸시 후 원격 검사와 배포 결과를 확인한다. 복구는 git revert 8aa68a3d로 브라우저 선택만 되돌린다.
+
+### 2026-12-24 · Codex · 비교 탭 연간 실적 6종 개선과 신규 비교 3종
+
+- main · [승인 시안](https://github.com/HEECHEOLDO/earnings-card2/tree/ad758d17c00096ce94065386cb7d98bd2108041b). vs.html의 추천 비교에서 기존 6종과 신규 3종을 고른다. assets/scripts/vs-annual.js는 기업별 색을 고정하고 엔터 4사 막대와 숫자를 영업이익률로 통일한다. 순위 교차, 연도별 영업이익 격차, 매출 배수를 추가했다. 직접 선택·분기·최근 4분기·기타 비교는 기존 방식을 유지한다.
+- 기존 12월 결산 JSON의 최근 공통 연도와 연속 5개년을 사용한다. 시총은 mcap.json의 실제 기준일로 표시한다. 예시 2021~2025년 연간 실적과 2026-12-24 시총을 사용했고 분기 재작성 자료를 합산해 연간값을 덮지 않는다. 화면에서 계산하고 추가 API 호출이나 원천 파일 변경은 없다.
+- 로컬 Chromium에서 기존 및 변경 후 vs·rank 문제 0. line_sweep 9종 × 4비율 36장 문제 0. 390px에서 각 카드 PNG 확인, 라면 매출 배수 실제 다운로드 4비율 해상도와 기존 분기·최근 4분기 전환 통과. 공통 연도 이전·결측·0·중간 연도 누락·지연·시총 누락 점검. 프로젝트 191개 시험, 실적 계산, JSON 17,127개·참조 16,206개(미사용 빈 차트 103160 유지), diff 검사 통과.
+- tools/check_reliability.js에 비교 탭 직접 열기·비율·자료 누락·다른 카드로 복구 검사를 추가했고 전체 42개 통과. 실제 iPhone과 인스타그램 업로드, 새 연도 공시 도착은 미검증이다. AI용 목록은 다음 정기 생성에서 확인한다. 복구는 git revert 85eecccd로 비교 탭과 추가 검사를 함께 되돌린다.
+
+### 2026-12-24 · Codex · 지연된 시총 순위 예약의 중복 수신 방지
+
+- main · [지킴이 기록](https://github.com/HEECHEOLDO/earnings-card2/commit/34e7081b)에 따라 [보충 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51564637904)이 12월 23일 금융위 순위를 95ea55b5로 게시했다. 이후 [늦게 시작한 예약](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51584085866)이 같은 자료 요청 중 연결 시간 초과로 실패했다. 외부 지연 자체의 원인은 미확인이다.
+- collect_rank.py는 정기 실행에서 직전 평일, 출처, 단위, 국내 두 시장과 합산 각 50곳의 순서·코드·금액·중복을 점검해 완전할 때만 현재 요청을 생략한다. 수동 정정, 과거 연말 보완과 누락 시 오류 보고를 유지한다. 예약·키·산식·자료는 변경하지 않았다.
+- 252ba890의 실제 rank.json과 동일한 시각·시간 초과 모의 시험에서 5회 요청 후 종료 1에서 0회 요청·종료 0으로 바뀌었다. 파일은 바이트 동일. tools/test_kr_market_v3.py 포함 프로젝트 191개 시험, JSON 17,127개·참조 16,206개(미사용 빈 차트 103160 유지), 실적 검사, 로컬 Chromium rank·vs 화면과 diff 통과. 화면 변경 없음. 운영 수집은 수동 실행하지 않아 다음 해당 정기 실행의 생략 여부는 미확인이다. 복구는 git revert 4831ef59로 후속 자료를 보존한다.
+
 ### 2026-12-24 · Codex · 정규장 자료 교체 후 차트 차이 검증과 16종목 보정안
 
 - 브랜치 `fix/kr-verified-closes-1224` · 기준 `3af40732`. [PR #2](https://github.com/HEECHEOLDO/earnings-card2/pull/2) 이후 [국내 종가 첫 예약 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51365284921)은 `ab4fad0e`에서 수신 후 동시 변경으로 게시 보류. [재시도](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51395307658)는 `77da9b25`에서 12일을 받고 `21c9ed6b` 게시 확인. 12월 23일분은 이후 [빈 응답](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51412638876)·[시간 초과](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51428318643)로 게시 단계 생략, 두 실행 사이 [예약 한 건](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51421742291)은 취소됐다.

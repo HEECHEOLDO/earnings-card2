@@ -102,6 +102,39 @@ def column(d, rows):
             "kospi": top(("KOSPI",)), "kosdaq": top(("KOSDAQ",)), "all": top(("KOSPI", "KOSDAQ"))}
 
 
+def ready_current(data, target):
+    """같은 날짜의 금융위 국내 두 시장과 통합 순위가 모두 온전한 경우에만 재사용한다."""
+    now = data["cols"].get("now")
+    if (not isinstance(now, dict) or now.get("date") != target.isoformat()
+            or now.get("src") != "datago" or data.get("unit") != "억원" or data.get("top") != TOP):
+        return False
+    combined = {}
+    for market in ("kospi", "kosdaq", "all"):
+        rows = now.get(market)
+        if not isinstance(rows, list) or len(rows) != TOP:
+            return False
+        previous, seen = None, set()
+        for row in rows:
+            if not isinstance(row, list) or len(row) != 3:
+                return False
+            code, name, cap = row
+            if (not isinstance(code, str) or not re.fullmatch(r"[0-9][A-Z0-9]{4}0", code)
+                    or code in seen or not isinstance(name, str) or not name.strip()
+                    or type(cap) is not int or cap <= 0 or (previous is not None and cap > previous)):
+                return False
+            seen.add(code)
+            previous = cap
+            if market == "all":
+                if combined.get(code) != row:
+                    return False
+            elif code in combined:
+                return False
+            else:
+                combined[code] = row
+    # 억원 단위 반올림으로 동률일 때 순서가 달라도 허용한다.
+    return [r[2] for r in now["all"]] == sorted((r[2] for r in combined.values()), reverse=True)[:TOP]
+
+
 def show(j):
     log("받은 날 %s · 칸 %d개" % (j.get("updated"), len(j.get("cols", {}))))
     for k in sorted(j.get("cols", {}), key=lambda k: (k == "now", k)):
@@ -117,15 +150,23 @@ def main():
         j = {"cols": {}}
     if "--show" in sys.argv:
         return show(j)
-    key, force = get_key(), "--force" in sys.argv
+    force = "--force" in sys.argv
     cols = j.setdefault("cols", {})
     today = datetime.now(KST).date()
 
+    target = today - timedelta(days=1)
+    while target.weekday() >= 5:
+        target -= timedelta(days=1)
+    # 지킴이가 먼저 게시한 뒤 지연된 정기 작업이 같은 자료를 다시 받는 경우.
+    # 명시적 실행과 --force는 정정 확인을 위해 그대로 허용한다.
+    reuse = not force and os.getenv("GITHUB_EVENT_NAME") == "schedule" and ready_current(j, target)
+    key = None
     changed = False
     for y in range(START, today.year):         # 지난 해들의 연말
         if str(y) in cols and not force:
             continue
         try:
+            key = key or get_key()
             d, rows = last_trading(key, date(y, 12, 31))
         except RuntimeError as e:
             log("::warning::%d 연말 자료를 이번엔 못 받았습니다 — 다음에 다시 (%s)" % (y, e))
@@ -140,30 +181,32 @@ def main():
             changed = True
         log("  %d  %s  코스피 1위 %s" % (y, d, cols[str(y)]["kospi"][0][1]))
 
-    # 현재 — 공공데이터포털은 하루 늦게 올라온다. 어제부터 거꾸로 찾는다.
-    try:
-        d, rows = last_trading(key, today - timedelta(days=1))
-    except RuntimeError as e:
-        log("::warning::공공데이터포털이 응답하지 않아 오늘은 건너뜁니다 — '현재'는 지난 자료 그대로 (%s)" % e)
-        d, rows = None, []
-    if rows and d.isoformat() < ((cols.get("now") or {}).get("date") or ""):
-        log("::warning::현재 순위보다 오래된 응답 — 기존 자료 유지")
-        rows = []
-    if rows:
-        # 같은 파일에 미국 순위·환율도 있으므로 국내 칸만 갱신한다.
-        current = cols.setdefault("now", {})
-        fresh = column(d, rows)
-        if any(current.get(k) != v for k, v in fresh.items()):
-            current.update(fresh)
-            changed = True
-        log("  현재 %s  코스피 1위 %s" % (d, cols["now"]["kospi"][0][1]))
+    if reuse:
+        log("국내 순위 %s 확인 · 현재 요청만 생략" % target)
     else:
-        log("  ! 최근 자료를 못 찾아 '현재'는 그대로 둡니다")
-
+        # 현재 — 공공데이터포털은 하루 늦게 올라온다. 어제부터 거꾸로 찾는다.
+        try:
+            d, rows = last_trading(key or get_key(), target)
+        except RuntimeError as e:
+            log("::warning::공공데이터포털이 응답하지 않아 오늘은 건너뜁니다 — '현재'는 지난 자료 그대로 (%s)" % e)
+            d, rows = None, []
+        if rows and d.isoformat() < ((cols.get("now") or {}).get("date") or ""):
+            log("::warning::현재 순위보다 오래된 응답 — 기존 자료 유지")
+            rows = []
+        if rows:
+            # 같은 파일에 미국 순위·환율도 있으므로 국내 칸만 갱신한다.
+            current = cols.setdefault("now", {})
+            fresh = column(d, rows)
+            if any(current.get(k) != v for k, v in fresh.items()):
+                current.update(fresh)
+                changed = True
+            log("  현재 %s  코스피 1위 %s" % (d, cols["now"]["kospi"][0][1]))
+        else:
+            log("  ! 최근 자료를 못 찾아 '현재'는 그대로 둡니다")
+            if not changed:
+                log("::error::국내 순위 수신 실패 · 기존 기준일 유지")
+                return 1
     if not changed:
-        if not rows:
-            log("::error::국내 순위 수신 실패 · 기존 기준일 유지")
-            return 1
         log("국내 순위 변경 없음 · 같은 기준일과 값 확인")
         return 0
     j.update({"updated": today.isoformat(), "unit": "억원",
