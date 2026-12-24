@@ -26,6 +26,7 @@ import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from kr_session import closed_day
 
 KST = timezone(timedelta(hours=9))
 DIR = os.path.join("data", "krx")
@@ -395,7 +396,7 @@ def release_day(trading_day, closed):
     return day
 
 
-def fetch(retry=False):
+def fetch(retry=False, defer_stopgap=False):
     key = get_key()
     os.makedirs(DIR, exist_ok=True)
     try:
@@ -462,9 +463,9 @@ def fetch(retry=False):
     log("KRX 종가: 새로 받은 날 %d · 모두 %d일" % (got, len(glob.glob(os.path.join(DIR, "2*.json")))))
     if got:
         _KRX[0] = None
-    if not retry:
+    if not retry and not defer_stopgap:
         stopgap(none)
-    elif recovered:
+    elif retry and recovered:
         sync_recovered(recovered)
     if blocked:
         log("::warning::정규장 수신 보류 %d일 · 정상 수신 %d일" % (blocked, got))
@@ -505,17 +506,45 @@ def stopgap(none):
     have = sorted(os.path.basename(f)[:-5] for f in glob.glob(os.path.join(DIR, "2*.json")))
     if not have:
         return
+    # 마감 전 실행에서 남은 구버전 일봉을 당일 종가로 복제하지 않는다.
+    from data_checks import positive
+    last = closed_day(datetime.now(KST))
+    try:
+        with open("data/anchor.json", encoding="utf-8") as stream:
+            kr = json.load(stream)["kr"]
+        checked = date.fromisoformat(kr["close_checked"])
+        if checked.isoformat() != kr["asof"] or checked > last:
+            return
+        items = kr["items"]
+        allowed = (set(items) | set(kr.get("young", []))) - set(kr.get("close_unverified", []))
+    except (OSError, ValueError, KeyError, AttributeError, TypeError):
+        log("::notice::마감 후 차트 확인 전 — 임시 종가 보충 보류")
+        return
+    ceiling = int(checked.strftime("%Y%m%d"))
     known = set(have)
     pending = {d for d in have[-15:] if is_stopgap(os.path.join(DIR, d + ".json"))}
     by = {}
     for f in glob.glob(os.path.join("data", "chart", "kr", "*.json")):
         try:
-            d = json.load(open(f, encoding="utf-8")).get("d") or []
+            with open(f, encoding="utf-8") as stream:
+                d = json.load(stream).get("d") or []
         except Exception:                     # noqa: BLE001
             continue
         code = os.path.basename(f)[:-5]
-        for a, b in d[-15:]:
-            if (str(a) not in known or str(a) in pending) and str(a) >= START.strftime("%Y%m%d") and b:
+        for row in d[-15:]:
+            if not isinstance(row, list) or len(row) != 2:
+                continue
+            a, b = row
+            if type(a) is not int or a > ceiling or not positive(b):
+                continue
+            if a == ceiling:
+                if code not in allowed:
+                    continue
+                if code in items:
+                    value = items[code].get("now") or {}
+                    if value.get("d") != kr["asof"] or value.get("v") != b:
+                        continue
+            if (str(a) not in known or str(a) in pending) and str(a) >= START.strftime("%Y%m%d"):
                 by.setdefault(str(a), {})[code] = int(b) if float(b).is_integer() else b
     n = 0
     for ds in sorted(by):
@@ -589,9 +618,17 @@ def show(code):
 
 
 if __name__ == "__main__":
-    if "--apply" in sys.argv:
+    if "--stopgap-only" in sys.argv:
+        # 휴장 목록은 충돌 경고용이다. 원자료 조회가 실패해 목록이 없어도 게시를 막지 않는다.
+        try:
+            with open(NONE, encoding="utf-8") as stream:
+                holidays = set(json.load(stream))
+        except (OSError, ValueError, TypeError):
+            holidays = set()
+        stopgap(holidays)
+    elif "--apply" in sys.argv:
         apply()
     elif "--show" in sys.argv:
         show(sys.argv[-1])
     else:
-        sys.exit(fetch(retry="--retry" in sys.argv))
+        sys.exit(fetch(retry="--retry" in sys.argv, defer_stopgap="--defer-stopgap" in sys.argv))

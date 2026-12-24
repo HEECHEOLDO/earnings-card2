@@ -11,6 +11,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from source_inbox import read, write, cap
+from data_checks import comparable_return, positive
 
 META = Path("data/metadata")
 NEW = ("fundamentals", "shares", "disclosures", "profile", "ohlcv")
@@ -76,6 +77,37 @@ def iso(x):
             return date.fromisoformat(s[:10]).isoformat()
     except ValueError:
         pass
+
+
+def return_basis(code, chart, start, end, snapshots):
+    """조정된 일봉과 원시 종가를 같은 것으로 간주하지 않는다."""
+    daily = dict(chart["d"])
+    for stamp in (end, start):
+        if stamp not in snapshots:
+            snapshots[stamp] = read(Path("data/krx", str(stamp) + ".json"), {})
+        source = snapshots[stamp]
+        raw = (source.get("c") or {}).get(code)
+        if not positive(raw) or source.get("naver"):
+            return "pending"
+    if any(snapshots[t]["c"][code] != daily[t] for t in (start, end)):
+        return "basis_review"
+    return "same_closes"
+
+
+def check_kr_return(code, item, chart, by_date, alerts, snapshots):
+    """같은 날짜 일봉으로만 검산한다. 방향 역전·10%p 초과는 상태 점검과 같은 기준."""
+    match = comparable_return(item, chart)
+    if not match:
+        return
+    start, end, stored, calculated = match
+    period = iso(start) + "/" + iso(end)
+    counts = by_date.setdefault(period, Counter(compared=0, rounded_match=0))
+    counts["compared"] += 1
+    if abs(stored - calculated) <= 0.005000001:
+        counts["rounded_match"] += 1
+    if stored * calculated < 0 or abs(stored - calculated) > 10:
+        status = return_basis(code, chart, start, end, snapshots)
+        alerts[status].append(code)
 
 
 def rank_dates(payload, status):
@@ -144,6 +176,11 @@ def build():
         "extra_kr": "collect",
         "emp": "collect_emp",
     }
+    kr_returns = {code: item for code, item in read(Path("data/returns.json"))["items"].items()
+                  if item.get("market") == "KR"}
+    comparisons = {}
+    alerts = {name: [] for name in ("pending", "basis_review", "same_closes")}
+    snapshots = {}
     targets = {}
     for k, idx in [("earnings_kr", "index"), ("earnings_us", "us/index"), ("unlisted", "unlisted/index")]:
         targets[k] = {x["code"] for x in read(Path("data/" + idx + ".json"))["companies"]}
@@ -237,6 +274,8 @@ def build():
                             if ad:
                                 dates.append(ad)
             elif "d" in d and isinstance(d["d"], list):
+                if k == "daily_kr" and p.stem in kr_returns:
+                    check_kr_return(p.stem, kr_returns[p.stem], d, comparisons, alerts, snapshots)
                 for name, t in [("d", dates), ("w", weekly)]:
                     rows = d.get(name) or []
                     if rows:
@@ -383,6 +422,18 @@ def build():
     if sum(r["files"] for r in out) < 1000:
         raise ValueError("자료 불완전")
     current = read(META / "manifest.json", {})
+    # returns.json과 연동되는 일봉을 모두 읽은 뒤에 합산한다.
+    for dataset in out:
+        if dataset["path"] == "data/returns.json":
+            count = sum(r["compared"] for r in comparisons.values())
+            dataset["kr_reconciliation"] = dict(
+                total=len(kr_returns), compared=count, not_compared=len(kr_returns) - count,
+                rounded_match=sum(r["rounded_match"] for r in comparisons.values()),
+                by_period=comparisons, alerts=alerts,
+            )
+        if dataset["name"] == "daily_kr":
+            kr = read(Path("data/anchor.json"))["kr"]
+            dataset["close_checked"] = iso(kr.get("close_checked"))
     if current and any(
         r["files"] and r["path"] not in {v["path"] for v in out} for r in current["datasets"]
     ):
