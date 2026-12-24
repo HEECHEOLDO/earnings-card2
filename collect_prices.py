@@ -22,6 +22,7 @@ from market_integrity import save_json_files, verify_prices
 import gzip
 import http.cookiejar
 import json
+import source_capture as capture
 import os
 import re
 import sys
@@ -303,7 +304,12 @@ def av_get(url, tries=2):
         if gap < AV_SLEEP:
             time.sleep(AV_SLEEP - gap)
         _av_last[0] = time.time()
+        capture.meter('av','attempt' if _ == 0 else 'retry')
         txt, why = get_text(url, tries=1)
+        if not txt:
+            capture.meter('av','limited' if why == 'HTTP 429' else 'failure')
+            if why == 'HTTP 429':
+                break
         if txt:
             return txt, why
     return None, why

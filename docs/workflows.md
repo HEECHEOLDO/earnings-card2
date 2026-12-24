@@ -34,6 +34,7 @@
 | [해외 공시(20-F) 연간 실적](../.github/workflows/collect_us_ifrs.yml) | workflow_dispatch, schedule | `37 21 * * 0` | [`collect_us_ifrs.py`](../collect_us_ifrs.py)<br>[`tools/publish_data.py`](../tools/publish_data.py) | contents |
 | [미국 시가총액 수집](../.github/workflows/collect_us_mcap.yml) | schedule, workflow_dispatch | `30 22 * * 1-5`<br>`40 0 * * 2-6`<br>`40 3 * * 2-6` | [`collect_us_mcap.py`](../collect_us_mcap.py)<br>[`tools/publish_data.py`](../tools/publish_data.py) | contents |
 | [VC 포트폴리오](../.github/workflows/collect_vc.yml) | schedule, workflow_dispatch | `29 23 9 * *` | [`collect_vc.py`](../collect_vc.py)<br>[`tools/publish_data.py`](../tools/publish_data.py) | contents |
+| [공개 금융 원천 자료와 사용량 색인](../.github/workflows/data_api.yml) | schedule, workflow_dispatch | `25 6,15 * * *` | [`tools/data_manifest.py`](../tools/data_manifest.py)<br>[`tools/publish_data.py`](../tools/publish_data.py)<br>[`tools/source_inbox.py`](../tools/source_inbox.py)<br>[`tools/validate_data.py`](../tools/validate_data.py) | contents |
 | [배당 빠진 해 채우기 (수동)](../.github/workflows/div_fix.yml) | workflow_dispatch | — | [`tools/div_fix.py`](../tools/div_fix.py)<br>[`tools/publish_data.py`](../tools/publish_data.py) | contents |
 | [돈의 흐름 누적 채우기](../.github/workflows/flow_cum.yml) | schedule, workflow_dispatch | `23 22 * * *` | [`flow_cum.py`](../flow_cum.py)<br>[`tools/publish_data.py`](../tools/publish_data.py)<br>[`tools/sync_flow_index.py`](../tools/sync_flow_index.py) | contents |
 | [돈의 흐름 원문 시험](../.github/workflows/flow_doc_test.yml) | workflow_dispatch | — | — | — |

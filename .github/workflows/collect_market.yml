@@ -28,6 +28,8 @@ concurrency:
   group: market-v1
   cancel-in-progress: false
 
+env:
+  DG_CAPTURE: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
 jobs:
   collect:
     runs-on: ubuntu-latest
@@ -50,3 +52,13 @@ jobs:
           git add data/market
           git commit -m "시장 이벤트 자료 $(TZ=Asia/Seoul date +%F)"
           python3 -I tools/publish_data.py collect_market
+      - name: 확장 자료와 호출 계수 전달
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-v1-collect_market-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-v1/*.jsonl
+          if-no-files-found: ignore
+          retention-days: 7

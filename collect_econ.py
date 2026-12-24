@@ -17,6 +17,7 @@
 import csv
 import io
 import json
+import source_capture as capture
 import os
 import re
 import sys
@@ -34,15 +35,22 @@ STATUS = {}
 
 
 def get(url, tries=3, timeout=40):
+    provider = {'ecos.bok.or.kr':'ecos', 'apis.data.go.kr':'customs'}.get(urllib.parse.urlsplit(url).hostname)
     for i in range(tries):
+        if provider:
+            capture.meter(provider,'retry' if i else 'attempt')
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 return r.read().decode("utf-8", "replace")
         except Exception as e:                    # noqa: BLE001
-            err = str(e)
+            if provider:
+                capture.meter(provider,'limited' if getattr(e,'code',None)==429 else 'failure')
+            err = type(e).__name__
+            if getattr(e,'code',None)==429:
+                break
             time.sleep(2 + i * 3)
-    print("  !! %s — %s" % (safe(url), safe(err)[:120]))
+    print("  !! %s — %s" % (urllib.parse.urlsplit(url).hostname, safe(err)[:120]))
     return None
 
 
@@ -153,9 +161,11 @@ def bls():
         try:
             req = urllib.request.Request("https://api.bls.gov/publicAPI/v1/timeseries/data/", data=body,
                                          headers={"Content-Type": "application/json", "User-Agent": UA})
+            capture.meter('bls','attempt')
             j = json.loads(urllib.request.urlopen(req, timeout=60).read().decode())
         except Exception as e:                    # noqa: BLE001
-            print("  !! BLS", safe(e))
+            capture.meter('bls','failure')
+            print("  !! BLS", type(e).__name__)
             continue
         for ser in (j.get("Results") or {}).get("series", []):
             k = [x for x in BLS if x[1] == ser.get("seriesID")]
@@ -203,11 +213,10 @@ def key_datago():
 
 def trade_call(key, hs, a, b):
     q = urllib.parse.urlencode({"serviceKey": urllib.parse.unquote(key), "strtYymm": a, "endYymm": b, "hsSgn": hs})
-    for base in ("https://apis.data.go.kr/1220000/Itemtrade/getItemtradeList", "http://apis.data.go.kr/1220000/Itemtrade/getItemtradeList"):
-        t = get(base + "?" + q, tries=1, timeout=25)
-        if t and "<" in t:
-            return t
-    return None
+    # 인증정보를 평문 HTTP로 재전송하지 않는다. 기존 최대 두 번 이내.
+    base = "https://apis.data.go.kr/1220000/Itemtrade/getItemtradeList"
+    t = get(base + "?" + q, tries=2, timeout=25)
+    return t if t and "<" in t else None
 
 
 def trade():
@@ -218,9 +227,9 @@ def trade():
         return
     y1 = TODAY.year
     t = trade_call(key, "3304", "%d01" % (y1 - 1), "%d12" % (y1 - 1))   # 먼저 한 번 열어 본다 — 막혀 있으면 다 건너뛴다
-    print("  관세청 점검 응답:", safe(re.sub(r"\s+", " ", (t or "없음"))[:300]))
+    sample = t
     if not t or "<item>" not in t:
-        why = "403 — 공공데이터포털에서 '관세청_품목별 수출입실적' 활용신청 필요" if not t else safe(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)))[:150]
+        why = "수신 실패 또는 이용 권한 확인 필요" if not t else "품목 자료 없음 또는 응답 확인 필요"
         for id_, hs, name in TRADE:
             STATUS[id_] = {"ok": False, "name": name + " 수출", "why": "관세청 API: " + why}
         return
@@ -228,12 +237,17 @@ def trade():
         mon = {}
         why = ""
         for y in range(2015, y1 + 1):
-            t = trade_call(key, hs, "%d01" % y, "%d12" % y if y < y1 else TODAY.strftime("%Y%m"))
+            if hs == "3304" and y == y1 - 1:
+                t = sample
+                capture.meter("customs", "hit")
+            else:
+                t = trade_call(key, hs, "%d01" % y, "%d12" % y if y < y1 else TODAY.strftime("%Y%m"))
             if not t:
                 why = "응답 없음"
                 continue
             if "SERVICE_KEY" in t or "<returnAuthMsg>" in t or "LIMITED" in t:
-                why = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))[:120]
+                why = "호출 한도 확인 필요" if "LIMITED" in t else "이용 권한 확인 필요"
+                capture.meter("customs", "limited" if "LIMITED" in t else "failure")
                 break
             try:
                 root = ET.fromstring(t)
@@ -260,8 +274,8 @@ def trade():
             save(id_, name + " 수출", "달러", "M", "관세청 수출입실적 · HS " + hs, rows, hs=hs, cols=["월", "수출액", "수입액", "수출중량kg"])
         else:
             STATUS[id_] = {"ok": False, "name": name + " 수출", "why": why or "자료 없음"}
-        if why and "SERVICE_KEY" in why:
-            print("  !! 관세청 API 키 승인이 안 된 것 같습니다:", safe(why))
+        if why in ("호출 한도 확인 필요", "이용 권한 확인 필요"):
+            print("  !! 관세청", why)
             for jd, h2, n2 in TRADE:
                 STATUS.setdefault(jd, {"ok": False, "name": n2 + " 수출", "why": why})
             return
@@ -308,7 +322,7 @@ def ecos():
             for r in json.loads(t)["StatisticSearch"]["row"]:
                 rows.append([int(r["TIME"]), float(r["DATA_VALUE"])])
         except Exception:                         # noqa: BLE001
-            STATUS[id_] = {"ok": False, "name": name, "why": safe((t or "응답 없음")[:120])}
+            STATUS[id_] = {"ok": False, "name": name, "why": "ECOS 응답 확인 필요"}
             continue
         save(id_, name, unit, fq, "한국은행 ECOS · " + tb, rows)
 

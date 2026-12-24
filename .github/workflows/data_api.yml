@@ -1,0 +1,41 @@
+name: 공개 금융 원천 자료와 사용량 색인
+on:
+  schedule:
+    - cron: '25 6,15 * * *' # KST 15:25 · 다음 날 00:25
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: data-api-main
+  cancel-in-progress: false
+jobs:
+  index:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 공개 필드와 호출 기록 병합
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/source_inbox.py
+      - name: 실제 자료 범위와 해시 갱신
+        run: |
+          python3 -I tools/data_manifest.py
+          python3 -I tools/validate_data.py
+      - name: 변경분만 게시
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for dir in metadata fundamentals ohlcv shares disclosures profile; do
+            if test -d "data/$dir"; then git add -- "data/$dir"; fi
+          done
+          git diff --cached --quiet && exit 0
+          git commit -m "금융 원천 자료와 사용량 색인 갱신"
+          python3 -I tools/publish_data.py data_api

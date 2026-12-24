@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+env:
+  DG_CAPTURE: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
 jobs:
   hunt:
     runs-on: ubuntu-latest
@@ -32,3 +34,13 @@ jobs:
           git add logo_cand
           git commit -qm "로고 후보 $(date -u +'%Y-%m-%d %H:%M')"
           git push -fq origin logo-cand
+      - name: 확장 자료와 호출 계수 전달
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-v1-logo_hunt-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-v1/*.jsonl
+          if-no-files-found: ignore
+          retention-days: 7

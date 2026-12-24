@@ -14,6 +14,8 @@ concurrency:
 permissions:
   contents: write
 
+env:
+  DG_CAPTURE: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
 jobs:
   collect:
     runs-on: ubuntu-latest
@@ -37,3 +39,13 @@ jobs:
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "13F 보유 현황 $(date -u +'%Y-%m-%d')"
           python3 -I tools/publish_data.py collect_13f
+      - name: 확장 자료와 호출 계수 전달
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-v1-collect_13f-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-v1/*.jsonl
+          if-no-files-found: ignore
+          retention-days: 7

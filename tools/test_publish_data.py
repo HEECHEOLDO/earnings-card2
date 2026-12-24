@@ -65,6 +65,16 @@ class Concurrent(unittest.TestCase):
         self.assertEqual(git(self.job, 'status', '--short'), '')
         return result
 
+    def test_source_inbox_conflict(self):
+        path='data/metadata/usage.json'
+        self.run_job({path:{'schema':1}}, {path:{'schema':2}}, job='data_api', ok=False)
+
+    def test_source_inbox_boundary(self):
+        self.run_job({CASH:{'items':{'x':1}}}, job='data_api', ok=False)
+
+    def test_source_inbox_publish(self):
+        self.run_job({'data/metadata/usage.json':{'schema':1}}, job='data_api')
+
     def test_index_tracks_png_files(self):
         # 임시 저장소에서 정상 목록과 누락을 각각 검사한다.
         commit(self.writer, {'data/logos.json': dict(kr=['A'], us=['B']),

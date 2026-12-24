@@ -27,6 +27,8 @@ concurrency:
   group: krcorp
   cancel-in-progress: false
 
+env:
+  DG_CAPTURE: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
 jobs:
   krcorp:
     runs-on: ubuntu-latest
@@ -60,3 +62,13 @@ jobs:
           git diff --cached --quiet && { echo "변경 없음"; exit 0; }
           git commit -m "국내 기업 투자 종목 $(TZ=Asia/Seoul date +%F)"
           python3 -I tools/publish_data.py collect_krcorp
+      - name: 확장 자료와 호출 계수 전달
+        if: always() && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        timeout-minutes: 2
+        uses: actions/upload-artifact@v4
+        with:
+          name: source-v1-collect_krcorp-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/source-v1/*.jsonl
+          if-no-files-found: ignore
+          retention-days: 7

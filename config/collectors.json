@@ -124,6 +124,14 @@
     "data/vc.json",
     "logo/vc"
   ],
+  "data_api": [
+    "data/metadata",
+    "data/fundamentals",
+    "data/ohlcv",
+    "data/shares",
+    "data/disclosures",
+    "data/profile"
+  ],
   "div_fix": [
     "data/[0-9]?????.json",
     "data/screen.json"
