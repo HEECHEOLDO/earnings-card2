@@ -31,5 +31,14 @@ jobs:
       - name: 브라우저에서 누락·지연 응답과 편집 상태 검사
         run: |
           npm install --no-save --package-lock=false playwright@1.47.2
-          npx playwright install --with-deps chromium
+          # 매번 apt로 글꼴을 설치하다 검사가 시작되기 전에 시간 초과되는 것을 방지한다.
+          # 브라우저 기동만 사전 확인한다. 실제 테스트 실패는 재시도 없이 그대로 전파한다.
+          if browser=$(command -v google-chrome || command -v chromium) &&
+             timeout 25s node -e 'require("playwright").chromium.launch({executablePath:process.argv[1]}).then(b=>b.close())' "$browser"; then
+            export DG_TEST_BROWSER="$browser"
+            echo "실행 환경의 브라우저로 검사"
+          else
+            echo "기본 브라우저 기동 불가 · Playwright Chromium 설치"
+            npx playwright install chromium
+          fi
           node tools/check_reliability.js

@@ -387,4 +387,8 @@ async function run(browser) {
   console.log('전체',tests.length,'실패',failed);
   if(failed) process.exitCode=1;
 }
-(async()=>{const browser=await chromium.launch();try{await run(browser);}finally{await browser.close();}})();
+(async () => {
+  const executablePath = process.env.DG_TEST_BROWSER || undefined;
+  const browser = await chromium.launch({ executablePath });
+  try { await run(browser); } finally { await browser.close(); }
+})();
