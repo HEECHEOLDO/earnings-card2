@@ -428,7 +428,7 @@
       if (Math.abs(cyb - ly) > 40 && bx + bw > lx - 10) { X.strokeStyle = color; X.globalAlpha = 0.5; X.lineWidth = 1.5; X.beginPath(); X.moveTo(lx, ly + (cyb > ly ? 14 : -14)); X.lineTo(lx, cyb > ly ? by - 4 : by + bh + 2); X.stroke(); X.globalAlpha = EA; }
       X.font = font(900, efs); X.fillStyle = T.ink; X.textAlign = 'right'; X.fillText(endTxt, bx + bw, by + 34);
       X.font = font(700, 23); X.fillStyle = Math.abs(chg0) < 0.05 ? T.inkSoft : chg0 >= 0 ? T.up : T.down;
-      X.fillText((Math.abs(chg0) < 0.05 ? '− ' : chg0 >= 0 ? '▲ ' : '▼ ') + pct(chg0), bx + bw, by + 68); X.textAlign = 'left';
+      X.fillText((Math.abs(chg0) < 0.05 ? '' : chg0 >= 0 ? '▲ ' : '▼ ') + pct(chg0), bx + bw, by + 68); X.textAlign = 'left';
       placed.push([bx - 6, by, bw + 6, bh]);
     }
     var eShift = Math.min(0, bot - 10 - (ly + 52));       // 끝이 바닥 가까이면 글자를 올려 날짜 줄과 안 겹치게
@@ -439,7 +439,7 @@
     X.fillStyle = T.ink; X.fillText(endTxt, lx + 22, ly + 12 + eShift);
     var chg = (pts[last].v / pts[0].v - 1) * 100, up = chg >= 0;
     X.font = font(700, 23); X.fillStyle = Math.abs(chg) < 0.05 ? T.inkSoft : up ? T.up : T.down;
-    X.fillText((Math.abs(chg) < 0.05 ? '− ' : up ? '▲ ' : '▼ ') + pct(chg), lx + 22, ly + 46 + eShift);
+    X.fillText((Math.abs(chg) < 0.05 ? '' : up ? '▲ ' : '▼ ') + pct(chg), lx + 22, ly + 46 + eShift);
     placed.push([lx + 16, ly - 26 + eShift, Math.max(X.measureText(endTxt).width, 120) + 12, 82]);
     }
     X.font = font(600, 22); var lw = X.measureText(dlab(pts[last])).width;
@@ -593,7 +593,62 @@
     });
   }
   function tms(p) { return Date.UTC(p.y, p.m - 1, p.d); }
+  // 기존 선 그래프와 같은 series의 양 끝만 사용한다. 정렬은 복사본에만 적용.
+  function drawIndexBars(g, ents, opt) {
+    var rows = ents.map(function (e) {
+      var pts = e.s.pts, end = pts[pts.length - 1];
+      return { item: e.it, logo: e.logo, end: end, value: (end.v / pts[0].v - 1) * 100 };
+    }).sort(function (a, b) { return b.value - a.value; });
+    var hi = Math.max(0, rows[0].value), lo = Math.min(0, rows[rows.length - 1].value);
+    var unit = 366 / (hi - lo || 1), zero = 388 - lo * unit;
+    var ink = '#f7f8fa', muted = '#b9bec7';
+    function text(str, x, y, size, width, color, align, weight) {
+      g.textAlign = align || 'left'; g.fillStyle = color;
+      do {
+        g.font = font(weight || 800, size);
+        g.letterSpacing = -size * 0.036 + 'px';
+      } while (g.measureText(str).width > width && --size > 16);
+      g.fillText(str, x, y, width);
+    }
+    g.save(); g.textBaseline = 'middle';
+    g.fillStyle = '#08090b'; g.fillRect(0, 0, CW, CH);
+    if (OV) OV.paintBack(g);
+    text(opt.name, L, 192, 91, R - L, ink, 'left', 900);
+    text(opt.title, L, 292, 56, R - L, muted);
+    text('0%', zero, 394, 31, 95, muted, 'center', 650);
+    rows.forEach(function (row, i) {
+      var mid = 482 + i * 146, v = row.value, end = zero + v * unit;
+      var color = Math.abs(v) < 0.05 ? muted : v > 0 ? '#ff6969' : '#74aaff';
+      if (row.logo) {
+        g.save(); g.beginPath(); g.arc(133, mid, 32, 0, Math.PI * 2); g.clip();
+        g.fillStyle = '#fff'; g.fill(); g.drawImage(row.logo, 101, mid - 32, 64, 64); g.restore();
+      }
+      text(row.item.name, 184, mid, 43, 181, ink);
+      if (v) {
+        g.fillStyle = color;
+        var x = Math.min(end, zero), w = Math.abs(end - zero);
+        if (g.roundRect) { g.beginPath(); g.roundRect(x, mid - 31, w, 62, 6); g.fill(); }
+        else g.fillRect(x, mid - 31, w, 62);
+      }
+      text((v >= 0.05 ? '+' : v <= -0.05 ? '−' : '') + Math.abs(v).toFixed(1) + '%', R, mid, 56, 204, color, 'right', 900);
+      if (i < rows.length - 1) { g.fillStyle = '#25272d'; g.fillRect(L, mid + 72, R - L, 2); }
+    });
+    g.fillStyle = '#727984'; g.fillRect(zero - 1.5, 429, 3, 688);
+    var dates = rows.map(function (row) { return row.end; }).sort(function (a, b) { return a.n - b.n; });
+    var first = dates[0], last = dates[dates.length - 1];
+    var date = first.n === last.n ? last.y + '년 ' + last.m + '월 ' + last.d + '일' : dlab(first) + ' ~ ' + dlab(last);
+    if (g.canvas.width !== g.canvas.height) {
+      g.fillStyle = '#51545c'; g.fillRect(L, 1156, R - L, 2);
+      text(date + ' 기준', L, 1197, 30, 650, muted, 'left', 650);
+      text('@돈굴돈굴', R, 1197, 30, 212, muted, 'right', 750);
+    }
+    if (OV) { OV.paintFront(g); if (opt.sel) OV.paintSelection(g); }
+    g.restore();
+  }
+  var paintIndexBars = window.CardTheme ? CardTheme.raw(drawIndexBars) : drawIndexBars;
+
   function drawCmp(X, ents, opt) {
+    if (indexBars) return paintIndexBars(X, ents, opt);
     var feed = X.canvas.width * 5 === X.canvas.height * 4, footer = feed ? 1206 : 1224;
     X.save(); X.textAlign = 'left'; X.textBaseline = 'alphabetic';
     theme(!!opt.dark); X.fillStyle = T.paper; X.fillRect(0, 0, CW, CH); grain(X); if (OV) OV.paintBack(X);
@@ -628,7 +683,7 @@
     if (lo < -100) lo = Math.max(lo, Math.min(-100, mn - 0.04 * (hi - mn)));   // 주가는 −100% 밑으로 못 간다
     var g0 = Math.ceil(lo / st - 1e-9) * st;
     var tk = function (v) { var a = Math.abs(v), t = (a >= 1000 ? Math.round(a).toLocaleString('en-US') : (st < 1 ? a.toFixed(1) : String(Math.round(a)))) + '%'; return v > 1e-9 ? '+' + t : v < -1e-9 ? '−' + t : '0%'; };
-    var endTx = function (v) { return (v > 0.05 ? '+' : v < -0.05 ? '−' : '') + pct(v); };
+    var endTx = function (v) { return (v >= 0.05 ? '+' : v <= -0.05 ? '−' : '') + pct(v); };
     // 오른쪽 끝 이름표 폭만큼 그래프를 줄인다
     var LW = 40, lbW = 0;
     ents.forEach(function (e, i) {
@@ -726,9 +781,43 @@
     })) return null;
     return { pts: [ymd(first), end], partial: !!rr.all };
   }
+  var FIVE = ['KOSPI', 'KOSDAQ', 'SPX', 'IXIC', 'DJI'], indexBars = false;
+  function previewFive(setup) {
+    if ($('c-dl').disabled) return null;
+    var c = document.createElement('canvas'), g = c.getContext('2d');
+    setup(g);
+    var es = cmpEnts().filter(function (e) { return e.s; });
+    cmpColors(es); drawCmp(g, es, cmpOpt(es));
+    return c;
+  }
+  function syncIndexChoice() {
+    if (!$('five-indices')) return;
+    var five = state.cmp.length === 4 && [state.item].concat(state.cmp).every(function (it) {
+      return it.ix && FIVE.indexOf(it.code) !== -1;
+    });
+    if (!five) indexBars = false;
+    $('five-indices').setAttribute('aria-pressed', String(five));
+    $('chart-choice').hidden = !five;
+    // 비율 변경 시 고해상도 PNG 저장을 흉내 내지 않고 같은 그림을 바로 그린다.
+    $('c-dl').renderPreview = five ? previewFive : null;
+    $('spans').parentNode.classList.toggle('five-periods', five);
+    $('c-color').parentNode.style.display = $('c-auto').style.display = indexBars ? 'none' : '';
+    $('card').setAttribute('aria-label', indexBars ? '한·미 5대 지수 수익률 가로 막대 그래프' : '주가 추이 카드 미리보기');
+    $('chart-choice').querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.chart === (indexBars ? 'bar' : 'line')));
+    });
+  }
+  function pickFive(bars) {
+    setAdd(false); closeSuggest();
+    state.cmp = []; state.cmpData = {};
+    pick(BY[FIVE[0]]);
+    FIVE.slice(1).forEach(function (code) { addCmp(BY[code]); });
+    indexBars = bars; render();
+  }
   function render() {
     var it = state.item;
     if (!it) return;
+    syncIndexChoice();
     chips();
     var pending = state.loading || state.cmp.some(function (x) { return state.cmpData[x.code].loading; });
     if (pending) {
@@ -775,11 +864,20 @@
     es.forEach(function (e) { e.s = series(e.data, state.span); });
     return es;
   }
-  function cmpWord() { var all = [state.item].concat(state.cmp); return all.every(function (it) { return it.coin; }) ? '코인 비교' : all.every(function (it) { return it.ix && !it.coin; }) ? '지수 비교' : '주가 비교'; }
+  function cmpWord() { if (indexBars) return '한·미 5대 지수'; var all = [state.item].concat(state.cmp); return all.every(function (it) { return it.coin; }) ? '코인 비교' : all.every(function (it) { return it.ix && !it.coin; }) ? '지수 비교' : '주가 비교'; }
   function cmpOpt(es) { return { name: state.nameUser ? state.name : cmpWord(), title: state.title, ents: es }; }
   function renderCmp() {
     var es = cmpEnts(), ok = es.filter(function (e) { return e.s; }), miss = es.filter(function (e) { return !e.s; });
     $('c-dl').disabled = ok.length < 2;
+    if (indexBars && (miss.length || ok.some(function (e) { return e.s.listed; }))) {
+      $('c-dl').disabled = true;
+      X.clearRect(0, 0, CW, CH); grain(X);
+      X.save(); X.fillStyle = T.inkSoft; X.font = font(700, 34); X.textAlign = 'center';
+      X.fillText('5개 지수의 기간 자료가 모두 필요해요', CW / 2, CH / 2); X.restore();
+      var missing = es.filter(function (e) { return !e.s || e.s.listed; });
+      $('c-hint').textContent = missing.map(function (e) { return e.it.name; }).join(', ') + ' 자료 부족 · 다른 기간을 고르거나 다시 불러오세요.';
+      return;
+    }
     if (ok.length < 2) {
       X.setTransform(1, 0, 0, 1, 0, 0); grain(X);
       X.fillStyle = T.inkSoft; X.font = font(700, 34); X.textAlign = 'center';
@@ -788,10 +886,19 @@
       return;
     }
     cmpColors(ok);
-    if (!state.titleUser) { state.title = autoTitle(ok[0].s); $('c-title').value = state.title; }
+    if (!state.titleUser) {
+      var sp = SPANS[state.span];
+      var period = sp.label || '최근 ' + (sp.m ? sp.m + '개월' : sp.y + '년');
+      state.title = indexBars ? period + ' 수익률' : autoTitle(ok[0].s);
+      $('c-title').value = state.title;
+    }
     var o = cmpOpt(ok); o.sel = true;
     drawCmp(X, ok, o);
-    var a = ok.map(function (e) { return e.s.pts[0]; }), b = ok.map(function (e) { return e.s.pts[e.s.pts.length - 1]; });
+    if (indexBars) {
+      $('c-hint').textContent = '배당·환율 제외 · 각 지수의 시작 종가 대비 수익률 순' +
+        ok.map(function (e) { var pts = e.s.pts; return ' · ' + e.it.name + ' ' + dlab(pts[0]) + ' ~ ' + dlab(pts[pts.length - 1]); }).join('');
+      return;
+    }
     $('c-hint').textContent = '여러 종목 비교 · 각 종목의 기간 시작일 종가를 0%로 놓은 등락률' +
       (miss.length ? ' · ' + miss.map(function (e) { return e.it.name; }).join(', ') + '은(는) 이 기간 주가가 없어 뺐어요' : '') +
       (ok.some(function (e) { return e.s.listed; }) ? ' · ' + ok.filter(function (e) { return e.s.listed; }).map(function (e) { return e.it.name; }).join(', ') + '은(는) 기간 중 상장해 상장일부터' : '') +
@@ -802,7 +909,10 @@
     if (!state.cmp.length) { box.innerHTML = ''; return; }
     var es = [state.item].concat(state.cmp);
     var ok = cmpEnts().filter(function (e) { return e.s; }); cmpColors(ok);
-    var col = {}; ok.forEach(function (e) { col[e.it.code] = e.color; });
+    var col = {}; ok.forEach(function (e) {
+      var pts = e.s.pts, delta = pts[pts.length - 1].v - pts[0].v;
+      col[e.it.code] = indexBars ? (delta > 0 ? '#ff6969' : delta < 0 ? '#74aaff' : '#b9bec7') : e.color;
+    });
     box.innerHTML = es.map(function (it, i) {
       return '<span class="cmp-chip"><i style="background:' + (col[it.code] || '#999') + '"></i>' + esc(it.name) + '<button data-i="' + i + '" aria-label="' + esc(it.name) + ' 빼기">×</button></span>';
     }).join('') + (es.length < 5 ? '' : '<small style="padding:0;flex-basis:auto">최대 5개</small>');
@@ -839,6 +949,7 @@
   }
   function pick(it) {
     if (!it) return;
+    if ($('chart-choice') && !$('chart-choice').hidden) state.cmp = [];
     var id = ++requestId;
     state.cmp = state.cmp.filter(function (x) { return x.code !== it.code; });
     state.loading = true;
@@ -966,7 +1077,7 @@
     if (cmpOn) { cmpColors(es); drawCmp(g, es, cmpOpt(es)); }
     else if (state.view !== 'line') drawEp(g, s, { view: state.view, span: state.span, data: state.data, n: state.nEp, color: state.color, name: state.name || state.item.name, title: state.title, logo: state.logo });
     else draw(g, s, { kr: state.item.coin ? 'coin' : state.item.ix ? 'ix' : state.item.kr, color: state.color, name: state.name || state.item.name, title: state.title, logo: state.logo, ytd: state.span === 'ytd' });
-    var fileName = cmpOn ? es.map(function (e) { return e.it.name; }).join('_') + '_주가비교_' + state.span + '.png' : (state.name || state.item.name) + '_' + ({ line: '주가추이', dd: '하락폭순위', up: '상승폭순위' })[state.view] + '_' + state.span + '.png';
+    var fileName = indexBars ? '한미5대지수_수익률_' + state.span + '.png' : cmpOn ? es.map(function (e) { return e.it.name; }).join('_') + '_주가비교_' + state.span + '.png' : (state.name || state.item.name) + '_' + ({ line: '주가추이', dd: '하락폭순위', up: '상승폭순위' })[state.view] + '_' + state.span + '.png';
     big.toBlob(function (blob) {
       if (!blob) { alert('그림을 만들지 못했습니다. 새로고침 후 다시 눌러 주세요.'); return; }
       var a = document.createElement('a'); a.href = URL.createObjectURL(blob);
@@ -1034,12 +1145,25 @@
     }
     if (+q.get('n') >= 3 && +q.get('n') <= 10 && $('c-n')) { state.nEp = +q.get('n'); $('c-n').value = String(state.nEp); }
     if (/^(dd|up)$/.test(q.get('view') || '')) { var vb = document.querySelector('#views .preset[data-v="' + q.get('view') + '"]'); if (vb) vb.click(); }
-    if (q.get('code') && !BY[c0]) {
+    if ($('five-indices')) {
+      $('five-indices').disabled = false;
+      $('five-indices').addEventListener('click', function () { pickFive(false); });
+      $('chart-choice').addEventListener('click', function (event) {
+        var b = event.target.closest('button[data-chart]');
+        if (!b || b.getAttribute('aria-pressed') === 'true') return;
+        indexBars = b.dataset.chart === 'bar'; state.titleUser = false; render();
+      });
+    }
+    if ($('five-indices') && q.get('indices') === '5') {
+      pickFive(q.get('chart') === 'bar');
+    } else if (q.get('code') && !BY[c0]) {
       $('qmsg').textContent = '선택한 종목을 목록에서 찾을 수 없습니다.';
       $('c-dl').disabled = true;
-    } else pick(BY[c0] || BY['005930'] || LIST[0]);
-    (q.get('cmp') || '').split(',').forEach(function (c) { if (c && BY[c.toUpperCase()]) addCmp(BY[c.toUpperCase()]); });
-    Array.prototype.forEach.call(document.querySelectorAll('#ixs .preset'), function (b) {
+    } else {
+      pick(BY[c0] || BY['005930'] || LIST[0]);
+      (q.get('cmp') || '').split(',').forEach(function (c) { if (c && BY[c.toUpperCase()]) addCmp(BY[c.toUpperCase()]); });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#ixs [data-c]'), function (b) {
       b.addEventListener('click', function () { var it = BY[b.dataset.c]; if (it) pick(it); });
     });
   });

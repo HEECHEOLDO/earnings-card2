@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // 넓게 훑기 — 한 페이지 안에서 종목·카드·선택지를 바꿔 가며 그려 보고 글자 겹침(글끼리 · 그래프 선과 글)을 찾는다.
+//   RATIO=45 node tools/line_sweep.js price-bars  한·미 5대 지수 수익률 전 기간
 //   node tools/line_sweep.js price [종목 수=300] [기간=1y,3y,10y]
 //   node tools/line_sweep.js infographic [회사별 카드 표본 수=40]
 //   node tools/line_sweep.js flow [표본 수=0(전부)]          돈의 흐름 카드
@@ -95,6 +96,50 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
       }
      }
     }
+  } else if (what === 'price-bars') {
+    await page.goto('http://site.local/price.html?indices=5&chart=bar', { waitUntil: 'load' });
+    await page.waitForSelector('[data-chart="bar"][aria-pressed="true"]:visible');
+    await page.evaluate(() => document.fonts.ready);
+    const spans = await page.locator('#spans [data-s]').evaluateAll(bs => bs.map(b => b.dataset.s));
+    const ratio = process.env.RATIO || '45';
+    for (const sp of spans) {
+      const id = 'price?indices=5&chart=bar&span=' + sp + ' [' + ratio + ']';
+      await page.evaluate(s => {
+        window.__texts.length = 0;
+        document.querySelector('#spans [data-s="' + s + '"]').click();
+      }, sp);
+      // 비율 전환 전 이미지나 숨겨진 4:5 캔버스를 검사하지 않는다.
+      await page.waitForFunction(key => {
+        const [w, h] = CardRatio.sizes[key];
+        if (document.getElementById('c-dl').disabled) return false;
+        if (key === '45') return !!document.getElementById('card').offsetParent;
+        const im = document.querySelector('img[alt="저장될 카드 미리보기"]');
+        return im?.offsetParent && im.complete && im.naturalWidth === w && im.naturalHeight === h &&
+          window.__texts.some(t => t.c.width === w && t.c.height === h);
+      }, ratio, { timeout: 10000 });
+      const valid = await page.evaluate(key => {
+        const [w, h] = CardRatio.sizes[key];
+        const card = window.__texts.findLast(t => t.c.width === w && t.c.height === h)?.c;
+        const text = window.__texts.filter(t => t.c === card).map(t => t.s);
+        const st = window.__pc.state;
+        const rows = [st.item, ...st.cmp].map((it, i) => {
+          const {pts} = window.__pc.series(i ? st.cmpData[it.code].data : st.data, st.span);
+          const v = (pts.at(-1).v / pts[0].v - 1) * 100;
+          return {name: it.name, v, label: (v >= .05 ? '+' : v <= -.05 ? '−' : '') + Math.abs(v).toFixed(1) + '%'};
+        }).sort((a, b) => b.v - a.v);
+        let last = -1;
+        return ['KOSPI','KOSDAQ','SPX','IXIC','DJI'].sort().join() === [st.item, ...st.cmp].map(i => i.code).sort().join() &&
+          rows.every(r => {
+            const at = text.indexOf(r.name);
+            if (at <= last || text[at + 1] !== r.label) return false;
+            last = at; return true;
+          });
+      }, ratio);
+      const res = await page.evaluate(analyze);
+      if (!valid || !res.length) { bad++; console.log('✗ ' + id + ' 지수·수익률·정렬 또는 미리보기 확인 필요'); }
+      report(id, res);
+    }
+    if (bad || errs.length) process.exitCode = 1;
   } else if (what === 'price') {
     await page.goto('http://site.local/price.html', { waitUntil: 'load' }); await page.waitForTimeout(5000);
     const codes = await page.evaluate(() => window.__pc.list().map(x => x.code));

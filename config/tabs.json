@@ -91,10 +91,10 @@
         "icon": "<path d=\"M3 3v18h18\"/><path d=\"M6 15l4-5 3 3 5-7\"/>"
       },
       "catalog": {
-        "what": "종목·지수·코인 주가 선 그래프 (올해·1개월~10년). 여러 종목 비교 가능. MP4·GIF 영상도.",
+        "what": "종목·지수·코인 주가 선 그래프 (올해·1개월~10년). 여러 종목 비교 가능. 한·미 5대 지수는 선 그래프와 수익률 가로 막대 선택. 영상은 단일 종목만.",
         "source": "종목별 거래소·시세 제공처",
         "check": "선택 기간의 첫날과 마지막 거래일 · 배당 제외",
-        "parameters": "code=종목코드&span=ytd|1m|3m|6m|1y|3y|5y|10y&cmp=비교코드(쉼표 구분)",
+        "parameters": "code=종목코드&span=ytd|1m|3m|6m|1y|3y|5y|10y&cmp=비교코드(쉼표 구분) 또는 indices=5&chart=line|bar&span=1y",
         "formats": [
           "PNG",
           "MP4",
