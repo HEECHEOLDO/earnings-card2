@@ -106,6 +106,41 @@ class MarketV3(unittest.TestCase):
                     collect_rank.main()
                     replace.assert_not_called()
 
+    def test_scheduled_rank_reuses_only_complete_current_day(self):
+        rows = [('%06d' % (i * 10), '회사%d' % i, 'KOSPI' if i < 100 else 'KOSDAQ',
+                 (300 - i) * 10**8) for i in range(200)]
+        saved = dict(unit='억원', top=50, cols=dict(now=collect_rank.column(DAY, rows)))
+        with tempfile.TemporaryDirectory() as tmp, patch.object(collect_rank, 'datetime') as clock, \
+                patch.object(collect_rank, 'START', 3000), patch.object(collect_rank, 'log'), \
+                patch.object(collect_rank, 'get_key', return_value='test'), \
+                patch.object(collect_rank, 'last_trading', side_effect=RuntimeError('TimeoutError')) as fetch, \
+                patch.object(sys, 'argv', ['test']), patch.dict(collect_rank.os.environ, GITHUB_EVENT_NAME='schedule'):
+            path = Path(tmp, 'rank.json')
+            def run(obj, expected):
+                initial = json.dumps(obj)
+                path.write_text(initial)
+                fetch.reset_mock()
+                with patch.object(collect_rank, 'OUT', str(path)):
+                    self.assertEqual(collect_rank.main(), expected)
+                self.assertEqual(fetch.call_count, expected)
+                self.assertEqual(path.read_text(), initial)
+            clock.now.return_value.date.return_value = date(2026, 12, 23)
+            run(saved, 0)
+            for change in (lambda x: x.update(src='temp'), lambda x: x['kospi'].pop(),
+                           lambda x: x['kosdaq'].reverse(), lambda x: x['all'][0].__setitem__(2, 0),
+                           lambda x: x['all'].__setitem__(1, x['all'][0]),
+                           lambda x: x['all'][0].__setitem__(1, '다른 이름')):
+                broken = json.loads(json.dumps(saved))
+                change(broken['cols']['now'])
+                run(broken, 1)
+            with patch.dict(collect_rank.os.environ, GITHUB_EVENT_NAME='workflow_dispatch'):
+                run(saved, 1)
+            clock.now.return_value.date.return_value = date(2026, 12, 24)
+            run(saved, 1)
+            clock.now.return_value.date.return_value = date(2026, 12, 28)
+            saved['cols']['now']['date'] = '2026-12-25'
+            run(saved, 0)
+
     def test_rank_freshness_uses_domestic_date(self):
         data = dict(updated='2026-12-23',cols=dict(now=dict(date='2026-12-04',us_date='2026-12-22')))
         with patch.object(check_health, 'jload',return_value=data):
