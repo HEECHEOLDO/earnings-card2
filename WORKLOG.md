@@ -11,6 +11,15 @@
 
 ## 기록
 
+### 2026-12-24 · Codex · 금융 연동 배포 및 하이골드3호 공시 재확인
+
+- 사용자 승인으로 [PR #3](https://github.com/HEECHEOLDO/earnings-card2/pull/3)을 `29e8176e`로 병합했다. 실행 중이던 [현금](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51502534609)·[국내 주가](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51495954190) 작업이 끝난 뒤 직전 `427f5c0f`와 대조했다. 기존 데이터와 HTML·JS·CSS 차이 없음. 지수 게시 분리, 시총 누락 차단, 재무자료·공시 이력·호출 기록 연동의 상세 변경은 아래 두 항목 참조.
+- [운영 검사](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51511432871)와 [Pages 배포](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51511430682) 성공. 병합본 JSON 17,091개·참조 16,208개와 실적 계산 검사 통과. 미사용 빈 차트 103160 유지. Chromium 모의 화면 16탭 문제 0, 영문 종목 기호 주의 1. 실기기는 미검증. 배포 후 Pages 파일 12개 및 GitHub Raw 파일 4개가 HTTP 200이고 해당 커밋과 바이트 단위로 일치했다. [설명서](docs/DATA_API.md)의 Python 예제로 main에서 005930 자료를 읽고 지문을 확인했다.
+- 병합 후 [자동 실행된 경제 지표 수집](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51511432997) 성공. `6df47db9`에 경제 지표가 게시됐으며 전달 단계와 `source-v1-collect_econ-1` 산출물 1개 생성을 확인했다. 별도 집계의 실제 반영은 아직 확인하지 않았다.
+- 153360의 2016년 제6기 배당은 [원사업보고서](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20170331004970)와 [2017년 정정 보고서의 전기 열](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20180611000498)에 −213원·−10.54%, [2018년 정정 보고서의 전전기 열](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20190905000359)에 +213원·+10.54%로 기재됐다. 같은 회사의 공시로 독립된 복수 출처가 아니다. 수집된 음수는 당시 기재와 일치하지만 실제 배당으로 해석할 근거는 부족하다.
+- 2016년 연결 주석 14와 현금흐름표를 대조했다. 당기 귀속액 8,049,899,932원 + 기초 미지급 2,099,433,970원 − 기말 미지급 4,963,967,867원 = 지급액 5,185,366,035원. [9월 정정](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20160920800493)을 반영한 2016년 분배기준일 12건의 공시 총액 합계는 5,185,372,145원이다. 지급액과 6,110원 차이가 남아 원본 유지 및 표시 보류. [12월 말 결정](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20161230800563)은 분배기준일이 2017년이라 제외했다.
+- 수동 수집과 키 변경은 하지 않았다. 실제 정규장 12월 23일분 확정, 국내 시총 순위 갱신, 분리한 지수 작업과 원천자료 5종의 첫 정기 게시 여부는 후속 확인 대상이다. 미확보 원자료를 추정하지 않는다. 문제 발생 시 `29e8176e` 병합의 첫 부모를 기준으로 코드 변경을 되돌리고 이후 자동 수집 내역과 공시 이력은 보존한다.
+
 ### 2026-12-24 · Codex · 주가 게시 충돌 재현과 시총 순위 안전 점검
 
 - `feat/data-api-kr` · PR #3. 운영 395a3e2f를 병합하며 Claude의 와이즈앱 기록과 기존 연동 기록을 모두 보존했다. 사이트 화면·수집 산식·예산·기존 예약 시각은 유지했다.
