@@ -19,6 +19,15 @@
 - 신규 수동 수집·운영 배포·실제 산출물 업로드는 하지 않았다. 7일·30일은 확인 가능한 실행의 부분 계수다. 실행 강제 취소·미계측 작업, 작업 간 정정 확인 캐시, 실시간 중앙 예산 예약, 과거 누락분의 장기 보충, 정정 및 효력 시각은 미완료다. 첫 실수집과 권리 확인 전 선택 호출은 0회 유지. 병합 후 사용량·보류 항목·페이지 배포를 점검한다.
 - 복구는 411a24d1의 코드·워크플로·안내서 변경을 되돌리고 이미 쌓인 자료는 보존한다. 데이터 변경과 충돌하면 자동 복구하지 않는다. 병합 전에는 PR을 닫으면 운영 영향이 없다.
 
+### 2026-12-24 · Claude · 와이즈앱 업무용 AI 앱(26년 9월) 추가 (정기 작업)
+
+- main 직접. 글 21101(오픈애즈 contsId=21101)의 '주요 업무용 AI 앱 사용자 TOP15'(만 명) 15개를 `data/wiseapp/latest.json` items.ai 에 넣었다. 사용시간 순위는 없어(총 실행횟수 표만 있음) latest 는 entertain 그대로. seen.json 21101 → done.
+- 검산: 본문 숫자 10개(챗GPT 2,470 … 캔바 120)와 성장률 표의 사용자 수(익시오 58·제미나이 노트북 54·슬랙 53 등) 모두 일치, 내림차순 확인.
+- apps.json 에 한글 이름 15개 추가(기존 영문 로고 5개 재사용). '앱 아이콘 받기' 2회 실행: 그록은 개발사를 X Corp 로 고쳐 받음. 에이닷은 앱스토어에서 '에이닷올'이 골라져 표의 아이콘과 달라 로고를 지우고 none + 검색어 제거.
+- 점검: `site_check.js` appusers·apptime·apppercap 문제 0.
+- 남은 일: `tools/app_icons.py` 가 `none: true` 를 건너뛰지 않는다(에이닷·제타 로고가 다시 받아짐) — 고칠지 사용자 확인 필요.
+- 복구: 이 날 'wiseapp'·'에이닷' 커밋을 `git revert`.
+
 ### 2026-12-24 · Codex · 공개 전 정규장 요청과 대기열의 이전 자료 사용 방지
 
 - fix/actions-retry-1224, 기준 55b8dfe4. GitHub main에서 12월 21일 UTC부터 점검 시점까지 실패한 19건의 단계·로그를 읽었다. 게시 충돌 4건, 실행 중 코드 변경 4건, MKTX 최종일 후퇴·INFQ 연도 누락 방어 6건, 정규장 공개 전 요청 2건, Pages 503 두 건, 목록 검사 1건이었다. MKTX·INFQ와 목록 검사는 기존 후속 수정 및 [해외 차트](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51320099996)·[해외 실적](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51448075784)·[프로젝트](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51342759039) 성공 확인. Pages 설정은 [배포 성공](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51463150079) 후 홈과 주가·흐름·수익률 HTML 동일, 개발 안내·작업 일지·실행 경로 문서 HTTP 200 확인.
