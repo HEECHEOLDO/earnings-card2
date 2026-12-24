@@ -11,6 +11,12 @@
 
 ## 기록
 
+### 2026-12-24 · Codex · 원격 코드 검사에서 불필요한 시스템 설치 제거
+
+- main · [코드 검사 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51586373347)에서 프로젝트·데이터·실적 검사는 통과했다. 12:37:46 UTC부터 apt 글꼴 설치가 지연되어 12:46:50 작업이 취소됐고 브라우저 검사는 시작하지 못했다.
+- .github/workflows/project_check.yml에서 기존 Chrome 또는 Chromium을 25초 안에 기동할 수 있으면 tools/check_reliability.js가 해당 실행 파일로 검사한다. 없거나 기동 실패 시 Playwright 브라우저를 설치한다. 전체 OS 패키지 설치를 매번 반복하지 않는다. 테스트 자체의 실패는 숨기지 않는다. 기존 main 코드 푸시·PR·수동 트리거, 읽기 권한, 10분 제한, 수집 일정은 유지한다.
+- 로컬 Playwright 1.47.2와 /usr/bin/chromium에서 실행 환경의 브라우저 우선 선택 및 전체 42건 통과. 미설치·기동 오류·정상·검사 실패 전파를 모의 시험했다. 대체 설치 다운로드 자체는 미실행이다. actionlint(외부 shellcheck·pyflakes 제외), 프로젝트 191개, 실적, JSON 17,127개, diff 검사 통과. 375·390·820·1440px 모의 화면에서 추천 카드 바로가기·테마 전환도 통과했다. 푸시 후 원격 검사와 배포 결과를 확인한다. 복구는 git revert 8aa68a3d로 브라우저 선택만 되돌린다.
+
 ### 2026-12-24 · Codex · 비교 탭 연간 실적 6종 개선과 신규 비교 3종
 
 - main · [승인 시안](https://github.com/HEECHEOLDO/earnings-card2/tree/ad758d17c00096ce94065386cb7d98bd2108041b). vs.html의 추천 비교에서 기존 6종과 신규 3종을 고른다. assets/scripts/vs-annual.js는 기업별 색을 고정하고 엔터 4사 막대와 숫자를 영업이익률로 통일한다. 순위 교차, 연도별 영업이익 격차, 매출 배수를 추가했다. 직접 선택·분기·최근 4분기·기타 비교는 기존 방식을 유지한다.
