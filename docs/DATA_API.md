@@ -43,6 +43,7 @@ changed = [p for p, digest in files.items() if previous.get(p) != digest]
 
 - generated_at은 목록 작성 UTC, checked_at_kst는 기존 상태 점검 한국 시각, base_commit은 조회 원본이다. datasets 각 원소의 name은 고유명, path는 파일 또는 규칙, files는 파일 수, fields는 관측한 기본 키다. 가변 티커·날짜 사전의 키는 열 이름으로 사용하지 않는다. schema_version은 읽기 계약, data_version은 경로와 해시 사전의 지문이다. 알려지지 않은 선택 필드는 무시한다. 필수 열의 형식·단위·의미가 바뀌면 버전을 올린다.
 - source는 출처 또는 작성기, updated는 원본에서 확인한 최종 갱신일, asof는 자료 기준일이다. first·last는 확인되는 일자 범위다. 한 시점 스냅샷에는 해당 시점만 있다. years·quarters는 [최초 회계표기, 최종 회계표기, 행 수], weeks는 주봉 범위다. 기업마다 기간이 다르며 회계연도와 달력연도가 다를 수 있다. 연도만으로 결산일을 만들지 않는다.
+- `rank`의 `asof`는 국내 현재 순위의 `cols.now.date`다. `market_asof.kr`과 `market_asof.us`는 각각 국내·미국 기준일이다. `first`와 `last`는 국내 연말 및 현재 순위의 날짜 범위다. 미국 순위만 갱신해도 파일의 `updated`는 바뀐다. 국내 날짜가 없으면 `asof`는 null이다. `delayed`는 국내 기준일과 상태 점검 대상일이 같을 때만 판정한다. 화면은 더 최신인 `data/mcap.json`을 대신 표시할 수 있다.
 - subjects는 역사적 보관분 포함 고유 식별자 수다. target은 명시된 목록 크기, collected는 목록과 일치한 종목 수 또는 관측 수, missing은 목록상 누락, coverage는 0~1 비율이다. 상장 전체를 분모로 간주하지 않는다. 국내 차트는 보관 파일 중 일봉 존재 비율이다. 미정 분모·미확인 상태는 null, state가 pending이면 아직 파일이 없다.
 - success는 최근 48시간 연결된 워크플로의 계측이 있는 성공 또는 확인된 실패, run은 실행 ID다. 작업 성공만으로 개별 필드의 수집을 보증하지 않는다. error·delayed는 증거가 있을 때만 판단하며 health는 기존 점검 결과다. checks는 그룹별 품질 항목이다. provisional·official은 임시·공식 여부, provisional_dates는 임시 시세 날짜, confirmed_days·last_confirmed는 공식 형식의 일수와 마지막 일자다. gaps는 등록된 휴장일을 제외한 평일 공백 후보이며 영업일 확정 목록으로 쓰지 않는다.
 
@@ -186,7 +187,7 @@ changed = [p for p, digest in files.items() if previous.get(p) != digest]
 | receipt_index | [`data/metadata/receipt_index.json`](../data/metadata/receipt_index.json) | 1 | 2024-03-31 ~ 2026-10-31 |
 | monthly_us | [`data/monthly_us.json`](../data/monthly_us.json) | 1 | — |
 | pol | [`data/pol.json`](../data/pol.json) | 1 | — |
-| rank | [`data/rank.json`](../data/rank.json) | 1 | — |
+| rank | [`data/rank.json`](../data/rank.json) | 1 | 국내 1995-12-27 ~ 2026-12-04 |
 | rank_global | [`data/rank_global.json`](../data/rank_global.json) | 1 | 2026-12-23 |
 | rank_half | [`data/rank_half.json`](../data/rank_half.json) | 1 | — |
 | rank_monthly | [`data/rank_monthly.json`](../data/rank_monthly.json) | 1 | — |

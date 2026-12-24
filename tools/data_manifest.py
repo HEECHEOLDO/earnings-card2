@@ -78,6 +78,24 @@ def iso(x):
         pass
 
 
+def rank_dates(payload, status):
+    """미국·환율 갱신으로 국내 순위가 최신으로 보이지 않게 한다."""
+    cols = payload.get("cols") or {}
+    current = cols.get("now") or {}
+    kr = iso(current.get("date"))
+    us = iso(current.get("us_date"))
+    history = [iso(col.get("date")) for col in cols.values()]
+    # 상태 점검 후 집계 파일이 먼저 바뀌면 이전 점검의 지연 판정을 옮기지 않는다.
+    delayed = None
+    if kr and iso(status.get("last")) == kr and status.get("status") in ("ok", "warn", "bad"):
+        delayed = status["status"] != "ok"
+    return dict(
+        asof=kr, market_asof={"kr": kr, "us": us}, delayed=delayed,
+        first=min(filter(None, history), default=None),
+        last=max(filter(None, history), default=None),
+    )
+
+
 def observations(tip, now):
     """확인한 공시 번호와 당시 커밋을 잇는다. 접수시각은 공시번호에서 만들지 않는다."""
     target = META / "receipt_index.json"
@@ -327,6 +345,8 @@ def build():
             obj["kr_files"] = len(recorded)
         if k == "data/metadata/receipt_index.json":
             obj["checks"]["references"] = len(d["versions"])
+        if k == "data/rank.json":
+            obj.update(rank_dates(d, status))
         if k == "data/cash.json":
             obj["asof"] = iso(d["asof"])
         if k == "data/metadata/usage.json":
