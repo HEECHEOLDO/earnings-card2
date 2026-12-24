@@ -11,6 +11,12 @@
 
 ## 기록
 
+### 2026-12-24 · Codex · 지연된 시총 순위 예약의 중복 수신 방지
+
+- main · [지킴이 기록](https://github.com/HEECHEOLDO/earnings-card2/commit/34e7081b)에 따라 [보충 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51564637904)이 12월 23일 금융위 순위를 95ea55b5로 게시했다. 이후 [늦게 시작한 예약](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51584085866)이 같은 자료 요청 중 연결 시간 초과로 실패했다. 외부 지연 자체의 원인은 미확인이다.
+- collect_rank.py는 정기 실행에서 직전 평일, 출처, 단위, 국내 두 시장과 합산 각 50곳의 순서·코드·금액·중복을 점검해 완전할 때만 현재 요청을 생략한다. 수동 정정, 과거 연말 보완과 누락 시 오류 보고를 유지한다. 예약·키·산식·자료는 변경하지 않았다.
+- 252ba890의 실제 rank.json과 동일한 시각·시간 초과 모의 시험에서 5회 요청 후 종료 1에서 0회 요청·종료 0으로 바뀌었다. 파일은 바이트 동일. tools/test_kr_market_v3.py 포함 프로젝트 191개 시험, JSON 17,127개·참조 16,206개(미사용 빈 차트 103160 유지), 실적 검사, 로컬 Chromium rank·vs 화면과 diff 통과. 화면 변경 없음. 운영 수집은 수동 실행하지 않아 다음 해당 정기 실행의 생략 여부는 미확인이다. 복구는 git revert 4831ef59로 후속 자료를 보존한다.
+
 ### 2026-12-24 · Codex · 국내 일봉 마감 검사와 수익률 차이 분류
 
 - 브랜치 `fix/kr-session-cutoff-1224` · 기준 `f44b9eeb`. [12월 24일 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51495954190)이 마감 전 13:42 KST에 [당일 일봉 2,662개](https://github.com/HEECHEOLDO/earnings-card2/commit/427f5c0f)를 게시했다. 삼성전자 파일만 보면 마감 후 수집도 생략한다. 종목별 최종 종가가 틀렸는지는 미확정이다.
