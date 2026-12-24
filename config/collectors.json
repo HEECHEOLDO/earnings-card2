@@ -17,9 +17,7 @@
   "collect_anchor_kr": [
     "data/anchor.json",
     "data/chart/kr",
-    "data/chart/idx",
-    "data/krx",
-    "logo/coin"
+    "data/krx"
   ],
   "collect_anchor_us": [
     "data/anchor.json"
@@ -34,13 +32,17 @@
   "collect_chart_us": [
     "data/chart/us",
     "data/chart/us_list.json",
-    "data/chart/idx",
     "data/returns.json",
-    "data/monthly_us.json",
-    "logo/coin"
+    "data/monthly_us.json"
   ],
   "collect_coins": [
-    "data/chart/idx",
+    "data/chart/idx/BTC.json",
+    "data/chart/idx/ETH.json",
+    "data/chart/idx/XRP.json",
+    "data/chart/idx/SOL.json",
+    "data/chart/idx/BNB.json",
+    "data/chart/idx/DOGE.json",
+    "data/chart/idx/ADA.json",
     "logo/coin"
   ],
   "collect_divstreak": [
@@ -65,6 +67,20 @@
   ],
   "collect_holders": [
     "data/holders"
+  ],
+  "collect_indices": [
+    "data/chart/idx/KOSPI.json",
+    "data/chart/idx/KOSDAQ.json",
+    "data/chart/idx/KOSPI200.json",
+    "data/chart/idx/SPX.json",
+    "data/chart/idx/IXIC.json",
+    "data/chart/idx/NDX.json",
+    "data/chart/idx/DJI.json",
+    "data/chart/idx/SOX.json",
+    "data/chart/idx/RUT.json",
+    "data/chart/idx/N225.json",
+    "data/chart/idx/HSI.json",
+    "data/chart/idx/SSEC.json"
   ],
   "collect_kr5": [
     "data/[0-9]?????.json",

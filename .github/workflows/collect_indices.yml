@@ -1,0 +1,33 @@
+# 두 시장의 기존 갱신 기회를 유지한다. 주가 게시가 끝나면 최신 main에서 지수만 처리한다.
+name: 주요 지수 수집
+on:
+  workflow_call:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: chart-indices-only
+  cancel-in-progress: false
+
+jobs:
+  indices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref == 'refs/heads/main' && github.event_name != 'push' && 'refs/heads/main' || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: 주요 시장 지수
+        run: python3 collect_chart_idx.py
+      - name: 지수만 게시
+        run: |
+          git add -- data/chart/idx
+          if git diff --staged --quiet; then echo "변경 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "주요 지수 갱신 $(TZ=Asia/Seoul date +%F)"
+          python3 -I tools/publish_data.py collect_indices
