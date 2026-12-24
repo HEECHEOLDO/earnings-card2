@@ -366,7 +366,7 @@
   "그록": {
    "slug": "grok",
    "q": "Grok",
-   "dev": "x.ai"
+   "dev": "X Corp"
   },
   "캔바": {
    "slug": "canva",
@@ -376,7 +376,8 @@
   "에이닷": {
    "slug": "adot",
    "q": "에이닷",
-   "dev": "SK Telecom"
+   "dev": "SK Telecom",
+   "none": true
   },
   "다글로": {
    "slug": "daglo",
