@@ -322,6 +322,81 @@
    "slug": "naverblog",
    "q": "네이버 블로그",
    "dev": "NAVER"
+  },
+  "챗GPT": {
+   "slug": "chatgpt",
+   "q": "ChatGPT",
+   "dev": "OpenAI"
+  },
+  "제미나이": {
+   "slug": "gemini",
+   "q": "Google Gemini",
+   "dev": "Google"
+  },
+  "클로드": {
+   "slug": "claude",
+   "q": "Claude by Anthropic",
+   "dev": "Anthropic"
+  },
+  "코파일럿": {
+   "slug": "copilot",
+   "q": "Microsoft Copilot",
+   "dev": "Microsoft"
+  },
+  "퍼플렉시티": {
+   "slug": "perplexity",
+   "q": "Perplexity",
+   "dev": "Perplexity"
+  },
+  "에이닷 전화": {
+   "slug": "adotphone",
+   "q": "에이닷 전화",
+   "dev": "SK Telecom"
+  },
+  "노션": {
+   "slug": "notion",
+   "q": "Notion",
+   "dev": "Notion"
+  },
+  "클로바노트": {
+   "slug": "clovanote",
+   "q": "클로바노트",
+   "dev": "NAVER"
+  },
+  "그록": {
+   "slug": "grok",
+   "q": "Grok",
+   "dev": "x.ai"
+  },
+  "캔바": {
+   "slug": "canva",
+   "q": "Canva",
+   "dev": "Canva"
+  },
+  "에이닷": {
+   "slug": "adot",
+   "q": "에이닷",
+   "dev": "SK Telecom"
+  },
+  "다글로": {
+   "slug": "daglo",
+   "q": "다글로",
+   "dev": "Actionpower"
+  },
+  "익시오": {
+   "slug": "ixio",
+   "q": "익시오",
+   "dev": "LG U"
+  },
+  "제미나이 노트북": {
+   "slug": "gemininotebook",
+   "q": "Gemini Notebook",
+   "dev": "Google"
+  },
+  "슬랙": {
+   "slug": "slack",
+   "q": "Slack",
+   "dev": "Slack"
   }
  }
 }
