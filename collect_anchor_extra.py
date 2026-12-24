@@ -35,6 +35,7 @@ import os
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+from kr_session import closed_day, price_rows
 
 KST = timezone(timedelta(hours=9))
 NAVER = ("https://api.finance.naver.com/siseJson.naver"
@@ -107,15 +108,11 @@ def naver_rows(code, start, end, frame):
         rows = json.loads(txt.strip().replace("'", '"'))
     except Exception:                         # noqa: BLE001
         return None, "형식 오류"
-    out = []
-    for r in rows[1:]:
-        try:
-            v = float(r[4])
-            if v > 0:
-                out.append((str(r[0])[:8], v))
-        except Exception:                     # noqa: BLE001
-            continue
-    out.sort()
+    if not isinstance(rows, list):
+        return None, "시세 목록 형식 오류"
+    out = price_rows(rows, start, end)
+    if out is None:
+        return None, "같은 날짜의 가격 충돌"
     return (out, None) if out else (None, "값 없음")
 
 
@@ -216,7 +213,8 @@ def main():
 
     # 기준일은 이미 들어 있는 종목들이 쓰는 날짜에 맞춘다.
     # 오늘 날짜로 잡으면 휴장일에 하루 어긋난다.
-    base = datetime.now(KST).date()
+    limit = closed_day(datetime.now(KST))
+    base = min(limit, datetime.strptime(kr["asof"], "%Y-%m-%d").date())
     log("기준일 %s · 기간 %s\n" % (base, spans))
 
     got, warns, fail = {}, [], []

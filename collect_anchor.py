@@ -52,6 +52,7 @@ import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+from kr_session import closed_day, price_rows
 
 from krx_close import add_today, krx_fix
 from data_checks import valid_chart, adjust_events
@@ -270,15 +271,11 @@ def naver_rows(code, start, end, frame):
         rows = json.loads(txt.strip().replace("'", '"'))
     except Exception:                         # noqa: BLE001
         return None, "형식 오류"
-    out = []
-    for r in rows[1:]:
-        try:
-            v = float(r[4])
-            if v > 0:
-                out.append((str(r[0])[:8], v))
-        except Exception:                     # noqa: BLE001
-            continue
-    out.sort()
+    if not isinstance(rows, list):
+        return None, "시세 목록 형식 오류"
+    out = price_rows(rows, start, end)
+    if out is None:
+        return None, "같은 날짜의 가격 충돌"
     if frame == "day":
         # 넥스트레이드(2025-03~) 뒤 네이버 일별 종가는 애프터마켓 마지막 체결가 → KRX 정규장 종가로 (krx_close.py)
         out = krx_fix(code, out)
@@ -398,6 +395,8 @@ def load_cache(base, fresh):
             c = json.load(f)
     except Exception:                         # noqa: BLE001
         return {}
+    if c.get("session_version") != 1:
+        return {}  # 이전 장중 수집 캐시는 마감 후 재사용 금지
     if c.get("base") != base.strftime("%Y-%m-%d"):
         log("캐시 기준일 %s ≠ 오늘 기준일 %s → 처음부터 받습니다"
             % (c.get("base"), base.strftime("%Y-%m-%d")))
@@ -409,12 +408,12 @@ def save_cache(base, done):
     os.makedirs(os.path.dirname(CACHE_KR), exist_ok=True)
     tmp = CACHE_KR + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
-        json.dump({"base": base.strftime("%Y-%m-%d"), "done": done},
+        json.dump({"session_version": 1, "base": base.strftime("%Y-%m-%d"), "done": done},
                   f, ensure_ascii=False, separators=(",", ":"))
     os.replace(tmp, CACHE_KR)                 # 저장 도중 끊겨도 캐시가 깨지지 않는다
 
 
-def collect_kr(codes, names, base, limit, fresh=False):
+def collect_kr(codes, names, base, limit, fresh=False, saved=None):
     """돌려주는 값: (items, 불일치 {code: [..]}, 제외 {code: 사유})"""
     todo = codes[:limit] if limit else codes
     done = load_cache(base, fresh)
@@ -451,6 +450,8 @@ def collect_kr(codes, names, base, limit, fresh=False):
     items, mism, skip = {}, {}, {}
     for code in todo:
         r = done.get(code) or {}
+        if saved is not None and r.get("chart"):
+            saved.add(code)
         if r.get("bad"):
             mism[code] = r["bad"]
         elif r.get("got"):
@@ -600,8 +601,47 @@ def fmt_won(v):
 
 # ---------------------------------------------------------------- 본체
 
+def kr_complete(target):
+    """한 종목의 장중 일봉만 보고 장 마감 후 수집까지 생략하지 않는다."""
+    day = target.isoformat()
+    try:
+        with open(OUT, encoding="utf-8") as stream:
+            kr = json.load(stream)["kr"]
+        if kr.get("close_checked") != day or kr.get("asof") != day:
+            return False
+        items = kr["items"]
+        codes = set(items) | set(kr.get("young", []))
+        if len(codes) < 1500:
+            return False
+        current = 0
+        unverified = set(kr.get("close_unverified", []))
+        stamp = int(target.strftime("%Y%m%d"))
+        for code in codes - unverified:
+            if not re.fullmatch(r"[0-9][0-9A-Z]{5}", code):
+                return False
+            try:
+                with open(os.path.join(CHART_DIR, code + ".json"), encoding="utf-8") as stream:
+                    chart = json.load(stream)
+                if not valid_chart(chart) or not chart.get("d") or chart["d"][-1][0] != stamp:
+                    continue
+                if code in items:
+                    value = items[code]["now"]
+                    if value["d"] != day or value["v"] != chart["d"][-1][1]:
+                        continue
+                current += 1
+            except (OSError, KeyError, ValueError, TypeError, IndexError, AttributeError):
+                continue
+        # 거래정지 등 소수의 미갱신은 허용한다. 미국 차트와 같은 98% 기준이다.
+        return current * 100 >= len(codes) * 98
+    except (OSError, KeyError, ValueError, TypeError, AttributeError):
+        return False
+
+
 def main():
     argv = sys.argv[1:]
+    if "--kr-complete" in argv:
+        print("skip=" + ("1" if kr_complete(closed_day(datetime.now(KST))) else "0"))
+        return
     if "--status" in argv:
         status()
         return
@@ -628,12 +668,18 @@ def main():
         except Exception:                     # noqa: BLE001
             log("!! --base 는 YYYY-MM-DD 형식이어야 합니다.")
             return
+    if not only_us:
+        cutoff = closed_day(datetime.now(KST))
+        if base > cutoff:
+            log("장 마감 전·휴일 기준일 조정 %s → %s" % (base, cutoff))
+            base = cutoff
     out = {"updated": base.strftime("%Y-%m-%d"), "spans": SPANS}
     halt = False
 
     if not only_us:
         codes = sorted(c for c in ret if re.fullmatch(r"\d[0-9A-Z]{5}", c))
-        items, mism, skip = collect_kr(codes, names, base, limit, "--fresh" in argv)
+        saved = set()
+        items, mism, skip = collect_kr(codes, names, base, limit, "--fresh" in argv, saved=saved)
 
         # 불일치를 '분할 배수' 와 '그 외' 로 나눈다
         split_codes = {c for c, b in mism.items() if any(is_split_ratio(x["ratio"]) for x in b)}
@@ -653,6 +699,13 @@ def main():
                      # 상장 1년 안 된 회사 — 기준점(1년 수익률)은 없지만 상장 뒤 차트는 있다 → 주가 탭에서 고를 수 있게
                      "young": sorted(c for c, w in skip.items() if str(w).startswith("기준점 없음")
                                      and usable_chart(c, base))}
+
+        # 공식 KRX 확정 여부와 별개로 이 일자까지 마감 후 조회했다는 표시.
+        if not limit and out["kr"]["asof"] == base.isoformat() and items:
+            out["kr"]["close_checked"] = base.isoformat()
+            # 저장을 보류한 차트는 날짜가 같아도 마감 전 시세일 수 있다.
+            eligible = set(items) | set(out["kr"]["young"])
+            out["kr"]["close_unverified"] = sorted(eligible - saved)
 
         reasons = {}
         for why in skip.values():
