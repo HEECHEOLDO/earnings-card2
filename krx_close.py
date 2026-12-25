@@ -15,6 +15,7 @@
 키: 환경변수 DATA_GO_KEY 또는 datago_key.txt (받기에만 필요. 고치기는 키 없이 된다)
 """
 import glob
+import hashlib
 import json
 import source_capture as capture
 import os
@@ -25,6 +26,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
 from pathlib import Path
 from kr_session import closed_day
 
@@ -132,6 +134,39 @@ def add_today(codes):
     return n
 
 
+@lru_cache(maxsize=1)
+def _reviewed_window():
+    """검토 자료가 없으면 종전 판단을 유지한다."""
+    path = Path(__file__).resolve().parent / "config" / "reviewed_kr_closes.json"
+    try:
+        review = json.loads(path.read_text(encoding="utf-8"))
+        days = review["days"]
+        if (len(days) == 12 and days == sorted(set(days))
+                and isinstance(review["sha256"], dict)):
+            return days, review["sha256"]
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return [], {}
+
+
+def _reviewed_days(code, rows, official):
+    """2026년 12월 대조한 일봉과 정규장 종가가 모두 일치할 때만 원화 단위를 인정한다."""
+    days, digests = _reviewed_window()
+    if code not in digests:
+        return set()
+    selected = set(days)
+    sample = [(d, v, official.get(d)) for d, v in rows if d in selected]
+    if [d for d, _, _ in sample] != days:
+        return set()
+    from data_checks import positive
+    if not all(positive(x) and x == int(x) for _, a, b in sample for x in (a, b)):
+        return set()
+    # 날짜·공급자 일봉·정규장 원본 중 한 값이라도 달라지면 적용하지 않는다.
+    pairs = [(d, int(a), int(b)) for d, a, b in sample]
+    digest = hashlib.sha256(json.dumps(pairs, separators=(",", ":")).encode("ascii")).hexdigest()
+    return selected if digest == digests[code] else set()
+
+
 def krx_fix(code, rows):
     """네이버 일별 [(YYYYMMDD, 값)] → 넥스트레이드 이후 날짜는 KRX 종가로 (수정주가 배수 반영)."""
     m = load().get(code)
@@ -153,6 +188,7 @@ def krx_fix(code, rows):
     if not idx:
         return rows
     out = list(rows)
+    reviewed = _reviewed_days(code, rows, m)
     f = 1.0                                   # 지금 구간의 배수 (KRX 원래 종가 ÷ 네이버 수정주가)
     for p in range(len(idx) - 1, -1, -1):
         i = idx[p]
@@ -171,6 +207,10 @@ def krx_fix(code, rows):
             if f != 1 and sum(km[rows[j][0]] == rows[j][1]
                               for j in idx[max(0, p - 4):p + 1]) >= 3:
                 f = 1.0
+            continue
+        # 다른 날짜의 배율 계산은 바꾸지 않고 확인된 날짜의 출력만 교체한다.
+        if rows[i][0] in reviewed:
+            out[i] = (rows[i][0], m[rows[i][0]])
             continue
         v = km[rows[i][0]] / f
         if abs(v / rows[i][1] - 1) < 0.15:    # 애프터마켓 차이는 보통 몇 % — 그 이상이면 다른 문제라 두고 본다

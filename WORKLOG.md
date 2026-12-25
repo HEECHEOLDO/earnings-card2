@@ -11,6 +11,14 @@
 
 ## 기록
 
+### 2026-12-25 · Codex · PR #5 작업 일지 충돌 해소 및 새 정규장 자료 대조
+
+- fix/kr-verified-closes-1224 · [PR #5](https://github.com/HEECHEOLDO/earnings-card2/pull/5)와 main da7d10a6의 WORKLOG.md 상단 충돌만 해소했다. 양쪽 기록을 보존했다. 기존 PR의 산식·검사·설정은 2f8a88a6과 동일하며 운영에 병합하지 않았다. 이 동기화의 기록을 되돌릴 때는 이 항목만 삭제하고 두 쪽의 기존 일지는 유지한다. PR 기능 자체의 복구 대상은 c80ce6ef다.
+- [정기 수집](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51611158154) 6d6cdc33 → [ce22ca58](https://github.com/HEECHEOLDO/earnings-card2/commit/ce22ca58). 12/23 정규장 2,882종목으로 임시본이 교체됐다. 12/24는 임시본이다. 12/7~22 동일 종목·일자 32,124건 중 31,958건 일치, 166건 차이. 아이텍 12/18은 자동으로 5,400원 일치. 기존 16종목 중 현재 15종목 76건이 보정 대상이며 나머지 차이 90건은 원인 미확정으로 유지한다. Pages 33개와 main 대조 일치.
+- 보관한 35종목의 동일한 장기 일봉으로 변경 전후 재생. 대상 192건 전부 정규장 일치. 12거래일 중 일봉 77건·주봉 11건 차이. 종전 구간 밖 변경 없음 검사는 새로 확정된 12/23의 후처리 결과 2건으로 실패했다. 두 건은 [069330](https://stockanalysis.com/quote/kosdaq/069330/history/) 1,132원과 [098070](https://stockanalysis.com/quote/kosdaq/098070/history/) 16,290원으로, 모두 운영 차트·정규장·Yahoo 종가 및 수정주가·Stock Analysis와 일치한다. 두 건 외 구간 밖 차이 0건 확인. 재생값과 운영값 구분, 원본 편집 없음.
+- 정규장 시험 10개, 프로젝트, JSON 17,349개·참조 16,206개, 실적 검사 통과. Chromium 모의 화면에서 PR 대상 16종목 × 4비율 저장 검사 64건과 한텍 4비율 전후 재생 통과. 7:5 한텍 미리보기 첫 15초 시간 초과 후 같은 코드로 75초 한도에서 통과. 468760 연간 수익률 4비율 통과. 별도 468760 주가 추이에서는 main에도 없는 logo/kr/468760.png를 요청해 네 비율에 404가 발생한다. 기존 종목명 표시 유지, 해당 로고 처리와 실기기는 범위 밖이다.
+- 468760은 12/22 기준 +0.24% 게시 상태. [Yahoo](https://finance.yahoo.com/quote/468760.KQ/history/)·[Stock Analysis](https://stockanalysis.com/quote/kosdaq/468760/history/)·정규장 자료에서 12/23 종가 2,115원, 2025/12/30 정규장 2,115원 대비 배당 제외 0.00%. [합병 철회](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900679) 및 [거래 재개](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900687) 확인. 12/24 공식본과 차기 국내 포함 정기 실행 및 PR 검토·병합 후 게시 확인 대기. 수동 수집 미실행.
+
 ### 2026-12-24 · Codex · 한·미 5대 지수 기간 수익률 가로 막대
 
 - main · 주가 추이에서 매번 5개 지수를 조합하지 않아도 되도록 코스피·코스닥·S&P 500·나스닥 종합·다우존스를 한 번에 고르고 기존 선과 승인된 가로 막대를 전환한다. price.html?indices=5&chart=bar&span=1y로 바로 열 수 있다. price.js와 이를 부르는 price.html·moves.html 버전, AI 목록 원본 config/tabs.json, 전용 검사 tools/line_sweep.js를 변경했다. 목록 출력물은 다음 정기 생성 때 갱신된다.
@@ -36,6 +44,16 @@
 - main · [지킴이 기록](https://github.com/HEECHEOLDO/earnings-card2/commit/34e7081b)에 따라 [보충 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51564637904)이 12월 23일 금융위 순위를 95ea55b5로 게시했다. 이후 [늦게 시작한 예약](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51584085866)이 같은 자료 요청 중 연결 시간 초과로 실패했다. 외부 지연 자체의 원인은 미확인이다.
 - collect_rank.py는 정기 실행에서 직전 평일, 출처, 단위, 국내 두 시장과 합산 각 50곳의 순서·코드·금액·중복을 점검해 완전할 때만 현재 요청을 생략한다. 수동 정정, 과거 연말 보완과 누락 시 오류 보고를 유지한다. 예약·키·산식·자료는 변경하지 않았다.
 - 252ba890의 실제 rank.json과 동일한 시각·시간 초과 모의 시험에서 5회 요청 후 종료 1에서 0회 요청·종료 0으로 바뀌었다. 파일은 바이트 동일. tools/test_kr_market_v3.py 포함 프로젝트 191개 시험, JSON 17,127개·참조 16,206개(미사용 빈 차트 103160 유지), 실적 검사, 로컬 Chromium rank·vs 화면과 diff 통과. 화면 변경 없음. 운영 수집은 수동 실행하지 않아 다음 해당 정기 실행의 생략 여부는 미확인이다. 복구는 git revert 4831ef59로 후속 자료를 보존한다.
+
+### 2026-12-24 · Codex · 정규장 자료 교체 후 차트 차이 검증과 16종목 보정안
+
+- 브랜치 `fix/kr-verified-closes-1224` · 기준 `3af40732`. [PR #2](https://github.com/HEECHEOLDO/earnings-card2/pull/2) 이후 [국내 종가 첫 예약 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51365284921)은 `ab4fad0e`에서 수신 후 동시 변경으로 게시 보류. [재시도](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51395307658)는 `77da9b25`에서 12일을 받고 `21c9ed6b` 게시 확인. 12월 23일분은 이후 [빈 응답](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51412638876)·[시간 초과](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51428318643)로 게시 단계 생략, 두 실행 사이 [예약 한 건](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51421742291)은 취소됐다.
+- 12월 7~11일, 14~18일, 21~22일의 정규장 파일은 임시 표시 없이 2,876~2,881종목, 총 34,541건이다. 수신 코드의 기준일·총건수 검사와 파일명, 코드, 양수 가격 및 교체 전후 범위를 확인했다. 원 응답은 미보관이다. 차트 대상 외 2,416건, 빅텐츠 12/22 일봉 1건 없음. 같은 종목·일자의 32,124건 중 31,957건 일치, 167건 차이. Pages에서 대상 16종목과 유진스팩10호 차트, 정규장·임시 파일, 수익률 등 32개가 main과 동일했다.
+- `krx_close.py`의 시간외 가격 차이를 조정 배율로 적용하거나 큰 차이를 그대로 두는 사례만 제한했다. `config/reviewed_kr_closes.json`은 16종목별로 날짜·네이버 일봉·정규장 원본 12쌍의 지문만 기록한다. 날짜순 [날짜 문자열, 정수 일봉, 정수 종가] 목록을 공백 없는 JSON으로 직렬화한 SHA-256이다. 어느 한 값이라도 달라지면 기존 산식을 유지하고, 일치할 때만 해당 구간의 원화 정규장 가격을 사용한다. 변경 전후 모두 다른 날짜의 배율 계산은 같다. 신규 호출이나 자동 생성 자료 수정 없음.
+- [금융위 주식시세](https://www.data.go.kr/data/15094808/openapi.do)와 보관한 야후·Stock Analysis 종가 및 조정종가 대조. 키네마스터 12/22는 [재조회](https://stockanalysis.com/quote/kosdaq/139670/history/)로 1,737원 확인, 총 192건 일치. 한텍 [네이버](https://api.finance.naver.com/siseJson.naver?symbol=098070&requestType=1&startTime=20061201&endTime=20261223&timeframe=day)·[야후](https://finance.yahoo.com/quote/098070.KQ/history/)·[Stock Analysis](https://stockanalysis.com/quote/kosdaq/098070/history/). TS트릴리온은 [12/7 병합 후 거래 재개](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204900659) 이후만 적용한다.
+- `tools/test_regular_close.py`에 추가한 회귀 검사 중 수정 전 2건 실패, 수정 후 10건 모두 통과. 35종목의 동일한 장기 일봉 재생에서 일봉 77건·주봉 11건이 바뀌고 대상 밖 변화 0건. 16종목 192건을 임시 폴더에 두 번 저장해 같은 결과 확인. 나머지 차이 90건은 기업행위·거래정지·시점 및 과거 급변에 따른 저장 보류 등을 구분해야 하므로 유지. 프로젝트 193개 시험, JSON 17,127개·참조 16,208개 문제 0, 실적 검사 및 diff 검사 통과. 미사용 빈 차트 103160 유지. Chromium 모의 휴대폰 폭 390px에서 동일 자료 한텍 차트 4비율 전후 PNG 확인, 빈 그림·문자 겹침 0건. 주가·그때 샀다면·수익률의 대표 화면 검사 4비율 통과. 실제 기기는 미검증이다.
+- [국내 포함 정기 수익률 수집](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51455648115)은 `df3b4fb7`에서 전체 수집 후 `55b8dfe4` 게시, 468760은 기준 대조 필요로 기존 값을 유지했다. 2025-12-30 정규장과 [야후](https://finance.yahoo.com/quote/468760.KQ/history/) 2,115원, 네이버 일봉 2,130원. [합병 철회](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900679)·[거래 재개](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900687) 이후 해당 구간 배율 변경 근거 없음. [Stock Analysis](https://stockanalysis.com/quote/kosdaq/468760/history/) 등과 12/22 종가 2,120원 확인. 원화 배당 제외 (2,120 ÷ 2,115 − 1) × 100 = +0.24%는 `191aa9b1`부터 이미 게시됐다. 12/23의 2,115원과 12/24의 2,125원은 정규장 원본 대기 중으로 기존 기준일 유지.
+- 운영 수동 수집은 하지 않았다. 보정은 별도 검토 후 병합·정기 수집·실제 게시·Pages 반영 확인이 필요하다. 원문이 달라지면 지문이 일치하지 않아 적용되지 않을 수 있다. 복구는 `git revert c80ce6ef`로 변경 코드·검사·설정만 되돌리고 후속 자료는 보존한다.
 
 ### 2026-12-24 · Codex · 국내 일봉 마감 검사와 수익률 차이 분류
 
