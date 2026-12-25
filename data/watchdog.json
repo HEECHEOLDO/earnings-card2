@@ -1,23 +1,6 @@
 {
- "checked": "2026-12-26 05:14",
- "rerun": [
-  {
-   "workflow": "collect_prices.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-25 18:00 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-25T09:12:58Z",
-   "last_ok": "2026-12-25T09:12:58Z"
-  },
-  {
-   "workflow": "collect_us.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-25 17:30 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-24T22:04:09Z",
-   "last_ok": "2026-12-24T22:04:09Z"
-  }
- ],
+ "checked": "2026-12-26 06:21",
+ "rerun": [],
  "succeeded": {
   "catalog.yml": "2026-12-25T16:32:07Z",
   "collect.yml": "2026-12-24T21:48:50Z",
@@ -29,22 +12,24 @@
   "collect_divstreak.yml": "2026-12-25T01:44:43Z",
   "collect_econ.yml": "2026-12-25T03:20:08Z",
   "collect_emp.yml": "2026-12-20T22:50:28Z",
-  "collect_flow.yml": "2026-12-25T18:43:25Z",
+  "collect_flow.yml": "2026-12-25T20:14:29Z",
   "collect_fx_kr.yml": "2026-12-25T16:41:21Z",
   "collect_global_rank.yml": "2026-12-25T02:45:38Z",
   "collect_holders.yml": "2026-12-25T01:24:46Z",
-  "collect_kr5.yml": "2026-12-25T18:43:27Z",
+  "collect_kr5.yml": "2026-12-25T20:25:45Z",
   "collect_krcorp.yml": "2026-12-25T01:50:28Z",
-  "collect_market.yml": "2026-12-25T17:54:21Z",
+  "collect_market.yml": "2026-12-25T20:55:57Z",
   "collect_mcap.yml": "2026-12-25T14:53:40Z",
+  "collect_prices.yml": "2026-12-25T09:12:58Z",
   "collect_rank.yml": "2026-12-25T12:08:34Z",
   "collect_seg_us.yml": "2026-12-23T03:29:30Z",
   "collect_statcounter.yml": "2026-12-21T07:14:58Z",
   "collect_unlisted.yml": "2026-12-25T18:43:28Z",
+  "collect_us.yml": "2026-12-25T20:15:31Z",
   "collect_us_ifrs.yml": "2026-12-21T00:41:40Z",
   "collect_us_mcap.yml": "2026-12-25T11:00:08Z",
   "collect_vc.yml": "2026-12-20T03:10:50Z",
-  "data_api.yml": "2026-12-25T18:43:29Z",
+  "data_api.yml": "2026-12-25T20:40:10Z",
   "flow_cum.yml": "2026-12-25T02:40:17Z",
   "health.yml": "2026-12-25T05:44:55Z",
   "logos_kr.yml": "2026-12-21T09:45:44Z",
@@ -61,7 +46,7 @@
    "why": "연달아 취소됨 — 시간 제한에 걸리는지 확인 필요 (2026-12-25T19:27:19Z)",
    "reruns_today": 0,
    "last": "2026-12-25T19:27:19Z",
-   "last_ok": "2026-12-25T15:11:07Z"
+   "last_ok": "2026-12-25T17:22:21Z"
   }
  ],
  "total": 36
