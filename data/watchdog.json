@@ -1,52 +1,101 @@
 {
- "checked": "2026-12-25 05:19",
+ "checked": "2026-12-25 09:19",
  "rerun": [
   {
-   "workflow": "collect_prices.yml",
+   "workflow": "collect_anchor_us.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-24 18:00 UTC 예정)",
+   "why": "예약 실행 빠짐 (12-24 22:30 UTC 예정)",
    "reruns_today": 0,
-   "last": "2026-12-24T08:59:56Z",
-   "last_ok": "2026-12-24T08:59:56Z"
+   "last": "2026-12-24T02:50:41Z",
+   "last_ok": "2026-12-24T02:50:41Z"
   },
   {
-   "workflow": "collect_us.yml",
+   "workflow": "collect_chart_us.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-24 17:30 UTC 예정)",
+   "why": "예약 실행 빠짐 (12-24 22:10 UTC 예정)",
    "reruns_today": 0,
-   "last": "2026-12-23T21:59:52Z",
-   "last_ok": "2026-12-23T21:59:52Z"
+   "last": "2026-12-24T11:23:39Z",
+   "last_ok": "2026-12-24T11:23:39Z"
+  },
+  {
+   "workflow": "collect_coins.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-24 21:17 UTC 예정)",
+   "reruns_today": 1,
+   "last": "2026-12-24T18:50:04Z",
+   "last_ok": "2026-12-24T18:50:04Z"
+  },
+  {
+   "workflow": "collect_divstreak.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-24 21:43 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-24T01:50:51Z",
+   "last_ok": "2026-12-24T01:50:51Z"
+  },
+  {
+   "workflow": "collect_global_rank.yml",
+   "status": "rerun",
+   "why": "전 세계 자산 순위 2026-12-24 (있어야 할 날 2026-12-25)",
+   "reruns_today": 0,
+   "last": "2026-12-24T02:55:12Z",
+   "last_ok": "2026-12-24T02:55:12Z"
+  },
+  {
+   "workflow": "collect_holders.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-24 21:17 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-24T01:31:44Z",
+   "last_ok": "2026-12-24T01:31:44Z"
+  },
+  {
+   "workflow": "collect_krcorp.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-24 21:47 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-24T01:55:11Z",
+   "last_ok": "2026-12-24T01:55:11Z"
+  },
+  {
+   "workflow": "collect_us_mcap.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-24 22:30 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-24T10:52:16Z",
+   "last_ok": "2026-12-24T10:52:16Z"
+  },
+  {
+   "workflow": "flow_cum.yml",
+   "status": "rerun",
+   "why": "예약 실행 빠짐 (12-24 22:23 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-24T02:49:52Z",
+   "last_ok": "2026-12-24T02:49:52Z"
   }
  ],
  "succeeded": {
   "catalog.yml": "2026-12-24T16:27:25Z",
-  "collect.yml": "2026-12-23T21:47:58Z",
+  "collect.yml": "2026-12-24T21:48:50Z",
   "collect_anchor_kr.yml": "2026-12-24T20:18:34Z",
-  "collect_anchor_us.yml": "2026-12-24T02:50:41Z",
   "collect_assets.yml": "2026-12-21T07:17:49Z",
   "collect_cash.yml": "2026-12-24T16:25:54Z",
-  "collect_chart_us.yml": "2026-12-24T11:23:39Z",
-  "collect_coins.yml": "2026-12-24T18:50:04Z",
-  "collect_divstreak.yml": "2026-12-24T01:50:51Z",
   "collect_econ.yml": "2026-12-24T04:43:09Z",
   "collect_emp.yml": "2026-12-20T22:50:28Z",
-  "collect_flow.yml": "2026-12-24T18:50:33Z",
+  "collect_flow.yml": "2026-12-24T20:18:35Z",
   "collect_fx_kr.yml": "2026-12-24T16:38:39Z",
-  "collect_global_rank.yml": "2026-12-24T02:55:12Z",
-  "collect_holders.yml": "2026-12-24T01:31:44Z",
-  "collect_kr5.yml": "2026-12-24T18:44:48Z",
-  "collect_krcorp.yml": "2026-12-24T01:55:11Z",
-  "collect_market.yml": "2026-12-24T17:54:19Z",
+  "collect_kr5.yml": "2026-12-24T20:28:38Z",
+  "collect_market.yml": "2026-12-24T20:54:20Z",
   "collect_mcap.yml": "2026-12-24T14:55:34Z",
+  "collect_prices.yml": "2026-12-24T22:35:50Z",
   "collect_rank.yml": "2026-12-24T14:26:46Z",
   "collect_seg_us.yml": "2026-12-23T03:29:30Z",
   "collect_statcounter.yml": "2026-12-21T07:14:58Z",
-  "collect_unlisted.yml": "2026-12-24T18:44:49Z",
+  "collect_unlisted.yml": "2026-12-24T21:23:20Z",
+  "collect_us.yml": "2026-12-24T22:04:09Z",
   "collect_us_ifrs.yml": "2026-12-21T00:41:40Z",
-  "collect_us_mcap.yml": "2026-12-24T10:52:16Z",
   "collect_vc.yml": "2026-12-20T03:10:50Z",
-  "data_api.yml": "2026-12-24T18:44:51Z",
-  "flow_cum.yml": "2026-12-24T02:49:52Z",
+  "data_api.yml": "2026-12-24T20:43:54Z",
   "health.yml": "2026-12-24T05:53:15Z",
   "logos_kr.yml": "2026-12-21T09:45:44Z",
   "logos_private.yml": "2026-12-22T03:56:45Z",
