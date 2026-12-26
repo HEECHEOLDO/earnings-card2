@@ -407,8 +407,12 @@ def status(lst):
 
 
 def sync_meta(lst):
+    # 두 목록에 있는 회사도 단독 실행과 정기 실행의 표시명·검색어가 같아야 한다.
+    # 재무 원본과 감사보고서의 codes, basis는 그대로 둔다.
+    preferred = {row["code"]: row for row in U.load_list()}
     n = 0
-    for x in lst:
+    for item in lst:
+        x = preferred.get(item["code"], item)
         path = os.path.join(OUT, x["code"] + ".json")
         d = U.jload(path, None)
         if not d or d.get("source") != "audit":
@@ -499,7 +503,7 @@ def main():
         try:
             data, notes = collect_one(x, None if args else U.jload(path, None))   # 이름을 지정하면 보고서를 모두 다시 읽는다
         except Exception as e:                # noqa: BLE001
-            log("! 예외: %r" % e)
+            log("! 예외: %s" % type(e).__name__)
             failed[x["code"]] = {"name": x["name"], "reason": "예외 %s" % type(e).__name__,
                                  "date": U.today()}
             continue

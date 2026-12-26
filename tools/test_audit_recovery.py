@@ -26,6 +26,17 @@ def statement(current, previous=None, unit="원", consolidated=False):
 
 
 class Recovery(unittest.TestCase):
+    def test_metadata_has_same_owner_in_both_jobs(self):
+        company = dict(code="01547845", name="당근", sector="플랫폼", brand="당근마켓, 당근페이")
+        old = dict(company, source="audit", annual=[dict(p=2025)])
+        alternate = dict(company, name="당근마켓", brand="당근마켓", sector="플랫폼·앱")
+        with patch.object(unlisted, "load_list", return_value=[company]), \
+             patch.object(unlisted, "jload", return_value=old), \
+             patch.object(unlisted, "jsave") as write:
+            self.assertEqual(audit.sync_meta([alternate]), 0)
+            write.assert_not_called()
+
+
     def test_notes_and_no_prior_year(self):
         cur, prev, _ = audit.parse(statement("2,537,308,500"))
         self.assertEqual(cur["rev"], 2537308500)
