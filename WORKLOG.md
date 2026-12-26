@@ -11,6 +11,15 @@
 
 ## 기록
 
+### 2026-12-26 · Codex · 기업 재무 175~183번, 실적 차트 로딩 복구
+
+- main · [승인 시안](https://github.com/HEECHEOLDO/earnings-card2/tree/preview-cards-1226) 21·25·26·34·40·43·45·46·67 순서로 9장 추가. 기존 ID 고정, ‘신규’ 검색 21→30장. infographic.html, assets/scripts/infographic-stories*.js, tools/check_finance_cards.js, [출처와 산식](docs/finance-sources.html). 175번은 10년 최고 표현 제외, 177·179·183번은 독립 확인한 2023~2025년 사용. 181번은 2015-12-30 수정주가가 서로 다른 네이버 제외(131,786원과 131,600원). 12/24 하나은행 고시 조회 1,340.20원과 저장 1,339.50원의 시점 차이 미확정으로 환산 4장 포함 30장 보류. 환율·원본 수동 수정 없음.
+- [저장본](https://github.com/HEECHEOLDO/earnings-card2/tree/ef20d1de6/data)과 네이버 확정 연간 영업이익 23건·배당 20건 비교. Yahoo의 양년 말 종가로 4사 연간수익률 검산, 과거 매수가 5개 대조. 미국 5사 13개 연간 배당은 SEC 10-K와 일치, 별도 배당 내역과 주당 차이 최대 0.0017달러(건별 소수 셋째 자리 반올림). 코스피는 네이버·Yahoo 2거래일 대조, 정규장 2,879종목 재집계 955 상승·1,650 하락·274 보합. 038060 가격 기준 변경은 수정주가로 확인했다.
+- 수집 기간이 지나면 과거 주봉·분기 등이 빠지는 상황을 모의 재현하고, 보관 범위 밖에서만 검증 시점의 GitHub 원본으로 보완했다. 보관 URL 10개 대조, 결측·단위·사분면 중복·기간 경계·보관 원본 실패 검사. 외부 금융 API 호출 추가 없음.
+- index.html·us.html·unlisted.html의 Chart.js 외부 주소를 차단하면 표 0행과 PNG 비활성 재현. 공식 npm 무결성 및 [동일 버전](https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js) 바이트 확인 후 assets/vendor/chart.js-4.4.1에 MIT 허가문과 함께 탑재. tools/site_check.js·line_sweep.js·check_reliability.js 모의 차트 제거, docs/development.md 갱신. 차단 상태에서도 000660·AAPL·00100090 표 11·10·10행, PNG 활성화. 같은 난수로 배경 질감을 고정한 정상 CDN 대비 세 PNG의 SHA-256 모두 일치.
+- check_project.py 통과(화면 21, Python 242, JS 56), validate_data.py JSON 18,334·참조 16,209 문제 0(기존 미사용 빈 103160), check_earnings.js·check_finance_cards.js 183장·check_reliability.js 42건 통과. site_check.js 16탭 문제 0, guru 영문 티커 주의 1. 세 실적 화면과 인포그래픽 13장(154·156·171·174·175~183)의 4:5·1:1·7:5·16:9 검사 문제 0, 추가 9장 PNG 육안 확인, 176번 네 비율 저장. Chromium 320·390·768·1440px 검색·실패 재시도 확인. 실기기 Safari와 미래 정기 수집은 미검증. AI 목록은 정기 갱신 대상.
+- 복구는 실적 로딩 git revert 7a72c8d5b, 특집 카드 git revert 89fb89304. 자동 수집·기존 자료 및 별도 종가 PR #5 변경 없음.
+
 ### 2026-12-26 · Codex · 기업 재무 154~174번, 검색과 수집 자료 보존
 
 - main · [검색 전](https://raw.githubusercontent.com/HEECHEOLDO/earnings-card2/preview-cards-1226/search-before.png) · [검색 후](https://raw.githubusercontent.com/HEECHEOLDO/earnings-card2/preview-cards-1226/search-after.png) · [시안 목록](https://github.com/HEECHEOLDO/earnings-card2/tree/preview-cards-1226). 사용자 요청에 따라 이전 153개 번호와 보관함을 유지하고 신규 21장을 추가했다. 원 시안 번호 순서는 01·02·05·07·09·11·12·13·15·16·17·19·23·24·37·38·39·47·50·64·65. 155·167·173번은 독립 확인된 2023~2025년으로 범위를 제한했다. 168~170번은 세전 가정 계산이다.
