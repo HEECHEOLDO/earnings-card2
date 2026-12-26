@@ -11,6 +11,16 @@
 
 ## 기록
 
+### 2026-12-26 · Codex · 현금·미국 일봉 게시 중단과 현금 수집 실패 처리
+
+- main · [현금·순현금](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51885337117)과 [해외 주가 추이](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51889844968)는 각각 러너에서 1개와 113개 파일을 커밋했지만 수집 중 다른 Python 파일이 바뀌어 게시가 중단됐다. 해외 일봉 1,688개 중 이력 조회 1,674개, 실패·보류 14개. 이 두 실행의 결과는 main에 올라가지 않았다.
+- tools/publish_data.py와 tools/test_publish_data.py. 두 작업에 한정해 collect_audit.py·collect_fx_kr.py 및 해당 단위 검사 2개의 변경을 구분한다. 그 밖의 Python 코드·공통 설정·해당 워크플로 변경, 같은 데이터 충돌은 계속 차단한다. 보류 시 관련 경로를 표시한다. 임시 Git 원격에서 동일 변경 조합의 게시 중단 2건을 재현한 뒤 수정 후 두 건 모두 통과. 공통·동기화 파일 혼합 시 중단, 실행 의존성·다른 작업의 기존 차단 규칙까지 5건 통과. 전체 수집기에 적용한 예외가 아니다.
+- collect_cash.py·tools/test_cash_recovery.py 및 docs/development.md. OpenDART 조회 실패 후 별도나 과거 자료를 선택하거나 확인일을 앞당길 수 있었다. 정상 미조회(013)만 다음 순서로 진행한다. 실패·보고서 불일치·같은 기간 연결→별도 변경·기간 후퇴 시 보존한다. 재시도도 남은 호출 예산 이내로 제한하고 정상 직렬화 후 파일 교체. 산식·워크플로·기존 예산·키 변경 없음. 실제 저장 행과 모의 응답 상태로 오프라인 비교, 수정 전 실패한 6개 조건과 추가 검사를 포함한 8개 테스트 통과. 실제 API 재수집은 하지 않았다.
+- 수정 전 저장본 2026-12-25 기준 현금 자료 2,462개사(연결 1,996·별도 466)와 전기말 2,441개 행에서 날짜·금액 범위·자산 및 부채 상한 검사 통과. 보유한 OpenDART 추출 자료 중 같은 종목·회계기간·재무제표 구분·통화의 509개사 현금및현금성자산은 0.05억 원 이내 일치. 동일 공시 내 대조이며 1,953개사는 금액 원문 대조 미실시. 열람 가능한 10개 저장본의 같은 기준 인접 행 22,158쌍에서 기간 후퇴·동일 기간 연결→별도 건수 0. 과거 데이터 오류로 단정하지 않았다.
+- 최종 check_project.py 208건, check_earnings.js, check_finance_cards.js 183장, validate_data.py JSON 18,334개·참조 16,209개 통과(미사용 빈 103160 유지). 현금 관련 cashtop·netcash·cashco·cashmap 선택지와 표본 14개 × 네 비율 문제 0. [앞선 화면 배포](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51896008359) 운영 파일 8개 일치, Chromium 390px 운영 화면에서 175~183번과 세 실적 탭 확인. 실기기 미확인.
+- [기존 정기 수집](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51889702258)이 끝날 때까지 수집기 반영을 미뤘다. 기존 코드에서 ebf16829d 게시 성공. 2,871회 호출, 2,462개사 중 299개사의 확인일 갱신. 보고기간·금액 변경 0건, 검산 어긋남 185건은 신규 수치 미채택. 갱신 후 동일 기준 공시 추출 509건 일치, 11개 저장본 24,620쌍의 기간·연결 후퇴 0건.
+- 실제 수정본의 정기 실행과 재수집 결과는 별도 확인이 필요하다. 실패분 수동 재실행·자동 생성 파일 편집은 하지 않았다. 복구는 현금 처리 git revert ee1a2962a, 게시 정책 git revert acb0ad29d를 각각 사용하고 docs/development.md의 해당 설명을 맞춘다.
+
 ### 2026-12-26 · Codex · 기업 재무 175~183번, 실적 차트 로딩 복구
 
 - main · [승인 시안](https://github.com/HEECHEOLDO/earnings-card2/tree/preview-cards-1226) 21·25·26·34·40·43·45·46·67 순서로 9장 추가. 기존 ID 고정, ‘신규’ 검색 21→30장. infographic.html, assets/scripts/infographic-stories*.js, tools/check_finance_cards.js, [출처와 산식](docs/finance-sources.html). 175번은 10년 최고 표현 제외, 177·179·183번은 독립 확인한 2023~2025년 사용. 181번은 2015-12-30 수정주가가 서로 다른 네이버 제외(131,786원과 131,600원). 12/24 하나은행 고시 조회 1,340.20원과 저장 1,339.50원의 시점 차이 미확정으로 환산 4장 포함 30장 보류. 환율·원본 수동 수정 없음.
