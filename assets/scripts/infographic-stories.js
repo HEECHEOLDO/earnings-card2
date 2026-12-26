@@ -1,4 +1,4 @@
-// 검증된 2025 결산 특집. 번호는 153개 기존 카드 뒤에 부여하며 시안 번호와 분리한다.
+// 기간별 검증 특집. 번호는 153개 기존 카드 뒤에 부여하며 시안 번호와 분리한다.
 (function () {
   'use strict';
   const specs = [
@@ -86,6 +86,57 @@
       'bump',
     ],
     [65, '기업 맞대결', '삼성전자 vs SK하이닉스', '분기별 영업이익률', '005930 000660', 'radar'],
+    [21, '이익의 반전', '유한양행의 엇갈린 성적', '영업이익과 주가의 전년 대비 변화', '000100', 'split'],
+    [
+      25,
+      '이익의 반전',
+      '주가와 실적의 네 갈래',
+      '주가와 영업이익은 같이 움직일까?',
+      '000100 003490 011200 003230',
+      'quad',
+    ],
+    [
+      26,
+      '이익의 반전',
+      '3년 내내 영업흑자',
+      '영업이익이 가장 컸던 해는?',
+      '005930 005380 000270 035420 033780',
+      'matrix',
+    ],
+    [34, '증시의 하루', '코스피는 올랐는데', '국내 하락 종목이 더 많았던 날', '', 'ring'],
+    [
+      40,
+      '배당의 변화',
+      '2년 연속 배당 인상',
+      '국내 5사의 주당 배당금',
+      '009450 030190 049720 009970 003300',
+      'dumb',
+    ],
+    [
+      43,
+      '배당의 변화',
+      '코로나 첫해에도 배당 인상',
+      '미국 4사의 주당 배당금 증가율',
+      'KO PEP JNJ MCD',
+      'bars',
+    ],
+    [
+      45,
+      '배당 계산',
+      '2015년 말에 샀다면',
+      '매수가 대비 2025년 세전 배당금',
+      '005930 000660 005380 000270 033780',
+      'bars',
+    ],
+    [46, '배당의 변화', '배당왕의 인상 속도', '5년간 주당 배당금 연평균 증가율', 'PG KO PEP JNJ', 'bars'],
+    [
+      67,
+      '기업 맞대결',
+      '같은 3년, 다른 궤적',
+      '4개사 연간 영업이익 추이',
+      '005930 005380 000270 035420',
+      'small',
+    ],
   ];
   const names = {
     '005930': '삼성전자',
@@ -99,6 +150,18 @@
     '012330': '현대모비스',
     '009540': 'HD한국조선해양',
     352820: '하이브',
+    '000100': '유한양행',
+    '003490': '대한항공',
+    '011200': 'HMM',
+    '003230': '삼양식품',
+    '033780': 'KT&G',
+    '009450': '경동나비엔',
+    '030190': 'NICE평가정보',
+    '049720': '고려신용정보',
+    '009970': '영원무역홀딩스',
+    '003300': '한일홀딩스',
+    JNJ: '존슨앤드존슨',
+    PG: 'P&G',
     AAPL: '애플',
     AMZN: '아마존',
     GOOGL: '알파벳',
@@ -152,6 +215,10 @@
     return r[0];
   }
   const firm = (k) => /^\d{6}$/.test(k);
+  // 확인된 기간이 수집기의 보관 범위 밖으로 밀려났을 때만 사용한다.
+  // 응답 실패나 기간 중간의 누락은 이전 값으로 숨기지 않는다.
+  const archive =
+    'https://raw.githubusercontent.com/HEECHEOLDO/earnings-card2/ef20d1de6e78208a50416c9928cabc95d014f9e5/data/';
   async function build(spec, read, image) {
     const { ref, keys, title, sub, kind } = spec;
     const docs = {},
@@ -169,9 +236,30 @@
           ensure(
             d.currency === 'USD' &&
               d.unit === '백만달러' &&
-              d.fye === ({ AAPL: 9, NVDA: 1, MSFT: 6, SBUX: 9 }[k] || 12),
+              d.fye === ({ AAPL: 9, NVDA: 1, PG: 6, MSFT: 6, SBUX: 9 }[k] || 12),
           );
-        docs[k] = d;
+        if (ref === 5 && d.annual.length >= 10 && d.annual.every((r) => r.p > 2016)) {
+          const old = await read(archive + 'us/' + k + '.json');
+          ensure(
+            old?.code === k &&
+              old.cik === d.cik &&
+              old.currency === d.currency &&
+              old.unit === d.unit &&
+              old.fye === d.fye,
+          );
+          const prefix = old.annual.filter((r) => r.p < Math.min(...d.annual.map((a) => a.p)));
+          docs[k] = { ...d, annual: [...prefix, ...d.annual] };
+        } else if (
+          [1, 65].includes(ref) &&
+          d.quarterly.length >= 10 &&
+          d.quarterly.every((r) => r.y * 4 + r.q > 2025 * 4 + 1)
+        ) {
+          const old = await read(archive + k + '.json');
+          ensure(old?.code === k && old.fy_end === 12 && !old.calendar_change && !old.noRev);
+          const start = Math.min(...d.quarterly.map((r) => r.y * 4 + r.q));
+          const prefix = old.quarterly.filter((r) => r.y === 2025 && r.y * 4 + r.q < start);
+          docs[k] = { ...d, quarterly: [...prefix, ...d.quarterly] };
+        } else docs[k] = d;
         img[k] = logo;
       }),
     );
@@ -189,6 +277,12 @@
       if (firm(k) && docs[k].quarterly.filter((r) => r.y === y).length >= 4)
         ensure(Math.abs(quarters(k, field, y).reduce((a, b) => a + b, 0) - a) <= 0.251);
       return a;
+    }
+    // 주당배당금은 결산 공시의 연간 단위다. 개별 분기 손익처럼 합산하지 않는다.
+    function dividend(k, y) {
+      const r = one(docs[k].annual, (a) => a.p === y);
+      ensure(Number.isFinite(r.dps_adj) && r.dps_adj > 0 && Number.isFinite(r.dps) && r.dps > 0);
+      return r.dps_adj;
     }
     const op = (k) => val(k),
       rev = (k) => val(k, 'rev'),
@@ -297,6 +391,50 @@
         v = both(keys.map((k) => [op(k), ni(k)]));
         ensure(v.series.flat().every((n) => n > 0));
         break;
+      case 21:
+      case 25: {
+        const returns = await read('./data/returns.json');
+        const pairs = keys.map((k) => {
+          const item = returns?.items?.[k],
+            prior = val(k, 'op', 2024),
+            price = item?.years?.['2025'];
+          ensure(
+            item?.market === 'KR' &&
+              item.asof >= '2025-12-30' &&
+              prior > 0 &&
+              Number.isFinite(price) &&
+              price !== 0 &&
+              price >= -100,
+          );
+          const change = (op(k) / prior - 1) * 100;
+          ensure(change !== 0);
+          return [names[k], change, price, k];
+        });
+        if (ref === 21) {
+          const [, a, b] = pairs[0];
+          ensure(a > 0 && b < 0);
+          v = [
+            ['영업이익 증가율', a],
+            ['연간 주가 등락률', b],
+          ];
+        } else {
+          ensure(new Set(pairs.map(([, a, b]) => Math.sign(a) * 2 + Math.sign(b))).size === 4);
+          v = pairs;
+        }
+        src = '2025년 전년 대비 기준';
+        break;
+      }
+      case 26:
+      case 67:
+        v = keys.map((k) => {
+          const values = years.map((y) => val(k, 'op', y));
+          ensure(
+            values.every((a) => a > 0) && values.filter((n) => n === Math.max(...values)).length === 1,
+          );
+          return [names[k], values, k];
+        });
+        src = '2023~2025년 결산 기준';
+        break;
       case 23:
         v = keys.map((k) => [names[k], rev(k), op(k), k]);
         for (const n of [1, 2]) ensure(new Set(v.map((a) => a[n])).size === v.length);
@@ -309,6 +447,84 @@
         ensure(v[0][1] < 0 && Math.abs(v[0][1]) < v[2][1] * 0.34 && Math.round(v[2][1] / 10000) === 47);
         src = '2023~2025년 결산 기준';
         break;
+      case 34: {
+        const [index, market] = await Promise.all([
+          read('./data/chart/idx/KOSPI.json'),
+          read('./data/market/breadth.json'),
+        ]);
+        ensure(index?.u === 'PT' && market?.cols?.slice(0, 4).join(',') === 'date,adv,dec,flat');
+        const prices =
+          index.d.length >= 200 && index.d.every((r) => r[0] > 20261215)
+            ? await read(archive + 'chart/idx/KOSPI.json')
+            : index;
+        ensure(prices?.u === 'PT');
+        const [a, b] = [20261215, 20261216].map((day) => one(prices.d, (r) => r[0] === day)[1]);
+        const [, up, down, flat] = one(market.days, (r) => r[0] === 20261216);
+        ensure(
+          [a, b].every(Number.isFinite) &&
+            b > a &&
+            a > 0 &&
+            [up, down, flat].every((n) => Number.isSafeInteger(n) && n > 0) &&
+            down > up,
+        );
+        v = [
+          ['하락', down],
+          ['상승', up],
+          ['보합', flat],
+        ];
+        hero = '+' + ((b / a - 1) * 100).toFixed(1) + '%';
+        src = '2026.12.16 기준';
+        break;
+      }
+      case 40:
+        v = keys.map((k) => {
+          const [a, b, d] = years.map((y) => dividend(k, y));
+          ensure(a < b && b < d);
+          return [names[k], a, d, k];
+        });
+        src = '2023~2025년 결산 기준';
+        break;
+      case 43:
+      case 46: {
+        const kings = ref === 46 ? (await read('./data/us_divstreak.json'))?.kings : null;
+        v = keys
+          .map((k) => {
+            if (ref === 46) ensure(Number.isInteger(kings?.[k]?.n) && kings[k].n >= 50);
+            const ratio =
+              ref === 43
+                ? dividend(k, 2020) / dividend(k, 2019)
+                : (dividend(k, 2025) / dividend(k, 2020)) ** 0.2;
+            const n = (ratio - 1) * 100;
+            ensure(n > 0);
+            return row(k, n, (ref === 43 ? '+' : '') + n.toFixed(1) + '%');
+          })
+          .sort((a, b) => b[1] - a[1]);
+        src = ref === 43 ? '2020년 전년 대비 기준' : '2020~2025년 결산 기준';
+        break;
+      }
+      case 45: {
+        v = await Promise.all(
+          keys.map(async (k) => {
+            const chart = await read('./data/chart/kr/' + k + '.json');
+            ensure(chart?.u === 'KRW');
+            let prices = chart;
+            if (chart.w.length >= 500 && chart.w.every((r) => r[0] > 20151230)) {
+              // 보관 종가와 이후 분할로 재조정한 배당을 혼용하지 않는다.
+              const r = one(docs[k].annual, (a) => a.p === 2025);
+              ensure(r.dps === r.dps_adj);
+              prices = await read(archive + 'chart/kr/' + k + '.json');
+              ensure(prices?.u === 'KRW');
+            }
+            const close = one(prices.w, (r) => r[0] === 20151230)[1];
+            ensure(Number.isFinite(close) && close > 0);
+            const n = (100 * dividend(k, 2025)) / close;
+            return row(k, n, n.toFixed(1) + '%');
+          }),
+        );
+        v.sort((a, b) => b[1] - a[1]);
+        src = '2015년 말 매수 · 2025년 배당 기준';
+        break;
+      }
       case 37:
       case 38:
       case 39:
@@ -387,13 +603,23 @@
       ks: keys,
       names: keys.map((k) => names[k]),
       hero,
-      center: '아이폰',
+      center: ref === 34 ? '코스피' : '아이폰',
+      years,
       pics: keys,
     };
     return {
       fn: 'finance',
       src,
-      info: src + ' · ' + (ref >= 37 && ref <= 39 ? '배당 일정·재투자·세금 제외' : '연간 결산 비교'),
+      info:
+        src +
+        ' · ' +
+        ({
+          21: '배당 제외 수정주가',
+          25: '배당 제외 수정주가',
+          34: '국내 상장 종목 집계',
+          45: '세전 · 재투자 제외',
+          46: '기업별 결산월 기준',
+        }[ref] || (ref >= 37 && ref <= 39 ? '배당 일정·재투자·세금 제외' : '연간 결산 비교')),
       o: { keys, img, id: spec.id, story, h1: title + ' / ' + sub },
     };
   }

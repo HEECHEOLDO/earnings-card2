@@ -323,19 +323,20 @@
     function ring() {
       let a = -pi / 2,
         total = v.reduce((t, k) => t + k[1], 0),
-        cols = [B, T, Y];
+        cols = id === 34 ? [B, R, G] : [B, T, Y];
+      if (id === 34) txt('국내 상장 종목', 598, 457, 35, G);
 
       v.forEach(([t, n], i) => {
-        let y = 515 + i * 165,
+        let y = (id === 34 ? 572 : 515) + i * 165,
           b = a + (pi * 2 * n) / total;
         arc(321, 730, 184, a + 0.008, b - 0.008, cols[i], 74);
         a = b;
         circle(604, y, 12, cols[i]);
         txt(t, 635, y, 42, W);
-        right(((n / total) * 100).toFixed(1) + '%', 984, y + 60, 51, cols[i]);
+        right(id === 34 ? num(n) + '종목' : ((n / total) * 100).toFixed(1) + '%', 984, y + 60, 51, cols[i]);
       });
       mid(c.center, 321, 681, 39, G);
-      mid(c.hero, 321, 760, 66, W, 252);
+      mid(c.hero, 321, 760, 66, id === 34 ? R : W, 252);
     }
     function rings() {
       logo('AMZN', 540, 438, 112);
@@ -390,7 +391,100 @@
         });
       }
     }
+    function split() {
+      logo(c.ks[0], 540, 429, 132);
+      v.forEach(([k, t], i) => {
+        let y = 601 + 280 * i;
+        mid(k, 540, y, 43, G);
+        mid(pct(t), 540, y + 130, 120, color(t));
+      });
+      ln(200, 805, 880, 805);
+    }
+    function quad() {
+      let cx = 540,
+        cy = 724;
+      ln(111, cy, 967, cy, '#576171', 3);
+      ln(cx, 415, cx, 1034, '#576171', 3);
+      mid('영업이익 증가', cx, 373, 38, R);
+      mid('영업이익 감소', cx, 1086, 38, B);
+      for (let [k, a, b, im] of v) {
+        let x = b > 0 ? 765 : 312,
+          y = a > 0 ? 478 : 825;
+        logo(im, x, y, 71);
+        mid(k, x, y + 77, 41, W, 373);
+        mid('주가 ' + pct(b), x, y + 141, 37, color(b));
+        mid('이익 ' + pct(a), x, y + 196, 37, color(a));
+      }
+    }
+
+    function matrix() {
+      c.years.forEach((year, j) => mid(year + '년', 432 + j * 218, 395, 36, G));
+      v.forEach(([name, values, k], i) => {
+        const y = 505 + i * 135,
+          co = pal[i],
+          mx = Math.max(...values);
+        logo(k, 128, y, 54);
+        txt(name, 170, y, 37, W, 'left', 171);
+        values.forEach((value, j) => {
+          const x = 432 + j * 218;
+          g.save();
+          g.globalAlpha = 0.12 + (0.88 * value) / mx;
+          rect(x - 78, y - 32, 156, 64, co, 9);
+          g.restore();
+          if (value === mx) circle(x, y + 49, 8, co);
+        });
+      });
+    }
+    function small() {
+      v.forEach(([n, r, k], j) => {
+        const x = 98 + (j % 2) * 466,
+          y = 389 + Math.floor(j / 2) * 384,
+          co = pal[j],
+          m = Math.max(...r);
+        logo(k, x + 33, y + 20, 66);
+        txt(n, x + 86, y + 20, 44, W, 'left', 305);
+        right('최고 ' + c.years[r.indexOf(m)] + '년', x + 400, y + 91, 34, co);
+        ln(x, y + 264, x + 402, y + 264);
+        r.forEach((a, z) => {
+          const h = (130 * a) / m;
+          rect(x + 13 + 139 * z, y + 263 - h, 96, h, a === m ? co : D2, 4);
+          mid(c.years[z], x + 61 + 139 * z, y + 304, 32, G);
+        });
+      });
+    }
+    function dumb() {
+      const mx = Math.max(...v.map((r) => r[2]));
+      [c.years[0], c.years[2]].forEach((year, j) => {
+        circle(312 + 325 * j, 384, 12, j ? T : B);
+        txt(year + '년', 341 + 325 * j, 384, 38, G);
+      });
+      v.forEach(([name, a, b, k], i) => {
+        const y = 468 + ((i + 0.5) * 635) / v.length;
+        logo(k, 124, y, 53);
+        txt(name, 166, y, 37, W, 'left', 257);
+        const x = 469 + (484 * a) / mx,
+          z = 469 + (484 * b) / mx;
+        ln(469, y, z < 770 ? z : 953, y, D, 5);
+        const dy = z - x < 40 ? 17 : 7;
+        ln(x, y - dy, z, y + dy, G, 6);
+        dot(x, y - dy, B, 11);
+        dot(z, y + dy, T, 11);
+        if (z < 770) {
+          const label = z + 40;
+          txt(num(a) + '원', label, y - 26, 35, B, 'left', 170);
+          txt(num(b) + '원', label, y + 26, 35, T, 'left', 170);
+        } else {
+          mid(num(a) + '원', Math.min(x, 885), y - 43, 34, B, 176);
+          mid(num(b) + '원', Math.min(z, 885), y + 43, 34, T, 180);
+        }
+      });
+    }
     const plots = {
+      split,
+      quad,
+      matrix,
+      small,
+      dumb,
       bump,
       radar,
       bars,
