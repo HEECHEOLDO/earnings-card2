@@ -1,50 +1,27 @@
 {
- "checked": "2026-12-26 11:39",
+ "checked": "2026-12-26 15:03",
  "rerun": [
   {
-   "workflow": "collect_cash.yml",
+   "workflow": "collect_us_mcap.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-25 23:41 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-25T16:31:05Z",
-   "last_ok": "2026-12-25T16:31:05Z"
-  },
-  {
-   "workflow": "collect_econ.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-25 23:40 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-25T03:20:08Z",
-   "last_ok": "2026-12-25T03:20:08Z"
-  },
-  {
-   "workflow": "collect_seg_us.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-25 23:33 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-23T03:29:30Z",
-   "last_ok": "2026-12-23T03:29:30Z"
-  },
-  {
-   "workflow": "health.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-26 00:10 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-25T05:44:55Z",
-   "last_ok": "2026-12-25T05:44:55Z"
+   "why": "미국 시가총액 2026-12-24 기준 (있어야 할 날 2026-12-25)",
+   "reruns_today": 2,
+   "last": "2026-12-26T05:40:32Z",
+   "last_ok": "2026-12-26T05:40:32Z"
   }
  ],
  "succeeded": {
-  "catalog.yml": "2026-12-26T01:11:18Z",
+  "catalog.yml": "2026-12-26T02:56:37Z",
   "collect.yml": "2026-12-25T21:48:04Z",
   "collect_anchor_kr.yml": "2026-12-25T20:14:44Z",
   "collect_anchor_us.yml": "2026-12-26T02:29:30Z",
   "collect_assets.yml": "2026-12-21T07:17:49Z",
-  "collect_chart_us.yml": "2026-12-26T01:11:21Z",
-  "collect_coins.yml": "2026-12-26T01:15:17Z",
+  "collect_cash.yml": "2026-12-26T03:21:19Z",
+  "collect_coins.yml": "2026-12-26T05:40:29Z",
   "collect_divstreak.yml": "2026-12-26T01:42:41Z",
+  "collect_econ.yml": "2026-12-26T03:18:55Z",
   "collect_emp.yml": "2026-12-20T22:50:28Z",
-  "collect_flow.yml": "2026-12-26T01:11:24Z",
+  "collect_flow.yml": "2026-12-26T05:40:30Z",
   "collect_fx_kr.yml": "2026-12-25T16:41:21Z",
   "collect_global_rank.yml": "2026-12-26T02:38:22Z",
   "collect_holders.yml": "2026-12-26T01:16:15Z",
@@ -54,6 +31,7 @@
   "collect_mcap.yml": "2026-12-25T14:53:40Z",
   "collect_prices.yml": "2026-12-26T02:34:40Z",
   "collect_rank.yml": "2026-12-25T12:08:34Z",
+  "collect_seg_us.yml": "2026-12-26T03:14:29Z",
   "collect_statcounter.yml": "2026-12-21T07:14:58Z",
   "collect_unlisted.yml": "2026-12-25T21:27:19Z",
   "collect_us.yml": "2026-12-25T22:00:03Z",
@@ -61,6 +39,7 @@
   "collect_vc.yml": "2026-12-20T03:10:50Z",
   "data_api.yml": "2026-12-25T20:40:10Z",
   "flow_cum.yml": "2026-12-26T02:28:06Z",
+  "health.yml": "2026-12-26T05:39:17Z",
   "logos_kr.yml": "2026-12-21T09:45:44Z",
   "logos_private.yml": "2026-12-22T03:56:45Z",
   "rank_monthly.yml": "2026-12-21T15:34:53Z",
@@ -70,12 +49,12 @@
  "gave_up": [],
  "running": [
   {
-   "workflow": "collect_us_mcap.yml",
+   "workflow": "collect_chart_us.yml",
    "status": "running",
-   "why": "미국 시가총액 2026-12-24 기준 (있어야 할 날 2026-12-25)",
-   "reruns_today": 1,
-   "last": "2026-12-26T01:11:29Z",
-   "last_ok": "2026-12-26T01:11:29Z"
+   "why": "마지막 실행 실패 (2026-12-26T03:22:36Z)",
+   "reruns_today": 2,
+   "last": "2026-12-26T03:22:36Z",
+   "last_ok": "2026-12-26T02:13:54Z"
   }
  ],
  "total": 36
