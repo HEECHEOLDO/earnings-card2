@@ -171,15 +171,29 @@ def check_flow_overlap(base, mine, tip, own, upstream):
         raise ValueError('손익 흐름 원본과 목록 동시 변경 ' + str(sorted(conflict)[:8]))
 
 
+# 두 장시간 작업에서만 확인한 독립 경로. 공통 모듈, 미확인 코드, 다른 작업은 종전대로 막는다.
+# 테스트에서 각 작업의 실행 파일과 전이 의존성이 아래 모듈을 참조하지 않는지 확인한다.
+INDEPENDENT = frozenset({'collect_audit.py', 'collect_fx_kr.py',
+                         'tools/test_audit_recovery.py', 'tools/test_fx_kr.py'})
+
+
+def code_conflicts(job, upstream):
+    changed = {p for p in upstream if p.endswith('.py') or
+               p in ('config/collectors.json', f'.github/workflows/{job}.yml')}
+    if job in ('collect_cash', 'collect_chart_us'):
+        changed -= INDEPENDENT
+    return changed
+
+
 def prepare(job, base, mine, tip):
     own, upstream = diff(base, mine), diff(base, tip)
     if job in ('collect_flow', 'flow_cum') and upstream:
         check_flow_overlap(base, mine, tip, own, upstream)
     if any(not allowed(job, p) for p in own):
         raise ValueError('수집 경로 밖 변경')
-    if any(p.endswith('.py') or p in ('config/collectors.json', f'.github/workflows/{job}.yml')
-           for p in upstream):
-        raise ValueError('수집 코드가 바뀌어 최신 main에서 다시 실행해야 합니다.')
+    conflicts = code_conflicts(job, upstream)
+    if conflicts:
+        raise ValueError('수집 코드가 바뀌어 최신 main에서 다시 실행해야 합니다. ' + str(sorted(conflicts)[:5]))
     # 이미 반영된 변경은 건너뛴다. 같은 파일의 다른 버전을 줄 단위로 병합하지 않는다.
     if upstream:
         own &= diff(tip, mine)

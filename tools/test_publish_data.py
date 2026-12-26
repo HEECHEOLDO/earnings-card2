@@ -234,6 +234,71 @@ class Concurrent(unittest.TestCase):
         refresh(False)
         self.assertEqual(git(self.job, 'rev-parse', 'HEAD'), before)
 
+    # 2026-12-26 두 실행 중 별개 수집기와 그 테스트만 변경된 경우.
+    def parallel_update(self):
+        return {name: '# 독립 작업' for name in (
+            'collect_fx_kr.py', 'collect_audit.py',
+            'tools/test_fx_kr.py', 'tools/test_audit_recovery.py')}
+
+    def test_cash_parallel(self):
+        self.run_job({CASH: MINE}, self.parallel_update())
+        self.assertEqual(json.loads(git(self.remote, 'show', 'main:'+CASH)), MINE)
+        self.assertEqual(git(self.remote, 'show', 'main:collect_audit.py'), '# 독립 작업')
+
+    def test_us_chart_parallel(self):
+        path = 'data/chart/us/AAPL.json'
+        chart = json.loads((HERE.parent / path).read_bytes())
+        self.run_job({path: chart}, self.parallel_update(), job='collect_chart_us')
+        self.assertEqual(json.loads(git(self.remote, 'show', 'main:'+path)), chart)
+        self.assertEqual(git(self.remote, 'show', 'main:collect_fx_kr.py'), '# 독립 작업')
+
+    def test_cash_parallel_shared_code(self):
+        self.run_job({CASH: MINE}, {**self.parallel_update(), 'collect.py': '# 공통'}, ok=False)
+
+    def test_chart_parallel_sync_code(self):
+        self.run_job({'data/chart/us/AAPL.json': {'u': 'USD', 'd': [[20261221, 13]]}},
+                     {**self.parallel_update(), 'sync_nc.py': '# 동기화'}, job='collect_chart_us', ok=False)
+
+    def test_independent_paths(self):
+        # 명시적으로 확인한 네 경로만 제외한다. 다른 작업이나 공통 코드는 기존 정책을 따른다.
+        paths = set(self.parallel_update())
+        for job in ('collect_cash', 'collect_chart_us'):
+            self.assertFalse(pub.code_conflicts(job, paths))
+            for p in ['unknown.py', 'tools/publish_data.py', 'data_checks.py', 'config/collectors.json',
+                      f'.github/workflows/{job}.yml', job + '.py']:
+                self.assertEqual(pub.code_conflicts(job, paths | {p}), {p})
+        for job in set(pub.POLICY) - {'collect_cash', 'collect_chart_us'}:
+            self.assertEqual(pub.code_conflicts(job, paths), paths)
+
+        # 실행 진입점에서 정적 import를 따라가며 독립 경로가 의존성으로 추가되는 것을 잡는다.
+        import ast
+        root = HERE.parent
+        seen = set()
+        todo = [root / script for script in ('collect_cash.py', 'collect_chart_us.py', 'sync_nc.py',
+                                              'tools/refresh_chart_base.py', 'tools/publish_data.py')]
+        while todo:
+            path = todo.pop()
+            if path in seen:
+                continue
+            seen.add(path)
+            self.assertNotIn(path.relative_to(root).as_posix(), paths)
+            for node in ast.walk(ast.parse(path.read_bytes())):
+                if isinstance(node, ast.Import):
+                    names = [part.name for part in node.names]
+                elif isinstance(node, ast.ImportFrom) and node.module:
+                    names = [node.module]
+                else:
+                    continue
+                for name in names:
+                    for folder in (root, HERE):
+                        source = folder / (name.replace('.', '/') + '.py')
+                        if source.is_file():
+                            todo.append(source)
+        for job in ('collect_cash', 'collect_chart_us'):
+            workflow = (root / '.github/workflows' / (job + '.yml')).read_text(encoding='utf-8')
+            for script in paths:
+                self.assertNotIn(script, workflow)
+
     def test_normal(self):
         self.run_job({CASH: MINE})
         self.assertEqual(json.loads(git(self.remote, 'show', 'main:'+CASH)), MINE)
