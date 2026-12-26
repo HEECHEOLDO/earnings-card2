@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26 11:41",
+ "checked": "2026-12-26 14:40",
  "status": "warn",
  "sources": [
   {
@@ -154,10 +154,20 @@
   }
  ],
  "filings": {
-  "filings": 0,
-  "partial": true,
+  "filings": 73,
+  "partial": false,
   "late": [],
-  "missing": [],
-  "calls": 3
+  "missing": [
+   {
+    "tab": "국내 실적",
+    "name": "인터엠",
+    "code": "017250",
+    "report": "사업보고서 (2026.09)",
+    "filed": "2026-12-16",
+    "days": 10,
+    "last": "2026-12-17"
+   }
+  ],
+  "calls": 1
  }
 }
