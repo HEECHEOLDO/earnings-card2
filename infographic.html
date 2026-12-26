@@ -85,13 +85,16 @@
   .finance-nav .chip{min-height:44px;font-size:15px;width:32%}
   #finance-credit{color:var(--text-soft);font-size:13px}
   .igsearch{position:relative;width:100%}
-  .igsearch input{width:100%;box-sizing:border-box;height:44px;font-family:inherit;font-size:15px;color:var(--text);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:0 14px}
+  .igsearch input{width:100%;box-sizing:border-box;height:44px;font-family:inherit;font-size:16px;color:var(--text);background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);padding:0 14px}
   .igsearch input:focus{outline:none;border-color:var(--accent)}
   .igsearch input::placeholder{color:var(--text-soft)}
   #igsug{display:none;position:absolute;z-index:40;left:0;right:0;top:48px;margin:0;padding:4px;list-style:none;max-height:52vh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--radius);box-shadow:0 14px 34px -12px rgba(0,0,0,.35)}
   #igsug li[data-i]{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:15px;color:var(--text)}
   #igsug li[data-i]:hover,#igsug li[aria-selected="true"]{background:var(--surface-2)}
   #igsug li.on{color:var(--accent);font-weight:700}
+  #igsug .ig-num{font-size:13px;color:var(--accent);margin-right:12px;font-variant-numeric:tabular-nums}
+  #igsug .ig-detail{min-width:0;overflow-wrap:anywhere;word-break:keep-all;line-height:1.4}
+  #igsug .ig-detail small{display:block;font-size:13px;color:var(--text-soft);font-weight:500}
   #igsug li .ic{display:inline-block;width:22px;text-align:center}
   #igsug li.grp{padding:10px 12px 4px;font-size:12px;font-weight:700;color:var(--text-mute)}
   #igsug li.head{padding:6px 12px 8px;font-size:12px;color:var(--text-mute);border-bottom:1px solid var(--border);margin-bottom:2px}
@@ -315,8 +318,8 @@
 
   <div class="pick">
     <b style="width:100%">인포그래픽</b>
-    <div class="igsearch"><input type="text" id="igq" placeholder="카드·회사명으로 찾기 (눌러서 전체 보기)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="인포그래픽 카드 찾기"><ul id="igsug" role="listbox"></ul></div>
-    <button type="button" class="chip" hidden id="finance-open">기업 재무 153장 보기 ›</button>
+    <div class="igsearch"><input type="search" id="igq" role="combobox" aria-controls="igsug" aria-autocomplete="list" aria-expanded="false" enterkeyhint="search" placeholder="카드·회사명으로 찾기 (눌러서 전체 보기)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="인포그래픽 카드 찾기"><ul id="igsug" role="listbox"></ul></div>
+    <button type="button" class="chip" hidden id="finance-open">기업 재무 174장 보기 ›</button>
     <div class="presets" id="kinds" role="group" aria-label="인포그래픽 종류" style="display:flex;flex-wrap:wrap;gap:6px"></div>
     <div id="opts" role="group" aria-label="세부 선택" hidden></div>
     <section id="lib-tools" hidden aria-label="기업 재무 카드 보관함">
@@ -373,10 +376,12 @@
 <script src="./assets/scripts/infographic-invest.js?v=1223cap"></script>
 <script src="./assets/scripts/infographic-invest-draw.js?v=1221invest"></script>
 <script src="./assets/scripts/infographic-studies.js?v=1222i"></script>
-<script src="./assets/scripts/infographic-finance.js?v=1223won"></script>
-<script src="./assets/scripts/infographic-finance-draw.js?v=1223krw"></script>
+<script src="./assets/scripts/infographic-stories.js?v=1226a"></script>
+<script src="./assets/scripts/infographic-stories-draw.js?v=1226a"></script>
+<script src="./assets/scripts/infographic-finance.js?v=1226a"></script>
+<script src="./assets/scripts/infographic-finance-draw.js?v=1226a"></script>
 <script src="./assets/scripts/infographic-library.js?v=1223krw"></script>
-<script src="./infographic-data.js?v=1223krw"></script>
+<script src="./infographic-data.js?v=1226search"></script>
 <script src="./health.js?v=1221r" defer></script>
 <script src="./card-ratio.js?v=1223preview"></script>
 </body>

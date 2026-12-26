@@ -8,7 +8,7 @@
   var IMG = {};
   function img(src) {
     if (IMG[src]) return IMG[src];
-    IMG[src] = new Promise(function (res) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src; });
+    IMG[src] = new Promise(function (res) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { delete IMG[src]; res(null); }; i.src = src; });
     return IMG[src];
   }
   function jo(v) { v = v / 1e4; return v >= 10 ? Math.round(v).toLocaleString() + '조' : v.toFixed(1) + '조'; }   // 억원 → 조
@@ -344,7 +344,16 @@
   async function earningsQuote() {
     return window.FinanceCards.quote(await JJ('./data/fx_kr.json'));
   }
-  function JJ(u) { return MEMO[u] || (MEMO[u] = J(u)); }
+  function JJ(u) {
+    if (!MEMO[u]) {
+      var pending = J(u).then(function (data) {
+        if (data == null && MEMO[u] === pending) delete MEMO[u];
+        return data;
+      });
+      MEMO[u] = pending;
+    }
+    return MEMO[u];
+  }
   var _qidx = null, _qv = null;
   function QIDX() {     // 실적 탭에 분기 자료가 있는 회사 — {kr: {코드:1}, us: {티커:1}}
     return _qidx || (_qidx = Promise.all([JJ('./data/index.json'), JJ('./data/us/index.json')]).then(function (r) {
@@ -2343,32 +2352,78 @@
       var items = function () { return Array.prototype.map.call(bar.querySelectorAll('button'), function (b) { var c = CARDS.filter(function (x) { return x.id === b.dataset.k; })[0]; var t = ''; try { t = TITLE[c.id] ? TITLE[c.id]('', { o: {} }) : ''; } catch (e) { t = ''; } return !listed(b) ? null : { id: c.id, n: c.name, ic: c.icon, g: grpOf[c.id] || '기타', t: t.replace(/ \/ /, ' ') + ({ cashmap: ' 현금 순현금', cashco: ' 현금 빚', netcash: ' 순현금 빚' }[c.id] || '') }; }).filter(Boolean); };   // 카드 제목 글자로도 찾는다
       var hi = -1, shown = [];
       var esc = function (t) { return String(t).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); };
-      var render = function () {
-        var q = qi.value.trim().toLowerCase().replace(/\s+/g, ''), all = items();
-        shown = q ? all.filter(function (x) { return (x.n + x.g + x.t).toLowerCase().replace(/\s+/g, '').indexOf(q) >= 0; }) : all;
-        if (q && window.FinanceCards) {
-          var detail = window.FinanceCards.list.filter(function (r) {
-            return (r.label + ' ' + r.terms).toLowerCase().replace(/\s+/g, '').includes(q) || String(r.id) === q;
-          }).map(function (r) { return { id: 'finance', code: r.code, n: r.label, ic: '', g: '기업 재무' }; });
-          shown = detail.concat(shown);
-        }
-        var html = '', lastG = '';
-        if (!q) html += '<li class="head">' + all.length + '가지 카드 · 이름으로 찾기</li>';
-        shown.forEach(function (x, i) { if (x.g !== lastG) { html += '<li class="grp">' + esc(x.g) + '</li>'; lastG = x.g; } html += '<li role="option" data-i="' + i + '"' + (i === hi ? ' aria-selected="true"' : '') + (x.id === cur && (!x.code || sel[x.id] === x.code) ? ' class="on"' : '') + '><span><span class="ic" aria-hidden="true">' + x.ic + '</span> ' + esc(x.n) + '</span></li>'; });
-        if (!shown.length) html = '<li class="empty">찾는 카드가 없어요</li>';
-        sg.innerHTML = html; sg.style.display = 'block';
-      };
-      var choose = function (i) { var x = shown[i]; if (!x) return; qi.value = ''; qi.placeholder = x.ic + ' ' + x.n + ' (눌러서 다른 카드)'; sg.style.display = 'none'; qi.blur(); if (x.code) sel[x.id] = x.code; pick(x.id); };
-      qi.addEventListener('focus', function () { hi = -1; render(); });
-      qi.addEventListener('input', function () { hi = shown.length ? 0 : -1; render(); hi = shown.length ? 0 : -1; render(); });
-      qi.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowDown') { hi = Math.min(shown.length - 1, hi + 1); render(); e.preventDefault(); }
-        else if (e.key === 'ArrowUp') { hi = Math.max(0, hi - 1); render(); e.preventDefault(); }
-        else if (e.key === 'Enter') { choose(hi < 0 ? 0 : hi); e.preventDefault(); }
-        else if (e.key === 'Escape') { sg.style.display = 'none'; qi.blur(); }
+      function norm(t) {
+        return String(t).normalize('NFKC').toLowerCase().replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]+/g, '');
+      }
+      var synonyms = {삼전:'삼성전자', 하닉:'하이닉스', 구글:'알파벳', google:'알파벳',
+        애플:'AAPL', apple:'AAPL', 마이크로소프트:'MSFT', 엔비디아:'NVDA', 현대자동차:'현대차',
+        sk하닉:'하이닉스', 코카콜라:'KO', 맥날:'맥도날드', 스벅:'스타벅스'};
+      var detail = (window.FinanceCards ? window.FinanceCards.list : []).map(function (r) {
+        return { id:'finance', code:r.code, n:r.label, title:r.title, sub:r.sub, ic:'', g:r.topic,
+          t:r.terms + (r.ref ? ' 신규 새카드 ' : ''), keys:r.keys };
       });
-      sg.addEventListener('mousedown', function (e) { var li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); choose(+li.dataset.i); } });
-      document.addEventListener('click', function (e) { if (!e.target.closest('.igsearch')) sg.style.display = 'none'; });
+      detail.sort(function (a,b) { return Number(+b.code >= 154) - Number(+a.code >= 154); });
+      function match(x, words, whole) {
+        var main = norm(x.n + ' ' + x.g + ' ' + (x.t || ''));
+        if (x.code && /^\d{1,3}$/.test(whole) && +x.code === +whole) return true;
+        if (/^\d{6}$/.test(whole) && x.keys) return x.keys.includes(whole);
+        return main.includes(whole) || words.every(function (w) {
+          var alias = synonyms[w];
+          return main.includes(w) || (alias && (x.keys?.includes(alias) ||
+            (!/^[A-Z]/.test(alias) && main.includes(norm(alias)))));
+        });
+      }
+      function close() {
+        sg.style.display = 'none';
+        qi.setAttribute('aria-expanded','false');
+        qi.removeAttribute('aria-activedescendant');
+        hi = -1;
+      }
+      function render(reset) {
+        var q = norm(qi.value), all = items();
+        var words = qi.value.trim().split(/\s+/).map(norm).filter(Boolean);
+        shown = q ? detail.concat(all).filter(function(x) { return match(x, words, q); }) : all;
+        if (/^\d{1,3}$/.test(q)) shown.sort(function (a,b) { return Number(+b.code === +q) - Number(+a.code === +q); });
+        if (reset) hi = q && shown.length ? 0 : -1;
+        var html = '<li class="head" role="presentation">' +
+          (q ? '검색 결과 ' + shown.length + '개' : '회사명 · 종목코드 · 주제 검색　예) 신규') + '</li>', lastG = '';
+        shown.forEach(function (x, i) {
+          if (x.g !== lastG) { html += '<li class="grp" role="presentation">' + esc(x.g) + '</li>'; lastG = x.g; }
+          var content = x.code ? '<span class="ig-num">' + esc(x.code) + '</span><span class="ig-detail"><strong>' +
+            esc(x.title) + '</strong><small>' + esc(x.sub) + '</small></span>' :
+            '<span><span class="ic" aria-hidden="true">' + esc(x.ic) + '</span> ' + esc(x.n) + '</span>';
+          html += '<li role="option" id="ig-hit-' + i + '" data-i="' + i + '" aria-selected="' +
+            (i === hi) + '"' + (x.id === cur && (!x.code || sel[x.id] === x.code) ? ' class="on"' : '') +
+            '>' + content + '</li>';
+        });
+        if (!shown.length) html += '<li class="empty">다른 회사명이나 주제로 검색해 보세요.</li>';
+        sg.innerHTML = html;
+        sg.style.display = 'block';
+        qi.setAttribute('aria-expanded','true');
+        if (hi >= 0) qi.setAttribute('aria-activedescendant', 'ig-hit-' + hi);
+        else qi.removeAttribute('aria-activedescendant');
+        if (reset) sg.scrollTop = 0;
+        else if (hi >= 0) $('ig-hit-' + hi).scrollIntoView({block:'nearest'});
+      }
+      function choose(i) {
+        var x = shown[i]; if (!x) return;
+        qi.value = ''; close(); qi.blur();
+        if (x.code) sel[x.id] = x.code;
+        pick(x.id);
+      }
+      qi.addEventListener('focus', function () { render(true); });
+      qi.addEventListener('input', function () { render(true); });
+      qi.addEventListener('keydown', function (e) {
+        if (e.isComposing || e.keyCode === 229) return;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          hi = Math.min(shown.length - 1, Math.max(0, hi + (e.key === 'ArrowDown' ? 1 : -1)));
+          render(false); e.preventDefault();
+        } else if (e.key === 'Enter') { choose(hi < 0 ? 0 : hi); e.preventDefault(); }
+        else if (e.key === 'Escape' || e.key === 'Tab') { close(); if (e.key === 'Escape') qi.blur(); }
+      });
+      sg.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      sg.addEventListener('click', function (e) { var li = e.target.closest('li[data-i]'); if (li) choose(+li.dataset.i); });
+      document.addEventListener('click', function (e) { if (!e.target.closest('.igsearch')) close(); });
       window.__igSetQ = function (id) { var c = CARDS.filter(function (x) { return x.id === id; })[0]; if (c) qi.placeholder = c.icon + ' ' + c.name + ' (눌러서 다른 카드)'; };
     }
     // 사진 얹기 — 국내·해외 실적 탭과 같은 기능 (뒤로 보낸 사진은 배경 바로 위, 앞 사진은 그림 위)

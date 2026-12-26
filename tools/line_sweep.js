@@ -29,6 +29,14 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
   }
 }
 
+// 특정 회사·카드 번호를 검사할 때 표본 추출로 대상이 빠지지 않게 한다.
+function requested(values, count, seed) {
+  if (!process.env.ONLYOPT) return sample(values, count, seed);
+  const selected = [...new Set(process.env.ONLYOPT.split(','))];
+  for (const code of selected) if (!values.includes(code)) throw Error('검사 대상 없음 ' + code);
+  return selected;
+}
+
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1200, height: 1500 } });
@@ -52,7 +60,7 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
     if (process.env.STUB_CHART !== '0') await ctx.route('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/**', r => r.fulfill({ contentType: 'application/javascript', body: 'window.Chart=function(){return{destroy:function(){},update:function(){},data:{datasets:[]},options:{}}};window.Chart.register=function(){};window.Chart.defaults={font:{},plugins:{legend:{},tooltip:{}},scale:{grid:{},ticks:{}}};' }));
     const idx = JSON.parse(fs.readFileSync(path.join(ROOT, what === 'index' ? 'data/index.json' : 'data/' + what + '/index.json'), 'utf8'));
     let codes = (idx.companies || []).filter(c => what !== 'index' || (/코스피|코스닥/.test(c.market || '') && !/스팩(?:제?\d+호)?$|기업인수목적/.test(c.name || ''))).map(c => c.code);
-    codes = sample(codes, +a1 || 150, 3);
+    codes = requested(codes, +a1 || 150, 3);
     if (process.env.SKIP) codes = codes.slice(+process.env.SKIP, process.env.TAKE ? +process.env.SKIP + +process.env.TAKE : undefined);      // 중간에 끊긴 전수 점검을 이어서 (TAKE 곳씩)
     for (const c of codes) {
       await page.goto('http://site.local/' + what + '.html?code=' + c, { waitUntil: 'load' }).catch(() => {});
@@ -163,7 +171,7 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
       if (what === 'infographic' && k === 'sankey') continue;
       if (process.env.ONLYK && !process.env.ONLYK.split(',').includes(k)) continue;   // 고른 카드만
       if (what === 'flow' && k !== 'sankey') continue;
-      let list = opts ? (opts.length > 60 ? sample(opts, +a1 || 40, 5) : opts) : [null];
+      let list = opts ? (opts.length > 60 ? requested(opts, +a1 || 40, 5) : opts) : [null];
       if (process.env.OPTS && what === 'flow') list = fs.readFileSync(process.env.OPTS, 'utf8').split(/\s+/).filter(Boolean);   // 고른 회사만 (예: 적자 카드)
       for (const o of list) {
         await page.evaluate(() => { (window.__texts || []).length = 0; (window.__segs || []).length = 0; (window.__fills || []).length = 0; });

@@ -13,7 +13,7 @@ const windowMock = {
   __vcFoot() {},
   CardTheme: { isDark: () => true, raw: (fn) => fn },
 };
-for (const part of ['finance', 'finance-draw']) {
+for (const part of ['stories', 'stories-draw', 'finance', 'finance-draw']) {
   const src = fs.readFileSync(file('assets/scripts/infographic-' + part + '.js'), 'utf8');
   require('node:vm').runInNewContext(src, { window: windowMock });
 }
@@ -44,7 +44,7 @@ async function run() {
     windowMock.__vc[res.fn](ctx, res.o);
     assert(text.length > 1 && !text.some((t) => /undefined|null|Infinity|NaN|\d\.\d\d/.test(t)), id);
   }
-  assert.equal(seen.size, 153);
+  assert.equal(seen.size, 174);
   const {quote, won} = windowMock.FinanceCards;
   const ref = Date.parse('2026-12-23T01:00:00Z');
   const fx = quote({rates:{'2026-12-22': 1300, '2026-12-24': 1400}}, ref);
@@ -131,6 +131,27 @@ async function run() {
       (d) => (d.quarterly = d.quarterly.filter((r) => r.y !== 2025 || r.q !== 4)),
     ]) await assert.rejects(change((d) => { q4(d); mutate(d); }).build(id));
   }
+  // 결산 특집은 환율이 없어도 열리며, 지표·단위·기간이 섞이면 저장할 수 없다.
+  const story = async id => (await withoutFX.build(String(id))).o.story.vals;
+  assert.equal((await story(156)).filter(Boolean).length, 8);
+  assert.equal((await story(158))[0][1], '1,382,580원');
+  assert.equal((await story(166)).length, 5);
+  for (const [id, target] of [[168, 100], [169, 300]]) {
+    for (const [percent, principal] of await story(id)) {
+      assert(Math.abs(principal * 10000 * parseFloat(percent) / 100 / 12 - target) < 1e-6);
+    }
+  }
+  for (const [percent, years] of await story(170)) assert(Math.abs(parseFloat(percent)*years-100)<1e-6);
+  assert.equal((await story(171)).reduce((a, r) => a + r[1], 0), 416161);
+  assert.equal((await story(172))[1][1], 45606 / 79975);
+  for (const [id, fn] of [
+    ['154', d => (d.quarterly = d.quarterly.filter(q => q.y !== 2025 || q.q !== 2))],
+    ['174', d => {d.quarterly.find(q => q.y === 2025).op += 10;}],
+    ['164', d => {d.annual.find(a => a.p === 2024).op = null;}],
+    ['156', d => d.annual.push(d.annual.find(a => a.p === 2025))],
+    ['171', d => {if (d.seg) d.parent = 'MSFT';}],
+    ['172', d => {if (d.seg) d.unit = '억원';}],
+  ]) await assert.rejects(change(fn).build(id));
   console.log('기업 재무', seen.size, '장, 결측·중복·단위·결산 기간 및 갱신 검사 통과');
 }
 run().catch((error) => {
