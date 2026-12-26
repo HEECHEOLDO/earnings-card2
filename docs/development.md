@@ -56,13 +56,14 @@ python3 -I tools/check_project.py
 npm install --no-save --package-lock=false playwright@1.47.2
 npx playwright install chromium
 node tools/check_reliability.js
-STUB_CHART=0 node tools/site_check.js
-STUB_CHART=0 RATIO=169 node tools/site_check.js 'index?code=005930'
+node tools/site_check.js
+RATIO=169 node tools/site_check.js 'index?code=005930'
 node tools/build_catalog.js --check
 ```
 
 - 기본 프로젝트 검사는 파이썬과 자바스크립트 구문, 공통 리소스 경로·버전, 메뉴 생성 결과, 자동화 실행 파일, `tools/test_*.py`를 확인한다. 워크플로를 변경했다면 `python3 -I tools/check_project.py --write-map`으로 안내서를 갱신한다. 자동화 목록은 직접 실행한 경로 위주다. 변수로 고르는 스크립트와 간접 호출은 원본을 확인한다.
-- 회귀 검사는 로컬 저장 파일을 읽고 차트 라이브러리 응답을 대체한다. 누락·지연 응답과 이미지 복원을 다룬다. 실제 그래프는 `STUB_CHART=0`을 사용한다. 문제가 있거나 외부 라이브러리가 없어 확인하지 못하면 화면 검사는 실패한다. 날짜와 영문 경고는 실제 내용을 확인한다.
+- 국내·미국·비상장 실적과 회귀 검사에서 동일한 [Chart.js 4.4.1](https://www.npmjs.com/package/chart.js/v/4.4.1)을 쓴다. 외부 CDN을 차단해도 세 탭의 차트와 저장 버튼이 동작해야 한다. 버전을 올릴 때는 공식 npm 패키지의 dist/chart.umd.js와 [MIT 허가문](../assets/vendor/chart.js-4.4.1/LICENSE.md)을 함께 교체하고 세 HTML과 tools/check_reliability.js의 버전을 맞춘다.
+- 회귀 검사는 로컬 저장 파일로 누락·지연 응답과 이미지 복원을 확인한다. 날짜와 영문 경고는 실제 내용을 확인한다.
 - 비율은 `45`, `11`, `75`, `169`를 확인한다. `SHOT`에 저장소 외부 폴더를 지정하면 보이는 미리보기 그림을 저장한다. PNG의 실제 해상도와 영상·CSV는 해당 저장 기능으로 별도 확인한다.
 - 목록의 `--check`는 시각을 제외한 기존 JSON과 재생성 결과만 비교한다. 수집 자료가 달라지면 정상적으로 차이가 생긴다. 검토 후 `node tools/build_catalog.js`로 목록을 갱신한다. 목록 작업은 실행 중 화면 코드나 기존 목록이 바뀌면 보류한다.
 - [과거 변환 도구](../tools/legacy/README.md)는 운영 도구와 구분했다. 비상장 화면을 국내 실적 파일로 덮어쓰지 않는다.
