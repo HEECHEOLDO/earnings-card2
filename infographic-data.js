@@ -758,7 +758,9 @@
       return JJ('./data/flow/' + code + '.json').then(function (f) {
         if (D.flow && !D.flow[code]) throw new Error('값 검증 중인 회사예요 — 두 출처 숫자가 맞으면 자동으로 올라와요');   // 검증 통과(목록에 있는) 카드만 그린다
         var cumNote = '';
-        if (window.__flowCum && f) {               // '누적' 보기 — 같은 보고서의 누적 칸(1~9월 등). 누적 자료가 없는 카드는 분기 그대로 그리고 그렇다고 적는다
+        // 12개월 연간 공시는 이미 한 해 전체다. 누적 선택 때도 연간 기준을 유지한다.
+        var annualUL = ul && f && f.start && f.end && (Date.parse(f.end) - Date.parse(f.start)) / 86400000 > 300;
+        if (window.__flowCum && f && !annualUL) {               // '누적' 보기 — 같은 보고서의 누적 칸(1~9월 등). 누적 자료가 없는 카드는 분기 그대로 그리고 그렇다고 적는다
           if (f.cum && f.cum.rev && f.cum_ok && f.cum_ok === f.src) {   // 주요계정 API로 다시 맞춰 본 누적만 (flow_cum.py --verify)
             f = Object.assign({}, f, f.cum, { segs: f.cum_segs || f.cum.segs || [], items: [], items_from: null, seg_note: null, rnd: null, sm: null, ga: null });
             ['cogs', 'gross', 'sga', 'tax', 'pretax'].forEach(function (k) { if (f.cum[k] == null) f[k] = null; });   // 누적에 없는 칸은 분기 숫자가 섞이지 않게 비운다
@@ -794,7 +796,7 @@
               else { if (f.sm) items.push({ n: '마케팅비', v: f.sm }); if (f.ga) items.push({ n: '일반관리비', v: f.ga }); }
             }
             var used = items.reduce(function (t, x) { return t + x.v; }, 0);
-            if (items.length && opex - used > opex * 0.001) items.push({ n: '기타 영업비용', v: opex - used });   // 세부 합이 모자라면 나머지는 기타로 (숫자 합이 영업비용과 맞게)
+            if (items.length && opex - used > Math.max(opex * 0.001, annualUL ? 0.100001 : 0)) items.push({ n: '기타 영업비용', v: opex - used });   // 세부 합이 모자라면 나머지는 기타로 (숫자 합이 영업비용과 맞게)
             var mg = {}, etc = 0, hasEtc = {};                // 같은 이름은 합치고, '기타 …'는 하나로
             items.forEach(function (x) { if (/^기타/.test(x.n)) { etc += x.v; hasEtc[x.n] = 1; } else mg[x.n] = (mg[x.n] || 0) + x.v; });
             items = Object.keys(mg).map(function (k) { return { n: k, v: mg[k] }; }).sort(function (a, b) { return b.v - a.v; });
@@ -812,6 +814,12 @@
             var sgS = sg.reduce(function (t, x) { return t + x.v; }, 0);
             var sgElim = false;
             if (sgS > f.rev * 1.25) sg = [];                                   // 25% 넘게 크면 기준이 다른 숫자 — 나누지 않는다
+            else if (annualUL && sg.length && Math.abs(sgT - f.rev) <= 0.100001) {
+              // 억원 한 자리 반올림 차이를 실제 기타매출에 더하지 않는다.
+              var omitted = sg0.filter(function (x) { return sg.indexOf(x) < 0; })
+                .reduce(function (t, x) { return t + x.v; }, 0);
+              if (omitted > 0) sg.push({ n: '기타', v: omitted });
+            }
             else if (sgS > f.rev * 1.002) sgElim = true;                       // 부문끼리 사고판 내부 거래 — 넘치는 만큼 '내부거래 제거'로 보여 준다
             else if (sg.length && f.rev - sgS > f.rev * 0.0005) sg.push({ n: '기타', v: f.rev - sgS });
             return { fn: 'sankey3', o: { h1: nm2, segs: sg, segElim: sgElim, rev: f.rev, cogs: f.rev - gross, op: f.op, items: items, ni: f.ni, tax: f.tax, money: function (v) { return v != null && v !== 0 && Math.abs(v) < 0.05 && !us ? '0.1억 미만' : v === 0 || (v != null && Math.abs(v) < 0.05) ? (us ? money(v) : '0.1억 미만') : money(v); }, logo: r.logo, fxNote: us ? '환율 ' + Math.round(D.fx).toLocaleString() + '원' + (D.fxDay ? " ('" + D.fxDay.slice(2, 4) + '. ' + +D.fxDay.slice(5, 7) + '/' + +D.fxDay.slice(8, 10) + ' 기준)' : ' 기준') : '' },

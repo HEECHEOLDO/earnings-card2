@@ -349,18 +349,23 @@ def _block(rows, start_rx, end_rx, u, total):
     → 합이 total(원)과 3% 안으로 맞으면 [[이름, 원], ...]"""
     if not total or total <= 0:
         return []
+    # 과목 아래 당기·전기가 각각 두 칸인 비교표. 당기에 '-'만 있을 때
+    # 전기 금액이 당기로 당겨지지 않게 열을 먼저 분리한다.
+    paired = any(len(h) == 3 and h[0] == "과목" and "(당)" in h[1] and "(전)" in h[2]
+                 for h in rows[:4])
     on, out = False, []
     for r in rows:
         if not r:
             continue
         n = re.sub(r"^[\(（]?\d{1,2}[\)）.]\s*", "", P.acct(r[0])).strip()
+        n = re.sub(r"<주석[0-9]+(?:,[0-9]+)*>$", "", n)
         if not on:
             if start_rx.match(n):
                 on = True
             continue
         if end_rx.match(n):
             break
-        v = P.first_amount(r)
+        v = P.first_amount(r[:3] if paired and len(r) == 5 else r)
         if v is None or not n or TOTAL_RX.match(n) or re.search(r"기초|기말|당기.*(매입|제조)|타계정|대체", n):
             continue
         out.append([n, v * u])
