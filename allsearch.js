@@ -6,7 +6,9 @@
   var PAGE = { kr: './index.html', us: './us.html', ul: './unlisted.html' };
   var LB = { kr: '국내', us: '해외', ul: '비상장' };
   var ME = /unlisted\.html/.test(location.pathname) ? 'ul' : /us\.html/.test(location.pathname) ? 'us' : 'kr';
-  var ON = /[?&]all=1\b/.test(location.search);
+  // 실적 첫 진입은 전체. 국내를 직접 선택한 링크만 all=0으로 구별한다.
+  var scope = new URLSearchParams(location.search).get('all');
+  var ON = scope === '1' || (ME === 'kr' && scope === null);
   function J(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   function ko() {
     if (window.US_KO) return Promise.resolve(window.US_KO);
@@ -49,28 +51,55 @@
     return out.map(function (x) { return x.c; });
   };
   function esc(t) { return String(t).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
+  // 검색용 원문은 보존하고, 목록에서만 이름과 같거나 긴 설명에 포함된 중복 어구를 덜어낸다.
+  A.detail = function (name, text) {
+    var parts = String(text || '').split(/,\s*/).filter(Boolean);
+    var keys = parts.map(function (s) { return s.trim().toLowerCase(); });
+    return parts.filter(function (s, i) {
+      var k = keys[i];
+      return k !== name.trim().toLowerCase() && keys.indexOf(k) === i &&
+        !keys.some(function (other) { return other.indexOf(k + ' ') === 0 || other.indexOf(k + '의 ') === 0; });
+    }).join(', ');
+  };
+  function target(c, adapter) {
+    if (!c) return null;
+    if (c.m === ME) return (adapter && adapter.match && adapter.match(c.code)) || { name: c.name, code: c.code };
+    return { name: c.name, code: c.code, __go: PAGE[c.m] + '?code=' + encodeURIComponent(c.code) + '&all=1' };
+  }
+  A.pickFirst = function (input, adapter, pick) {
+    var query = input.value;
+    return A.load().then(function () {
+      if (input.value !== query) return;
+      var match = target(A.search(query)[0], adapter);
+      if (match) pick(match);
+      else alert('찾을 수 없는 기업입니다.');
+    });
+  };
   // 검색 목록 그리기 — 이 화면 회사는 그 화면의 회사 정보(Adapter.match)로, 다른 시장 회사는 옮겨 갈 주소(__go)로
   A.open = function (q, box, Adapter, setItems) {
     var hits = A.search(q).slice(0, 300), items = hits.map(function (c) {
-      if (c.m === ME) return (Adapter && Adapter.match && Adapter.match(c.code)) || { name: c.name, code: c.code };
-      return { name: c.name, code: c.code, __go: PAGE[c.m] + '?code=' + encodeURIComponent(c.code) + '&all=1' };
+      return target(c, Adapter);
     });
     var n = { kr: 0, us: 0, ul: 0 }; (A.list || []).forEach(function (c) { n[c.m]++; });
     var html = '<div class="head">' + (String(q || '').trim() ? hits.length.toLocaleString() + '개 일치'
       : '전체 ' + (A.list || []).length.toLocaleString() + '곳 (국내 ' + n.kr.toLocaleString() + ' · 해외 ' + n.us.toLocaleString() + ' · 비상장 ' + n.ul.toLocaleString() + ') · 이름이나 코드를 입력해보세요') + '</div>';
     html += hits.length ? hits.map(function (c, i) {
-      return '<li role="option" data-i="' + i + '"><span>' + esc(c.name) + '</span><span class="code">' + LB[c.m] + ' · ' + esc(c.sub || c.code) + '</span></li>';
+      var sub = c.m === 'ul' ? A.detail(c.name, c.sub) : c.sub || c.code;
+      return '<li role="option" data-i="' + i + '"><span>' + esc(c.name) + '</span><span class="code">' + LB[c.m] + (sub ? ' · ' + esc(sub) : '') + '</span></li>';
     }).join('') : '<li class="empty">일치하는 회사가 없습니다</li>';
     box.innerHTML = html; box.style.display = 'block';
     setItems(items);
   };
   window.AllSearch = A;
-  if (ON) A.load();
+  if (ON) A.load().then(function () {
+    var q = document.getElementById('q'), box = document.getElementById('suggest');
+    if (q && document.activeElement === q && box && box.style.display === 'block') q.dispatchEvent(new Event('input'));
+  });
   // 세부 탭 표시: '전체'면 전체에 불, 아니면 지금 시장에 불
   function marks() {
     var sub = document.querySelector('.subnav'); if (!sub) return;
     Array.prototype.forEach.call(sub.querySelectorAll('a'), function (a) {
-      var isAll = a.hasAttribute('data-all'), cur = !isAll && a.getAttribute('href') === PAGE[ME];
+      var isAll = a.hasAttribute('data-all'), cur = !isAll && a.getAttribute('href').split('?')[0] === PAGE[ME];
       var on = ON ? isAll : cur;
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

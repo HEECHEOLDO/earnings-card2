@@ -34,6 +34,12 @@ class PeriodColumns(unittest.TestCase):
                 ["운반비", "", "1,000", "", "2,000"]]
         self.assertEqual(self.block(rows, 5000), [["급여", 4000], ["운반비", 1000]])
 
+    def test_refund_is_not_spread_across_other_costs(self):
+        # 비케이브 2025.12 감사보고서. 마일리지충당부채 환입액 568,908,249원.
+        self.assertFalse(flow._audit_costs_match([["양수 합계", 162117419864]], 161548511615))
+        self.assertTrue(flow._audit_costs_match([["공시 합계", 161548511615]], 161548511615))
+        self.assertTrue(flow._audit_costs_match([["천 원 단위", 161548512000]], 161548511615))
+
     def test_plain_table(self):
         rows = [["판매비와관리비"], ["급여", "400"], ["통신비", "100"]]
         self.assertEqual(self.block(rows, 500), [["급여", 400], ["통신비", 100]])

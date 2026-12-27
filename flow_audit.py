@@ -431,6 +431,11 @@ def _segments(items, rev):
     return [[n, v * k] for n, v in out] if len(out) >= 2 else []
 
 
+def _audit_costs_match(items, total):
+    """비상장 감사보고서만 검사. 표시 최소 단위(0.1억원)의 반 이상 차이나면 세부 배분을 보류한다."""
+    return bool(total and items and abs(sum(v for _, v in items) - total) < 5_000_000)
+
+
 def flow(code):
     """가장 최근 감사보고서 한 해 → dict(rev, cogs, gross, sga, op, tax, ni, items, start, end, period, src) 원 단위"""
     global WHY
@@ -504,6 +509,9 @@ def flow(code):
             (_breakdown(tables, ref, re.compile(r"^(판매비와관리비|판매비와일반관리비|영업비용)(합계)?$"), SGA_KEEP, SGA_DROP, min_rows=4) if ref and ref > 0 else [])
         # 특수관계자 거래 표처럼 합만 우연히 맞는 표(이름이 회사·관계자)는 버린다 — 비용 계정 같은 이름이 60% 이상이어야
         if det and sum(x for n, x in det if SGA_OK.search(n)) < sum(x for _, x in det) * 0.6:
+            det = []
+        # 환입 등 음수 항목을 뺀 합을 실제 판관비에 비례 배분하면 개별 비용이 왜곡된다.
+        if not _audit_costs_match(det, ref):
             det = []
         d["items"] = _group(det, ref, "기타 판관비" if d["cogs"] is not None else "기타 영업비용")
         y, m = per

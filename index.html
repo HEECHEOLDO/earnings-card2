@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="./assets/vendor/chart.js-4.4.1/chart.umd.js?v=4.4.1"></script>
-<link rel="stylesheet" href="./assets/styles/earnings.css?v=1">
+<link rel="stylesheet" href="./assets/styles/earnings.css?v=1228search">
 <script src="./card-theme.js?v=1215a"></script>
-<script src="./ul-title.js?v=1227cafe"></script>
+<script src="./ul-title.js?v=1228fashion"></script>
 <script src="./card-overlay.js?v=1202a"></script>
 <link rel="stylesheet" href="./assets/styles/navigation.css?v=1">
 </head>
@@ -83,8 +83,8 @@
     </nav>
 
   <div class="subnav" aria-label="실적 구분">
-    <a href="./index.html?all=1" data-all>전체</a>
-    <a href="./index.html" class="on" aria-current="page">국내</a>
+    <a href="./index.html?all=1" data-all class="on" aria-current="page">전체</a>
+    <a href="./index.html?all=0">국내</a>
     <a href="./us.html">해외</a>
     <a href="./unlisted.html">비상장</a>
   </div>
@@ -1624,6 +1624,9 @@
   });
 
   document.getElementById('btn-load').addEventListener('click', function () {
+    if (window.AllSearch && AllSearch.on && qInput.value.trim()) {
+      return AllSearch.pickFirst(qInput, Adapter, pickCompany);
+    }
     var hit = Adapter.match(qInput.value) || (Adapter.search(qInput.value)[0]);
     if (!hit) { alert('찾을 수 없는 기업입니다.'); return; }
     pickCompany(hit);
@@ -1770,7 +1773,7 @@
   });
 })();
 </script>
-<script src="./allsearch.js?v=1227cafe"></script>
+<script src="./allsearch.js?v=1228search"></script>
 <script src="./health.js?v=1221r" defer></script>
 <script src="./card-ratio.js?v=1223preview"></script>
 </body>
