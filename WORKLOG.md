@@ -11,6 +11,14 @@
 
 ## 기록
 
+### 2026-12-27 · Codex · 비상장 디저트·카페 6곳과 공시·검색 처리
+
+- main · 30446b8fd. audit_list.txt에 6개 법인을 등록해 기존 감사보고서 정기 갱신 대상에 포함했다. 비상장 439→445곳. data/unlisted/의 회사 파일 6개와 index.json, logo/unlisted/ 공식 아이콘 6개, ul-title.js와 공용 파일을 부르는 HTML 5개의 버전 갱신. 여러 사업을 하는 법인의 수치도 법인 전체 별도 실적이다.
+- 각 브랜드 공식 홈페이지와 [DART 기업개황](https://dart.fss.or.kr/dsae001/main.do)의 법인명·사업자번호 또는 홈페이지를 대조했다. [요아정](https://yoajung.co.kr/) [공시](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331004058) 2024~25, [그릭데이](https://www.greekday.co.kr/) [스위트바이오](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260408003007) 2022~25, [요거프레소](https://www.yogerpresso.co.kr/) [현진홀딩스](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260407003062) 2017~25, [디저트39](https://dessert39.com/) [에스엠씨인터내셔널](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260408003182) 2021~25, [매머드커피](https://mmthcoffee.com/) [매머드커피랩](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260410001408) 2023~25, [텐퍼센트커피](https://www.tenpercentcoffee.com/) [공시](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260402002974) 2022~25. 매머드커피랩 정정 전후 손익 3항목 동일.
+- DART 최종 보고서 21건의 공개 손익계산서로 collect_audit.collect_one을 오프라인 실행했다. 원 단위 매출(영업수익)·영업이익·순이익을 억원 소수 한 자리로 변환한 27개 연도분 81값 대조, 당기·전기 42열 영업이익과 순이익 산술 검산, 후속 보고서 비교 45값 일치. 가장 오래된 한 해씩은 reports의 전기 표시로 구분하며 요아정 2024년 등 미감사 비교 수치가 포함된다. 동일 공시 재검산이므로 독립 재무 공급원 두 곳 대조로 세지 않았다.
+- collect_audit.py에서 계정명 끝에 붙은 숫자 꺾쇠 주석만 구분해 현진홀딩스 원문 0/8→8/8 인식. 나머지 13건 동일. 두 수집기의 --index 재실행 시 변동 0, 기존 439곳 목록 동일. allsearch.js·unlisted.html에서 띄어쓰기 차이로 ‘요거트아이스크림의정석’ 전체 검색 0→1. tools/test_audit_recovery.py·check_earnings.js 회귀 검사 추가.
+- check_project.py 209건, validate_data.py JSON 18,456개·참조 16,215개 통과(기존 미사용 빈 103160 유지). check_earnings.js 통과. Chromium 390px 두 검색 52건·로고 6개 및 기본 PNG 확인. site_check.js 5탭 문제 0, line_sweep.js 비상장 6곳 × 4:5·1:1·7:5·16:9 문제 0. 실제 휴대폰과 다음 정기 실행은 미확인. 수동 Actions 실행·OpenDART 키 호출 없음. 다음 정기 수집 및 별도 메타데이터 갱신 때 신규 6곳 유지 확인. 복구는 git revert 30446b8fd 후 후속 수집 자료가 있으면 보존해 조정한다.
+
 ### 2026-12-26 · Codex · 현금·미국 일봉 게시 중단과 현금 수집 실패 처리
 
 - main · [현금·순현금](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51885337117)과 [해외 주가 추이](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51889844968)는 각각 러너에서 1개와 113개 파일을 커밋했지만 수집 중 다른 Python 파일이 바뀌어 게시가 중단됐다. 해외 일봉 1,688개 중 이력 조회 1,674개, 실패·보류 14개. 이 두 실행의 결과는 main에 올라가지 않았다.
