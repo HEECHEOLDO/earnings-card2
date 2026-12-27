@@ -11,6 +11,24 @@
 
 ## 기록
 
+### 2026-12-28 · Codex · 실적 전체 검색 기본값·회사명 줄바꿈 수정과 패션 9사
+
+- main · 6b6e55483. add_tab.py, allsearch.js, assets/styles/earnings.css, index·us·unlisted.html에서 실적 첫 진입을 전체로, 국내 전용은 ?all=0으로 구분한다. 전체 선택은 다른 시장으로 이동해도 유지한다. 불러오기 버튼에도 전체 검색 순위를 적용했다. 모바일에서 이름이 설명 때문에 눌리면 설명을 아래로 보내고, 중복 어구는 표시에서만 뺐다. 요아정은 390px에서 2줄→1줄, 320px에서 3줄→1줄. tools/test_tabs.py와 tools/check_earnings.js에 새 기본값·하위 탭·중복 표시 검사를 넣었다.
+- audit_list.txt에 기존 유니클로 등과 겹치지 않는 운영사 9곳을 등록했다. data/unlisted 445→454곳, data/flow 비상장 394→403곳, 기존 색인 항목 동일. data/rank_unlisted.json 자동 재집계로 데카트론 2025 매출 성장 18위 확인. logo/unlisted와 ul-title.js, 이를 부르는 실적·flow·infographic 페이지 버전을 갱신했다. 폴햄과 커버낫은 다른 브랜드가 있는 에이션패션·비케이브 법인명으로 표시한다.
+- [DART 기업개황](https://dart.fss.or.kr/dsae001/main.do)과 각 공식 사이트의 사업자번호·주소 또는 브랜드 목록, 공시 주석으로 확인했다. 최신 별도 감사보고서와 브랜드 근거는 다음과 같다.
+  - [에이션패션](http://ationfashion.co.kr/) · [00156169](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000242) · 2017~2026년 6월 결산
+  - [비케이브](https://www.bcave.co.kr/) · [01461509](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260403001129) · 2019~2025년 12월 결산
+  - [룰루레몬](https://www.lululemon.co.kr/ko-kr/home) · [01568237](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260513000391) · 2021~2026년 1월 결산
+  - [데카트론](https://www.decathlon.co.kr/) · [00838944](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260410002281) · 2020~2025년 12월 결산
+  - [리바이스](https://levi.co.kr/) · [00191560](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260225004487) · 2016~2025년 11월 결산
+  - [랄프로렌](https://www.ralphlauren.co.kr/) · [01489754](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260710000043) · 2020~2026년 3월 결산
+  - [푸마](https://kr.puma.com/) · [01471250](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260406002425) · 2019~2025년 12월 결산
+  - [뉴에라](https://www.neweracapkorea.com/) · [01642256](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260407000136) · 2021~2025년 12월 결산
+  - [디스이즈네버댓](https://thisisneverthat.com/) · [01554456](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260402002797) · 2020~2025년 12월 결산
+- 공시 57건 손익계산서의 당기·전기 114열 산술 검산, 인접 공시 비교 144개, 64개 연도분 매출·영업이익·순이익 192값을 원→억원 한 자리로 대조, 두 탭 최신 27값 일치. 일부 최초 연도는 이듬해 전기 비교 정보이며 미감사일 수 있다. 같은 공시를 별도 방식으로 대조한 것으로 재무 공급원 두 곳의 독립 검증은 아니다.
+- flow_audit.py와 tools/test_flow_audit_columns.py에서 비상장 연간 판관비 금액 차이가 표시 단위의 절반(500만 원) 이상이면 세부 배분을 보류한다. 비케이브·푸마·제이케이앤디의 양수 합이 공시 총액보다 568,908,249원·18,047,031원·13,489,724원 컸다. 원문에서 마일리지·대손 관련 환입과 주석 반올림 확인. 같은 자료 재생 후 세 곳만 세부 생략, 총액 그대로. 수동 Actions·인증키 호출·기존 회사 자료 재수집 없음.
+- check_project.py 기존 국내 기본값 단언 실패 후 새 동작으로 수정해 213건 통과. validate_data.py JSON 18,480개·참조 16,239개 문제 0(기존 미사용 빈 차트 103160 유지). check_earnings, check_finance_cards 183장, site_check 6탭, line_sweep 두 탭 9사 × 4비율 문제 0. 비케이브 영업이익 라벨 거리 경고는 4비율 PNG로 겹침 없음 확인. 72건 PNG 저장 비율·크기 통과. Chromium 320~1280px 6폭, 320px 전체 검색 5,006건 가로 넘침 0, 검색 104+44건 통과. 실물 아이폰은 미보유로 미검사. 배포와 후속 자동 수집 유지 확인 필요. 복구는 git revert 6b6e55483으로 후속 자동 갱신을 보존해 조정한다.
+
 ### 2026-12-27 · Codex · 요아정 등 6곳 돈의 흐름과 비상장 실적 연결
 
 - main · 2cd3a27fb. 아래 30446b8fd 기록의 여섯 법인과 같은 DART 2025년 별도 감사보고서 본문과 주석을 사용했다. data/flow/ 회사 파일 6개와 index.json에 추가해 비상장 388→394곳, 전체 3,980→3,986곳. 기존 목록 항목 유지. 기존 연간 실적과 매출·영업이익·순이익 18개 모두 일치했다. 같은 공시를 재검산한 것으로 독립된 두 재무 공급원 확인은 아니다.
