@@ -26,7 +26,7 @@
         var k = K[c.code] || K[String(c.code).replace('.', '-')];
         out.push({ m: 'us', code: c.code, name: k || c.name, sub: c.code + (c.legal_name ? ' · ' + c.legal_name : ''), alt: (c.legal_name || '') + ' ' + c.name });
       });
-      ((r[2] && r[2].companies) || []).forEach(function (c) { var t = window.ulTitle ? window.ulTitle(c.code, c.name) : c.name; out.push({ m: 'ul', code: c.code, name: t, sub: t !== c.name ? c.name : (c.brand || c.sector || ''), alt: (c.brand || '') + ' ' + c.name }); });
+      ((r[2] && r[2].companies) || []).forEach(function (c) { var t = window.ulTitle ? window.ulTitle(c.code, c.name) : c.name; out.push({ m: 'ul', code: c.code, name: t, sub: t !== c.name ? c.name : (c.brand || c.sector || ''), alt: (c.brand || '') + ', ' + c.name }); });
       A.list = out;
       return out;
     });
@@ -35,12 +35,14 @@
   A.search = function (q) {
     var list = A.list || [], s = String(q || '').trim().toLowerCase();
     if (!s) return list.slice();
-    var out = [];
+    var out = [], compact = s.replace(/\s/g, '');
     list.forEach(function (c) {
       var n = c.name.toLowerCase(), k = String(c.code).toLowerCase(), r = -1;
       if (k === s) r = 0; else if (n === s) r = 1; else if (n.indexOf(s) === 0) r = 2;
       else if (k.indexOf(s) === 0) r = 3; else if (n.indexOf(s) >= 0) r = 4;
       else if ((c.alt || '').toLowerCase().indexOf(s) >= 0) r = 5;
+      // 비상장 탭처럼 브랜드·법인명의 띄어쓰기가 달라도 찾되 기존 일치를 우선한다.
+      else if (c.m === 'ul' && (n + ',' + (c.alt || '').toLowerCase()).replace(/\s/g, '').indexOf(compact) >= 0) r = 6;
       if (r >= 0) out.push({ c: c, r: r });
     });
     out.sort(function (a, b) { return a.r - b.r || a.c.name.localeCompare(b.c.name); });

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="./ul-title.js?v=1209a"></script>
+<script src="./ul-title.js?v=1227cafe"></script>
 <script src="./assets/vendor/chart.js-4.4.1/chart.umd.js?v=4.4.1"></script>
 <link rel="stylesheet" href="./assets/styles/earnings.css?v=1">
 <script src="./card-theme.js?v=1215a"></script>
@@ -366,7 +366,7 @@
         if (list[i].name.toLowerCase().indexOf(low) >= 0) return list[i];
       }
       for (i = 0; i < list.length; i++) {
-        if ((list[i].brand || '').toLowerCase().replace(/\s/g, '')
+        if ((list[i].name + ',' + (list[i].brand || '')).toLowerCase().replace(/\s/g, '')
               .indexOf(low.replace(/\s/g, '')) >= 0) return list[i];
       }
       return null;
@@ -384,7 +384,7 @@
         else if (name.indexOf(s) === 0) rank = 2;
         else if (c.code.indexOf(s) === 0) rank = 3;
         else if (name.indexOf(s) >= 0) rank = 4;
-        else if ((c.brand || '').toLowerCase().replace(/\s/g, '').indexOf(s.replace(/\s/g, '')) >= 0) rank = 5;
+        else if ((name + ',' + (c.brand || '').toLowerCase()).replace(/\s/g, '').indexOf(s.replace(/\s/g, '')) >= 0) rank = 5;
         if (rank >= 0) out.push({ c: c, r: rank });
       }
       out.sort(function (a, b) { return a.r - b.r || a.c.name.localeCompare(b.c.name); });
@@ -1564,7 +1564,7 @@
   });
 })();
 </script>
-<script src="./allsearch.js?v=1209n"></script>
+<script src="./allsearch.js?v=1227cafe"></script>
 <script src="./health.js?v=1221r" defer></script>
 <script src="./card-ratio.js?v=1223preview"></script>
 </body>

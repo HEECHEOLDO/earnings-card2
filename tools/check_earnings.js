@@ -62,4 +62,18 @@ for (const values of [[0],[-5,0,8],[-9,-2],[0.01,0.02]]) {
   assert(axis.min<=Math.min(...values) && axis.max>=Math.max(...values));
   assert(axis.step>0 && axis.ticks.length>=3 && axis.ticks.every(Number.isFinite));
 }
-console.log('실적 계산과 눈금 검사 통과');
+// 전체 검색에서 비상장 브랜드를 띄어 쓰거나 붙여 써도 같은 법인을 찾아야 한다.
+const scope = {window: {}, location: {pathname: '/index.html', search: ''},
+  document: {readyState: 'loading', addEventListener() {}}};
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../allsearch.js'), 'utf8'), scope);
+const search = scope.window.AllSearch;
+search.list = [
+  {m: 'ul', code: '01917211', name: '요아정', alt: '요거트 아이스크림의 정석, 초코쉘, 요아정'},
+  {m: 'ul', code: '01833201', name: '매머드커피', alt: '매머드 익스프레스, 매머드커피랩'}
+];
+for (const term of ['요아정', '요아 정', '요거트아이스크림의정석', '초코쉘']) {
+  assert.equal(search.search(term)[0].code, '01917211');
+}
+assert.equal(search.search('매머드익스프레스')[0].code, '01833201');
+assert.equal(search.search('초코쉘요아정').length, 0);
+console.log('실적 계산과 눈금·비상장 검색 검사 통과');

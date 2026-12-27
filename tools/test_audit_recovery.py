@@ -37,6 +37,16 @@ class Recovery(unittest.TestCase):
             write.assert_not_called()
 
 
+    def test_revenue_with_angle_bracket_note(self):
+        # 현진홀딩스 2025.12 손익계산서의 매출액 행
+        doc = statement("5,128,499,875", "6,466,604,246")
+        for note in ("12", "12,18"):
+            label = "I. 매출액 &lt;주석%s&gt;" % note
+            cur, prev, _ = audit.parse(doc.replace("매출액", label))
+            self.assertEqual((cur["rev"], prev["rev"]), (5128499875, 6466604246))
+        for label in ("매출액 &lt;주석참조&gt;", "매출액 &lt;주석12&gt;증가율", "부문매출액 &lt;주석12&gt;"):
+            self.assertIsNone(audit.parse(doc.replace("매출액", label))[0])
+
     def test_notes_and_no_prior_year(self):
         cur, prev, _ = audit.parse(statement("2,537,308,500"))
         self.assertEqual(cur["rev"], 2537308500)

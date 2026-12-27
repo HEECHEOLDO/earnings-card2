@@ -161,7 +161,9 @@ def pick2(rows, cands, loose):
                     continue
             if note is not None and len(r) > note and re.fullmatch(r"\d{1,2}(,\d{1,2})*", r[note] or ""):
                 r = r[:note] + r[note + 1:]
-            names.setdefault(P.acct(r[0]), r)
+            # 현진홀딩스처럼 매출액 뒤에 붙는 <주석12>는 계정명에서만 뺀다.
+            name = re.sub(r"<주석[0-9]+(?:,[0-9]+)*>$", "", P.acct(r[0]))
+            names.setdefault(name, r)
     hits = [(c, names[c]) for c in cands if c in names]
     if loose and not hits:
         for c in cands:
