@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "items": {
   "gold": {
    "ok": true,
@@ -8,7 +8,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261224,
-   "n": 919
+   "n": 918
   },
   "silver": {
    "ok": true,
@@ -17,7 +17,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261224,
-   "n": 918
+   "n": 917
   },
   "copper": {
    "ok": true,
@@ -26,7 +26,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261224,
-   "n": 918
+   "n": 917
   },
   "wti": {
    "ok": true,
@@ -35,7 +35,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261224,
-   "n": 916
+   "n": 915
   },
   "brent": {
    "ok": true,
@@ -44,7 +44,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261224,
-   "n": 932
+   "n": 931
   },
   "natgas": {
    "ok": true,
@@ -53,7 +53,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261224,
-   "n": 917
+   "n": 916
   },
   "btc": {
    "ok": true,
@@ -61,7 +61,7 @@
    "unit": "달러",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261224,
+   "last": 20261225,
    "n": 1145
   },
   "eth": {
@@ -70,7 +70,7 @@
    "unit": "달러",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261224,
+   "last": 20261225,
    "n": 1145
   },
   "dxy": {
@@ -80,7 +80,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261224,
-   "n": 956
+   "n": 955
   },
   "vix": {
    "ok": true,
@@ -89,7 +89,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261224,
-   "n": 933
+   "n": 932
   },
   "us10y": {
    "ok": true,
@@ -98,7 +98,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261224,
-   "n": 922
+   "n": 921
   },
   "us2y": {
    "ok": true,
@@ -107,7 +107,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261224,
-   "n": 922
+   "n": 921
   },
   "kr10y": {
    "ok": true,
@@ -129,7 +129,7 @@
    "unit": "%",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261225,
+   "last": 20261226,
    "n": 945
   },
   "usdkrw": {
@@ -139,7 +139,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261225,
-   "n": 980
+   "n": 1011
   },
   "jpykrw": {
    "ok": true,
@@ -148,7 +148,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261225,
-   "n": 987
+   "n": 1020
   },
   "eurkrw": {
    "ok": true,
@@ -157,7 +157,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261225,
-   "n": 971
+   "n": 970
   },
   "cnykrw": {
    "ok": true,
@@ -166,7 +166,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261225,
-   "n": 975
+   "n": 1001
   },
   "us_rate": {
    "ok": true,
@@ -398,7 +398,7 @@
    "unit": "%",
    "freq": "D",
    "src": "한국은행 · 기준금리 추이",
-   "last": 20261226,
+   "last": 20261227,
    "n": 101
   }
  }
