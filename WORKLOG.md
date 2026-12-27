@@ -11,6 +11,11 @@
 
 ## 기록
 
+### 2026-12-28 · Codex · 실적 목록을 받기 전에 검색해도 결과 갱신
+
+- main · f064410bd. 직전 [배포](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52179575848)에서 검색 목록을 받기 전에 해외 탭에 입력하니 목록 도착 후에도 결과가 없었다. 국내·비상장에도 재현. earnings-common.js에서 검색에 초점이 있고 목록이 열려 있을 때만 입력을 다시 처리한다. allsearch.js는 메뉴가 있으면 DOMContentLoaded 전에도 선택 시장을 표시한다. index·us·unlisted.html 캐시 버전과 tools/check_earnings.js 테스트 환경 갱신.
+- Chromium에서 목록 응답을 지연하고 먼저 입력한 뒤 응답을 풀었다. 애플(AAPL)·삼성전자·요아정 결과 각각 0→1, 전체 요아정 1→1. Esc로 닫은 네 경우 모두 닫힘 유지. 여섯 화면 폭과 시장 간 이동·불러오기·Enter 통과. check_project.py 213건, validate_data.py 18,480개, check_earnings.js, site_check.js 실적 3탭 문제 0. 카드 그리기·수집·데이터 변경이 없어 방금 확인한 PNG 72개는 재생성하지 않았다. 실기기 미보유로 아이폰 직접 검사는 생략. 배포 후 운영 검색 재확인. 복구는 git revert f064410bd.
+
 ### 2026-12-28 · Codex · 실적 전체 검색 기본값·회사명 줄바꿈 수정과 패션 9사
 
 - main · 6b6e55483. add_tab.py, allsearch.js, assets/styles/earnings.css, index·us·unlisted.html에서 실적 첫 진입을 전체로, 국내 전용은 ?all=0으로 구분한다. 전체 선택은 다른 시장으로 이동해도 유지한다. 불러오기 버튼에도 전체 검색 순위를 적용했다. 모바일에서 이름이 설명 때문에 눌리면 설명을 아래로 보내고, 중복 어구는 표시에서만 뺐다. 요아정은 390px에서 2줄→1줄, 320px에서 3줄→1줄. tools/test_tabs.py와 tools/check_earnings.js에 새 기본값·하위 탭·중복 표시 검사를 넣었다.
