@@ -67,7 +67,7 @@ const allSource = fs.readFileSync(path.join(__dirname, '../allsearch.js'), 'utf8
 function loadSearch(pathname, query) {
   const scope = {window: {US_KO: {}}, URLSearchParams, location: {pathname, search: query},
     fetch: async () => ({ok: false}),
-    document: {readyState: 'loading', addEventListener() {}, getElementById() {return null;}}};
+    document: {readyState: 'loading', addEventListener() {}, querySelector() {return null;}, getElementById() {return null;}}};
   vm.runInNewContext(allSource, scope);
   return scope.window.AllSearch;
 }

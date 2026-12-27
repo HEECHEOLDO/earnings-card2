@@ -107,5 +107,6 @@
     var q = document.getElementById('q');
     if (ON && q) q.placeholder = '국내·해외·비상장 전체에서 회사 이름이나 코드 (눌러서 전체 보기)';
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', marks); else marks();
+  if (document.readyState === 'loading' && !document.querySelector('.subnav')) document.addEventListener('DOMContentLoaded', marks);
+  else marks();
 })();
