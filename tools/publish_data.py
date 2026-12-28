@@ -171,18 +171,22 @@ def check_flow_overlap(base, mine, tip, own, upstream):
         raise ValueError('손익 흐름 원본과 목록 동시 변경 ' + str(sorted(conflict)[:8]))
 
 
-# 두 장시간 작업에서만 확인한 독립 경로. 공통 모듈, 미확인 코드, 다른 작업은 종전대로 막는다.
+# 작업별로 확인한 독립 경로만 제외한다. 공통 모듈, 미확인 코드, 다른 작업은 종전대로 막는다.
 # 테스트에서 각 작업의 실행 파일과 전이 의존성이 아래 모듈을 참조하지 않는지 확인한다.
-INDEPENDENT = frozenset({'collect_audit.py', 'collect_fx_kr.py',
-                         'tools/test_audit_recovery.py', 'tools/test_fx_kr.py'})
+AUDIT_FX = frozenset({'collect_audit.py', 'collect_fx_kr.py',
+                      'tools/test_audit_recovery.py', 'tools/test_fx_kr.py'})
+INDEPENDENT = {
+    'collect_cash': AUDIT_FX,
+    'collect_chart_us': AUDIT_FX,
+    'collect': frozenset({'add_tab.py', 'flow_audit.py',
+                          'tools/test_flow_audit_columns.py', 'tools/test_tabs.py'}),
+}
 
 
 def code_conflicts(job, upstream):
     changed = {p for p in upstream if p.endswith('.py') or
                p in ('config/collectors.json', f'.github/workflows/{job}.yml')}
-    if job in ('collect_cash', 'collect_chart_us'):
-        changed -= INDEPENDENT
-    return changed
+    return changed.difference(INDEPENDENT.get(job, ()))
 
 
 def prepare(job, base, mine, tip):

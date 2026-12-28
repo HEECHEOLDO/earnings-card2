@@ -259,23 +259,55 @@ class Concurrent(unittest.TestCase):
         self.run_job({'data/chart/us/AAPL.json': {'u': 'USD', 'd': [[20261221, 13]]}},
                      {**self.parallel_update(), 'sync_nc.py': '# 동기화'}, job='collect_chart_us', ok=False)
 
+    def dart_parallel_update(self):
+        # 2026-12-28 수집 도중 비상장 브랜드와 카드 탭 검사가 변경된 사례.
+        return {name: '# 독립 작업' for name in (
+            'add_tab.py', 'flow_audit.py', 'tools/test_flow_audit_columns.py', 'tools/test_tabs.py')}
+
+    def test_dart_parallel(self):
+        path = 'data/005930.json'
+        report = json.loads((HERE.parent / path).read_bytes())
+        remote = self.dart_parallel_update()
+        self.run_job({path: report}, remote, job='collect')
+        self.assertEqual(json.loads(git(self.remote, 'show', 'main:'+path)), report)
+        for name, content in remote.items():
+            self.assertEqual(git(self.remote, 'show', 'main:'+name), content)
+
+    def test_dart_parallel_shared_code(self):
+        result = self.run_job({'data/_checked.json': {}},
+                              {**self.dart_parallel_update(), 'build_extra.py': '# 실적 집계'},
+                              job='collect', ok=False)
+        self.assertIn("['build_extra.py']", result.stderr)
+
+    def test_dart_parallel_data_conflict(self):
+        path = 'data/_checked.json'
+        result = self.run_job({path: {'005930': '2026-12-27'}},
+                              {**self.dart_parallel_update(), path: {'005930': '2026-12-28'}},
+                              job='collect', ok=False)
+        self.assertIn('동시 변경으로 게시 보류', result.stderr)
+
     def test_independent_paths(self):
-        # 명시적으로 확인한 네 경로만 제외한다. 다른 작업이나 공통 코드는 기존 정책을 따른다.
-        paths = set(self.parallel_update())
-        for job in ('collect_cash', 'collect_chart_us'):
+        self.check_independent(set(self.parallel_update()), ('collect_cash', 'collect_chart_us'),
+                               ('collect_cash.py', 'collect_chart_us.py', 'sync_nc.py',
+                                'tools/refresh_chart_base.py'))
+        self.check_independent(set(self.dart_parallel_update()), ('collect',),
+                               ('collect.py', 'build_extra.py'))
+
+    def check_independent(self, paths, jobs, scripts):
+        for job in jobs:
             self.assertFalse(pub.code_conflicts(job, paths))
-            for p in ['unknown.py', 'tools/publish_data.py', 'data_checks.py', 'config/collectors.json',
-                      f'.github/workflows/{job}.yml', job + '.py']:
+            for p in ['unknown.py', 'tools/test_unknown.py', 'tools/publish_data.py', 'data_checks.py',
+                      'source_capture.py', 'tools/validate_data.py', 'config/collectors.json',
+                      f'.github/workflows/{job}.yml', *scripts]:
                 self.assertEqual(pub.code_conflicts(job, paths | {p}), {p})
-        for job in set(pub.POLICY) - {'collect_cash', 'collect_chart_us'}:
+        for job in set(pub.POLICY) - set(jobs):
             self.assertEqual(pub.code_conflicts(job, paths), paths)
 
         # 실행 진입점에서 정적 import를 따라가며 독립 경로가 의존성으로 추가되는 것을 잡는다.
         import ast
         root = HERE.parent
         seen = set()
-        todo = [root / script for script in ('collect_cash.py', 'collect_chart_us.py', 'sync_nc.py',
-                                              'tools/refresh_chart_base.py', 'tools/publish_data.py')]
+        todo = [root / script for script in (*scripts, 'tools/publish_data.py')]
         while todo:
             path = todo.pop()
             if path in seen:
@@ -294,7 +326,7 @@ class Concurrent(unittest.TestCase):
                         source = folder / (name.replace('.', '/') + '.py')
                         if source.is_file():
                             todo.append(source)
-        for job in ('collect_cash', 'collect_chart_us'):
+        for job in jobs:
             workflow = (root / '.github/workflows' / (job + '.yml')).read_text(encoding='utf-8')
             for script in paths:
                 self.assertNotIn(script, workflow)
