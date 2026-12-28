@@ -11,6 +11,13 @@
 
 ## 기록
 
+### 2026-12-28 · Codex · DART 수집 후 무관한 파일 변경으로 게시가 막히는 오류 수정
+
+- main · 55d0c21ec. [수동 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52161975271)과 [정기 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52172422795) 모두 수집 단계는 통과했으나 6b6e55483에서 바뀐 Python 파일 4개로 게시가 중단됐다. tools/publish_data.py에서 국내 실적 작업에 한해 add_tab.py, flow_audit.py, tools/test_tabs.py, tools/test_flow_audit_columns.py만 충돌 대상에서 제외했다. tools/test_publish_data.py에서 실행 파일·공통 모듈의 의존성과 워크플로를 확인하고 docs/development.md에 범위를 기록했다.
+- 임시 Git 저장소에서 시작점 31d82d45e와 당시 main 27637e5ed 간 변경 391개에 [후속 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52209468638)의 4f5fdfa38 파일 137개를 적용했다. 수정 전 동일한 네 경로에서 중단, 수정 후 양쪽 변경 보존 및 게시 전 검사 통과. 실패한 실행의 로컬 결과는 확보할 수 없어 후속 자료를 사용했다. 별도 시험에서 실적 집계 코드 변경과 동일 데이터 충돌은 계속 차단했다.
+- 게시 검사 40건 포함 프로젝트 검사 216건 통과. validate_data.py JSON 18,480개 문제 0, check_earnings.js 통과. Chromium 국내 실적·스크리닝 전후 문제 0, 삼성전자 실적 4개 비율 문제 0. 카드·데이터·수집 산식·호출 예산 변경 없음.
+- 후속 실행은 일일 한도 020 응답으로 1,806개가 남은 상태에서 일부 게시됐다. 추가 호출을 피하려고 수동 수집은 하지 않았다. 다음 정기 실행에서 실제 게시와 남은 수집량 확인 필요. 복구는 git revert 55d0c21ec.
+
 ### 2026-12-28 · Codex · 실적 목록을 받기 전에 검색해도 결과 갱신
 
 - main · f064410bd. 직전 [배포](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52179575848)에서 검색 목록을 받기 전에 해외 탭에 입력하니 목록 도착 후에도 결과가 없었다. 국내·비상장에도 재현. earnings-common.js에서 검색에 초점이 있고 목록이 열려 있을 때만 입력을 다시 처리한다. allsearch.js는 메뉴가 있으면 DOMContentLoaded 전에도 선택 시장을 표시한다. index·us·unlisted.html 캐시 버전과 tools/check_earnings.js 테스트 환경 갱신.
