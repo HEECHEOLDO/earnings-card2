@@ -580,7 +580,12 @@
   var PAL = ['#2B59C3', '#D6362C', '#1E9E6A', '#E08A00', '#7B4FD0', '#0E9AA7'];
   function hexRgb(c) { var h = (c || '').replace('#', ''); return [0, 2, 4].map(function (k) { return parseInt(h.substr(k, 2), 16); }); }
   function cdist(a, b) { a = hexRgb(a); b = hexRgb(b); var d = 0; for (var i = 0; i < 3; i++) d += (a[i] - b[i]) * (a[i] - b[i]); return Math.sqrt(d); }
-  function cmpColors(ents) {           // 로고 색 · 서로 비슷하면 다음 사람부터 기본 색으로
+  function cmpColors(ents) {
+    if (isFive() && !indexBars && ents.length === FIVE.length) {
+      ents.forEach(function (e) { e.color = indexLineColor(e.it.code); });
+      return;
+    }
+    // 로고 색이 비슷하면 다음 종목부터 기본 색으로
     var used = [], near = function (c) { return used.some(function (u) { return cdist(u, c) < 90; }); };
     ents.forEach(function (e) {                        // 1) 로고 색 — 앞 종목과 겹치지 않는 것만
       var c = e.it.ix && !e.it.coin ? null : logoColor(e.logo);
@@ -593,68 +598,134 @@
     });
   }
   function tms(p) { return Date.UTC(p.y, p.m - 1, p.d); }
-  // 기존 선 그래프와 같은 series의 양 끝만 사용한다. 정렬은 복사본에만 적용.
-  function drawIndexBars(g, ents, opt) {
+  // 다섯 지수 모두 같은 기준의 선과 막대. 머리·바탕·꼬리·편집 레이어는 drawCmp에서 공용으로 그린다.
+  function indexChange(v) {
+    return { color: Math.abs(v) < .05 ? T.inkSoft : v > 0 ? T.up : T.down,
+      label: (v >= .05 ? '+' : v <= -.05 ? '−' : '') + Math.abs(v).toFixed(1) + '%' };
+  }
+  function drawIndexBars(X, ents) {
     var rows = ents.map(function (e) {
-      var pts = e.s.pts, end = pts[pts.length - 1];
-      return { item: e.it, logo: e.logo, end: end, value: (end.v / pts[0].v - 1) * 100 };
+      var pts = e.s.pts;
+      return { name: e.it.name, value: (pts[pts.length - 1].v / pts[0].v - 1) * 100 };
     }).sort(function (a, b) { return b.value - a.value; });
     var hi = Math.max(0, rows[0].value), lo = Math.min(0, rows[rows.length - 1].value);
-    var unit = 366 / (hi - lo || 1), zero = 388 - lo * unit;
-    var ink = '#f7f8fa', muted = '#b9bec7';
-    function text(str, x, y, size, width, color, align, weight) {
-      g.textAlign = align || 'left'; g.fillStyle = color;
-      do {
-        g.font = font(weight || 800, size);
-        g.letterSpacing = -size * 0.036 + 'px';
-      } while (g.measureText(str).width > width && --size > 16);
-      g.fillText(str, x, y, width);
+    var unit = (R - L) / (hi - lo || 1), zero = L - lo * unit;
+    function bar(x, y, width, color) {
+      if (width <= 0) return;
+      X.fillStyle = color;
+      if (X.roundRect) { X.beginPath(); X.roundRect(x, y, width, 26, 7); X.fill(); }
+      else X.fillRect(x, y, width, 26);
     }
-    g.save(); g.textBaseline = 'middle';
-    g.fillStyle = '#08090b'; g.fillRect(0, 0, CW, CH);
-    if (OV) OV.paintBack(g);
-    text(opt.name, L, 192, 91, R - L, ink, 'left', 900);
-    text(opt.title, L, 292, 56, R - L, muted);
-    text('0%', zero, 394, 31, 95, muted, 'center', 650);
     rows.forEach(function (row, i) {
-      var mid = 482 + i * 146, v = row.value, end = zero + v * unit;
-      var color = Math.abs(v) < 0.05 ? muted : v > 0 ? '#ff6969' : '#74aaff';
-      if (row.logo) {
-        g.save(); g.beginPath(); g.arc(133, mid, 32, 0, Math.PI * 2); g.clip();
-        g.fillStyle = '#fff'; g.fill(); g.drawImage(row.logo, 101, mid - 32, 64, 64); g.restore();
+      var y = 428 + i * 156, v = row.value, change = indexChange(v);
+      X.textAlign = 'left'; X.fillStyle = T.ink; X.font = font(800, 50);
+      X.fillText(row.name, L, y);
+      X.textAlign = 'right'; X.fillStyle = change.color; X.font = font(900, 62);
+      X.fillText(change.label, R, y);
+      bar(L, y + 26, R - L, T.rule);
+      bar(Math.min(zero, zero + v * unit), y + 26, Math.abs(v * unit), change.color);
+      // 상승과 하락이 섞인 기간에도 지수별 막대의 시작점을 같은 위치에 맞춘다.
+      if (lo < 0 && hi > 0) {
+        X.fillStyle = T.inkSoft; X.fillRect(zero - 1.5, y + 19, 3, 40);
       }
-      text(row.item.name, 184, mid, 43, 181, ink);
-      if (v) {
-        g.fillStyle = color;
-        var x = Math.min(end, zero), w = Math.abs(end - zero);
-        if (g.roundRect) { g.beginPath(); g.roundRect(x, mid - 31, w, 62, 6); g.fill(); }
-        else g.fillRect(x, mid - 31, w, 62);
-      }
-      text((v >= 0.05 ? '+' : v <= -0.05 ? '−' : '') + Math.abs(v).toFixed(1) + '%', R, mid, 56, 204, color, 'right', 900);
-      if (i < rows.length - 1) { g.fillStyle = '#25272d'; g.fillRect(L, mid + 72, R - L, 2); }
     });
-    g.fillStyle = '#727984'; g.fillRect(zero - 1.5, 429, 3, 688);
-    var dates = rows.map(function (row) { return row.end; }).sort(function (a, b) { return a.n - b.n; });
-    var first = dates[0], last = dates[dates.length - 1];
-    var date = first.n === last.n ? last.y + '년 ' + last.m + '월 ' + last.d + '일' : dlab(first) + ' ~ ' + dlab(last);
-    if (g.canvas.width !== g.canvas.height) {
-      g.fillStyle = '#51545c'; g.fillRect(L, 1156, R - L, 2);
-      text(date + ' 기준', L, 1197, 30, 650, muted, 'left', 650);
-      text('@돈굴돈굴', R, 1197, 30, 212, muted, 'right', 750);
-    }
-    if (OV) { OV.paintFront(g); if (opt.sel) OV.paintSelection(g); }
-    g.restore();
   }
-  var paintIndexBars = window.CardTheme ? CardTheme.raw(drawIndexBars) : drawIndexBars;
+
+  function cmpFooter(X, footer, ents, five) {
+    var dates = ents.map(function (e) { return e.s.pts[e.s.pts.length - 1]; })
+      .sort(function (a, b) { return a.n - b.n; });
+    var first = dates[0], last = dates[dates.length - 1];
+    var label = five && first.n !== last.n ? dlab(first) + ' ~ ' + dlab(last)
+                : "'" + String(last.y).slice(2) + '년 ' + last.m + '월 ' + last.d + '일';
+    if (five && !indexBars && first.n !== last.n) {
+      var ends = FIVE.map(function (code) {
+        var pts = ents.find(function (e) { return e.it.code === code; }).s.pts;
+        return pts[pts.length - 1];
+      });
+      if (ends[0].n === ends[1].n && ends[2].n === ends[3].n && ends[2].n === ends[4].n) {
+        label = '한국 ' + dlab(ends[0]) + ' · 미국 ' + dlab(ends[2]);
+      }
+    }
+    X.textAlign = 'left'; X.fillStyle = T.rule; X.fillRect(L, footer - 44, R - L, 2);
+    X.font = font(700, 26); X.fillStyle = T.footer; X.fillText(label + ' 기준', L, footer);
+    X.textAlign = 'right'; X.fillText('@돈굴돈굴', R, footer); X.textAlign = 'left';
+  }
+
+  // 지수마다 고정된 색을 쓴다. 선택 순서나 최종 순위가 바뀌어도 같은 지수를 따라갈 수 있다.
+  function indexLineColor(code) {
+    var dark = window.CardTheme ? CardTheme.isDark() : T.dark;
+    var colors = dark ? ['#ff8475', '#74b4ff', '#57dab2', '#ffcf61', '#bf9cff']
+                      : ['#ce4538', '#2665bf', '#0a8563', '#af6900', '#804ab8'];
+    return colors[FIVE.indexOf(code)];
+  }
+
+  function drawIndexLines(X, ents, series) {
+    var rows = ents.map(function (e, i) {
+      return { code: e.it.code, name: e.it.name, color: e.color, pts: series[i], end: series[i][series[i].length - 1] };
+    }).sort(function (a,b) { return FIVE.indexOf(a.code) - FIVE.indexOf(b.code); });
+    function label(s, x, y, size, weight, color, align, max) {
+      X.textAlign = align || 'center'; X.fillStyle = color; X.font = font(weight, size);
+      X.fillText(s, x, y, max || R - L);
+    }
+    var slot = (R - L) / rows.length;
+    rows.forEach(function (r, i) {
+      var x = L + (i + .5) * slot;
+      label(r.name, x, 395, 32, 800, r.color, 'center', slot - 9);
+      label(indexChange(r.end.v).label, x, 450, 44, 900, T.ink, 'center', slot - 10);
+    });
+
+    // 모든 지수에 같은 날짜축과 0% 기준선을 쓴다. 눈금의 실제 폭만큼 왼쪽을 비운다.
+    var top = 510, bot = 1088;
+    var low = 0, high = 0, start, end;
+    rows.forEach(function (r) {
+      if (!start || r.pts[0].t < start.t) start = r.pts[0];
+      if (!end || r.end.t > end.t) end = r.end;
+      r.pts.forEach(function (q) { low = Math.min(low, q.v); high = Math.max(high, q.v); });
+    });
+    var span = Math.max(high - low, 1), raw = span / 5, scale = Math.pow(10, Math.floor(Math.log10(raw)));
+    var step = [1, 2, 2.5, 3, 4, 5, 10].find(function (s) { return s * scale >= raw; }) * scale;
+    var lo = low - span * .065, hi = high + span * .065;
+    var marks = [], pad = 0;
+    X.font = font(700, 26);
+    for (var k = Math.ceil(lo / step); k <= Math.floor(hi / step); k++) {
+      var value = k * step, text = (k < 0 ? '−' : k > 0 ? '+' : '') + Number(Math.abs(value).toFixed(2)) + '%';
+      marks.push({v: value, text: text}); pad = Math.max(pad, X.measureText(text).width);
+    }
+    var left = L + pad + 20, right = R - 10;
+    function px(t) { return left + (right - left) * (t - start.t) / (end.t - start.t || 1); }
+    function py(v) { return bot - (bot - top) * (v - lo) / (hi - lo); }
+    marks.forEach(function (m) {
+      var y = py(m.v);
+      X.strokeStyle = m.v ? T.rule : T.tick; X.lineWidth = m.v ? 1.5 : 2;
+      X.setLineDash(m.v ? [] : [9, 8]); X.beginPath(); X.moveTo(left, y); X.lineTo(right, y); X.stroke();
+      label(m.text, left - 16, y + 9, 26, 700, T.inkSoft, 'right');
+    });
+    X.setLineDash([]); X.lineCap = 'round'; X.lineJoin = 'round';
+    rows.slice().sort(function (a,b) { return a.end.v - b.end.v; }).forEach(function (r) {
+      X.beginPath();
+      r.pts.forEach(function (q,i) { if (i) X.lineTo(px(q.t),py(q.v)); else X.moveTo(px(q.t),py(q.v)); });
+      X.strokeStyle = r.color; X.lineWidth = r.pts.length > 300 ? 4 : 5; X.stroke();
+    });
+    rows.forEach(function (r) {
+      X.beginPath(); X.arc(px(r.end.t), py(r.end.v), 7, 0, 2 * Math.PI);
+      X.fillStyle = r.color; X.fill(); X.lineWidth = 2; X.strokeStyle = T.paper; X.stroke();
+    });
+    label(dlab(start.p), left, bot + 39, 25, 650, T.inkSoft, 'left');
+    label(dlab(end.p), right, bot + 39, 25, 650, T.inkSoft, 'right');
+  }
 
   function drawCmp(X, ents, opt) {
-    if (indexBars) return paintIndexBars(X, ents, opt);
     var feed = X.canvas.width * 5 === X.canvas.height * 4, footer = feed ? 1206 : 1224;
     X.save(); X.textAlign = 'left'; X.textBaseline = 'alphabetic';
     theme(!!opt.dark); X.fillStyle = T.paper; X.fillRect(0, 0, CW, CH); grain(X); if (OV) OV.paintBack(X);
     // 머리: 로고 줄 + '주가 비교' / 최근 1년 주가 추이
     var y0 = feed ? 215 : 205, ls = 72, step = ents.length > 3 ? 54 : 60, nx = L;
-    ents.forEach(function (e, i) {
+    var five = isFive() && ents.length === FIVE.length;
+    // 제목의 국기는 국가별로 한 번만 표시한다.
+    var logos = five ? ['KOSPI', 'SPX'].map(function (code) {
+      return ents.find(function (e) { return e.it.code === code; });
+    }) : ents;
+    logos.forEach(function (e, i) {
       var cx = L + 36 + i * step, cy = y0 - 30;
       X.save(); X.beginPath(); X.arc(cx, cy, 39, 0, 7); X.fillStyle = T.paper; X.fill();
       X.beginPath(); X.arc(cx, cy, 36, 0, 7); X.clip(); X.fillStyle = '#fff'; X.fillRect(cx - 36, cy - 36, ls, ls);
@@ -662,16 +733,24 @@
       else { X.fillStyle = e.color; X.fillRect(cx - 36, cy - 36, ls, ls); X.fillStyle = '#fff'; X.font = font(900, 34); X.textAlign = 'center'; X.fillText(e.it.name.charAt(0), cx, cy + 12); X.textAlign = 'left'; }
       X.restore();
     });
-    nx = L + 36 + (ents.length - 1) * step + 36 + 22;
+    nx = L + 36 + (logos.length - 1) * step + 36 + 22;
     var nameFs = 92; X.font = font(900, nameFs);
     while (nameFs > 52 && X.measureText(opt.name).width > R - nx) { nameFs -= 4; X.font = font(900, nameFs); }
-    X.fillStyle = T.ink; X.fillText(opt.name, nx, y0);
+    X.fillStyle = T.ink; X.fillText(opt.name, nx, y0, R - nx);
     var tFs = 56; X.font = font(900, tFs);
     while (tFs > 34 && X.measureText(opt.title).width > R - L) { tFs -= 2; X.font = font(900, tFs); }
-    X.fillText(opt.title, L, y0 + 82);
-
-    // 등락률 줄
-    var S = ents.map(function (e) { var b = e.s.pts[0].v; return e.s.pts.map(function (p) { return { t: tms(p), v: (p.v / b - 1) * 100, p: p }; }); });
+    if (five) X.fillStyle = T.inkSoft;
+    X.fillText(opt.title, L, y0 + 82, R - L);
+    // 막대는 처음과 마지막 종가만 필요하다.
+    var S = five && indexBars ? null : ents.map(function (e) { var b = e.s.pts[0].v; return e.s.pts.map(function (p) { return { t: tms(p), v: (p.v / b - 1) * 100, p: p }; }); });
+    if (five) {
+      if (indexBars) drawIndexBars(X, ents);
+      else drawIndexLines(X, ents, S);
+      cmpFooter(X, footer, ents, true);
+      if (OV) { OV.paintFront(X); if (opt.sel) OV.paintSelection(X); }
+      X.restore();
+      return S;
+    }
     var t0 = Math.min.apply(null, S.map(function (r) { return r[0].t; })), t1 = Math.max.apply(null, S.map(function (r) { return r[r.length - 1].t; }));
     var all = []; S.forEach(function (r) { r.forEach(function (q) { all.push(q.v); }); });
     var mn = Math.min(0, Math.min.apply(null, all)), mx = Math.max(0, Math.max.apply(null, all)), sp0 = Math.max(mx - mn, 1);
@@ -746,9 +825,7 @@
     var d0 = ymd(new Date(t0).toISOString().slice(0, 10).replace(/-/g, '')), d1 = ymd(new Date(t1).toISOString().slice(0, 10).replace(/-/g, ''));
     X.font = font(600, 22); X.fillStyle = T.inkSoft;
     X.fillText(dlab(d0), pl, bot + 36); X.textAlign = 'right'; X.fillText(dlab(d1), pr, bot + 36); X.textAlign = 'left';
-    X.fillStyle = T.rule; X.fillRect(L, footer - 44, R - L, 2);
-    X.font = font(700, 26); X.fillStyle = T.footer; X.fillText("'" + String(d1.y).slice(2) + '년 ' + d1.m + '월 ' + d1.d + '일 기준', L, footer);
-    X.textAlign = 'right'; X.fillText('@돈굴돈굴', R, footer); X.textAlign = 'left';
+    cmpFooter(X, footer, ents, five);
     if (OV) { OV.paintFront(X); if (opt.sel) OV.paintSelection(X); }
     X.restore();
     return S;
@@ -790,11 +867,14 @@
     cmpColors(es); drawCmp(g, es, cmpOpt(es));
     return c;
   }
-  function syncIndexChoice() {
-    if (!$('five-indices')) return;
-    var five = state.cmp.length === 4 && [state.item].concat(state.cmp).every(function (it) {
+  function isFive() {
+    return state.cmp.length === 4 && [state.item].concat(state.cmp).every(function (it) {
       return it.ix && FIVE.indexOf(it.code) !== -1;
     });
+  }
+  function syncIndexChoice() {
+    if (!$('five-indices')) return;
+    var five = isFive();
     if (!five) indexBars = false;
     $('five-indices').setAttribute('aria-pressed', String(five));
     $('chart-choice').hidden = !five;
@@ -864,8 +944,11 @@
     es.forEach(function (e) { e.s = series(e.data, state.span); });
     return es;
   }
-  function cmpWord() { if (indexBars) return '한·미 5대 지수'; var all = [state.item].concat(state.cmp); return all.every(function (it) { return it.coin; }) ? '코인 비교' : all.every(function (it) { return it.ix && !it.coin; }) ? '지수 비교' : '주가 비교'; }
-  function cmpOpt(es) { return { name: state.nameUser ? state.name : cmpWord(), title: state.title, ents: es }; }
+  function cmpWord() { if (isFive()) return '한·미 5대 지수'; var all = [state.item].concat(state.cmp); return all.every(function (it) { return it.coin; }) ? '코인 비교' : all.every(function (it) { return it.ix && !it.coin; }) ? '지수 비교' : '주가 비교'; }
+  function cmpOpt(es) {
+    var partial = isFive() && es.length < FIVE.length;
+    return { name: state.nameUser ? state.name : partial ? '지수 비교' : cmpWord(), title: state.title, ents: es };
+  }
   function renderCmp() {
     var es = cmpEnts(), ok = es.filter(function (e) { return e.s; }), miss = es.filter(function (e) { return !e.s; });
     $('c-dl').disabled = ok.length < 2;
@@ -889,7 +972,7 @@
     if (!state.titleUser) {
       var sp = SPANS[state.span];
       var period = sp.label || '최근 ' + (sp.m ? sp.m + '개월' : sp.y + '년');
-      state.title = indexBars ? period + ' 수익률' : autoTitle(ok[0].s);
+      state.title = isFive() && ok.length === FIVE.length ? period + (indexBars ? ' 수익률' : ' 수익률 추이') : autoTitle(ok[0].s);
       $('c-title').value = state.title;
     }
     var o = cmpOpt(ok); o.sel = true;
@@ -910,8 +993,8 @@
     var es = [state.item].concat(state.cmp);
     var ok = cmpEnts().filter(function (e) { return e.s; }); cmpColors(ok);
     var col = {}; ok.forEach(function (e) {
-      var pts = e.s.pts, delta = pts[pts.length - 1].v - pts[0].v;
-      col[e.it.code] = indexBars ? (delta > 0 ? '#ff6969' : delta < 0 ? '#74aaff' : '#b9bec7') : e.color;
+      var pts = e.s.pts, change = indexChange((pts[pts.length - 1].v / pts[0].v - 1) * 100);
+      col[e.it.code] = indexBars ? change.color : e.color;
     });
     box.innerHTML = es.map(function (it, i) {
       return '<span class="cmp-chip"><i style="background:' + (col[it.code] || '#999') + '"></i>' + esc(it.name) + '<button data-i="' + i + '" aria-label="' + esc(it.name) + ' 빼기">×</button></span>';
