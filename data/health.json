@@ -1,17 +1,7 @@
 {
- "checked": "2026-12-28 11:27",
+ "checked": "2026-12-28 15:00",
  "status": "bad",
  "sources": [
-  {
-   "key": "wd_collect_coins.yml",
-   "name": "자동 수집 collect_coins.yml",
-   "page": "",
-   "last": "2026-12-28",
-   "days": null,
-   "status": "ok",
-   "msg": "이후 실행 성공 · 자료 기준일은 별도 확인",
-   "note": ""
-  },
   {
    "key": "wd_collect_us_mcap.yml",
    "name": "자동 수집 collect_us_mcap.yml",
@@ -26,8 +16,8 @@
    "key": "kr",
    "name": "국내 실적",
    "page": "index.html",
-   "last": "2026-12-27",
-   "days": 1,
+   "last": "2026-12-28",
+   "days": 0,
    "status": "warn",
    "msg": "음수 배당금·배당수익률 보류 1개 (153360)",
    "note": "3,046곳 · 공시 매출 대조 70개 · 분기 합과 연간 기준 차이 확인"
@@ -174,20 +164,10 @@
   }
  ],
  "filings": {
-  "filings": 73,
-  "partial": false,
+  "filings": 0,
+  "partial": true,
   "late": [],
-  "missing": [
-   {
-    "tab": "국내 실적",
-    "name": "인터엠",
-    "code": "017250",
-    "report": "사업보고서 (2026.09)",
-    "filed": "2026-12-16",
-    "days": 12,
-    "last": "2026-12-17"
-   }
-  ],
+  "missing": [],
   "calls": 1
  }
 }
