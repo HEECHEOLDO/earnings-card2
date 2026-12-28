@@ -1,6 +1,6 @@
 # 돈굴돈굴 카드 목록 — AI 에이전트용 안내
 
-갱신: 2026-12-25 01:28 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
+갱신: 2026-12-29 04:59 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
 사이트: https://heecheoldo.github.io/earnings-card2/
 기계용 전체 자료: https://heecheoldo.github.io/earnings-card2/catalog.json
 
@@ -32,7 +32,7 @@
 출처 — SEC
 확인 — 회계연도 · 원화 선택 시 환율 기준일 확인
 저장 — PNG / CSV
-고를 수 있는 대상: 1,505개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/us.txt
+고를 수 있는 대상: 1,506개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/us.txt
 선택 — 시작 연도: 2017년 / 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년
 선택 — 끝 연도: 2018년 / 2019년 / 2020년 / 2021년 / 2022년 / 2023년 / 2024년 / 2025년 / 2026년
 단추: 최근 10년 / 최근 10분기 / 배당금
@@ -44,7 +44,7 @@
 출처 — DART
 확인 — 공시된 결산 연도 · 회사별 제공 기간이 다름
 저장 — PNG / CSV
-고를 수 있는 대상: 439개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/unlisted.txt
+고를 수 있는 대상: 454개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/unlisted.txt
 선택 — 기간: 3년 / 2년
 단추: 최근 10년 / 최근 10분기
 
@@ -55,7 +55,7 @@
 출처 — DART 또는 SEC
 확인 — 보고서 기간 · 누적 여부와 통화 확인
 저장 — PNG / MP4 / GIF
-고를 수 있는 대상: 3,979개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/flow.txt
+고를 수 있는 대상: 3,995개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/flow.txt
 
 ### 5. 주가 추이 — https://heecheoldo.github.io/earnings-card2/price.html
 만드는 카드: 종목·지수·코인 주가 선 그래프 (올해·1개월~10년). 여러 종목 비교 가능. 한·미 5대 지수는 선 그래프와 수익률 가로 막대 선택. 영상은 단일 종목만.
@@ -98,7 +98,7 @@
 저장 — PNG / MP4
 선택 — 시장: 코스피 / 코스닥 / 국내 전체 (코스피+코스닥) / 미국 (상장 전체) / 미국 (미국 회사만) / 전 세계 자산 (주식·금·은·코인) / 비상장 (매출 순위)
 선택 — 순위 개수: TOP 10 / TOP 15
-선택 — 강조할 회사: 없음 / 삼성전자 / SK하이닉스 / SK스퀘어 / LG에너지솔루션 / 삼성전기 / 삼성바이오로직스 / 현대차 / 삼성생명 / 삼성물산 / KB금융 / HD현대중공업 / 한화에어로스페이스 / 두산에너빌리티 / LG화학 / 셀트리온 / NAVER / 삼성SDI / 카카오 / 한국전력 / 아모레퍼시픽 / 현대모비스 / POSCO / 현대중공업 / 신한지주 / 기아차 / 국민은행 / 우리금융 / LG필립스LCD / SK텔레콤 / 한국통신공사 / 국민은행 / 담배인삼공사 / 주택은행 / 대우중공업 / 엘지전자 / 데이콤 / 현대건설 / 신한은행 / 조흥은행
+선택 — 강조할 회사: 없음 / 삼성전자 / SK하이닉스 / SK스퀘어 / LG에너지솔루션 / 삼성바이오로직스 / 삼성전기 / 현대차 / 삼성생명 / KB금융 / 셀트리온 / HD현대중공업 / 한화에어로스페이스 / 두산에너빌리티 / LG화학 / NAVER / 삼성SDI / 카카오 / 삼성물산 / 한국전력 / 아모레퍼시픽 / 현대모비스 / POSCO / 현대중공업 / 신한지주 / 기아차 / 국민은행 / 우리금융 / LG필립스LCD / SK텔레콤 / 한국통신공사 / 국민은행 / 담배인삼공사 / 주택은행 / 대우중공업 / 엘지전자 / 데이콤 / 현대건설 / 신한은행 / 조흥은행
 단추: 1995 / 1996 / 1997 / 1998 / 1999 / 2000 / 2001 / 2002 / 2003 / 2004 / 2005 / 2006 / 2007 / 2008 / 2009 / 2010 / 2011 / 2012 / 2013 / 2014 / 2015 / 2016 / 2017 / 2018 / 2019 / 2020 / 2021 / 2022 / 2023 / 2024 / 2025 / 현재
 
 ### 10. 시가총액 — https://heecheoldo.github.io/earnings-card2/mcap.html
@@ -694,6 +694,36 @@
     · 122 · SK하이닉스 3분기 · 작년 동기보다 얼마나 늘었나? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=122
     · 123 · SK하이닉스 영업비용 · 매출 100원당 얼마? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=123
     · 124 · SK하이닉스 · 올해 9개월 vs 작년 한 해 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=124
+    · 154 · 삼성전자 vs SK하이닉스 · 분기별 영업이익, 누가 앞섰나 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=154
+    · 155 · 현대차 vs 기아 · 매출 1만 원에서 남은 영업이익 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=155
+    · 156 · 코카콜라 vs 펩시코 · 10년간 순이익 승자는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=156
+    · 157 · 스타벅스 vs 맥도날드 · 매출 1만 원당 영업이익 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=157
+    · 158 · 삼성전자의 1초 · 영업이익을 시간으로 나누면 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=158
+    · 159 · 국내 10사, 한 시간에 · 시간당 영업이익 순위 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=159
+    · 160 · 1조 원을 벌기까지 · 영업이익 1조 원에 걸리는 시간 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=160
+    · 161 · 연봉 5천만 원이라면 · 같은 영업이익을 내는 시간 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=161
+    · 162 · 국내 10사의 하루 · 하루 평균 매출이 큰 순서 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=162
+    · 163 · 하루 영업이익 1천억 · 삼성과 하이닉스의 하루 평균 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=163
+    · 164 · 매출은 늘고 이익은 줄고 · 전년 대비 매출과 영업이익 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=164
+    · 165 · 삼성전자 vs SK하이닉스 · 영업이익과 순이익의 승자는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=165
+    · 166 · 매출 1위가 이익도 1위? · 5개사의 순위 뒤집기 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=166
+    · 167 · 적자에서 47조 원까지 · SK하이닉스 영업이익 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=167
+    · 168 · 월 100만 원 배당 · 가정 배당률별 세전 필요 원금 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=168
+    · 169 · 월 300만 원 배당 · 가정 배당률별 세전 필요 원금 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=169
+    · 170 · 배당으로 원금만큼 · 배당률이 같다면 몇 년 걸릴까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=170
+    · 171 · 애플의 매출 구성 · 아이폰과 서비스가 차지한 몫 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=171
+    · 172 · 아마존의 이익은 어디서? · AWS가 차지한 몫 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=172
+    · 173 · 영업이익 선두의 변화 · 하이닉스와 완성차 2사의 순위 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=173
+    · 174 · 삼성전자 vs SK하이닉스 · 분기별 영업이익률 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=174
+    · 175 · 유한양행의 엇갈린 성적 · 영업이익과 주가의 전년 대비 변화 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=175
+    · 176 · 주가와 실적의 네 갈래 · 주가와 영업이익은 같이 움직일까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=176
+    · 177 · 3년 내내 영업흑자 · 영업이익이 가장 컸던 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=177
+    · 178 · 코스피는 올랐는데 · 국내 하락 종목이 더 많았던 날 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=178
+    · 179 · 2년 연속 배당 인상 · 국내 5사의 주당 배당금 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=179
+    · 180 · 코로나 첫해에도 배당 인상 · 미국 4사의 주당 배당금 증가율 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=180
+    · 181 · 2015년 말에 샀다면 · 매수가 대비 2025년 세전 배당금 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=181
+    · 182 · 배당왕의 인상 속도 · 5년간 주당 배당금 연평균 증가율 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=182
+    · 183 · 같은 3년, 다른 궤적 · 4개사 연간 영업이익 추이 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=183
 
 ## 목록 파일
 - 국내 상장사 (종목코드 · 이름 · 시장 · 실적 카드 주소): https://heecheoldo.github.io/earnings-card2/catalog/kr.txt

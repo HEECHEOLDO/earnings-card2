@@ -5,7 +5,14 @@ const fs = require('node:fs'),
   assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const file = (name) => path.resolve(root, name);
-const read = (name) => JSON.parse(fs.readFileSync(file(name), 'utf8'));
+function read(name) {
+  const archived = /^https:\/\/raw\.githubusercontent\.com\/HEECHEOLDO\/earnings-card2\/([a-f0-9]{40})\/(data\/[A-Za-z0-9/]+\.json)$/.exec(name);
+  if (archived) {
+    const {execFileSync} = require('node:child_process');
+    return JSON.parse(execFileSync('git',['show',archived[1]+':'+archived[2]],{cwd:root,encoding:'utf8'}));
+  }
+  return JSON.parse(fs.readFileSync(file(name), 'utf8'));
+}
 const image = (name) => (fs.existsSync(file(name)) ? { width: 600, height: 500 } : null);
 const windowMock = {
   __vc: { grainOnly() {} },
@@ -13,7 +20,7 @@ const windowMock = {
   __vcFoot() {},
   CardTheme: { isDark: () => true, raw: (fn) => fn },
 };
-for (const part of ['finance', 'finance-draw']) {
+for (const part of ['stories', 'stories-draw', 'finance', 'finance-draw']) {
   const src = fs.readFileSync(file('assets/scripts/infographic-' + part + '.js'), 'utf8');
   require('node:vm').runInNewContext(src, { window: windowMock });
 }
@@ -44,7 +51,7 @@ async function run() {
     windowMock.__vc[res.fn](ctx, res.o);
     assert(text.length > 1 && !text.some((t) => /undefined|null|Infinity|NaN|\d\.\d\d/.test(t)), id);
   }
-  assert.equal(seen.size, 153);
+  assert.equal(seen.size, 183);
   const {quote, won} = windowMock.FinanceCards;
   const ref = Date.parse('2026-12-23T01:00:00Z');
   const fx = quote({rates:{'2026-12-22': 1300, '2026-12-24': 1400}}, ref);
@@ -131,6 +138,77 @@ async function run() {
       (d) => (d.quarterly = d.quarterly.filter((r) => r.y !== 2025 || r.q !== 4)),
     ]) await assert.rejects(change((d) => { q4(d); mutate(d); }).build(id));
   }
+  // 결산 특집은 환율이 없어도 열리며, 지표·단위·기간이 섞이면 저장할 수 없다.
+  const story = async id => (await withoutFX.build(String(id))).o.story.vals;
+  assert.equal((await story(156)).filter(Boolean).length, 8);
+  assert.equal((await story(158))[0][1], '1,382,580원');
+  assert.equal((await story(166)).length, 5);
+  for (const [id, target] of [[168, 100], [169, 300]]) {
+    for (const [percent, principal] of await story(id)) {
+      assert(Math.abs(principal * 10000 * parseFloat(percent) / 100 / 12 - target) < 1e-6);
+    }
+  }
+  for (const [percent, years] of await story(170)) assert(Math.abs(parseFloat(percent)*years-100)<1e-6);
+  assert.equal((await story(171)).reduce((a, r) => a + r[1], 0), 416161);
+  assert.equal((await story(172))[1][1], 45606 / 79975);
+  for (const [id, fn] of [
+    ['154', d => (d.quarterly = d.quarterly.filter(q => q.y !== 2025 || q.q !== 2))],
+    ['174', d => {d.quarterly.find(q => q.y === 2025).op += 10;}],
+    ['164', d => {d.annual.find(a => a.p === 2024).op = null;}],
+    ['156', d => d.annual.push(d.annual.find(a => a.p === 2025))],
+    ['171', d => {if (d.seg) d.parent = 'MSFT';}],
+    ['172', d => {if (d.seg) d.unit = '억원';}],
+  ]) await assert.rejects(change(fn).build(id));
+  assert.equal((await story(175))[1][1], -5.94);
+  assert.equal(new Set(Array.from(await story(176), ([,a,b])=>Math.sign(a)*2+Math.sign(b))).size,4);
+  assert.equal((await story(177)).length,5);
+  assert.deepEqual(Array.from(await story(178), r=>r[1]),[1650,955,274]);
+  assert.equal((await story(179))[0][2],750);
+  assert.equal((await story(180))[0][2],'+6.6%');
+  assert.equal((await story(181))[0][2],'12.9%');
+  assert.equal((await story(182))[0][2],'6.9%');
+  assert.equal((await story(183))[0][1].length,3);
+  // 동일 사분면에 두 회사가 놓이거나, 배당·종가·상승/하락 전제가 어긋나면 저장 불가.
+  for (const [id, fileName, mutate] of [
+    ['175','returns',d=>delete d.items['000100'].years['2025']],
+    ['176','returns',d=>d.items['003490'].years['2025']=1],
+    ['177','005930',d=>d.annual.find(r=>r.p===2023).op=0],
+    ['178','market/breadth',d=>d.days.find(r=>r[0]===20261216)[1]=2000],
+    ['179','009450',d=>d.annual.find(r=>r.p===2024).dps_adj=500],
+    ['180','us/JNJ',d=>d.annual.find(r=>r.p===2020).dps_adj=null],
+    ['181','chart/kr/005930',d=>d.u='USD'],
+    ['182','us_divstreak',d=>delete d.kings.PG],
+    ['183','005380',d=>d.annual.find(r=>r.p===2024).op=null],
+  ]) {
+    await assert.rejects(setup(name=>{
+      const d=read(name);
+      if(name==='./data/'+fileName+'.json') mutate(d);
+      return d;
+    }).build(id));
+  }
+  // 보관 범위를 넘긴 경우와 파일 훼손을 구분한다. 검증본은 로컬 Git에서만 읽는다.
+  for (const [id,target,roll] of [
+    ['156','us/KO',d=>d.annual=Array.from({length:10},(_,i)=>({p:2026+i}))],
+    ['154','005930',d=>d.quarterly=Array.from({length:10},(_,i)=>({y:2026+Math.floor(i/4),q:i%4+1}))],
+    ['178','chart/idx/KOSPI',d=>d.d=Array.from({length:210},(_,i)=>[20270101+i,1])],
+    ['181','chart/kr/005930',d=>d.w=d.w.filter(r=>r[0]>20151230)],
+  ]) {
+    let used=false;
+    const rolled=setup(name=>{
+      if(name.startsWith('https://') && name.endsWith('/'+target+'.json')) used=true;
+      const d=read(name);
+      if(name==='./data/'+target+'.json') roll(d);
+      return d;
+    });
+    assert.deepEqual((await rolled.build(id)).o.story.vals,await story(id));
+    assert(used,id);
+  }
+  await assert.rejects(setup(name=>{
+    if (name.startsWith('https://')) return null;
+    const d=read(name);
+    if(name.endsWith('chart/kr/005930.json')) d.w=d.w.slice(-500);
+    return d;
+  }).build('181'));
   console.log('기업 재무', seen.size, '장, 결측·중복·단위·결산 기간 및 갱신 검사 통과');
 }
 run().catch((error) => {

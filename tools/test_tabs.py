@@ -37,7 +37,11 @@ class Tabs(unittest.TestCase):
             self.assertEqual(nav.count('href="./moves.html"'), 1)
             if key == "index":
                 sub = add_tab.earnings_nav(tab, self.tabs)
-                self.assertIn(f'href="./{tab["id"]}.html" class="on"', sub)
+                self.assertIn('href="./index.html?all=0"', sub)
+                if tab["id"] == "index":
+                    self.assertIn('href="./index.html?all=1" data-all class="on"', sub)
+                else:
+                    self.assertIn(f'href="./{tab["id"]}.html" class="on"', sub)
                 self.assertEqual(sub.count('aria-current="page"'), 1)
         self.assertNotIn('nav-i on', add_tab.nav_html({"id": "status"}, self.menu))
 

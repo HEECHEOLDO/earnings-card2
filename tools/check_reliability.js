@@ -10,10 +10,6 @@ async function run(browser) {
   const context = await browser.newContext();
   await context.route('**/*', route => {
     const url = new URL(route.request().url());
-    if (url.host === 'cdnjs.cloudflare.com' && url.pathname.includes('/Chart.js/')) {
-      return route.fulfill({ contentType: 'application/javascript',
-        body: 'window.Chart=function(){return {destroy(){},update(){}}};Chart.defaults={font:{},plugins:{legend:{},tooltip:{}},scale:{grid:{},ticks:{}}};' });
-    }
     if (url.origin !== 'http://site.local') return route.abort();
     const file = path.join(ROOT, decodeURIComponent(url.pathname));
     return file.startsWith(ROOT + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile()
@@ -35,6 +31,7 @@ async function run(browser) {
     test(tab+'.html', async page => {
       await page.waitForSelector('#btn-png:enabled');
       await page.waitForSelector('#tbl tbody tr');
+      assert.equal(await page.evaluate(() => window.Chart?.version), '4.4.1');
       await page.waitForSelector('#card-ratio');
       const [file] = await Promise.all([page.waitForEvent('download'), page.evaluate(() => {
         const ratio = document.querySelector('#card-ratio');

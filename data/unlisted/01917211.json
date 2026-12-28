@@ -1,0 +1,45 @@
+{
+ "name": "요아정",
+ "legal_name": "요아정",
+ "code": "01917211",
+ "market": "비상장",
+ "sector": "카페·외식",
+ "brand": "요거트 아이스크림의 정석, 요거트 아이스크림, 초코쉘",
+ "basis": "별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-27",
+ "annual": [
+  {
+   "p": 2024,
+   "rev": 471.1,
+   "op": 120.9,
+   "ni": 95.4,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2025,
+   "rev": 597.5,
+   "op": 134.1,
+   "ni": 105.1,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2024": "전기:20260331004058",
+  "2025": "20260331004058"
+ }
+}

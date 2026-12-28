@@ -56,13 +56,14 @@ python3 -I tools/check_project.py
 npm install --no-save --package-lock=false playwright@1.47.2
 npx playwright install chromium
 node tools/check_reliability.js
-STUB_CHART=0 node tools/site_check.js
-STUB_CHART=0 RATIO=169 node tools/site_check.js 'index?code=005930'
+node tools/site_check.js
+RATIO=169 node tools/site_check.js 'index?code=005930'
 node tools/build_catalog.js --check
 ```
 
 - 기본 프로젝트 검사는 파이썬과 자바스크립트 구문, 공통 리소스 경로·버전, 메뉴 생성 결과, 자동화 실행 파일, `tools/test_*.py`를 확인한다. 워크플로를 변경했다면 `python3 -I tools/check_project.py --write-map`으로 안내서를 갱신한다. 자동화 목록은 직접 실행한 경로 위주다. 변수로 고르는 스크립트와 간접 호출은 원본을 확인한다.
-- 회귀 검사는 로컬 저장 파일을 읽고 차트 라이브러리 응답을 대체한다. 누락·지연 응답과 이미지 복원을 다룬다. 실제 그래프는 `STUB_CHART=0`을 사용한다. 문제가 있거나 외부 라이브러리가 없어 확인하지 못하면 화면 검사는 실패한다. 날짜와 영문 경고는 실제 내용을 확인한다.
+- 국내·미국·비상장 실적과 회귀 검사에서 동일한 [Chart.js 4.4.1](https://www.npmjs.com/package/chart.js/v/4.4.1)을 쓴다. 외부 CDN을 차단해도 세 탭의 차트와 저장 버튼이 동작해야 한다. 버전을 올릴 때는 공식 npm 패키지의 dist/chart.umd.js와 [MIT 허가문](../assets/vendor/chart.js-4.4.1/LICENSE.md)을 함께 교체하고 세 HTML과 tools/check_reliability.js의 버전을 맞춘다.
+- 회귀 검사는 로컬 저장 파일로 누락·지연 응답과 이미지 복원을 확인한다. 날짜와 영문 경고는 실제 내용을 확인한다.
 - 비율은 `45`, `11`, `75`, `169`를 확인한다. `SHOT`에 저장소 외부 폴더를 지정하면 보이는 미리보기 그림을 저장한다. PNG의 실제 해상도와 영상·CSV는 해당 저장 기능으로 별도 확인한다.
 - 목록의 `--check`는 시각을 제외한 기존 JSON과 재생성 결과만 비교한다. 수집 자료가 달라지면 정상적으로 차이가 생긴다. 검토 후 `node tools/build_catalog.js`로 목록을 갱신한다. 목록 작업은 실행 중 화면 코드나 기존 목록이 바뀌면 보류한다.
 - [과거 변환 도구](../tools/legacy/README.md)는 운영 도구와 구분했다. 비상장 화면을 국내 실적 파일로 덮어쓰지 않는다.
@@ -79,6 +80,8 @@ node tools/build_catalog.js --check
 2. 수집 단계가 성공하고 전용 로컬 커밋이 한 개 있을 때만 해당 ID로 [게시 도구](../tools/publish_data.py)를 호출한다. 이 도구는 원격 main에 쓰므로 개인용 점검에 실행하지 않는다. 카드 목록은 별도 `tools/publish_catalog.sh`가 맡는다. 검토용 브랜치는 이 절차에 포함하지 않는다.
 3. 원격 main의 새 변경을 비교한다. 다른 파일은 최신 사본에 합친다. 동일 결과는 재게시하지 않는다. 기준점은 시장별, 손익 흐름 목록과 보류 목록은 종목별로 이전 값과 양쪽 변경을 대조한다. 지역별 누적 매출은 `tools/sync_flow_index.py`가 검증된 종목에서 갱신한다. 게시 단계에서 SEC를 다시 호출하지 않는다.
 4. 같은 값의 충돌, 수집 코드 변경, 경로 이탈, 비정상 삭제, 깨진 JSON이나 PNG 형식, 주가 최종일 후퇴 등은 게시를 중단한다. 실적과 주요 목록의 종목 수가 10% 넘게 줄면 검토를 위해 보류한다. 미국 실적 정리 시 파일 하나의 삭제만 해당 목록도 바뀌고 참조가 사라졌을 때 허용한다. 보류를 곧바로 수치 오류로 해석하지 않는다.
+   - 국내 실적 `collect`는 탭 추가 도구 `add_tab.py`, 비상장 손익 흐름 `flow_audit.py`, 두 검사 `tools/test_tabs.py`와 `tools/test_flow_audit_columns.py`만 예외다. `collect_cash`와 `collect_chart_us`는 별도로 비상장 감사·국내 환율 수집기와 그 단위 검사 4개 경로만 예외다. [허용 경로](../tools/publish_data.py)와 [의존성 검사](../tools/test_publish_data.py)를 함께 관리한다. 각 작업의 실행 파일, 공통 모듈, 미확인 Python 파일, 담당 워크플로와 수집 경로 설정 변경은 게시를 중단한다. 같은 데이터 파일의 충돌 검사도 그대로 적용한다.
+   - [현금 수집](../collect_cash.py)은 OpenDART 상태 013에서만 다음 구분이나 기간으로 넘어간다. 호출 실패·소진, 과거 기간 반환, 같은 기간의 연결→별도 전환은 기존 값과 확인일을 보존한다. `python3 -I tools/test_cash_recovery.py`로 외부 호출 없이 시험할 수 있다.
 5. 검사한 커밋만 일반 푸시한다. 다른 작업이 먼저 올라가면 원래 수집 결과를 기준으로 다시 검토하며 최대 5회 시도한다. 최종 실패 시 Actions에 실패가 표시된다. 로그에서 경로를 찾고 최신 main과 원자료를 검토한 다음 새 실행을 시작한다. 이전 실행의 결과를 임의로 덮어쓰지 않는다.
 6. 워크플로 설정만 바꿀 때 13F·경제지표·시장 이벤트·손익 흐름·운용사 로고는 다시 수집하지 않는다. 기존 수집 코드 변경 트리거와 예약·수동 실행은 유지한다.
 

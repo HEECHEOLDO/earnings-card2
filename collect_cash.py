@@ -28,6 +28,7 @@ import time
 from datetime import datetime, timedelta, timezone
 
 import collect as C
+from market_integrity import save_json_files
 
 OUT = os.path.join("data", "cash.json")
 BUDGET = int(os.environ.get("CASH_BUDGET", "3000"))
@@ -128,31 +129,48 @@ def parse(rows):
     return out
 
 
+class Deferred(Exception):
+    """정상적인 자료 없음과 구별한다. 다음 실행에서 다시 확인할 수 있게 한다."""
+
+
 def latest(corp, year):
-    """가장 최근 정기보고서 하나 (올해 3Q → 2Q → 1Q → 작년 사업보고서)"""
+    """최근 보고서부터 조회한다. OpenDART의 정상 미조회(013)만 다른 구분·기간으로 넘어간다."""
     for y, (rc, tag, md) in [(year, r) for r in REP[:3]] + [(year - 1, REP[3])]:
         for fs in ("CFS", "OFS"):
-            if C._call_count >= BUDGET or C.ABORT:
-                return None
-            res = C.api_get("fnlttSinglAcntAll.json", {"corp_code": corp, "bsns_year": str(y), "reprt_code": rc, "fs_div": fs})
-            if res and res.get("status") == "000" and res.get("list"):
-                rows = res["list"]
-                if any((r.get("currency") or "").upper() == "USD" for r in rows):
-                    try:
-                        C.to_krw(rows, y)
-                    except ValueError:
-                        return None
-                return y, tag, md, fs, rows
+            remaining = BUDGET - C._call_count
+            if remaining <= 0 or C.ABORT:
+                raise Deferred
+            params = {"corp_code": corp, "bsns_year": str(y), "reprt_code": rc, "fs_div": fs}
+            res = C.api_get("fnlttSinglAcntAll.json", params, tries=min(3, remaining))
+            if not isinstance(res, dict) or C.ABORT:
+                raise Deferred
+            if res.get("status") == "013":
+                continue
+            rows = res.get("list")
+            if (res.get("status") != "000" or not isinstance(rows, list) or not rows
+                    or not all(isinstance(r, dict) for r in rows)):
+                raise Deferred
+            if any(str(r[k]) != v for r in rows for k, v in params.items() if k in r):
+                raise Deferred
+            if any((r.get("currency") or "").upper() == "USD" for r in rows):
+                try:
+                    C.to_krw(rows, y)
+                except ValueError as error:
+                    raise Deferred from error
+            return y, tag, md, fs, rows
     return None
 
 
 def main():
     C.API_KEY = C.get_key()
     cm = C.load_corp_map()
-    idx = json.load(open(os.path.join("data", "index.json"), encoding="utf-8"))
+    with open(os.path.join("data", "index.json"), encoding="utf-8") as stream:
+        idx = json.load(stream)
     codes = [c["code"] for c in idx.get("companies", []) if c.get("code") in cm]
-    old = json.load(open(OUT, encoding="utf-8")) if os.path.exists(OUT) else {"items": {}}
-    items = old.get("items", {})
+    items = {}
+    if os.path.exists(OUT):
+        with open(OUT, encoding="utf-8") as stream:
+            items = json.load(stream)["items"]
     now = datetime.now(KST)
     year = now.year
     t0 = time.time()
@@ -169,7 +187,11 @@ def main():
         if it and it.get("r") == RULE and not allm and not DUMP and it.get("checked", "") >= (now - timedelta(days=6)).strftime("%Y%m%d"):
             n["그대로"] += 1
             continue
-        got = latest(cm[code]["corp_code"], year)
+        try:
+            got = latest(cm[code]["corp_code"], year)
+        except Deferred:
+            n["조회 보류"] = n.get("조회 보류", 0) + 1
+            continue
         if not got:
             n["자료 없음"] += 1
             if it:
@@ -182,6 +204,12 @@ def main():
                 if (r.get("sj_div") or "") == "BS":
                     print("  ", r.get("account_id"), "|", r.get("account_nm"), "|", r.get("thstrm_amount"))
             continue
+        # 이전 보고서나 같은 기간 별도 자료만 응답한 경우 기존 연결 실적을 유지한다.
+        end = "%d%s" % (y, md)
+        if it and (end < it.get("end", "") or
+                   (end == it.get("end") and it.get("fs") == "CFS" and fs == "OFS")):
+            n["기간·연결 보류"] = n.get("기간·연결 보류", 0) + 1
+            continue
         if C.is_financial(rows) or fin_like(rows):                    # 증권·은행·보험은 고객 돈이 섞여 '현금·빚'이 다른 뜻 — 빼기
             n["금융사 뺌"] = n.get("금융사 뺌", 0) + 1
             items.pop(code, None)
@@ -191,16 +219,21 @@ def main():
             n["검산 어긋남"] += 1
             print("  어긋남", code, cm[code]["name"], y, tag, flush=True)
             continue
-        rec = dict(v["now"], n=cm[code]["name"], p="%d.%s" % (y, tag), end="%d%s" % (y, md), fs=fs, checked=now.strftime("%Y%m%d"), r=RULE)
+        rec = dict(v["now"], n=cm[code]["name"], p="%d.%s" % (y, tag), end=end, fs=fs, checked=now.strftime("%Y%m%d"), r=RULE)
         if "prev" in v:
             rec["prev"] = dict(v["prev"], end="%d1231" % (y - 1))
         items[code] = rec
         n["넣음"] += 1
     if DUMP:
         return
+    held = n.get("조회 보류", 0) + n.get("기간·연결 보류", 0) + n["검산 어긋남"]
+    if held:
+        print("::warning::현금 수집 보류 %d곳 · 기존 값과 확인일 보존" % held)
+        if not (n["넣음"] or n["자료 없음"] or n.get("금융사 뺌")):
+            return
     items = {k: v for k, v in items.items() if v.get("r") == RULE}   # 예전 기준으로 모은 값은 싣지 않는다 (금융 자회사·빚 줄 고친 뒤)
-    json.dump({"v": 2, "asof": now.strftime("%Y%m%d"), "rule": "순현금=(현금및현금성자산+단기금융자산)-이자 내는 빚(장·단기 차입금·사채, 리스부채 빼고) · 정홍식 스몰캡 스터디 기준 · 억 원",
-               "items": items}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    save_json_files({OUT: {"v": 2, "asof": now.strftime("%Y%m%d"), "rule": "순현금=(현금및현금성자산+단기금융자산)-이자 내는 빚(장·단기 차입금·사채, 리스부채 빼고) · 정홍식 스몰캡 스터디 기준 · 억 원",
+                           "items": items}})
     print("현금 끝:", n, "· 모두", len(items), "곳 · DART 호출", C._call_count, "·", int(time.time() - t0), "초")
 
 

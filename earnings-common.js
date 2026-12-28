@@ -48,6 +48,11 @@ window.Earnings = (function () {
         return fail(pill.textContent, function () { location.reload(); });
       }
       pill.textContent = badge(index, adapter.index.length);
+      // 목록보다 먼저 입력한 검색어를 다시 표시한다. 전체 검색은 통합 목록이 도착할 때 갱신한다.
+      var q = document.getElementById('q'), box = document.getElementById('suggest');
+      if (!(window.AllSearch && AllSearch.on) && q && document.activeElement === q && box && box.style.display === 'block') {
+        q.dispatchEvent(new Event('input'));
+      }
       var code = new URLSearchParams(location.search).get('code');
       var first = code === null ? adapter.match(defaultName) || adapter.index[0]
         : adapter.index.find(function (row) { return row.code === code.trim().toUpperCase(); });

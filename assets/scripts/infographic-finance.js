@@ -233,6 +233,16 @@
       };
     }),
   );
+  const additions = window.FinanceStories?.list || [];
+  for (const card of additions) {
+    let entry = topics.find(([name]) => name === card.topic);
+    if (!entry) {
+      entry = [card.topic, []];
+      topics.push(entry);
+    }
+    entry[1].push(card.id);
+    list.push(card);
+  }
   function ensure(value) {
     if (!value) throw Error('같은 결산 기간의 실적 자료를 확인해 주세요.');
   }
@@ -288,6 +298,7 @@
   }
   // 과거 실적도 열람 시점의 한 환율로 환산한다. 비율과 순위는 원자료에서 계산한다.
   function needsRate(id) {
+    if (id >= 154) return false;
     return [3, 5, 10, 17, 19, 22, 55, 56, 61, 62, 63, 125, 126, 127, 128, 130, 131,
       133, 134, 135, 136, 138, 139, 142].includes(id) || (id >= 25 && id <= 34) ||
       (id >= 45 && id <= 54) || (id >= 65 && id <= 104) || id >= 145;
@@ -320,7 +331,10 @@
     }) + unit;
   }
   async function build(code, read, image, snapshot) {
-    const { id, title, sub, keys } = list.find((r) => r.code === code);
+    const item = list.find((r) => r.code === code);
+    ensure(item);
+    if (item.ref) return window.FinanceStories.build(item, read, image);
+    const { id, title, sub, keys } = item;
     const kr = keys[0].startsWith('0');
     const files = await Promise.all(keys.map((k) => read('./data/' + (kr ? '' : 'us/') + k + '.json')));
     files.forEach((d, i) =>

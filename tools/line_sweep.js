@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // 넓게 훑기 — 한 페이지 안에서 종목·카드·선택지를 바꿔 가며 그려 보고 글자 겹침(글끼리 · 그래프 선과 글)을 찾는다.
+//   RATIO=45 node tools/line_sweep.js price-lines  한·미 5대 지수 선 그래프 전 기간
 //   RATIO=45 node tools/line_sweep.js price-bars  한·미 5대 지수 수익률 전 기간
 //   node tools/line_sweep.js price [종목 수=300] [기간=1y,3y,10y]
 //   node tools/line_sweep.js infographic [회사별 카드 표본 수=40]
@@ -29,6 +30,14 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
   }
 }
 
+// 특정 회사·카드 번호를 검사할 때 표본 추출로 대상이 빠지지 않게 한다.
+function requested(values, count, seed) {
+  if (!process.env.ONLYOPT) return sample(values, count, seed);
+  const selected = [...new Set(process.env.ONLYOPT.split(','))];
+  for (const code of selected) if (!values.includes(code)) throw Error('검사 대상 없음 ' + code);
+  return selected;
+}
+
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 1200, height: 1500 } });
@@ -49,10 +58,9 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
   };
 
   if (/^(index|us|unlisted)$/.test(what)) {      // 실적·미국·비상장 — 주소(?code=)로 회사를 바꿔 가며
-    if (process.env.STUB_CHART !== '0') await ctx.route('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/**', r => r.fulfill({ contentType: 'application/javascript', body: 'window.Chart=function(){return{destroy:function(){},update:function(){},data:{datasets:[]},options:{}}};window.Chart.register=function(){};window.Chart.defaults={font:{},plugins:{legend:{},tooltip:{}},scale:{grid:{},ticks:{}}};' }));
     const idx = JSON.parse(fs.readFileSync(path.join(ROOT, what === 'index' ? 'data/index.json' : 'data/' + what + '/index.json'), 'utf8'));
     let codes = (idx.companies || []).filter(c => what !== 'index' || (/코스피|코스닥/.test(c.market || '') && !/스팩(?:제?\d+호)?$|기업인수목적/.test(c.name || ''))).map(c => c.code);
-    codes = sample(codes, +a1 || 150, 3);
+    codes = requested(codes, +a1 || 150, 3);
     if (process.env.SKIP) codes = codes.slice(+process.env.SKIP, process.env.TAKE ? +process.env.SKIP + +process.env.TAKE : undefined);      // 중간에 끊긴 전수 점검을 이어서 (TAKE 곳씩)
     for (const c of codes) {
       await page.goto('http://site.local/' + what + '.html?code=' + c, { waitUntil: 'load' }).catch(() => {});
@@ -96,14 +104,15 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
       }
      }
     }
-  } else if (what === 'price-bars') {
-    await page.goto('http://site.local/price.html?indices=5&chart=bar', { waitUntil: 'load' });
-    await page.waitForSelector('[data-chart="bar"][aria-pressed="true"]:visible');
+  } else if (what === 'price-bars' || what === 'price-lines') {
+    const mode = what === 'price-bars' ? 'bar' : 'line';
+    await page.goto('http://site.local/price.html?indices=5&chart=' + mode, { waitUntil: 'load' });
+    await page.waitForSelector(`[data-chart="${mode}"][aria-pressed="true"]:visible`);
     await page.evaluate(() => document.fonts.ready);
     const spans = await page.locator('#spans [data-s]').evaluateAll(bs => bs.map(b => b.dataset.s));
     const ratio = process.env.RATIO || '45';
     for (const sp of spans) {
-      const id = 'price?indices=5&chart=bar&span=' + sp + ' [' + ratio + ']';
+      const id = 'price?indices=5&chart=' + mode + '&span=' + sp + ' [' + ratio + ']';
       await page.evaluate(s => {
         window.__texts.length = 0;
         document.querySelector('#spans [data-s="' + s + '"]').click();
@@ -117,7 +126,7 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
         return im?.offsetParent && im.complete && im.naturalWidth === w && im.naturalHeight === h &&
           window.__texts.some(t => t.c.width === w && t.c.height === h);
       }, ratio, { timeout: 10000 });
-      const valid = await page.evaluate(key => {
+      const valid = await page.evaluate(([key, mode]) => {
         const [w, h] = CardRatio.sizes[key];
         const card = window.__texts.findLast(t => t.c.width === w && t.c.height === h)?.c;
         const text = window.__texts.filter(t => t.c === card).map(t => t.s);
@@ -126,7 +135,8 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
           const {pts} = window.__pc.series(i ? st.cmpData[it.code].data : st.data, st.span);
           const v = (pts.at(-1).v / pts[0].v - 1) * 100;
           return {name: it.name, v, label: (v >= .05 ? '+' : v <= -.05 ? '−' : '') + Math.abs(v).toFixed(1) + '%'};
-        }).sort((a, b) => b.v - a.v);
+        });
+        if (mode === 'bar') rows.sort((a, b) => b.v - a.v);
         let last = -1;
         return ['KOSPI','KOSDAQ','SPX','IXIC','DJI'].sort().join() === [st.item, ...st.cmp].map(i => i.code).sort().join() &&
           rows.every(r => {
@@ -134,7 +144,7 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
             if (at <= last || text[at + 1] !== r.label) return false;
             last = at; return true;
           });
-      }, ratio);
+      }, [ratio, mode]);
       const res = await page.evaluate(analyze);
       if (!valid || !res.length) { bad++; console.log('✗ ' + id + ' 지수·수익률·정렬 또는 미리보기 확인 필요'); }
       report(id, res);
@@ -163,7 +173,7 @@ async function settle(page) {   // 그림이 다 그려질 때까지 (글 수가
       if (what === 'infographic' && k === 'sankey') continue;
       if (process.env.ONLYK && !process.env.ONLYK.split(',').includes(k)) continue;   // 고른 카드만
       if (what === 'flow' && k !== 'sankey') continue;
-      let list = opts ? (opts.length > 60 ? sample(opts, +a1 || 40, 5) : opts) : [null];
+      let list = opts ? (opts.length > 60 ? requested(opts, +a1 || 40, 5) : opts) : [null];
       if (process.env.OPTS && what === 'flow') list = fs.readFileSync(process.env.OPTS, 'utf8').split(/\s+/).filter(Boolean);   // 고른 회사만 (예: 적자 카드)
       for (const o of list) {
         await page.evaluate(() => { (window.__texts || []).length = 0; (window.__segs || []).length = 0; (window.__fills || []).length = 0; });

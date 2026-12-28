@@ -1,7 +1,7 @@
 // 기업 재무 카드. 화면 미리보기와 모든 해상도의 PNG가 같은 좌표와 계산식을 사용한다.
 (function () {
   'use strict';
-  function draw(x, { id, keys, names, D, img, year, fx, quarter, h1, src, paintBack }) {
+  function draw(x, { id, keys, names, D, img, year, fx, quarter, h1, src, paintBack, story }) {
     const k = keys[0],
       pool = keys;
     const dark = window.CardTheme.isDark();
@@ -74,6 +74,7 @@
       x.restore();
     }
     function paint() {
+      if (story) return window.FinanceStories.paint(x, story, img, dark);
       const [W, G, L, B, O, Y, M, V, P, F] = dark
           ? [
               '#f5f6f8',

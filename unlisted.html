@@ -7,9 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<script src="./ul-title.js?v=1209a"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<link rel="stylesheet" href="./assets/styles/earnings.css?v=1">
+<script src="./ul-title.js?v=1228fashion"></script>
+<script src="./assets/vendor/chart.js-4.4.1/chart.umd.js?v=4.4.1"></script>
+<link rel="stylesheet" href="./assets/styles/earnings.css?v=1228search">
 <script src="./card-theme.js?v=1215a"></script>
 <script src="./card-overlay.js?v=1202a"></script>
 <link rel="stylesheet" href="./assets/styles/navigation.css?v=1">
@@ -84,7 +84,7 @@
 
   <div class="subnav" aria-label="실적 구분">
     <a href="./unlisted.html?all=1" data-all>전체</a>
-    <a href="./index.html">국내</a>
+    <a href="./index.html?all=0">국내</a>
     <a href="./us.html">해외</a>
     <a href="./unlisted.html" class="on" aria-current="page">비상장</a>
   </div>
@@ -258,7 +258,7 @@
 <script src="./assets/scripts/earnings-overlay.js?v=1"></script>
 <script src="./assets/scripts/earnings-series.js?v=4"></script>
 <script src="./assets/scripts/earnings-charts.js?v=3"></script>
-<script src="./earnings-common.js?v=1221a"></script>
+<script src="./earnings-common.js?v=1228ready"></script>
 <script>
 (function () {
   'use strict';
@@ -366,7 +366,7 @@
         if (list[i].name.toLowerCase().indexOf(low) >= 0) return list[i];
       }
       for (i = 0; i < list.length; i++) {
-        if ((list[i].brand || '').toLowerCase().replace(/\s/g, '')
+        if ((list[i].name + ',' + (list[i].brand || '')).toLowerCase().replace(/\s/g, '')
               .indexOf(low.replace(/\s/g, '')) >= 0) return list[i];
       }
       return null;
@@ -384,7 +384,7 @@
         else if (name.indexOf(s) === 0) rank = 2;
         else if (c.code.indexOf(s) === 0) rank = 3;
         else if (name.indexOf(s) >= 0) rank = 4;
-        else if ((c.brand || '').toLowerCase().replace(/\s/g, '').indexOf(s.replace(/\s/g, '')) >= 0) rank = 5;
+        else if ((name + ',' + (c.brand || '').toLowerCase()).replace(/\s/g, '').indexOf(s.replace(/\s/g, '')) >= 0) rank = 5;
         if (rank >= 0) out.push({ c: c, r: rank });
       }
       out.sort(function (a, b) { return a.r - b.r || a.c.name.localeCompare(b.c.name); });
@@ -1391,7 +1391,7 @@
     } else {
       html += sugItems.map(function (c, i) {
         return '<li role="option" data-i="' + i + '"><span>' + c.name +
-               '</span><span class="code">' + (c.brand || c.sector || '') + '</span></li>';
+               '</span><span class="code">' + ((window.AllSearch ? AllSearch.detail(c.name, c.brand) : c.brand) || c.sector || '') + '</span></li>';
       }).join('');
     }
     sugBox.innerHTML = html;
@@ -1435,6 +1435,9 @@
   });
 
   document.getElementById('btn-load').addEventListener('click', function () {
+    if (window.AllSearch && AllSearch.on && qInput.value.trim()) {
+      return AllSearch.pickFirst(qInput, Adapter, pickCompany);
+    }
     var hit = Adapter.match(qInput.value) || (Adapter.search(qInput.value)[0]);
     if (!hit) { alert('찾을 수 없는 기업입니다.'); return; }
     pickCompany(hit);
@@ -1564,7 +1567,7 @@
   });
 })();
 </script>
-<script src="./allsearch.js?v=1209n"></script>
+<script src="./allsearch.js?v=1228ready"></script>
 <script src="./health.js?v=1221r" defer></script>
 <script src="./card-ratio.js?v=1223preview"></script>
 </body>

@@ -69,13 +69,15 @@ def nav_html(page, menu):
 
 
 def earnings_nav(page, tabs):
+    default_all = ' class="on" aria-current="page"' if page["id"] == "index" else ""
     lines = ['<div class="subnav" aria-label="실적 구분">',
-             f'    <a href="./{page["id"]}.html?all=1" data-all>전체</a>']
+             f'    <a href="./{page["id"]}.html?all=1" data-all{default_all}>전체</a>']
     for t in tabs:
         if t.get("parent", t["id"]) != "index":
             continue
-        active = ' class="on" aria-current="page"' if t["id"] == page["id"] else ""
-        lines.append(f'    <a href="./{t["id"]}.html"{active}>{escape(t["subLabel"])}</a>')
+        active = ' class="on" aria-current="page"' if t["id"] == page["id"] and not default_all else ""
+        scope = "?all=0" if t["id"] == "index" else ""
+        lines.append(f'    <a href="./{t["id"]}.html{scope}"{active}>{escape(t["subLabel"])}</a>')
     return "\n".join(lines + ["  </div>"])
 
 

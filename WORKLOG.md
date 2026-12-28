@@ -11,6 +11,14 @@
 
 ## 기록
 
+### 2026-12-29 · Codex · PR #5 최종 종가 점검과 작업 일지 충돌 정리
+
+- fix/kr-verified-closes-1224 · [PR #5](https://github.com/HEECHEOLDO/earnings-card2/pull/5)와 main 099575d2f에서 WORKLOG.md만 충돌했다. 두 기록을 모두 보존했다. 보정 코드·검사·설정은 87646aa11과 같고 main에 병합하지 않았다. 복구할 때는 이 동기화 커밋의 첫 부모 87646aa11 기준으로 PR 쪽만 되돌린다.
+- 정규장 파일 12개 34,541건, 비교 가능한 32,124건 중 31,963건 일치, 33종목 161건 차이(기존 PR 대상 14종목 71건 포함). 차트 대상 밖 2,416건과 210120 12월 22일 일봉 누락 1건을 분리했다. 차이 전체를 오류로 확정하지 않았다. Pages 파일 21개가 main과 일치했다.
+- [전체 수익률 정기 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52177607698)에서 468760 검증 보류, 게시 변경 없음. [기존 수동 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52275821715)이 83424ab25에서 12월 24일 정규장 2,883종목을 반영했다. [후속 정기 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52355073878)은 변경 없음. 12월 28일은 2,662종목 임시본이다.
+- 468760은 2025년 12월 30일 정규장 2,115원, 12월 24일 2,125원 기준 배당 제외 +0.47%. [Yahoo](https://finance.yahoo.com/quote/468760.KQ/history/) 종가·수정종가, [네이버](https://m.stock.naver.com/domestic/stock/468760/price), [Stock Analysis](https://stockanalysis.com/quote/kosdaq/468760/history/)의 24일 값 일치. 28일 Yahoo 값과 정규장 자료 미확정. 운영은 22일 +0.24% 유지. 수동 수집·자동 자료 편집 없음.
+- project 219건, 정규장 시험 10건, JSON 18,501개, Chromium 주가·연간 수익률 두 탭 및 468760 수익률 네 비율 통과. 문서 충돌만 정리해 기존 보정의 16종목 화면 시험은 반복하지 않았다. 수익률 갱신과 PR 적용은 미완료.
+
 ### 2026-12-25 · Codex · PR #5 작업 일지 충돌 해소 및 새 정규장 자료 대조
 
 - fix/kr-verified-closes-1224 · [PR #5](https://github.com/HEECHEOLDO/earnings-card2/pull/5)와 main da7d10a6의 WORKLOG.md 상단 충돌만 해소했다. 양쪽 기록을 보존했다. 기존 PR의 산식·검사·설정은 2f8a88a6과 동일하며 운영에 병합하지 않았다. 이 동기화의 기록을 되돌릴 때는 이 항목만 삭제하고 두 쪽의 기존 일지는 유지한다. PR 기능 자체의 복구 대상은 c80ce6ef다.
@@ -18,6 +26,98 @@
 - 보관한 35종목의 동일한 장기 일봉으로 변경 전후 재생. 대상 192건 전부 정규장 일치. 12거래일 중 일봉 77건·주봉 11건 차이. 종전 구간 밖 변경 없음 검사는 새로 확정된 12/23의 후처리 결과 2건으로 실패했다. 두 건은 [069330](https://stockanalysis.com/quote/kosdaq/069330/history/) 1,132원과 [098070](https://stockanalysis.com/quote/kosdaq/098070/history/) 16,290원으로, 모두 운영 차트·정규장·Yahoo 종가 및 수정주가·Stock Analysis와 일치한다. 두 건 외 구간 밖 차이 0건 확인. 재생값과 운영값 구분, 원본 편집 없음.
 - 정규장 시험 10개, 프로젝트, JSON 17,349개·참조 16,206개, 실적 검사 통과. Chromium 모의 화면에서 PR 대상 16종목 × 4비율 저장 검사 64건과 한텍 4비율 전후 재생 통과. 7:5 한텍 미리보기 첫 15초 시간 초과 후 같은 코드로 75초 한도에서 통과. 468760 연간 수익률 4비율 통과. 별도 468760 주가 추이에서는 main에도 없는 logo/kr/468760.png를 요청해 네 비율에 404가 발생한다. 기존 종목명 표시 유지, 해당 로고 처리와 실기기는 범위 밖이다.
 - 468760은 12/22 기준 +0.24% 게시 상태. [Yahoo](https://finance.yahoo.com/quote/468760.KQ/history/)·[Stock Analysis](https://stockanalysis.com/quote/kosdaq/468760/history/)·정규장 자료에서 12/23 종가 2,115원, 2025/12/30 정규장 2,115원 대비 배당 제외 0.00%. [합병 철회](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900679) 및 [거래 재개](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900687) 확인. 12/24 공식본과 차기 국내 포함 정기 실행 및 PR 검토·병합 후 게시 확인 대기. 수동 수집 미실행.
+
+### 2026-12-24 · Codex · 정규장 자료 교체 후 차트 차이 검증과 16종목 보정안
+
+- 브랜치 `fix/kr-verified-closes-1224` · 기준 `3af40732`. [PR #2](https://github.com/HEECHEOLDO/earnings-card2/pull/2) 이후 [국내 종가 첫 예약 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51365284921)은 `ab4fad0e`에서 수신 후 동시 변경으로 게시 보류. [재시도](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51395307658)는 `77da9b25`에서 12일을 받고 `21c9ed6b` 게시 확인. 12월 23일분은 이후 [빈 응답](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51412638876)·[시간 초과](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51428318643)로 게시 단계 생략, 두 실행 사이 [예약 한 건](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51421742291)은 취소됐다.
+- 12월 7~11일, 14~18일, 21~22일의 정규장 파일은 임시 표시 없이 2,876~2,881종목, 총 34,541건이다. 수신 코드의 기준일·총건수 검사와 파일명, 코드, 양수 가격 및 교체 전후 범위를 확인했다. 원 응답은 미보관이다. 차트 대상 외 2,416건, 빅텐츠 12/22 일봉 1건 없음. 같은 종목·일자의 32,124건 중 31,957건 일치, 167건 차이. Pages에서 대상 16종목과 유진스팩10호 차트, 정규장·임시 파일, 수익률 등 32개가 main과 동일했다.
+- `krx_close.py`의 시간외 가격 차이를 조정 배율로 적용하거나 큰 차이를 그대로 두는 사례만 제한했다. `config/reviewed_kr_closes.json`은 16종목별로 날짜·네이버 일봉·정규장 원본 12쌍의 지문만 기록한다. 날짜순 [날짜 문자열, 정수 일봉, 정수 종가] 목록을 공백 없는 JSON으로 직렬화한 SHA-256이다. 어느 한 값이라도 달라지면 기존 산식을 유지하고, 일치할 때만 해당 구간의 원화 정규장 가격을 사용한다. 변경 전후 모두 다른 날짜의 배율 계산은 같다. 신규 호출이나 자동 생성 자료 수정 없음.
+- [금융위 주식시세](https://www.data.go.kr/data/15094808/openapi.do)와 보관한 야후·Stock Analysis 종가 및 조정종가 대조. 키네마스터 12/22는 [재조회](https://stockanalysis.com/quote/kosdaq/139670/history/)로 1,737원 확인, 총 192건 일치. 한텍 [네이버](https://api.finance.naver.com/siseJson.naver?symbol=098070&requestType=1&startTime=20061201&endTime=20261223&timeframe=day)·[야후](https://finance.yahoo.com/quote/098070.KQ/history/)·[Stock Analysis](https://stockanalysis.com/quote/kosdaq/098070/history/). TS트릴리온은 [12/7 병합 후 거래 재개](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204900659) 이후만 적용한다.
+- `tools/test_regular_close.py`에 추가한 회귀 검사 중 수정 전 2건 실패, 수정 후 10건 모두 통과. 35종목의 동일한 장기 일봉 재생에서 일봉 77건·주봉 11건이 바뀌고 대상 밖 변화 0건. 16종목 192건을 임시 폴더에 두 번 저장해 같은 결과 확인. 나머지 차이 90건은 기업행위·거래정지·시점 및 과거 급변에 따른 저장 보류 등을 구분해야 하므로 유지. 프로젝트 193개 시험, JSON 17,127개·참조 16,208개 문제 0, 실적 검사 및 diff 검사 통과. 미사용 빈 차트 103160 유지. Chromium 모의 휴대폰 폭 390px에서 동일 자료 한텍 차트 4비율 전후 PNG 확인, 빈 그림·문자 겹침 0건. 주가·그때 샀다면·수익률의 대표 화면 검사 4비율 통과. 실제 기기는 미검증이다.
+- [국내 포함 정기 수익률 수집](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51455648115)은 `df3b4fb7`에서 전체 수집 후 `55b8dfe4` 게시, 468760은 기준 대조 필요로 기존 값을 유지했다. 2025-12-30 정규장과 [야후](https://finance.yahoo.com/quote/468760.KQ/history/) 2,115원, 네이버 일봉 2,130원. [합병 철회](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900679)·[거래 재개](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900687) 이후 해당 구간 배율 변경 근거 없음. [Stock Analysis](https://stockanalysis.com/quote/kosdaq/468760/history/) 등과 12/22 종가 2,120원 확인. 원화 배당 제외 (2,120 ÷ 2,115 − 1) × 100 = +0.24%는 `191aa9b1`부터 이미 게시됐다. 12/23의 2,115원과 12/24의 2,125원은 정규장 원본 대기 중으로 기존 기준일 유지.
+- 운영 수동 수집은 하지 않았다. 보정은 별도 검토 후 병합·정기 수집·실제 게시·Pages 반영 확인이 필요하다. 원문이 달라지면 지문이 일치하지 않아 적용되지 않을 수 있다. 복구는 `git revert c80ce6ef`로 변경 코드·검사·설정만 되돌리고 후속 자료는 보존한다.
+
+### 2026-12-28 · Codex · 한·미 5대 지수 선 그래프 A안과 가로 막대 수정안
+
+- main · 122452881. 주가 탭의 선 끝에 몰리던 지수명과 등락률을 위쪽 다섯 칸으로 옮기고 종목별 색과 같은 축을 쓴다. 선 그래프에서 한국과 미국의 최종 거래일이 다르면 하단에 시장별 날짜를 표시한다. 막대는 등락률순으로 공통 제목과 바탕, 같은 0% 위치를 쓴다. price.js와 이를 불러오는 price.html·moves.html 버전 변경. tools/line_sweep.js에 price-lines 검사 추가. 수집기·데이터·계산식 변경 없음.
+- [전후 시안](https://raw.githubusercontent.com/HEECHEOLDO/earnings-card2/preview-index-bars-1224/1228-line/lines.jpg) 중 A와 가로 막대 수정안 승인. 저장된 국내 12월 28일·미국 12월 24일 자료에서 기간별 종가 검산 5×8건, 선·막대 × 8기간 × 4비율 64건 표시값 일치. Chromium 모의 화면 320·390·768·1440px 넘침 없음. 1년 PNG 8장 다운로드 해상도와 배치 확인.
+- check_project.py 216건 통과, validate_data.py JSON 18,500개·참조 16,239개 문제 0(기존 미사용 빈 차트 103160 유지). Playwright 기본 브라우저가 없어 설치된 Chromium으로 site_check.js price moves 및 line_sweep.js price-lines·price-bars를 4:5·1:1·7:5·16:9에서 실행해 문제 0. 실제 iPhone Safari는 기기 미보유로 미실행. 표시 변경이므로 외부 시세는 재수집하지 않았다.
+- 게시 후 Pages의 JS와 HTML 버전 확인 필요. 복구는 git revert 122452881로 위 네 파일만 되돌린다.
+
+### 2026-12-28 · Codex · DART 수집 후 무관한 파일 변경으로 게시가 막히는 오류 수정
+
+- main · 55d0c21ec. [수동 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52161975271)과 [정기 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52172422795) 모두 수집 단계는 통과했으나 6b6e55483에서 바뀐 Python 파일 4개로 게시가 중단됐다. tools/publish_data.py에서 국내 실적 작업에 한해 add_tab.py, flow_audit.py, tools/test_tabs.py, tools/test_flow_audit_columns.py만 충돌 대상에서 제외했다. tools/test_publish_data.py에서 실행 파일·공통 모듈의 의존성과 워크플로를 확인하고 docs/development.md에 범위를 기록했다.
+- 임시 Git 저장소에서 시작점 31d82d45e와 당시 main 27637e5ed 간 변경 391개에 [후속 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52209468638)의 4f5fdfa38 파일 137개를 적용했다. 수정 전 동일한 네 경로에서 중단, 수정 후 양쪽 변경 보존 및 게시 전 검사 통과. 실패한 실행의 로컬 결과는 확보할 수 없어 후속 자료를 사용했다. 별도 시험에서 실적 집계 코드 변경과 동일 데이터 충돌은 계속 차단했다.
+- 게시 검사 40건 포함 프로젝트 검사 216건 통과. validate_data.py JSON 18,480개 문제 0, check_earnings.js 통과. Chromium 국내 실적·스크리닝 전후 문제 0, 삼성전자 실적 4개 비율 문제 0. 카드·데이터·수집 산식·호출 예산 변경 없음.
+- 후속 실행은 일일 한도 020 응답으로 1,806개가 남은 상태에서 일부 게시됐다. 추가 호출을 피하려고 수동 수집은 하지 않았다. 다음 정기 실행에서 실제 게시와 남은 수집량 확인 필요. 복구는 git revert 55d0c21ec.
+
+### 2026-12-28 · Codex · 실적 목록을 받기 전에 검색해도 결과 갱신
+
+- main · f064410bd. 직전 [배포](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52179575848)에서 검색 목록을 받기 전에 해외 탭에 입력하니 목록 도착 후에도 결과가 없었다. 국내·비상장에도 재현. earnings-common.js에서 검색에 초점이 있고 목록이 열려 있을 때만 입력을 다시 처리한다. allsearch.js는 메뉴가 있으면 DOMContentLoaded 전에도 선택 시장을 표시한다. index·us·unlisted.html 캐시 버전과 tools/check_earnings.js 테스트 환경 갱신.
+- Chromium에서 목록 응답을 지연하고 먼저 입력한 뒤 응답을 풀었다. 애플(AAPL)·삼성전자·요아정 결과 각각 0→1, 전체 요아정 1→1. Esc로 닫은 네 경우 모두 닫힘 유지. 여섯 화면 폭과 시장 간 이동·불러오기·Enter 통과. check_project.py 213건, validate_data.py 18,480개, check_earnings.js, site_check.js 실적 3탭 문제 0. 카드 그리기·수집·데이터 변경이 없어 방금 확인한 PNG 72개는 재생성하지 않았다. 실기기 미보유로 아이폰 직접 검사는 생략. 배포 후 운영 검색 재확인. 복구는 git revert f064410bd.
+
+### 2026-12-28 · Codex · 실적 전체 검색 기본값·회사명 줄바꿈 수정과 패션 9사
+
+- main · 6b6e55483. add_tab.py, allsearch.js, assets/styles/earnings.css, index·us·unlisted.html에서 실적 첫 진입을 전체로, 국내 전용은 ?all=0으로 구분한다. 전체 선택은 다른 시장으로 이동해도 유지한다. 불러오기 버튼에도 전체 검색 순위를 적용했다. 모바일에서 이름이 설명 때문에 눌리면 설명을 아래로 보내고, 중복 어구는 표시에서만 뺐다. 요아정은 390px에서 2줄→1줄, 320px에서 3줄→1줄. tools/test_tabs.py와 tools/check_earnings.js에 새 기본값·하위 탭·중복 표시 검사를 넣었다.
+- audit_list.txt에 기존 유니클로 등과 겹치지 않는 운영사 9곳을 등록했다. data/unlisted 445→454곳, data/flow 비상장 394→403곳, 기존 색인 항목 동일. data/rank_unlisted.json 자동 재집계로 데카트론 2025 매출 성장 18위 확인. logo/unlisted와 ul-title.js, 이를 부르는 실적·flow·infographic 페이지 버전을 갱신했다. 폴햄과 커버낫은 다른 브랜드가 있는 에이션패션·비케이브 법인명으로 표시한다.
+- [DART 기업개황](https://dart.fss.or.kr/dsae001/main.do)과 각 공식 사이트의 사업자번호·주소 또는 브랜드 목록, 공시 주석으로 확인했다. 최신 별도 감사보고서와 브랜드 근거는 다음과 같다.
+  - [에이션패션](http://ationfashion.co.kr/) · [00156169](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260930000242) · 2017~2026년 6월 결산
+  - [비케이브](https://www.bcave.co.kr/) · [01461509](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260403001129) · 2019~2025년 12월 결산
+  - [룰루레몬](https://www.lululemon.co.kr/ko-kr/home) · [01568237](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260513000391) · 2021~2026년 1월 결산
+  - [데카트론](https://www.decathlon.co.kr/) · [00838944](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260410002281) · 2020~2025년 12월 결산
+  - [리바이스](https://levi.co.kr/) · [00191560](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260225004487) · 2016~2025년 11월 결산
+  - [랄프로렌](https://www.ralphlauren.co.kr/) · [01489754](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260710000043) · 2020~2026년 3월 결산
+  - [푸마](https://kr.puma.com/) · [01471250](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260406002425) · 2019~2025년 12월 결산
+  - [뉴에라](https://www.neweracapkorea.com/) · [01642256](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260407000136) · 2021~2025년 12월 결산
+  - [디스이즈네버댓](https://thisisneverthat.com/) · [01554456](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260402002797) · 2020~2025년 12월 결산
+- 공시 57건 손익계산서의 당기·전기 114열 산술 검산, 인접 공시 비교 144개, 64개 연도분 매출·영업이익·순이익 192값을 원→억원 한 자리로 대조, 두 탭 최신 27값 일치. 일부 최초 연도는 이듬해 전기 비교 정보이며 미감사일 수 있다. 같은 공시를 별도 방식으로 대조한 것으로 재무 공급원 두 곳의 독립 검증은 아니다.
+- flow_audit.py와 tools/test_flow_audit_columns.py에서 비상장 연간 판관비 금액 차이가 표시 단위의 절반(500만 원) 이상이면 세부 배분을 보류한다. 비케이브·푸마·제이케이앤디의 양수 합이 공시 총액보다 568,908,249원·18,047,031원·13,489,724원 컸다. 원문에서 마일리지·대손 관련 환입과 주석 반올림 확인. 같은 자료 재생 후 세 곳만 세부 생략, 총액 그대로. 수동 Actions·인증키 호출·기존 회사 자료 재수집 없음.
+- check_project.py 기존 국내 기본값 단언 실패 후 새 동작으로 수정해 213건 통과. validate_data.py JSON 18,480개·참조 16,239개 문제 0(기존 미사용 빈 차트 103160 유지). check_earnings, check_finance_cards 183장, site_check 6탭, line_sweep 두 탭 9사 × 4비율 문제 0. 비케이브 영업이익 라벨 거리 경고는 4비율 PNG로 겹침 없음 확인. 72건 PNG 저장 비율·크기 통과. Chromium 320~1280px 6폭, 320px 전체 검색 5,006건 가로 넘침 0, 검색 104+44건 통과. 실물 아이폰은 미보유로 미검사. 배포와 후속 자동 수집 유지 확인 필요. 복구는 git revert 6b6e55483으로 후속 자동 갱신을 보존해 조정한다.
+
+### 2026-12-27 · Codex · 요아정 등 6곳 돈의 흐름과 비상장 실적 연결
+
+- main · 2cd3a27fb. 아래 30446b8fd 기록의 여섯 법인과 같은 DART 2025년 별도 감사보고서 본문과 주석을 사용했다. data/flow/ 회사 파일 6개와 index.json에 추가해 비상장 388→394곳, 전체 3,980→3,986곳. 기존 목록 항목 유지. 기존 연간 실적과 매출·영업이익·순이익 18개 모두 일치했다. 같은 공시를 재검산한 것으로 독립된 두 재무 공급원 확인은 아니다.
+- flow_audit.py에서 당기·전기가 각 두 칸인 비교표의 당기 대시에 전기 금액이 들어가던 문제와 숫자 주석 처리 수정. 요아정 판관비 세부 합계 차이 98,634,936원→0원. tools/test_flow_audit_columns.py 수정 전 2건 실패, 수정 후 3건 통과. 매머드커피·텐퍼센트커피는 환입 등으로 세부 비용 배분을 생략하고 총액만 표시. 디저트39는 천 원 단위 주석과 매출 471원·비용 94원 차이, 별도 매출원가 추정 없음.
+- infographic-data.js와 flow.html·infographic.html 버전 변경. 연간 자료 누적 선택 시 분기 오표기 제거. 요거프레소 매출·비용 세부 항목에 억 단위 반올림 차이를 더하지 않도록 해 기타 매출 7.4→7.3억, 기타 판관비 3.4→3.3억을 브라우저에서 확인.
+- check_project.py 212건, validate_data.py JSON 18,462개·참조 16,221개 통과(기존 미사용 빈 103160 유지). check_earnings.js와 check_finance_cards.js 183장 통과. flow_verify.py 전후 기존 경고 외 추가 없음. site_check.js 3탭, line_sweep.js 두 탭 6곳 × 4:5·1:1·7:5·16:9 총 48건 문제 0. Chromium 390px 직링크·검색과 로고 확인. 기기 미보유로 실기기 미검사. 수동 Actions·키 사용 없음. 전체 재수집은 범위 밖으로 제외하고 배포 및 다음 자동 갱신 때 목록 유지 확인. 복구는 git revert 2cd3a27fb로 후속 자동 갱신 자료를 보존해 조정한다.
+
+### 2026-12-27 · Codex · 비상장 디저트·카페 6곳과 공시·검색 처리
+
+- main · 30446b8fd. audit_list.txt에 6개 법인을 등록해 기존 감사보고서 정기 갱신 대상에 포함했다. 비상장 439→445곳. data/unlisted/의 회사 파일 6개와 index.json, logo/unlisted/ 공식 아이콘 6개, ul-title.js와 공용 파일을 부르는 HTML 5개의 버전 갱신. 여러 사업을 하는 법인의 수치도 법인 전체 별도 실적이다.
+- 각 브랜드 공식 홈페이지와 [DART 기업개황](https://dart.fss.or.kr/dsae001/main.do)의 법인명·사업자번호 또는 홈페이지를 대조했다. [요아정](https://yoajung.co.kr/) [공시](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331004058) 2024~25, [그릭데이](https://www.greekday.co.kr/) [스위트바이오](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260408003007) 2022~25, [요거프레소](https://www.yogerpresso.co.kr/) [현진홀딩스](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260407003062) 2017~25, [디저트39](https://dessert39.com/) [에스엠씨인터내셔널](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260408003182) 2021~25, [매머드커피](https://mmthcoffee.com/) [매머드커피랩](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260410001408) 2023~25, [텐퍼센트커피](https://www.tenpercentcoffee.com/) [공시](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260402002974) 2022~25. 매머드커피랩 정정 전후 손익 3항목 동일.
+- DART 최종 보고서 21건의 공개 손익계산서로 collect_audit.collect_one을 오프라인 실행했다. 원 단위 매출(영업수익)·영업이익·순이익을 억원 소수 한 자리로 변환한 27개 연도분 81값 대조, 당기·전기 42열 영업이익과 순이익 산술 검산, 후속 보고서 비교 45값 일치. 가장 오래된 한 해씩은 reports의 전기 표시로 구분하며 요아정 2024년 등 미감사 비교 수치가 포함된다. 동일 공시 재검산이므로 독립 재무 공급원 두 곳 대조로 세지 않았다.
+- collect_audit.py에서 계정명 끝에 붙은 숫자 꺾쇠 주석만 구분해 현진홀딩스 원문 0/8→8/8 인식. 나머지 13건 동일. 두 수집기의 --index 재실행 시 변동 0, 기존 439곳 목록 동일. allsearch.js·unlisted.html에서 띄어쓰기 차이로 ‘요거트아이스크림의정석’ 전체 검색 0→1. tools/test_audit_recovery.py·check_earnings.js 회귀 검사 추가.
+- check_project.py 209건, validate_data.py JSON 18,456개·참조 16,215개 통과(기존 미사용 빈 103160 유지). check_earnings.js 통과. Chromium 390px 두 검색 52건·로고 6개 및 기본 PNG 확인. site_check.js 5탭 문제 0, line_sweep.js 비상장 6곳 × 4:5·1:1·7:5·16:9 문제 0. 실제 휴대폰과 다음 정기 실행은 미확인. 수동 Actions 실행·OpenDART 키 호출 없음. 다음 정기 수집 및 별도 메타데이터 갱신 때 신규 6곳 유지 확인. 복구는 git revert 30446b8fd 후 후속 수집 자료가 있으면 보존해 조정한다.
+
+### 2026-12-26 · Codex · 현금·미국 일봉 게시 중단과 현금 수집 실패 처리
+
+- main · [현금·순현금](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51885337117)과 [해외 주가 추이](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51889844968)는 각각 러너에서 1개와 113개 파일을 커밋했지만 수집 중 다른 Python 파일이 바뀌어 게시가 중단됐다. 해외 일봉 1,688개 중 이력 조회 1,674개, 실패·보류 14개. 이 두 실행의 결과는 main에 올라가지 않았다.
+- tools/publish_data.py와 tools/test_publish_data.py. 두 작업에 한정해 collect_audit.py·collect_fx_kr.py 및 해당 단위 검사 2개의 변경을 구분한다. 그 밖의 Python 코드·공통 설정·해당 워크플로 변경, 같은 데이터 충돌은 계속 차단한다. 보류 시 관련 경로를 표시한다. 임시 Git 원격에서 동일 변경 조합의 게시 중단 2건을 재현한 뒤 수정 후 두 건 모두 통과. 공통·동기화 파일 혼합 시 중단, 실행 의존성·다른 작업의 기존 차단 규칙까지 5건 통과. 전체 수집기에 적용한 예외가 아니다.
+- collect_cash.py·tools/test_cash_recovery.py 및 docs/development.md. OpenDART 조회 실패 후 별도나 과거 자료를 선택하거나 확인일을 앞당길 수 있었다. 정상 미조회(013)만 다음 순서로 진행한다. 실패·보고서 불일치·같은 기간 연결→별도 변경·기간 후퇴 시 보존한다. 재시도도 남은 호출 예산 이내로 제한하고 정상 직렬화 후 파일 교체. 산식·워크플로·기존 예산·키 변경 없음. 실제 저장 행과 모의 응답 상태로 오프라인 비교, 수정 전 실패한 6개 조건과 추가 검사를 포함한 8개 테스트 통과. 실제 API 재수집은 하지 않았다.
+- 수정 전 저장본 2026-12-25 기준 현금 자료 2,462개사(연결 1,996·별도 466)와 전기말 2,441개 행에서 날짜·금액 범위·자산 및 부채 상한 검사 통과. 보유한 OpenDART 추출 자료 중 같은 종목·회계기간·재무제표 구분·통화의 509개사 현금및현금성자산은 0.05억 원 이내 일치. 동일 공시 내 대조이며 1,953개사는 금액 원문 대조 미실시. 열람 가능한 10개 저장본의 같은 기준 인접 행 22,158쌍에서 기간 후퇴·동일 기간 연결→별도 건수 0. 과거 데이터 오류로 단정하지 않았다.
+- 최종 check_project.py 208건, check_earnings.js, check_finance_cards.js 183장, validate_data.py JSON 18,334개·참조 16,209개 통과(미사용 빈 103160 유지). 현금 관련 cashtop·netcash·cashco·cashmap 선택지와 표본 14개 × 네 비율 문제 0. [앞선 화면 배포](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51896008359) 운영 파일 8개 일치, Chromium 390px 운영 화면에서 175~183번과 세 실적 탭 확인. 실기기 미확인.
+- [기존 정기 수집](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51889702258)이 끝날 때까지 수집기 반영을 미뤘다. 기존 코드에서 ebf16829d 게시 성공. 2,871회 호출, 2,462개사 중 299개사의 확인일 갱신. 보고기간·금액 변경 0건, 검산 어긋남 185건은 신규 수치 미채택. 갱신 후 동일 기준 공시 추출 509건 일치, 11개 저장본 24,620쌍의 기간·연결 후퇴 0건.
+- 실제 수정본의 정기 실행과 재수집 결과는 별도 확인이 필요하다. 실패분 수동 재실행·자동 생성 파일 편집은 하지 않았다. 복구는 현금 처리 git revert ee1a2962a, 게시 정책 git revert acb0ad29d를 각각 사용하고 docs/development.md의 해당 설명을 맞춘다.
+
+### 2026-12-26 · Codex · 기업 재무 175~183번, 실적 차트 로딩 복구
+
+- main · [승인 시안](https://github.com/HEECHEOLDO/earnings-card2/tree/preview-cards-1226) 21·25·26·34·40·43·45·46·67 순서로 9장 추가. 기존 ID 고정, ‘신규’ 검색 21→30장. infographic.html, assets/scripts/infographic-stories*.js, tools/check_finance_cards.js, [출처와 산식](docs/finance-sources.html). 175번은 10년 최고 표현 제외, 177·179·183번은 독립 확인한 2023~2025년 사용. 181번은 2015-12-30 수정주가가 서로 다른 네이버 제외(131,786원과 131,600원). 12/24 하나은행 고시 조회 1,340.20원과 저장 1,339.50원의 시점 차이 미확정으로 환산 4장 포함 30장 보류. 환율·원본 수동 수정 없음.
+- [저장본](https://github.com/HEECHEOLDO/earnings-card2/tree/ef20d1de6/data)과 네이버 확정 연간 영업이익 23건·배당 20건 비교. Yahoo의 양년 말 종가로 4사 연간수익률 검산, 과거 매수가 5개 대조. 미국 5사 13개 연간 배당은 SEC 10-K와 일치, 별도 배당 내역과 주당 차이 최대 0.0017달러(건별 소수 셋째 자리 반올림). 코스피는 네이버·Yahoo 2거래일 대조, 정규장 2,879종목 재집계 955 상승·1,650 하락·274 보합. 038060 가격 기준 변경은 수정주가로 확인했다.
+- 수집 기간이 지나면 과거 주봉·분기 등이 빠지는 상황을 모의 재현하고, 보관 범위 밖에서만 검증 시점의 GitHub 원본으로 보완했다. 보관 URL 10개 대조, 결측·단위·사분면 중복·기간 경계·보관 원본 실패 검사. 외부 금융 API 호출 추가 없음.
+- index.html·us.html·unlisted.html의 Chart.js 외부 주소를 차단하면 표 0행과 PNG 비활성 재현. 공식 npm 무결성 및 [동일 버전](https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js) 바이트 확인 후 assets/vendor/chart.js-4.4.1에 MIT 허가문과 함께 탑재. tools/site_check.js·line_sweep.js·check_reliability.js 모의 차트 제거, docs/development.md 갱신. 차단 상태에서도 000660·AAPL·00100090 표 11·10·10행, PNG 활성화. 같은 난수로 배경 질감을 고정한 정상 CDN 대비 세 PNG의 SHA-256 모두 일치.
+- check_project.py 통과(화면 21, Python 242, JS 56), validate_data.py JSON 18,334·참조 16,209 문제 0(기존 미사용 빈 103160), check_earnings.js·check_finance_cards.js 183장·check_reliability.js 42건 통과. site_check.js 16탭 문제 0, guru 영문 티커 주의 1. 세 실적 화면과 인포그래픽 13장(154·156·171·174·175~183)의 4:5·1:1·7:5·16:9 검사 문제 0, 추가 9장 PNG 육안 확인, 176번 네 비율 저장. Chromium 320·390·768·1440px 검색·실패 재시도 확인. 실기기 Safari와 미래 정기 수집은 미검증. AI 목록은 정기 갱신 대상.
+- 복구는 실적 로딩 git revert 7a72c8d5b, 특집 카드 git revert 89fb89304. 자동 수집·기존 자료 및 별도 종가 PR #5 변경 없음.
+
+### 2026-12-26 · Codex · 기업 재무 154~174번, 검색과 수집 자료 보존
+
+- main · [검색 전](https://raw.githubusercontent.com/HEECHEOLDO/earnings-card2/preview-cards-1226/search-before.png) · [검색 후](https://raw.githubusercontent.com/HEECHEOLDO/earnings-card2/preview-cards-1226/search-after.png) · [시안 목록](https://github.com/HEECHEOLDO/earnings-card2/tree/preview-cards-1226). 사용자 요청에 따라 이전 153개 번호와 보관함을 유지하고 신규 21장을 추가했다. 원 시안 번호 순서는 01·02·05·07·09·11·12·13·15·16·17·19·23·24·37·38·39·47·50·64·65. 155·167·173번은 독립 확인된 2023~2025년으로 범위를 제한했다. 168~170번은 세전 가정 계산이다.
+- infographic.html, infographic-data.js, assets/scripts/infographic-{finance,stories}*.js, docs/finance-sources.html 및 공용 스크립트를 쓰는 flow.html의 버전. ‘신규’, 회사명·코드·카드 번호·주제를 조합 검색한다. ‘순이익 메타’ 0→21개. 한글 조합 중 Enter 오선택과 일시적 JSON·이미지 실패가 캐시에 남아 재선택해도 실패하는 문제를 수정했다. 사용 자료의 날짜는 카드에 명시했다. 기간을 임의로 다음 해로 옮기지 않는다.
+- 저장된 [국내 실적](https://github.com/HEECHEOLDO/earnings-card2/tree/c628e7b56/data)과 [네이버 연간 예시](https://m.stock.naver.com/api/stock/005930/finance/annual)의 확정 열 11개사 57값 대조, 2025년 분기합 33값 검산. [삼성전자 IR](https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_2Q_conference_eng.pdf)·[SK하이닉스 1분기](https://news.skhynix.com/en/sk-hynix-announces-1q25-financial-results/)·[2분기](https://news.skhynix.com/en/sk-hynix-announces-2q25-financial-results/)와 [네이버 분기 예시](https://m.stock.naver.com/api/stock/005930/finance/quarter)로 반올림 정밀도에 맞춰 16값 확인. 미국 6사 [SEC 공시](https://www.sec.gov/edgar/search/) 27값, [애플](https://www.sec.gov/Archives/edgar/data/320193/000032019325000079/aapl-20250927.htm)·[아마존](https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm) 4항목 원문·분기합 확인. 동일 공시 재가공은 독립 공급원 두 곳으로 세지 않았다.
+- audit_list.txt와 collect_audit.py. 감사보고서 단독 --index 실행 시 두 목록에 겹친 당근·빗썸의 표시·검색 정보가 바뀌던 것을 정기 수집의 최종 우선순위와 통일했다. [동서식품](https://www.dongsuh.co.kr/)·[맥도날드](https://www.mcdonalds.co.kr/kor/menu/list.do)·[배스킨라빈스](https://www.baskinrobbins.co.kr/menu/list.php?category=A)·[정식품](https://www.vegemil.co.kr/)·[팔도](https://www.paldofood.co.kr/)·[넥슨](https://sa.nexon.com/)·[굽네](https://www.goobne.co.kr/) 공식 페이지에서 제품·서비스 검색어 28개를 추가했다. 두 --index 재생성 후 추가 변경 0, API 0회. 비상장 439곳 중 7곳의 brand와 index만 변경, 재무 값 동일.
+- collect_fx_kr.py. 저장된 60일 자료의 한 페이지 실패 시 40일만 남고 1쪽 실패 시 최신일 12/24→11/26 후퇴 재현. 실패·비정상·날짜 누락·역순 시 교체를 중단하고 정상인 경우에만 원자적으로 교체한다. 각 페이지 실패 후 기존 파일 바이트 일치. 직전 저장 이력 25개에서 실제 날짜 후퇴는 발견하지 못했다. 워크플로, 수집 산식·예산 변경 없음.
+- 검증한 도구는 check_project.py(195건), validate_data.py(JSON 18,334개·참조 16,209개, 기존 미사용 빈 차트 103160), check_earnings.js, check_finance_cards.js(174장), check_reliability.js(42건), site_check.js(전후 16탭 문제 0, guru 영문 티커 주의 1). line_sweep.js에 ONLYOPT 지정 검사를 추가해 4:5·1:1·7:5·16:9별 신규 21장과 비상장 연간 7장씩 문제 0. PNG 눈 점검, 168번 네 비율 실제 다운로드, Chromium 320·390·768·1440px 검색, 최초 실패 후 재선택, 제품명 28개 검색 통과. tools/test_fx_kr.py와 test_audit_recovery.py에 회귀 검사 추가.
+- 미실행·한계. 실기기 Safari, 정기 수집의 다음 실행은 미확인. 수동 수집 없음. 시안 60장 중 39장 보류. 12/24 [하나은행 고시 조회](https://m.stock.naver.com/front-api/marketIndex/prices?category=exchange&reutersCode=FX_USDKRW&page=1&pageSize=20) 1,340.20원과 저장본 1,339.50원 차이는 고시 시점 미확인으로 환산 신규 4장 제외. 유한양행·LG전자 2023년 및 카카오·LG화학 2024년 일부 실적은 재작성 여부 검토, 그 외 장기 원자료·공시 보강 및 나머지 비율 검사 필요. 153360 음수 배당·12/24 임시 시세와 PR #5는 변경하지 않았다. AI 목록은 기존 정기 생성 대상이다.
+- 복구는 화면과 검색을 git revert 189b47083, 비상장·환율 보존을 git revert 5fd8c1fcc로 각각 되돌린다. 자동 생성 자료는 후속 정기 변경을 보존하고 목록에서 다시 생성한다.
 
 ### 2026-12-24 · Codex · 한·미 5대 지수 기간 수익률 가로 막대
 
@@ -44,16 +144,6 @@
 - main · [지킴이 기록](https://github.com/HEECHEOLDO/earnings-card2/commit/34e7081b)에 따라 [보충 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51564637904)이 12월 23일 금융위 순위를 95ea55b5로 게시했다. 이후 [늦게 시작한 예약](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51584085866)이 같은 자료 요청 중 연결 시간 초과로 실패했다. 외부 지연 자체의 원인은 미확인이다.
 - collect_rank.py는 정기 실행에서 직전 평일, 출처, 단위, 국내 두 시장과 합산 각 50곳의 순서·코드·금액·중복을 점검해 완전할 때만 현재 요청을 생략한다. 수동 정정, 과거 연말 보완과 누락 시 오류 보고를 유지한다. 예약·키·산식·자료는 변경하지 않았다.
 - 252ba890의 실제 rank.json과 동일한 시각·시간 초과 모의 시험에서 5회 요청 후 종료 1에서 0회 요청·종료 0으로 바뀌었다. 파일은 바이트 동일. tools/test_kr_market_v3.py 포함 프로젝트 191개 시험, JSON 17,127개·참조 16,206개(미사용 빈 차트 103160 유지), 실적 검사, 로컬 Chromium rank·vs 화면과 diff 통과. 화면 변경 없음. 운영 수집은 수동 실행하지 않아 다음 해당 정기 실행의 생략 여부는 미확인이다. 복구는 git revert 4831ef59로 후속 자료를 보존한다.
-
-### 2026-12-24 · Codex · 정규장 자료 교체 후 차트 차이 검증과 16종목 보정안
-
-- 브랜치 `fix/kr-verified-closes-1224` · 기준 `3af40732`. [PR #2](https://github.com/HEECHEOLDO/earnings-card2/pull/2) 이후 [국내 종가 첫 예약 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51365284921)은 `ab4fad0e`에서 수신 후 동시 변경으로 게시 보류. [재시도](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51395307658)는 `77da9b25`에서 12일을 받고 `21c9ed6b` 게시 확인. 12월 23일분은 이후 [빈 응답](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51412638876)·[시간 초과](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51428318643)로 게시 단계 생략, 두 실행 사이 [예약 한 건](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51421742291)은 취소됐다.
-- 12월 7~11일, 14~18일, 21~22일의 정규장 파일은 임시 표시 없이 2,876~2,881종목, 총 34,541건이다. 수신 코드의 기준일·총건수 검사와 파일명, 코드, 양수 가격 및 교체 전후 범위를 확인했다. 원 응답은 미보관이다. 차트 대상 외 2,416건, 빅텐츠 12/22 일봉 1건 없음. 같은 종목·일자의 32,124건 중 31,957건 일치, 167건 차이. Pages에서 대상 16종목과 유진스팩10호 차트, 정규장·임시 파일, 수익률 등 32개가 main과 동일했다.
-- `krx_close.py`의 시간외 가격 차이를 조정 배율로 적용하거나 큰 차이를 그대로 두는 사례만 제한했다. `config/reviewed_kr_closes.json`은 16종목별로 날짜·네이버 일봉·정규장 원본 12쌍의 지문만 기록한다. 날짜순 [날짜 문자열, 정수 일봉, 정수 종가] 목록을 공백 없는 JSON으로 직렬화한 SHA-256이다. 어느 한 값이라도 달라지면 기존 산식을 유지하고, 일치할 때만 해당 구간의 원화 정규장 가격을 사용한다. 변경 전후 모두 다른 날짜의 배율 계산은 같다. 신규 호출이나 자동 생성 자료 수정 없음.
-- [금융위 주식시세](https://www.data.go.kr/data/15094808/openapi.do)와 보관한 야후·Stock Analysis 종가 및 조정종가 대조. 키네마스터 12/22는 [재조회](https://stockanalysis.com/quote/kosdaq/139670/history/)로 1,737원 확인, 총 192건 일치. 한텍 [네이버](https://api.finance.naver.com/siseJson.naver?symbol=098070&requestType=1&startTime=20061201&endTime=20261223&timeframe=day)·[야후](https://finance.yahoo.com/quote/098070.KQ/history/)·[Stock Analysis](https://stockanalysis.com/quote/kosdaq/098070/history/). TS트릴리온은 [12/7 병합 후 거래 재개](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261204900659) 이후만 적용한다.
-- `tools/test_regular_close.py`에 추가한 회귀 검사 중 수정 전 2건 실패, 수정 후 10건 모두 통과. 35종목의 동일한 장기 일봉 재생에서 일봉 77건·주봉 11건이 바뀌고 대상 밖 변화 0건. 16종목 192건을 임시 폴더에 두 번 저장해 같은 결과 확인. 나머지 차이 90건은 기업행위·거래정지·시점 및 과거 급변에 따른 저장 보류 등을 구분해야 하므로 유지. 프로젝트 193개 시험, JSON 17,127개·참조 16,208개 문제 0, 실적 검사 및 diff 검사 통과. 미사용 빈 차트 103160 유지. Chromium 모의 휴대폰 폭 390px에서 동일 자료 한텍 차트 4비율 전후 PNG 확인, 빈 그림·문자 겹침 0건. 주가·그때 샀다면·수익률의 대표 화면 검사 4비율 통과. 실제 기기는 미검증이다.
-- [국내 포함 정기 수익률 수집](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/51455648115)은 `df3b4fb7`에서 전체 수집 후 `55b8dfe4` 게시, 468760은 기준 대조 필요로 기존 값을 유지했다. 2025-12-30 정규장과 [야후](https://finance.yahoo.com/quote/468760.KQ/history/) 2,115원, 네이버 일봉 2,130원. [합병 철회](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900679)·[거래 재개](https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261203900687) 이후 해당 구간 배율 변경 근거 없음. [Stock Analysis](https://stockanalysis.com/quote/kosdaq/468760/history/) 등과 12/22 종가 2,120원 확인. 원화 배당 제외 (2,120 ÷ 2,115 − 1) × 100 = +0.24%는 `191aa9b1`부터 이미 게시됐다. 12/23의 2,115원과 12/24의 2,125원은 정규장 원본 대기 중으로 기존 기준일 유지.
-- 운영 수동 수집은 하지 않았다. 보정은 별도 검토 후 병합·정기 수집·실제 게시·Pages 반영 확인이 필요하다. 원문이 달라지면 지문이 일치하지 않아 적용되지 않을 수 있다. 복구는 `git revert c80ce6ef`로 변경 코드·검사·설정만 되돌리고 후속 자료는 보존한다.
 
 ### 2026-12-24 · Codex · 국내 일봉 마감 검사와 수익률 차이 분류
 
@@ -90,6 +180,12 @@
 - 시험 172개, YAML 52개·셸 158개, JSON 17,091개(기존 미사용 빈 차트 103160), 실적 계산, 변경 전후 16탭 문제 0·영문 티커 주의 1, 브라우저 장애 시험 40개, 파일 지문 17,079개와 공시 참조 5,442개 원본 대조 통과. 임시 Git 경로 위반·충돌과 정상 게시 확인. 보관 원가로 구성한 응답 및 임시 ZIP에서 금액 보존 확인. 같은 프로세스의 재무제표 두 요청이 한 번으로 줄고 기존 현금 분석기에 독립 복사본 전달. 원시 인증 응답 보관본이 없어 전체 공급자 원문 비교는 미실시했다. 화면 변경이 없어 추가 그림·비율 순회 생략.
 - 신규 수동 수집·운영 배포·실제 산출물 업로드는 하지 않았다. 7일·30일은 확인 가능한 실행의 부분 계수다. 실행 강제 취소·미계측 작업, 작업 간 정정 확인 캐시, 실시간 중앙 예산 예약, 과거 누락분의 장기 보충, 정정 및 효력 시각은 미완료다. 첫 실수집과 권리 확인 전 선택 호출은 0회 유지. 병합 후 사용량·보류 항목·페이지 배포를 점검한다.
 - 복구는 411a24d1의 코드·워크플로·안내서 변경을 되돌리고 이미 쌓인 자료는 보존한다. 데이터 변경과 충돌하면 자동 복구하지 않는다. 병합 전에는 PR을 닫으면 운영 영향이 없다.
+
+### 2026-12-28 · Claude · 와이즈앱 뷰티/건강 앱(26년 11월) 건너뜀 (정기 작업)
+
+- main 직접. 글 21762의 그림 5장은 업종별 사용자 수(3개년 11월)와 뷰티·비대면 진료 앱 연령대 비중뿐이라 사용자 TOP15·사용시간 순위가 없다. latest.json·apps.json 변경 없음, seen.json 21762 → skip.
+- 점검: `site_check.js` appusers·apptime·apppercap 문제 0.
+- 복구: 이 날 'wiseapp' 커밋을 `git revert`.
 
 ### 2026-12-24 · Claude · 와이즈앱 업무용 AI 앱(26년 9월) 추가 (정기 작업)
 

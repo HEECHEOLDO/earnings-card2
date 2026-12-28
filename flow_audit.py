@@ -349,18 +349,23 @@ def _block(rows, start_rx, end_rx, u, total):
     → 합이 total(원)과 3% 안으로 맞으면 [[이름, 원], ...]"""
     if not total or total <= 0:
         return []
+    # 과목 아래 당기·전기가 각각 두 칸인 비교표. 당기에 '-'만 있을 때
+    # 전기 금액이 당기로 당겨지지 않게 열을 먼저 분리한다.
+    paired = any(len(h) == 3 and h[0] == "과목" and "(당)" in h[1] and "(전)" in h[2]
+                 for h in rows[:4])
     on, out = False, []
     for r in rows:
         if not r:
             continue
         n = re.sub(r"^[\(（]?\d{1,2}[\)）.]\s*", "", P.acct(r[0])).strip()
+        n = re.sub(r"<주석[0-9]+(?:,[0-9]+)*>$", "", n)
         if not on:
             if start_rx.match(n):
                 on = True
             continue
         if end_rx.match(n):
             break
-        v = P.first_amount(r)
+        v = P.first_amount(r[:3] if paired and len(r) == 5 else r)
         if v is None or not n or TOTAL_RX.match(n) or re.search(r"기초|기말|당기.*(매입|제조)|타계정|대체", n):
             continue
         out.append([n, v * u])
@@ -424,6 +429,11 @@ def _segments(items, rev):
         return []
     k = rev / sm
     return [[n, v * k] for n, v in out] if len(out) >= 2 else []
+
+
+def _audit_costs_match(items, total):
+    """비상장 감사보고서만 검사. 표시 최소 단위(0.1억원)의 반 이상 차이나면 세부 배분을 보류한다."""
+    return bool(total and items and abs(sum(v for _, v in items) - total) < 5_000_000)
 
 
 def flow(code):
@@ -499,6 +509,9 @@ def flow(code):
             (_breakdown(tables, ref, re.compile(r"^(판매비와관리비|판매비와일반관리비|영업비용)(합계)?$"), SGA_KEEP, SGA_DROP, min_rows=4) if ref and ref > 0 else [])
         # 특수관계자 거래 표처럼 합만 우연히 맞는 표(이름이 회사·관계자)는 버린다 — 비용 계정 같은 이름이 60% 이상이어야
         if det and sum(x for n, x in det if SGA_OK.search(n)) < sum(x for _, x in det) * 0.6:
+            det = []
+        # 환입 등 음수 항목을 뺀 합을 실제 판관비에 비례 배분하면 개별 비용이 왜곡된다.
+        if not _audit_costs_match(det, ref):
             det = []
         d["items"] = _group(det, ref, "기타 판관비" if d["cogs"] is not None else "기타 영업비용")
         y, m = per

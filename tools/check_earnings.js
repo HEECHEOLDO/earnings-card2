@@ -62,4 +62,33 @@ for (const values of [[0],[-5,0,8],[-9,-2],[0.01,0.02]]) {
   assert(axis.min<=Math.min(...values) && axis.max>=Math.max(...values));
   assert(axis.step>0 && axis.ticks.length>=3 && axis.ticks.every(Number.isFinite));
 }
-console.log('실적 계산과 눈금 검사 통과');
+// 전체 검색에서 비상장 브랜드를 띄어 쓰거나 붙여 써도 같은 법인을 찾아야 한다.
+const allSource = fs.readFileSync(path.join(__dirname, '../allsearch.js'), 'utf8');
+function loadSearch(pathname, query) {
+  const scope = {window: {US_KO: {}}, URLSearchParams, location: {pathname, search: query},
+    fetch: async () => ({ok: false}),
+    document: {readyState: 'loading', addEventListener() {}, querySelector() {return null;}, getElementById() {return null;}}};
+  vm.runInNewContext(allSource, scope);
+  return scope.window.AllSearch;
+}
+assert.equal(loadSearch('/', '').on, true);
+assert.equal(loadSearch('/index.html', '').on, true);
+assert.equal(loadSearch('/index.html', '?code=005930').on, true);
+for (const page of ['/us.html', '/unlisted.html']) {
+  assert.equal(loadSearch(page, '').on, false);
+  assert.equal(loadSearch(page, '?code=example&all=1').on, true);
+}
+const search = loadSearch('/index.html', '?all=0');
+assert.equal(search.on, false);
+assert.equal(search.detail('요아정', '요거트 아이스크림의 정석, 요거트 아이스크림, 초코쉘'), '요거트 아이스크림의 정석, 초코쉘');
+assert.equal(search.detail('폴햄', '폴햄, 폴햄키즈, 프로젝트엠, 프로젝트엠'), '폴햄키즈, 프로젝트엠');
+search.list = [
+  {m: 'ul', code: '01917211', name: '요아정', alt: '요거트 아이스크림의 정석, 초코쉘, 요아정'},
+  {m: 'ul', code: '01833201', name: '매머드커피', alt: '매머드 익스프레스, 매머드커피랩'}
+];
+for (const term of ['요아정', '요아 정', '요거트아이스크림의정석', '초코쉘']) {
+  assert.equal(search.search(term)[0].code, '01917211');
+}
+assert.equal(search.search('매머드익스프레스')[0].code, '01833201');
+assert.equal(search.search('초코쉘요아정').length, 0);
+console.log('실적 계산과 눈금·비상장 검색 검사 통과');
