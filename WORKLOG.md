@@ -11,6 +11,13 @@
 
 ## 기록
 
+### 2026-12-28 · Codex · 한·미 5대 지수 선 그래프 A안과 가로 막대 수정안
+
+- main · 122452881. 주가 탭의 선 끝에 몰리던 지수명과 등락률을 위쪽 다섯 칸으로 옮기고 종목별 색과 같은 축을 쓴다. 선 그래프에서 한국과 미국의 최종 거래일이 다르면 하단에 시장별 날짜를 표시한다. 막대는 등락률순으로 공통 제목과 바탕, 같은 0% 위치를 쓴다. price.js와 이를 불러오는 price.html·moves.html 버전 변경. tools/line_sweep.js에 price-lines 검사 추가. 수집기·데이터·계산식 변경 없음.
+- [전후 시안](https://raw.githubusercontent.com/HEECHEOLDO/earnings-card2/preview-index-bars-1224/1228-line/lines.jpg) 중 A와 가로 막대 수정안 승인. 저장된 국내 12월 28일·미국 12월 24일 자료에서 기간별 종가 검산 5×8건, 선·막대 × 8기간 × 4비율 64건 표시값 일치. Chromium 모의 화면 320·390·768·1440px 넘침 없음. 1년 PNG 8장 다운로드 해상도와 배치 확인.
+- check_project.py 216건 통과, validate_data.py JSON 18,500개·참조 16,239개 문제 0(기존 미사용 빈 차트 103160 유지). Playwright 기본 브라우저가 없어 설치된 Chromium으로 site_check.js price moves 및 line_sweep.js price-lines·price-bars를 4:5·1:1·7:5·16:9에서 실행해 문제 0. 실제 iPhone Safari는 기기 미보유로 미실행. 표시 변경이므로 외부 시세는 재수집하지 않았다.
+- 게시 후 Pages의 JS와 HTML 버전 확인 필요. 복구는 git revert 122452881로 위 네 파일만 되돌린다.
+
 ### 2026-12-28 · Codex · DART 수집 후 무관한 파일 변경으로 게시가 막히는 오류 수정
 
 - main · 55d0c21ec. [수동 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52161975271)과 [정기 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52172422795) 모두 수집 단계는 통과했으나 6b6e55483에서 바뀐 Python 파일 4개로 게시가 중단됐다. tools/publish_data.py에서 국내 실적 작업에 한해 add_tab.py, flow_audit.py, tools/test_tabs.py, tools/test_flow_audit_columns.py만 충돌 대상에서 제외했다. tools/test_publish_data.py에서 실행 파일·공통 모듈의 의존성과 워크플로를 확인하고 docs/development.md에 범위를 기록했다.
