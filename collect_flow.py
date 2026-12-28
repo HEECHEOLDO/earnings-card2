@@ -11,6 +11,7 @@
 대상: 국내 시총 상위 30 · 미국 시총 상위 30 (보통주)
 """
 import json
+import multiprocessing
 import os
 import sys
 import time
@@ -1427,7 +1428,7 @@ def scaled(v, k):
 T0 = time.time()
 MINUTES = float(os.environ.get("FLOW_MINUTES", "75"))      # 한 번 돌 때 쓸 시간 — 남은 회사는 다음 번에
 DART_MAX = int(os.environ.get("FLOW_DART_MAX", "7000"))     # DART 하루 한도(2만)를 다른 수집기와 나눠 쓴다
-# DART 하루 한도 2만 번 나눠 쓰기 (자정 KST 초기화): 국내 실적 14,000 · 국내5 1,000 · 비상장 1,500 · 대주주 등 ~500 → 돈의 흐름은 하루 2,500
+# 정기 실행 한도는 collect_flow.yml에서 전달한다.
 FLOW_DAY = int(os.environ.get("FLOW_DART_DAY", "2500"))
 USAGE = os.path.join("data", "flow", "_dart_usage.json")
 
@@ -1437,16 +1438,21 @@ def kst_now():
 
 
 def used_today():
-    u = jl(USAGE, {}) or {}
-    return int(u.get(kst_now().strftime("%Y-%m-%d"), 0))
+    with open(USAGE, encoding="utf-8") as f:
+        used = json.load(f).get(kst_now().strftime("%Y-%m-%d"), 0)
+    if type(used) is not int or used < 0:
+        raise ValueError("돈의 흐름 DART 사용 기록 확인 필요")
+    return used
 
 
 def add_usage(n):
     day = kst_now().strftime("%Y-%m-%d")
-    u = jl(USAGE, {}) or {}
+    with open(USAGE, encoding="utf-8") as f:
+        u = json.load(f)
     u = {k: v for k, v in u.items() if k >= (kst_now() - timedelta(days=7)).strftime("%Y-%m-%d")}
     u[day] = int(u.get(day, 0)) + int(n)
-    json.dump(u, open(USAGE, "w", encoding="utf-8"))
+    with open(USAGE, "w", encoding="utf-8") as f:
+        json.dump(u, f)
 FAILP = os.path.join(OUT, "_fail.json")                     # 못 읽은 회사 — 1주일 뒤에 다시
 
 
@@ -1527,6 +1533,12 @@ def save(code, d, market, name):
 
 
 def work_kr(job):
+    result = _work_kr(job)
+    # 한도 때문에 미완료인 회사를 자료 없음으로 기록하면 일주일간 재시도하지 못한다.
+    return result, C.ABORT
+
+
+def _work_kr(job):
     """국내·비상장 한 곳 (다른 프로세스에서 돈다) → (job, d|None|'SAME', 까닭, 호출 수, 걸린 초)"""
     pr, _, mk, code, corp, old, name = job
     t0, c0 = time.time(), C._call_count
@@ -1615,11 +1627,12 @@ def work_us(job):
     return job, d, FX.WHY, time.time() - t0
 
 
-def run_pool(fn, jobs, workers, on_done, budget_ok):
+def run_pool(fn, jobs, workers, on_done, budget_ok, budget=None):
     """여러 프로세스로 나눠 돌린다 — 시간이 다 되면 새 일은 넣지 않는다"""
     from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
     it, live, n = iter(jobs), set(), 0
-    with ProcessPoolExecutor(max_workers=workers) as ex:
+    init = dict(initializer=budget.install) if budget else {}
+    with ProcessPoolExecutor(max_workers=workers, **init) as ex:
         while True:
             while len(live) < workers * 2 and budget_ok():
                 j = next(it, None)
@@ -1659,7 +1672,78 @@ def build_index():
     return idx
 
 
+class DartBudget:
+    """작업 하나의 모든 프로세스가 요청 전에 같은 잔여 횟수를 확인한다."""
+    def __init__(self, limit):
+        self.left = multiprocessing.Value("i", limit)
+        self.stopped = multiprocessing.Event()
+
+    def take(self):
+        with self.left.get_lock():
+            if self.left.value <= 0 or self.stopped.is_set():
+                return False
+            self.left.value -= 1
+            return True
+
+    def install(self):
+        C.reserve_call = self.take
+
+
+def pass_budget(left):
+    # 같은 Actions 작업에서 뒤따르는 국내 누적 단계에만 전달한다.
+    if os.environ.get("GITHUB_ENV"):
+        with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as f:
+            print("FLOW_DART_LEFT=%d" % max(0, left), file=f)
+
+
+def run_dart(fn, limit, *, shared=True, step_max=None):
+    """정기 흐름의 일일 잔여량과 개별 누적 단계의 상한을 따로 적용한다."""
+    allowed = min(limit, step_max) if step_max is not None else limit
+    if allowed <= 0:
+        print("국내·비상장 DART 수집 보류 — 가용 예산 없음 또는 실적 수집 시간대. 기존 자료 유지")
+        pass_budget(0)
+        return
+    budget = DartBudget(allowed)
+    previous = C.reserve_call
+    budget.install()
+    try:
+        try:
+            fn(budget)
+        except C.DartLimit:
+            pass
+        if C.ABORT:
+            if not C.limited():
+                raise RuntimeError(C.ABORT)
+            print("::warning::DART 수집 보류 —", C.ABORT, "· 미완료 종목은 다음 실행에서 확인")
+    finally:
+        C.reserve_call = previous
+        spent = allowed - budget.left.value
+        if shared and spent:
+            add_usage(spent)
+        if shared or (C.limited() and C.ABORT != C.BUDGET_STOP):
+            pass_budget(0 if C.ABORT and C.ABORT != C.BUDGET_STOP else limit - spent)
+
+
 def main():
+    if "--index-only" in sys.argv or "--us-only" in sys.argv:
+        return collect_cards()
+    workers = int(os.environ.get("FLOW_WORKERS", "6"))
+    force = set(filter(None, re.split(r"[,\s]+", os.environ.get("FLOW_CODES", ""))))
+    used = used_today()
+    available = min(DART_MAX, FLOW_DAY - used)
+    if force:
+        # 기존 지정 수집의 예비 몫은 유지한다. DART 자체 제한은 항상 우선한다.
+        count = len(force)
+        available = max(available, min(300, 40 * count) + min(workers, count) * 12 + 1)
+    elif kst_now().hour < 7 or available <= workers * 12:
+        available = 0
+    print("DART 오늘 쓴 %d · 이번에 쓸 수 있는 %d" % (used, available), flush=True)
+    run_dart(collect_cards, available)
+    if "--kr-only" not in sys.argv:
+        collect_cards()
+
+
+def collect_cards(budget=None):
     os.makedirs(OUT, exist_ok=True)
     if "--index-only" in sys.argv:
         print("카드 %d곳" % len(build_index()))
@@ -1681,7 +1765,7 @@ def main():
     FORCE = set(x for x in re.split(r"[,\s]+", os.environ.get("FLOW_CODES", "")) if x)   # 손으로 몇 곳만 다시 (예: FLOW_CODES=053610)
     if FORCE:
         kr, us, ul = [c for c in kr if c in FORCE], [t for t in us if t in FORCE], [c for c in ul if c.get("code") in FORCE]
-    failp = FAILP.replace(".json", "_us.json") if "--us-only" in sys.argv else FAILP
+    failp = FAILP.replace(".json", "_us.json") if budget is None else FAILP
     fail = jl(failp, {}) or {}
     W = int(os.environ.get("FLOW_WORKERS", "6"))
 
@@ -1739,10 +1823,14 @@ def main():
             fail[code] = {"d": TODAY.isoformat(), "why": why or "자료 없음"}
             done["fail"] += 1
 
-    if "--us-only" not in sys.argv:
+    if budget is not None:
         C.API_KEY = C.get_key()
         cmap = C.load_corp_map()
+        if C.ABORT:
+            return
         rk = recent_kr()
+        if C.ABORT:
+            return
         print("최근 정기·감사보고서 낸 국내 회사 %d곳" % len(rk), flush=True)
         jobs = []
         for i, code in enumerate(kr):
@@ -1784,22 +1872,21 @@ def main():
         print("국내·비상장 할 일 %d곳 · 동시에 %d개" % (len(jobs), W), flush=True)
 
         def on_kr(r):
-            job, d, why, calls, sec = r
+            result, abort = r
+            job, d, why, calls, sec = result
             done["calls"] += calls; done["sec"] += sec
+            if abort:
+                budget.stopped.set()
+                if not C.ABORT or (C.limited() and abort != C.BUDGET_STOP):
+                    C.ABORT = abort
+                return
             finish(job[3], d, job[2], job[6], why, job[5])
-        left = min(DART_MAX, FLOW_DAY - used_today())
-        h = kst_now().hour
-        if 0 <= h < 7:                                   # 자정~아침 7시는 국내 실적·비상장 수집이 DART 를 쓰는 시간 — 돈의 흐름은 쉬기
-            left = 0
-        if FORCE:                                        # 손으로 고른 몇 곳: 오늘 몫을 다 썼어도 한 곳당 40번까지 (DART 하루 2만 번 중 남겨 둔 1천 번 안에서)
+        if FORCE:
             W = max(1, min(W, len(jobs)))
-            left = max(left, min(300, 40 * len(jobs)) + W * 12 + 1)
-        print("  DART 오늘 쓴 %d · 이번에 쓸 수 있는 %d" % (used_today(), max(0, left)), flush=True)
-        # 한 곳에 원문·API 를 여러 번 부르니 여유를 두고 멈춘다 (병렬로 도는 몫까지)
-        n = run_pool(work_kr, jobs, W, on_kr, lambda: time_left() and C._call_count + done["calls"] + W * 12 < left) if left > W * 12 else 0
-        add_usage(C._call_count + done["calls"])
+        n = run_pool(work_kr, jobs, W, on_kr,
+                     lambda: time_left() and not C.ABORT and budget.left.value > W * 12, budget)
         print("  국내 %d/%d곳 처리 · 한 곳 평균 %.1f초 · DART 호출 %d" % (n, len(jobs), done["sec"] / max(1, n), done["calls"]), flush=True)
-    if "--kr-only" not in sys.argv and time_left():
+    if budget is None and time_left():
         ru = recent_us()
         print("최근 10-Q·10-K 낸 미국 회사 %d곳" % len(ru), flush=True)
         jobs = []
