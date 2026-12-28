@@ -11,6 +11,13 @@
 
 ## 기록
 
+### 2026-12-28 · Codex · 손익 흐름의 국내 수집 요청 전 한도 검사
+
+- fix/flow-dart-budget-20261228 · 4c78f5b95. [15시 50분](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52242490457/job/161554947957)과 [19시 27분](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52275664195/job/161663162948) 국내 작업은 사용 기록이 4,904회로 설정 4,500회를 넘었는데도 기업 고유번호를 요청해 ZIP이 아닌 응답으로 실패했다. 두 실행에 응답 본문이 없어 정확한 DART 상태는 미확정. 미국 작업은 19시 27분 18곳 처리 후 a2b6aae8b 게시.
+- collect_flow.py에서 병렬 처리와 재시도마다 요청 직전 잔여 횟수를 차감하고 flow_cum.py의 같은 작업 내 국내 누적 단계에 남은 양을 전달한다. 한도 중단을 회사별 자료 없음으로 저장하지 않는다. collect.py에서 압축 파일 대신 받은 XML·JSON 오류의 상태만 읽는다. 한도 응답 020·HTTP 429는 이월하고 인증 오류와 미확인 기업번호 응답은 실패로 남긴다. 원문·키·카드·산식·워크플로 변경 없음.
+- tools/test_flow_budget.py 12건 포함 프로젝트 228건, JSON 18,499개 구조·참조, 실적 검사 통과. 당시 사용 기록과 모의 020 응답으로 재현한 기업번호 요청 1→0회, 후속 국내 4단계 0회. 병렬 4개에서 55번 시도해 17회 예산만 허용. Chromium 돈의 흐름·국내 실적과 삼성전자·애플 돈의 흐름 네 비율 문제 0. flow_verify.py 4,169곳 검산 출력 전후 동일. 기존 비용 합계 차이 등 검토 후보는 별도 공시 대조 전이며 확정 오류로 분류하지 않았다.
+- [국내 기준점 수집](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52275821715)이 진행 중이어서 해당 게시를 보호하려고 PR로 분리했다. 공유 키의 전체 잔여량은 알 수 없고, 취소·게시 실패 시 일별 저장 기록에 누락될 수 있다. 실제 수집 수동 실행은 생략했다. 병합 후 기존 push 자동 실행과 예산이 있는 다음 정기 실행에서 국내 게시 확인 필요. 복구는 병합 후 git revert 4c78f5b95.
+
 ### 2026-12-28 · Codex · DART 수집 후 무관한 파일 변경으로 게시가 막히는 오류 수정
 
 - main · 55d0c21ec. [수동 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52161975271)과 [정기 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52172422795) 모두 수집 단계는 통과했으나 6b6e55483에서 바뀐 Python 파일 4개로 게시가 중단됐다. tools/publish_data.py에서 국내 실적 작업에 한해 add_tab.py, flow_audit.py, tools/test_tabs.py, tools/test_flow_audit_columns.py만 충돌 대상에서 제외했다. tools/test_publish_data.py에서 실행 파일·공통 모듈의 의존성과 워크플로를 확인하고 docs/development.md에 범위를 기록했다.
