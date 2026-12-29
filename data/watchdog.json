@@ -1,64 +1,50 @@
 {
- "checked": "2026-12-29 21:42",
+ "checked": "2026-12-30 00:29",
  "rerun": [
-  {
-   "workflow": "catalog.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-29 09:13 UTC 예정)",
-   "reruns_today": 1,
-   "last": "2026-12-29T04:38:00Z",
-   "last_ok": "2026-12-29T04:38:00Z"
-  },
   {
    "workflow": "collect_anchor_kr.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-29 10:40 UTC 예정)",
+   "why": "예약 실행 빠짐 (12-29 13:40 UTC 예정)",
    "reruns_today": 0,
-   "last": "2026-12-28T23:58:31Z",
-   "last_ok": "2026-12-28T23:58:31Z"
+   "last": "2026-12-29T12:43:02Z",
+   "last_ok": "2026-12-29T12:43:02Z"
   },
   {
-   "workflow": "collect_cash.yml",
+   "workflow": "collect_coins.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-29 09:13 UTC 예정)",
-   "reruns_today": 1,
-   "last": "2026-12-29T04:56:04Z",
-   "last_ok": "2026-12-29T04:56:04Z"
+   "why": "예약 실행 빠짐 (12-29 12:17 UTC 예정)",
+   "reruns_today": 0,
+   "last": "2026-12-29T07:16:24Z",
+   "last_ok": "2026-12-29T07:16:24Z"
   },
   {
-   "workflow": "collect_mcap.yml",
+   "workflow": "collect_market.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-29 07:20 UTC 예정)",
+   "why": "예약 실행 빠짐 (12-29 11:35 UTC 예정)",
    "reruns_today": 0,
-   "last": "2026-12-28T17:56:27Z",
-   "last_ok": "2026-12-28T17:56:27Z"
-  },
-  {
-   "workflow": "data_api.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-29 06:25 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-28T16:58:03Z",
-   "last_ok": "2026-12-28T16:58:03Z"
+   "last": "2026-12-29T04:54:33Z",
+   "last_ok": "2026-12-29T04:54:33Z"
   }
  ],
  "succeeded": {
+  "catalog.yml": "2026-12-29T12:43:00Z",
   "collect.yml": "2026-12-29T00:50:44Z",
   "collect_anchor_us.yml": "2026-12-29T04:19:06Z",
   "collect_assets.yml": "2026-12-28T08:11:37Z",
+  "collect_cash.yml": "2026-12-29T12:43:06Z",
   "collect_chart_us.yml": "2026-12-29T12:22:54Z",
   "collect_divstreak.yml": "2026-12-29T03:58:09Z",
   "collect_econ.yml": "2026-12-29T04:53:18Z",
   "collect_emp.yml": "2026-12-20T22:50:28Z",
-  "collect_flow.yml": "2026-12-29T11:00:56Z",
-  "collect_fx_kr.yml": "2026-12-29T11:21:42Z",
+  "collect_flow.yml": "2026-12-29T12:41:24Z",
+  "collect_fx_kr.yml": "2026-12-29T15:27:35Z",
   "collect_global_rank.yml": "2026-12-29T04:24:55Z",
   "collect_holders.yml": "2026-12-29T03:44:31Z",
   "collect_kr5.yml": "2026-12-29T00:05:15Z",
   "collect_krcorp.yml": "2026-12-29T04:00:39Z",
-  "collect_market.yml": "2026-12-29T04:54:33Z",
+  "collect_mcap.yml": "2026-12-29T12:43:08Z",
   "collect_prices.yml": "2026-12-29T09:45:29Z",
-  "collect_rank.yml": "2026-12-29T06:56:43Z",
+  "collect_rank.yml": "2026-12-29T13:28:23Z",
   "collect_seg_us.yml": "2026-12-26T03:14:29Z",
   "collect_statcounter.yml": "2026-12-28T08:04:39Z",
   "collect_unlisted.yml": "2026-12-29T00:43:08Z",
@@ -66,6 +52,7 @@
   "collect_us_ifrs.yml": "2026-12-28T01:38:54Z",
   "collect_us_mcap.yml": "2026-12-29T11:32:40Z",
   "collect_vc.yml": "2026-12-20T03:10:50Z",
+  "data_api.yml": "2026-12-29T15:14:31Z",
   "flow_cum.yml": "2026-12-29T04:16:54Z",
   "health.yml": "2026-12-29T06:55:43Z",
   "logos_kr.yml": "2026-12-28T08:18:54Z",
@@ -76,16 +63,7 @@
  },
  "cooldown": [],
  "unknown": [],
- "gave_up": [
-  {
-   "workflow": "collect_coins.yml",
-   "status": "gave_up",
-   "why": "예약 실행 빠짐 (12-29 09:17 UTC 예정)",
-   "reruns_today": 3,
-   "last": "2026-12-29T07:16:24Z",
-   "last_ok": "2026-12-29T07:16:24Z"
-  }
- ],
+ "gave_up": [],
  "running": [],
  "total": 36
 }
