@@ -27,6 +27,39 @@ class RegularClose(unittest.TestCase):
             self.assertEqual(actual, [(d, v) for d, _, v in sample])
             self.assertEqual(krx.krx_fix('000140', actual), actual)
 
+    def test_reviewed_regular_close_window(self):
+        # 한텍. 12일 중 12일 모두 시간외 차이가 수정 배율로 잘못 적용됐다.
+        days = ['202612%02d' % d for d in (7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 21, 22)]
+        rows = list(zip(days, [14780, 15200, 15060, 15100, 14350, 14720, 14780, 15020, 14930, 15370, 15460, 17090]))
+        regular = list(zip(days, [14660, 15160, 15080, 15040, 14150, 14830, 14770, 14740, 14650, 15300, 15250, 16770]))
+        with patch.object(krx, 'load', return_value={'098070': dict(regular)}):
+            actual = krx.krx_fix('098070', rows)
+            self.assertEqual(actual, regular)
+            self.assertEqual(krx.krx_fix('098070', actual), actual)
+
+    def test_reviewed_close_respects_outside_dates(self):
+        # 코오롱티슈진. 검토 기간을 벗어난 행과 다른 종목은 기존 경로를 유지한다.
+        days = ['202612%02d' % d for d in (7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 21, 22)]
+        src = list(zip(days, [8880,8730,10190,13260,11510,11310,11430,11140,10960,10540,11010,11130]))
+        reg = dict(zip(days, [12460,8730,10200,13260,11330,11270,11560,11200,10840,10440,11050,11150]))
+        reg['20261203'] = reg['20261223'] = 10000
+        rows = [('20261203', 8000)] + src + [('20261223', 8000)]
+        with patch.object(krx, 'load', return_value={'950160': reg, 'other': reg}):
+            fixed = krx.krx_fix('950160', rows)
+            self.assertEqual(fixed[1:-1], [(d, reg[d]) for d in days])
+            self.assertEqual(fixed[::len(rows)-1], krx.krx_fix('other', rows)[::len(rows)-1])
+
+    def test_reviewed_window_requires_both_sources(self):
+        # 코오롱티슈진 12/7 두 원문 차이가 15%를 넘는다. 보관 근거가 달라지면 예외를 적용하지 않는다.
+        days = ['202612%02d' % d for d in (7, 8, 9, 10, 11, 14, 15, 16, 17, 18, 21, 22)]
+        code = '950160'
+        src = list(zip(days, [8880,8730,10190,13260,11510,11310,11430,11140,10960,10540,11010,11130]))
+        reg = dict(zip(days, [12460,8730,10200,13260,11330,11270,11560,11200,10840,10440,11050,11150]))
+        for rows, prices in [(src[:-1], reg), (src + src[-1:], reg), (src, dict(reg, **{days[-1]: 11151})),
+                             (src[:-1] + [(days[-1], 11000)], reg), ([(d, p / 2) for d, p in src], reg)]:
+            with patch.object(krx, 'load', return_value={code: prices, 'other': prices}):
+                self.assertEqual(krx.krx_fix(code, rows), krx.krx_fix('other', rows))
+
     def test_repeated_split_factor_preserved(self):
         rows = [('202611%02d' % d, 5000) for d in (2, 3, 4, 5, 6, 9, 10)]
         official = {d: 10000 if i < 5 else 5000 for i, (d, _) in enumerate(rows)}
