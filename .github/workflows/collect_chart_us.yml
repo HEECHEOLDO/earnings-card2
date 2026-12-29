@@ -25,7 +25,7 @@ concurrency:
 jobs:
   collect:
     outputs:
-      skip: ${{ steps.done.outputs.skip }}
+      skip: ${{ steps.done.outputs.targets != '' && '1' || steps.done.outputs.skip }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     steps:
@@ -33,18 +33,12 @@ jobs:
         with:
           # 대기 중 앞 작업이 게시한 자료를 포함한다. push와 다른 브랜치는 지정 커밋을 보존한다.
           ref: ${{ github.ref == 'refs/heads/main' && github.event_name != 'push' && 'refs/heads/main' || github.sha }}
-      - name: 이미 받았으면 건너뛰기 (예비 예약 실행용)
+      - name: 예약별 미갱신 종목 확인
         id: done
-        run: |
-          W=$(python3 -c "
-          import datetime as D,json
-          t=D.datetime.utcnow()+D.timedelta(hours=9); d=t.date()-D.timedelta(days=1)
-          while d.weekday()>4: d-=D.timedelta(days=1)
-          import glob; k=int(d.strftime('%Y%m%d'))
-          last=json.load(open('data/chart/idx/SPX.json'))['d'][-1][0]
-          fs=glob.glob('data/chart/us/*.json'); n=sum(1 for f in fs if json.load(open(f))['d'][-1][0]>=k)
-          print(1 if last>=k and n>=len(fs)*0.98 else 0)" 2>/dev/null || echo 0)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$W" = "1" ]; then echo "지난 거래일 자료 있음 — 건너뜀"; echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+        if: github.event_name == 'schedule'
+        env:
+          RETRY: ${{ github.event.schedule == '10 4 * * 2-6' && '--retry' || '' }}
+        run: python3 collect_chart_us.py --plan $RETRY >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         if: steps.done.outputs.skip != '1'
         with:
@@ -53,17 +47,23 @@ jobs:
         if: steps.done.outputs.skip != '1'
         env:
           ARGS: ${{ github.event.inputs.args }}
-        run: python3 collect_chart_us.py $ARGS
+          TARGETS: ${{ steps.done.outputs.targets }}
+        run: |
+          if [ -n "$TARGETS" ]; then
+            python3 collect_chart_us.py --repair $TARGETS
+          else
+            python3 collect_chart_us.py $ARGS
+          fi
       - name: 수집 중 게시된 수익률과 월봉 대조
         if: steps.done.outputs.skip != '1' && github.ref == 'refs/heads/main'
         run: python3 -I tools/refresh_chart_base.py
       - name: '그때 샀다면·수익률 탭 해외 최근 종가 최신화 (03:00 수집은 미국 장중이라 하루 늦다)'
-        if: steps.done.outputs.skip != '1'
-        run: python3 sync_nc.py || true
+        if: steps.done.outputs.skip != '1' && steps.done.outputs.targets == ''
+        run: python3 sync_nc.py || echo '::warning::해외 최근 종가 동기화 미완료'
       - name: 커밋
         if: steps.done.outputs.skip != '1'
         run: |
-          if [ -z "$(git status --porcelain -- data/chart/us data/returns.json data/monthly_us.json)" ]; then echo "변경 없음"; exit 0; fi
+          if [ -z "$(git status --porcelain -- data/chart/us data/chart/us_list.json data/returns.json data/monthly_us.json)" ]; then echo "변경 없음"; exit 0; fi
           git config user.name  "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add data/chart/us data/chart/us_list.json data/returns.json data/monthly_us.json

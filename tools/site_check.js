@@ -194,7 +194,10 @@ async function check(page, tab) {
     await page.click('#btn-fetch');
     await page.waitForSelector('#preview-list tr');
   }
-  if (process.env.RATIO && process.env.RATIO !== '45') {
+  if (tab === 'status') {
+    await page.waitForSelector('#sources article.row .watch-line', {timeout: 10000});
+    if (!await page.locator('#hero-t').innerText()) errs.push('점검 요약 누락');
+  } else if (process.env.RATIO && process.env.RATIO !== '45') {
     await page.waitForFunction(() => {
       const image = document.querySelector('img[alt="저장될 카드 미리보기"]');
       return image && image.offsetParent && image.complete && image.naturalWidth;
@@ -237,7 +240,7 @@ if (require.main === module) (async () => {
     }
     if (res.errs.length) { lines.push('  ✗ 스크립트 오류: ' + res.errs.slice(0, 3).join(' / ')); bad++; }
     if (res.miss.length) { lines.push('  ✗ 못 받은 파일: ' + res.miss.slice(0, 5).join(', ')); bad++; }
-    if (!res.cards.length) { lines.push('  ✗ 보이는 카드 그림 없음'); bad++; }
+    if (tab !== 'status' && !res.cards.length) { lines.push('  ✗ 보이는 카드 그림 없음'); bad++; }
     for (const c of res.cards) {
       if (c.blank) { lines.push(`  ✗ ${c.id} 비어 있음`); bad++; }
       if (c.ov.length) { lines.push(`  ✗ ${c.id} 글자 겹침 ${c.ov.length}곳: ` + c.ov.join(' | ')); bad++; }

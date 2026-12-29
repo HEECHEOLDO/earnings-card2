@@ -475,26 +475,66 @@ def lagging(calls_left):
             "calls": C._call_count}
 
 
+def market_checks(src, report):
+    for market, label in [('KR', '국내'), ('US', '미국')]:
+        rows = report[market]['exceptions']
+        for key, kind, why in [('returns', 'returns_behind', '수익률이 일봉보다 늦음'),
+                               ('chart_' + market.lower(), 'chart_behind', '일봉이 수익률보다 늦음'),
+                               ('chart_' + market.lower(), 'missing', '비교 기준일 누락'),
+                               ('chart_' + market.lower(), 'action_review', '기업행사 대조 필요'),
+                               ('chart_' + market.lower(), 'session_review', '거래 여부 확인 필요')]:
+            codes = [c for c, row in rows.items() if row[0] == kind]
+            if not codes:
+                continue
+            for item in src:
+                if item['key'] == key:
+                    note = '%s %s %d곳 (%s)' % (label, why, len(codes), ', '.join(codes[:4]))
+                    if item['status'] == 'ok':
+                        item.update(status='warn', msg=note)
+                    else:
+                        item['msg'] += ' · ' + note
+
+
 def main():
+    from market_refresh import audit
+    report = audit()
     src = freshness()
-    lag = None
+    market_checks(src, report)
+    held = sorted(code for suffix in ('', '_us')
+                  for code, record in (jload('data/flow/_fail%s.json' % suffix) or {}).items()
+                  if isinstance(record, dict) and record.get('held'))
+    if held:
+        src.append(dict(key='flow_held', name='돈의 흐름', page='flow.html', status='warn',
+                        last=None, days=None, msg='새 숫자 검증 보류 %d곳 (%s)' % (len(held), ', '.join(held[:5])),
+                        note='기존 카드 유지 · 다음 수집일에 재검토'))
+    previous = jload(OUT, {}) or {}
+    lag = previous.get("filings")
+    checked = previous.get("filings_checked", previous.get("checked"))
     if "--local" not in sys.argv:
         try:
-            lag = lagging(MAX_CALLS)
-        except Exception as e:                # noqa: BLE001
-            lag = {"error": "%s" % e}
+            fresh = lagging(MAX_CALLS)
+            if fresh and not fresh.get("error"):
+                lag, checked = fresh, NOW.strftime("%Y-%m-%d %H:%M")
+            else:
+                lag = dict(lag or {}, error="공시 조회 미완료")
+        except Exception:
+            lag = dict(lag or {}, error="공시 조회 실패")
     if lag and not lag.get("error"):
         # 늦은 공시가 있으면 그 탭도 '주의'
         for s in src:
             tab = {"kr": "국내 실적", "unlisted": "비상장 실적"}.get(s["key"])
             n = sum(1 for x in lag["late"] + lag["missing"] if x["tab"] == tab)
-            if tab and n and s["status"] == "ok":
-                s["status"] = "warn"
-                s["msg"] = "새 공시 %d건 반영 안 됨" % n
+            if tab and n:
+                prefix = "" if s["status"] == "ok" else s["msg"] + " · "
+                if s["status"] == "ok":
+                    s["status"] = "warn"
+                s["msg"] = prefix + "새 공시 %d건 반영 안 됨" % n
     worst = "bad" if any(s["status"] == "bad" for s in src) else \
             "warn" if any(s["status"] == "warn" for s in src) else "ok"
     payload = {"checked": NOW.strftime("%Y-%m-%d %H:%M"), "status": worst,
-               "sources": src, "filings": lag}
+               "sources": src, "filings": lag, "filings_checked": checked, "market_dates": report}
+    if "--if-changed" in sys.argv and dict(payload, checked=previous.get('checked')) == previous:
+        return
     os.makedirs("data", exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)
@@ -504,7 +544,9 @@ def main():
     for s in src:
         print("  [%s] %-22s 마지막 %s  %s  %s" % (mark[s["status"]], s["name"], s["last"] or "-",
                                              s["msg"], s["note"]))
-    if lag and lag.get("error"):
+    if "--local" in sys.argv:
+        print("  공시 점검 재사용", checked, "· 이 실행 DART 호출 0회")
+    elif lag and lag.get("error"):
         print("  ! 공시 점검 실패: %s" % lag["error"])
     elif lag:
         print("\n최근 %d일 정기공시 %d건%s · DART %d회"

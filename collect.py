@@ -1203,6 +1203,17 @@ def recent_filers(days=12):
     return out
 
 
+def prioritize_missing(todo, path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            filings = json.load(f).get("filings") or {}
+        codes = {r["code"] for r in filings.get("missing", []) + filings.get("late", [])
+                 if r.get("tab") == "국내 실적"}
+    except (AttributeError, KeyError, TypeError, ValueError, OSError):
+        return todo
+    return sorted(todo, key=lambda pair: pair[0] not in codes)
+
+
 def load_done(refresh_days=None):
     """
     이미 data/ 에 파일이 있는 종목.
@@ -1751,6 +1762,10 @@ def main():
     # 아직 한 번도 안 받은 종목이 먼저, 그다음 오래된 순서로 갱신
     refresh.sort(reverse=True)
     todo = fresh + [(c, a) for _, c, a in refresh]
+
+    # 이미 갱신할 명단에서 공시가 빠진 회사를 우선한다. 종목이나 API 예산은 늘리지 않는다.
+    if not force and refresh_days:
+        todo = prioritize_missing(todo, os.path.join(OUT_DIR, "health.json"))
 
     quick_set = set()
     # 실적 시즌: 최근 정기보고서를 냈는데 그 뒤로 아직 안 받은 회사를 맨 앞으로 (오늘의 실적 발표 카드용)

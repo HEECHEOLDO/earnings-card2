@@ -10,7 +10,7 @@ permissions:
   actions: write
 concurrency:
   group: watchdog
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   watch:
     runs-on: ubuntu-latest
@@ -23,7 +23,14 @@ jobs:
         run: |
           pip install -q croniter
           for w in $(python3 tools/watchdog.py --json); do
-            gh workflow run "$w" --ref main && echo "$w 다시 돌림"
+            # 점검과 요청 사이에 뒤늦게 시작된 예약 실행도 제외한다.
+            if ! busy=$(gh run list -w "$w" -b main -L 10 --json status --jq '[.[]|select(.status!="completed")]|length'); then
+              echo "::warning::실행 상태 확인 불가 · 재시도 보류"
+              continue
+            fi
+            if [ "$busy" = 0 ]; then
+              gh workflow run "$w" --ref main && echo "$w 다시 돌림"
+            fi
           done
       - name: 점검 결과 저장
         run: |

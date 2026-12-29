@@ -1341,6 +1341,12 @@ def tab_suspect(code, old):
     return False
 
 
+def retry_allowed(failures, code, today):
+    """같은 검증 실패로 매 실행마다 원문을 반복해서 받지 않는다."""
+    prior = failures.get(code) or {}
+    return not (prior.get("held") and prior.get("d") == today.isoformat())
+
+
 def retry_held(code, pr, old):
     """지난번 검증을 못 넘어 보류된 회사는 매번 다시 받아 (고친 방식으로) 다시 검증한다"""
     global PREV_HOLD
@@ -1785,6 +1791,8 @@ def collect_cards(budget=None):
 
     def need(key, old, recent_hit, latest=None):
         """0: 새 보고서 · 1: 아직 없음 · 2: 계산 방식이 바뀜 · None: 그대로"""
+        if (fail.get(key) or {}).get("held"):
+            return 1
         if old and old.get("ver") == VER and recent_hit and latest and old.get("src") == latest:
             return None                             # 최근 보고서를 이미 카드에 담았다 — 매일 다시 읽지 않는다
         if old and old.get("ver") == VER and recent_hit and TODAY.isoformat() in (old.get("updated"), old.get("chk")):
@@ -1801,6 +1809,7 @@ def collect_cards(budget=None):
 
     def finish(code, d, mk, name, why, old):
         if d == "SAME":
+            fail.pop(code, None)
             if old:
                 old["ver"] = VER
                 old["chk"] = TODAY.isoformat()
@@ -1809,18 +1818,24 @@ def collect_cards(budget=None):
         elif d:
             try:                                    # 새 숫자가 검증을 못 넘고 예전 카드는 검증된 것이면 예전 카드를 그대로 둔다
                 days = (date.fromisoformat(d["end"]) - date.fromisoformat(d["start"])).days if d.get("end") and d.get("start") else 90
-                if old and not verify(code, d, mk, days)[0] and usable(code):
-                    print("  보류 %s %s — 새 숫자 검증 실패, 예전 카드 유지" % (code, name))
-                    return
-            except Exception:                       # noqa: BLE001
-                pass
+                held = not verify(code, d, mk, days)[0] and usable(code)
+            except Exception:
+                held = True
+            if held:
+                fail[code] = {"d": TODAY.isoformat(), "held": True, "why": "새 숫자 검증 보류"}
+                done["fail"] += 1
+                print("::warning::%s 새 숫자 검증 보류 · 기존 자료 유지" % code)
+                return
             save(code, d, mk, name)
             fail.pop(code, None)
             done[{"KR": "kr", "UL": "ul", "US": "us"}[mk]] += 1
             print("  ok %s %s %s 매출 %s 영업 %s 순 %s 부문 %d 비용 %d %s" % (mk, code, name, d.get("rev"), d.get("op"), d.get("ni"),
                   len(d.get("segs") or []), len(d.get("items") or []), d.get("xbrl_err", "")), flush=True)
         else:
-            fail[code] = {"d": TODAY.isoformat(), "why": why or "자료 없음"}
+            if (fail.get(code) or {}).get("held"):
+                fail[code]["d"] = TODAY.isoformat()
+            else:
+                fail[code] = {"d": TODAY.isoformat(), "why": why or "자료 없음"}
             done["fail"] += 1
 
     if budget is not None:
@@ -1856,7 +1871,7 @@ def collect_cards(budget=None):
                 pr, old = (2 if pr is None else pr), None   # 아직 검증 못 한 카드 — DART API 로 맞춰 보려고 다시 (그대로 건너뛰지 않게)
             if FORCE:
                 pr, old = 0, (dict(old, src=None) if old else None)   # 손으로 고른 곳은 무조건 다시 읽는다
-            if pr is not None:
+            if pr is not None and (FORCE or retry_allowed(fail, code, TODAY)):
                 jobs.append((pr, i, "KR", code, info["corp_code"], old, mc[code].get("n")))
         for i, c in enumerate(ul):
             old = jl(os.path.join(OUT, c["code"] + ".json"))
@@ -1866,7 +1881,7 @@ def collect_cards(budget=None):
                 pr, old = -1, None                       # 비상장은 탭 회사 수가 적어 먼저 다시 읽는다
             if FORCE:
                 pr, old = 0, (dict(old, src=None) if old else None)   # 손으로 고른 곳은 무조건 다시 읽는다 (예전 실패도)
-            if pr is not None:
+            if pr is not None and (FORCE or retry_allowed(fail, c['code'], TODAY)):
                 jobs.append((pr, i, "UL", c["code"], c["code"], old, c.get("name")))
         jobs.sort(key=lambda j: (j[0], j[1]))
         print("국내·비상장 할 일 %d곳 · 동시에 %d개" % (len(jobs), W), flush=True)
@@ -1905,7 +1920,7 @@ def collect_cards(budget=None):
             pr, old = retry_held(t, pr, old)
             if old and old.get("usver") != US_VER and (len(old.get("items") or []) < 2 or items_off(old) or old.get("frame") or not old.get("segs")):
                 pr, old = 2, None                       # 영업비용 세부가 없던 회사 — 새 방식으로 다시
-            if pr is not None:
+            if pr is not None and retry_allowed(fail, t, TODAY):
                 jobs.append((pr, i, t, cik, old))
         jobs.sort(key=lambda j: (j[0], j[1]))
         print("미국 할 일 %d곳 · 동시에 %d개" % (len(jobs), min(W, 4)), flush=True)

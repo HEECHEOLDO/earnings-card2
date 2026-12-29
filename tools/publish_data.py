@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from fnmatch import fnmatchcase
 import json
+from datetime import date
 import re
 from pathlib import Path
 import subprocess
@@ -36,6 +37,51 @@ def allowed(job, path):
         return False
     return any((fnmatchcase(path, pattern) and path.count('/') == pattern.count('/'))
                or (not Path(pattern).suffix and path.startswith(pattern + '/')) for pattern in POLICY[job])
+
+
+def price_conflicts(base, mine, tip, own, upstream):
+    """같은 종목의 월봉과 수익률을 서로 다른 실행이 고친 경우도 확인한다."""
+    if not (PAIR & own and PAIR & upstream):
+        return
+    left, right, changed = set(), set(), set()
+    for path in PAIR & (own | upstream):
+        a, b, c = (decode(git('show', ref + ':' + path, raw=True))['items']
+                   for ref in (base, mine, tip))
+        for code in a.keys() | b.keys() | c.keys():
+            if a.get(code) != b.get(code):
+                left.add(code)
+            if a.get(code) != c.get(code):
+                right.add(code)
+            if b.get(code) != c.get(code):
+                changed.add(code)
+    overlap = left & right & changed
+    if overlap:
+        raise ValueError('수익률·월봉 동시 변경으로 게시 보류 ' + str(sorted(overlap)[:8]))
+
+
+def merge_prices(old, mine, remote):
+    """종목 단위 3자 병합. 한 종목 안의 서로 다른 변경은 자동 결합하지 않는다."""
+    rows = [d['items'] for d in (old, mine, remote)]
+    meta = [{k: v for k, v in d.items() if k not in ('items', 'updated', 'count')}
+            for d in (old, mine, remote)]
+    if (meta[0] != meta[1] or meta[0] != meta[2] or
+            any(len(d['items']) != d.get('count') for d in (old, mine, remote)) or
+            any(not rows[0].keys() <= r.keys() for r in rows[1:])):
+        raise ValueError('수익률 또는 월봉 구조·삭제 검토 필요')
+    stamps = [date.fromisoformat(d['updated']) for d in (old, mine, remote)]
+    if min(stamps[1:]) < stamps[0]:
+        raise ValueError('수익률 또는 월봉 갱신일 후퇴')
+    out = dict(rows[2])
+    for code, value in rows[1].items():
+        before, other = rows[0].get(code), rows[2].get(code)
+        if value == before:
+            continue
+        if other != before and value != other:
+            raise ValueError('동시 변경으로 게시 보류 · 같은 종목 ' + code)
+        if before and (value.get('asof') or '') < (before.get('asof') or ''):
+            raise ValueError('기준일 후퇴 ' + code)
+        out[code] = value
+    return dict(remote, items=out, count=len(out), updated=max(stamps).isoformat())
 
 
 def merge_anchor(old, mine, remote):
@@ -198,13 +244,37 @@ def prepare(job, base, mine, tip):
     conflicts = code_conflicts(job, upstream)
     if conflicts:
         raise ValueError('수집 코드가 바뀌어 최신 main에서 다시 실행해야 합니다. ' + str(sorted(conflicts)[:5]))
+    if job == 'snapshot' and any(p.startswith(('data/', 'config/')) or p == 'verified_actions.json' for p in upstream):
+        # 이전 기준의 색인과 최신 원본을 혼합하지 않는다.
+        from sync_snapshot import build
+        with snapshot(tip) as wd:
+            build(wd)
+            git('add', '--', RETURNS, 'data/health.json', 'data/metadata', cwd=wd)
+            if not git('diff', '--cached', '--name-only', cwd=wd):
+                return tip
+            git('commit', '-q', '-C', mine, cwd=wd)
+            return git('rev-parse', 'HEAD', cwd=wd)
+    # 원천 자료와 사용량은 생산자가 소유한다. 파생 색인은 최신 사본에서 다시 만든다.
+    rebuild_index = job == 'data_api' and any(p.startswith('data/') for p in upstream)
+    if rebuild_index:
+        own = {p for p in own if not p.startswith('data/metadata/files/') and
+               p not in ('data/metadata/manifest.json', 'data/metadata/receipt_index.json')}
+    refresh_health = job == 'health' and 'data/health.json' in own and any(
+        p.startswith('data/') for p in upstream)
+    if refresh_health and 'data/health.json' in upstream:
+        a, b = (decode(git('show', ref + ':data/health.json', raw=True)) for ref in (base, tip))
+        if a.get('filings') != b.get('filings') or (b.get('filings_checked') or '') > (
+                a.get('filings_checked') or a.get('checked') or ''):
+            raise ValueError('공시 점검 원본 동시 변경으로 게시 보류')
+        upstream.remove('data/health.json')
+    price_conflicts(base, mine, tip, own, upstream)
     # 이미 반영된 변경은 건너뛴다. 같은 파일의 다른 버전을 줄 단위로 병합하지 않는다.
     if upstream:
         own &= diff(tip, mine)
     shared = own & upstream
     merged = {}
-    for path in shared & (FLOW | {ANCHOR}):
-        combine = merge_anchor if path == ANCHOR else merge_flow
+    for path in shared & (FLOW | {ANCHOR} | PAIR):
+        combine = merge_prices if path in PAIR else merge_anchor if path == ANCHOR else merge_flow
         merged[path] = combine(*(decode(git('show', ref + ':' + path, raw=True)) for ref in (base, mine, tip)))
         shared.remove(path)
         own.remove(path)
@@ -220,6 +290,12 @@ def prepare(job, base, mine, tip):
         for path, data in merged.items():
             (wd/path).write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
             git('add', '--', path, cwd=wd)
+        if refresh_health:
+            subprocess.run([sys.executable, '-I', 'check_health.py', '--local', '--if-changed'], cwd=wd, check=True)
+            git('add', '--', 'data/health.json', cwd=wd)
+        if rebuild_index:
+            subprocess.run([sys.executable, '-I', 'tools/data_manifest.py'], cwd=wd, check=True)
+            git('add', '--', 'data/metadata', cwd=wd)
         if not git('diff', '--cached', '--name-only', cwd=wd):
             return tip
         git('commit', '-q', '-C', mine, cwd=wd)
@@ -252,6 +328,15 @@ def publish(job, attempts=5):
         check_commit(job, tip, candidate)
         if subprocess.run(['git', 'push', 'origin', candidate + ':refs/heads/main']).returncode == 0:
             print('검증 후 게시', job, candidate[:12])
+            try:
+                git('fetch', '--no-tags', 'origin', 'main')
+                subprocess.run(['git', 'merge-base', '--is-ancestor', candidate, 'FETCH_HEAD'], check=True)
+                print('main 반영 확인', candidate[:12])
+                if job == 'snapshot':
+                    from sync_snapshot import report, live_check
+                    report('main ' + candidate[:12] + ' · ' + live_check(candidate))
+            except subprocess.CalledProcessError:
+                print('::warning::푸시 성공 · main 재조회 미확인. 자동 재게시하지 않음')
             return
         if i + 1 < attempts:
             time.sleep(5)
