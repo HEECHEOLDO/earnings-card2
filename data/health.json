@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29 15:56",
+ "checked": "2026-12-29 21:24",
  "status": "warn",
  "sources": [
   {
@@ -9,7 +9,7 @@
    "last": "2026-12-29",
    "days": 0,
    "status": "warn",
-   "msg": "음수 배당금·배당수익률 보류 1개 (153360)",
+   "msg": "음수 배당금·배당수익률 보류 1개 (153360) · 새 공시 1건 반영 안 됨",
    "note": "3,046곳 · 공시 매출 대조 70개 · 분기 합과 연간 기준 차이 확인"
   },
   {
@@ -58,8 +58,8 @@
    "page": "returns.html",
    "last": "2026-12-29",
    "days": 0,
-   "status": "ok",
-   "msg": "정상",
+   "status": "warn",
+   "msg": "국내 수익률이 일봉보다 늦음 7곳 (001060, 005990, 0068Y0, 0134X0)",
    "note": "국내 3,089 · 해외 713종목"
   },
   {
@@ -96,10 +96,10 @@
    "key": "rank",
    "name": "시총 순위",
    "page": "rank.html",
-   "last": "2026-12-24",
-   "days": 5,
-   "status": "warn",
-   "msg": "국내 공식 순위 기준일이 5일 전입니다",
+   "last": "2026-12-28",
+   "days": 1,
+   "status": "ok",
+   "msg": "정상",
    "note": "국내 공공데이터 기준 · 화면은 더 최신인 시총 자료 사용 가능"
   },
   {
@@ -129,7 +129,7 @@
    "last": "2026-12-28",
    "days": 1,
    "status": "warn",
-   "msg": "KRX 정규장 종가 대기 · 네이버 임시값 1일 (20261228~20261228)",
+   "msg": "KRX 정규장 종가 대기 · 네이버 임시값 1일 (20261228~20261228) · 국내 일봉이 수익률보다 늦음 31곳 (002410, 009310, 012210, 036220) · 국내 비교 기준일 누락 10곳 (086080, 103160, 176560, 195440) · 국내 거래 여부 확인 필요 1곳 (080420)",
    "note": "상장폐지 공시 확인 8개 · 과거 시세 보존"
   },
   {
@@ -138,8 +138,8 @@
    "page": "price.html",
    "last": "2026-12-28",
    "days": 1,
-   "status": "ok",
-   "msg": "정상",
+   "status": "warn",
+   "msg": "미국 일봉이 수익률보다 늦음 1곳 (COST)",
    "note": ""
   },
   {
@@ -151,6 +151,16 @@
    "status": "ok",
    "msg": "정상",
    "note": ""
+  },
+  {
+   "key": "flow_held",
+   "name": "돈의 흐름",
+   "page": "flow.html",
+   "status": "warn",
+   "last": null,
+   "days": null,
+   "msg": "새 숫자 검증 보류 18곳 (019570, 104620, 127120, 138040, 177350)",
+   "note": "기존 카드 유지 · 다음 수집일에 재검토"
   }
  ],
  "filings": {
@@ -169,5 +179,2375 @@
    }
   ],
   "calls": 1
+ },
+ "filings_checked": "2026-12-29 15:56",
+ "market_dates": {
+  "KR": {
+   "reference": "2026-12-28",
+   "counts": {
+    "aligned": 2655,
+    "returns_behind": 7,
+    "chart_behind": 31,
+    "session_review": 1,
+    "missing": 10,
+    "closed": 8,
+    "returns_only": 377
+   },
+   "exceptions": {
+    "001060": [
+     "returns_behind",
+     "2026-12-28",
+     "2026-12-24"
+    ],
+    "002410": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "005990": [
+     "returns_behind",
+     "2026-12-28",
+     "2026-12-24"
+    ],
+    "0068Y0": [
+     "returns_behind",
+     "2026-12-28",
+     "2026-12-24"
+    ],
+    "009310": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "012210": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "0134X0": [
+     "returns_behind",
+     "2026-12-28",
+     "2026-12-24"
+    ],
+    "016580": [
+     "returns_behind",
+     "2026-12-28",
+     "2026-12-24"
+    ],
+    "0222E0": [
+     "returns_behind",
+     "2026-12-28",
+     "2026-12-24"
+    ],
+    "036220": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "078860": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "079970": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "080420": [
+     "session_review",
+     "2026-12-18",
+     "2026-12-18"
+    ],
+    "086080": [
+     "missing",
+     null,
+     "2021-11-19"
+    ],
+    "097780": [
+     "closed",
+     "2026-11-16",
+     "2026-11-16"
+    ],
+    "101680": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "103160": [
+     "missing",
+     null,
+     "2009-04-30"
+    ],
+    "110790": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "121890": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "136660": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "138360": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "176560": [
+     "missing",
+     null,
+     "2019-07-15"
+    ],
+    "179530": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "183490": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "192410": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "195440": [
+     "missing",
+     null,
+     "2021-06-09"
+    ],
+    "198940": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "210120": [
+     "chart_behind",
+     "2026-12-21",
+     "2026-12-22"
+    ],
+    "221800": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "224880": [
+     "missing",
+     null,
+     "2021-05-04"
+    ],
+    "225220": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "228760": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "232680": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "232830": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "238500": [
+     "closed",
+     "2026-12-08",
+     "2026-12-08"
+    ],
+    "239890": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "260970": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "262760": [
+     "missing",
+     null,
+     "2019-07-03"
+    ],
+    "270660": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "289220": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "298870": [
+     "missing",
+     null,
+     "2023-08-25"
+    ],
+    "307160": [
+     "missing",
+     null,
+     "2021-07-07"
+    ],
+    "311060": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "312610": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "344860": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "354230": [
+     "missing",
+     null,
+     "2021-08-31"
+    ],
+    "388610": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "393210": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "400560": [
+     "missing",
+     null,
+     "2023-09-18"
+    ],
+    "417310": [
+     "closed",
+     "2026-11-19",
+     "2026-11-19"
+    ],
+    "425040": [
+     "chart_behind",
+     "2026-12-24",
+     "2026-12-28"
+    ],
+    "468760": [
+     "returns_behind",
+     "2026-12-28",
+     "2026-12-24"
+    ],
+    "474490": [
+     "closed",
+     "2026-12-07",
+     "2026-12-07"
+    ],
+    "474660": [
+     "closed",
+     "2026-11-17",
+     "2026-11-17"
+    ],
+    "474930": [
+     "closed",
+     "2026-11-26",
+     "2026-11-26"
+    ],
+    "475240": [
+     "closed",
+     "2026-10-30",
+     "2026-10-30"
+    ],
+    "475250": [
+     "closed",
+     "2026-11-30",
+     "2026-11-30"
+    ],
+    "101060": [
+     "returns_only",
+     null,
+     "2022-01-17"
+    ],
+    "000800": [
+     "returns_only",
+     null,
+     "2015-04-14"
+    ],
+    "004200": [
+     "returns_only",
+     null,
+     "2020-07-20"
+    ],
+    "014200": [
+     "returns_only",
+     null,
+     "2025-11-25"
+    ],
+    "397880": [
+     "returns_only",
+     null,
+     "2024-03-22"
+    ],
+    "001140": [
+     "returns_only",
+     null,
+     "2026-01-26"
+    ],
+    "035480": [
+     "returns_only",
+     null,
+     "2019-12-11"
+    ],
+    "045890": [
+     "returns_only",
+     null,
+     "2021-12-17"
+    ],
+    "257990": [
+     "returns_only",
+     null,
+     "2026-05-29"
+    ],
+    "194510": [
+     "returns_only",
+     null,
+     "2020-09-08"
+    ],
+    "041140": [
+     "returns_only",
+     null,
+     "2022-04-14"
+    ],
+    "283100": [
+     "returns_only",
+     null,
+     "2025-05-27"
+    ],
+    "106520": [
+     "returns_only",
+     null,
+     "2026-06-30"
+    ],
+    "031390": [
+     "returns_only",
+     null,
+     "2021-11-16"
+    ],
+    "004130": [
+     "returns_only",
+     null,
+     "2018-12-18"
+    ],
+    "008110": [
+     "returns_only",
+     null,
+     "2026-03-27"
+    ],
+    "031990": [
+     "returns_only",
+     null,
+     "2011-04-12"
+    ],
+    "005620": [
+     "returns_only",
+     null,
+     "2017-08-24"
+    ],
+    "006580": [
+     "returns_only",
+     null,
+     "2024-06-20"
+    ],
+    "290380": [
+     "returns_only",
+     null,
+     "2025-08-20"
+    ],
+    "161570": [
+     "returns_only",
+     null,
+     "2024-06-14"
+    ],
+    "012510": [
+     "returns_only",
+     null,
+     "2026-07-14"
+    ],
+    "043090": [
+     "returns_only",
+     null,
+     "2026-08-07"
+    ],
+    "017680": [
+     "returns_only",
+     null,
+     "2019-11-19"
+    ],
+    "008000": [
+     "returns_only",
+     null,
+     "2018-03-19"
+    ],
+    "083350": [
+     "returns_only",
+     null,
+     "2017-06-13"
+    ],
+    "083360": [
+     "returns_only",
+     null,
+     "2017-06-13"
+    ],
+    "083370": [
+     "returns_only",
+     null,
+     "2020-06-22"
+    ],
+    "083380": [
+     "returns_only",
+     null,
+     "2020-04-29"
+    ],
+    "083390": [
+     "returns_only",
+     null,
+     "2017-06-13"
+    ],
+    "005190": [
+     "returns_only",
+     null,
+     "2021-04-15"
+    ],
+    "282690": [
+     "returns_only",
+     null,
+     "2024-10-07"
+    ],
+    "049770": [
+     "returns_only",
+     null,
+     "2025-07-30"
+    ],
+    "011160": [
+     "returns_only",
+     null,
+     "2020-03-23"
+    ],
+    "404950": [
+     "returns_only",
+     null,
+     "2024-01-03"
+    ],
+    "367360": [
+     "returns_only",
+     null,
+     "2023-11-23"
+    ],
+    "141020": [
+     "returns_only",
+     null,
+     "2024-01-02"
+    ],
+    "033430": [
+     "returns_only",
+     null,
+     "2021-09-01"
+    ],
+    "196490": [
+     "returns_only",
+     null,
+     "2026-10-06"
+    ],
+    "001880": [
+     "returns_only",
+     null,
+     "2024-02-29"
+    ],
+    "047440": [
+     "returns_only",
+     null,
+     "2018-10-10"
+    ],
+    "065160": [
+     "returns_only",
+     null,
+     "2019-05-02"
+    ],
+    "115390": [
+     "returns_only",
+     null,
+     "2024-12-06"
+    ],
+    "033600": [
+     "returns_only",
+     null,
+     "2021-08-10"
+    ],
+    "060300": [
+     "returns_only",
+     null,
+     "2022-11-03"
+    ],
+    "214310": [
+     "returns_only",
+     null,
+     "2024-12-20"
+    ],
+    "204630": [
+     "returns_only",
+     null,
+     "2026-03-17"
+    ],
+    "002270": [
+     "returns_only",
+     null,
+     "2022-07-19"
+    ],
+    "085370": [
+     "returns_only",
+     null,
+     "2023-10-26"
+    ],
+    "197210": [
+     "returns_only",
+     null,
+     "2020-05-13"
+    ],
+    "220630": [
+     "returns_only",
+     null,
+     "2022-05-30"
+    ],
+    "127160": [
+     "returns_only",
+     null,
+     "2022-09-21"
+    ],
+    "141070": [
+     "returns_only",
+     null,
+     "2021-09-15"
+    ],
+    "008560": [
+     "returns_only",
+     null,
+     "2023-04-24"
+    ],
+    "065560": [
+     "returns_only",
+     null,
+     "2024-07-26"
+    ],
+    "096640": [
+     "returns_only",
+     null,
+     "2023-07-14"
+    ],
+    "149940": [
+     "returns_only",
+     null,
+     "2020-07-09"
+    ],
+    "038340": [
+     "returns_only",
+     null,
+     "2025-03-27"
+    ],
+    "028040": [
+     "returns_only",
+     null,
+     "2021-04-12"
+    ],
+    "215750": [
+     "returns_only",
+     null,
+     "2018-01-03"
+    ],
+    "176440": [
+     "returns_only",
+     null,
+     "2022-06-24"
+    ],
+    "213090": [
+     "returns_only",
+     null,
+     "2021-10-01"
+    ],
+    "155900": [
+     "returns_only",
+     null,
+     "2023-11-23"
+    ],
+    "065940": [
+     "returns_only",
+     null,
+     "2020-07-30"
+    ],
+    "032980": [
+     "returns_only",
+     null,
+     "2026-06-30"
+    ],
+    "004740": [
+     "returns_only",
+     null,
+     "2017-07-04"
+    ],
+    "015350": [
+     "returns_only",
+     null,
+     "2022-01-17"
+    ],
+    "005030": [
+     "returns_only",
+     null,
+     "2026-10-08"
+    ],
+    "148140": [
+     "returns_only",
+     null,
+     "2024-06-05"
+    ],
+    "139050": [
+     "returns_only",
+     null,
+     "2026-05-07"
+    ],
+    "335890": [
+     "returns_only",
+     null,
+     "2025-12-09"
+    ],
+    "230980": [
+     "returns_only",
+     null,
+     "2026-06-04"
+    ],
+    "138580": [
+     "returns_only",
+     null,
+     "2024-11-21"
+    ],
+    "030790": [
+     "returns_only",
+     null,
+     "2024-05-10"
+    ],
+    "079660": [
+     "returns_only",
+     null,
+     "2019-06-25"
+    ],
+    "070080": [
+     "returns_only",
+     null,
+     "2010-11-05"
+    ],
+    "000360": [
+     "returns_only",
+     null,
+     "2015-04-14"
+    ],
+    "002000": [
+     "returns_only",
+     null,
+     "2018-12-12"
+    ],
+    "217620": [
+     "returns_only",
+     null,
+     "2026-05-07"
+    ],
+    "015200": [
+     "returns_only",
+     null,
+     "2012-04-30"
+    ],
+    "005980": [
+     "returns_only",
+     null,
+     "2018-10-02"
+    ],
+    "019440": [
+     "returns_only",
+     null,
+     "2026-02-11"
+    ],
+    "052190": [
+     "returns_only",
+     null,
+     "2022-05-26"
+    ],
+    "091090": [
+     "returns_only",
+     null,
+     "2025-10-24"
+    ],
+    "222810": [
+     "returns_only",
+     null,
+     "2026-03-13"
+    ],
+    "268600": [
+     "returns_only",
+     null,
+     "2025-03-06"
+    ],
+    "091990": [
+     "returns_only",
+     null,
+     "2024-01-11"
+    ],
+    "053110": [
+     "returns_only",
+     null,
+     "2022-09-06"
+    ],
+    "084180": [
+     "returns_only",
+     null,
+     "2026-09-30"
+    ],
+    "136510": [
+     "returns_only",
+     null,
+     "2024-07-24"
+    ],
+    "060240": [
+     "returns_only",
+     null,
+     "2026-07-23"
+    ],
+    "046140": [
+     "returns_only",
+     null,
+     "2023-12-15"
+    ],
+    "087220": [
+     "returns_only",
+     null,
+     "2018-05-04"
+    ],
+    "039670": [
+     "returns_only",
+     null,
+     "2022-04-19"
+    ],
+    "226440": [
+     "returns_only",
+     null,
+     "2025-06-18"
+    ],
+    "269620": [
+     "returns_only",
+     null,
+     "2026-08-24"
+    ],
+    "005390": [
+     "returns_only",
+     null,
+     "2025-09-29"
+    ],
+    "034300": [
+     "returns_only",
+     null,
+     "2025-02-21"
+    ],
+    "012580": [
+     "returns_only",
+     null,
+     "2010-07-29"
+    ],
+    "031440": [
+     "returns_only",
+     null,
+     "2026-08-10"
+    ],
+    "099660": [
+     "returns_only",
+     null,
+     "2018-07-06"
+    ],
+    "005450": [
+     "returns_only",
+     null,
+     "2020-06-29"
+    ],
+    "090730": [
+     "returns_only",
+     null,
+     "2018-07-16"
+    ],
+    "102280": [
+     "returns_only",
+     null,
+     "2025-11-27"
+    ],
+    "003410": [
+     "returns_only",
+     null,
+     "2024-07-08"
+    ],
+    "051170": [
+     "returns_only",
+     null,
+     "2018-03-14"
+    ],
+    "122800": [
+     "returns_only",
+     null,
+     "2020-02-11"
+    ],
+    "099830": [
+     "returns_only",
+     null,
+     "2018-05-03"
+    ],
+    "032040": [
+     "returns_only",
+     null,
+     "2018-10-10"
+    ],
+    "023460": [
+     "returns_only",
+     null,
+     "2025-07-11"
+    ],
+    "225330": [
+     "returns_only",
+     null,
+     "2022-03-16"
+    ],
+    "130960": [
+     "returns_only",
+     null,
+     "2018-07-17"
+    ],
+    "058220": [
+     "returns_only",
+     null,
+     "2024-05-02"
+    ],
+    "083570": [
+     "returns_only",
+     null,
+     "2017-06-14"
+    ],
+    "083580": [
+     "returns_only",
+     null,
+     "2017-06-14"
+    ],
+    "083590": [
+     "returns_only",
+     null,
+     "2017-06-14"
+    ],
+    "083600": [
+     "returns_only",
+     null,
+     "2017-06-14"
+    ],
+    "083610": [
+     "returns_only",
+     null,
+     "2017-06-19"
+    ],
+    "083620": [
+     "returns_only",
+     null,
+     "2017-07-28"
+    ],
+    "003560": [
+     "returns_only",
+     null,
+     "2026-01-14"
+    ],
+    "101390": [
+     "returns_only",
+     null,
+     "2026-06-30"
+    ],
+    "226350": [
+     "returns_only",
+     null,
+     "2021-06-10"
+    ],
+    "023430": [
+     "returns_only",
+     null,
+     "2017-12-19"
+    ],
+    "011400": [
+     "returns_only",
+     null,
+     "2010-04-30"
+    ],
+    "203690": [
+     "returns_only",
+     null,
+     "2026-07-07"
+    ],
+    "002250": [
+     "returns_only",
+     null,
+     "2019-05-17"
+    ],
+    "096610": [
+     "returns_only",
+     null,
+     "2026-09-02"
+    ],
+    "299910": [
+     "returns_only",
+     null,
+     "2025-02-13"
+    ],
+    "126870": [
+     "returns_only",
+     null,
+     "2022-10-25"
+    ],
+    "263540": [
+     "returns_only",
+     null,
+     "2024-11-05"
+    ],
+    "030270": [
+     "returns_only",
+     null,
+     "2020-05-20"
+    ],
+    "036500": [
+     "returns_only",
+     null,
+     "2017-05-10"
+    ],
+    "050320": [
+     "returns_only",
+     null,
+     "2022-05-30"
+    ],
+    "112240": [
+     "returns_only",
+     null,
+     "2020-06-29"
+    ],
+    "080000": [
+     "returns_only",
+     null,
+     "2024-12-19"
+    ],
+    "134780": [
+     "returns_only",
+     null,
+     "2020-07-01"
+    ],
+    "080440": [
+     "returns_only",
+     null,
+     "2021-09-10"
+    ],
+    "001970": [
+     "returns_only",
+     null,
+     "2009-05-29"
+    ],
+    "068400": [
+     "returns_only",
+     null,
+     "2024-01-30"
+    ],
+    "036490": [
+     "returns_only",
+     null,
+     "2021-12-24"
+    ],
+    "033630": [
+     "returns_only",
+     null,
+     "2015-06-30"
+    ],
+    "057500": [
+     "returns_only",
+     null,
+     "2020-12-22"
+    ],
+    "054630": [
+     "returns_only",
+     null,
+     "2025-12-29"
+    ],
+    "140910": [
+     "returns_only",
+     null,
+     "2026-06-09"
+    ],
+    "010620": [
+     "returns_only",
+     null,
+     "2025-12-12"
+    ],
+    "042670": [
+     "returns_only",
+     null,
+     "2026-01-23"
+    ],
+    "037340": [
+     "returns_only",
+     null,
+     "2016-09-07"
+    ],
+    "343090": [
+     "returns_only",
+     null,
+     "2026-01-15"
+    ],
+    "089530": [
+     "returns_only",
+     null,
+     "2024-09-05"
+    ],
+    "073070": [
+     "returns_only",
+     null,
+     "2021-06-03"
+    ],
+    "043580": [
+     "returns_only",
+     null,
+     "2018-08-09"
+    ],
+    "230360": [
+     "returns_only",
+     null,
+     "2026-06-29"
+    ],
+    "015540": [
+     "returns_only",
+     null,
+     "2023-11-06"
+    ],
+    "095300": [
+     "returns_only",
+     null,
+     "2017-09-11"
+    ],
+    "138250": [
+     "returns_only",
+     null,
+     "2022-03-21"
+    ],
+    "238170": [
+     "returns_only",
+     null,
+     "2026-03-25"
+    ],
+    "068420": [
+     "returns_only",
+     null,
+     "2013-04-05"
+    ],
+    "222160": [
+     "returns_only",
+     null,
+     "2026-07-06"
+    ],
+    "376190": [
+     "returns_only",
+     null,
+     "2025-02-20"
+    ],
+    "138690": [
+     "returns_only",
+     null,
+     "2023-12-05"
+    ],
+    "323230": [
+     "returns_only",
+     null,
+     "2025-06-18"
+    ],
+    "050540": [
+     "returns_only",
+     null,
+     "2023-05-04"
+    ],
+    "115960": [
+     "returns_only",
+     null,
+     "2024-03-05"
+    ],
+    "048260": [
+     "returns_only",
+     null,
+     "2023-08-11"
+    ],
+    "090740": [
+     "returns_only",
+     null,
+     "2022-10-14"
+    ],
+    "033660": [
+     "returns_only",
+     null,
+     "2021-08-26"
+    ],
+    "010050": [
+     "returns_only",
+     null,
+     "2023-08-25"
+    ],
+    "194610": [
+     "returns_only",
+     null,
+     "2018-10-11"
+    ],
+    "052270": [
+     "returns_only",
+     null,
+     "2017-04-12"
+    ],
+    "103130": [
+     "returns_only",
+     null,
+     "2020-05-29"
+    ],
+    "123100": [
+     "returns_only",
+     null,
+     "2019-02-19"
+    ],
+    "131390": [
+     "returns_only",
+     null,
+     "2022-11-28"
+    ],
+    "008290": [
+     "returns_only",
+     null,
+     "2026-09-18"
+    ],
+    "010600": [
+     "returns_only",
+     null,
+     "2026-01-23"
+    ],
+    "026260": [
+     "returns_only",
+     null,
+     "2018-10-10"
+    ],
+    "039790": [
+     "returns_only",
+     null,
+     "2018-03-08"
+    ],
+    "071460": [
+     "returns_only",
+     null,
+     "2025-06-17"
+    ],
+    "299900": [
+     "returns_only",
+     null,
+     "2026-08-14"
+    ],
+    "064510": [
+     "returns_only",
+     null,
+     "2023-01-16"
+    ],
+    "221200": [
+     "returns_only",
+     null,
+     "2018-04-16"
+    ],
+    "373340": [
+     "returns_only",
+     null,
+     "2023-12-12"
+    ],
+    "388800": [
+     "returns_only",
+     null,
+     "2024-07-01"
+    ],
+    "069110": [
+     "returns_only",
+     null,
+     "2023-10-19"
+    ],
+    "164060": [
+     "returns_only",
+     null,
+     "2024-10-21"
+    ],
+    "036260": [
+     "returns_only",
+     null,
+     "2021-02-10"
+    ],
+    "270020": [
+     "returns_only",
+     null,
+     "2022-04-13"
+    ],
+    "093230": [
+     "returns_only",
+     null,
+     "2025-09-10"
+    ],
+    "094190": [
+     "returns_only",
+     null,
+     "2020-05-21"
+    ],
+    "087730": [
+     "returns_only",
+     null,
+     "2021-10-07"
+    ],
+    "181340": [
+     "returns_only",
+     null,
+     "2024-07-09"
+    ],
+    "160600": [
+     "returns_only",
+     null,
+     "2025-02-13"
+    ],
+    "096040": [
+     "returns_only",
+     null,
+     "2025-09-09"
+    ],
+    "024810": [
+     "returns_only",
+     null,
+     "2025-09-09"
+    ],
+    "101140": [
+     "returns_only",
+     null,
+     "2026-12-28"
+    ],
+    "108790": [
+     "returns_only",
+     null,
+     "2020-07-15"
+    ],
+    "150840": [
+     "returns_only",
+     null,
+     "2026-01-23"
+    ],
+    "008500": [
+     "returns_only",
+     null,
+     "2026-06-29"
+    ],
+    "221610": [
+     "returns_only",
+     null,
+     "2022-01-04"
+    ],
+    "090120": [
+     "returns_only",
+     null,
+     "2015-05-12"
+    ],
+    "174880": [
+     "returns_only",
+     null,
+     "2026-01-13"
+    ],
+    "065620": [
+     "returns_only",
+     null,
+     "2021-08-06"
+    ],
+    "053320": [
+     "returns_only",
+     null,
+     "2014-02-06"
+    ],
+    "072520": [
+     "returns_only",
+     null,
+     "2025-06-17"
+    ],
+    "287410": [
+     "returns_only",
+     null,
+     "2024-11-06"
+    ],
+    "039230": [
+     "returns_only",
+     null,
+     "2021-10-05"
+    ],
+    "058420": [
+     "returns_only",
+     null,
+     "2023-04-13"
+    ],
+    "204210": [
+     "returns_only",
+     null,
+     "2026-06-11"
+    ],
+    "052670": [
+     "returns_only",
+     null,
+     "2026-02-20"
+    ],
+    "044060": [
+     "returns_only",
+     null,
+     "2025-08-20"
+    ],
+    "078650": [
+     "returns_only",
+     null,
+     "2023-07-20"
+    ],
+    "036180": [
+     "returns_only",
+     null,
+     "2026-03-16"
+    ],
+    "155960": [
+     "returns_only",
+     null,
+     "2018-10-11"
+    ],
+    "114570": [
+     "returns_only",
+     null,
+     "2022-02-22"
+    ],
+    "289860": [
+     "returns_only",
+     null,
+     "2025-08-13"
+    ],
+    "028150": [
+     "returns_only",
+     null,
+     "2021-07-15"
+    ],
+    "111820": [
+     "returns_only",
+     null,
+     "2021-09-29"
+    ],
+    "158310": [
+     "returns_only",
+     null,
+     "2022-11-08"
+    ],
+    "012600": [
+     "returns_only",
+     null,
+     "2025-05-26"
+    ],
+    "016170": [
+     "returns_only",
+     null,
+     "2018-09-17"
+    ],
+    "006380": [
+     "returns_only",
+     null,
+     "2026-09-16"
+    ],
+    "119860": [
+     "returns_only",
+     null,
+     "2024-09-23"
+    ],
+    "043290": [
+     "returns_only",
+     null,
+     "2021-07-19"
+    ],
+    "003450": [
+     "returns_only",
+     null,
+     "2016-10-31"
+    ],
+    "068060": [
+     "returns_only",
+     null,
+     "2015-09-17"
+    ],
+    "226360": [
+     "returns_only",
+     null,
+     "2026-01-13"
+    ],
+    "111870": [
+     "returns_only",
+     null,
+     "2026-01-13"
+    ],
+    "033180": [
+     "returns_only",
+     null,
+     "2026-01-14"
+    ],
+    "081970": [
+     "returns_only",
+     null,
+     "2018-10-10"
+    ],
+    "067250": [
+     "returns_only",
+     null,
+     "2014-04-14"
+    ],
+    "217600": [
+     "returns_only",
+     null,
+     "2022-12-15"
+    ],
+    "033110": [
+     "returns_only",
+     null,
+     "2021-10-07"
+    ],
+    "046070": [
+     "returns_only",
+     null,
+     "2026-09-18"
+    ],
+    "290510": [
+     "returns_only",
+     null,
+     "2022-12-15"
+    ],
+    "152330": [
+     "returns_only",
+     null,
+     "2020-12-17"
+    ],
+    "082660": [
+     "returns_only",
+     null,
+     "2026-09-18"
+    ],
+    "204990": [
+     "returns_only",
+     null,
+     "2020-08-10"
+    ],
+    "029960": [
+     "returns_only",
+     null,
+     "2025-06-13"
+    ],
+    "144620": [
+     "returns_only",
+     null,
+     "2021-11-04"
+    ],
+    "138490": [
+     "returns_only",
+     null,
+     "2026-04-15"
+    ],
+    "056000": [
+     "returns_only",
+     null,
+     "2023-03-29"
+    ],
+    "121850": [
+     "returns_only",
+     null,
+     "2026-09-11"
+    ],
+    "038710": [
+     "returns_only",
+     null,
+     "2011-05-06"
+    ],
+    "225650": [
+     "returns_only",
+     null,
+     "2019-09-11"
+    ],
+    "078940": [
+     "returns_only",
+     null,
+     "2025-02-18"
+    ],
+    "114120": [
+     "returns_only",
+     null,
+     "2024-02-14"
+    ],
+    "019300": [
+     "returns_only",
+     null,
+     "2016-08-10"
+    ],
+    "182690": [
+     "returns_only",
+     null,
+     "2022-10-14"
+    ],
+    "047730": [
+     "returns_only",
+     null,
+     "2012-11-16"
+    ],
+    "140890": [
+     "returns_only",
+     null,
+     "2019-05-03"
+    ],
+    "102210": [
+     "returns_only",
+     null,
+     "2021-04-16"
+    ],
+    "052290": [
+     "returns_only",
+     null,
+     "2018-10-10"
+    ],
+    "066350": [
+     "returns_only",
+     null,
+     "2015-05-19"
+    ],
+    "062860": [
+     "returns_only",
+     null,
+     "2024-11-13"
+    ],
+    "208340": [
+     "returns_only",
+     null,
+     "2026-01-26"
+    ],
+    "123260": [
+     "returns_only",
+     null,
+     "2020-04-09"
+    ],
+    "038160": [
+     "returns_only",
+     null,
+     "2021-08-20"
+    ],
+    "007630": [
+     "returns_only",
+     null,
+     "2022-02-21"
+    ],
+    "057880": [
+     "returns_only",
+     null,
+     "2026-01-21"
+    ],
+    "151910": [
+     "returns_only",
+     null,
+     "2025-11-25"
+    ],
+    "227100": [
+     "returns_only",
+     null,
+     "2026-06-30"
+    ],
+    "060910": [
+     "returns_only",
+     null,
+     "2017-02-23"
+    ],
+    "051310": [
+     "returns_only",
+     null,
+     "2016-04-14"
+    ],
+    "150440": [
+     "returns_only",
+     null,
+     "2024-03-20"
+    ],
+    "054340": [
+     "returns_only",
+     null,
+     "2020-05-20"
+    ],
+    "332710": [
+     "returns_only",
+     null,
+     "2022-09-23"
+    ],
+    "341160": [
+     "returns_only",
+     null,
+     "2022-12-22"
+    ],
+    "343510": [
+     "returns_only",
+     null,
+     "2023-02-28"
+    ],
+    "388220": [
+     "returns_only",
+     null,
+     "2023-05-22"
+    ],
+    "372290": [
+     "returns_only",
+     null,
+     "2024-02-16"
+    ],
+    "024660": [
+     "returns_only",
+     null,
+     "2018-07-13"
+    ],
+    "172580": [
+     "returns_only",
+     null,
+     "2021-12-30"
+    ],
+    "153360": [
+     "returns_only",
+     null,
+     "2022-04-08"
+    ],
+    "159650": [
+     "returns_only",
+     null,
+     "2020-04-24"
+    ],
+    "400840": [
+     "returns_only",
+     null,
+     "2024-07-25"
+    ],
+    "023890": [
+     "returns_only",
+     null,
+     "2021-04-16"
+    ],
+    "002300": [
+     "returns_only",
+     null,
+     "2020-07-10"
+    ],
+    "053590": [
+     "returns_only",
+     null,
+     "2024-10-04"
+    ],
+    "010420": [
+     "returns_only",
+     null,
+     "2025-09-24"
+    ],
+    "214870": [
+     "returns_only",
+     null,
+     "2025-03-28"
+    ],
+    "046110": [
+     "returns_only",
+     null,
+     "2022-10-04"
+    ],
+    "006390": [
+     "returns_only",
+     null,
+     "2025-11-20"
+    ],
+    "061460": [
+     "returns_only",
+     null,
+     "2017-09-28"
+    ],
+    "005110": [
+     "returns_only",
+     null,
+     "2026-10-14"
+    ],
+    "077280": [
+     "returns_only",
+     null,
+     "2020-01-15"
+    ],
+    "066110": [
+     "returns_only",
+     null,
+     "2022-04-05"
+    ],
+    "027390": [
+     "returns_only",
+     null,
+     "2020-04-14"
+    ],
+    "386580": [
+     "returns_only",
+     null,
+     "2024-06-14"
+    ],
+    "008800": [
+     "returns_only",
+     null,
+     "2021-06-04"
+    ],
+    "058530": [
+     "returns_only",
+     null,
+     "2024-06-24"
+    ],
+    "026180": [
+     "returns_only",
+     null,
+     "2019-07-16"
+    ],
+    "057050": [
+     "returns_only",
+     null,
+     "2026-07-16"
+    ],
+    "053660": [
+     "returns_only",
+     null,
+     "2022-04-25"
+    ],
+    "086250": [
+     "returns_only",
+     null,
+     "2021-08-30"
+    ],
+    "028080": [
+     "returns_only",
+     null,
+     "2026-10-16"
+    ],
+    "046400": [
+     "returns_only",
+     null,
+     "2014-09-01"
+    ],
+    "421800": [
+     "returns_only",
+     null,
+     "2024-11-18"
+    ],
+    "440790": [
+     "returns_only",
+     null,
+     "2025-07-10"
+    ],
+    "456490": [
+     "returns_only",
+     null,
+     "2026-02-09"
+    ],
+    "465320": [
+     "returns_only",
+     null,
+     "2026-09-14"
+    ],
+    "438220": [
+     "returns_only",
+     null,
+     "2024-11-19"
+    ],
+    "442310": [
+     "returns_only",
+     null,
+     "2025-07-10"
+    ],
+    "457390": [
+     "returns_only",
+     null,
+     "2025-05-14"
+    ],
+    "457630": [
+     "returns_only",
+     null,
+     "2026-04-14"
+    ],
+    "471050": [
+     "returns_only",
+     null,
+     "2026-08-31"
+    ],
+    "478780": [
+     "returns_only",
+     null,
+     "2026-01-13"
+    ],
+    "456440": [
+     "returns_only",
+     null,
+     "2025-05-15"
+    ],
+    "442900": [
+     "returns_only",
+     null,
+     "2025-10-22"
+    ],
+    "412930": [
+     "returns_only",
+     null,
+     "2025-01-20"
+    ],
+    "446190": [
+     "returns_only",
+     null,
+     "2025-09-08"
+    ],
+    "448830": [
+     "returns_only",
+     null,
+     "2026-01-13"
+    ],
+    "445360": [
+     "returns_only",
+     null,
+     "2025-07-25"
+    ],
+    "473370": [
+     "returns_only",
+     null,
+     "2026-04-02"
+    ],
+    "425290": [
+     "returns_only",
+     null,
+     "2025-02-10"
+    ],
+    "439250": [
+     "returns_only",
+     null,
+     "2025-05-30"
+    ],
+    "448740": [
+     "returns_only",
+     null,
+     "2025-10-13"
+    ],
+    "468510": [
+     "returns_only",
+     null,
+     "2025-06-16"
+    ],
+    "415580": [
+     "returns_only",
+     null,
+     "2024-12-03"
+    ],
+    "452670": [
+     "returns_only",
+     null,
+     "2026-04-20"
+    ],
+    "472220": [
+     "returns_only",
+     null,
+     "2026-09-10"
+    ],
+    "419270": [
+     "returns_only",
+     null,
+     "2024-04-24"
+    ],
+    "430220": [
+     "returns_only",
+     null,
+     "2025-08-21"
+    ],
+    "445970": [
+     "returns_only",
+     null,
+     "2025-07-31"
+    ],
+    "452980": [
+     "returns_only",
+     null,
+     "2026-05-06"
+    ],
+    "405640": [
+     "returns_only",
+     null,
+     "2024-06-10"
+    ],
+    "426550": [
+     "returns_only",
+     null,
+     "2024-02-14"
+    ],
+    "439730": [
+     "returns_only",
+     null,
+     "2025-05-30"
+    ],
+    "442770": [
+     "returns_only",
+     null,
+     "2025-11-14"
+    ],
+    "448760": [
+     "returns_only",
+     null,
+     "2025-12-26"
+    ],
+    "467930": [
+     "returns_only",
+     null,
+     "2026-07-27"
+    ],
+    "435870": [
+     "returns_only",
+     null,
+     "2025-05-15"
+    ],
+    "462020": [
+     "returns_only",
+     null,
+     "2026-05-18"
+    ],
+    "422040": [
+     "returns_only",
+     null,
+     "2025-02-07"
+    ],
+    "437780": [
+     "returns_only",
+     null,
+     "2025-05-23"
+    ],
+    "438580": [
+     "returns_only",
+     null,
+     "2025-06-10"
+    ],
+    "439410": [
+     "returns_only",
+     null,
+     "2025-07-07"
+    ],
+    "440820": [
+     "returns_only",
+     null,
+     "2025-07-18"
+    ],
+    "451700": [
+     "returns_only",
+     null,
+     "2026-06-09"
+    ],
+    "466910": [
+     "returns_only",
+     null,
+     "2026-05-18"
+    ],
+    "435380": [
+     "returns_only",
+     null,
+     "2025-05-13"
+    ],
+    "444920": [
+     "returns_only",
+     null,
+     "2026-04-03"
+    ],
+    "446150": [
+     "returns_only",
+     null,
+     "2026-01-27"
+    ],
+    "449020": [
+     "returns_only",
+     null,
+     "2025-10-02"
+    ],
+    "450940": [
+     "returns_only",
+     null,
+     "2026-03-04"
+    ],
+    "473050": [
+     "returns_only",
+     null,
+     "2026-10-08"
+    ],
+    "430700": [
+     "returns_only",
+     null,
+     "2025-03-14"
+    ],
+    "442130": [
+     "returns_only",
+     null,
+     "2025-07-08"
+    ],
+    "455250": [
+     "returns_only",
+     null,
+     "2026-01-27"
+    ],
+    "458320": [
+     "returns_only",
+     null,
+     "2025-03-27"
+    ],
+    "464680": [
+     "returns_only",
+     null,
+     "2026-06-08"
+    ],
+    "476470": [
+     "returns_only",
+     null,
+     "2025-07-08"
+    ],
+    "450140": [
+     "returns_only",
+     null,
+     "2026-01-06"
+    ],
+    "413600": [
+     "returns_only",
+     null,
+     "2025-02-27"
+    ],
+    "433530": [
+     "returns_only",
+     null,
+     "2025-03-06"
+    ],
+    "446750": [
+     "returns_only",
+     null,
+     "2025-10-15"
+    ],
+    "448370": [
+     "returns_only",
+     null,
+     "2025-11-12"
+    ],
+    "454750": [
+     "returns_only",
+     null,
+     "2025-10-24"
+    ],
+    "454640": [
+     "returns_only",
+     null,
+     "2026-02-03"
+    ],
+    "469880": [
+     "returns_only",
+     null,
+     "2026-07-30"
+    ],
+    "469900": [
+     "returns_only",
+     null,
+     "2026-10-12"
+    ],
+    "406760": [
+     "returns_only",
+     null,
+     "2024-12-24"
+    ],
+    "418170": [
+     "returns_only",
+     null,
+     "2024-12-18"
+    ],
+    "427950": [
+     "returns_only",
+     null,
+     "2024-01-31"
+    ],
+    "430230": [
+     "returns_only",
+     null,
+     "2024-09-02"
+    ],
+    "435620": [
+     "returns_only",
+     null,
+     "2025-05-23"
+    ],
+    "450050": [
+     "returns_only",
+     null,
+     "2026-01-28"
+    ],
+    "430460": [
+     "returns_only",
+     null,
+     "2024-12-12"
+    ],
+    "455310": [
+     "returns_only",
+     null,
+     "2026-04-14"
+    ],
+    "950110": [
+     "returns_only",
+     null,
+     "2025-07-23"
+    ],
+    "900080": [
+     "returns_only",
+     null,
+     "2021-06-11"
+    ],
+    "950180": [
+     "returns_only",
+     null,
+     "2022-05-17"
+    ],
+    "900180": [
+     "returns_only",
+     null,
+     "2018-05-21"
+    ],
+    "900130": [
+     "returns_only",
+     null,
+     "2017-07-24"
+    ],
+    "900050": [
+     "returns_only",
+     null,
+     "2017-09-26"
+    ],
+    "900040": [
+     "returns_only",
+     null,
+     "2020-05-21"
+    ],
+    "900090": [
+     "returns_only",
+     null,
+     "2018-12-28"
+    ],
+    "900280": [
+     "returns_only",
+     null,
+     "2025-01-07"
+    ],
+    "950010": [
+     "returns_only",
+     null,
+     "2015-11-04"
+    ]
+   }
+  },
+  "US": {
+   "reference": "2026-12-28",
+   "counts": {
+    "aligned": 709,
+    "chart_only": 963,
+    "chart_only_review": 30,
+    "closed": 1,
+    "chart_behind": 1,
+    "returns_only": 2
+   },
+   "exceptions": {
+    "ADEA": [
+     "chart_only_review",
+     "2026-12-22",
+     null
+    ],
+    "AES": [
+     "closed",
+     "2026-12-01",
+     "2026-12-01"
+    ],
+    "BBVA": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "BEPC": [
+     "chart_only_review",
+     "2026-12-23",
+     null
+    ],
+    "BHP": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "BLSH": [
+     "chart_only_review",
+     "2026-12-10",
+     null
+    ],
+    "BMO": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "BTI": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "BUD": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "CCZ": [
+     "chart_only_review",
+     "2026-12-04",
+     null
+    ],
+    "COST": [
+     "chart_behind",
+     "2026-12-21",
+     "2026-12-28"
+    ],
+    "ENB": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "HDB": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "IBN": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "LILAK": [
+     "chart_only_review",
+     "2026-12-24",
+     null
+    ],
+    "MFG": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "MKTX": [
+     "chart_only_review",
+     "2026-12-17",
+     null
+    ],
+    "MUFG": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "OGN": [
+     "chart_only_review",
+     "2026-12-24",
+     null
+    ],
+    "SAN": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "SES": [
+     "chart_only_review",
+     "2026-12-10",
+     null
+    ],
+    "SKHY": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "SMFG": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "SNY": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "SPCX": [
+     "chart_only_review",
+     "2026-12-21",
+     null
+    ],
+    "TD": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "TTE": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "UBS": [
+     "chart_only_review",
+     "2026-12-09",
+     null
+    ],
+    "UWMC": [
+     "chart_only_review",
+     "2026-12-23",
+     null
+    ],
+    "VRNS": [
+     "chart_only_review",
+     "2026-12-24",
+     null
+    ],
+    "WLYB": [
+     "chart_only_review",
+     "2026-12-24",
+     null
+    ],
+    "XHR": [
+     "chart_only_review",
+     "2026-12-23",
+     null
+    ],
+    "SPLG": [
+     "returns_only",
+     null,
+     "2026-10-07"
+    ],
+    "KVUE": [
+     "returns_only",
+     null,
+     "2026-11-03"
+    ]
+   }
+  }
  }
 }
