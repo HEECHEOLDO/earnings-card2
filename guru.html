@@ -1257,9 +1257,9 @@
       }
       var ps = Math.round(size * T.type.labelPct / T.type.label);
       ctx.font = font(800, size);
-      var w = ctx.measureText(it.r.name).width;
+      var wN = ctx.measureText(it.r.name).width;
       ctx.font = font(700, ps);
-      w = Math.max(w, ctx.measureText(it.r.pct.toFixed(1) + '%').width);
+      var wP = ctx.measureText(it.r.pct.toFixed(1) + '%').width, w = Math.max(wN, wP);
       var h = size * 0.74 + D.lineGap + ps * 0.74;
       var x = cx + c * rad, y = cy + sn * rad;
 
@@ -1268,7 +1268,17 @@
       var x1 = x - w * (1 - c) / 2;
       var tx = anchor === 'left' ? x1 : (anchor === 'right' ? x1 + w : x1 + w / 2);
       return { x1:x1, x2:x1+w, y1:y-h/2, y2:y+h/2, x:tx, y:y, w:w, h:h,
-               anchor:anchor, size:size, ps:ps, wcut:wcut };
+               anchor:anchor, size:size, ps:ps, wcut:wcut, wN:wN, wP:wP };
+    }
+    // 글상자 안에서 실제 글자가 차지하는 두 줄(이름·비중). 가운데 맞춤일 때 짧은 줄 옆은 빈 자리다.
+    function textGap(b) {
+      var best = Infinity;
+      [[b.wN, b.y - D.lineGap / 2 - b.size * 0.74, b.y - D.lineGap / 2], [b.wP, b.y + D.lineGap / 2, b.y + D.lineGap / 2 + b.ps * 0.74]].forEach(function (L) {
+        var lx1 = b.anchor === 'left' ? b.x1 : (b.anchor === 'right' ? b.x2 - L[0] : b.x + -L[0] / 2);
+        var nx = Math.max(lx1, Math.min(cx, lx1 + L[0])), ny = Math.max(L[1], Math.min(cy, L[2]));
+        best = Math.min(best, Math.sqrt((nx-cx)*(nx-cx) + (ny-cy)*(ny-cy)) - R);
+      });
+      return best;
     }
     // 글상자의 '도넛에 가장 가까운 모서리'가 목표 거리에 오도록 반지름을 맞춘다.
     // 앵커점을 기준으로 하면 12시·6시 라벨이 더 가까워 보여 원이 깨진다.
@@ -1276,9 +1286,7 @@
       var rad = R + gapTarget, box = null;
       for (var k = 0; k < 4; k++) {
         box = boxAt(it, mid, rad, size);
-        var nx = Math.max(box.x1, Math.min(cx, box.x2));
-        var ny = Math.max(box.y1, Math.min(cy, box.y2));
-        var d = Math.sqrt((nx-cx)*(nx-cx) + (ny-cy)*(ny-cy)) - R;
+        var d = textGap(box);
         if (Math.abs(d - gapTarget) < 0.5) break;
         rad += gapTarget - d;
       }
@@ -1292,7 +1300,7 @@
     function onDonut(b) {
       var nx = Math.max(b.x1, Math.min(cx, b.x2));
       var ny = Math.max(b.y1, Math.min(cy, b.y2));
-      return Math.sqrt((nx-cx)*(nx-cx) + (ny-cy)*(ny-cy)) < R + D.labelGap;
+      return Math.sqrt((nx-cx)*(nx-cx) + (ny-cy)*(ny-cy)) < R + 6 || textGap(b) < D.labelGap - 0.5;
     }
     function outside(b) {
       return b.x1 < bounds.left || b.x2 > bounds.right ||
@@ -1449,7 +1457,7 @@
         }
       });
     }
-    window.__donutDbg = { n: rows.length, miss: items.filter(function (it) { return !placed.some(function (p) { return p.r === it.r && p.box; }); }).map(function (it) { return it.r.name; }), cx: cx, cy: cy, R: R, boxes: placed.map(function (p) { var it = items.filter(function (i) { return i.r === p.r; })[0] || {}; return p.box && { n: p.r.name, pct: p.r.pct, want: it.size, mid: it.mid, size: p.box.size, wcut: p.box.wcut, x1: p.box.x1, x2: p.box.x2, y1: p.box.y1, y2: p.box.y2, x: p.box.x, y: p.box.y }; }) };
+    window.__donutDbg = { n: rows.length, miss: items.filter(function (it) { return !placed.some(function (p) { return p.r === it.r && p.box; }); }).map(function (it) { return it.r.name; }), cx: cx, cy: cy, R: R, boxes: placed.map(function (p) { var it = items.filter(function (i) { return i.r === p.r; })[0] || {}; return p.box && { n: p.r.name, pct: p.r.pct, want: it.size, mid: it.mid, size: p.box.size, wcut: p.box.wcut, x1: p.box.x1, x2: p.box.x2, y1: p.box.y1, y2: p.box.y2, x: p.box.x, y: p.box.y, tg: textGap(p.box) }; }) };
 
     /* 비중이 큰 라벨이 작은 라벨보다 작아 보이면 안 된다.
        배치는 앞에서부터 자리 되는 대로 잡혀서, 붐비는 구간 가운데에 낀
@@ -1728,8 +1736,7 @@
       if (b.size < b.want - 2 && !b.wcut) return false;                      // 붐벼서 글자를 줄였다
       var bx = (b.x1 + b.x2) / 2, by = (b.y1 + b.y2) / 2, a = Math.atan2(by - g.cy, bx - g.cx), d = Math.abs(Math.atan2(Math.sin(a - b.mid), Math.cos(a - b.mid)));
       if (d > 0.30) return false;                                            // 자기 조각에서 17° 넘게 비껴 났다
-      var nx = Math.max(b.x1, Math.min(g.cx, b.x2)), ny = Math.max(b.y1, Math.min(g.cy, b.y2));
-      off.push(Math.hypot(nx - g.cx, ny - g.cy) - g.R);
+      off.push(b.tg);                                                        // 실제 글자와 도넛 사이 거리
     }
     return Math.max.apply(null, off) - Math.min.apply(null, off) <= 40;     // 몇 개만 바깥으로 밀려 지그재그가 되지 않았다
   }
