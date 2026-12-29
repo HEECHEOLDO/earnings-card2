@@ -155,6 +155,13 @@
   "flow_cum": [
     "data/flow"
   ],
+  "snapshot": [
+    "data/returns.json",
+    "data/health.json",
+    "data/metadata/manifest.json",
+    "data/metadata/receipt_index.json",
+    "data/metadata/files"
+  ],
   "health": [
     "data/health.json",
     "data/updates.json"

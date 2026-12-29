@@ -9,11 +9,10 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: health-check
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 env:
   DG_CAPTURE: ${{ github.ref == 'refs/heads/main' && '1' || '0' }}
@@ -29,13 +28,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-
-      - name: 멈춘 수집 다시 돌리기 (예약 실행이 빠진 날)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          pip install -q croniter || true      # 없으면 예약 빠짐을 못 잡는다
-          for w in $(python3 tools/watchdog.py --json); do gh workflow run "$w" --ref main && echo "$w 다시 돌림"; done || true
 
       - name: 점검 (DART 최대 60회)
         env:

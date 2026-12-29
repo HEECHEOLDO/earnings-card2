@@ -39,7 +39,7 @@
 | [배당 빠진 해 채우기 (수동)](../.github/workflows/div_fix.yml) | workflow_dispatch | — | [`tools/div_fix.py`](../tools/div_fix.py)<br>[`tools/publish_data.py`](../tools/publish_data.py) | contents |
 | [돈의 흐름 누적 채우기](../.github/workflows/flow_cum.yml) | schedule, workflow_dispatch | `23 22 * * *` | [`flow_cum.py`](../flow_cum.py)<br>[`tools/publish_data.py`](../tools/publish_data.py)<br>[`tools/sync_flow_index.py`](../tools/sync_flow_index.py) | contents |
 | [돈의 흐름 원문 시험](../.github/workflows/flow_doc_test.yml) | workflow_dispatch | — | — | — |
-| [데이터 상태 점검](../.github/workflows/health.yml) | schedule, workflow_dispatch | `10 0 * * *` | [`check_health.py`](../check_health.py)<br>[`make_updates.py`](../make_updates.py)<br>[`tools/publish_data.py`](../tools/publish_data.py) | contents, actions |
+| [데이터 상태 점검](../.github/workflows/health.yml) | schedule, workflow_dispatch | `10 0 * * *` | [`check_health.py`](../check_health.py)<br>[`make_updates.py`](../make_updates.py)<br>[`tools/publish_data.py`](../tools/publish_data.py) | contents |
 | [KRX 종가 바로잡기 (수동)](../.github/workflows/krx_fix.yml) | workflow_dispatch | — | [`krx_close.py`](../krx_close.py)<br>[`tools/publish_data.py`](../tools/publish_data.py) | contents |
 | [로고 후보 찾기](../.github/workflows/logo_hunt.yml) | workflow_dispatch | — | [`tools/logo_hunt.py`](../tools/logo_hunt.py) | contents |
 | [운용사 로고 찾기](../.github/workflows/logos_fund.yml) | push, workflow_dispatch | — | [`fund_logos.py`](../fund_logos.py)<br>[`tools/publish_data.py`](../tools/publish_data.py) | contents |
@@ -54,6 +54,7 @@
 | [매출 구조 원문 내려받기](../.github/workflows/seg_dump.yml) | workflow_dispatch | — | [`tools/seg_dump.py`](../tools/seg_dump.py) | — |
 | [매출 구조 읽기 시험](../.github/workflows/seg_eval.yml) | workflow_dispatch | — | [`tools/seg_eval.py`](../tools/seg_eval.py) | — |
 | [화면 점검](../.github/workflows/site_check.yml) | workflow_dispatch | — | [`tools/site_check.js`](../tools/site_check.js) | contents |
+| [수집 후 상태와 외부 색인 동기화](../.github/workflows/snapshot.yml) | workflow_run | — | [`tools/publish_data.py`](../tools/publish_data.py)<br>[`tools/sync_snapshot.py`](../tools/sync_snapshot.py) | contents |
 | [무상증자·분할 확인 (수동)](../.github/workflows/split_confirm.yml) | workflow_dispatch | — | [`tools/publish_data.py`](../tools/publish_data.py)<br>[`tools/split_confirm.py`](../tools/split_confirm.py) | contents |
 | [수집 지킴이](../.github/workflows/watchdog.yml) | schedule, workflow_dispatch | `17 */3 * * *` | [`tools/publish_data.py`](../tools/publish_data.py) | contents, actions |
 | [와이즈앱 새 글](../.github/workflows/wiseapp_watch.yml) | workflow_dispatch, schedule | `23 1 * * 1,4` | [`tools/publish_data.py`](../tools/publish_data.py)<br>[`tools/wiseapp_watch.py`](../tools/wiseapp_watch.py) | contents |

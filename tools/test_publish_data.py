@@ -65,6 +65,27 @@ class Concurrent(unittest.TestCase):
         self.assertEqual(git(self.job, 'status', '--short'), '')
         return result
 
+    def parallel_prices(self, same):
+        # 얕은 복제본 두 개가 같은 파일을 갱신한다. 별도 종목은 합치고 같은 종목은 양쪽 원본을 보존한다.
+        def batch(a, b):
+            return dict(updated='2026-12-24', count=2, items={
+                k: dict(market='KR', asof='2026-12-24', years={'2026': v})
+                for k, v in [('005930', a), ('000660', b)]})
+        commit(self.writer, {pub.RETURNS: batch(1, 1), pub.MONTHLY: dict(items={}, count=0)})
+        git(self.writer, 'push', 'origin', 'main')
+        git(self.job, 'pull', '--ff-only', 'origin', 'main')
+        remote = batch(3, 1) if same else batch(1, 3)
+        self.run_job({pub.RETURNS: batch(2, 1)}, {pub.RETURNS: remote}, job='collect_prices', ok=not same)
+        self.assertEqual(json.loads(git(self.remote, 'show', 'main:' + pub.RETURNS)),
+                         remote if same else batch(2, 3))
+        self.assertEqual(json.loads(git(self.job, 'show', 'HEAD:' + pub.RETURNS)), batch(2, 1))
+
+    def test_parallel_separate_symbols(self):
+        self.parallel_prices(False)
+
+    def test_parallel_same_symbol(self):
+        self.parallel_prices(True)
+
     def test_source_inbox_conflict(self):
         path='data/metadata/usage.json'
         self.run_job({path:{'schema':1}}, {path:{'schema':2}}, job='data_api', ok=False)

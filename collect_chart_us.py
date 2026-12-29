@@ -45,15 +45,27 @@ def log(*a):
     sys.stdout.flush()
 
 
+# 보충 실행은 공급처가 한도를 알리면 그 실행에서 추가 요청을 멈춘다.
+REPAIR = False
+THROTTLED = False
+
+
 def get(url, tries=2, accept="application/json"):
-    for i in range(tries):
+    global THROTTLED
+    if REPAIR and THROTTLED:
+        return None
+    for i in range(1 if REPAIR else tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept,
                                                        "Accept-Language": "en-US,en;q=0.9"})
             with urllib.request.urlopen(req, timeout=25) as r:
                 return r.read().decode("utf-8", "replace")
-        except Exception:                         # noqa: BLE001
-            if i < tries - 1:
+        except Exception as exc:
+            if REPAIR and getattr(exc, 'code', None) == 429:
+                THROTTLED = True
+                log("::warning::보충 시세 요청 한도 도달 · 이후 예약으로 이월")
+                return None
+            if not REPAIR and i < tries - 1:
                 time.sleep(1.5)
     return None
 
@@ -515,7 +527,9 @@ def can_update(path, candidate):
 
 
 def main():
-    argv = [a for a in sys.argv[1:]]
+    global REPAIR, THROTTLED
+    argv = sys.argv[1:]
+    REPAIR, THROTTLED = '--repair' in argv, False
     probe = "--probe" in argv
     syms = [a.upper() for a in argv if not a.startswith("--")]
     try:
@@ -524,6 +538,13 @@ def main():
     except Exception:                             # noqa: BLE001
         mon = {}
     names = {}
+    if '--plan' in argv:
+        from market_refresh import us_schedule
+        yesterday = datetime.now(timezone(timedelta(hours=9))).date() - timedelta(days=1)
+        due = us_schedule(yesterday, '--retry' in argv)
+        print("skip=" + ("1" if due == [] else "0"))
+        print("targets=" + " ".join(due or []))
+        return
     if not syms:
         # 주가 추이 탭에 나오는 미국 종목 전부: 월말 종가 목록 + 실적 목록(data/us/index.json) + 미국 시총 목록(새 상장사 · 앤트로픽 등)
         allc = set(mon)
@@ -543,6 +564,10 @@ def main():
         except Exception:                         # noqa: BLE001
             pass
         syms = sorted(c for c in allc if c and all(ch.isalnum() or ch in ".-" for ch in c))
+    if '--repair' in argv:
+        if not syms or len(syms) > 8:
+            raise ValueError("선별 수집 범위 초과")
+        log("지연 일봉 선별 재시도 %d종목" % len(syms))
     syms = [s for s in syms if s not in US_LAST_SESSION]
     today = date.today()
     os.makedirs(OUT_DIR, exist_ok=True)
@@ -610,6 +635,13 @@ def main():
         if c in lst and lst[c] == c:
             lst[c] = n
     missing = sorted(set(syms) - set(lst))
+    if '--repair' in argv:
+        # 이전 명칭을 보존하고 목록 삭제를 금지한다.
+        if set(old) - set(lst):
+            raise ValueError("종목 목록 손실")
+        lst.update(old)
+        if old == lst:
+            return
     if missing:
         log("::warning::수집 대상 중 저장 파일 없음 — " + ", ".join(missing))
     save_json_files({os.path.join("data", "chart", "us_list.json"):

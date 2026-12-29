@@ -34,7 +34,7 @@ def gh(args):
     return r.stdout if r.returncode == 0 else ""
 
 
-def runs(wf, n=12):
+def runs(wf, n=40):
     out = gh(["run", "list", "--branch", "main", "-w", wf, "-L", str(n), "--json", "status,conclusion,event,createdAt,databaseId"])
     try:
         rs = json.loads(out)
@@ -98,7 +98,7 @@ def main():
             print("::warning::%s 실행 목록 조회 실패 — 재실행 보류" % wf, file=sys.stderr)
             report.append(dict(workflow=wf, status="unknown"))
             continue
-        busy = any(r["status"] in ("queued", "in_progress", "waiting", "pending", "requested") for r in rs)
+        busy = any(r["status"] != "completed" for r in rs)
         mine_today = sum(1 for r in rs if r["event"] == "workflow_dispatch" and r["t"].astimezone(KST).date() == TODAY_KST)
         why = None
         # 1) 예약 시각이 지났는데 그 뒤로 실행이 하나도 없다
@@ -123,8 +123,14 @@ def main():
             elif mine_today >= MAX_PER_DAY:
                 st = "gave_up"
             else:
-                st = "rerun"
-                want[wf] = why
+                # 예약 지연 직후 수동 재실행과 겹치지 않게 이번 주기에는 한 번만.
+                recent = any(r["event"] == "workflow_dispatch" and
+                             NOW - r["t"] < GRACE for r in rs)
+                if recent:
+                    st = "cooldown"
+                else:
+                    st = "rerun"
+                    want[wf] = why
         report.append({"workflow": wf, "status": st, "why": why or "", "reruns_today": mine_today,
                        "last": done[0]["createdAt"] if done else None,
                        "last_ok": next((r["createdAt"] for r in done if r["conclusion"] == "success"), None)})
@@ -138,7 +144,8 @@ if __name__ == "__main__":
                      if r["status"] == "ok" and r["last_ok"] and r["last"] == r["last_ok"]}
         bad = [r for r in report if r["status"] == "gave_up"]
         json.dump({"checked": NOW.astimezone(KST).strftime("%Y-%m-%d %H:%M"), "rerun": [r for r in report if r["status"] == "rerun"],
-                   "succeeded": succeeded, "gave_up": bad, "running": [r for r in report if r["status"] == "running"], "total": len(report)},
+                   "succeeded": succeeded, "cooldown": [r for r in report if r["status"] == "cooldown"],
+                   "unknown": [r for r in report if r["status"] == "unknown"], "gave_up": bad, "running": [r for r in report if r["status"] == "running"], "total": len(report)},
                   open("data/watchdog.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for w, why in want.items():
         print(w)

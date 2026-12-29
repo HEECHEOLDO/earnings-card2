@@ -155,8 +155,9 @@ def build():
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     tip = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
     observations(tip, now)
-    checks = {s["key"]: s for s in read(Path("data/health.json"))["sources"]}
-    checks_on = read(Path("data/health.json"))["checked"]
+    health_report = read(Path("data/health.json"))
+    checks = {s["key"]: s for s in health_report["sources"]}
+    checks_on = health_report["checked"]
     latest = read(META / "usage.json", {}).get("last_runs_48h", {})
     producers = {
         "earnings_kr": "collect",
@@ -431,6 +432,15 @@ def build():
                 rounded_match=sum(r["rounded_match"] for r in comparisons.values()),
                 by_period=comparisons, alerts=alerts,
             )
+        if dataset["name"] in ("daily_kr", "daily_us", "returns"):
+            markets = {"daily_kr": ["KR"], "daily_us": ["US"], "returns": ["KR", "US"]}[dataset["name"]]
+            kind = "returns_behind" if dataset["name"] == "returns" else "chart_behind"
+            groups = health_report.get("market_dates", {})
+            if all(m in groups for m in markets):
+                late = sum(groups[m]["counts"].get(kind, 0) for m in markets)
+                dataset["checks"]["behind_counterpart"] = late
+                if late:
+                    dataset.update(delayed=True, success=None if dataset["success"] else dataset["success"])
         if dataset["name"] == "daily_kr":
             kr = read(Path("data/anchor.json"))["kr"]
             dataset["close_checked"] = iso(kr.get("close_checked"))
@@ -438,7 +448,11 @@ def build():
         r["files"] and r["path"] not in {v["path"] for v in out} for r in current["datasets"]
     ):
         raise ValueError("데이터셋 소실 확인 필요")
-    if current.get("datasets") != out:
+    for dataset in out:
+        status = dataset.get("health")
+        if status in ("warn", "bad") and dataset.get("success"):
+            dataset["success"] = None
+    if current.get("datasets") != out or current.get("checked_at_kst") != checks_on:
         write(
             META / "manifest.json",
             dict(
