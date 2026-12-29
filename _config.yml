@@ -7,4 +7,4 @@ baseurl: /earnings-card2
 github: []
 # Jekyll이 기본 제외하는 파일 중 돈의 흐름 카드가 직접 읽는 한글 사업명 사전만 배포한다.
 include:
-  - data/flow/_seg_ko.json
+  - _seg_ko.json
