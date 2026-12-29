@@ -1,10 +1,14 @@
-"""시험 (출력만): 노르웨이·오크트리·사이언 최근 13F 제출 목록 (SEC EDGAR)"""
-import json, urllib.request
-UA = {"User-Agent": "earnings-card2 research contact@example.com"}
-for cik in ["1374170", "949509", "1649339"]:
-    try:
-        d = json.loads(urllib.request.urlopen(urllib.request.Request("https://data.sec.gov/submissions/CIK%010d.json" % int(cik), headers=UA), timeout=30).read())
-        r = d["filings"]["recent"]
-        rows = [(r["form"][i], r["reportDate"][i], r["filingDate"][i], r["accessionNumber"][i]) for i in range(len(r["form"])) if r["form"][i].startswith("13F")][:5]
-        print("## SEC", cik, d.get("name"), rows, flush=True)
-    except Exception as e: print("## ERR", cik, e, flush=True)
+"""시험 (출력만): 노르웨이 3분기 13F 정보표를 왜 못 읽는지"""
+import sys, os, time
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import collect_13f as C
+base = "https://www.sec.gov/Archives/edgar/data/1374170/000137417026000090/"
+idx, why = C.get(base + "index.json"); print("## IDX", why, [(f["name"], f.get("size")) for f in (idx or {}).get("directory", {}).get("item", [])], flush=True)
+for f in (idx or {}).get("directory", {}).get("item", []):
+    n = f["name"]
+    if not n.lower().endswith(".xml"): continue
+    t0 = time.time(); txt, w = C.get(base + n, is_json=False); dt = time.time() - t0
+    print("## XML", n, "len", len(txt or ""), "why", w, "sec %.1f" % dt, "head", (txt or "")[:200].replace("\n", " "), flush=True)
+    if txt:
+        try: rows = C.parse_infotable(txt); print("## PARSE", n, len(rows or []), flush=True)
+        except Exception as e: print("## PARSEERR", n, repr(e)[:300], flush=True)
