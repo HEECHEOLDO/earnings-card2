@@ -563,6 +563,8 @@ def q_segs():
         d["qseg_try"] = d["src"]
         save = lambda: json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)   # noqa: E731
         res = C.api_get("list.json", {"corp_code": info["corp_code"], "bgn_de": "%s0101" % d["start"][:4], "pblntf_ty": "A", "page_count": 40}) or {}
+        if C.ABORT:
+            break
         rows = res.get("list") or []
         cur = next((r for r in rows if r["rcept_no"] == d["src"]), None)
         nm = cur["report_nm"] if cur else ""
@@ -586,7 +588,11 @@ def q_segs():
                     break
             if prev:
                 break
+        if C.ABORT:
+            break
         doc = P.fetch_doc(pv["rcept_no"]) if prev else None
+        if C.ABORT:
+            break
         tabs = FA._tables(doc) if doc else []
         got = segs_in(tabs, prev) if tabs else None
         if not got:
@@ -651,6 +657,13 @@ def main():
         return retidy()
     if "--us" in os.sys.argv:
         return us_cum()
+    # collect_flow의 후속 단계만 같은 하루 예산을 공유한다. 별도 누적 작업은 자체 상한 유지.
+    left = os.environ.get("FLOW_DART_LEFT")
+    return F.run_dart(collect_kr, int(left) if left is not None else BUDGET,
+                      shared=left is not None, step_max=BUDGET)
+
+
+def collect_kr(budget):
     if "--segs-doc" in os.sys.argv:
         C.API_KEY = C.get_key()
         return cum_segs_doc()
@@ -689,15 +702,14 @@ def main():
         except Exception as e:                     # noqa: BLE001
             print("  !", d["code"], e)
             continue
+        if C.ABORT:
+            break
         if d.get("cum"):
             n["채움"] += 1
         else:
             d["cum_none"] = d["src"]               # 같은 보고서로 다시 묻지 않는다
             n["누적 없음"] += 1
         json.dump(d, open(p, "w", encoding="utf-8"), ensure_ascii=False)
-        if C.ABORT:
-            print("!! 중단:", C.ABORT)
-            break
     print("끝:", n, "· DART 호출", C._call_count)
 
 

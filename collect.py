@@ -128,6 +128,32 @@ FATAL_STATUS = {
 ABORT = None       # 치명적 상태를 만나면 사유가 담긴다
 
 
+# 선택한 수집기만 요청 직전(재시도 포함)에 잔여 횟수를 차감한다.
+reserve_call = None
+BUDGET_STOP = "수집 작업의 호출 예산 소진"
+HTTP_LIMIT = "DART HTTP 호출 제한"
+
+
+class DartLimit(RuntimeError):
+    """공식 한도나 실행 예산 소진으로 고유번호 파일을 받지 못한 경우."""
+
+
+def limited():
+    return ABORT in (BUDGET_STOP, HTTP_LIMIT, FATAL_STATUS["020"] + " (status 020)")
+
+
+def archive_status(body):
+    """ZIP 대신 온 DART 오류 코드만 읽는다. 원문이나 인증정보는 출력하지 않는다."""
+    if len(body) > 65536 or body.startswith(b"PK"):
+        return None
+    try:
+        if body.lstrip().startswith(b"{"):
+            return str(json.loads(body).get("status", ""))
+        return (ET.fromstring(body).findtext("status") or "").strip()
+    except (ET.ParseError, ValueError, LookupError, AttributeError):
+        return None
+
+
 def api_get(endpoint, params, raw=False, tries=3):
     global _call_count, ABORT
     if ABORT:
@@ -142,6 +168,9 @@ def api_get(endpoint, params, raw=False, tries=3):
     url = API + "/" + endpoint + "?" + urllib.parse.urlencode(params)
     last = None
     for attempt in range(tries):
+        if reserve_call is not None and not reserve_call():
+            ABORT = BUDGET_STOP
+            return None
         try:
             _call_count += 1
             capture.meter('dart','retry' if attempt else 'attempt')
@@ -149,9 +178,13 @@ def api_get(endpoint, params, raw=False, tries=3):
                 body = r.read()
             time.sleep(SLEEP)
             if raw:
-                return body
-            res = json.loads(body.decode("utf-8"))
-            st = str(res.get("status", ""))
+                st = archive_status(body)
+                if st not in FATAL_STATUS:
+                    return body
+                res = None
+            else:
+                res = json.loads(body.decode("utf-8"))
+                st = str(res.get("status", ""))
             if st == "000":
                 capture.remember(endpoint, plain, res)
                 capture.dart(endpoint, plain, res)
@@ -165,7 +198,7 @@ def api_get(endpoint, params, raw=False, tries=3):
         except Exception as e:      # noqa: BLE001
             capture.meter('dart','limited' if getattr(e,'code',None)==429 else 'failure')
             if getattr(e,'code',None)==429:
-                ABORT = "DART HTTP 호출 제한"
+                ABORT = HTTP_LIMIT
                 return None
             last = type(e).__name__
             time.sleep(1.0 + attempt)
@@ -202,9 +235,11 @@ def load_corp_map():
             os.rename(cached + ".old", cached)
             blob = None
         elif blob is None:
-            raise RuntimeError("corpCode 다운로드 실패 (DART 하루 한도일 수 있음)")
+            if limited():
+                raise DartLimit(ABORT)
+            raise RuntimeError(ABORT or "corpCode 다운로드 실패")
         if blob is not None and blob[:2] != b"PK":
-            raise RuntimeError("ZIP이 아닌 응답입니다. API 인증 설정을 확인하세요.")
+            raise RuntimeError("corpCode 응답이 ZIP이 아닙니다. DART 상태 코드 미확인")
         if blob is not None:
             with zipfile.ZipFile(io.BytesIO(blob)) as z:
                 name = z.namelist()[0]
