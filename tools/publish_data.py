@@ -235,6 +235,20 @@ def code_conflicts(job, upstream):
     return changed.difference(INDEPENDENT.get(job, ()))
 
 
+def same_flow_listing(base, mine, path):
+    """파일 열거 순서만 다른 목록은 재게시하지 않는다. 배열 순서와 숫자·불리언은 구분한다."""
+    def canonical(ref):
+        if not git('ls-tree', ref, '--', path).startswith('100644 blob '):
+            return None
+        data = decode(git('show', ref + ':' + path, raw=True))
+        if not isinstance(data, dict) or not isinstance(data.get('items'), dict):
+            raise ValueError('손익 흐름 목록 형식')
+        return json.dumps(data, sort_keys=True, ensure_ascii=False)
+
+    before = canonical(base)
+    return before is not None and before == canonical(mine)
+
+
 def prepare(job, base, mine, tip):
     own, upstream = diff(base, mine), diff(base, tip)
     if job in ('collect_flow', 'flow_cum') and upstream:
@@ -244,6 +258,12 @@ def prepare(job, base, mine, tip):
     conflicts = code_conflicts(job, upstream)
     if conflicts:
         raise ValueError('수집 코드가 바뀌어 최신 main에서 다시 실행해야 합니다. ' + str(sorted(conflicts)[:5]))
+    unchanged = set()
+    if job in ('collect_flow', 'flow_cum'):
+        unchanged = {p for p in own & FLOW if same_flow_listing(base, mine, p)}
+        own -= unchanged
+        if not own:
+            return tip
     if job == 'snapshot' and any(p.startswith(('data/', 'config/')) or p == 'verified_actions.json' for p in upstream):
         # 이전 기준의 색인과 최신 원본을 혼합하지 않는다.
         from sync_snapshot import build
@@ -280,7 +300,7 @@ def prepare(job, base, mine, tip):
         own.remove(path)
     if shared:
         raise ValueError('동시 변경으로 게시 보류 ' + str(sorted(shared)[:8]))
-    if base == tip:
+    if base == tip and not unchanged:
         return mine
     with snapshot(tip) as wd:
         if own:

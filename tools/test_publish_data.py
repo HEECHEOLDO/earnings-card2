@@ -395,6 +395,40 @@ class Concurrent(unittest.TestCase):
         self.assertIn("게시 재시도 한도 초과", run.stderr)
         self.assertEqual(json.loads(git(self.remote, 'show', 'main:'+CASH)), BASE)
 
+    def flow_order_fixture(self):
+        path = 'data/flow/_hold.json'
+        items = {'A': {'v': 1}, 'B': {'v': [1, 2]}}
+        commit(self.writer, {path: {'items': items}})
+        git(self.writer, 'push', 'origin', 'main')
+        git(self.job, 'pull', '--ff-only', 'origin', 'main')
+        return path, {'items': dict(reversed(list(items.items())))}
+
+    def test_flow_key_order_only(self):
+        path, shuffled = self.flow_order_fixture()
+        before = git(self.remote, 'rev-parse', 'main')
+        self.run_job({path: shuffled}, job='collect_flow')
+        self.assertEqual(git(self.remote, 'rev-parse', 'main'), before)
+
+    def test_flow_order_and_real_change(self):
+        path, shuffled = self.flow_order_fixture()
+        before = git(self.remote, 'show', 'main:' + path)
+        other = 'data/flow/A.json'
+        self.run_job({path: shuffled, other: {'code':'A'}}, job='collect_flow')
+        self.assertEqual(git(self.remote, 'show', 'main:' + path), before)
+        self.assertEqual(json.loads(git(self.remote, 'show', 'main:' + other)), {'code':'A'})
+
+    def test_flow_value_or_array_change(self):
+        path, changed = self.flow_order_fixture()
+        changed['items']['B']['v'].reverse()
+        self.run_job({path: changed}, job='collect_flow')
+        self.assertEqual(json.loads(git(self.remote, 'show', 'main:' + path)), changed)
+
+    def test_flow_order_preserves_concurrent_edit(self):
+        path, shuffled = self.flow_order_fixture()
+        remote = {'items': {'A': {'v': 2}, 'B': {'v': [1, 2]}}}
+        self.run_job({path: shuffled}, {path: remote}, job='collect_flow')
+        self.assertEqual(json.loads(git(self.remote, 'show', 'main:' + path)), remote)
+
     def test_list_and_file_conflict(self):
         result = self.run_job({'data/flow/AAPL.json':{'code':'AAPL'}},
                      {'data/flow/index.json':{'items':{'AAPL':{'p':'new'}}}},
