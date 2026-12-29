@@ -17,6 +17,11 @@
 
 ## 기록
 
+### 2026-12-29 · Codex · 한글 사전 포함 규칙 재검증
+
+- main · `965d1ede9`. 앞선 [Pages 빌드](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52508282506)는 성공했으나 하위 경로를 지정하자 사전 요청은 계속 404였다. [Jekyll 필터](https://github.com/jekyll/jekyll/blob/v3.10.0/lib/jekyll/entry_filter.rb)의 항목명 비교에 맞춰 `_config.yml`에 파일명만 지정했다.
+- YAML 해석과 저장소 전체 파일명 대조로 `data/flow/_seg_ko.json` 한 개만 일치함을 확인했다. 화면·사전·금융 자료는 변경하지 않아 아래 32장 검사 결과를 유지한다. 배포 후 실제 주소와 바이트를 재확인한다. 이전 전체 경로 방식으로 복구하려면 `git revert 965d1ede9`, 포함 설정을 없애려면 이어서 `git revert f09123e0c`.
+
 ### 2026-12-29 · Codex · 돈의 흐름 한글 사업명 사전의 Pages 누락 복구
 
 - main · `f09123e0c`. [직전 배포](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52507353468)의 18개 파일은 원본과 일치했다. 별도로 검사한 내부 보류 목록은 GitHub 원본에서만 확인했다. 같은 유형의 파일을 찾다가 돈의 흐름의 사업명 사전 요청도 404임을 확인했다.
