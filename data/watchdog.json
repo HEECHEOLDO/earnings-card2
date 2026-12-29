@@ -1,37 +1,13 @@
 {
- "checked": "2026-12-30 08:37",
+ "checked": "2026-12-30 08:57",
  "rerun": [
   {
-   "workflow": "collect_divstreak.yml",
+   "workflow": "collect_chart_us.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-29 21:43 UTC 예정)",
+   "why": "예약 실행 빠짐 (12-29 22:10 UTC 예정)",
    "reruns_today": 0,
-   "last": "2026-12-29T03:58:09Z",
-   "last_ok": "2026-12-29T03:58:09Z"
-  },
-  {
-   "workflow": "collect_holders.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-29 21:17 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-29T03:44:31Z",
-   "last_ok": "2026-12-29T03:44:31Z"
-  },
-  {
-   "workflow": "collect_krcorp.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-29 21:47 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-29T04:00:39Z",
-   "last_ok": "2026-12-29T04:00:39Z"
-  },
-  {
-   "workflow": "collect_us_mcap.yml",
-   "status": "rerun",
-   "why": "미국 시가총액 2026-12-28 기준 (있어야 할 날 2026-12-29)",
-   "reruns_today": 0,
-   "last": "2026-12-29T11:32:40Z",
-   "last_ok": "2026-12-29T11:32:40Z"
+   "last": "2026-12-29T12:22:54Z",
+   "last_ok": "2026-12-29T12:22:54Z"
   }
  ],
  "succeeded": {
@@ -41,14 +17,16 @@
   "collect_anchor_us.yml": "2026-12-29T04:19:06Z",
   "collect_assets.yml": "2026-12-28T08:11:37Z",
   "collect_cash.yml": "2026-12-29T17:11:05Z",
-  "collect_chart_us.yml": "2026-12-29T12:22:54Z",
-  "collect_coins.yml": "2026-12-29T22:15:55Z",
+  "collect_coins.yml": "2026-12-29T23:43:40Z",
+  "collect_divstreak.yml": "2026-12-29T23:38:03Z",
   "collect_econ.yml": "2026-12-29T04:53:18Z",
   "collect_emp.yml": "2026-12-20T22:50:28Z",
   "collect_flow.yml": "2026-12-29T22:14:48Z",
   "collect_fx_kr.yml": "2026-12-29T17:24:44Z",
   "collect_global_rank.yml": "2026-12-29T04:24:55Z",
+  "collect_holders.yml": "2026-12-29T03:44:31Z",
   "collect_kr5.yml": "2026-12-29T21:44:48Z",
+  "collect_krcorp.yml": "2026-12-29T23:38:07Z",
   "collect_market.yml": "2026-12-29T21:56:18Z",
   "collect_mcap.yml": "2026-12-29T15:51:30Z",
   "collect_prices.yml": "2026-12-29T22:15:57Z",
@@ -57,6 +35,7 @@
   "collect_statcounter.yml": "2026-12-28T08:04:39Z",
   "collect_us.yml": "2026-12-29T22:45:21Z",
   "collect_us_ifrs.yml": "2026-12-28T01:38:54Z",
+  "collect_us_mcap.yml": "2026-12-29T23:38:09Z",
   "collect_vc.yml": "2026-12-20T03:10:50Z",
   "data_api.yml": "2026-12-29T21:52:06Z",
   "flow_cum.yml": "2026-12-29T04:16:54Z",
