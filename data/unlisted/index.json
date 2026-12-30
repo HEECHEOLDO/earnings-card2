@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-30",
- "count": 467,
+ "updated": "2026-12-31",
+ "count": 490,
  "markets": {
-  "비상장": 467
+  "비상장": 490
  },
  "companies": [
   {
@@ -213,6 +213,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "그립컴퍼니",
+   "code": "01619902",
+   "market": "비상장",
+   "sector": "배달·커머스",
+   "brand": "그립, 라이브커머스",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "기아타이거즈",
    "code": "00520249",
    "market": "비상장",
@@ -220,6 +229,15 @@
    "brand": "KIA타이거즈",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "김가네",
+   "code": "00610384",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "김가네김밥",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "나이키코리아",
@@ -355,6 +373,15 @@
    "brand": "인터파크투어, 트리플",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "농심켈로그",
+   "code": "00108269",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "콘푸로스트, 켈로그",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "농협하나로유통",
@@ -715,6 +742,15 @@
    "brand": "로톡",
    "annual_only": true,
    "updated": "2026-12-09"
+  },
+  {
+   "name": "로얄캐닌코리아",
+   "code": "01459373",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "로얄캐닌, 반려동물 사료",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "로젠",
@@ -1158,6 +1194,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "배상면주가",
+   "code": "00410544",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "느린마을 막걸리",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "백패커",
    "code": "01377158",
    "market": "비상장",
@@ -1437,6 +1482,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "삼양라운드스퀘어",
+   "code": "00126900",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "삼양그룹 지주, 불닭",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "샤넬코리아",
    "code": "01470792",
    "market": "비상장",
@@ -1471,6 +1525,15 @@
    "brand": "서울신문",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "서울장수",
+   "code": "00840985",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "장수막걸리",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "서울히어로즈",
@@ -1768,6 +1831,15 @@
    "brand": "쏘스뮤직, 르세라핌",
    "annual_only": true,
    "updated": "2026-12-21"
+  },
+  {
+   "name": "씨스페이스",
+   "code": "01757451",
+   "market": "비상장",
+   "sector": "유통",
+   "brand": "씨스페이스24 편의점",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "씨제이올리브네트웍스",
@@ -2301,6 +2373,15 @@
    "updated": "2026-12-30"
   },
   {
+   "name": "오뚜기라면",
+   "code": "01582556",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "진라면, 오뚜기라면",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "오비맥주",
    "code": "00254911",
    "market": "비상장",
@@ -2461,6 +2542,15 @@
    "brand": "요기요",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "위메프",
+   "code": "01431429",
+   "market": "비상장",
+   "sector": "배달·커머스",
+   "brand": "위메프",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "위버스컴퍼니",
@@ -2733,6 +2823,15 @@
    "updated": "2026-12-28"
   },
   {
+   "name": "제이티인터내셔널코리아",
+   "code": "00251677",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "메비우스, 카멜",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "제일건설",
    "code": "00621335",
    "market": "비상장",
@@ -2785,6 +2884,15 @@
    "brand": "중흥S-클래스",
    "annual_only": true,
    "updated": "2026-10-26"
+  },
+  {
+   "name": "쥬씨",
+   "code": "01225086",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "쥬씨",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "지마켓",
@@ -2994,6 +3102,24 @@
    "updated": "2026-12-07"
   },
   {
+   "name": "카페베네",
+   "code": "00857550",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "카페베네",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
+   "name": "카페봄봄",
+   "code": "01646173",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "카페봄봄",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "캐논코리아",
    "code": "00120580",
    "market": "비상장",
@@ -3012,6 +3138,15 @@
    "updated": "2026-11-23"
   },
   {
+   "name": "커피에반하다",
+   "code": "01537990",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "커피에반하다",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "컬리",
    "code": "01153956",
    "market": "비상장",
@@ -3019,6 +3154,15 @@
    "brand": "마켓컬리, 뷰티컬리",
    "annual_only": false,
    "updated": "2026-12-28"
+  },
+  {
+   "name": "컬리넥스트마일",
+   "code": "01494172",
+   "market": "비상장",
+   "sector": "물류",
+   "brand": "컬리 새벽배송",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "컴포즈커피",
@@ -3408,6 +3552,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "팀프레시",
+   "code": "01563852",
+   "market": "비상장",
+   "sector": "물류",
+   "brand": "새벽배송 물류",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "파르나스호텔",
    "code": "00161356",
    "market": "비상장",
@@ -3534,6 +3687,15 @@
    "updated": "2026-12-16"
   },
   {
+   "name": "푸르밀",
+   "code": "00602923",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "비피더스, 가나초코우유",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "푸마코리아",
    "code": "01471250",
    "market": "비상장",
@@ -3550,6 +3712,15 @@
    "brand": "풀무원, 두부",
    "annual_only": false,
    "updated": "2026-12-28"
+  },
+  {
+   "name": "풀무원푸드앤컬처",
+   "code": "00231336",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "휴게소, 푸드코트",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "퓨리오사에이아이",
@@ -3651,6 +3822,15 @@
    "updated": "2026-11-24"
   },
   {
+   "name": "하림펫푸드",
+   "code": "01233924",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "더리얼, 반려동물 사료",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "하이네켄코리아",
    "code": "00470865",
    "market": "비상장",
@@ -3667,6 +3847,15 @@
    "brand": "시대인재",
    "annual_only": true,
    "updated": "2026-12-16"
+  },
+  {
+   "name": "하이트진로음료",
+   "code": "00561936",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "석수, 진로토닉워터",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "한국경제신문",
@@ -3948,6 +4137,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "한국펩시콜라",
+   "code": "00303332",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "펩시콜라",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "한국피앤지",
    "code": "00189291",
    "market": "비상장",
@@ -3964,6 +4162,15 @@
    "brand": "피자헛",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "한국필립모리스",
+   "code": "00155920",
+   "market": "비상장",
+   "sector": "식품·음료·주류",
+   "brand": "말보로, 아이코스",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "한국허벌라이프",

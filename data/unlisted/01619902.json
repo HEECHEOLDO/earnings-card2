@@ -1,0 +1,87 @@
+{
+ "name": "그립컴퍼니",
+ "legal_name": "그립컴퍼니",
+ "code": "01619902",
+ "market": "비상장",
+ "sector": "배달·커머스",
+ "brand": "그립, 라이브커머스",
+ "basis": "연결·별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-31",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 70.1,
+   "op": -110.4,
+   "ni": -362.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2022,
+   "rev": 131.4,
+   "op": -285.4,
+   "ni": -268.1,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2023,
+   "rev": 182.1,
+   "op": -273.5,
+   "ni": -199.5,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2024,
+   "rev": 168.9,
+   "op": -169.1,
+   "ni": -130.2,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2025,
+   "rev": 189.0,
+   "op": -123.3,
+   "ni": -105.5,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2021": "전기:20230411002917",
+  "2022": "20230411002917",
+  "2023": "20240328001649",
+  "2024": "20250327000863",
+  "2025": "20260327001805"
+ }
+}

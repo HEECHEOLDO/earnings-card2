@@ -1,0 +1,87 @@
+{
+ "name": "팀프레시",
+ "legal_name": "팀프레시",
+ "code": "01563852",
+ "market": "비상장",
+ "sector": "물류",
+ "brand": "새벽배송 물류",
+ "basis": "연결",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-31",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 396.5,
+   "op": -109.7,
+   "ni": -110.6,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2021,
+   "rev": 901.1,
+   "op": -223.7,
+   "ni": -213.4,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2022,
+   "rev": 2303.7,
+   "op": -480.6,
+   "ni": -490.6,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2023,
+   "rev": 3884.2,
+   "op": -541.4,
+   "ni": -535.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2024,
+   "rev": 5444.0,
+   "op": -795.4,
+   "ni": -841.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2020": "전기:20220408003054",
+  "2021": "20220408003054",
+  "2022": "20230406000029",
+  "2023": "20240409000866",
+  "2024": "20260112000422"
+ }
+}
