@@ -2,6 +2,14 @@
 
 먼저 [공통 작업 규칙](AGENTS.md)을 읽고 최근 기록과 관련 작업의 남은 일을 확인한다. 새 항목은 아래 기록 맨 위에 추가한다. 병합 전 작업은 열린 PR과 해당 브랜치에서 확인한다.
 
+### 2026-12-30 · Codex · 전 탭 검색과 인포그래픽 탐색 개선
+
+- 기업·브랜드와 관련 카드를 찾으려면 탭을 옮겨 다녀야 했다. 카드 탭 15개와 상태 화면에 통합 검색을 넣었다. 초성·별칭·종목코드 검색, 최근 사용과 지우기, 분류, 키보드 이동을 지원한다. 목록은 열 때만 읽으며 탭별 기존 입력창을 유지한다. 공통 메뉴 생성기, 검색 스크립트, 카드 목록과 생성기, 회귀 검사도 갱신했다.
+- 인포그래픽 028번, 폭 390px, 4:5 기준 [전](https://raw.githubusercontent.com/HEECHEOLDO/earnings-card2/preview-save-1230/before.png) · [후](https://raw.githubusercontent.com/HEECHEOLDO/earnings-card2/preview-save-1230/after.png) · [검색](https://raw.githubusercontent.com/HEECHEOLDO/earnings-card2/preview-save-1230/search.png). 기존 선택기에 여섯 장씩 보는 모아보기, 주제·신규·최근·즐겨찾기 필터, 랜덤 추천을 더했다. 기존 번호를 보존하고 184~399번을 추가했다. 기업 재무 선택지 399개와 기타 유형 165개를 찾을 수 있다. 기존 수집 자료를 열 때 계산하며 수집기·원자료·워크플로 변경은 없다.
+- 시안 대비 202장 계산값 일치. KOSPI200의 독립 일봉 부족, 2026-05-22 SOX 저장값 12876.91과 [Nasdaq](https://api.nasdaq.com/api/quote/SOX/historical?assetclass=index&fromdate=2026-05-22&todate=2026-05-23)·[Yahoo](https://finance.yahoo.com/quote/%5ESOX/history/) 12202.54 차이, 02-18 RUT와 [Yahoo](https://finance.yahoo.com/quote/%5ERUT/history/) 차이로 관련 14장을 제외했다. 대신 월말 종가 기준 전월 대비 등락률로 비교한 14장으로 구성했다. 2026년 1~11월 11개 지수 월별 표시 수익률과 14쌍의 월별 우위가 저장 일봉 및 Yahoo 대조에서 일치했다. 지수 원본과 수집 경로 후속 점검이 남았다.
+- 통과 · check_project.py(249개 시험), validate_data.py(JSON 18,522개, 기존 미사용 빈 차트 103160), check_earnings.js, check_finance_cards.js(399장), site_check.js 15탭 문제 0(기존 guru 티커 영어 주의 1), line_sweep.js 216장 × 4비율 문제 0, 대표 PNG 7장 육안 확인, git diff --check. check_site_search.js 16화면과 기존 입력창 6곳, 한글 조합·Esc·기록·저장·단축키 이동 통과. 첫 모아보기 선택 대기 시간 초과 후 해당 구간과 전체 재실행 통과. 모아보기 폭 320·390·820·1440px 가로 넘침 없음.
+- 한계 · 로컬 Chromium 모의 화면으로 검사했다. 실물 iOS 기기와 모든 조합의 개별 PNG는 확인하지 못했다. 기존 자료 재사용 범위여서 전체 공시 원문 재대조와 수동 수집 실행은 하지 않았다. 복구는 git revert 2c5422320 후 카드 목록과 화면 재검사.
+
 ### 2026-12-29 · Codex · [동시 게시 충돌과 종목별 지연 점검](docs/worklog/20261229-market-freshness.md)
 
 - `fix/market-freshness-1229` · 수익률과 월봉을 종목별로 대조하고 상태표와 색인을 최신 원천에서 다시 만든다. PR #5·#6과 모의 병합 및 검사 243개 통과. 정기 실행과 Pages는 병합 후 확인한다. 구현 복구는 `git revert 21c27d9f0`. 상세 검증과 미확인 범위는 위 기록을 참고한다.
