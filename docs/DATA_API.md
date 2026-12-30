@@ -95,6 +95,38 @@ changed = [p for p, digest in files.items() if previous.get(p) != digest]
 
  `current_assets` 유동자산 ·  `noncurrent_assets` 비유동자산 ·  `current_liabilities` 유동부채 ·  `noncurrent_liabilities` 비유동부채 ·  `inventory` 재고자산 ·  `receivables` 매출채권 ·  `payables` 매입채무 ·  `ppe` 유형자산 ·  `intangibles` 무형자산 ·  `goodwill` 영업권 ·  `cash` 현금및현금성자산 ·  `short_assets` 단기금융자산 ·  `long_assets` 장기금융자산 ·  `short_debt` 단기차입금 ·  `long_debt` 장기차입금 ·  `current_long_debt` 유동성장기부채 ·  `bonds` 사채 ·  `leases` 리스부채 ·  `leases_current` 유동리스부채 ·  `leases_long` 비유동리스부채 ·  `retained` 이익잉여금 ·  `capital_surplus` 자본잉여금 ·  `parent_equity` 지배기업소유주지분 ·  `minority` 비지배지분
 
+### 추가 공시 계정
+
+같은 OpenDART 전체 재무제표 응답의 [IFRS 공식 분류표](https://xbrl.ifrs.org/taxonomy/2024-03-27/full_ifrs/full_ifrs-cor_2024-03-27.xsd)에 대응하는 화폐 항목이다. `data/fundamentals/YYYY/NN.json`의 기존 values 안에 선택적으로 추가한다. 수집기 적용 후 기존 응답이 정상 처리된 보고서부터 기록한다. 항목이 없거나 다른 통화·표 구분·상충하는 값·세부 차원은 제외한다. 미기재 항목은 결측으로 읽는다. 금액은 currency 원단위이며 부호는 공시를 따른다. 재무상태는 instant, 손익은 annual 또는 quarter와 ytd, 현금흐름은 annual 또는 ytd이다. 계약부채는 수주잔고와 구분하고 자기주식 장부액은 수량으로 해석하지 않는다.
+
+| 표 | 키 | 의미 | IFRS 표준 태그 |
+|---|---|---|---|
+| BS | `contract_current` | 유동계약자산 | `ifrs-full_CurrentContractAssets` |
+| BS | `contract_long` | 비유동계약자산 | `ifrs-full_NoncurrentContractAssets` |
+| BS | `contract_due` | 유동계약부채 | `ifrs-full_CurrentContractLiabilities` |
+| BS | `contract_due_long` | 비유동계약부채 | `ifrs-full_NoncurrentContractLiabilities` |
+| BS | `use_assets` | 사용권자산 | `ifrs-full_RightofuseAssets` |
+| BS | `investment_property` | 투자부동산 | `ifrs-full_InvestmentProperty` |
+| BS | `provision_short` | 유동충당부채 | `ifrs-full_CurrentProvisions` |
+| BS | `provision_long` | 비유동충당부채 | `ifrs-full_NoncurrentProvisions` |
+| BS | `deferred_asset` | 이연법인세자산 | `ifrs-full_DeferredTaxAssets` |
+| BS | `deferred_debt` | 이연법인세부채 | `ifrs-full_DeferredTaxLiabilities` |
+| BS | `issued_capital` | 자본금 | `ifrs-full_IssuedCapital` |
+| BS | `treasury_book` | 자기주식장부액 | `ifrs-full_TreasuryShares` |
+| IS | `comprehensive` | 총포괄손익 | `ifrs-full_ComprehensiveIncome` |
+| IS | `oci` | 기타포괄손익 | `ifrs-full_OtherComprehensiveIncome` |
+| IS | `minority_ni` | 비지배지분순이익 | `ifrs-full_ProfitLossAttributableToNoncontrollingInterests` |
+| IS | `other_income` | 기타수익 | `ifrs-full_OtherIncome` |
+| IS | `assoc_profit` | 관계기업지분법손익 | `ifrs-full_ShareOfProfitLossOfAssociatesAccountedForUsingEquityMethod` |
+| CF | `operating_before` | 영업에서창출된현금 | `ifrs-full_CashFlowsFromUsedInOperations` |
+| CF | `interest_in_op` | 영업활동이자수취 | `ifrs-full_InterestReceivedClassifiedAsOperatingActivities` |
+| CF | `interest_in_inv` | 투자활동이자수취 | `ifrs-full_InterestReceivedClassifiedAsInvestingActivities` |
+| CF | `dividends_in_op` | 영업활동배당수취 | `ifrs-full_DividendsReceivedClassifiedAsOperatingActivities` |
+| CF | `dividends_in_inv` | 투자활동배당수취 | `ifrs-full_DividendsReceivedClassifiedAsInvestingActivities` |
+| CF | `lease_paid` | 리스부채상환 | `ifrs-full_PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities` |
+| CF | `cash_fx` | 현금환율변동효과 | `ifrs-full_EffectOfExchangeRateChangesOnCashAndCashEquivalents` |
+| CF | `tax_paid_net` | 영업활동법인세납부환급 | `ifrs-full_IncomeTaxesPaidRefundClassifiedAsOperatingActivities` |
+
 ## 자료별 경로와 범위
 
 아래는 최초 조사 시점이다. 자동 갱신 후에는 manifest를 우선한다. 각 경로는 GitHub 저장소 상대 경로이며 목록 링크는 개별 경로와 지문을 담는다.

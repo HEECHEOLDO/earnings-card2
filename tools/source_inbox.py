@@ -108,7 +108,8 @@ def check_item(kind, b):
         for span, row in b["values"].items():
             valid(row)
             for key, n in row.items():
-                group = next(g for (g, label), field in cap.LABELS.items() if field == key)
+                valid(key in cap.FIELD_GROUP)
+                group = cap.FIELD_GROUP[key]
                 spans = (
                     ["instant"]
                     if group == "BS"

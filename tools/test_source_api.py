@@ -72,6 +72,29 @@ class SourceAPI(unittest.TestCase):
         )
         inbox.check_item("fundamentals", r)
 
+    def test_extended_facts_keep_original(self):
+        original = row("BS", "재고자산", "0")
+        cf = dict(row("CF", "이자수취", "83"), account_id="ifrs-full_InterestReceivedClassifiedAsOperatingActivities")
+        bs = dict(row("BS", "계약자산", "90"), account_id="ifrs-full_CurrentContractAssets")
+        income = dict(row("CIS", "기타포괄손익", "-2", "4"), account_id="ifrs-full_OtherComprehensiveIncome")
+        record = cap.statement(PARAMS, [original, cf, bs, income])
+        inbox.check_item("fundamentals", record)
+        self.assertEqual(record["values"]["instant"], {"inventory": 0, "contract_current": 90})
+        self.assertEqual(record["values"]["quarter"], {"oci": -2})
+        self.assertEqual(record["values"]["ytd"], {"oci": 4, "interest_in_op": 83})
+        for invalid in ([cf, dict(cf, thstrm_amount="52")], [dict(cf, currency="USD")],
+                        [dict(bs, sj_div="IS")], [dict(bs, account_id="custom")],
+                        [dict(bs, thstrm_amount="1,23")], [dict(bs, account_detail="부문별")]):
+            self.assertEqual(cap.statement(PARAMS, [original, *invalid]), cap.statement(PARAMS, [original]))
+
+    def test_extended_fields_full_roundtrip(self):
+        for (g, tag), key in cap.EXTENDED.items():
+            extra = dict(row(g, "", "0"), account_id=tag, reprt_code="11011")
+            base = dict(row("BS", "재고자산", "10"), reprt_code="11011")
+            r = cap.statement(dict(PARAMS, reprt_code="11011"), [base, extra])
+            self.assertEqual(r["values"]["instant" if g == "BS" else "annual"][key], 0)
+            inbox.check_item("fundamentals", r)
+
     def test_reject_mixed(self):
         r = row("BS", "재고자산", "0")
         for bad in (

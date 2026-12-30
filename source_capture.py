@@ -86,6 +86,41 @@ for alias, key in [
 ]:
     LABELS["CF", alias] = key
 
+# IFRS Accounting Taxonomy 2024. 계정명 추측은 하지 않는다. 기존 수집값과 별개로 검사한다.
+EXTENDED = {}
+FIELD_GROUP = {key: group for (group, _), key in LABELS.items()}
+for line in """
+BS contract_current 유동계약자산 CurrentContractAssets
+BS contract_long 비유동계약자산 NoncurrentContractAssets
+BS contract_due 유동계약부채 CurrentContractLiabilities
+BS contract_due_long 비유동계약부채 NoncurrentContractLiabilities
+BS use_assets 사용권자산 RightofuseAssets
+BS investment_property 투자부동산 InvestmentProperty
+BS provision_short 유동충당부채 CurrentProvisions
+BS provision_long 비유동충당부채 NoncurrentProvisions
+BS deferred_asset 이연법인세자산 DeferredTaxAssets
+BS deferred_debt 이연법인세부채 DeferredTaxLiabilities
+BS issued_capital 자본금 IssuedCapital
+BS treasury_book 자기주식장부액 TreasuryShares
+IS comprehensive 총포괄손익 ComprehensiveIncome
+IS oci 기타포괄손익 OtherComprehensiveIncome
+IS minority_ni 비지배지분순이익 ProfitLossAttributableToNoncontrollingInterests
+IS other_income 기타수익 OtherIncome
+IS assoc_profit 관계기업지분법손익 ShareOfProfitLossOfAssociatesAccountedForUsingEquityMethod
+CF operating_before 영업에서창출된현금 CashFlowsFromUsedInOperations
+CF interest_in_op 영업활동이자수취 InterestReceivedClassifiedAsOperatingActivities
+CF interest_in_inv 투자활동이자수취 InterestReceivedClassifiedAsInvestingActivities
+CF dividends_in_op 영업활동배당수취 DividendsReceivedClassifiedAsOperatingActivities
+CF dividends_in_inv 투자활동배당수취 DividendsReceivedClassifiedAsInvestingActivities
+CF lease_paid 리스부채상환 PaymentsOfLeaseLiabilitiesClassifiedAsFinancingActivities
+CF cash_fx 현금환율변동효과 EffectOfExchangeRateChangesOnCashAndCashEquivalents
+CF tax_paid_net 영업활동법인세납부환급 IncomeTaxesPaidRefundClassifiedAsOperatingActivities
+""".strip().splitlines():
+    group, key, label, tag = line.split()
+    EXTENDED[group, "ifrs-full_" + tag] = key
+    FIELD_GROUP[key] = group
+    NAMES[key] = label
+
 EVENTS = (
     "유상증자 무상증자 유무상증자 감자 주식분할 주식병합 액면분할 액면병합 전환사채 신주인수권부사채 "
     "교환사채 전환청구권 자기주식취득 자기주식처분 자기주식소각 주식소각 배당락 배당 "
@@ -193,6 +228,36 @@ def remember(endpoint, params, result):
                 CACHE.popitem(last=False)
 
 
+def _extra_cells(rows, rc, currency, values):
+    """검증된 동일 응답의 추가 항목. 한 항목이 불분명해도 기존 자료와 나머지 항목은 보존한다."""
+    cells, conflicts = {}, set()
+    for r in rows:
+        group = r.get("sj_div")
+        if group == "CIS":
+            group = "IS"
+        tag = r.get("account_id")
+        key = EXTENDED.get((group, tag))
+        if not key or r.get("account_detail") not in (None, "", "-"):
+            continue
+        if r.get("currency") != currency:
+            conflicts.add(key)
+            continue
+        span = "instant" if group == "BS" else "annual" if rc == "11011" else "ytd" if group == "CF" else "quarter"
+        for period, field in [(span, "thstrm_amount")] + ([("ytd", "thstrm_add_amount")] if span == "quarter" else []):
+            try:
+                n = clean_number(r.get(field))
+            except (TypeError, ValueError):
+                conflicts.add(key)
+                continue
+            if n is None:
+                continue
+            if cells.setdefault((period, key), n) != n:
+                conflicts.add(key)
+    for (period, key), n in cells.items():
+        if key not in conflicts:
+            values.setdefault(period, {})[key] = n
+
+
 def statement(p, rows):
     corp, year, rc, fs = (str(p[k]) for k in ("corp_code", "bsns_year", "reprt_code", "fs_div"))
     receipt = rows[0].get("rcept_no")
@@ -256,6 +321,7 @@ def statement(p, rows):
     if len(balances) == 3 and all(type(i) is int for i in balances.values()):
         if balances["Assets"] != balances["Liabilities"] + balances["Equity"]:
             raise ValueError
+    _extra_cells(rows, rc, next(iter(currency)), values)
     return dict(
         corp=corp,
         code=CODES.get(corp),
