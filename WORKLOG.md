@@ -17,6 +17,14 @@
 
 ## 기록
 
+### 2026-12-30 · Claude · 포트폴리오 전체 점검 · 로고 2개 · 반도호이스트크레인 추가
+
+- 포트폴리오 93곳 × 4비율(372장) 점검: 스크립트 오류·빈 카드·글자 겹침·빠진 이름표 0. 기준 분기 3분기가 아닌 3곳은 SEC 제출 목록으로 확인 — 노르웨이 3분기는 보유종목 비공개(정보표가 빈 줄 하나, isConfidentialOmitted), 오크트리 3분기는 13F-NT, 사이언은 2025-09 이후 제출 없음. 수집 로그의 '노르웨이 정보표를 못 찾음'은 정상.
+- 로고: `logos_us`(only=KRSA SPUU) 실행. SPUU는 Direxion 로고로 확인 후 유지. KRSA(Korsana Biosciences)는 예전 회사 Cyclerion 로고가 받아져서 삭제(8e61292cc9). logos_us는 예약 실행이 없어 다시 생기지 않지만, 전체 실행 때는 KRSA 결과를 확인할 것.
+- 비상장: 반도호이스트크레인(00453503)을 audit_list에 추가(877fc0f80e), 수집 성공 — 연결, 2015–2018·2023–2025. 2019–2022는 비어 있음(감사보고서 표 미확인). 실적은 DART 감사보고서 한 곳만 확인(뉴스 교차 확인 자료 못 찾음). 같은 이름의 신설 법인 02015334는 감사보고서가 없어 목록에서 뺐다. 로고는 공식 홈페이지(bandohoist.com)에 로고 그림이 없어 비워 둠.
+- 쌍용리프트는 DART에 회사가 없다(종업원 17명 규모의 도매업 법인, 외부감사 대상 아님) → 추가 불가.
+- 복구: `git revert 877fc0f80e` + `data/unlisted/00453503.json` 삭제. KRSA는 되살릴 필요 없음.
+
 ### 2026-12-29 · Codex · 한글 사전 포함 규칙 재검증
 
 - main · `965d1ede9`. 앞선 [Pages 빌드](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/52508282506)는 성공했으나 하위 경로를 지정하자 사전 요청은 계속 404였다. [Jekyll 필터](https://github.com/jekyll/jekyll/blob/v3.10.0/lib/jekyll/entry_filter.rb)의 항목명 비교에 맞춰 `_config.yml`에 파일명만 지정했다.
