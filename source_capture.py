@@ -363,6 +363,7 @@ def dart(endpoint, p, result):
         fact = statement(p, rows)
         if fact:
             emit("fundamentals", fact)
+            history_kr(fact, rows)
     elif endpoint == "company.json" and result.get("corp_code") == corp:
         code = result.get("stock_code")
         if re.fullmatch("[0-9][0-9A-Z]{5}", code or "") and re.fullmatch("[0-9]{8}", corp):
@@ -465,3 +466,61 @@ def prices(d, rows):
     if len(items) < 1500:
         raise ValueError
     emit("ohlcv", dict(day=d.isoformat(), target=len(rows), items=items))
+
+
+@optional
+def history_kr(fact, rows):
+    from history_capture import comparative
+    records = comparative(fact, rows, clean_number)
+    if records:
+        _send_history("KR", fact["corp"], records)
+
+
+@optional
+def history_us(facts, ciks):
+    from history_capture import sec_history
+    if len(ciks) != 1:
+        return
+    cik = str(int(ciks[0])).zfill(10)
+    records = sec_history(facts, cik)
+    if records:
+        _send_history("US", cik, records)
+
+
+# 보조 자료가 기존 산출물의 크기 제한을 잠식하지 않게 한다. 게시된 공시 자체가 재개 표식이다.
+_history_bytes = 0
+_history_seen = set()
+
+
+@functools.lru_cache(maxsize=8)
+def _known_history(market, issuer):
+    p = Path(__file__).resolve().parent / "data/metadata/history" / market / (issuer + ".json")
+    if not p.is_file():
+        return {}
+    return json.loads(p.read_bytes())["versions"]
+
+
+def _send_history(market, issuer, records):
+    global _history_bytes
+    if not re.fullmatch(r"[0-9]{10}" if market == "US" else r"[0-9]{8}", issuer):
+        return
+    old = _known_history(market, issuer)
+    delta = []
+    for r in records:
+        key = ":".join((r["t"], r["basis"], r["ref"]))
+        if old.get(key) and old[key][-1]["data"] == r:
+            continue
+        token = (market,issuer,key)
+        if token not in _history_seen:
+            delta.append(r)
+    if not delta:
+        return
+    size = len(json.dumps(delta)) + 90
+    if _history_bytes + size > 8 * 1024**2:
+        if "history_limit" not in warned:
+            print("추가 이력 파일 크기 제한 · 다음 동일 응답에서 계속")
+            warned.add("history_limit")
+        return
+    emit("history", [market,issuer,delta])
+    _history_bytes += size
+    _history_seen.update((market,issuer,":".join((r["t"], r["basis"], r["ref"]))) for r in delta)

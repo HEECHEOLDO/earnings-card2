@@ -396,3 +396,13 @@ manifest의 fields에 있는 기본 키와 스크리닝 열을 영문 키 순서
 |`year`|기준연도|`years`|연도별자료또는기간수|
 |`yield`|배당수익률|`yieldDart`|공시배당수익률|
 |`yoy`|전년동기증감률|—|—|
+
+### 장기 재무 및 사업 이력
+
+기존 정기 수집에서만 추가로 전달한다. 금융 API 호출은 추가하지 않는다. 데이터 게시 위치는 `data/metadata/history/index.json`이다. 첫 data_api 성공 게시 이후 생성된다. 기존 manifest와 독립된 schema 1 파일이며 files 사전의 상대 경로와 SHA-256이 달라진 조각만 다시 읽는다. 색인과 조각의 지문이 다르면 이전 검증본을 유지한다.
+
+- KR/{8자리 DART 고유번호}.json은 [전체 재무제표 응답](https://opendart.fss.or.kr/guide/detail.do?apiGrpCd=DS003&apiId=201901902) 중 IFRS 태그와 원화가 확인되는 당기 자산·부채·자본, 전기·전전기 연간 비교열과 전년 동기 손익 비교열이다. 단위 원. 회사 코드는 data/profile/mapping.json 및 법인 고유번호로 검증한다. compared는 공시 사업연도에서 몇 년 전의 비교값인지 나타낸다. ref는 비교값이 확인된 공시이며 당시 최초 발표일로 소급하지 않는다. 분기 재무상태표의 전기말 비교열을 전년 동분기로 쓰지 않는다.
+- US/{10자리 CIK}.json은 [SEC Companyfacts](https://www.sec.gov/search-filings/edgar-application-programming-interfaces) 단일 법인의 USD 정기 10-K, 10-Q 및 정정 양식이다. 수익·손익은 해당 기간, 현금흐름은 사업연도 시작일부터 누적, 재무상태표는 기말이다. 연말 Y는 연간이며 Q4가 아니다. start는 연간 또는 누적 시작일, quarter_start는 개별 분기 시작일, end는 마감일, filed는 제출일이다. 일자가 없으면 해당 날짜를 추정하지 않는다.
+- 각 파일의 versions 키별 배열이 관측 순서다. observed는 UTC 관측 시각, data의 t는 사업연도와 1·2·3·Y, basis는 CFS·OFS 또는 US-GAAP, ref는 접수번호, values는 지표명과 정수 금액이다. rev 매출, op 영업이익, ni 순이익, assets 자산, liab 부채, equity 자본, 나머지 키는 위 재무제표 정의와 같다. 원문 매핑은 history_capture.py의 KR·US를 따른다. 없는 값은 결측이다. 다른 기준·정정 공시를 합산하지 않는다.
+- business/{두 자리}.json은 KR-종목코드 또는 US-티커의 UTF-8 SHA-256 앞 두 자리로 찾는다. versions의 키는 시장-코드, 종류, 기말, 접수번호를 콜론으로 구분한다. flow는 start~end의 rev·cogs·sga, 합계가 맞는 parts·regions 명칭/금액 쌍, 기말 remaining 수주잔고를 국내 억원·미국 백만 달러로 저장한다. holders의 issued와 treasury는 발행주식 수와 자기주식 수(주)다. 개인 이름을 저장하지 않는다. 기업명 변경·코드 재사용 가능성 때문에 과거 기업 연결에 별도 주의가 필요하다.
+- 추가 공시 조각은 프로세스별 8 MiB에서 중단하고 다음 정기 응답에서 이미 게시된 동일 공시를 건너뛴다. 기존 수집 대상에 다시 포함되지 않으면 보충되지 않는다. 업무 중단 시 이전 버전과 원자료가 보존된다. 수집 재실행, 임의 보간, 키 추가는 하지 않는다. 과거 수십 년 전 종목을 보장하지 않는다.

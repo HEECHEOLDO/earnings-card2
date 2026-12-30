@@ -14,6 +14,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import source_capture as cap
+from tools import history_archive
 
 KST = timezone(timedelta(hours=9))
 REPO = "HEECHEOLDO/earnings-card2"
@@ -306,6 +307,9 @@ class Inbox:
                 valid(dt.utcoffset() == timedelta(0) and dt.isoformat(timespec="seconds") == when)
                 if kind == "review":
                     self.review["capture"] += 1
+                elif kind == "history":
+                    valid(isinstance(b,list) and len(b)==3 and (job=="collect_us")== (b[0]=="US"))
+                    history_archive.merge(self,when,b)
                 elif kind == "usage":
                     provider, script, event = b
                     valid(
@@ -355,6 +359,7 @@ class Inbox:
     def finish(self, now):
         for path, obj in self.files.items():
             write(path, obj)
+        history_archive.publish_index(self.files, read, write)
         cut = (now - timedelta(days=35)).isoformat()[:10]
         self.state["artifacts"] = {k: v for k, v in self.state["artifacts"].items() if v["created"] >= cut}
         totals = defaultdict(Counter)
@@ -395,6 +400,7 @@ def main():
             record["run"] = str(int(a["workflow_run"]["id"])) + "-" + a["name"].split("-")[-1]
         except (ValueError, subprocess.SubprocessError, zipfile.BadZipFile, KeyError):
             inbox.review["retry_artifact"] += 1
+    history_archive.snapshots(inbox, now.isoformat(timespec="seconds"))
     inbox.check_runs(now)
     if len(new) > 120:
         inbox.review["deferred"] = len(new) - 120

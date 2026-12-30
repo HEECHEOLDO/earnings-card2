@@ -1281,6 +1281,7 @@ def collect_one(ticker, info):
     facts = fetch_facts(ciks)
     if not facts:
         return None, "SEC 데이터 없음"
+    capture.history_us(facts, ciks)
     try:
         patch_recent_filings(facts, ciks)
     except Exception as e:                # noqa: BLE001
