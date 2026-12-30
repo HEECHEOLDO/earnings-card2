@@ -1,0 +1,101 @@
+{
+ "name": "파라타항공",
+ "legal_name": "파라타항공",
+ "code": "01218800",
+ "market": "비상장",
+ "sector": "미디어·엔터·여가",
+ "brand": "파라타항공",
+ "basis": "연결·별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-31",
+ "annual": [
+  {
+   "p": 2019,
+   "rev": 8.1,
+   "op": -149.3,
+   "ni": -149.4,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2020,
+   "rev": 59.5,
+   "op": -317.1,
+   "ni": -269.5,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2021,
+   "rev": 75.5,
+   "op": -158.0,
+   "ni": -67.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2022,
+   "rev": 267.3,
+   "op": -339.7,
+   "ni": -289.5,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": true
+  },
+  {
+   "p": 2023,
+   "rev": 156.8,
+   "op": -349.5,
+   "ni": -326.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2025,
+   "rev": 152.1,
+   "op": -671.5,
+   "ni": -711.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2019": "20200331000245",
+  "2020": "20210331001041",
+  "2021": "20220330001068",
+  "2022": "20230428001761",
+  "2023": "20240902000442",
+  "2025": "20260410003097"
+ }
+}

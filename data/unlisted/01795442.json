@@ -1,0 +1,59 @@
+{
+ "name": "코오롱모터스",
+ "legal_name": "코오롱모터스",
+ "code": "01795442",
+ "market": "비상장",
+ "sector": "자동차",
+ "brand": "BMW 딜러",
+ "basis": "별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-31",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 6348.8,
+   "op": 157.6,
+   "ni": 92.5,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2024,
+   "rev": 16908.2,
+   "op": 354.9,
+   "ni": 209.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2025,
+   "rev": 17988.9,
+   "op": 368.5,
+   "ni": 222.7,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2023": "20240328000934",
+  "2024": "20250328000652",
+  "2025": "20260318000487"
+ }
+}
