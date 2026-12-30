@@ -1,0 +1,59 @@
+{
+ "name": "오늘식탁",
+ "legal_name": "오늘식탁",
+ "code": "01625444",
+ "market": "비상장",
+ "sector": "배달·커머스",
+ "brand": "오늘회",
+ "basis": "별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-30",
+ "annual": [
+  {
+   "p": 2021,
+   "rev": 172.8,
+   "op": -126.4,
+   "ni": -126.9,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2022,
+   "rev": 172.2,
+   "op": -187.9,
+   "ni": -206.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2023,
+   "rev": 0.3,
+   "op": -1.8,
+   "ni": -11.4,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2021": "전기:20230612000066",
+  "2022": "20230612000066",
+  "2023": "20240412000182"
+ }
+}

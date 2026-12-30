@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-30",
- "count": 455,
+ "count": 466,
  "markets": {
-  "비상장": 455
+  "비상장": 466
  },
  "companies": [
   {
@@ -96,6 +96,15 @@
    "updated": "2026-12-22"
   },
   {
+   "name": "갤럭시코퍼레이션",
+   "code": "01604812",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "갤럭시코퍼레이션, 지드래곤",
+   "annual_only": true,
+   "updated": "2026-12-30"
+  },
+  {
    "name": "고운세상코스메틱",
    "code": "01104932",
    "market": "비상장",
@@ -103,6 +112,15 @@
    "brand": "닥터지",
    "annual_only": true,
    "updated": "2026-11-24"
+  },
+  {
+   "name": "고피자",
+   "code": "01638138",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "고피자",
+   "annual_only": true,
+   "updated": "2026-12-30"
   },
   {
    "name": "공영홈쇼핑",
@@ -411,13 +429,22 @@
    "updated": "2026-10-27"
   },
   {
+   "name": "더리터",
+   "code": "01646067",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "더리터 커피",
+   "annual_only": true,
+   "updated": "2026-12-30"
+  },
+  {
    "name": "더블랙레이블",
    "code": "01614545",
    "market": "비상장",
    "sector": "미디어·엔터·여가",
-   "brand": "더블랙레이블",
+   "brand": "더블랙레이블, 올데이 프로젝트",
    "annual_only": true,
-   "updated": "2026-12-16"
+   "updated": "2026-12-30"
   },
   {
    "name": "더블유컨셉코리아",
@@ -870,6 +897,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "리치빔",
+   "code": "01139664",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "피자나라치킨공주",
+   "annual_only": true,
+   "updated": "2026-12-30"
+  },
+  {
    "name": "린나이코리아",
    "code": "00120687",
    "market": "비상장",
@@ -967,6 +1003,15 @@
    "brand": "벤츠",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "멕시카나",
+   "code": "00656270",
+   "market": "비상장",
+   "sector": "카페·외식",
+   "brand": "멕시카나치킨",
+   "annual_only": true,
+   "updated": "2026-12-30"
   },
   {
    "name": "명륜당",
@@ -2184,6 +2229,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "엘케이벤쳐스",
+   "code": "01777303",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "인생네컷",
+   "annual_only": true,
+   "updated": "2026-12-30"
+  },
+  {
    "name": "엠에이치앤코",
    "code": "01283840",
    "market": "비상장",
@@ -2227,6 +2281,15 @@
    "brand": "영풍문고",
    "annual_only": true,
    "updated": "2026-10-26"
+  },
+  {
+   "name": "오늘식탁",
+   "code": "01625444",
+   "market": "비상장",
+   "sector": "배달·커머스",
+   "brand": "오늘회",
+   "annual_only": true,
+   "updated": "2026-12-30"
   },
   {
    "name": "오비맥주",
@@ -2967,6 +3030,15 @@
    "updated": "2026-10-27"
   },
   {
+   "name": "케이오지엔터테인먼트",
+   "code": "01753419",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "KOZ, 보이넥스트도어",
+   "annual_only": true,
+   "updated": "2026-12-30"
+  },
+  {
    "name": "케이투코리아",
    "code": "01855489",
    "market": "비상장",
@@ -3064,6 +3136,15 @@
    "brand": "쿠우쿠우",
    "annual_only": true,
    "updated": "2026-12-09"
+  },
+  {
+   "name": "쿠캣",
+   "code": "01555792",
+   "market": "비상장",
+   "sector": "배달·커머스",
+   "brand": "쿠캣마켓",
+   "annual_only": true,
+   "updated": "2026-12-30"
   },
   {
    "name": "쿠팡",
@@ -3480,6 +3561,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "프레시지",
+   "code": "01372700",
+   "market": "비상장",
+   "sector": "배달·커머스",
+   "brand": "프레시지, 밀키트",
+   "annual_only": true,
+   "updated": "2026-12-30"
+  },
+  {
    "name": "플레디스엔터테인먼트",
    "code": "01304675",
    "market": "비상장",
@@ -3496,6 +3586,15 @@
    "brand": "flex, 플렉스 HR",
    "annual_only": true,
    "updated": "2026-12-14"
+  },
+  {
+   "name": "피네이션",
+   "code": "01375558",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "피네이션, 싸이",
+   "annual_only": true,
+   "updated": "2026-12-30"
   },
   {
    "name": "피알앤디컴퍼니",
