@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30 17:21",
+ "checked": "2026-12-30 20:49",
  "status": "warn",
  "sources": [
   {
@@ -96,8 +96,8 @@
    "key": "rank",
    "name": "시총 순위",
    "page": "rank.html",
-   "last": "2026-12-28",
-   "days": 2,
+   "last": "2026-12-29",
+   "days": 1,
    "status": "ok",
    "msg": "정상",
    "note": "국내 공공데이터 기준 · 화면은 더 최신인 시총 자료 사용 가능"
@@ -2351,26 +2351,16 @@
    "reference": "2026-12-29",
    "counts": {
     "aligned": 710,
-    "chart_only": 967,
-    "chart_only_review": 26,
+    "chart_only": 972,
     "closed": 1,
+    "chart_only_review": 21,
     "returns_only": 2
    },
    "exceptions": {
-    "ADEA": [
-     "chart_only_review",
-     "2026-12-22",
-     null
-    ],
     "AES": [
      "closed",
      "2026-12-01",
      "2026-12-01"
-    ],
-    "BBVA": [
-     "chart_only_review",
-     "2026-12-09",
-     null
     ],
     "BEPC": [
      "chart_only_review",
@@ -2470,21 +2460,6 @@
     "SPCX": [
      "chart_only_review",
      "2026-12-21",
-     null
-    ],
-    "TD": [
-     "chart_only_review",
-     "2026-12-09",
-     null
-    ],
-    "TTE": [
-     "chart_only_review",
-     "2026-12-09",
-     null
-    ],
-    "UBS": [
-     "chart_only_review",
-     "2026-12-09",
      null
     ],
     "VRNS": [
