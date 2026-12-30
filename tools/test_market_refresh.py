@@ -68,6 +68,14 @@ class Market(unittest.TestCase):
         end['468760']['name'] = '다른 회사'
         self.assertEqual(check(d, closed=end), 'session_review')
 
+    def test_krx_wait(self):
+        d = date(2026, 12, 29)
+        official = {date(2026, 12, 24), date(2026, 12, 28)}
+        self.assertEqual(m.krx_wait('chart_behind', date(2026, 12, 28), d, official), 'krx_wait')
+        self.assertEqual(m.krx_wait('chart_behind', date(2026, 12, 24), d, official), 'chart_behind')
+        self.assertEqual(m.krx_wait('chart_behind', date(2026, 12, 28), d, official | {d}), 'chart_behind')
+        self.assertEqual(m.krx_wait('missing', date(2026, 12, 28), d, official), 'missing')
+
     def test_rotation(self):
         d = date(2026, 12, 24)
         days = {str(i): d for i in range(98)}

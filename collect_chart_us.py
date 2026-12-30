@@ -38,6 +38,8 @@ PAUSE = 0.35
 NASDAQ_STOCK_FROM = {"SPCX": "2026-06-12"}
 # 특별배당을 과거 가격에서 뺀 CNBC 자료와 일반 종가를 섞지 않는다.
 NASDAQ_ONLY = set(NASDAQ_STOCK_FROM) | {"COST"}
+# 나스닥이 안 될 때 있던 일봉 뒤만 다른 출처로 잇는 종목 (상장일 검사가 필요한 신규 상장은 제외)
+EXTEND_ONLY = {"COST"}
 
 
 def log(*a):
@@ -284,6 +286,21 @@ def build(sym, mon, today, probe=False):
         if rows:
             src.append("nasdaq")
             daily, wk = rows, weekly(rows)
+    if not daily and sym in EXTEND_ONLY:
+        # 나스닥 API 가 막힌 날(2026-12-22~ 깃허브 실행기에서 응답 없음) 코스트코가 계속 멈춰 있었다.
+        # 과거 이력은 그대로 두고, 야후 일별 종가가 기존 마지막 며칠과 똑같을 때만 그 뒤 거래일을 잇는다.
+        ext = extend_known(sym, today)
+        if ext:
+            src.append("extend")
+            if probe:
+                return {"daily": len(ext["d"]), "weekly": len(ext["w"]), "first_d": ext["d"][0][0],
+                        "last_d": ext["d"][-1][0]}, "+".join(src)
+            checked = checked_history(mon, sym, ext["d"], ext["w"])
+            if checked is None:
+                return None, ""
+            ext["d"], ext["w"] = checked
+            ext["src"] = "+".join(src)
+            return ext, "+".join(src)
     if probe:
         return {"daily": len(daily or []), "weekly": len(wk or []),
                 "first_d": (daily or [[0]])[0][0], "last_d": (daily or [[0]])[-1][0]}, "+".join(src)
@@ -309,6 +326,46 @@ def build(sym, mon, today, probe=False):
     if r:
         out["r"] = r
     return out, "+".join(src)
+
+
+def extend_known(sym, today):
+    """있던 일봉 파일 뒤에 야후 정규장 종가를 잇는다. 겹치는 마지막 5거래일 중 3일 이상이 있고
+    모두 0.2% 안에서 같을 때만 쓴다 (배당·분할 기준이 다르면 이어 붙이지 않는다)."""
+    try:
+        with open(os.path.join(OUT_DIR, sym + ".json"), encoding="utf-8") as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not old.get("d") or not old.get("w"):
+        return None
+    # 최근 구간만 쓰므로 CNBC 가 과거에서 뺀 특별배당은 겹치는 날 대조에서 걸러진다.
+    rows, via = yahoo_bars(sym, "3mo", "1d"), "야후"
+    if not rows:
+        rows, via = cnbc_bars(sym, "1Y"), "CNBC"
+    if not rows:
+        return None
+    new = dict(rows)
+    tail = old["d"][-5:]
+    same = [abs(new[a] / b - 1) < 0.002 for a, b in tail if a in new and b]
+    if len(same) < 3 or not all(same):
+        log("  %-6s %s 일별이 기존 일봉과 안 맞음 (%d/%d) — 잇지 않음" % (sym, via, sum(same), len(same)))
+        return None
+    last, today8 = old["d"][-1][0], int(today.strftime("%Y%m%d"))
+    add = [[a, rnd(v)] for a, v in sorted(rows)
+           if last < a and (a < today8 or (a == today8 and done_session(a)))]
+    if not add:
+        return None
+    d0 = int((today - timedelta(days=DAYS)).strftime("%Y%m%d"))
+    d = [x for x in old["d"] if x[0] >= d0] + add
+    w = [list(x) for x in old["w"]]
+    for a, v in add:
+        if w and datetime.strptime(str(w[-1][0]), "%Y%m%d").isocalendar()[:2] == datetime.strptime(str(a), "%Y%m%d").isocalendar()[:2]:
+            w[-1] = [a, v]
+        else:
+            w.append([a, v])
+    out = dict(old, d=d, w=w)
+    log("  %-6s 나스닥 대신 %s 종가로 %d일 이음 (%s~%s)" % (sym, via, len(add), add[0][0], add[-1][0]))
+    return out
 
 
 def long_rank(sym, today, rows, w):

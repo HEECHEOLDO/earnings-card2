@@ -63,6 +63,29 @@ class StockSessions(unittest.TestCase):
                     updated = chart.keep_tail(path, data)
                 self.assertEqual(len(updated["d"]), 1 if code == "SPCX" else 2)
 
+    def extend(self, old, rows):
+        with tempfile.TemporaryDirectory() as folder:
+            Path(folder, "COST.json").write_text(json.dumps(old))
+            with patch.object(chart, "OUT_DIR", folder), patch.object(chart, "yahoo_bars", return_value=None), \
+                    patch.object(chart, "cnbc_bars", return_value=rows):
+                return chart.extend_known("COST", date(2026, 12, 30))
+
+    def test_extend_only_when_recent_days_match(self):
+        old = {"u": "USD", "src": "nasdaq", "r": {"end": 1},
+               "d": [[20261216, 1013.51], [20261217, 1019.7], [20261218, 1041.02], [20261221, 1030.56]],
+               "w": [[20261218, 1041.02], [20261221, 1030.56]]}
+        rows = [(20261217, 1019.7), (20261218, 1041.02), (20261221, 1030.56), (20261222, 1047.7),
+                (20261229, 1056.83), (20261230, 1060.0)]
+        with patch.object(chart, "done_session", return_value=False):
+            out = self.extend(old, rows)
+        self.assertEqual(out["d"][-2:], [[20261222, 1047.7], [20261229, 1056.83]])
+        self.assertEqual(out["w"][-2:], [[20261222, 1047.7], [20261229, 1056.83]])
+        self.assertEqual(out["r"], old["r"])
+        # 과거 값이 다른 기준(특별배당 차감 등)이면 잇지 않는다
+        shifted = [(a, v - 30) for a, v in rows]
+        self.assertIsNone(self.extend(old, shifted))
+        self.assertIsNone(self.extend(old, rows[:2]))
+
 
 if __name__ == "__main__":
     unittest.main()

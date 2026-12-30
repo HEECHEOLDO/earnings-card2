@@ -1,6 +1,6 @@
 """수집 없이 종목별 기준일을 대조한다. 시세가 다른 날은 숫자 오류로 세지 않는다."""
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 import json
 from pathlib import Path
 import re
@@ -87,8 +87,29 @@ def classify(code, item, chart_day, ref, actions, delisted):
     return 'session_review'  # 거래정지, 시장 휴일, 수집 누락 등 원인 확인 전
 
 
+def krx_wait(state, chart_day, ref, official):
+    """기업행위 이력 때문에 거래소 정규장 종가로만 잇는 종목은, 기준일 종가가 아직 네이버 임시값이면
+    바로 앞 확정 거래일에서 멈춰 있는 게 정상이다 (확정 종가가 들어오면 다음 수집에서 따라온다)."""
+    if state != 'chart_behind' or not ref or not chart_day or ref in official:
+        return state
+    before = [d for d in official if d < ref]
+    return 'krx_wait' if before and chart_day == max(before) else state
+
+
+def official_days():
+    days = set()
+    for p in Path('data/krx').glob('2*.json'):
+        try:
+            if not read(p).get('naver'):
+                days.add(datetime.strptime(p.stem[:8], '%Y%m%d').date())
+        except (ValueError, TypeError, AttributeError):
+            continue
+    return days
+
+
 def audit():
     returns = read('data/returns.json')['items']
+    official = official_days()
     refs = {'KR': stamp(read('data/anchor.json')['kr']['asof']),
             'US': last(read('data/chart/idx/SPX.json'))}
     actions = read('verified_actions.json')
@@ -115,6 +136,11 @@ def audit():
                     counts['chart_only'] += 1
                 continue
             state = classify(code, item, day, ref, actions, delisted)
+            if market == 'KR':
+                state = krx_wait(state, day, ref, official)
+                # 몇 년 전에 거래가 끝난 종목(빈 차트·오래된 수익률)은 수집 대상이 아니다
+                if state == 'missing' and ref and stamp(item.get('asof')) and (ref - stamp(item['asof'])).days > 180:
+                    state = 'ended'
             counts[state] += 1
             if state != 'aligned':
                 exceptions[code] = [state, day.isoformat() if day else None, item.get('asof')]
