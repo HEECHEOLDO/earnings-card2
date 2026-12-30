@@ -5,7 +5,7 @@
  "code": "448370",
  "market": "기타",
  "sector": "",
- "updated": "2026-12-11",
+ "updated": "2026-12-30",
  "annual": [],
  "quarterly": [
   {
@@ -13,7 +13,8 @@
    "q": 1,
    "rev": 0.0,
    "op": -0.1,
-   "ni": -0.1
+   "ni": -0.1,
+   "fs": "OFS"
   }
  ],
  "q_method": "strict",
