@@ -191,7 +191,7 @@
     if (/(ng|[lmnkp]|[^e]c)$/i.test(wd)) return w + '은';                            // ELECTRIC(일렉트릭), Amazon
     return w + '는';
   }
-  var EMOJI = {legends: '📈', divking: '👑', divaris: '🎩', vcwall: '🚀', scai: '🤖', scsearch: '🔎', scplatform: '📱', scvendor: '📲', scmobileos: '🤖', scbrowser: '🌐', scsocial: '💬', appusers: '📱', apptime: '⏱️', apppercap: '🙋', cloud3: '☁️', scsearch3: '🔎', scai3: '🤖', scyoy: '🔀', abroad: '🌏', heatq: '🌡️', ipoline: '🎟️', cashmap: '💰', treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💵', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔', intra: '📉', holdloss: '⏳', dca: '💸', pxearn: '🧭', per100: '🪙', debt: '🏦', divhist: '💵', missed: '🎯', totret: '🎁', corr: '🔗', movers: '🌏', idxyear: '📈', owners: '🍩', cashtop: '💰', salary: '💼', ulop: '🔒', club: '🏛️', turn: '🔄', netcash: '🏧', cashco: '🏦'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
+  var EMOJI = {legends: '📈', chicken: '🍗', hybelabels: '🎤', labelrace: '📈', divking: '👑', divaris: '🎩', vcwall: '🚀', scai: '🤖', scsearch: '🔎', scplatform: '📱', scvendor: '📲', scmobileos: '🤖', scbrowser: '🌐', scsocial: '💬', appusers: '📱', apptime: '⏱️', apppercap: '🙋', cloud3: '☁️', scsearch3: '🔎', scai3: '🤖', scyoy: '🔀', abroad: '🌏', heatq: '🌡️', ipoline: '🎟️', cashmap: '💰', treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💵', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔', intra: '📉', holdloss: '⏳', dca: '💸', pxearn: '🧭', per100: '🪙', debt: '🏦', divhist: '💵', missed: '🎯', totret: '🎁', corr: '🔗', movers: '🌏', idxyear: '📈', owners: '🍩', cashtop: '💰', salary: '💼', ulop: '🔒', club: '🏛️', turn: '🔄', netcash: '🏧', cashco: '🏦'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
   // 카드별 세부 설정 (인포그래픽 탭 '세부 설정') — 항목 수 · 순서. 기본값은 예전 그대로
   var CFG = {};
   function K(id, k, def) { var v = CFG[id] && CFG[id][k]; return v == null ? def : v; }
@@ -1913,6 +1913,44 @@
           var k = { op: '영업이익', loss: '영업손실', grow: '매출 1년 사이 몇 배' }[o];
           return { fn: 'bars', o: { kicker: '비상장 · ' + y + '년 ' + k, h1: rows[0].n + ' ' + rows[0].lab, rows: rows }, src: "'" + y.slice(2) + '년 감사·사업보고서 (DART)' + (o === 'grow' ? ' · 전년 매출 100억 이상 · 합병 포함' : '') };
         });
+      });
+    } },
+    /* 비상장 감사보고서 묶음 카드 (2026-12-30) */
+    { id: 'chicken', name: '치킨 본사 성적표', icon: '🍗', build: function () {
+      var L = [['00656988', 'bhc'], ['00320791', 'BBQ'], ['339770', '교촌', 1], ['00865638', '굽네'], ['01935697', '처갓집'], ['01638970', '60계'], ['00656270', '멕시카나'], ['00765550', '네네']];
+      return Promise.all(L.map(function (x) { return JJ(x[2] ? './data/' + x[0] + '.json' : './data/unlisted/' + x[0] + '.json'); })).then(function (js) {
+        var yr = 0, rows = js.map(function (d, i) {
+          var a = d && d.annual && d.annual.filter(function (r) { return r.rev && r.op != null; }).slice(-1)[0]; if (!a) return null; yr = Math.max(yr, a.p);
+          var m = a.op / a.rev * 100;
+          return { code: L[i][0], kr: L[i][2], n: L[i][1], v: m, lab: m.toFixed(1) + '%', sub: '매출 ' + eok(a.rev) + ' · 영업이익 ' + eok(a.op), c: '#E0A43A' };
+        }).filter(Boolean).sort(function (a, b) { return b.v - a.v; });
+        return Promise.all(rows.map(function (r) { return img(r.kr ? './logo/kr/' + r.code + '.png' : './logo/unlisted/' + r.code + '.png').then(function (i) { r.logo = i; return r; }); })).then(function () {
+          return { fn: 'bars', o: { h1: '치킨 본사들은 / 얼마나 남길까?', rows: rows }, src: "'" + String(yr).slice(2) + '년 영업이익률 · 감사보고서·사업보고서 (DART) · 교촌은 연결' };
+        });
+      });
+    } },
+    { id: 'hybelabels', name: '하이브 레이블 매출', icon: '🎤', build: function () {
+      var L = [['01587038', '빅히트뮤직', '#7B5CE6'], ['01304675', '플레디스', '#2B6CD9'], ['01753604', '쏘스뮤직', '#E0A43A'], ['01753525', '어도어', '#2E9E6B'], ['01753419', 'KOZ', '#D9677B']];
+      return Promise.all(L.map(function (x) { return JJ('./data/unlisted/' + x[0] + '.json'); })).then(function (js) {
+        var ys = [2022, 2023, 2024, 2025];
+        var cols = ys.map(function (y) {
+          var v = js.map(function (d) { var a = d.annual.filter(function (r) { return r.p === y; })[0]; return a && a.rev > 0 ? a.rev : 0; }), t = v.reduce(function (a, b) { return a + b; }, 0);
+          return { n: "'" + String(y).slice(2), parts: v.map(function (x) { return x / t * 100; }), total: eok(t) };
+        });
+        return Promise.all(L.map(function (x) { return img('./logo/unlisted/' + x[0] + '.png'); })).then(function (lg) {
+          return { fn: 'stackcols', o: { h1: '하이브 레이블 중 / 누가 제일 많이 벌까?', cols: cols, keys: L.map(function (x, i) { return [x[1], x[2], '#fff', lg[i]]; }) },
+            src: "레이블 5곳 매출 합에서 차지하는 비중 · 감사보고서 별도 (DART) · 빌리프랩 등은 자료 없음" };
+        });
+      });
+    } },
+    { id: 'labelrace', name: '소속사 매출 레이스', icon: '📈', build: function () {
+      var L = [['01587038', '빅히트뮤직', '#7B5CE6'], ['01304675', '플레디스', '#2B6CD9'], ['01141100', '스타쉽', '#E0A43A'], ['01604812', '갤럭시코퍼레이션', '#D6362C'], ['01753604', '쏘스뮤직', '#2E9E6B'], ['01753419', 'KOZ', '#D9677B']];
+      return Promise.all(L.map(function (x) { return JJ('./data/unlisted/' + x[0] + '.json'); })).then(function (js) {
+        var S = js.map(function (d, i) { return { n: L[i][1], c: L[i][2], d: d.annual.filter(function (r) { return r.p >= 2018 && r.rev != null; }).map(function (r) { return [r.p * 10000 + 101, r.rev]; }) }; });
+        var P = TL(S, 20190101), a0 = dnum(20190101), b0 = dnum(20250101);   // 점이 해마다 1월 1일 자리 → 눈금도 그 자리에
+        P.ticks = [2019, 2020, 2021, 2022, 2023, 2024, 2025].map(function (y) { return [(dnum(y * 10000 + 101) - a0) / (b0 - a0), "'" + String(y).slice(2)]; });
+        return { fn: 'lines', o: { h1: '아이돌 소속사 / 매출은 얼마나 늘었나?', series: P, ticks: P.ticks, fmt: function (v) { return v <= 0.5 ? '0' : eok(v); }, zero: 0 },
+          src: "연간 매출 · 감사보고서 (DART) · 스타쉽·갤럭시는 연결(갤럭시는 '24년부터)" };
       });
     } },
     { id: 'club', name: '1조 클럽', icon: '▥', opts: [['rev', '매출 1조'], ['op', '영업이익 1조']], build: function (o) {
