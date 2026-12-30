@@ -1,59 +1,38 @@
 {
- "checked": "2026-12-31 01:14",
+ "checked": "2026-12-31 01:59",
  "rerun": [
   {
-   "workflow": "catalog.yml",
+   "workflow": "collect_kr5.yml",
    "status": "rerun",
-   "why": "예약 실행 빠짐 (12-30 09:13 UTC 예정)",
+   "why": "예약 실행 빠짐 (12-30 15:05 UTC 예정)",
    "reruns_today": 0,
-   "last": "2026-12-30T03:29:21Z",
-   "last_ok": "2026-12-30T03:29:21Z"
-  },
-  {
-   "workflow": "collect_cash.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-30 09:13 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-30T03:43:47Z",
-   "last_ok": "2026-12-30T03:43:47Z"
-  },
-  {
-   "workflow": "collect_coins.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-30 12:17 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-30T06:39:24Z",
-   "last_ok": "2026-12-30T06:39:24Z"
-  },
-  {
-   "workflow": "collect_market.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-30 11:35 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-30T03:42:34Z",
-   "last_ok": "2026-12-30T03:42:34Z"
+   "last": "2026-12-29T21:44:48Z",
+   "last_ok": "2026-12-29T21:44:48Z"
   }
  ],
  "succeeded": {
+  "catalog.yml": "2026-12-30T16:14:48Z",
   "collect.yml": "2026-12-29T22:33:44Z",
   "collect_anchor_us.yml": "2026-12-30T02:53:00Z",
   "collect_assets.yml": "2026-12-28T08:11:37Z",
+  "collect_cash.yml": "2026-12-30T03:43:47Z",
   "collect_chart_us.yml": "2026-12-30T11:46:51Z",
+  "collect_coins.yml": "2026-12-30T16:14:52Z",
   "collect_divstreak.yml": "2026-12-30T02:11:23Z",
   "collect_econ.yml": "2026-12-30T03:42:11Z",
   "collect_emp.yml": "2026-12-20T22:50:28Z",
-  "collect_flow.yml": "2026-12-30T14:16:26Z",
+  "collect_flow.yml": "2026-12-30T16:13:41Z",
   "collect_fx_kr.yml": "2026-12-30T14:43:18Z",
   "collect_global_rank.yml": "2026-12-30T02:59:50Z",
   "collect_holders.yml": "2026-12-30T01:53:48Z",
-  "collect_kr5.yml": "2026-12-29T21:44:48Z",
   "collect_krcorp.yml": "2026-12-30T02:15:19Z",
+  "collect_market.yml": "2026-12-30T16:14:55Z",
   "collect_mcap.yml": "2026-12-30T15:18:34Z",
   "collect_prices.yml": "2026-12-30T09:35:18Z",
   "collect_rank.yml": "2026-12-30T12:46:47Z",
   "collect_seg_us.yml": "2026-12-30T03:37:39Z",
   "collect_statcounter.yml": "2026-12-28T08:04:39Z",
-  "collect_unlisted.yml": "2026-12-30T16:07:22Z",
+  "collect_unlisted.yml": "2026-12-30T16:19:04Z",
   "collect_us.yml": "2026-12-29T22:45:21Z",
   "collect_us_ifrs.yml": "2026-12-28T01:38:54Z",
   "collect_us_mcap.yml": "2026-12-30T11:11:30Z",
