@@ -129,7 +129,8 @@
   .co-sug li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 12px;border-radius:6px;cursor:pointer;font-size:15px;color:var(--text)}
   .co-sug li:hover,.co-sug li[aria-selected="true"]{background:var(--surface-2)}
   .co-sug li.on{font-weight:700}
-  .co-sug li .code{font-size:12px;color:var(--text-mute);font-variant-numeric:tabular-nums;flex:none}
+  .co-sug li .code{font-size:12px;color:var(--text-mute);font-variant-numeric:tabular-nums;flex:1 1 0;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .co-sug li > span:first-child{flex:0 1 auto;max-width:100%;word-break:keep-all;overflow-wrap:anywhere}
   .co-sug li.empty{color:var(--text-mute);cursor:default;justify-content:center;font-size:14px}
   .co-sug .head{padding:6px 12px 8px;font-size:12px;color:var(--text-mute);border-bottom:1px solid var(--border);margin-bottom:4px}
   .cum-chk{display:flex!important;align-items:center;justify-content:flex-start;gap:8px;width:100%;flex:0 0 100%;margin:2px 0 4px;font-size:14px;color:var(--text-2,#555);cursor:pointer;user-select:none}
@@ -234,7 +235,8 @@
   #suggest li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:8px 12px;
     border-radius:6px;cursor:pointer;font-size:15px;color:var(--text)}
   #suggest li:hover,#suggest li[aria-selected="true"]{background:var(--surface-2)}
-  #suggest li .code{font-size:12px;color:var(--text-mute);font-variant-numeric:tabular-nums;flex:none}
+  #suggest li .code{font-size:12px;color:var(--text-mute);font-variant-numeric:tabular-nums;flex:1 1 0;min-width:0;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #suggest li > span:first-child{flex:0 1 auto;max-width:100%;word-break:keep-all;overflow-wrap:anywhere}
   #suggest li.empty{color:var(--text-mute);cursor:default;justify-content:center;font-size:14px}
   #suggest .head{padding:6px 12px 8px;font-size:12px;color:var(--text-mute);border-bottom:1px solid var(--border);margin-bottom:4px}
   @media (max-width:640px){.qrow{margin-left:0}.pick>b{width:100%}.pick small{padding-left:0}.pick input{font-size:16px}}
