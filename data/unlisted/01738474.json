@@ -1,0 +1,73 @@
+{
+ "name": "커피리브레",
+ "legal_name": "커피리브레",
+ "code": "01738474",
+ "market": "비상장",
+ "sector": "카페·외식",
+ "brand": "커피리브레",
+ "basis": "별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-31",
+ "annual": [
+  {
+   "p": 2022,
+   "rev": 209.5,
+   "op": 25.6,
+   "ni": 18.5,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2023,
+   "rev": 221.9,
+   "op": -5.2,
+   "ni": -15.2,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2024,
+   "rev": 210.3,
+   "op": 2.6,
+   "ni": -6.9,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2025,
+   "rev": 229.3,
+   "op": 26.0,
+   "ni": 20.1,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2022": "전기:20240405000960",
+  "2023": "20240405000960",
+  "2024": "20250409000862",
+  "2025": "20260407000229"
+ }
+}

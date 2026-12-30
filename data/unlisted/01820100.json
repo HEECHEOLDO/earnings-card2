@@ -1,0 +1,59 @@
+{
+ "name": "하삼동",
+ "legal_name": "하삼동",
+ "code": "01820100",
+ "market": "비상장",
+ "sector": "카페·외식",
+ "brand": "하삼동커피",
+ "basis": "별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-31",
+ "annual": [
+  {
+   "p": 2023,
+   "rev": 116.9,
+   "op": 54.1,
+   "ni": 43.3,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2024,
+   "rev": 125.8,
+   "op": 37.6,
+   "ni": 34.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2025,
+   "rev": 103.5,
+   "op": 24.0,
+   "ni": 16.9,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2023": "전기:20250407002333",
+  "2024": "20250407002333",
+  "2025": "20260406000916"
+ }
+}
