@@ -89,8 +89,9 @@ def classify(code, item, chart_day, ref, actions, delisted):
 
 def krx_wait(state, chart_day, ref, official):
     """기업행위 이력 때문에 거래소 정규장 종가로만 잇는 종목은, 기준일 종가가 아직 네이버 임시값이면
-    바로 앞 확정 거래일에서 멈춰 있는 게 정상이다 (확정 종가가 들어오면 다음 수집에서 따라온다)."""
-    if state != 'chart_behind' or not ref or not chart_day or ref in official:
+    바로 앞 확정 거래일에서 멈춰 있는 게 정상이다 (확정 종가가 들어오면 다음 수집에서 따라온다).
+    수익률도 같은 날에 멈춰 있으면 session_review 로 나오는데, 그 경우도 같다."""
+    if state not in ('chart_behind', 'session_review') or not ref or not chart_day or ref in official:
         return state
     before = [d for d in official if d < ref]
     return 'krx_wait' if before and chart_day == max(before) else state

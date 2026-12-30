@@ -75,6 +75,8 @@ class Market(unittest.TestCase):
         self.assertEqual(m.krx_wait('chart_behind', date(2026, 12, 24), d, official), 'chart_behind')
         self.assertEqual(m.krx_wait('chart_behind', date(2026, 12, 28), d, official | {d}), 'chart_behind')
         self.assertEqual(m.krx_wait('missing', date(2026, 12, 28), d, official), 'missing')
+        self.assertEqual(m.krx_wait('session_review', date(2026, 12, 28), d, official), 'krx_wait')
+        self.assertEqual(m.krx_wait('session_review', date(2026, 12, 18), d, official), 'session_review')
 
     def test_rotation(self):
         d = date(2026, 12, 24)
