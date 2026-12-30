@@ -191,7 +191,7 @@
     if (/(ng|[lmnkp]|[^e]c)$/i.test(wd)) return w + '은';                            // ELECTRIC(일렉트릭), Amazon
     return w + '는';
   }
-  var EMOJI = {legends: '📈', chicken: '🍗', hybelabels: '🎤', labelrace: '📈', divking: '👑', divaris: '🎩', vcwall: '🚀', scai: '🤖', scsearch: '🔎', scplatform: '📱', scvendor: '📲', scmobileos: '🤖', scbrowser: '🌐', scsocial: '💬', appusers: '📱', apptime: '⏱️', apppercap: '🙋', cloud3: '☁️', scsearch3: '🔎', scai3: '🤖', scyoy: '🔀', abroad: '🌏', heatq: '🌡️', ipoline: '🎟️', cashmap: '💰', treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💵', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔', intra: '📉', holdloss: '⏳', dca: '💸', pxearn: '🧭', per100: '🪙', debt: '🏦', divhist: '💵', missed: '🎯', totret: '🎁', corr: '🔗', movers: '🌏', idxyear: '📈', owners: '🍩', cashtop: '💰', salary: '💼', ulop: '🔒', club: '🏛️', turn: '🔄', netcash: '🏧', cashco: '🏦'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
+  var EMOJI = {legends: '📈', chicken: '🍗', hybelabels: '🎤', labelrace: '📈', coffee: '☕', pizza: '🍕', media: '📰', games: '🎮', cheapcoffee: '🥤', divking: '👑', divaris: '🎩', vcwall: '🚀', scai: '🤖', scsearch: '🔎', scplatform: '📱', scvendor: '📲', scmobileos: '🤖', scbrowser: '🌐', scsocial: '💬', appusers: '📱', apptime: '⏱️', apppercap: '🙋', cloud3: '☁️', scsearch3: '🔎', scai3: '🤖', scyoy: '🔀', abroad: '🌏', heatq: '🌡️', ipoline: '🎟️', cashmap: '💰', treemap: '🗺️', ranked: '🚀', bump: '🏆', dumbbell: '↕️', voronoi: '🇺🇸', radial: '🎯', thennow: '⏳', compare: '⚖️', surprise: '📊', margin: '💰', world: '🌍', quilt: '🧩', growth: '🌱', holders: '👥', waffle: '🧇', usmap: '🗽', usranked: '🚀', rivals: '🥊', breadth: '📈', contrib: '🏗️', profitshare: '🍰', calendar: '📅', monthly: '🗓️', drawdown: '📉', scatter: '🔍', dividend: '💵', slope: '🔀', profit: '🏦', tiers: '🐘', sectors: '🏭', fx: '💵', concentration: '🎯', range52: '📏', revgrowth: '📈', roe: '⚙️', gurucommon: '🧠', rotation: '🔄', unlisted: '🔒', streak: '🔥', exportboard: '🚢', exportitem: '📦', kconsumer: '🛍️', rates: '🏛️', goldkrw: '🥇', commod: '🛢️', travel: '✈️', inflation: '🛒', usdash: '🇺🇸', krdash: '🇰🇷', race1y: '🏁', limits: '🚨', advdec: '⚖️', hilo: '🏔️', crash: '⚡', vix: '😱', curve: '↩️', king: '👑', investor: '👥', buyback: '🔁', insider: '🕴️', ipo: '🎟️', season: '📊', indgrowth: '🏭', marginchg: '📈', kqrel: '⚖️', fedpath: '🏦', qtrend: '🧾', qtop: '📋', closing: '🔔', intra: '📉', holdloss: '⏳', dca: '💸', pxearn: '🧭', per100: '🪙', debt: '🏦', divhist: '💵', missed: '🎯', totret: '🎁', corr: '🔗', movers: '🌏', idxyear: '📈', owners: '🍩', cashtop: '💰', salary: '💼', ulop: '🔒', club: '🏛️', turn: '🔄', netcash: '🏧', cashco: '🏦'};   // 제목 첫 줄 앞 이모지 (돈의 흐름은 로고가 있어 빼고)
   // 카드별 세부 설정 (인포그래픽 탭 '세부 설정') — 항목 수 · 순서. 기본값은 예전 그대로
   var CFG = {};
   function K(id, k, def) { var v = CFG[id] && CFG[id][k]; return v == null ? def : v; }
@@ -454,6 +454,21 @@
     return kr.concat(u);
   }
 
+  // 회사 묶음의 최근 연도 영업이익률 막대 — L: [[코드, 이름, 상장사면 1, 로고 없으면 0]] (비상장은 data/unlisted)
+  function MARGINS(L, h1, note) {
+    return Promise.all(L.map(function (x) { return JJ(x[2] ? './data/' + x[0] + '.json' : './data/unlisted/' + x[0] + '.json').catch(function () { return null; }); })).then(function (js) {
+      var yr = 0, old = [], rows = js.map(function (d, i) {
+        var a = d && d.annual && d.annual.filter(function (r) { return r.rev > 0 && r.op != null; }).slice(-1)[0]; if (!a) return null;
+        yr = Math.max(yr, a.p); var m = a.op / a.rev * 100;
+        return { code: L[i][0], kr: L[i][2], nologo: L[i][3] === 0, n: L[i][1], p: a.p, v: m, lab: (m < 0 ? '−' : '') + Math.abs(m).toFixed(1) + '%', c: m >= 0 ? '#E0A43A' : '#D9677B' };
+      }).filter(Boolean);
+      rows.forEach(function (r) { if (r.p < yr) old.push(r.n + " '" + String(r.p).slice(2)); });
+      rows.sort(function (a, b) { return b.v - a.v; });
+      return Promise.all(rows.map(function (r) { return r.nologo ? r : img(r.kr ? './logo/kr/' + r.code + '.png' : './logo/unlisted/' + r.code + '.png').then(function (i) { r.logo = i; return r; }); })).then(function () {   // 로고 파일이 없는 곳(4번째 0)은 받지 않는다
+        return { fn: 'bars', o: { h1: h1, rows: rows }, src: "'" + String(yr).slice(2) + '년 영업이익률 · 감사·사업보고서 (DART)' + (note ? ' · ' + note : '') + (old.length ? ' · ' + old.join(', ') + '년' : '') };
+      });
+    });
+  }
   function eok(v) { return v >= 1e4 ? (v / 1e4).toFixed(1) + '조' : Math.round(v).toLocaleString() + '억'; }
   function pricedOffers(j) {
     return (j.items || []).filter(function (r) { return r.adjusted > 0 && r.now > 0 && r.list; });
@@ -1927,6 +1942,30 @@
         return Promise.all(rows.map(function (r) { return img(r.kr ? './logo/kr/' + r.code + '.png' : './logo/unlisted/' + r.code + '.png').then(function (i) { r.logo = i; return r; }); })).then(function () {
           return { fn: 'bars', o: { h1: '치킨 본사들은 / 얼마나 남길까?', rows: rows }, src: "'" + String(yr).slice(2) + '년 영업이익률 · 감사보고서·사업보고서 (DART) · 교촌은 연결' };
         });
+      });
+    } },
+    { id: 'coffee', name: '커피 본사 성적표', icon: '☕', build: function () {
+      return MARGINS([['00359386', '스타벅스'], ['01450239', '메가커피'], ['01755985', '컴포즈'], ['01771947', '텐퍼센트'], ['01833201', '매머드'], ['01275948', '투썸'], ['00960942', '이디야'], ['00989600', '폴바셋'], ['01553749', '블루보틀'], ['00455404', '커피빈']],
+        '커피 본사들은 / 얼마나 남길까?', '투썸은 연결');
+    } },
+    { id: 'pizza', name: '피자 본사 성적표', icon: '🍕', build: function () {
+      return MARGINS([['01139664', '피자나라', 0, 0], ['00367738', '도미노'], ['01291104', '피자알볼로'], ['00187822', '피자헛'], ['01638138', '고피자', 0, 0]], '피자 본사들은 / 얼마나 남길까?', '도미노는 연결');
+    } },
+    { id: 'media', name: '신문·방송사 성적표', icon: '📰', build: function () {
+      return MARGINS([['00149044', '조선일보'], ['00116763', '동아일보'], ['00156628', '한국경제'], ['00120890', '매일경제'], ['00121622', 'MBC'], ['00919258', 'TV조선'], ['00927008', '채널A']], '신문·방송사는 / 얼마나 남길까?', '연결 기준 (없으면 별도)');
+    } },
+    { id: 'games', name: '게임 회사 성적표', icon: '🎮', build: function () {
+      return MARGINS([['259960', '크래프톤', 1], ['462870', '시프트업', 1], ['00868194', '스마일게이트'], ['251270', '넷마블', 1], ['112040', '위메이드', 1], ['036570', '엔씨', 1], ['078340', '컴투스', 1], ['263750', '펄어비스', 1], ['293490', '카카오게임즈', 1], ['225570', '넥슨게임즈', 1]],
+        '게임 회사들은 / 얼마나 남길까?', '연결 · 스마일게이트는 비상장');
+    } },
+    { id: 'cheapcoffee', name: '저가 커피 레이스', icon: '🥤', build: function () {
+      var L = [['01450239', '메가커피', '#E0A43A'], ['01755985', '컴포즈', '#D6362C'], ['01833201', '매머드', '#2B6CD9'], ['01771947', '텐퍼센트', '#2E9E6B']];
+      return Promise.all(L.map(function (x) { return JJ('./data/unlisted/' + x[0] + '.json'); })).then(function (js) {
+        var S = js.map(function (d, i) { return { n: L[i][1], c: L[i][2], d: d.annual.filter(function (r) { return r.p >= 2019 && r.rev != null; }).map(function (r) { return [r.p * 10000 + 101, r.rev]; }) }; });
+        var P = TL(S, 20190101), a0 = dnum(20190101), b0 = dnum(20250101);
+        P.ticks = [2019, 2020, 2021, 2022, 2023, 2024, 2025].map(function (y) { return [(dnum(y * 10000 + 101) - a0) / (b0 - a0), "'" + String(y).slice(2)]; });
+        return { fn: 'lines', o: { h1: '저가 커피 본사 / 얼마나 컸을까?', series: P, ticks: P.ticks, fmt: function (v) { return v <= 0.5 ? '0' : eok(v); }, zero: 0 },
+          src: '연간 매출 · 감사보고서 별도 (DART)' };
       });
     } },
     { id: 'hybelabels', name: '하이브 레이블 매출', icon: '🎤', build: function () {
