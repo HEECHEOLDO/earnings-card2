@@ -127,6 +127,12 @@ changed = [p for p, digest in files.items() if previous.get(p) != digest]
 | CF | `cash_fx` | 현금환율변동효과 | `ifrs-full_EffectOfExchangeRateChangesOnCashAndCashEquivalents` |
 | CF | `tax_paid_net` | 영업활동법인세납부환급 | `ifrs-full_IncomeTaxesPaidRefundClassifiedAsOperatingActivities` |
 
+### 수주잔고 및 지역 구분
+
+- `config/reviewed_orders.json`은 분기보고서의 매출 및 수주상황 표를 확인한 세 기업의 검산 자료다. 종목코드에 연결하며 접수번호·기업명·기준일이 현재 파일과 맞을 때만 활용한다.
+- 기존 `data/flow/{code}.json`에 선택 필드 `orders`가 있으면 같은 `src` 보고서의 수주 표다. `end`는 기준일, `unit`은 억원 또는 백만원, `remaining`은 기말 잔고, `delivered`는 차감하는 기납품액의 크기다. 총액 양식은 `total`에서 기납품액을 빼며, 증감 양식은 `opening` 기초잔액과 `change` 신규·증감액 합계에서 기납품액을 뺀다. 그룹과 자회사는 각각의 공시 범위이며 상호 합산하지 않는다.
+- `regions`는 원화 공시의 당기 지역축이 원매출과 일치할 때만 저장하는 [이름, 금액] 배열이며 파일의 표시 단위를 따른다. 지역별 매출은 수출 실적과 구별한다. 기존 수집기가 읽은 원문만 다루며 미확인 또는 다른 양식은 비운다.
+
 ## 자료별 경로와 범위
 
 아래는 최초 조사 시점이다. 자동 갱신 후에는 manifest를 우선한다. 각 경로는 GitHub 저장소 상대 경로이며 목록 링크는 개별 경로와 지문을 담는다.

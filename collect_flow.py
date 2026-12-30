@@ -20,6 +20,7 @@ from datetime import date, datetime, timedelta
 import collect as C
 import foreign_earnings as foreign_fx
 import collect_us as U
+import flow_extras
 import flow_xbrl as FX
 import xbrl_dims as XD
 import re
@@ -715,6 +716,10 @@ def doc_fallback(v, r0, annual, fa, ia, rows=None):
     want_i, want_s = weak_i and sga_t and sga_t > 0, not v.get("segs") or "비중" in (v.get("seg_note") or "")
     doc = P.fetch_doc(r0["rcept_no"])
     tabs = FA._tables(doc) if doc else []
+    if tabs and v.get("src") == r0["rcept_no"] and v.get("end") and not v.get("ccy_note"):
+        order = flow_extras.orders(tabs, v["end"])
+        if order:
+            v["orders"] = order
     if want_s and tabs:                           # 사업부문별 매출 표 ('주요 제품 현황' 등) — 이번 분기 그대로이거나, 누적이면 앞 보고서 누적을 뺀다
         tol = lambda a, b: abs(a - b) <= max(abs(b) * 0.0005, 5e6)      # noqa: E731
         got = seg_pick(tabs, v["rev"])
@@ -1424,7 +1429,7 @@ def scaled(v, k):
     for a, b in v.items():
         if isinstance(b, (int, float)):
             out[a] = round(b / k, 1)
-        elif a in ("segs", "items", "cum_segs"):
+        elif a in ("segs", "items", "cum_segs", "regions"):
             out[a] = [[n, round(x / k, 1)] for n, x in b]
         else:
             out[a] = b

@@ -5,6 +5,7 @@
 import re
 from datetime import date
 
+import flow_extras
 import xbrl_dims as XD
 
 GEO = re.compile(r"Geograph|지역|국가|Countr|Timing|이전하는|이행하는|고객|Customer|Consolidat|Equity|Investee|Secondary|Related|관계|Carrying|Subsidiar|Joint|Associate|Range|Scenario|Restatement|Adjust")
@@ -298,6 +299,14 @@ def from_instance(text, labtext, us, caltext=""):
     if note:
         val["seg_note"] = note
     val["segs"] = segs
+    # 기존 부문 표를 유지한다. 동일 원화 인스턴스에서 당기 지역 축을 따로 검산한다.
+    if not us and val.get("seg_kind") != "지역" and set(re.findall(r"iso4217:([A-Z]{3})", text)) == {"KRW"}:
+        try:
+            regions = flow_extras.regional(ctx, facts, REVN, per, val["rev"], L, bd, want)
+            if regions and regions != segs:
+                val["regions"] = regions
+        except (TypeError, KeyError, ValueError, AttributeError):
+            pass
     if cum:                                       # 누적 매출 — 보고서 원문의 '매출 현황' 표가 누적(1~9월 등)으로만 있을 때 비중을 구하려고
         val["cum_rev"], val["cum_lab"] = cum[1], q_label(*cum[0]).split(" ")[-1]
     # 영업비용 세부 — 계산 링크베이스에서 영업비용(또는 판관비)의 자식 항목들
