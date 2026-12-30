@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30 10:17",
+ "checked": "2026-12-30 12:33",
  "status": "warn",
  "sources": [
   {
@@ -139,7 +139,7 @@
    "last": "2026-12-29",
    "days": 1,
    "status": "warn",
-   "msg": "미국 일봉이 수익률보다 늦음 11곳 (AGCO, AMT, CCC, CG) · 미국 거래 여부 확인 필요 1곳 (SOXL)",
+   "msg": "미국 일봉이 수익률보다 늦음 1곳 (COST)",
    "note": ""
   },
   {
@@ -2349,12 +2349,11 @@
   "US": {
    "reference": "2026-12-29",
    "counts": {
-    "aligned": 698,
-    "chart_only": 953,
-    "chart_only_review": 40,
+    "aligned": 709,
+    "chart_only": 967,
+    "chart_only_review": 26,
     "closed": 1,
-    "chart_behind": 11,
-    "session_review": 1,
+    "chart_behind": 1,
     "returns_only": 2
    },
    "exceptions": {
@@ -2367,16 +2366,6 @@
      "closed",
      "2026-12-01",
      "2026-12-01"
-    ],
-    "AGCO": [
-     "chart_behind",
-     "2026-12-28",
-     "2026-12-29"
-    ],
-    "AMT": [
-     "chart_behind",
-     "2026-12-28",
-     "2026-12-29"
     ],
     "BBVA": [
      "chart_only_review",
@@ -2413,29 +2402,9 @@
      "2026-12-09",
      null
     ],
-    "CCC": [
-     "chart_behind",
-     "2026-12-28",
-     "2026-12-29"
-    ],
     "CCZ": [
      "chart_only_review",
      "2026-12-04",
-     null
-    ],
-    "CELC": [
-     "chart_only_review",
-     "2026-12-28",
-     null
-    ],
-    "CG": [
-     "chart_behind",
-     "2026-12-28",
-     "2026-12-29"
-    ],
-    "CLOV": [
-     "chart_only_review",
-     "2026-12-28",
      null
     ],
     "COST": [
@@ -2448,21 +2417,6 @@
      "2026-12-09",
      null
     ],
-    "EQPT": [
-     "chart_only_review",
-     "2026-12-28",
-     null
-    ],
-    "FE": [
-     "chart_behind",
-     "2026-12-28",
-     "2026-12-29"
-    ],
-    "HASI": [
-     "chart_only_review",
-     "2026-12-28",
-     null
-    ],
     "HDB": [
      "chart_only_review",
      "2026-12-09",
@@ -2473,34 +2427,9 @@
      "2026-12-09",
      null
     ],
-    "INVH": [
-     "chart_behind",
-     "2026-12-28",
-     "2026-12-29"
-    ],
-    "JEPI": [
-     "chart_behind",
-     "2026-12-28",
-     "2026-12-29"
-    ],
-    "KRG": [
-     "chart_only_review",
-     "2026-12-28",
-     null
-    ],
     "LILAK": [
      "chart_only_review",
      "2026-12-24",
-     null
-    ],
-    "LYCA": [
-     "chart_only_review",
-     "2026-12-28",
-     null
-    ],
-    "MDU": [
-     "chart_only_review",
-     "2026-12-28",
      null
     ],
     "MFG": [
@@ -2516,26 +2445,6 @@
     "MUFG": [
      "chart_only_review",
      "2026-12-09",
-     null
-    ],
-    "OPEN": [
-     "chart_behind",
-     "2026-12-28",
-     "2026-12-29"
-    ],
-    "QXO": [
-     "chart_only_review",
-     "2026-12-28",
-     null
-    ],
-    "REG": [
-     "chart_only_review",
-     "2026-12-28",
-     null
-    ],
-    "RVTY": [
-     "chart_only_review",
-     "2026-12-28",
      null
     ],
     "SAN": [
@@ -2563,40 +2472,15 @@
      "2026-12-09",
      null
     ],
-    "SOXL": [
-     "session_review",
-     "2026-12-28",
-     "2026-12-28"
-    ],
-    "SOXS": [
-     "chart_behind",
-     "2026-12-28",
-     "2026-12-29"
-    ],
     "SPCX": [
      "chart_only_review",
      "2026-12-21",
-     null
-    ],
-    "STLA": [
-     "chart_only_review",
-     "2026-12-28",
      null
     ],
     "TD": [
      "chart_only_review",
      "2026-12-09",
      null
-    ],
-    "TLRY": [
-     "chart_only_review",
-     "2026-12-28",
-     null
-    ],
-    "TMF": [
-     "chart_behind",
-     "2026-12-28",
-     "2026-12-29"
     ],
     "TTE": [
      "chart_only_review",
@@ -2606,16 +2490,6 @@
     "UBS": [
      "chart_only_review",
      "2026-12-09",
-     null
-    ],
-    "UPST": [
-     "chart_only_review",
-     "2026-12-28",
-     null
-    ],
-    "USAR": [
-     "chart_only_review",
-     "2026-12-28",
      null
     ],
     "VRNS": [
