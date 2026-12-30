@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-31",
- "count": 490,
+ "count": 513,
  "markets": {
-  "비상장": 490
+  "비상장": 513
  },
  "companies": [
   {
@@ -121,6 +121,15 @@
    "brand": "고피자",
    "annual_only": true,
    "updated": "2026-12-30"
+  },
+  {
+   "name": "골든듀",
+   "code": "00188894",
+   "market": "비상장",
+   "sector": "패션·명품·뷰티",
+   "brand": "골든듀 주얼리",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "공영홈쇼핑",
@@ -582,6 +591,15 @@
    "updated": "2026-12-16"
   },
   {
+   "name": "동화면세점",
+   "code": "00119113",
+   "market": "비상장",
+   "sector": "유통",
+   "brand": "동화면세점",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "두나무",
    "code": "01310241",
    "market": "비상장",
@@ -814,6 +832,15 @@
    "brand": "아사히",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "롯데자산개발",
+   "code": "00637725",
+   "market": "비상장",
+   "sector": "유통",
+   "brand": "롯데몰",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "롯데자이언츠",
@@ -1158,6 +1185,15 @@
    "updated": "2026-12-14"
   },
   {
+   "name": "바슈롬코리아",
+   "code": "00193993",
+   "market": "비상장",
+   "sector": "제약·헬스케어",
+   "brand": "바슈롬 렌즈",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "바이엘코리아",
    "code": "00191533",
    "market": "비상장",
@@ -1338,6 +1374,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "블루엘리펀트",
+   "code": "01706448",
+   "market": "비상장",
+   "sector": "패션·명품·뷰티",
+   "brand": "블루엘리펀트 안경",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "블리자드엔터테인먼트",
    "code": "01475089",
    "market": "비상장",
@@ -1482,11 +1527,20 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "삼성전자판매",
+   "code": "00252074",
+   "market": "비상장",
+   "sector": "유통",
+   "brand": "삼성스토어",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "삼양라운드스퀘어",
    "code": "00126900",
    "market": "비상장",
    "sector": "식품·음료·주류",
-   "brand": "삼양그룹 지주, 불닭",
+   "brand": "삼양식품 최대주주 회사",
    "annual_only": true,
    "updated": "2026-12-31"
   },
@@ -1579,6 +1633,15 @@
    "brand": "세일즈포스",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "센트럴시티",
+   "code": "01084674",
+   "market": "비상장",
+   "sector": "유통",
+   "brand": "서울고속터미널, 파미에스테이션",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "소노인터내셔널",
@@ -1687,6 +1750,15 @@
    "brand": "스케쳐스",
    "annual_only": true,
    "updated": "2026-12-16"
+  },
+  {
+   "name": "스킨푸드",
+   "code": "00636948",
+   "market": "비상장",
+   "sector": "패션·명품·뷰티",
+   "brand": "스킨푸드",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "스타쉽엔터테인먼트",
@@ -1932,6 +2004,15 @@
    "updated": "2026-10-27"
   },
   {
+   "name": "아크메드라비",
+   "code": "01557781",
+   "market": "비상장",
+   "sector": "패션·명품·뷰티",
+   "brand": "아크메드라비",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "아트박스",
    "code": "00139144",
    "market": "비상장",
@@ -2020,6 +2101,15 @@
    "brand": "어도어, 뉴진스",
    "annual_only": true,
    "updated": "2026-12-16"
+  },
+  {
+   "name": "언더아머코리아",
+   "code": "01473489",
+   "market": "비상장",
+   "sector": "패션·명품·뷰티",
+   "brand": "언더아머",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "업스테이지",
@@ -2155,6 +2245,15 @@
    "brand": "에이블리",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "에이비씨마트코리아",
+   "code": "00496340",
+   "market": "비상장",
+   "sector": "유통",
+   "brand": "ABC마트",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "에이션패션",
@@ -2571,6 +2670,15 @@
    "updated": "2026-12-16"
   },
   {
+   "name": "유니레버코리아",
+   "code": "00199322",
+   "market": "비상장",
+   "sector": "생활용품",
+   "brand": "도브, 바세린",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "유한킴벌리",
    "code": "00145136",
    "market": "비상장",
@@ -2578,6 +2686,15 @@
    "brand": "하기스, 크리넥스",
    "annual_only": true,
    "updated": "2026-10-23"
+  },
+  {
+   "name": "으뜸50안경",
+   "code": "01840575",
+   "market": "비상장",
+   "sector": "패션·명품·뷰티",
+   "brand": "으뜸50안경",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "의식주컴퍼니",
@@ -2787,6 +2904,15 @@
    "updated": "2026-10-27"
   },
   {
+   "name": "정샘물뷰티",
+   "code": "01543900",
+   "market": "비상장",
+   "sector": "패션·명품·뷰티",
+   "brand": "정샘물",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "정식품",
    "code": "00147657",
    "market": "비상장",
@@ -2947,6 +3073,15 @@
    "brand": "지오다노",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "지피클럽",
+   "code": "01171402",
+   "market": "비상장",
+   "sector": "패션·명품·뷰티",
+   "brand": "JM솔루션",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "직방",
@@ -3143,6 +3278,15 @@
    "market": "비상장",
    "sector": "카페·외식",
    "brand": "커피에반하다",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
+   "name": "컬럼비아스포츠웨어코리아",
+   "code": "01398559",
+   "market": "비상장",
+   "sector": "패션·명품·뷰티",
+   "brand": "컬럼비아",
    "annual_only": true,
    "updated": "2026-12-31"
   },
@@ -3345,6 +3489,15 @@
    "updated": "2026-10-26"
   },
   {
+   "name": "쿠퍼비전코리아",
+   "code": "01277140",
+   "market": "비상장",
+   "sector": "제약·헬스케어",
+   "brand": "쿠퍼비전 렌즈",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "크레이버코퍼레이션",
    "code": "01208007",
    "market": "비상장",
@@ -3514,6 +3667,15 @@
    "brand": "트립비토즈, 여행",
    "annual_only": true,
    "updated": "2026-12-14"
+  },
+  {
+   "name": "티르티르",
+   "code": "01464241",
+   "market": "비상장",
+   "sector": "패션·명품·뷰티",
+   "brand": "티르티르 쿠션",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "티맵모빌리티",
@@ -3750,6 +3912,15 @@
    "updated": "2026-12-30"
   },
   {
+   "name": "플라잉타이거코리아",
+   "code": "01378351",
+   "market": "비상장",
+   "sector": "유통",
+   "brand": "플라잉타이거",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "플레디스엔터테인먼트",
    "code": "01304675",
    "market": "비상장",
@@ -3858,6 +4029,15 @@
    "updated": "2026-12-31"
   },
   {
+   "name": "하이프라자",
+   "code": "00256742",
+   "market": "비상장",
+   "sector": "유통",
+   "brand": "LG전자 베스트샵",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "한국경제신문",
    "code": "00156628",
    "market": "비상장",
@@ -3865,6 +4045,15 @@
    "brand": "한국경제",
    "annual_only": true,
    "updated": "2026-12-23"
+  },
+  {
+   "name": "한국금거래소",
+   "code": "00860350",
+   "market": "비상장",
+   "sector": "유통",
+   "brand": "한국금거래소",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "한국노바티스",
@@ -4002,6 +4191,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "한국알콘",
+   "code": "00306807",
+   "market": "비상장",
+   "sector": "제약·헬스케어",
+   "brand": "알콘 렌즈",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "한국암웨이",
    "code": "00158592",
    "market": "비상장",
@@ -4081,6 +4279,15 @@
    "brand": "처갓집양념치킨",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "한국존슨앤드존슨비전",
+   "code": "01705856",
+   "market": "비상장",
+   "sector": "제약·헬스케어",
+   "brand": "아큐브",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "한국지엠",

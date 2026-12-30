@@ -1,0 +1,101 @@
+{
+ "name": "플라잉타이거코리아",
+ "legal_name": "플라잉타이거코리아",
+ "code": "01378351",
+ "market": "비상장",
+ "sector": "유통",
+ "brand": "플라잉타이거",
+ "basis": "별도",
+ "source": "audit",
+ "fy_end": 12,
+ "updated": "2026-12-31",
+ "annual": [
+  {
+   "p": 2018,
+   "rev": 137.7,
+   "op": 2.0,
+   "ni": 1.6,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2019,
+   "rev": 134.4,
+   "op": -12.1,
+   "ni": -11.8,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2020,
+   "rev": 121.1,
+   "op": -0.0,
+   "ni": 0.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2021,
+   "rev": 115.1,
+   "op": -15.7,
+   "ni": -9.4,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2022,
+   "rev": 118.0,
+   "op": -15.5,
+   "ni": -20.0,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  },
+  {
+   "p": 2023,
+   "rev": 87.0,
+   "op": -43.2,
+   "ni": -66.8,
+   "assets": null,
+   "liab": null,
+   "equity": null,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "_cfs": false
+  }
+ ],
+ "quarterly": [],
+ "reports": {
+  "2018": "전기:20200410002225",
+  "2019": "20200410002225",
+  "2020": "20210413001213",
+  "2021": "20220413001552",
+  "2022": "20230407001687",
+  "2023": "20240409002956"
+ }
+}
