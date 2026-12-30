@@ -1,47 +1,6 @@
 {
- "checked": "2026-12-30 15:23",
- "rerun": [
-  {
-   "workflow": "collect_chart_us.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-30 04:10 UTC 예정)",
-   "reruns_today": 1,
-   "last": "2026-12-30T03:43:42Z",
-   "last_ok": "2026-12-30T03:43:42Z"
-  },
-  {
-   "workflow": "collect_coins.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-30 03:17 UTC 예정)",
-   "reruns_today": 2,
-   "last": "2026-12-29T23:43:40Z",
-   "last_ok": "2026-12-29T23:43:40Z"
-  },
-  {
-   "workflow": "collect_flow.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-30 04:20 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-29T23:56:39Z",
-   "last_ok": "2026-12-29T23:56:39Z"
-  },
-  {
-   "workflow": "collect_fx_kr.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-30 03:23 UTC 예정)",
-   "reruns_today": 0,
-   "last": "2026-12-29T17:24:44Z",
-   "last_ok": "2026-12-29T17:24:44Z"
-  },
-  {
-   "workflow": "collect_us_mcap.yml",
-   "status": "rerun",
-   "why": "예약 실행 빠짐 (12-30 03:40 UTC 예정)",
-   "reruns_today": 1,
-   "last": "2026-12-30T02:54:23Z",
-   "last_ok": "2026-12-30T02:54:23Z"
-  }
- ],
+ "checked": "2026-12-30 15:40",
+ "rerun": [],
  "succeeded": {
   "catalog.yml": "2026-12-30T03:29:21Z",
   "collect.yml": "2026-12-29T22:33:44Z",
@@ -49,9 +8,13 @@
   "collect_anchor_us.yml": "2026-12-30T02:53:00Z",
   "collect_assets.yml": "2026-12-28T08:11:37Z",
   "collect_cash.yml": "2026-12-30T03:43:47Z",
+  "collect_chart_us.yml": "2026-12-30T03:43:42Z",
+  "collect_coins.yml": "2026-12-30T06:39:24Z",
   "collect_divstreak.yml": "2026-12-30T02:11:23Z",
   "collect_econ.yml": "2026-12-30T03:42:11Z",
   "collect_emp.yml": "2026-12-20T22:50:28Z",
+  "collect_flow.yml": "2026-12-30T06:24:19Z",
+  "collect_fx_kr.yml": "2026-12-30T06:40:21Z",
   "collect_global_rank.yml": "2026-12-30T02:59:50Z",
   "collect_holders.yml": "2026-12-30T01:53:48Z",
   "collect_kr5.yml": "2026-12-29T21:44:48Z",
@@ -65,6 +28,7 @@
   "collect_unlisted.yml": "2026-12-30T05:10:05Z",
   "collect_us.yml": "2026-12-29T22:45:21Z",
   "collect_us_ifrs.yml": "2026-12-28T01:38:54Z",
+  "collect_us_mcap.yml": "2026-12-30T06:24:24Z",
   "collect_vc.yml": "2026-12-20T03:10:50Z",
   "data_api.yml": "2026-12-29T21:52:06Z",
   "flow_cum.yml": "2026-12-30T02:51:27Z",
