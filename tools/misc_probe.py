@@ -5,9 +5,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT); os.chdir(ROOT)
 src = zlib.decompress(base64.b64decode(open(os.path.join(ROOT, "tools", "misc_probe_ccu.b64")).read())).decode()
 mod = type(sys)("ccu"); mod.__file__ = os.path.join(ROOT, "collect_chart_us.py"); exec(compile(src, "ccu", "exec"), mod.__dict__)
-MON_PATH = ""
+MON_PATH = mod.IN_MON
 try: mon = json.load(open(MON_PATH)).get("items") or {}
 except Exception as e: mon = {}; print("## MONERR", e)
+e = mod.extend_known("COST", date.today()); print("## EXT", None if not e else (e["d"][-6:], e["w"][-2:]), flush=True)
+print("## YH", (mod.yahoo_bars("COST", "3mo", "1d") or [])[-8:], flush=True)
 out, s = mod.build("COST", mon, date.today())
 print("## SRC", s, flush=True)
 if out:
