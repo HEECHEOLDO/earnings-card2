@@ -1,6 +1,6 @@
 # 돈굴돈굴 카드 목록 — AI 에이전트용 안내
 
-갱신: 2026-12-30 19:28 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
+갱신: 2026-12-31 01:15 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
 사이트: https://heecheoldo.github.io/earnings-card2/
 기계용 전체 자료: https://heecheoldo.github.io/earnings-card2/catalog.json
 
@@ -44,7 +44,7 @@
 출처 — DART
 확인 — 공시된 결산 연도 · 회사별 제공 기간이 다름
 저장 — PNG / CSV
-고를 수 있는 대상: 466개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/unlisted.txt
+고를 수 있는 대상: 536개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/unlisted.txt
 선택 — 기간: 3년 / 2년
 단추: 최근 10년 / 최근 10분기
 
@@ -164,9 +164,9 @@
 출처 — 카드별 출처
 확인 — 선택한 카드의 출처와 자료 기준일 확인
 저장 — PNG
-카드 166장 → 아래 "인포그래픽 카드 전체"
+카드 174장 → 아래 "인포그래픽 카드 전체"
 
-## 인포그래픽 카드 전체 (166장, 묶음별)
+## 인포그래픽 카드 전체 (174장, 묶음별)
 
 ### [한국 증시]
 - 한국 증시 지도 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=treemap
@@ -409,6 +409,16 @@
     · S&P 500 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=missed&o=SPX
     · 나스닥 100 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=missed&o=NDX
 - 같이 움직일까 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=corr
+
+### [기타]
+- 치킨 본사 성적표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=chicken
+- 커피 본사 성적표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=coffee
+- 피자 본사 성적표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=pizza
+- 신문·방송사 성적표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=media
+- 게임 회사 성적표 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=games
+- 저가 커피 레이스 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=cheapcoffee
+- 하이브 레이블 매출 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=hybelabels
+- 소속사 매출 레이스 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=labelrace
 
 ### [웹 점유율]
 - AI 챗봇 점유율 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=scai
