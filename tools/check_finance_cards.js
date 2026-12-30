@@ -20,7 +20,7 @@ const windowMock = {
   __vcFoot() {},
   CardTheme: { isDark: () => true, raw: (fn) => fn },
 };
-for (const part of ['stories', 'stories-draw', 'finance', 'finance-draw']) {
+for (const part of ['stories', 'stories-draw', 'series', 'series-draw', 'finance', 'finance-draw']) {
   const src = fs.readFileSync(file('assets/scripts/infographic-' + part + '.js'), 'utf8');
   require('node:vm').runInNewContext(src, { window: windowMock });
 }
@@ -51,7 +51,41 @@ async function run() {
     windowMock.__vc[res.fn](ctx, res.o);
     assert(text.length > 1 && !text.some((t) => /undefined|null|Infinity|NaN|\d\.\d\d/.test(t)), id);
   }
-  assert.equal(seen.size, 183);
+  assert.equal(seen.size, 399);
+  const series = windowMock.FinanceSeries.list;
+  assert.equal(series.length, 216);
+  assert.equal(new Set(series.map(r => r.draft)).size, 216);
+  // 교차검증에서 종가 차이가 있던 두 지수는 월말 비교에만 쓴다.
+  for (const spec of series) {
+    assert(!spec.keys.includes('KOSPI200'));
+    if (spec.keys.some(c => c === 'SOX' || c === 'RUT')) assert([13,19].includes(spec.kind));
+  }
+  const record = async (draft, file, edit) => {
+    const spec = series.find(r => r.draft === draft);
+    const out = await setup(name => {
+      const d = read(name);
+      if (name === './data/' + file + '.json') edit(d);
+      return d;
+    }).build(spec.code);
+    return out.o.series;
+  };
+  const latest = d => d.annual.find(r=>r.p===2025);
+  for (const [draft,file,mutate] of [
+    [1,'unlisted/01917211',d=>latest(d)._cfs=true],
+    [1,'unlisted/01917211',d=>latest(d).op=null],
+    [1,'unlisted/01917211',d=>delete d.reports['2025']],
+    [49,'005930',d=>d.quarterly.find(r=>r.y===2025).op+=10],
+    [73,'005930',d=>latest(d).dps_adj=null],
+    [85,'cash',d=>d.items['005930'].fs='OFS'],
+    [97,'flow/AAPL',d=>d.rev+=100],
+    [109,'us/AMZN',d=>d.currency='KRW'],
+    [145,'chart/idx/KOSPI',d=>d.d.splice(-45,0,d.d.at(-45))],
+    [169,'chart/idx/KOSDAQ',d=>d.d.splice(-45,1)]
+  ]) await assert.rejects(record(draft,file,mutate));
+  const changed = await record(1,'unlisted/01917211',d=>latest(d).op+=1);
+  assert.equal(changed.v[1][0],latest(read('data/unlisted/01917211.json')).op+1);
+  const zero = await record(73,'005930',d=>latest(d).dps_adj=0);
+  assert.equal(zero.v.at(-1),0);
   const {quote, won} = windowMock.FinanceCards;
   const ref = Date.parse('2026-12-23T01:00:00Z');
   const fx = quote({rates:{'2026-12-22': 1300, '2026-12-24': 1400}}, ref);

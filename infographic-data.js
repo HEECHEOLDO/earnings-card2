@@ -2306,7 +2306,7 @@
     if (!ONLY && window.HistoryCards) window.HistoryCards.install({ cards: CARDS, menu: GRP, read: JJ, img: img, titlesById: TITLE });
     if (!ONLY && window.InvestmentCards) window.InvestmentCards.install({ cards: CARDS, menu: GRP, read: JJ, img: img, market: D, titlesById: TITLE });
     if (!ONLY && window.FinanceCards) window.FinanceCards.install({ cards: CARDS, menu: GRP, read: JJ, img: img });
-    var library;
+    var library, gallery;
     if (!ONLY && window.FinanceLibrary) {
       library = window.FinanceLibrary.mount({
         build: CARDS.find(function (c) { return c.id === 'finance'; }).build,
@@ -2339,7 +2339,7 @@
     });
     // 검색 목록의 단추만 센다. 경제 지표 색인과 시세는 어느 쪽이 먼저 도착해도 된다.
     var sourceReady = false;
-    function listed(b) { return b.style.display !== 'none'; }
+    function listed(b) { return !b.hidden && b.style.display !== 'none'; }
     function showCount() {
       if (!sourceReady || ONLY) return;
       var count = Array.prototype.filter.call(bar.querySelectorAll('button[data-k]'), listed).length;
@@ -2361,24 +2361,41 @@
       var hi = -1, shown = [];
       var esc = function (t) { return String(t).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); };
       function norm(t) {
-        return String(t).normalize('NFKC').toLowerCase().replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]+/g, '');
+        return String(t).normalize('NFC').toLowerCase().replace(/[^a-z0-9가-힣ㄱ-ㅎㅏ-ㅣ]+/g, '');
       }
       var synonyms = {삼전:'삼성전자', 하닉:'하이닉스', 구글:'알파벳', google:'알파벳',
         애플:'AAPL', apple:'AAPL', 마이크로소프트:'MSFT', 엔비디아:'NVDA', 현대자동차:'현대차',
         sk하닉:'하이닉스', 코카콜라:'KO', 맥날:'맥도날드', 스벅:'스타벅스'};
       var detail = (window.FinanceCards ? window.FinanceCards.list : []).map(function (r) {
         return { id:'finance', code:r.code, n:r.label, title:r.title, sub:r.sub, ic:'', g:r.topic,
-          t:r.terms + (r.ref ? ' 신규 새카드 ' : ''), keys:r.keys };
+          t:r.terms + ' ' + r.keys.join(' ') + (r.series ? ' 신규 새카드 ' : ''), keys:r.keys };
       });
       detail.sort(function (a,b) { return Number(+b.code >= 154) - Number(+a.code >= 154); });
       function match(x, words, whole) {
         var main = norm(x.n + ' ' + x.g + ' ' + (x.t || ''));
         if (x.code && /^\d{1,3}$/.test(whole) && +x.code === +whole) return true;
-        if (/^\d{6}$/.test(whole) && x.keys) return x.keys.includes(whole);
+        if (/^\d{6}(?:\d{2})?$/.test(whole) && x.keys) return x.keys.includes(whole);
         return main.includes(whole) || words.every(function (w) {
           var alias = synonyms[w];
-          return main.includes(w) || (alias && (x.keys?.includes(alias) ||
+          return main.includes(w) || window.DGSearch?.query(w)(main) || (alias && (x.keys?.includes(alias) ||
             (!/^[A-Z]/.test(alias) && main.includes(norm(alias)))));
+        });
+      }
+      if (library && window.InfographicGallery) {
+        gallery = window.InfographicGallery.mount({
+          library:library,
+          match:function(r,q){ return match(r,q.trim().split(/\s+/).map(norm).filter(Boolean),norm(q)); },
+          select:function(r){ if (r.code) sel.finance=r.code; pick(r.id); },
+          other:function(){return items().filter(function(r){return r.id!=='finance';}).map(function(r){
+            r.key='card:'+r.id;
+            r.group=/배당|현금|부채/.test(r.n)?'배당·현금':/증시|역사|시장/.test(r.g)?'시장 기록':
+              /실적/.test(r.g)?'기업 실적':/생활|앱 사용/.test(r.g)?'생활 속 기업':/라이벌|비교/.test(r.n)?'기업 라이벌':'기타';
+            return r;
+          });},
+          build:function(r){
+            var c=CARDS.find(function(c){return c.id===r.id;}), opts=optsOf(c);
+            return c.build(r.code || (opts && opts.length ? opts[0][0] : undefined));
+          }
         });
       }
       function close() {
@@ -2480,7 +2497,7 @@
         function norm(s) { return String(s).toLowerCase().replace(/[\s·.,()&-]/g, ''); }
         function open() {
           var w = norm(q.value), pool = mk === 'all' ? list : list.filter(function (o) { return o[0].slice(0, 3) === mk; });
-          var rk = function (o) { var n = norm(o[1]); return n.indexOf(w) === 0 ? 0 : n.indexOf(w) >= 0 ? 1 : o[0].slice(3).toLowerCase().indexOf(w) === 0 ? 2 : norm(o[2] || '').indexOf(w) >= 0 || norm(o[3] || '').indexOf(w) >= 0 ? 3 : 9; };
+          var rk = function (o) { var n = norm(o[1]); return n.indexOf(w) === 0 ? 0 : n.indexOf(w) >= 0 ? 1 : o[0].slice(3).toLowerCase().indexOf(w) === 0 ? 2 : norm(o[2] || '').indexOf(w) >= 0 || norm(o[3] || '').indexOf(w) >= 0 ? 3 : window.DGSearch?.query(w)(o.join(' ')) ? 4 : 9; };
           items = w ? pool.filter(function (o) { return rk(o) < 9; }).sort(function (a, b) { return rk(a) - rk(b); }) : pool;
           items = items.slice(0, 300);
           var html = '<div class="head">' + (w ? items.length.toLocaleString() + '곳 일치' : MK[mk] + ' ' + pool.length.toLocaleString() + '곳 · 이름이나 코드를 입력해 보세요') + '</div>';
@@ -2542,7 +2559,7 @@
         if (r.o.ans == null) r.o.ans = r.o.h1;   // 만든 쪽이 쓴 '답' 문장 (제목은 질문형으로 바뀌어도 남겨 둔다 — 시안의 답 줄)
         r.o.kicker = ''; r.o.h1 = ed ? ed.h : sv || r.auto.h; r.o.src = ed ? ed.src : r.auto.src; last.key = key; last.skey = skey(id, list);
         fillInputs();
-        draw(); $('c-hint').textContent = r.info || c.name + ' · 최신 자료로 방금 다시 계산했어요. 제목과 왼쪽 아래 글은 직접 고칠 수 있어요.';
+        draw(); if (gallery) gallery(id,sel[id]); $('c-hint').textContent = r.info || c.name + ' · 최신 자료로 방금 다시 계산했어요. 제목과 왼쪽 아래 글은 직접 고칠 수 있어요.';
       }).catch(function (e) {
         if (cur !== id || key !== keyOf()) return;
         cv.parentElement.classList.add('no-data');

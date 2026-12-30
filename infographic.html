@@ -76,6 +76,20 @@
   .pick>b{width:100%}
   .pick small{padding-left:0}
   #kinds{flex-direction:column;gap:8px!important;width:100%}
+  #ig-actions:not([hidden]),#ig-gallery:not([hidden]){width:100%;display:grid;gap:8px}
+  #ig-actions{grid-template-columns:1.3fr 1fr}
+  #ig-actions[hidden],#ig-other-star[hidden],#ig-gallery[hidden]{display:none}
+  #ig-actions .chip,#ig-other-star,#ig-gallery .chip{min-height:44px;font-size:14px}
+  #ig-toggle[aria-expanded=true],#ig-other-star[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+  #ig-gallery{grid-template-columns:minmax(0,1fr);padding:6px 0}
+  #ig-gallery #ig-reset{flex:0 0 72px}
+  #ig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 7px}
+  #ig-grid:empty{display:none}
+  #ig-grid button{font:inherit;font-size:12px;color:var(--text);cursor:pointer;background:none;border:none;padding:0;align-self:start;word-break:keep-all;overflow-wrap:anywhere;line-height:1.45}
+  #ig-grid button div{aspect-ratio:4/5;display:grid;place-items:center;border-radius:6px;overflow:hidden;background:var(--surface);margin-bottom:5px}
+  #ig-grid button[aria-pressed=true] div,#ig-grid button:hover div{outline:2px solid var(--accent)}
+  #ig-grid button[data-new] span:before{content:"신규";display:block;font-size:11px;color:var(--accent-text);font-weight:700}
+  #ig-grid canvas{display:block;width:100%;height:auto}
   #finance-open{min-height:44px}
   #opts.finance-options ~ small{display:none}
   #finance-open[hidden],#finance-credit[hidden]{display:none}
@@ -246,7 +260,7 @@
 </style>
 <script src="./card-theme.js?v=1215a"></script>
 <script src="./ul-title.js?v=1228fashion"></script>
-<link rel="stylesheet" href="./assets/styles/navigation.css?v=1">
+<link rel="stylesheet" href="./assets/styles/navigation.css?v=2">
 </head>
 <body>
 <div class="shell">
@@ -319,7 +333,21 @@
   <div class="pick">
     <b style="width:100%">인포그래픽</b>
     <div class="igsearch"><input type="search" id="igq" role="combobox" aria-controls="igsug" aria-autocomplete="list" aria-expanded="false" enterkeyhint="search" placeholder="카드·회사명으로 찾기 (눌러서 전체 보기)" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="인포그래픽 카드 찾기"><ul id="igsug" role="listbox"></ul></div>
-    <button type="button" class="chip" hidden id="finance-open">기업 재무 183장 보기 ›</button>
+    <div id="ig-actions" hidden>
+      <button type="button" class="chip" id="ig-toggle" aria-controls="ig-gallery" aria-expanded="false">▦ 카드 모아보기</button>
+      <button type="button" class="chip" id="ig-random">랜덤 추천</button>
+    </div>
+    <section id="ig-gallery" class="finance-options" aria-label="카드 모아보기" hidden>
+      <div class="lib-actions">
+        <select id="ig-mode" aria-label="보관 기준"><option value="">전체</option><option value="new">신규</option><option value="stars">즐겨찾기</option><option value="recent">최근 사용</option></select>
+        <select id="ig-cat" aria-label="카드 분류"><option value="">모든 주제</option><option>생활 속 기업</option><option>기업 라이벌</option><option>기업 실적</option><option>배당·현금</option><option>시장 기록</option><option>기타</option></select>
+      </div>
+      <div class="igsearch lib-actions"><input id="ig-filter" type="search" placeholder="기업·브랜드·주제 검색" aria-label="모음 안에서 검색"><button type="button" id="ig-reset" class="chip">초기화</button></div>
+      <div class="finance-nav"><button class="chip" type="button" id="ig-prev">‹ 이전</button><span id="ig-count" role="status"></span><button type="button" class="chip" id="ig-next">다음 ›</button></div>
+      <div id="ig-grid"></div>
+    </section>
+    <button type="button" class="chip" hidden id="ig-other-star">☆ 즐겨찾기</button>
+    <button type="button" class="chip" hidden id="finance-open">기업 재무 보기 ›</button>
     <div class="presets" id="kinds" role="group" aria-label="인포그래픽 종류" style="display:flex;flex-wrap:wrap;gap:6px"></div>
     <div id="opts" role="group" aria-label="세부 선택" hidden></div>
     <section id="lib-tools" hidden aria-label="기업 재무 카드 보관함">
@@ -378,11 +406,15 @@
 <script src="./assets/scripts/infographic-studies.js?v=1222i"></script>
 <script src="./assets/scripts/infographic-stories.js?v=1226b"></script>
 <script src="./assets/scripts/infographic-stories-draw.js?v=1226b"></script>
-<script src="./assets/scripts/infographic-finance.js?v=1226a"></script>
-<script src="./assets/scripts/infographic-finance-draw.js?v=1226a"></script>
-<script src="./assets/scripts/infographic-library.js?v=1223krw"></script>
-<script src="./infographic-data.js?v=1227annual"></script>
+<script src="./assets/scripts/infographic-series.js?v=1230a"></script>
+<script src="./assets/scripts/infographic-series-draw.js?v=1230a"></script>
+<script src="./assets/scripts/infographic-finance.js?v=1230a"></script>
+<script src="./assets/scripts/infographic-finance-draw.js?v=1230a"></script>
+<script src="./assets/scripts/infographic-library.js?v=1230a"></script>
+<script src="./assets/scripts/infographic-gallery.js?v=1230a"></script>
+<script src="./infographic-data.js?v=1230a"></script>
 <script src="./health.js?v=1221r" defer></script>
 <script src="./card-ratio.js?v=1223preview"></script>
+<script src="./assets/scripts/site-search.js?v=1230a" defer></script>
 </body>
 </html>

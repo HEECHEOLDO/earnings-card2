@@ -1,7 +1,7 @@
 // 기업 재무 카드. 화면 미리보기와 모든 해상도의 PNG가 같은 좌표와 계산식을 사용한다.
 (function () {
   'use strict';
-  function draw(x, { id, keys, names, D, img, year, fx, quarter, h1, src, paintBack, story }) {
+  function draw(x, { id, keys, names, D, img, year, fx, quarter, h1, src, paintBack, story, series }) {
     const k = keys[0],
       pool = keys;
     const dark = window.CardTheme.isDark();
@@ -17,7 +17,7 @@
       (id >= 35 && id <= 54) ||
       (id >= 95 && id <= 104) ||
       (id >= 115 && id <= 124);
-    const logo = branded ? img[k] : null;
+    const logo = (branded || (series && keys.length===1 && img[k])) ? img[k] : null;
     // 4:5는 기존 안전 여백을 유지한다. 가로 저장은 CardRatio의 실제 오른쪽 경계로 두 열을 나눈다.
     if (x.__cardR > 980) {
       const wide = x.__cardAR > 1.6;
@@ -74,6 +74,7 @@
       x.restore();
     }
     function paint() {
+      if (series) return window.FinanceSeries.paint(x,series,keys,img,dark);
       if (story) return window.FinanceStories.paint(x, story, img, dark);
       const [W, G, L, B, O, Y, M, V, P, F] = dark
           ? [

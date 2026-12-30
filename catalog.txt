@@ -1,6 +1,6 @@
 # 돈굴돈굴 카드 목록 — AI 에이전트용 안내
 
-갱신: 2026-12-30 12:30 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
+갱신: 2026-12-30 19:28 KST (매일 자동 갱신 · 새 회사·새 카드가 생기면 여기도 바뀜)
 사이트: https://heecheoldo.github.io/earnings-card2/
 기계용 전체 자료: https://heecheoldo.github.io/earnings-card2/catalog.json
 
@@ -44,7 +44,7 @@
 출처 — DART
 확인 — 공시된 결산 연도 · 회사별 제공 기간이 다름
 저장 — PNG / CSV
-고를 수 있는 대상: 454개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/unlisted.txt
+고를 수 있는 대상: 466개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/unlisted.txt
 선택 — 기간: 3년 / 2년
 단추: 최근 10년 / 최근 10분기
 
@@ -55,7 +55,7 @@
 출처 — DART 또는 SEC
 확인 — 보고서 기간 · 누적 여부와 통화 확인
 저장 — PNG / MP4 / GIF
-고를 수 있는 대상: 3,996개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/flow.txt
+고를 수 있는 대상: 3,997개 → 전체 목록: https://heecheoldo.github.io/earnings-card2/catalog/flow.txt
 
 ### 5. 주가 추이 — https://heecheoldo.github.io/earnings-card2/price.html
 만드는 카드: 종목·지수·코인 주가 선 그래프 (올해·1개월~10년). 여러 종목 비교 가능. 한·미 5대 지수는 선 그래프와 수익률 가로 막대 선택. 영상은 단일 종목만.
@@ -98,7 +98,7 @@
 저장 — PNG / MP4
 선택 — 시장: 코스피 / 코스닥 / 국내 전체 (코스피+코스닥) / 미국 (상장 전체) / 미국 (미국 회사만) / 전 세계 자산 (주식·금·은·코인) / 비상장 (매출 순위)
 선택 — 순위 개수: TOP 10 / TOP 15
-선택 — 강조할 회사: 없음 / 삼성전자 / SK하이닉스 / SK스퀘어 / LG에너지솔루션 / 삼성바이오로직스 / 삼성전기 / 현대차 / 삼성생명 / 셀트리온 / KB금융 / HD현대중공업 / 한화에어로스페이스 / 두산에너빌리티 / LG화학 / NAVER / 삼성SDI / 카카오 / 삼성물산 / 한국전력 / 아모레퍼시픽 / 현대모비스 / POSCO / 현대중공업 / 신한지주 / 기아차 / 국민은행 / 우리금융 / LG필립스LCD / SK텔레콤 / 한국통신공사 / 국민은행 / 담배인삼공사 / 주택은행 / 대우중공업 / 엘지전자 / 데이콤 / 현대건설 / 신한은행 / 조흥은행
+선택 — 강조할 회사: 없음 / 삼성전자 / SK하이닉스 / SK스퀘어 / LG에너지솔루션 / 삼성바이오로직스 / 현대차 / 삼성전기 / 셀트리온 / 삼성생명 / KB금융 / HD현대중공업 / 한화에어로스페이스 / 두산에너빌리티 / LG화학 / NAVER / 삼성SDI / 카카오 / 삼성물산 / 한국전력 / 아모레퍼시픽 / 현대모비스 / POSCO / 현대중공업 / 신한지주 / 기아차 / 국민은행 / 우리금융 / LG필립스LCD / SK텔레콤 / 한국통신공사 / 국민은행 / 담배인삼공사 / 주택은행 / 대우중공업 / 엘지전자 / 데이콤 / 현대건설 / 신한은행 / 조흥은행
 단추: 1995 / 1996 / 1997 / 1998 / 1999 / 2000 / 2001 / 2002 / 2003 / 2004 / 2005 / 2006 / 2007 / 2008 / 2009 / 2010 / 2011 / 2012 / 2013 / 2014 / 2015 / 2016 / 2017 / 2018 / 2019 / 2020 / 2021 / 2022 / 2023 / 2024 / 2025 / 현재
 
 ### 10. 시가총액 — https://heecheoldo.github.io/earnings-card2/mcap.html
@@ -724,6 +724,222 @@
     · 181 · 2015년 말에 샀다면 · 매수가 대비 2025년 세전 배당금 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=181
     · 182 · 배당왕의 인상 속도 · 5년간 주당 배당금 연평균 증가율 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=182
     · 183 · 같은 3년, 다른 궤적 · 4개사 연간 영업이익 추이 — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=183
+    · 184 · 요아정 vs 이삭토스트 · 운영사 매출과 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=184
+    · 185 · 한솥 vs 엽떡 · 운영사 매출과 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=185
+    · 186 · 벤츠 vs BMW · 운영사 매출과 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=186
+    · 187 · 샤넬 vs 루이비통 · 운영사 매출과 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=187
+    · 188 · 런던베이글 vs 설빙 · 운영사 매출과 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=188
+    · 189 · 스타벅스 vs 메가커피 · 운영사 매출과 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=189
+    · 190 · 맥도날드 vs 버거킹 · 운영사 매출과 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=190
+    · 191 · 공차 vs 맘스터치 · 운영사 매출과 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=191
+    · 192 · 두산 vs 롯데 야구단 · 운영사 매출과 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=192
+    · 193 · 여기어때 vs 당근 · 운영사 매출과 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=193
+    · 194 · 배민 vs 쿠팡이츠 · 운영사 매출과 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=194
+    · 195 · 매머드 vs 텐퍼센트 · 운영사 매출과 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=195
+    · 196 · 커피 본사 3곳 · 매출 1만 원당 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=196
+    · 197 · 간식 브랜드 3곳 · 매출 1만 원당 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=197
+    · 198 · 명품 한국법인 3곳 · 매출 1만 원당 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=198
+    · 199 · 버거 한국법인 3곳 · 매출 1만 원당 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=199
+    · 200 · 치킨 운영사 3곳 · 매출 1만 원당 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=200
+    · 201 · 수입차 한국법인 3곳 · 매출 1만 원당 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=201
+    · 202 · 야구단 법인 3곳 · 매출 1만 원당 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=202
+    · 203 · 생활·취미 기업 3곳 · 매출 1만 원당 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=203
+    · 204 · 게임과 영상 3곳 · 매출 1만 원당 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=204
+    · 205 · 한 끼 브랜드 3곳 · 매출 1만 원당 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=205
+    · 206 · 음료 기업 3곳 · 매출 1만 원당 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=206
+    · 207 · 운동화와 모자 3곳 · 매출 1만 원당 영업이익은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=207
+    · 208 · 한국맥도날드 · 영업이익이 가장 컸던 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=208
+    · 209 · 교보문고 · 영업이익이 가장 컸던 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=209
+    · 210 · 당근 · 영업이익이 가장 컸던 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=210
+    · 211 · 배스킨·던킨 운영사 · 영업이익이 가장 컸던 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=211
+    · 212 · 스타벅스코리아 · 영업이익이 가장 컸던 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=212
+    · 213 · 다이소 · 영업이익이 가장 컸던 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=213
+    · 214 · 올리브영 · 영업이익이 가장 컸던 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=214
+    · 215 · 배달의민족 운영사 · 영업이익이 가장 컸던 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=215
+    · 216 · 넥슨코리아 · 영업이익이 가장 컸던 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=216
+    · 217 · 메가커피 본사 · 영업이익이 가장 컸던 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=217
+    · 218 · 공차코리아 · 영업이익이 가장 컸던 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=218
+    · 219 · 넷플릭스코리아 · 영업이익이 가장 컸던 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=219
+    · 220 · 삼성전자 vs SK하이닉스 · 4년 새 영업이익률 격차는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=220
+    · 221 · 현대차 vs 기아 · 4년 새 영업이익률 격차는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=221
+    · 222 · 네이버 vs 카카오 · 4년 새 영업이익률 격차는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=222
+    · 223 · 삼양식품 vs 농심 · 4년 새 영업이익률 격차는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=223
+    · 224 · JYP vs SM · 4년 새 영업이익률 격차는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=224
+    · 225 · 아모레퍼시픽 vs LG생활건강 · 4년 새 영업이익률 격차는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=225
+    · 226 · 엔씨소프트 vs 넷마블 · 4년 새 영업이익률 격차는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=226
+    · 227 · KT&G vs 오리온 · 4년 새 영업이익률 격차는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=227
+    · 228 · SK텔레콤 vs KT · 4년 새 영업이익률 격차는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=228
+    · 229 · LG이노텍 vs 삼성전기 · 4년 새 영업이익률 격차는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=229
+    · 230 · 크래프톤 vs 엔씨소프트 · 4년 새 영업이익률 격차는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=230
+    · 231 · HD현대일렉트릭 vs LS일렉트릭 · 4년 새 영업이익률 격차는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=231
+    · 232 · 삼성전자의 분기 실적 · 매출과 영업이익, 언제가 최대? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=232
+    · 233 · SK하이닉스의 분기 실적 · 매출과 영업이익, 언제가 최대? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=233
+    · 234 · 포스코홀딩스의 분기 실적 · 매출과 영업이익, 언제가 최대? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=234
+    · 235 · SM의 분기 실적 · 매출과 영업이익, 언제가 최대? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=235
+    · 236 · 삼양식품의 분기 실적 · 매출과 영업이익, 언제가 최대? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=236
+    · 237 · 농심의 분기 실적 · 매출과 영업이익, 언제가 최대? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=237
+    · 238 · 현대차의 분기 실적 · 매출과 영업이익, 언제가 최대? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=238
+    · 239 · 기아의 분기 실적 · 매출과 영업이익, 언제가 최대? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=239
+    · 240 · 빙그레의 분기 실적 · 매출과 영업이익, 언제가 최대? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=240
+    · 241 · 현대모비스의 분기 실적 · 매출과 영업이익, 언제가 최대? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=241
+    · 242 · 삼성전기의 분기 실적 · 매출과 영업이익, 언제가 최대? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=242
+    · 243 · 하이트진로의 분기 실적 · 매출과 영업이익, 언제가 최대? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=243
+    · 244 · JYP 매출 두 배 · 첫해 매출의 두 배를 넘은 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=244
+    · 245 · 삼양식품 매출 두 배 · 첫해 매출의 두 배를 넘은 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=245
+    · 246 · SK하이닉스 매출 두 배 · 첫해 매출의 두 배를 넘은 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=246
+    · 247 · 네이버 매출 두 배 · 첫해 매출의 두 배를 넘은 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=247
+    · 248 · 기아 매출 두 배 · 첫해 매출의 두 배를 넘은 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=248
+    · 249 · LG이노텍 매출 두 배 · 첫해 매출의 두 배를 넘은 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=249
+    · 250 · SM 매출 두 배 · 첫해 매출의 두 배를 넘은 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=250
+    · 251 · 한미반도체 매출 두 배 · 첫해 매출의 두 배를 넘은 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=251
+    · 252 · 코웨이 매출 두 배 · 첫해 매출의 두 배를 넘은 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=252
+    · 253 · 한국콜마 매출 두 배 · 첫해 매출의 두 배를 넘은 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=253
+    · 254 · LS일렉트릭 매출 두 배 · 첫해 매출의 두 배를 넘은 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=254
+    · 255 · 삼성SDI 매출 두 배 · 첫해 매출의 두 배를 넘은 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=255
+    · 256 · 삼성전자 배당 10년 · 한 주 배당금이 오른 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=256
+    · 257 · SK하이닉스 배당 10년 · 한 주 배당금이 오른 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=257
+    · 258 · 현대차 배당 10년 · 한 주 배당금이 오른 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=258
+    · 259 · 기아 배당 10년 · 한 주 배당금이 오른 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=259
+    · 260 · KT&G 배당 10년 · 한 주 배당금이 오른 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=260
+    · 261 · 네이버 배당 10년 · 한 주 배당금이 오른 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=261
+    · 262 · KT 배당 10년 · 한 주 배당금이 오른 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=262
+    · 263 · 농심 배당 10년 · 한 주 배당금이 오른 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=263
+    · 264 · 포스코홀딩스 배당 10년 · 한 주 배당금이 오른 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=264
+    · 265 · LG전자 배당 10년 · 한 주 배당금이 오른 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=265
+    · 266 · 코웨이 배당 10년 · 한 주 배당금이 오른 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=266
+    · 267 · 삼성전기 배당 10년 · 한 주 배당금이 오른 해는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=267
+    · 268 · 삼성전자 현금과 빚 · 작년 말보다 순현금이 얼마나 변했나? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=268
+    · 269 · SK하이닉스 현금과 빚 · 작년 말보다 순현금이 얼마나 변했나? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=269
+    · 270 · 기아 현금과 빚 · 작년 말보다 순현금이 얼마나 변했나? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=270
+    · 271 · LG전자 현금과 빚 · 작년 말보다 순현금이 얼마나 변했나? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=271
+    · 272 · 현대모비스 현금과 빚 · 작년 말보다 순현금이 얼마나 변했나? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=272
+    · 273 · 삼성물산 현금과 빚 · 작년 말보다 순현금이 얼마나 변했나? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=273
+    · 274 · SK텔레콤 현금과 빚 · 작년 말보다 순현금이 얼마나 변했나? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=274
+    · 275 · KT 현금과 빚 · 작년 말보다 순현금이 얼마나 변했나? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=275
+    · 276 · 삼양식품 현금과 빚 · 작년 말보다 순현금이 얼마나 변했나? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=276
+    · 277 · 농심 현금과 빚 · 작년 말보다 순현금이 얼마나 변했나? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=277
+    · 278 · KT&G 현금과 빚 · 작년 말보다 순현금이 얼마나 변했나? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=278
+    · 279 · 하이브 현금과 빚 · 작년 말보다 순현금이 얼마나 변했나? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=279
+    · 280 · 애플 매출 100달러 · 원가를 빼면 얼마나 남을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=280
+    · 281 · 엔비디아 매출 100달러 · 원가를 빼면 얼마나 남을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=281
+    · 282 · 알파벳 매출 100달러 · 원가를 빼면 얼마나 남을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=282
+    · 283 · 마이크로소프트 매출 100달러 · 원가를 빼면 얼마나 남을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=283
+    · 284 · 코카콜라 매출 100달러 · 원가를 빼면 얼마나 남을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=284
+    · 285 · 펩시코 매출 100달러 · 원가를 빼면 얼마나 남을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=285
+    · 286 · 아마존 매출 100달러 · 원가를 빼면 얼마나 남을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=286
+    · 287 · 넷플릭스 매출 100달러 · 원가를 빼면 얼마나 남을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=287
+    · 288 · 메타 매출 100달러 · 원가를 빼면 얼마나 남을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=288
+    · 289 · AMD 매출 100달러 · 원가를 빼면 얼마나 남을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=289
+    · 290 · 테슬라 매출 100달러 · 원가를 빼면 얼마나 남을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=290
+    · 291 · 코스트코 매출 100달러 · 원가를 빼면 얼마나 남을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=291
+    · 292 · 아마존 vs 메타 · 두 회사 매출과 영업이익의 몫은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=292
+    · 293 · 코카콜라 vs 펩시코 · 두 회사 매출과 영업이익의 몫은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=293
+    · 294 · 맥도날드 vs 넷플릭스 · 두 회사 매출과 영업이익의 몫은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=294
+    · 295 · 알파벳 vs 메타 · 두 회사 매출과 영업이익의 몫은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=295
+    · 296 · 테슬라 vs AMD · 두 회사 매출과 영업이익의 몫은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=296
+    · 297 · 존슨앤드존슨 vs 일라이릴리 · 두 회사 매출과 영업이익의 몫은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=297
+    · 298 · 머크 vs 화이자 · 두 회사 매출과 영업이익의 몫은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=298
+    · 299 · 버라이즌 vs AT&T · 두 회사 매출과 영업이익의 몫은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=299
+    · 300 · 도미노피자 vs 치폴레 · 두 회사 매출과 영업이익의 몫은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=300
+    · 301 · 마스터카드 vs IBM · 두 회사 매출과 영업이익의 몫은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=301
+    · 302 · 에어비앤비 vs 부킹홀딩스 · 두 회사 매출과 영업이익의 몫은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=302
+    · 303 · 넷플릭스 vs 알파벳 · 두 회사 매출과 영업이익의 몫은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=303
+    · 304 · 삼양식품 1년 vs 3년 · 한 해 영업이익은 3년치의 몇 %? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=304
+    · 305 · 현대로템 1년 vs 3년 · 한 해 영업이익은 3년치의 몇 %? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=305
+    · 306 · 한미반도체 1년 vs 3년 · 한 해 영업이익은 3년치의 몇 %? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=306
+    · 307 · 네이버 1년 vs 3년 · 한 해 영업이익은 3년치의 몇 %? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=307
+    · 308 · SM 1년 vs 3년 · 한 해 영업이익은 3년치의 몇 %? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=308
+    · 309 · 삼성물산 1년 vs 3년 · 한 해 영업이익은 3년치의 몇 %? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=309
+    · 310 · 현대차 1년 vs 3년 · 한 해 영업이익은 3년치의 몇 %? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=310
+    · 311 · 기아 1년 vs 3년 · 한 해 영업이익은 3년치의 몇 %? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=311
+    · 312 · 현대모비스 1년 vs 3년 · 한 해 영업이익은 3년치의 몇 %? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=312
+    · 313 · 농심 1년 vs 3년 · 한 해 영업이익은 3년치의 몇 %? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=313
+    · 314 · 삼성전기 1년 vs 3년 · 한 해 영업이익은 3년치의 몇 %? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=314
+    · 315 · LG전자 1년 vs 3년 · 한 해 영업이익은 3년치의 몇 %? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=315
+    · 316 · 알파벳의 매출 기록 · 매출이 줄어든 해가 있었을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=316
+    · 317 · 메타의 매출 기록 · 매출이 줄어든 해가 있었을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=317
+    · 318 · 아마존의 매출 기록 · 매출이 줄어든 해가 있었을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=318
+    · 319 · 넷플릭스의 매출 기록 · 매출이 줄어든 해가 있었을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=319
+    · 320 · 테슬라의 매출 기록 · 매출이 줄어든 해가 있었을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=320
+    · 321 · 코카콜라의 매출 기록 · 매출이 줄어든 해가 있었을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=321
+    · 322 · 펩시코의 매출 기록 · 매출이 줄어든 해가 있었을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=322
+    · 323 · 맥도날드의 매출 기록 · 매출이 줄어든 해가 있었을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=323
+    · 324 · 인텔의 매출 기록 · 매출이 줄어든 해가 있었을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=324
+    · 325 · AMD의 매출 기록 · 매출이 줄어든 해가 있었을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=325
+    · 326 · 일라이릴리의 매출 기록 · 매출이 줄어든 해가 있었을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=326
+    · 327 · 화이자의 매출 기록 · 매출이 줄어든 해가 있었을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=327
+    · 328 · 코스피 월별 성적표 · 가장 좋았던 달과 나빴던 달은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=328
+    · 329 · 코스닥 월별 성적표 · 가장 좋았던 달과 나빴던 달은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=329
+    · 330 · S&P 500 월별 성적표 · 가장 좋았던 달과 나빴던 달은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=330
+    · 331 · 나스닥 월별 성적표 · 가장 좋았던 달과 나빴던 달은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=331
+    · 332 · 다우지수 월별 성적표 · 가장 좋았던 달과 나빴던 달은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=332
+    · 333 · 필라델피아 반도체 월별 성적표 · 가장 좋았던 달과 나빴던 달은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=333
+    · 334 · 닛케이225 월별 성적표 · 가장 좋았던 달과 나빴던 달은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=334
+    · 335 · 항셍지수 월별 성적표 · 가장 좋았던 달과 나빴던 달은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=335
+    · 336 · 나스닥100 월별 성적표 · 가장 좋았던 달과 나빴던 달은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=336
+    · 337 · 러셀2000 월별 성적표 · 가장 좋았던 달과 나빴던 달은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=337
+    · 338 · 상하이종합 월별 성적표 · 가장 좋았던 달과 나빴던 달은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=338
+    · 339 · 코스피 최대 낙폭 · 고점에서 얼마나 밀렸을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=339
+    · 340 · 코스닥 최대 낙폭 · 고점에서 얼마나 밀렸을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=340
+    · 341 · S&P 500 최대 낙폭 · 고점에서 얼마나 밀렸을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=341
+    · 342 · 나스닥 최대 낙폭 · 고점에서 얼마나 밀렸을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=342
+    · 343 · 다우지수 최대 낙폭 · 고점에서 얼마나 밀렸을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=343
+    · 344 · 닛케이225 최대 낙폭 · 고점에서 얼마나 밀렸을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=344
+    · 345 · 항셍지수 최대 낙폭 · 고점에서 얼마나 밀렸을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=345
+    · 346 · 나스닥100 최대 낙폭 · 고점에서 얼마나 밀렸을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=346
+    · 347 · 상하이종합 최대 낙폭 · 고점에서 얼마나 밀렸을까? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=347
+    · 348 · 코스피 vs 코스닥 · 둘이 같은 방향으로 간 날은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=348
+    · 349 · S&P 500 vs 나스닥 · 둘이 같은 방향으로 간 날은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=349
+    · 350 · S&P 500 vs 다우지수 · 둘이 같은 방향으로 간 날은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=350
+    · 351 · 나스닥100 vs 다우지수 · 둘이 같은 방향으로 간 날은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=351
+    · 352 · 나스닥100 vs 나스닥 · 둘이 같은 방향으로 간 날은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=352
+    · 353 · 야구단 운영사 10곳 · 매출이 가장 큰 곳은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=353
+    · 354 · 야구단 운영사 10곳 · 영업이익 순위는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=354
+    · 355 · 야구단 운영사 10곳 · 매출이 가장 빨리 늘어난 곳은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=355
+    · 356 · 커피 운영사 5곳 · 매출이 가장 큰 곳은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=356
+    · 357 · 커피 운영사 5곳 · 영업이익 순위는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=357
+    · 358 · 커피 운영사 5곳 · 매출이 가장 빨리 늘어난 곳은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=358
+    · 359 · 간식 브랜드 5곳 · 매출이 가장 큰 곳은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=359
+    · 360 · 간식 브랜드 5곳 · 영업이익 순위는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=360
+    · 361 · 간식 브랜드 5곳 · 매출이 가장 빨리 늘어난 곳은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=361
+    · 362 · 해외 브랜드 한국법인 · 매출이 가장 큰 곳은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=362
+    · 363 · 해외 브랜드 한국법인 · 영업이익 순위는? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=363
+    · 364 · 해외 브랜드 한국법인 · 매출이 가장 빨리 늘어난 곳은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=364
+    · 365 · 삼성전자 vs SK하이닉스 · 10년간 영업이익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=365
+    · 366 · 현대차 vs 기아 · 10년간 영업이익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=366
+    · 367 · 네이버 vs 카카오 · 10년간 영업이익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=367
+    · 368 · 삼양식품 vs 농심 · 10년간 영업이익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=368
+    · 369 · JYP vs SM · 10년간 영업이익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=369
+    · 370 · 아모레퍼시픽 vs LG생활건강 · 10년간 영업이익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=370
+    · 371 · SK텔레콤 vs KT · 10년간 영업이익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=371
+    · 372 · LG이노텍 vs 삼성전기 · 10년간 영업이익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=372
+    · 373 · LG전자 vs 현대차 · 10년간 영업이익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=373
+    · 374 · 코카콜라 vs 펩시코 · 10년간 영업이익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=374
+    · 375 · 알파벳 vs 메타 · 10년간 영업이익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=375
+    · 376 · AMD vs 인텔 · 10년간 영업이익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=376
+    · 377 · 코스피 연승과 연패 · 가장 길게 오르고 내린 기간은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=377
+    · 378 · 코스닥 연승과 연패 · 가장 길게 오르고 내린 기간은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=378
+    · 379 · S&P 500 연승과 연패 · 가장 길게 오르고 내린 기간은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=379
+    · 380 · 나스닥 연승과 연패 · 가장 길게 오르고 내린 기간은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=380
+    · 381 · 다우지수 연승과 연패 · 가장 길게 오르고 내린 기간은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=381
+    · 382 · 닛케이225 연승과 연패 · 가장 길게 오르고 내린 기간은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=382
+    · 383 · 항셍지수 연승과 연패 · 가장 길게 오르고 내린 기간은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=383
+    · 384 · 나스닥100 연승과 연패 · 가장 길게 오르고 내린 기간은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=384
+    · 385 · 상하이종합 연승과 연패 · 가장 길게 오르고 내린 기간은? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=385
+    · 386 · 코스피 vs 코스닥 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=386
+    · 387 · S&P 500 vs 나스닥 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=387
+    · 388 · 다우지수 vs S&P 500 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=388
+    · 389 · 나스닥 vs 나스닥100 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=389
+    · 390 · 나스닥100 vs 다우지수 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=390
+    · 391 · S&P 500 vs 러셀2000 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=391
+    · 392 · 필라델피아 반도체 vs 나스닥 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=392
+    · 393 · 코스피 vs S&P 500 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=393
+    · 394 · 코스닥 vs 나스닥 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=394
+    · 395 · 코스피 vs 닛케이225 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=395
+    · 396 · 항셍지수 vs 상하이종합 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=396
+    · 397 · 닛케이225 vs 항셍지수 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=397
+    · 398 · 닛케이225 vs S&P 500 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=398
+    · 399 · 상하이종합 vs 코스피 · 월별 수익률 대결, 몇 대 몇? — https://heecheoldo.github.io/earnings-card2/infographic.html?k=finance&o=399
 
 ## 목록 파일
 - 국내 상장사 (종목코드 · 이름 · 시장 · 실적 카드 주소): https://heecheoldo.github.io/earnings-card2/catalog/kr.txt

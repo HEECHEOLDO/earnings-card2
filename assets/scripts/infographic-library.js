@@ -170,7 +170,7 @@
         progress.textContent = (active ? active+'번 자료' : '환율')+' 확인 필요 · 일부만 저장하지 않았습니다.';
       } finally { busy=false;render(); }
     };
-    return {record, show(code) {
+    return {record, has:code=>favorites.has(code), show(code) {
       current = code;
       $('lib-tools').hidden = !cards.has(code);
       render();

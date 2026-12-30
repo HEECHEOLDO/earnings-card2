@@ -183,7 +183,7 @@
 </style>
 <script src="./card-theme.js?v=1215a"></script>
 <script src="./card-overlay.js?v=1202a"></script>
-<link rel="stylesheet" href="./assets/styles/navigation.css?v=1">
+<link rel="stylesheet" href="./assets/styles/navigation.css?v=2">
 </head>
 <body>
 <div class="shell">
@@ -695,11 +695,11 @@
     function render(q) {
       var F = (F13 && F13.funds) || {}, n = nz(q);
       if (!n) { renderAll(); return; }
-      var byName = [], byHold = [];
+      var byName = [], byHold = [], matches = window.DGSearch?.query(n);
       Object.keys(F).forEach(function (k) {
         var f = F[k], t = nz(f.title) + '|' + nz(f.entity);
-        if (t.indexOf(n) >= 0) { byName.push({ k: k, f: f, pos: t.indexOf(n) }); return; }
-        var h = (f.holdings || []).filter(function (x) { return nz(x.name).indexOf(n) >= 0 || nz(x.raw).indexOf(n) >= 0; })[0];
+        if (t.indexOf(n) >= 0 || (matches && matches(t))) { byName.push({ k: k, f: f, pos: t.indexOf(n)<0?999:t.indexOf(n) }); return; }
+        var h = (f.holdings || []).filter(function (x) { return nz(x.name).indexOf(n) >= 0 || nz(x.raw).indexOf(n) >= 0 || (matches && matches([x.name,x.raw,x.code].join(' '))); })[0];
         if (h) byHold.push({ k: k, f: f, h: h });
       });
       byName.sort(function (a, b) { return a.pos - b.pos || a.f.title.length - b.f.title.length; });
@@ -2355,5 +2355,6 @@
 <script src="./health.js?v=1221r" defer></script>
 <script>window.CARD_RATIO_CAP = 1; window.CARD_RATIO_FLEX = 1;   // 1:1 은 원을 펼치지 않고, 7:5·16:9 는 도넛 왼쪽 + 목록 오른쪽 (drawWideList)</script>
 <script src="./card-ratio.js?v=1223preview"></script>
+<script src="./assets/scripts/site-search.js?v=1230a" defer></script>
 </body>
 </html>

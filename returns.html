@@ -186,7 +186,7 @@
 </style>
 <script src="./card-theme.js?v=1215a"></script>
 <script src="./card-overlay.js?v=1202a"></script>
-<link rel="stylesheet" href="./assets/styles/navigation.css?v=1">
+<link rel="stylesheet" href="./assets/styles/navigation.css?v=2">
 </head>
 <body>
 <div class="shell">
@@ -1752,11 +1752,11 @@
     var list = UNIVERSE[market] || [];
     q = (q || '').trim().toLowerCase();
     if (!q) return list;                       // 빈 칸이면 전체를 보여준다
-    var starts = [], has = [];
+    var starts = [], has = [], matches = window.DGSearch?.query(q);
     for (var i = 0; i < list.length; i++) {
       var it = list[i];
       var hay = (it.name + ' ' + it.code + ' ' + (it.desc || '')).toLowerCase();
-      if (hay.indexOf(q) < 0) continue;
+      if (hay.indexOf(q) < 0 && !(matches && matches(hay))) continue;
       if (it.name.toLowerCase().indexOf(q) === 0 || it.code.toLowerCase().indexOf(q) === 0) starts.push(it);
       else has.push(it);
     }
@@ -1955,5 +1955,6 @@
 <script>window.CARD_RATIO_BIGTITLE = false; window.CARD_RATIO_TB = 230;</script>
 <script src="./card-ratio.js?v=1223preview"></script>
 <script src="./card-video.js?v=1130a"></script>
+<script src="./assets/scripts/site-search.js?v=1230a" defer></script>
 </body>
 </html>

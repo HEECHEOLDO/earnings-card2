@@ -52,10 +52,11 @@ const RULES = [
       const ids = await p.evaluate(() => (window.__ig && window.__ig.ids) ? window.__ig.ids() : []);
       const shown = await p.evaluate(() => [...document.querySelectorAll('[data-k]')].filter(e => e.style.display !== 'none').map(e => e.dataset.k));
       if (kind === 'infographic') {
+        const terms = await p.evaluate(() => Object.fromEntries((window.FinanceCards?.list || []).map(r=>[r.code, [r.terms,...r.keys].join(' ')])));
         tab.cards = ids.filter(c => !c[5] && c[0] !== 'sankey' && c[0] !== 'owners' && shown.includes(c[0])).map(c => {
           const o = c[1], labs = c[3], co = o && o.length > 60 && o.some(v => /^(kr|us):/.test(v));
           return { id: c[0], name: c[2], group: c[4] || '기타', url: SITE + 'infographic.html?k=' + c[0],
-            options: !o ? null : co ? (o.some(v => v.startsWith('us:')) ? '국내 o=kr:종목코드 또는 미국 o=us:티커. 회사별 자료 유무 확인' : '국내 o=kr:종목코드. 현금 자료가 있는 비금융사만 지원') : o.map((v, i) => ({ o: v, name: labs[i] || v, url: SITE + 'infographic.html?k=' + c[0] + '&o=' + encodeURIComponent(v) })) };
+            options: !o ? null : co ? (o.some(v => v.startsWith('us:')) ? '국내 o=kr:종목코드 또는 미국 o=us:티커. 회사별 자료 유무 확인' : '국내 o=kr:종목코드. 현금 자료가 있는 비금융사만 지원') : o.map((v, i) => ({ o: v, name: labs[i] || v, terms:c[0]==='finance'?terms[v]:undefined, url: SITE + 'infographic.html?k=' + c[0] + '&o=' + encodeURIComponent(v) })) };
         });
       } else {
         const sk = ids.find(c => c[0] === 'sankey');

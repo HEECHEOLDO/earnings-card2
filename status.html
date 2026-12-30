@@ -175,7 +175,7 @@
   }
 </style>
 <script src="./card-theme.js?v=1215a"></script>
-<link rel="stylesheet" href="./assets/styles/navigation.css?v=1">
+<link rel="stylesheet" href="./assets/styles/navigation.css?v=2">
 </head>
 <body>
 <div class="shell">
@@ -368,9 +368,11 @@
     var levels = {bad:0,warn:1,ok:2};
     function draw() {
       var q = $('filter-text').value.replace(/\s+/g, '').toLowerCase();
+      var matches = window.DGSearch?.query(q);
       var results = srcs.filter(function (s) {
+        var text = [s.name,s.note,s.msg,s.last].join('').replace(/\s+/g,'').toLowerCase();
         return (mode === 'all' || mode === s.status || (mode === 'attention' && s.status !== 'ok')) &&
-          [s.name,s.note,s.msg,s.last].join('').replace(/\s+/g,'').toLowerCase().includes(q);
+          (text.includes(q) || (matches && matches(text)));
       }).sort(function (a,b) { return levels[a.status] - levels[b.status]; });
       $('attention').setAttribute('aria-pressed', String(mode === 'attention'));
       Array.from($('counts').children).forEach(function (b) {
@@ -419,5 +421,6 @@
 })();
 </script>
 <script src="./health.js?v=1221r" defer></script>
+<script src="./assets/scripts/site-search.js?v=1230a" defer></script>
 </body>
 </html>

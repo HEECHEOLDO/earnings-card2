@@ -225,7 +225,7 @@
   .note.on { display:block; }
 </style>
 <script src="./card-theme.js?v=1215a"></script>
-<link rel="stylesheet" href="./assets/styles/navigation.css?v=1">
+<link rel="stylesheet" href="./assets/styles/navigation.css?v=2">
 <body>
 <div class="shell">
 
@@ -1100,6 +1100,7 @@ function setSpan(s){
 
 /* ---------- 검색 ---------- */
 function search(q){
+  var matches = window.DGSearch?.query(q);
   q = (q||'').trim().toLowerCase();
   if (state.scope === 'all') {                       // 전체: 국내·해외를 한꺼번에 — 'kr:코드' / 'us:코드'
     if (!q) return [];
@@ -1109,7 +1110,7 @@ function search(q){
       for (var i = 0; i < S.order.length && hh.length < 60; i++) {
         var c = S.order[i], v = S.items[c];
         if (c.toLowerCase().indexOf(q) === 0 || v.name.toLowerCase().indexOf(q) >= 0
-            || v.disp.toLowerCase().indexOf(q) >= 0 || (v.en && v.en.toLowerCase().indexOf(q) >= 0)) hh.push(m + ':' + c);
+            || v.disp.toLowerCase().indexOf(q) >= 0 || (v.en && v.en.toLowerCase().indexOf(q) >= 0) || (matches && matches([v.name,v.disp,c].join(' ')))) hh.push(m + ':' + c);
       }
     });
     return hh;
@@ -1122,7 +1123,7 @@ function search(q){
     var c = DB.order[i], v = DB.items[c];
     if (c.toLowerCase().indexOf(q) === 0 || v.name.toLowerCase().indexOf(q) >= 0
         || v.disp.toLowerCase().indexOf(q) >= 0
-        || (v.en && v.en.toLowerCase().indexOf(q) >= 0)) hit.push(c);
+        || (v.en && v.en.toLowerCase().indexOf(q) >= 0) || (matches && matches([v.name,v.disp,c].join(' ')))) hit.push(c);
   }
   return hit;
 }
@@ -1373,5 +1374,6 @@ Promise.all([
 </script>
 <script src="./health.js?v=1221r" defer></script>
 <script src="./card-ratio.js?v=1223preview"></script>
+<script src="./assets/scripts/site-search.js?v=1230a" defer></script>
 </body>
 </html>

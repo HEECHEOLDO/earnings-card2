@@ -447,12 +447,12 @@
       q = (q || '').trim().toLowerCase();
       if (state.item && q === state.item.name.toLowerCase()) q = '';
       if (!q) return { q: '', items: LIST };
-      var a = [], b = [], c = [];
+      var a = [], b = [], c = [], matches = window.DGSearch?.query(q);
       LIST.forEach(function (x) {
         var nm = x.name.toLowerCase(), k = x.code;
         if (nm === q || k === q) a.push(x);
         else if (nm.indexOf(q) === 0 || k.indexOf(q) === 0) b.push(x);
-        else if (nm.indexOf(q) >= 0 || k.indexOf(q) >= 0) c.push(x);
+        else if (nm.indexOf(q) >= 0 || k.indexOf(q) >= 0 || (matches && matches(x.name+' '+k))) c.push(x);
       });
       return { q: q, items: a.concat(b, c) };
     }

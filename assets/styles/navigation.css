@@ -16,3 +16,25 @@
   .nav-i svg { display: none; }
   .nav-i { height: 38px; }
 }
+
+/* 검색창은 모달로 열어 긴 이름과 입력 키보드가 카드 위에서 잘리지 않게 한다. */
+#dg-find,#dg-finder button{font:inherit;font-weight:650;color:var(--text);cursor:pointer;border:1px solid var(--border-strong);border-radius:10px;background:var(--surface)}
+#dg-find{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:4px 10px;font-size:13px;margin-right:auto;color:var(--accent-text,var(--text))}
+#dg-finder{box-sizing:border-box;width:min(560px,calc(100% - 20px));max-width:none;max-height:82vh;max-height:82dvh;margin:6vh auto auto;padding:16px;border:1px solid var(--border-strong);border-radius:18px;background:var(--surface,#131b26);color:var(--text);font:inherit}
+#dg-finder[open]{display:flex;flex-direction:column;gap:10px}
+#dg-finder::backdrop{background:rgba(3,9,18,.68)}
+body:has(#dg-finder[open]){overflow:hidden}
+#dg-finder .dg-row{display:flex;gap:6px;align-items:center}
+#dg-finder button{min-height:42px;padding:4px 11px;font-size:14px}
+#dg-finder #dg-query{min-width:0;flex:1;box-sizing:border-box;font:inherit;font-size:16px;color:inherit;border:1px solid var(--border-strong);background:transparent;padding:10px 12px;border-radius:9px;height:46px}
+#dg-scopes button{flex:1;white-space:nowrap;padding:3px 0;font-size:13px}
+#dg-scopes [aria-pressed=true]{background:var(--accent,#478be5);color:#081321;border-color:transparent}
+#dg-note{font-size:13px;color:var(--text-soft)}
+#dg-hits{overflow-y:auto;overscroll-behavior:contain;min-height:0}
+#dg-hits .dg-hit{box-sizing:border-box;display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;font-size:16px;line-height:1.45;text-decoration:none;color:inherit;padding:12px 8px;word-break:keep-all;overflow-wrap:anywhere;border:0;border-radius:0;border-bottom:1px solid var(--border);background:transparent}
+#dg-hits .dg-hit span{font-weight:500;font-size:13px;color:var(--text-soft)}
+#dg-hits .dg-hit:hover,#dg-hits .dg-on{background:var(--pos-soft,#23446b);border-radius:10px}
+@media(max-width:400px){#dg-finder{padding:11px}#dg-finder .dg-row{gap:4px}}
+#health-line #dg-find{order:-1}
+#health-line a[href="./catalog.html"],#health-line a[href="./status.html#updates"]{margin-right:0!important}
+@media(max-width:560px){#health-line:has(#dg-find){column-gap:8px;row-gap:4px}#health-line #dg-find{padding:4px 6px;font-size:12px}}

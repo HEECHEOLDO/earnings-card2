@@ -1072,12 +1072,12 @@
     if (state.item && q === state.item.name.toLowerCase()) q = '';     // 지금 고른 종목 이름이면 전체 보기
     var pool = LIST.filter(inMkt);
     if (!q) return { q: '', items: pool, total: pool.length };
-    var a = [], b = [], c = [];
+    var a = [], b = [], c = [], matches = window.DGSearch?.query(q);
     pool.forEach(function (x) {
       var n = x.name.toLowerCase(), k = x.code.toLowerCase();
       if (n === q || k === q) a.push(x);
       else if (n.indexOf(q) === 0 || k.indexOf(q) === 0) b.push(x);
-      else if (n.indexOf(q) >= 0 || k.indexOf(q) >= 0) c.push(x);
+      else if (n.indexOf(q) >= 0 || k.indexOf(q) >= 0 || (matches && matches(x.name+' '+k))) c.push(x);
     });
     return { q: q, items: a.concat(b, c), total: pool.length };
   }

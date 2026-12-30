@@ -233,7 +233,7 @@
       };
     }),
   );
-  const additions = window.FinanceStories?.list || [];
+  const additions = [...(window.FinanceStories?.list || []), ...(window.FinanceSeries?.list || [])];
   for (const card of additions) {
     let entry = topics.find(([name]) => name === card.topic);
     if (!entry) {
@@ -333,6 +333,7 @@
   async function build(code, read, image, snapshot) {
     const item = list.find((r) => r.code === code);
     ensure(item);
+    if (item.series) return window.FinanceSeries.build(item, read, image);
     if (item.ref) return window.FinanceStories.build(item, read, image);
     const { id, title, sub, keys } = item;
     const kr = keys[0].startsWith('0');
@@ -437,7 +438,7 @@
       const b = document.createElement('button');
       b.className = 'chip';
       b.textContent = step < 0 ? '‹ 이전' : '다음 ›';
-      b.onclick = () => choose(list[(index + step + list.length) % list.length].code);
+      b.onclick = () => choose(entries[(card.selectedIndex + step + entries.length) % entries.length][0]);
       return b;
     }
     nav.append(button(-1), count, button(1));

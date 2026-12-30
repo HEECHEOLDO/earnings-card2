@@ -183,7 +183,7 @@
 <script src="./assets/scripts/earnings-series.js?v=4"></script>
 <script src="./card-theme.js?v=1215a"></script>
 <script src="./assets/scripts/vs-annual.js?v=1224a"></script>
-<link rel="stylesheet" href="./assets/styles/navigation.css?v=1">
+<link rel="stylesheet" href="./assets/styles/navigation.css?v=2">
 </head>
 <body>
 <div class="shell">
@@ -1510,6 +1510,10 @@
     var hit = best(keys.map(function (k) { return PICK[k]; }).filter(function (it) { return it.b.toLowerCase() === lv || (it.us || '').toLowerCase() === lv; }));
     if (!hit) hit = best(keys.filter(function (k) { return k.toLowerCase().indexOf(lv) === 0; }).map(function (k) { return PICK[k]; }));
     if (!hit) hit = best(keys.filter(function (k) { return k.toLowerCase().indexOf(lv) >= 0; }).map(function (k) { return PICK[k]; }));
+    if (!hit && window.DGSearch) {
+      var matches = window.DGSearch.query(v), choices = keys.filter(matches);
+      if (choices.length === 1) hit = PICK[choices[0]];
+    }
     return hit;
   }
   function goCustom() {
@@ -1566,5 +1570,6 @@
 </script>
 <script src="./health.js?v=1221r" defer></script>
 <script src="./card-ratio.js?v=1223preview"></script>
+<script src="./assets/scripts/site-search.js?v=1230a" defer></script>
 </body>
 </html>
