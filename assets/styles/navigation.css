@@ -38,3 +38,11 @@ body:has(#dg-finder[open]){overflow:hidden}
 #health-line #dg-find{order:-1}
 #health-line a[href="./catalog.html"],#health-line a[href="./status.html#updates"]{margin-right:0!important}
 @media(max-width:560px){#health-line:has(#dg-find){column-gap:8px;row-gap:4px}#health-line #dg-find{padding:4px 6px;font-size:12px}}
+
+/* 카드 캔버스를 건드리지 않고 사이트 제목에만 투명 로고를 붙인다. */
+.topbar .brand h1 { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+.topbar .brand h1::before {
+  content:""; width:2em; height:1.45em; flex:none;
+  background:url("../dongul.png") center/136% auto no-repeat;
+  filter:drop-shadow(0 1px 1px #33471670);
+}

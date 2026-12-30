@@ -14,7 +14,9 @@ HEALTH = re.compile(r'<script src="\./health\.js(?:\?[^"]*)?" defer></script>')
 STYLE = re.compile(r'<link rel="stylesheet" href="\./assets/styles/navigation\.css(?:\?[^"]*)?">')
 SEARCH = re.compile(r'<script src="\./assets/scripts/site-search\.js(?:\?[^"]*)?" defer></script>')
 SEARCH_TAG = '<script src="./assets/scripts/site-search.js?v=1230a" defer></script>'
-STYLE_TAG = '<link rel="stylesheet" href="./assets/styles/navigation.css?v=2">'
+ICON = re.compile(r'<link rel="icon" type="image/png" href="\./assets/dongul\.png">')
+ICON_TAG = '<link rel="icon" type="image/png" href="./assets/dongul.png">'
+STYLE_TAG = '<link rel="stylesheet" href="./assets/styles/navigation.css?v=3">'
 HEALTH_TAG = '<script src="./health.js?v=1221r" defer></script>'
 
 
@@ -92,7 +94,7 @@ def render(html, page, menu, tabs):
             raise ValueError(f'{page["id"]}: 실적 하위 메뉴 영역 확인 필요')
         html = SUBNAV.sub(lambda _: earnings_nav(page, tabs), html)
     # 제목·개별 탭 내용은 건드리지 않는다. 공통 파일은 버전이 바뀌어도 한 번만 삽입한다.
-    for pattern, tag, marker in ((HEALTH, HEALTH_TAG, "</body>"), (STYLE, STYLE_TAG, "</head>"), (SEARCH, SEARCH_TAG, "</body>")):
+    for pattern, tag, marker in ((HEALTH, HEALTH_TAG, "</body>"), (STYLE, STYLE_TAG, "</head>"), (ICON, ICON_TAG, "</head>"), (SEARCH, SEARCH_TAG, "</body>")):
         if pattern.search(html):
             html = pattern.sub(tag, html, count=1)
             first = pattern.search(html).end()
