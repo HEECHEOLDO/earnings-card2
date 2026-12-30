@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-29",
- "count": 454,
+ "updated": "2026-12-30",
+ "count": 455,
  "markets": {
-  "비상장": 454
+  "비상장": 455
  },
  "companies": [
   {
@@ -1093,6 +1093,15 @@
    "brand": "반도유보라",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "반도호이스트크레인",
+   "code": "00453503",
+   "market": "비상장",
+   "sector": "기계·장비",
+   "brand": "반도호이스트, 크레인",
+   "annual_only": true,
+   "updated": "2026-12-30"
   },
   {
    "name": "발란",
