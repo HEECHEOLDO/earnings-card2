@@ -1,8 +1,8 @@
 {
  "updated": "2026-12-31",
- "count": 513,
+ "count": 536,
  "markets": {
-  "비상장": 513
+  "비상장": 536
  },
  "companies": [
   {
@@ -166,6 +166,15 @@
    "brand": "구몬, 빨간펜",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "교원구몬",
+   "code": "01503674",
+   "market": "비상장",
+   "sector": "교육",
+   "brand": "구몬학습",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "교원프라퍼티",
@@ -411,6 +420,15 @@
    "updated": "2026-10-23"
   },
   {
+   "name": "뉴스킨코리아",
+   "code": "00233060",
+   "market": "비상장",
+   "sector": "생활용품",
+   "brand": "뉴스킨",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "뉴에라캡코리아",
    "code": "01642256",
    "market": "비상장",
@@ -418,6 +436,15 @@
    "brand": "뉴에라, NEW ERA",
    "annual_only": true,
    "updated": "2026-12-28"
+  },
+  {
+   "name": "니콘이미징코리아",
+   "code": "00584928",
+   "market": "비상장",
+   "sector": "해외 IT·전자",
+   "brand": "니콘 카메라",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "니트로스튜디오",
@@ -573,6 +600,15 @@
    "updated": "2026-10-27"
   },
   {
+   "name": "동아출판",
+   "code": "00694818",
+   "market": "비상장",
+   "sector": "교육",
+   "brand": "동아출판 교과서",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "동원F&B",
    "code": "00340917",
    "market": "비상장",
@@ -616,6 +652,15 @@
    "brand": "두산베어스",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "드롱기코리아",
+   "code": "01212161",
+   "market": "비상장",
+   "sector": "생활가전·렌털",
+   "brand": "드롱기 커피머신",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "디시인사이드",
@@ -717,6 +762,15 @@
    "updated": "2026-10-27"
   },
   {
+   "name": "레고랜드코리아",
+   "code": "01502134",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "레고랜드",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "레고코리아",
    "code": "00120234",
    "market": "비상장",
@@ -724,6 +778,15 @@
    "brand": "레고",
    "annual_only": true,
    "updated": "2026-10-26"
+  },
+  {
+   "name": "레노버글로벌테크놀로지코리아",
+   "code": "01491148",
+   "market": "비상장",
+   "sector": "해외 IT·전자",
+   "brand": "레노버",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "레브잇",
@@ -1149,6 +1212,15 @@
    "updated": "2026-12-09"
   },
   {
+   "name": "미래엔",
+   "code": "00112873",
+   "market": "비상장",
+   "sector": "교육",
+   "brand": "미래엔 교과서",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "미리디",
    "code": "01454387",
    "market": "비상장",
@@ -1165,6 +1237,15 @@
    "brand": "데이브 더 다이버",
    "annual_only": true,
    "updated": "2026-10-26"
+  },
+  {
+   "name": "밀레코리아",
+   "code": "00219538",
+   "market": "비상장",
+   "sector": "생활가전·렌털",
+   "brand": "밀레",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "바디프랜드",
@@ -1354,6 +1435,15 @@
    "brand": "잡플래닛, 잡코리아",
    "annual_only": true,
    "updated": "2026-12-14"
+  },
+  {
+   "name": "브리타코리아",
+   "code": "01697788",
+   "market": "비상장",
+   "sector": "생활가전·렌털",
+   "brand": "브리타 정수기",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "브이씨엔씨",
@@ -1806,6 +1896,15 @@
    "updated": "2026-10-26"
   },
   {
+   "name": "슬립앤슬립이노베이션",
+   "code": "01345539",
+   "market": "비상장",
+   "sector": "생활용품",
+   "brand": "슬립앤슬립",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "시몬스",
    "code": "00201557",
    "market": "비상장",
@@ -2056,6 +2155,15 @@
    "brand": "피자알볼로",
    "annual_only": true,
    "updated": "2026-12-21"
+  },
+  {
+   "name": "애터미",
+   "code": "00860855",
+   "market": "비상장",
+   "sector": "생활용품",
+   "brand": "애터미",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "애플코리아",
@@ -2661,6 +2769,15 @@
    "updated": "2026-10-26"
   },
   {
+   "name": "위에화엔터테인먼트코리아",
+   "code": "01479827",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "위에화",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "윈저글로벌",
    "code": "00141723",
    "market": "비상장",
@@ -2751,6 +2868,15 @@
    "updated": "2026-12-09"
   },
   {
+   "name": "이랜드파크",
+   "code": "00125512",
+   "market": "비상장",
+   "sector": "호텔",
+   "brand": "켄싱턴리조트, 애슐리",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "이마트24",
    "code": "01003031",
    "market": "비상장",
@@ -2767,6 +2893,15 @@
    "brand": "삼프로TV, 3PROTV, 삼프로",
    "annual_only": true,
    "updated": "2026-12-01"
+  },
+  {
+   "name": "이브자리",
+   "code": "00447715",
+   "market": "비상장",
+   "sector": "생활용품",
+   "brand": "이브자리 침구",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "이삭토스트",
@@ -2895,6 +3030,15 @@
    "updated": "2026-10-27"
   },
   {
+   "name": "재능교육",
+   "code": "00185152",
+   "market": "비상장",
+   "sector": "교육",
+   "brand": "재능 스스로",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "전북현대모터스에프씨",
    "code": "00699354",
    "market": "비상장",
@@ -2965,6 +3109,15 @@
    "brand": "제일풍경채",
    "annual_only": true,
    "updated": "2026-10-27"
+  },
+  {
+   "name": "젤리피쉬엔터테인먼트",
+   "code": "00988531",
+   "market": "비상장",
+   "sector": "미디어·엔터·여가",
+   "brand": "젤리피쉬, 빅스",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "조선방송",
@@ -3444,6 +3597,15 @@
    "updated": "2026-12-30"
   },
   {
+   "name": "쿠쿠전자",
+   "code": "01277380",
+   "market": "비상장",
+   "sector": "생활가전·렌털",
+   "brand": "쿠쿠 밥솥",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "쿠팡",
    "code": "01019166",
    "market": "비상장",
@@ -3588,6 +3750,15 @@
    "updated": "2026-12-27"
   },
   {
+   "name": "템퍼코리아",
+   "code": "01470297",
+   "market": "비상장",
+   "sector": "생활가전·렌털",
+   "brand": "템퍼 매트리스",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "토리든",
    "code": "01830781",
    "market": "비상장",
@@ -3719,6 +3890,15 @@
    "market": "비상장",
    "sector": "물류",
    "brand": "새벽배송 물류",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
+   "name": "파나소닉코리아",
+   "code": "00421027",
+   "market": "비상장",
+   "sector": "해외 IT·전자",
+   "brand": "파나소닉",
    "annual_only": true,
    "updated": "2026-12-31"
   },
@@ -4398,6 +4578,15 @@
    "updated": "2026-10-27"
   },
   {
+   "name": "한솔교육",
+   "code": "00246301",
+   "market": "비상장",
+   "sector": "교육",
+   "brand": "신기한 한글나라",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "한솥",
    "code": "00876740",
    "market": "비상장",
@@ -4596,6 +4785,15 @@
    "updated": "2026-10-27"
   },
   {
+   "name": "휘닉스평창",
+   "code": "01436257",
+   "market": "비상장",
+   "sector": "호텔",
+   "brand": "휘닉스파크",
+   "annual_only": true,
+   "updated": "2026-12-31"
+  },
+  {
    "name": "휘슬러코리아",
    "code": "00370893",
    "market": "비상장",
@@ -4612,6 +4810,15 @@
    "brand": "휴롬, 착즙기",
    "annual_only": true,
    "updated": "2026-12-17"
+  },
+  {
+   "name": "휴테크산업",
+   "code": "01221877",
+   "market": "비상장",
+   "sector": "생활가전·렌털",
+   "brand": "휴테크 안마의자",
+   "annual_only": true,
+   "updated": "2026-12-31"
   },
   {
    "name": "힐링페이퍼",
