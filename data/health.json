@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30 12:33",
+ "checked": "2026-12-30 14:59",
  "status": "warn",
  "sources": [
   {
@@ -40,7 +40,7 @@
    "days": 0,
    "status": "ok",
    "msg": "정상",
-   "note": "409곳 / 목록 415곳"
+   "note": "410곳 / 목록 416곳"
   },
   {
    "key": "holders",
@@ -164,7 +164,7 @@
   }
  ],
  "filings": {
-  "filings": 70,
+  "filings": 69,
   "partial": false,
   "late": [],
   "missing": [
@@ -174,13 +174,13 @@
     "code": "017250",
     "report": "사업보고서 (2026.09)",
     "filed": "2026-12-16",
-    "days": 13,
+    "days": 14,
     "last": "2026-12-17"
    }
   ],
   "calls": 1
  },
- "filings_checked": "2026-12-29 15:56",
+ "filings_checked": "2026-12-30 14:59",
  "market_dates": {
   "KR": {
    "reference": "2026-12-29",
