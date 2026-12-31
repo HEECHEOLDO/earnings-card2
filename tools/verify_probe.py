@@ -183,6 +183,19 @@ def krxall(day):
         out("krxall", day, {"err": "not json", "head": raw[:300].decode("utf-8", "ignore")}); return
     rows = d.get("OutBlock_1") or []
     out("krxall", day, {"n": len(rows), "c": {r["ISU_SRT_CD"]: r["TDD_CLSPRC"] for r in rows}})
+    if os.environ.get("KRX_CAP") or day.endswith("cap"):
+        pass
+
+
+def krxcap(day):
+    body = urllib.parse.urlencode({"bld": "dbms/MDC/STAT/standard/MDCSTAT01501", "locale": "ko_KR", "mktId": "ALL",
+                                   "trdDd": day, "share": "1", "money": "1", "csvxls_isNo": "false"}).encode()
+    req = urllib.request.Request("https://data.krx.co.kr/comm/bldAttendant/getJsonData.cmd", data=body,
+                                 headers={"User-Agent": UA["User-Agent"], "Referer": "https://data.krx.co.kr/contents/MDC/MDI/mdiLoader/index.cmd?menuId=MDC0201020101",
+                                          "X-Requested-With": "XMLHttpRequest", "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"})
+    d = json.loads(urllib.request.urlopen(req, timeout=30, context=CTX).read())
+    rows = d.get("OutBlock_1") or []
+    out("krxcap", day, {"n": len(rows), "m": {r["ISU_SRT_CD"]: [r.get("MKTCAP"), r.get("LIST_SHRS"), r.get("TDD_CLSPRC"), r.get("MKT_NM")] for r in rows}})
 
 
 def img(u):
@@ -200,7 +213,7 @@ def url(u):
         out("url", u[:80], {"err": str(e)[:80]})
 
 
-F = {"krfin2": krfin2, "uspx2": uspx2, "krxall": krxall, "usfin3": usfin3, "usfin2": usfin2, "img": img, "krfin": krfin, "krpx": krpx, "usfin": usfin, "uspx": uspx, "fx": fx, "url": url}
+F = {"krxcap": krxcap, "krfin2": krfin2, "uspx2": uspx2, "krxall": krxall, "usfin3": usfin3, "usfin2": usfin2, "img": img, "krfin": krfin, "krpx": krpx, "usfin": usfin, "uspx": uspx, "fx": fx, "url": url}
 from concurrent.futures import ThreadPoolExecutor
 
 
