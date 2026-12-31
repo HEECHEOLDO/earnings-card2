@@ -2581,7 +2581,7 @@
         function norm(s) { return String(s).toLowerCase().replace(/[\s·.,()&-]/g, ''); }
         function open() {
           var w = norm(q.value), pool = mk === 'all' ? list : list.filter(function (o) { return o[0].slice(0, 3) === mk; });
-          var rk = function (o) { var n = norm(o[1]); return n.indexOf(w) === 0 ? 0 : n.indexOf(w) >= 0 ? 1 : o[0].slice(3).toLowerCase().indexOf(w) === 0 ? 2 : norm(o[2] || '').indexOf(w) >= 0 || norm(o[3] || '').indexOf(w) >= 0 ? 3 : window.DGSearch?.query(w)(o.join(' ')) ? 4 : 9; };
+          var rk = function (o) { var n = norm(o[1]); return n.indexOf(w) === 0 ? 0 : n.indexOf(w) >= 0 ? 1 : o[0].slice(3).toLowerCase().indexOf(w) === 0 ? 2 : norm(o[2] || '').indexOf(w) >= 0 || norm(o[3] || '').indexOf(w) >= 0 ? 3 : window.DGSearch?.query(w)(o.join(' ') + (o[0].startsWith('ul:') ? ' ' + (window.DGSearch.termsFor?.(o[0].slice(3)) || '') : '')) ? 4 : 9; };
           items = w ? pool.filter(function (o) { return rk(o) < 9; }).sort(function (a, b) { return rk(a) - rk(b); }) : pool;
           items = items.slice(0, 300);
           var html = '<div class="head">' + (w ? items.length.toLocaleString() + '곳 일치' : MK[mk] + ' ' + pool.length.toLocaleString() + '곳 · 이름이나 코드를 입력해 보세요') + '</div>';

@@ -382,6 +382,8 @@
       var s = String(q || '').trim().toLowerCase();
       if (!s) return list.slice();
       var out = [], matches = window.DGSearch?.query(s);
+      if (list.length && window.AllSearch?.reports)
+        list = list.concat(AllSearch.reports(new Set(list.map(function (c) { return c.code; }))));
       for (var i = 0; i < list.length; i++) {
         var c = list[i], name = c.name.toLowerCase(), rank = -1;
         if (c.code === s) rank = 0;
@@ -389,9 +391,9 @@
         else if (name.indexOf(s) === 0) rank = 2;
         else if (c.code.indexOf(s) === 0) rank = 3;
         else if (name.indexOf(s) >= 0) rank = 4;
-        else if ((name + ',' + (c.brand || '').toLowerCase()).replace(/\s/g, '').indexOf(s.replace(/\s/g, '')) >= 0) rank = 5;
-        if (rank < 0 && matches && matches([name,c.code,c.legal_name,c.brand].join(' '))) rank = 7;
-        if (rank >= 0) out.push({ c: c, r: rank });
+        else if ((name + ',' + (c.__go ? '' : c.brand || '').toLowerCase()).replace(/\s/g, '').indexOf(s.replace(/\s/g, '')) >= 0) rank = 5;
+        if (rank < 0 && matches && matches([name,c.code,c.legal_name,c.__go ? '' : c.brand,window.DGSearch.termsFor?.(c.code)].join(' '))) rank = 7;
+        if (rank >= 0) out.push({ c: c, r: c.__go && rank > 1 ? rank + 10 : rank });
       }
       out.sort(function (a, b) { return a.r - b.r || a.c.name.localeCompare(b.c.name); });
       return out.map(function (x) { return x.c; });
@@ -1396,7 +1398,7 @@
       html += '<li class="empty">일치하는 종목이 없습니다</li>';
     } else {
       html += sugItems.map(function (c, i) {
-        return '<li role="option" data-i="' + i + '"><span>' + c.name +
+        return '<li role="option" data-i="' + i + '"><span>' + (c.__go ? c.name.replace(/[&<>]/g, '') : c.name) +
                '</span><span class="code">' + ((window.AllSearch ? AllSearch.detail(c.name, c.brand) : c.brand) || c.sector || '') + '</span></li>';
       }).join('');
     }
@@ -1580,11 +1582,11 @@
   });
 })();
 </script>
-<script src="./allsearch.js?v=1230a"></script>
+<script src="./allsearch.js?v=1231edu"></script>
 <script src="./health.js?v=1221r" defer></script>
 <script src="./card-ratio.js?v=1231motion"></script>
 <script defer src="./card-video.js?v=1231motion"></script>
 <script defer src="./card-motion.js?v=1231motion" data-tab="unlisted"></script>
-<script src="./assets/scripts/site-search.js?v=1230a" defer></script>
+<script src="./assets/scripts/site-search.js?v=1231edu" defer></script>
 </body>
 </html>

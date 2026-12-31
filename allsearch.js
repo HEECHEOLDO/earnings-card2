@@ -34,10 +34,19 @@
     });
     return A._p;
   };
+  // 빈 목록과 카드 개수에는 공시 원문만 있는 기업을 섞지 않는다.
+  A.reports = function (codes) {
+    return (window.DGSearch?.reports?.(codes) || []).map(function (e) {
+      return { m:'ul', name:e.name, code:e.code, brand:'실적 대기 · DART 원문 ↗',
+        sub:'실적 대기 · DART 원문 ↗', __go:e.to };
+    });
+  };
   A.search = function (q) {
     var list = A.list || [], s = String(q || '').trim().toLowerCase();
     if (!s) return list.slice();
     var matches = window.DGSearch?.query(s);
+    var ul = list.filter(function (c) { return c.m === 'ul'; });
+    if (ul.length) list = list.concat(A.reports(new Set(ul.map(function (c) { return c.code; }))));
     var out = [], compact = s.replace(/\s/g, '');
     list.forEach(function (c) {
       var n = c.name.toLowerCase(), k = String(c.code).toLowerCase(), r = -1;
@@ -47,7 +56,8 @@
       // 비상장 탭처럼 브랜드·법인명의 띄어쓰기가 달라도 찾되 기존 일치를 우선한다.
       else if (c.m === 'ul' && (n + ',' + (c.alt || '').toLowerCase()).replace(/\s/g, '').indexOf(compact) >= 0) r = 6;
       if (r < 0 && matches && matches([n,k,c.sub,c.alt].join(' '))) r = 7;
-      if (r >= 0) out.push({ c: c, r: r });
+      if (r < 0 && c.m === 'ul' && matches && matches([n,c.alt,window.DGSearch.termsFor?.(c.code)].join(' '))) r = 8;
+      if (r >= 0) out.push({ c: c, r: c.__go && r > 1 ? r + 10 : r });
     });
     out.sort(function (a, b) { return a.r - b.r || a.c.name.localeCompare(b.c.name); });
     return out.map(function (x) { return x.c; });
@@ -65,6 +75,7 @@
   };
   function target(c, adapter) {
     if (!c) return null;
+    if (c.__go) return c;
     if (c.m === ME) return (adapter && adapter.match && adapter.match(c.code)) || { name: c.name, code: c.code };
     return { name: c.name, code: c.code, __go: PAGE[c.m] + '?code=' + encodeURIComponent(c.code) + '&all=1' };
   }

@@ -13,7 +13,7 @@ SUBNAV = re.compile(r'<div class="subnav" aria-label="실적 구분">.*?</div>',
 HEALTH = re.compile(r'<script src="\./health\.js(?:\?[^"]*)?" defer></script>')
 STYLE = re.compile(r'<link rel="stylesheet" href="\./assets/styles/navigation\.css(?:\?[^"]*)?">')
 SEARCH = re.compile(r'<script src="\./assets/scripts/site-search\.js(?:\?[^"]*)?" defer></script>')
-SEARCH_TAG = '<script src="./assets/scripts/site-search.js?v=1230a" defer></script>'
+SEARCH_TAG = '<script src="./assets/scripts/site-search.js?v=1231edu" defer></script>'
 ICON = re.compile(r'<link rel="icon" type="image/png" href="\./assets/dongul\.png">')
 ICON_TAG = '<link rel="icon" type="image/png" href="./assets/dongul.png">'
 STYLE_TAG = '<link rel="stylesheet" href="./assets/styles/navigation.css?v=4">'

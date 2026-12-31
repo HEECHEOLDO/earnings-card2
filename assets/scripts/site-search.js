@@ -40,7 +40,28 @@
       return full.includes(key) || !!(alias && full.includes(alias)) || (initial && initials(full).includes(key));
     };
   }
-  window.DGSearch = { clean, query };
+  // 수치가 들어오기 전에는 법인별로 확인한 감사보고서 링크만 제공한다.
+  const education = new Map();
+  let loading;
+  function loadEducation() {
+    if (!loading) loading = fetch('./config/education.json', { cache: 'no-cache' })
+      .then((r) => r.ok ? r.json() : {})
+      .then((items) => {
+        for (const [code, item] of Object.entries(items)) {
+          if (!/^\d{8}$/.test(code) || typeof item?.terms !== 'string') continue;
+          const terms = '교육 교육기업 ' + item.terms;
+          const to = /^\d{14}$/.test(item.receipt) && typeof item.name === 'string'
+            ? 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + item.receipt : '';
+          education.set(code, { code, terms, name: item.name, to });
+        }
+      }).catch(() => {});
+    return loading;
+  }
+  function reports(codes) {
+    return [...education.values()].filter((e) => e.to && !codes.has(e.code));
+  }
+  const termsFor = (code) => education.get(code)?.terms || '';
+  window.DGSearch = { clean, query, termsFor, reports, loadEducation };
   const page = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
   const trigger = document.createElement('button');
   trigger.id = 'dg-find';
@@ -106,6 +127,13 @@
     primary: clean(name),
     text: [name, sub, code, terms].join(' '),
   });
+  if (['index', 'unlisted', 'us', 'flow', 'infographic'].includes(page)) {
+    loadEducation().then(() => {
+      const q = document.activeElement;
+      if (q?.value && (q.id === 'q' || q.classList.contains('co-q')))
+        q.dispatchEvent(new Event('input'));
+    });
+  }
   const dest = (tab, fields = {}) =>
     './' + tab + '.html' + (Object.keys(fields).length ? '?' + new URLSearchParams(fields) : '');
   const tabs = {
@@ -160,6 +188,7 @@
         }
       }),
     );
+    await Promise.race([loadEducation(), new Promise((resolve) => setTimeout(resolve, 1300))]);
     const [catalog, ...lists] = await pending,
       rows = [],
       byCode = new Map();
@@ -193,7 +222,8 @@
               !parts.some((other) => other.startsWith(s + ' ') || other.startsWith(s + '의 ')),
           )
           .join(', ');
-        byCode.set(code, name + ' ' + desc);
+        const terms = type === 'unlisted' ? desc + ' ' + termsFor(code) : desc;
+        byCode.set(code, name + ' ' + terms);
         rows.push(
           row(
             '기업',
@@ -201,7 +231,7 @@
             tabs[id] + ' · ' + code + (type === 'unlisted' && detail ? ' · ' + detail : ''),
             dest(id, { code }),
             code,
-            desc,
+            terms,
           ),
         );
       }
@@ -223,6 +253,10 @@
             ),
           );
         }
+    }
+    if (lists[2].length) {
+      for (const r of reports(new Set(lists[2].map(([code]) => code))))
+        rows.push(row('기업', r.name, '비상장 · 실적 대기 · DART 감사보고서 ↗', r.to, r.code, r.terms));
     }
     all = rows;
     loaded = !missing;
@@ -298,7 +332,7 @@
           here = r.run || r.to.startsWith('./' + page + '.html');
         const rank =
           (exact ? 0 : r.primary.startsWith(q) ? 5 : r.primary.includes(q) ? 8 : 12) +
-          (here ? 0 : 2) +
+          (here ? 0 : 2) + (!exact && r.to.startsWith('https://dart.fss.or.kr/') ? 20 : 0) +
           (r.group === '기업' ? 0 : 1);
         result.push({ r, rank });
       }

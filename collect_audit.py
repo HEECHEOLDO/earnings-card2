@@ -26,8 +26,7 @@
 목록 한 줄에 회사코드를 + 로 여럿 적으면 합친다. 법인을 나눠 코드가 바뀐 회사용.
   01995325+00123456 | 파리크라상 | ...     (앞이 새 코드, 뒤가 옛 코드)
 
-DART 하루 한도 2만 회 중 상장사 수집이 1만 8천 회를 쓴다. 비상장 두 수집기가
-나머지를 나눠 쓴다: collect_unlisted.py 가 먼저 돌고 쓴 횟수를 남기면,
+비상장 두 수집기가 같은 배정량을 나눠 쓴다. collect_unlisted.py 가 먼저 돌고 쓴 횟수를 남기면,
 이 수집기는 --total(기본 1,500)에서 그만큼을 뺀 만큼만 쓴다.
 한 번에 --minutes(기본 100)분까지만 돈다. 한 곳에 목록 2회 + 보고서 최대 10회. 처음 302곳을 다 받는 데 사나흘 걸린다.
 그 뒤로는 --refresh-days(기본 14)마다 새 보고서가 있는지만 본다(2회).
@@ -426,6 +425,51 @@ def sync_meta(lst):
     return n
 
 
+def education_queue(known):
+    """확인한 비상장 법인과 접수번호. 기존 목록과 겹치거나 잘못된 항목은 제외한다."""
+    cfg = U.jload("config/education.json", {})
+    if not isinstance(cfg, dict):
+        return []
+    rows = []
+    for code, item in cfg.items():
+        if code in known or not re.fullmatch(r"[0-9]{8}", code) or not isinstance(item, dict):
+            continue
+        if not isinstance(item.get("name"), str) or not item["name"].strip():
+            continue
+        receipt = item.get("receipt")
+        if not isinstance(receipt, str) or not re.fullmatch(r"[0-9]{14}", receipt):
+            continue
+        rows.append(dict(code=code, codes=[code], name=item["name"], sector="교육",
+                         brand=item.get("brand", ""), basis="", receipt=receipt))
+    return rows
+
+
+def extra_calls(ledger, now, local_used, local_budget):
+    """이 실행이 이미 쓴 몫까지 보수적으로 차감한다. 추가 작업은 실행당 한 곳 이내."""
+    try:
+        p = ledger["policies"]["dart"]
+        day = now.astimezone(U.KST).date()
+        stamp = datetime.fromisoformat(ledger["updated"])
+        age = (now - stamp).total_seconds()
+        if not 0 <= age < 900 or stamp.astimezone(U.KST).date() != day or p["complete"] is not True:
+            return 0
+        daily = ledger["daily"][str(day) + "/dart"]
+        limit, left, hold, allowance, used = (p["reference_limit"], p["remaining"],
+                                           p["reserved"], p["extra"], daily["calls"])
+        if any(type(v) is not int or v < 0 for v in (limit, left, hold, allowance, used, local_used, local_budget)):
+            return 0
+        if not limit or left > limit or daily.get("limited") or daily.get("limit"):
+            return 0
+        # 공급자 잔여량과 작업별 예약량 중 더 엄격한 쪽을 적용한다.
+        spent = max(used, limit - left) + local_used
+        room = max(0, limit * 9 // 10 - spent - hold)
+        if spent * 10 >= limit * 8:
+            room //= 2
+        return min(room, allowance, local_budget, PER_COMPANY)
+    except (KeyError, ValueError, TypeError, OverflowError, AttributeError):
+        return 0
+
+
 def main():
     global BUDGET
     lst = load_list()
@@ -483,8 +527,22 @@ def main():
             a = U.age_days(checked.get(x["code"], ""))
             if force or a >= refresh:
                 stale.append((a, x))
+    # 기존에 배정된 갱신부터 끝낸다. 추가 대상은 정기 실행에서만 맨 뒤에 둔다.
+    optional = []
+    if not args and not force and os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+        known = {code for x in lst for code in x["codes"]} | {x["code"] for x in U.load_list()}
+        for x in education_queue(known):
+            code = x["code"]
+            if os.path.exists(os.path.join(OUT, code + ".json")):
+                a = U.age_days(checked.get(code, ""))
+                if a >= refresh and not owned_by_unlisted(code):
+                    stale.append((a, x))
+            elif code not in failed or U.age_days(failed[code].get("date", "")) >= 30:
+                optional.append(x)
     stale.sort(key=lambda t: -t[0])
     todo = fresh + [x for _, x in stale]
+    if optional:
+        todo.append(optional[0])
     log("목록 %d곳 | 새로 %d | 갱신 %d | 정기보고서 쪽 %d | 예산 %d회 (비상장 정기 %d회 사용)"
         % (len(lst), len(fresh), len(stale), skipped, BUDGET, used))
 
@@ -502,8 +560,25 @@ def main():
             break
         log("\n=== %s (%s) ===" % (x["name"], "+".join(x["codes"])))
         path = os.path.join(OUT, x["code"] + ".json")
+        expanding = bool(optional and x is optional[0])
+        original_guard = C.reserve_call
+        if expanding:
+            ledger = U.jload("data/metadata/usage.json", {})
+            def room():
+                return extra_calls(ledger, datetime.now(U.KST), used + C._call_count, BUDGET - C._call_count)
+            if room() < PER_COMPANY:
+                log("교육 기업 신규 수집 보류 · 필수 수집 뒤 확인된 여유 부족 또는 계측 미완료")
+                break
+            stop = C._call_count + PER_COMPANY
+            C.reserve_call = lambda: C._call_count < stop and room() > 0 and (original_guard is None or original_guard())
         try:
-            data, notes = collect_one(x, None if args else U.jload(path, None))   # 이름을 지정하면 보고서를 모두 다시 읽는다
+            try:
+                data, notes = collect_one(x, None if args else U.jload(path, None))
+            finally:
+                C.reserve_call = original_guard
+            if expanding and data and (data.get("code") != x["code"] or
+                                       data.get("reports", {}).get("2025") != x["receipt"]):
+                data, notes = None, "확인한 2025년 감사보고서와 다름 · 정정 여부 재확인"
         except Exception as e:                # noqa: BLE001
             log("! 예외: %s" % type(e).__name__)
             failed[x["code"]] = {"name": x["name"], "reason": "예외 %s" % type(e).__name__,
