@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 04:51",
+ "checked": "2027-01-01 06:51",
  "status": "warn",
  "sources": [
   {
@@ -138,16 +138,16 @@
    "page": "price.html",
    "last": "2026-12-30",
    "days": 2,
-   "status": "ok",
-   "msg": "정상",
+   "status": "warn",
+   "msg": "미국 거래 여부 확인 필요 710곳 (A, AA, AAL, AAMI)",
    "note": ""
   },
   {
    "key": "idx_us",
    "name": "미국 지수",
    "page": "price.html",
-   "last": "2026-12-30",
-   "days": 2,
+   "last": "2026-12-31",
+   "days": 1,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -2187,38 +2187,1107 @@
    }
   },
   "US": {
-   "reference": "2026-12-30",
+   "reference": "2026-12-31",
    "counts": {
-    "aligned": 710,
-    "chart_only": 973,
-    "chart_only_review": 20,
+    "session_review": 710,
+    "chart_only_review": 993,
     "closed": 1,
     "returns_only": 2
    },
    "exceptions": {
+    "A": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AAL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AAMI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AAOI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AAON": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AAP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AAPL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ABBV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ABCB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ABCL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ABG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ABM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ABNB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ABT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ACAD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ACGL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ACHC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ACHR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ACI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ACIW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ACLS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ACM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ACN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ACT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ADBE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ADBT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ADC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
     "ADEA": [
      "chart_only_review",
      "2026-12-29",
      null
+    ],
+    "ADI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ADM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ADMA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ADP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ADPT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ADSK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ADT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ADUS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AEE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AEIS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AEO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AEP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
     ],
     "AES": [
      "closed",
      "2026-12-01",
      "2026-12-01"
     ],
+    "AFG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AFL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AFRM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AGCO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AGG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AGNC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AGO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AGX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AGYS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AHR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AIG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AIR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AIT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AIZ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AJG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AKAM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AKTX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALAB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALGM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALGN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALGT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALKS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALLE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALLY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALMR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALNY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALSN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ALV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMAT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMCR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AME": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMGN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMKR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMLX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMRX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMRZ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMTM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AMZN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ANET": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ANF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ANT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "AON": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AOS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "APA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "APAM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "APD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "APG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "APH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "APLD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "APLE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "APO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "APP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "APPF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "APTV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ARCB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ARCC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ARDT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ARE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ARES": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ARKK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ARLP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ARM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ARMK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AROC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ARQT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ARW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ARWR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ARXS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ASAN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ASB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ASH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ASML": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ASO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ASTS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ATEN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ATEX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ATI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ATMU": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ATO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ATR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ATRC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ATRO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "AUB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AUGO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "AUR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "AVA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AVAH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AVAV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AVGO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AVNT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AVPT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AVT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AVTR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AVY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AWI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AWK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AWR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AXGN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AXON": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AXP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AXS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AXSM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AXTA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AXTI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AYI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AZN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AZO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AZTA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "AZZ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BABA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BAC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BAH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BALL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BANC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BANF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BANR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BATRA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "BAX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BBAI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BBIO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BBT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
     "BBVA": [
      "chart_only_review",
      "2026-12-29",
      null
+    ],
+    "BBWI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BBY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BCO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BCPC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BDC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BDX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BEAM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BEN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
     ],
     "BEPC": [
      "chart_only_review",
      "2026-12-23",
      null
     ],
+    "BETA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "BF-B": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BFAM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BFH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BGC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "BHC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BHE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
     "BHP": [
      "chart_only_review",
      "2026-12-09",
+     null
+    ],
+    "BIDU": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BIIB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BILI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BILL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BIO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "BIRK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BJ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BKD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BKE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BKNG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BKR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BKU": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BLCO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BLDR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BLK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BLKB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BLLN": [
+     "chart_only_review",
+     "2026-12-30",
      null
     ],
     "BLSH": [
@@ -2226,9 +3295,139 @@
      "2026-12-10",
      null
     ],
+    "BLTE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "BMI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BMNR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
     "BMO": [
      "chart_only_review",
      "2026-12-09",
+     null
+    ],
+    "BMRN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BMY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BND": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BNL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BNY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BOBS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BOH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BOKF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BOOT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BOX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BPOP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BRBR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BRC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "BRK-B": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BRKR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "BRO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BROS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BRX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BRZE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BSX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BSY": [
+     "chart_only_review",
+     "2026-12-30",
      null
     ],
     "BTI": [
@@ -2236,14 +3435,3629 @@
      "2026-12-09",
      null
     ],
+    "BTSG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BTU": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
     "BUD": [
      "chart_only_review",
      "2026-12-09",
      null
     ],
+    "BULL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BURL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BWA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BWIN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "BWXT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BXP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BYD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "BYND": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "C": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CACC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CACI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CAG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CAH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CAI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CAKE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CALM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CALX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CALY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CAR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CARG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CARR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CART": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CASY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CAT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CATY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CAVA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CBC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CBOE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CBRE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CBRS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CBSH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CBT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CBU": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CCC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CCI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CCK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CCL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
     "CCZ": [
      "chart_only_review",
      "2026-12-04",
+     null
+    ],
+    "CDE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CDNA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CDNS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CDW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CEG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CELC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CELH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CENT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CENX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CFG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CGNX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CGON": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CHD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CHDN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CHE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CHEF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CHH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CHRD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CHRW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CHTR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CHWY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CHYM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CIEN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CIFR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CINF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CLBK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CLDX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CLF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CLH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CLMT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CLOV": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CLS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CLX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CMC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CMCSA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CME": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CMG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CMI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CMS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CNA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CNC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CNH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CNK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CNM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CNO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CNP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CNR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CNS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CNX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CNXN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "COAG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "COCO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "COF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "COGT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "COHR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "COHU": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "COIN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "COKE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "COLB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "COLD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "COLM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "COMP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CON": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "COO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "COP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "COR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CORT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CORZ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "COST": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "COTY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CPAY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CPB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CPK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CPNG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CPRI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CPRT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CPT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CQP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CRBG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CRC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CRCL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CRDO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CRGY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CRH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CRK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CRL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CRM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CROX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CRS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CRSP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CRSR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CRUS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CRVL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CRWD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CRWV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CSCO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CSGP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CSL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CSQR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CSTM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CSW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CSX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CTAS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CTOS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CTRE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CTRI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CTSH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CTVA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CUBE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CUBI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CURB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CUZ": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CVBF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CVCO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CVI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CVLT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CVNA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CVS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CVSA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CVX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "CW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CWEN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CWK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CWST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CWT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CXT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CYPH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CYTK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "CZR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "D": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DAL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DAN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DAR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DASH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DAVE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DBVT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DBX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DCI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DCO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DDOG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DECK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DELL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DFTX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DGII": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DGX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DHC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DHI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DHR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DIA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DINO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DIOD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DIS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DKL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DKNG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DKS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DLB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DLR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DLTR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DMRA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DNLI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DNOW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DNTH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DNUT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DOC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DOCN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DOCS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DOCU": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DORM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DOV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DOW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DOX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DPC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DPZ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DRH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DRI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DRS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DRVN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DTE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DTM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DUK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DUOL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DVA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DVN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DVY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DXC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DXCM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "DXPE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "DY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EAI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EAT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EBAY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EBC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ECG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ECHO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ECL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ECPG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ED": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EEFT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EFX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EGP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EHC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EIX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ELAN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ELF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ELS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ELV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EME": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EMN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EMR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ENB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ENPH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ENS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ENSG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ENTG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ENVA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EOG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EPAM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EPD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EPR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EPRT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EQH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EQIX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EQPT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EQT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ERAS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ERIE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ES": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ESAB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ESE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ESI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ESNT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ESS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ESTA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ESTC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ETN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ETON": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ETR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ETSY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EVR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EVRG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EWBC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EXC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EXE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EXEL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EXLS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EXP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EXPD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EXPE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EXPO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "EXR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "EXTR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "F": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FAF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FANG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FAST": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FBIN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FBK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FBNC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FBP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FCFS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FCN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FCNCA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FCPT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FCX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FDS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FDX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FDXF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FELE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FERG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FFBC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FFIN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FFIV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FHB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FHI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FHN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FIBK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FICO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FIG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FIGR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FIGS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FIS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FISV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FITB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FIVE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FIVN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FIX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FIZZ": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FLEX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FLG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FLR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FLS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FLY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FLYW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FNB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FND": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FNF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FORM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FOUR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FOX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FOXA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FPS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FRHC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FRME": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FROG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FRPT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FRT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FRVO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FSK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FSLR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FSLY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FSS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FTAI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FTDR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FTI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FTNT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FTRE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FTV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "FUL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FULT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "FWONK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "G": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GAP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GATX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GBCI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GBDC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GDDY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GEHC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GEN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GEO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GEV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GFF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GFS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GGG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GHC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GILD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GIS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GKOS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GLD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GLPI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GLW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GLXY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GME": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GMED": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GNRC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GNTX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GNW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GOLF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GOOG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GOOGL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GPC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GPGI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GPI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GPK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GPN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GPOR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GPRO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GRAB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GRAL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GRBK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GRDN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GRMN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GRND": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GSAT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GSK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GTES": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GTLB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GTX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GVA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GWRE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "GWW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "GXO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "H": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HAE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HAL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HALO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HAS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HASI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HAWK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HAYW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HBAN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HCA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HCC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HCI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HDB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HEI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HESM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HGTY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HGV": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HHH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HIG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HII": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HIMS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HLI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HLNE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HLT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HMC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HNGE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HNI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HOG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HOMB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HON": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HONA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HOOD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HPE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HPQ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HQY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HRB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HRI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HRL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HRMY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HSBC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HSIC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HST": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HSY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HTFL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HTGC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HTO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HTZ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HUBB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HUBS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HUM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HURN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HUT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HWC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HWKN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HWM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "HXL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "HZN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IBKR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IBM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IBN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IBP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IBRX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ICE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ICUI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IDA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IDCC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IDXX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IDYA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IEF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IEP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IESC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IEX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IFF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ILMN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IMAX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IMVT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "INCY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "INDB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "INFQ": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "INGM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "INGR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "INIO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "INSM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "INSW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "INTA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "INTC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "INTU": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "INVH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IOND": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IONQ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IONS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IOT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IOVA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IPAR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IPGP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IQV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IREN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IRM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IRT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IRTC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ISRG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ITRI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ITT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ITW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IVT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "IVV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IVZ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "IWM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "J": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "JAN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "JAZZ": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "JBHT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "JBL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "JBTM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "JCI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "JEF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "JEPI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "JEPQ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "JHX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "JKHY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "JLL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "JMKE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "JNJ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "JOBY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "JOE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "JPM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "JXN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KAI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KBH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KBR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KDP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "KEX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KEY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "KEYS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "KFY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KGS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KHC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "KIM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "KKR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "KLAC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "KLIC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KMB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "KMI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "KMX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KNF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KNSL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KNTK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KNX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "KOD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "KRG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KRMN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KRYS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KSS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KTB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KTOS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KWR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KYMR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "KYN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "L": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LAD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LAMR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LASR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LAUR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LAZ": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LBRT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LCID": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LCII": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LCLN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LDOS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LEA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LECO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LEN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LEVI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LFST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LFTO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LFUS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LGN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LGND": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LHX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LIF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LIFE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LII": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LILAK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LIN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LIND": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LINE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LION": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LITE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LIVN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LKQ": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LLY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LLYVA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LMND": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LMT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LNC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LNG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LNT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LNTH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LOAR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LOGI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LOPE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LOW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LPG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LPLA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LPX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LQDA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LRCX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LRN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LSCC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LSTR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LTC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LTH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LULU": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LUMN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LUV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LVS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LYB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LYCA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "LYFT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "LYV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "M": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MAA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MAC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MAIN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MAIR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MAN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MANE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MANH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MAR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MARA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MAS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MAT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MATX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MBGL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MBIN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MCD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MCHP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MCK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MCO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MCY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MDB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MDGL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MDLN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MDLZ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MDT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MDU": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MEDP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MELI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MET": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "META": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MFG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MFP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MGEE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MGM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MGNI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MGRC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MGY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MHK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MHO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MIAX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MIDD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MIRM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MKC.V": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MKC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MKL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MKSI": [
+     "chart_only_review",
+     "2026-12-30",
      null
     ],
     "MKTX": [
@@ -2251,9 +7065,1804 @@
      "2026-12-17",
      null
     ],
+    "MLI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MLM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MMED": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MMM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MMS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MMSI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MNST": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MOD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MOH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MORN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MOS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MPC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MPWR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MRCY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MRK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MRNA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MRP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MRSH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MRVL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MSA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MSCI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MSFT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MSGE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MSGK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MSI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MSM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MSTR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MTB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MTCH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MTD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MTDR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MTG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MTH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MTN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MTRN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MTSI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MTZ": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MU": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "MUFG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MUR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MUSA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MWA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MWH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MXL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MYRG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "MZTI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NAMS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NATL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NAVN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NBIX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NBTB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NCLH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NDAQ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NDSN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NEE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NEM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NEO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NEOG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NESR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NET": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NEU": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NFG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NFLX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NGL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NHC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NHI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NIC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NIQ": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NJR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NKE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NLST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NLY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NMIH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NMRK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NNI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NNN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NOC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NOG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NOV": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NOVT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NOW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NPO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NRG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NSC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NSIT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NTAP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NTCT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NTNX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NTRA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NTRS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NTSK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NTST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NUE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NVDA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NVO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NVR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NVS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NVST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NVT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NWL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NWN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NWS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NWSA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NXPI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "NXST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NXT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "NYT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "O": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "OC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ODFL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "OGE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OGN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OGS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OHI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OII": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OKE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "OKLO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OKTA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "OLED": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OLLI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OMC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "OMF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ON": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ONB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ONC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ONDS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ONON": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ONTO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OPCH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OPEN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "OPLN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ORA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ORCL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ORI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ORKA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ORLY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "OSCR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OSIS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OSK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OSW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OTEX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OTF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OTIS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "OTTR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OUST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OUT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OVV": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OWL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "OXY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "OZK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "P": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PAA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PACS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PAG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PAGP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PANW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PARR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PATH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PATK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PAY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PAYC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PAYO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PAYX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PBF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PBH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PBI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PCAR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PCG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PCOR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PCTY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PCVX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PDD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PEB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PECO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PEG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PEGA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PEN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PENG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PENN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PEP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PFE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PFG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PFGC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PFS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PFSI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PGNY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PGR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PHG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PHIN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PHM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PII": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PINS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PIPR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PJT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PKG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PLD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PLMR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PLNT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PLSE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PLTR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PLUG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PLUS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PLXS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PNC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PNFP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PNR": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PNW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PODD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "POOL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "POR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "POST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "POWI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "POWL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PPC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PPG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PPL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PPLI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PPTA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PRAX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PRCH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PRGO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PRI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PRIM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PRK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PRM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PRMB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PRU": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PRVA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PSA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PSMT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PSN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PSX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PTC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PTCT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PTEN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PTGX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PTON": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PTRN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PURR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PVH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PVLA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PWR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "PYPL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "PZZA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "Q": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "QBTS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "QCOM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "QLD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "QLYS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "QNT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "QQQ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "QQQM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "QTWO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "QXO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "R": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RACE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RAL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RARE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RBA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RBC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RBLX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RBRK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RCL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RCUS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RDDT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RDN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RDNT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "REG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "REGN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "RELY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "REPL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "REXR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "REYN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "REZI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RGA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RGEN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RGLD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RGTI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RHI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RHP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RIG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RIOT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RITM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RIVN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RJF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RKLB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RKT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RLAY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RLI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RMBS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RMD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RNG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RNR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RNST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ROAD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ROG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ROIV": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ROK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ROL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ROP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ROST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RPM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RRC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RRR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RRX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RSG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RSI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RTX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "RUN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RUSHB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RVMD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RVTY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RXO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RXRX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RYAN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RYN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "RYTM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "S": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SAIA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SAIC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SAIL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SAM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
     "SAN": [
      "chart_only_review",
      "2026-12-09",
+     null
+    ],
+    "SANM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SAP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SARO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SBAC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SBCF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SBRA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SBUX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SCCO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SCHD": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SCHW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SCI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SDRL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SEB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SEI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SEIC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SEPN": [
+     "chart_only_review",
+     "2026-12-30",
      null
     ],
     "SES": [
@@ -2261,14 +8870,279 @@
      "2026-12-10",
      null
     ],
+    "SEZL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SFBS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SFD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SFM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SFNC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SGI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SGRY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SHAK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SHC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SHEL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SHO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SHOO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SHOP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SHW": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SIG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SIGI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SIRI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SITE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SITM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SJM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
     "SKHY": [
      "chart_only_review",
      "2026-12-09",
      null
     ],
+    "SKT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SKWD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SKY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SKYD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SKYW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SLAB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SLB": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SLDE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SLG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SLGN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SLM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SLN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SLS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SLV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SMA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SMCI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
     "SMFG": [
      "chart_only_review",
      "2026-12-09",
+     null
+    ],
+    "SMG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SMH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SMMT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SMR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SMTC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SNA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SNAP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SNDA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SNDK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SNDR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SNEX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SNOW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SNPS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SNX": [
+     "chart_only_review",
+     "2026-12-30",
      null
     ],
     "SNY": [
@@ -2276,9 +9150,319 @@
      "2026-12-09",
      null
     ],
+    "SO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SOFI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SOLS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SOLV": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SON": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SONO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SONY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SOUN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SOXL": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SOXS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SOXX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
     "SPCX": [
      "chart_only_review",
      "2026-12-21",
+     null
+    ],
+    "SPG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SPGI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SPHR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SPNT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SPOT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SPSC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SPXC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SPY": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SQQQ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SRE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SRRK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SSB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SSD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SSNC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SSO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SSRM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "STAG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "STE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "STEP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "STGW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "STLA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "STLD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "STOK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "STRL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "STT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "STWD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "STX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "STZ": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SUI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SUNB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SUPN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SWK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SWKS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SWX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SXI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SXT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SYBT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SYF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SYK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "SYM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SYNA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SYRE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "SYY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "T": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "TALO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TAP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TARS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TCOM": [
+     "chart_only_review",
+     "2026-12-30",
      null
     ],
     "TD": [
@@ -2286,19 +9470,1249 @@
      "2026-12-29",
      null
     ],
+    "TDC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TDG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TDOC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TDS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TDW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TDY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TEAM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TEL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TEM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TENB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TER": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TEVA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TEX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TFC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TFSL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TFX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TGLS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TGT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TGTX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "THC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "THG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "THO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TIC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TJX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "TKO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TKR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TLN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TLRY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TLT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "TM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "TMDX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TME": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TMF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "TMO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "TMUS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "TNET": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TNGX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TNL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TOL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TOST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TPC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TPG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TPL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TPR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TQQQ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "TR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TREX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TRGP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TRIP": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TRLN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TRMB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TRMK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TRN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TRNO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TROW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TRU": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TRV": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TSCO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TSLA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "TSM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "TSN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TTC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TTD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
     "TTE": [
      "chart_only_review",
      "2026-12-29",
      null
+    ],
+    "TTEK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TTMI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TTWO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TVTX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TWLO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TWST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TXG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TXN": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "TXNM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TXRH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TXT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "TYL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "U": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UAA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UAL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UBER": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
     ],
     "UBS": [
      "chart_only_review",
      "2026-12-29",
      null
     ],
+    "UBSI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UCB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UDR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UEC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UFPI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UFPT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UGI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UHAL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UHS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ULS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ULTA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UMBF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UNF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UNFI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UNH": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "UNM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UNP": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "UPRO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "UPS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "UPST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "URBN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "URI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "USAR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "USB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "USFD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "USLM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UTHR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "UWMC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "V": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "VAC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VCEL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VCTR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VCYT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VEA": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "VECO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VEEV": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VERA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VFC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VGNT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VIAV": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VICI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VICR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VIG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "VIRT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VKTX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VLO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VLTO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VLY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VMC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VMI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VMRK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VNO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VNOM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VNQ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "VNT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VOO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "VOYA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VRDN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
     "VRNS": [
      "chart_only_review",
      "2026-12-24",
+     null
+    ],
+    "VRSK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VRSN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VRT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VRTX": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "VSAT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VSEC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VSH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VSNT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VSTS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VSXY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VTI": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "VTR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VTRS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VTV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "VUG": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "VVV": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VVX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VWO": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "VXUS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "VYLR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "VYM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "VZ": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "W": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WAB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WAL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WAT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WAY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WBI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WCC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WCN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WDAY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WDC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WDFC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WEC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WELL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WEN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WES": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WEX": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WFC": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "WFRD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WHD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WING": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WLK": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WLYB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WMB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WMG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WMS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WMT": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "WOLF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WOR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WPC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WRB": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WRBY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WSBC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WSC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WSFS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WSM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WSO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WST": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WT": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WTFC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WTM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WTRG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WTS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WTTR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WTW": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WULF": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WWD": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WY": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "WYNN": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "XE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "XEL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "XENE": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "XERS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "XHR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "XLE": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "XLF": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "XLK": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "XLU": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "XLV": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "XMTR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "XNCR": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "XOM": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "XPEV": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "XPO": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "XYL": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "XYZ": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "YETI": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "YUM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "YUMC": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ZBH": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ZBRA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ZETA": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ZG": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ZION": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ZM": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ZS": [
+     "chart_only_review",
+     "2026-12-30",
+     null
+    ],
+    "ZTS": [
+     "session_review",
+     "2026-12-30",
+     "2026-12-30"
+    ],
+    "ZWS": [
+     "chart_only_review",
+     "2026-12-30",
      null
     ],
     "SPLG": [
