@@ -234,7 +234,21 @@
       if (a.length <= 5 && img.width >= 900) glow(this, a[1] || 0, a[2] || 0, a.length === 5 ? a[3] : img.width, a.length === 5 ? a[4] : img.height);
       return r;
     }
-    var rr = di.apply(this, arguments);
+    // 회사 로고의 가는 획을 축소할 때만 고품질 필터를 쓴다.
+    // 대표색을 뽑는 작은 캔버스와 사용자가 올린 사진에는 적용하지 않는다.
+    var rr;
+    if (img && typeof img.src === 'string' && img.naturalWidth && this.canvas.width >= 320 && this.imageSmoothingEnabled &&
+        'imageSmoothingQuality' in this && img.src.indexOf('/logo/') >= 0) {
+      var quality = this.imageSmoothingQuality;
+      try {
+        this.imageSmoothingQuality = 'high';
+        rr = di.apply(this, arguments);
+      } finally {
+        this.imageSmoothingQuality = quality;
+      }
+    } else {
+      rr = di.apply(this, arguments);
+    }
     if (window.__logoRing && isDark() && !this.canvas.__noTheme && darkEdge(img)) ring(this, arguments);   // 로고 테두리는 꺼 둠 (사용자 선택: 테두리 없음)
     return rr;
   };

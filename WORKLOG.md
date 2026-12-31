@@ -2,6 +2,13 @@
 
 먼저 [공통 작업 규칙](AGENTS.md)을 읽고 최근 기록과 관련 작업의 남은 일을 확인한다. 새 항목은 아래 기록 맨 위에 추가한다. 병합 전 작업은 열린 PR과 해당 브랜치에서 확인한다.
 
+### 2026-12-31 · Codex · 에듀윌 등 기업 로고와 카드 축소 품질
+
+- 텐퍼센트커피 후속으로 로고 PNG 9,782개에서 네모난 바탕과 여백, 해상도를 점검했다. 국내 27개, 미국 85개, 비상장 경로 157개, 펀드 1개를 수정했다. 197개는 바탕을 원형으로 정리하고 52개는 여백을 확보했다. 나머지 21개는 원본을 다시 확보했다. 법인과 서비스 이름, 로고 자체의 사각형 심벌은 유지했다.
+- 교체 출처는 [에듀윌](https://img.eduwill.net/Img2/Common/favicon/favicon.svg) 두 경로, [리디](https://ridibooks.com/comics/ebook), [제네웰](https://www.genewel.com/img/svg/img_logo.svg), [번개장터](https://static.bunjang.co.kr/web/ui/og-image.webp), [바이셀스탠다드](https://buysellstandards.com/logo192.png), [KT텔레캅](https://www.kttelecop.co.kr/front/skin/image/header/logo.png), 국내 14개는 네이버 증권 Stock{종목코드}.svg와 기존 로고를 대조했다. 일부 SVG에 래스터가 포함된다. 출처나 심벌이 다르면 교체하지 않았다.
+- card-theme의 카드용 회사 로고 축소에만 고품질 필터를 적용하고 원래 설정을 복원한다. 16개 페이지의 스크립트 버전을 올렸다. 수집·계산·배치는 유지했다.
+- 동일 자료에서 변경 전후 site_check 16개 화면 문제 0, 투자자 카드 AAPL·GOOGL 영문 주의 1건 동일. 에듀윌 등 5개 화면 문제 0. 돈의 흐름 47개 × 4비율 line_sweep 문제 0. 수정본 270개의 원 바깥·안쪽 투명도와 대비, logo_index, check_project, diff 검사 통과. 전체 종목 전 비율의 육안 확인 및 실제 iOS 검사는 미실시. 원본 자체의 저해상도(메리츠증권 등)는 한계가 있다. 복구는 이 커밋만 git revert 한다.
+
 ### 2026-12-31 · Codex · 텐퍼센트커피 원형 로고
 
 - 돈의 흐름 제목에서 흰 원 안에 주황색 네모가 보였다. [공식 사이트](https://tenpercentcoffee.com/)의 [흰색 로고 원본](https://tenpercentcoffee.com/images/logo_w.svg)을 기존 주황색 바탕에 맞춰 투명한 모서리의 512px 원형 PNG로 렌더링했다. 비상장 01771947 한 곳만 교체했다. 기존 400px 파일보다 용량은 줄었다. 수집·계산·카드 배치는 유지했다.
