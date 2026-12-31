@@ -41,7 +41,7 @@ def main():
                     txt = raw.decode("utf-8", "ignore")
             txt = re.sub(r"<[^>]+>", " ", txt)
             txt = re.sub(r"\s+", " ", txt)
-            hits = [m.start() for m in re.finditer(r"수익\(매출액\)|매출액|영업이익\(손실\)", txt)][:8]
+            hits = [m.start() for m in re.finditer(r"(?:수익\(매출액\)|매출액|영업이익\(손실\)|영업이익)\s*(?:\([^)]{0,20}\)\s*)?[\d,]{9,}", txt)][:12]
             for h in hits:
                 print("## D %s %s ...%s..." % (j[1], name[-24:], txt[max(0, h - 60):h + 160]))
     jobs = [j for j in jobs if j[0] != "doc"]
