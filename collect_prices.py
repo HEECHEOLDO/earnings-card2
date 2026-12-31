@@ -1356,6 +1356,28 @@ def regular_year(code, match, bounds, chart):
             "sources": ["data/krx/%d.json" % start, "data/krx/%d.json" % end, "Naver monthly"]}
 
 
+def adjusted_regular(code, match, bounds, chart):
+    """연중 분할·증자로 차트가 수정주가인 종목은 KRX 원래 시작가와 달라 regular_year 가 넘긴다 (2026-12 전체 검증: 282종목).
+    네이버 월봉 끝값만 애프터마켓까지 섞인 가격이고, 차트 끝값은 KRX 정규장 종가와 같으며, 시작가는 네이버 월봉과 차트가
+    같은 수정주가일 때만 차트 기준(수정 시작가 → KRX 끝 종가)으로 맞춘다."""
+    import fix_close
+    from collect_anchor import actions
+    from data_checks import positive
+    if not match or not bounds or code in actions():
+        return None
+    start, end, value, daily = match
+    (t0, opening), (t1, last) = bounds
+    rows = dict(chart["d"])
+    right = fix_close.krx().get(end, {}).get(code)
+    if (t0, t1) != (start, end) or not positive(right) or not positive(last) or rows.get(end) != right or last == right:
+        return None
+    if rows.get(start) != opening or abs(last / right - 1) > .10 or abs(value - daily) > 10:
+        return None
+    return {"date": datetime.strptime(str(end), "%Y%m%d").date().isoformat(),
+            "start": start, "prices": [rows[start], right], "pct": round(daily, 2),
+            "sources": ["data/chart/kr (수정주가 시작가)", "data/krx/%d.json" % end]}
+
+
 def crosscheck_kr(code, item, old, fetch_pair, chart, bounds=None):
     """큰 차이만 추가 조회. 두 공급자의 일봉과 차트가 동시에 일치할 때만 월봉을 대체한다."""
     from data_checks import comparable_return, confirmed_prices
@@ -1372,7 +1394,7 @@ def crosscheck_kr(code, item, old, fetch_pair, chart, bounds=None):
     verified = {}
     item.pop("verified", None)
     match = comparable_return(item, chart)
-    regular = regular_year(code, match, bounds, chart)
+    regular = regular_year(code, match, bounds, chart) or adjusted_regular(code, match, bounds, chart)
     if regular and item["years"][year] != regular["pct"]:
         item["years"][year] = regular["pct"]
         item["verified"] = {year: regular}
