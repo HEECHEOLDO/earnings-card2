@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31 13:36",
+ "checked": "2026-12-31 15:01",
  "status": "warn",
  "sources": [
   {
@@ -20,7 +20,7 @@
    "last": "2026-12-30",
    "days": 1,
    "status": "warn",
-   "msg": "음수 배당금·배당수익률 보류 1개 (153360) · 새 공시 1건 반영 안 됨",
+   "msg": "음수 배당금·배당수익률 보류 1개 (153360)",
    "note": "3,046곳 · 공시 매출 대조 70개 · 분기 합과 연간 기준 차이 확인"
   },
   {
@@ -175,23 +175,13 @@
   }
  ],
  "filings": {
-  "filings": 66,
-  "partial": false,
+  "filings": 0,
+  "partial": true,
   "late": [],
-  "missing": [
-   {
-    "tab": "국내 실적",
-    "name": "인터엠",
-    "code": "017250",
-    "report": "사업보고서 (2026.09)",
-    "filed": "2026-12-16",
-    "days": 15,
-    "last": "2026-12-17"
-   }
-  ],
+  "missing": [],
   "calls": 1
  },
- "filings_checked": "2026-12-31 09:59",
+ "filings_checked": "2026-12-31 15:01",
  "market_dates": {
   "KR": {
    "reference": "2026-12-30",
