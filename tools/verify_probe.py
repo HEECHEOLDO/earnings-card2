@@ -218,10 +218,12 @@ def usret(t):
     sym = urllib.parse.quote(t.replace(".", "-"))
     d = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=12y&interval=1mo" % sym, None, 15))
     r = d["chart"]["result"][0]
-    m = [[time.strftime("%Y%m", time.gmtime(x - 5 * 3600 + 86400 * 3)), c] for x, c in zip(r.get("timestamp") or [], r["indicators"]["quote"][0].get("close") or [])]
+    adj = ((r["indicators"].get("adjclose") or [{}])[0].get("adjclose")) or []
+    m = [[time.strftime("%Y%m", time.gmtime(x - 5 * 3600 + 86400 * 3)), c, a] for x, c, a in zip(r.get("timestamp") or [], r["indicators"]["quote"][0].get("close") or [], adj or [None] * 9999)]
     d2 = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%s?period1=1766880000&period2=1767225600&interval=1d" % sym, None, 15))
     r2 = d2["chart"]["result"][0]
-    e = [[time.strftime("%Y%m%d", time.gmtime(x - 5 * 3600)), c] for x, c in zip(r2.get("timestamp") or [], r2["indicators"]["quote"][0].get("close") or [])]
+    adj2 = ((r2["indicators"].get("adjclose") or [{}])[0].get("adjclose")) or []
+    e = [[time.strftime("%Y%m%d", time.gmtime(x - 5 * 3600)), c, a] for x, c, a in zip(r2.get("timestamp") or [], r2["indicators"]["quote"][0].get("close") or [], adj2 or [None] * 99)]
     out("usret", t, {"m": m, "e25": e, "cur": r.get("meta", {}).get("currency")})
 
 
