@@ -62,6 +62,24 @@ def ychart(sym):
     return [[time.strftime("%Y%m%d", time.gmtime(t + 9 * 3600 if sym.endswith((".KS", ".KQ")) else t - 5 * 3600)), c] for t, c in zip(ts, cl)][-6:]
 
 
+def krfin2(code):
+    o = {}
+    for per in ("annual", "quarter"):
+        try:
+            d = json.loads(get("https://m.stock.naver.com/api/stock/%s/finance/%s" % (code, per)))
+        except Exception as e:
+            o[per] = {"err": str(e)[:40]}; continue
+        fi = d.get("financeInfo") or {}
+        keys = [t["key"] for t in fi.get("trTitleList", []) if t.get("isConsensus") != "Y"]
+        rows = {}
+        for r in fi.get("rowList", []):
+            t = r.get("title")
+            if t in ("매출액", "영업이익", "당기순이익", "주당배당금"):
+                rows[t] = [num((r.get("columns") or {}).get(k, {}).get("value")) for k in keys]
+        o[per] = {"k": keys, "r": rows}
+    out("krfin2", code, o)
+
+
 def krpx(code):
     o = {}
     try:
@@ -93,6 +111,13 @@ def usfin(t):
         if r.get("value1") in ("Total Revenue", "Operating Income", "Net Income", "Net Income Applicable to Common Shareholders"):
             rows[r["value1"]] = [num(r.get("value%d" % i)) for i in range(2, 6)]
     out("usfin", t, {"hdr": [hdr.get("value%d" % i) for i in range(2, 6)], "rows": rows})
+
+
+def uspx2(t):
+    try:
+        out("uspx2", t, {"y": [[d, round(c, 4) if c else c] for d, c in ychart(t.replace(".", "-"))]})
+    except Exception as e:
+        out("uspx2", t, {"err": str(e)[:40]})
 
 
 def uspx(t):
@@ -135,7 +160,7 @@ def usfin2(t):
 
 
 def usfin3(t):
-    ty = "annualTotalRevenue,annualOperatingIncome,annualNetIncome,annualNetIncomeCommonStockholders"
+    ty = "annualTotalRevenue,annualOperatingRevenue,annualOperatingIncome,annualNetIncome"
     d = json.loads(get("https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/%s?type=%s&period1=1609459200&period2=1798761600"
                        % (urllib.parse.quote(t.replace(".", "-")), ty), {}, 15))
     o = {}
@@ -175,7 +200,7 @@ def url(u):
         out("url", u[:80], {"err": str(e)[:80]})
 
 
-F = {"krxall": krxall, "usfin3": usfin3, "usfin2": usfin2, "img": img, "krfin": krfin, "krpx": krpx, "usfin": usfin, "uspx": uspx, "fx": fx, "url": url}
+F = {"krfin2": krfin2, "uspx2": uspx2, "krxall": krxall, "usfin3": usfin3, "usfin2": usfin2, "img": img, "krfin": krfin, "krpx": krpx, "usfin": usfin, "uspx": uspx, "fx": fx, "url": url}
 from concurrent.futures import ThreadPoolExecutor
 
 
@@ -188,5 +213,5 @@ def one(p):
 
 jobs = [l.strip().split("|", 1) for l in open(os.path.join(ROOT, "tools", "verify_codes.txt"), encoding="utf-8")]
 jobs = [p for p in jobs if len(p) == 2 and p[0] in F]
-with ThreadPoolExecutor(6) as ex:
+with ThreadPoolExecutor(8) as ex:
     list(ex.map(one, jobs))
