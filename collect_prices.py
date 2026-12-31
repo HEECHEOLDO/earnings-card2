@@ -1371,11 +1371,17 @@ def adjusted_regular(code, match, bounds, chart):
     right = fix_close.krx().get(end, {}).get(code)
     if (t0, t1) != (start, end) or not positive(right) or not positive(last) or rows.get(end) != right or last == right:
         return None
-    if rows.get(start) != opening or abs(last / right - 1) > .10 or abs(value - daily) > 10:
+    if not positive(opening) or abs(last / right - 1) > .10 or abs(value - daily) > 10:
         return None
-    return {"date": datetime.strptime(str(end), "%Y%m%d").date().isoformat(),
-            "start": start, "prices": [rows[start], right], "pct": round(daily, 2),
-            "sources": ["data/chart/kr (수정주가 시작가)", "data/krx/%d.json" % end]}
+    day = datetime.strptime(str(end), "%Y%m%d").date().isoformat()
+    if rows.get(start) == opening:
+        return {"date": day, "start": start, "prices": [rows[start], right], "pct": round(daily, 2),
+                "sources": ["data/chart/kr (수정주가 시작가)", "data/krx/%d.json" % end]}
+    # 네이버 월봉의 수정 기준이 차트와 다르면 그 시작가를 그대로 두고 끝값만 KRX 종가로 (그 시작가로 계산한 값이 지금 값과 같을 때만)
+    if round((last / opening - 1) * 100, 2) != value:
+        return None
+    return {"date": day, "start": start, "prices": [opening, right], "pct": round((right / opening - 1) * 100, 2),
+            "sources": ["Naver monthly (수정주가 시작가)", "data/krx/%d.json" % end]}
 
 
 def crosscheck_kr(code, item, old, fetch_pair, chart, bounds=None):

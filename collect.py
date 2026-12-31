@@ -1324,6 +1324,41 @@ def _equity(x):
     return e
 
 
+_FY_CLOSE = {}
+
+
+def _post_fy_factor(code, year):
+    """결산일 뒤 분할·병합·증자로 차트(수정주가)가 결산일 실제 종가와 달라졌으면 그 배수 (차트 ÷ KRX 원래 종가).
+    옛 주식 기준 배당금 × 이 배수 = 지금 주식 기준 배당금. (2026-12 전체 검증: 한국전자홀딩스·서한 등 5:1 병합 회사의
+    시가배당률이 옛 배당금 20원 ÷ 새 주가로 1.4%로 나왔다 — 실제 약 7%. 네이버 증권은 배당금을 같은 배수로 고쳐 보여 준다)"""
+    if year not in _FY_CLOSE:
+        _FY_CLOSE[year] = None
+        for f in sorted(os.listdir(os.path.join(OUT_DIR, "krx")) if os.path.isdir(os.path.join(OUT_DIR, "krx")) else [], reverse=True):
+            if not (f.startswith("%d12" % year) and f.endswith(".json")):
+                continue
+            try:
+                with open(os.path.join(OUT_DIR, "krx", f), encoding="utf-8") as fh:
+                    j = json.load(fh)
+            except Exception:      # noqa: BLE001
+                continue
+            if not j.get("naver") and j.get("c"):          # 네이버 임시본은 쓰지 않는다
+                _FY_CLOSE[year] = (f[:8], j["c"])
+                break
+    day = _FY_CLOSE[year]
+    if not day or not day[1].get(code):
+        return 1.0
+    try:
+        with open(os.path.join(OUT_DIR, "chart", "kr", code + ".json"), encoding="utf-8") as fh:
+            ch = json.load(fh)
+        adj = {str(a): b for a, b in (ch.get("w") or []) + (ch.get("d") or [])}.get(day[0])
+    except Exception:      # noqa: BLE001
+        return 1.0
+    if not adj:
+        return 1.0
+    f = adj / day[1][code]
+    return 1.0 if abs(f - 1) < 0.005 or not (0.02 < f < 50) else f
+
+
 def _yield_now(dps, px, dart):
     """시가배당률 = 최근 결산 주당배당금 ÷ 전일 종가.
     결산 뒤 액면분할을 하면 배당금은 옛 주식 기준, 주가는 새 주식 기준이라 몇 배로 튄다
@@ -1499,7 +1534,8 @@ def build_screen():
             revStreak, profitStreak, lossCount, marginStd, turnaround,
             _r(dps, 0), _r(last.get("payout")),
             # 최근 결산 주당배당금 ÷ 전일 종가. 종가가 없으면 공시값
-            _yield_now(dps, price.get(d.get("code", fn[:-5])), last.get("yield")),
+            _yield_now(dps * _post_fy_factor(d.get("code", fn[:-5]), last["p"]) if (dps and d.get("fy_end", 12) == 12) else dps,
+                       price.get(d.get("code", fn[:-5])), last.get("yield")),
             dpsCagr5, divYears, divGrowYears,
             _r(qRev, 0), _r(qOp, 0), qMargin, qRevYoy, qOpYoy,
             _r(last.get("yield")), qPeriod, qNew, qTurn,
