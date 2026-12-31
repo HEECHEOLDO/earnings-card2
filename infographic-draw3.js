@@ -186,6 +186,10 @@
     var SEGS = [];
     o.series.forEach(function (s) { for (var i = 1; i < s.pts.length; i++) SEGS.push([xp(s.pts[i - 1][0]), yp(s.pts[i - 1][1]), xp(s.pts[i][0]), yp(s.pts[i][1])]); });
     var PL = [];
+    // 오른쪽 끝 '지금' 자리 먼저 잡기 (최저점 이름이 그 자리를 피하게, 겹치지 않게 아래로 민다)
+    var ends = o.series.map(function (s) { var p = s.pts[s.pts.length - 1]; return { s: s, v: p[1], y: yp(p[1]) }; }).sort(function (a, b) { return a.y - b.y; });
+    for (var q = 1; q < ends.length; q++) if (ends[q].y - ends[q - 1].y < 46) ends[q].y = ends[q - 1].y + 46;
+    ends.forEach(function (e) { PL.push([x1 - 10, e.y - 24, R - x1 + 10, 48]); });
     o.series.forEach(function (s, k) {
       X.beginPath(); X.moveTo(xp(s.pts[0][0]), yp(0)); s.pts.forEach(function (p) { X.lineTo(xp(p[0]), yp(p[1])); }); X.lineTo(xp(s.pts[s.pts.length - 1][0]), yp(0)); X.closePath();
       X.globalAlpha = k === 0 ? 0.28 : 0.0; X.fillStyle = s.c; X.fill(); X.globalAlpha = 1;
@@ -202,15 +206,17 @@
       var lt = s.n + ' ' + m[1].toFixed(0) + '%' + (m[2] ? ' (' + m[2] + ')' : ''), px = xp(m[0]), py = yp(m[1]);
       X.font = font(800, 19); var tw = X.measureText(lt).width, th = 22, cs = [];
       for (var d = 0; d < 16; d++) [[px + 12, py + 8 + d * 14], [px - 12 - tw, py + 8 + d * 14], [px + 12, py - 8 - th - d * 14], [px - 12 - tw, py - 8 - th - d * 14], [px - tw / 2, py + 14 + d * 14], [px - tw / 2, py - 14 - th - d * 14]].forEach(function (c) { cs.push([c[0], c[1], tw, th]); });
-      var b = freeSpot(cs, SEGS, PL, [L, top - 10, R, bot - 4]) || [px + 10, py + 8, tw, th];
+      var far = [];                          // 가까운 자리가 모두 선과 겹치면 그림 안 빈자리 (가까운 순) — 가는 선으로 잇는다
+      for (var gx = L; gx + tw <= R; gx += 16) for (var gy = top - 10; gy + th <= bot - 4; gy += 12) far.push([gx, gy, tw, th]);
+      far.sort(function (a, c) { return Math.hypot(a[0] + tw / 2 - px, a[1] + th / 2 - py) - Math.hypot(c[0] + tw / 2 - px, c[1] + th / 2 - py); });
+      var bd = [L, top - 10, R, bot - 4], b = freeSpot(cs, SEGS, PL, bd);
+      if (!b || SEGS.some(function (sg) { return segBox(sg, b, 7); })) b = freeSpot(cs.concat(far), SEGS, PL, bd) || [px + 10, py + 8, tw, th];
       PL.push(b);
-      var cy = Math.max(b[1], Math.min(b[1] + th, py));
-      if (Math.abs(cy - py) > 26) { X.strokeStyle = s.c; X.lineWidth = 1.5; X.globalAlpha = 0.7; X.beginPath(); X.moveTo(px, py + (cy > py ? 8 : -8)); X.lineTo(px, cy > py ? b[1] - 2 : b[1] + th + 2); X.stroke(); X.globalAlpha = 1; }
+      var nx = Math.max(b[0], Math.min(b[0] + tw, px)), ny = Math.max(b[1], Math.min(b[1] + th, py)), dist = Math.hypot(nx - px, ny - py);
+      if (dist > 26) { X.strokeStyle = s.c; X.lineWidth = 1.5; X.globalAlpha = 0.7; X.beginPath(); X.moveTo(px + (nx - px) * 9 / dist, py + (ny - py) * 9 / dist); X.lineTo(nx + (px - nx) * 3 / dist, ny + (py - ny) * 3 / dist); X.stroke(); X.globalAlpha = 1; }
       X.fillStyle = s.c; X.textAlign = 'left'; X.fillText(lt, b[0], b[1] + 17);
     });
-    // 오른쪽 끝: 지금 고점 대비 (겹치지 않게 아래로 민다)
-    var ends = o.series.map(function (s) { var p = s.pts[s.pts.length - 1]; return { s: s, v: p[1], y: yp(p[1]) }; }).sort(function (a, b) { return a.y - b.y; });
-    for (var q = 1; q < ends.length; q++) if (ends[q].y - ends[q - 1].y < 46) ends[q].y = ends[q - 1].y + 46;
+    // 오른쪽 끝: 지금 고점 대비
     ends.forEach(function (e) {
       X.fillStyle = e.s.c; X.beginPath(); X.arc(x1, yp(e.v), 8, 0, 7); X.fill();
       X.textAlign = 'left'; X.textBaseline = 'middle'; X.font = font(700, 17); X.fillText('지금', x1 + 16, e.y - 11);
