@@ -121,12 +121,34 @@ with sync_playwright() as p:
         code, q = f[0], f[1]
         dom = f[2] if len(f) > 2 else ""
         en = len(f) > 3 and f[3] == "en"
+        if dom.startswith("http"):                 # 그림 주소를 바로 받기
+            for j, u in enumerate(dom.split(",")):
+                try:
+                    r = pg.request.get(u.strip(), timeout=20000)
+                    print("## RAW", code, j, r.status, u[:100], flush=True)
+                    if r.ok: emit(code, "u%d.%s" % (j, u.split("?")[0].rsplit(".", 1)[-1][:4]), r.body())
+                except Exception as e:
+                    print("## RAWERR", code, u[:90], str(e)[:60], flush=True)
+            continue
+        if dom.startswith("wiki:"):                # wiki:언어:문서 → 대표 그림
+            _, lang, title = dom.split(":", 2)
+            try:
+                d = json.loads(raw("https://%s.wikipedia.org/api/rest_v1/page/summary/%s" % (lang, urllib.parse.quote(title))))
+                u = (d.get("originalimage") or d.get("thumbnail") or {}).get("source")
+                print("## WIKI", code, d.get("title"), "|", (d.get("description") or "")[:60], "|", u, flush=True)
+                if u: emit(code, "w." + u.rsplit(".", 1)[-1][:4], raw(u))
+            except Exception as e:
+                print("## ERR", code, "wiki", str(e)[:60], flush=True)
+            continue
         if dom:
-            urls = ["https://" + d.strip() + "/" for d in dom.split(",") if d.strip()]
+            urls = ["https://" + d.strip() + ("" if "/" in d.strip() else "/") for d in dom.split(",") if d.strip()]
         else:
             urls = search(q + (" official website" if en else " 공식 홈페이지"))
             time.sleep(1.5)
         print("## LINKS", code, q, urls, flush=True)
         for k, u in enumerate(urls):
+            try: pg.close()
+            except Exception: pass
+            pg = cx.new_page()                     # 페이지마다 새로 (이전 페이지의 자동 이동이 끼어들지 않게)
             visit(pg, code, "s%d" % k, u)
     br.close()
