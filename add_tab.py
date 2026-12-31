@@ -16,14 +16,16 @@ SEARCH = re.compile(r'<script src="\./assets/scripts/site-search\.js(?:\?[^"]*)?
 SEARCH_TAG = '<script src="./assets/scripts/site-search.js?v=1230a" defer></script>'
 ICON = re.compile(r'<link rel="icon" type="image/png" href="\./assets/dongul\.png">')
 ICON_TAG = '<link rel="icon" type="image/png" href="./assets/dongul.png">'
-STYLE_TAG = '<link rel="stylesheet" href="./assets/styles/navigation.css?v=3">'
+STYLE_TAG = '<link rel="stylesheet" href="./assets/styles/navigation.css?v=4">'
 HEALTH_TAG = '<script src="./health.js?v=1221r" defer></script>'
 
 
 def validate(config):
     """파일 경로·메뉴·카드 설명을 모두 확인한 뒤에만 HTML을 수정한다."""
     tabs = config["tabs"]
-    pages = tabs + config["utility"]
+    # 외부 사이트는 공통 메뉴에만 표시한다. 카드 목록과 로컬 HTML 생성 대상에서는 제외한다.
+    links = config.get("links", [])
+    pages = tabs + config["utility"] + links
     seen, orders = set(), set()
     for page in pages:
         key = page["id"]
@@ -43,6 +45,14 @@ def validate(config):
         formats = info["formats"]
         if not isinstance(formats, list) or not formats or set(formats) - {"PNG", "CSV", "GIF", "MP4"}:
             raise ValueError(f"{key}: 저장 형식 확인 필요")
+        if "href" in tab:
+            raise ValueError(f"{key}: 외부 사이트는 links에만 지정")
+    for link in links:
+        url = urlsplit(link.get("href", ""))
+        if url.scheme != "https" or not url.hostname or url.username is not None or "menu" not in link:
+            raise ValueError(f'{link["id"]}: 외부 메뉴와 HTTPS 주소 확인 필요')
+    for tab in tabs + links:
+        key = tab["id"]
         if "menu" in tab:
             m = tab["menu"]
             order = m["order"]
@@ -52,7 +62,7 @@ def validate(config):
             orders.add(order)
         elif tab.get("parent") != "index" or not tab.get("subLabel"):
             raise ValueError(f"{key}: 상위 메뉴가 없음")
-    return sorted((t for t in tabs if "menu" in t), key=lambda t: t["menu"]["order"])
+    return sorted((t for t in tabs + links if "menu" in t), key=lambda t: t["menu"]["order"])
 
 
 def nav_html(page, menu):
@@ -63,8 +73,13 @@ def nav_html(page, menu):
         key, m = tab["id"], tab["menu"]
         label = escape(m.get("label", tab["name"]))
         on = " on" if active == key else ""
+        href = escape(tab.get("href", f"./{key}.html"))
+        extra = ""
+        if "href" in tab:
+            extra = (' target="_blank" rel="noopener noreferrer"'
+                     f' aria-label="{label} (새 탭)" title="{label} (새 탭)"')
         lines.extend([
-            f'      <a href="./{key}.html" class="nav-i{on}">',
+            f'      <a href="{href}" class="nav-i{on}"{extra}>',
             f'        <svg viewBox="0 0 24 24" aria-hidden="true">{m["icon"]}</svg>',
             f'        <span class="nav-full">{label}</span><span class="nav-short">{escape(m["short"])}</span>',
             '      </a>',

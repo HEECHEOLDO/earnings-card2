@@ -8,13 +8,12 @@
   .nav { gap: 3px; padding: 3px; border-radius: 14px; }
   .nav-i { flex-basis: calc(14.28% - 3px); height: 38px; padding: 0 4px; gap: 4px; border-radius: 10px; }
 }
-@media (max-width: 480px) {
-  .nav-i { flex-direction: column; height: 50px; gap: 3px; font-size: 11.5px; line-height: 1.1; }
+@media (max-width: 640px) {
+  .nav-i { flex-direction: column; height: 50px; padding: 0 1px; gap: 3px; font-size: 11.5px; line-height: 1.1; }
   .nav-i svg { display: block; width: 16px; height: 16px; }
 }
-@media (max-width: 340px) {
-  .nav-i svg { display: none; }
-  .nav-i { height: 38px; }
+@media (max-width: 380px) {
+  .nav-i .nav-short { font-size: clamp(10.5px, 3.1vw, 11.5px); letter-spacing: -.05em; }
 }
 
 /* 검색창은 모달로 열어 긴 이름과 입력 키보드가 카드 위에서 잘리지 않게 한다. */

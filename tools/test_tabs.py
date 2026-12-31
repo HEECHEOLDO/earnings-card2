@@ -17,6 +17,18 @@ class Tabs(unittest.TestCase):
         self.tabs = self.config["tabs"]
         self.menu = add_tab.validate(self.config)
 
+    def test_analysis_link(self):
+        url = "https://dongul-finance.sparsehinny32.chatgpt.site/"
+        for page in self.tabs + [t for t in self.config["utility"] if t.get("nav")]:
+            nav = add_tab.nav_html(page, self.menu)
+            self.assertEqual(nav.count(f'href="{url}"'), 1)
+            self.assertIn(f'href="{url}" class="nav-i" target="_blank" rel="noopener noreferrer"', nav)
+            self.assertIn('aria-label="분석 (새 탭)"', nav)
+        for invalid in ("javascript:void(0)", "http://example.org/", "https://user@example.org/"):
+            self.config["links"][0]["href"] = invalid
+            with self.assertRaises(ValueError):
+                add_tab.validate(self.config)
+
     def test_add_menu(self):
         new = copy.deepcopy(next(t for t in self.tabs if t["id"] == "moves"))
         new["id"] = "test_tab"
