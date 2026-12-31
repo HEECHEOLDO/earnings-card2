@@ -109,7 +109,7 @@ window.createEarningsCharts = function (TOKENS, fmtAmount, options) {
     rows.forEach(function (r, i) {
       var gx = plotL + slot * i + (slot - gw) / 2;
       barDefs.forEach(function (b, j) {
-        if (unlisted && r[b.key] == null) return;
+        if (r[b.key] == null) return;                                              // 빈 값(영업이익을 공시하지 않은 해)은 막대·숫자를 그리지 않는다
         var v = r[b.key] || 0, y = yA(v);
         var top = v >= 0 ? y : zero, h = Math.abs(zero - y);
         if (h < 1) h = 1;
@@ -137,7 +137,7 @@ window.createEarningsCharts = function (TOKENS, fmtAmount, options) {
       rows.forEach(function (r, i) {
         var gx = plotL + slot * i + (slot - gw) / 2;
         barDefs.forEach(function (b, j) {
-          if (unlisted && r[b.key] == null) return;
+          if (r[b.key] == null) return;
           var v = r[b.key] || 0, y = yA(v), top = v >= 0 ? y : zero, h = Math.max(1, Math.abs(zero - y));
           bars.push({ i: i, j: j, x: gx + bw * j, y: top, w: bw - (nBars === 1 ? 0 : 4), h: h });
         });

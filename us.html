@@ -286,8 +286,8 @@
 
 <script src="./us_ko.js?v=1220d"></script>
 <script src="./assets/scripts/earnings-overlay.js?v=1"></script>
-<script src="./assets/scripts/earnings-series.js?v=4"></script>
-<script src="./assets/scripts/earnings-charts.js?v=1231motion"></script>
+<script src="./assets/scripts/earnings-series.js?v=5"></script>
+<script src="./assets/scripts/earnings-charts.js?v=1231gap"></script>
 <script src="./earnings-common.js?v=1228ready"></script>
 <script>
 (function () {
@@ -770,6 +770,7 @@
       { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
   function fmtChip(v, unit) {
+    if (v === null || v === undefined || isNaN(v)) return '-';
     if (unit === '원') return Math.round(v).toLocaleString('ko-KR') + '원';
     if (unit === '달러') return '$' + fmtAmount(v, unit);
     if (unit === '조원') return fmtAmount(v, unit) + '조';
@@ -1315,7 +1316,7 @@
         return ['<td>' + r.label + '</td>',
           '<td>' + fmtAmount(r.bar1, unit) + '</td>',
           '<td>' + (noOp ? '-' : fmtAmount(r.bar2, unit)) + '</td>',
-          '<td>' + (noOp ? '-' : r.margin.toFixed(1) + '%') + '</td>',
+          '<td>' + (noOp || r.margin == null ? '-' : r.margin.toFixed(1) + '%') + '</td>',
           '<td>' + usd(r.dps) + '</td>',
           '<td>' + payoutText(r) + '</td>'].join('');
       });

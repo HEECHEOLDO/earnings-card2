@@ -42,7 +42,7 @@ window.createEarningsSeries = function (market, conv) {
         if (us) {
           row.restated = !!d.restated;
           if (row.restated) row.short += '*';
-          row.netMargin = d.rev ? num(d.ni) / d.rev * 100 : 0;
+          row.netMargin = d.ni == null ? null : d.rev ? num(d.ni) / d.rev * 100 : 0;
         }
         return row;
       });
@@ -61,7 +61,8 @@ window.createEarningsSeries = function (market, conv) {
         dps: dividendValue(d.dps_adj != null ? d.dps_adj : d.dps), dpsRaw: dividendValue(d.dps),
         payout: d.payout == null ? null : num(d.payout),
         yield: us && d.yield == null ? null : dividendValue(d.yield),
-        margin: unlisted && (!d.rev || d.op == null) ? null : d.rev ? num(d.op) / d.rev * 100 : 0
+        // 영업이익이 빈 해(공시에 영업이익 줄이 없는 해)는 0% 가 아니라 빈칸 — 선이 그 해를 건너뛴다
+        margin: d.op == null || (unlisted && !d.rev) ? null : d.rev ? num(d.op) / d.rev * 100 : 0
       };
       if (unlisted && company.fy_end === 12 && /^\d{4}-\d{2}-\d{2}$/.test(d.period_start) &&
           +d.period_start.slice(0, 4) === d.p && d.period_start.slice(5) !== '01-01') {
@@ -69,7 +70,7 @@ window.createEarningsSeries = function (market, conv) {
         row.periodLabel = row.label + ' (' + d.period_start.slice(5).replace('-', '.') + '~12.31)';
       }
       if (domestic) row.fs = d.fs;
-      if (us) row.netMargin = d.rev ? num(d.ni) / d.rev * 100 : 0;
+      if (us) row.netMargin = d.ni == null ? null : d.rev ? num(d.ni) / d.rev * 100 : 0;
       return row;
     });
 
@@ -120,8 +121,8 @@ window.createEarningsSeries = function (market, conv) {
       partial: true, summed: summed, span: span, year: Y, fs: reported || n === 1 ? cur[n - 1].fs : null,
       rev: (rev), op: (num(op)), ni: (num(ni)), bar1: (rev), bar2: (num(op)),
       dps: null, dpsRaw: null, payout: null, yield: null, line: null, prevOp: reported ? null : prevOp,
-      margin: rev && op != null ? op / rev * 100 : 0,
-      netMargin: rev && ni != null ? ni / rev * 100 : 0
+      margin: op == null ? null : rev ? op / rev * 100 : 0,
+      netMargin: ni == null ? null : rev ? ni / rev * 100 : 0
     };
   }
 
@@ -136,8 +137,8 @@ window.createEarningsSeries = function (market, conv) {
     var rev = sum('rev'), op = sum('op'), ni = sum('ni');
     return {
       label: String(Y), short: "'" + String(Y).slice(2), yearMark: null, year: Y, fromQ: true,
-      rev: conv(rev), op: conv(op || 0), ni: conv(ni || 0), dps: null, dpsRaw: null, payout: null, yield: null,
-      margin: rev && op != null ? op / rev * 100 : 0, netMargin: rev && ni != null ? ni / rev * 100 : 0
+      rev: conv(rev), op: op == null ? null : conv(op), ni: conv(ni || 0), dps: null, dpsRaw: null, payout: null, yield: null,
+      margin: op == null ? null : rev ? op / rev * 100 : 0, netMargin: ni == null ? null : rev ? ni / rev * 100 : 0
     };
   }
 
@@ -161,10 +162,10 @@ window.createEarningsSeries = function (market, conv) {
     return {
       label: Y + ' ' + (n === 1 ? '1Q' : '1~' + n + 'Q'), short: "'" + String(Y).slice(2),
       yearMark: n === 4 ? '분기 합' : (n === 1 ? '1Q' : '1~' + n + 'Q') + ' 누적', partial: true, span: span, year: Y,
-      rev: conv(rev), op: conv(num(op)), ni: conv(num(ni)), bar1: conv(rev), bar2: conv(num(op)),
+      rev: conv(rev), op: op == null ? null : conv(num(op)), ni: conv(num(ni)), bar1: conv(rev), bar2: op == null ? null : conv(num(op)),
       dps: null, dpsRaw: null, payout: null, yield: null, line: null,
-      margin: rev && op != null ? op / rev * 100 : 0,
-      netMargin: rev && ni != null ? ni / rev * 100 : 0
+      margin: op == null ? null : rev ? op / rev * 100 : 0,
+      netMargin: ni == null ? null : rev ? ni / rev * 100 : 0
     };
   }
 
