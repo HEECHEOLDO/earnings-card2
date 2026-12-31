@@ -1,0 +1,126 @@
+"""시험 (출력만, probe 가지에서만): 저장소 숫자와 대조할 바깥 출처 값을 받아 한 줄씩 출력.
+줄 형식 (tools/verify_codes.txt): 종류|코드
+  krfin  네이버 증권 연간 실적 (억원)        krpx  네이버 증권 현재가 + 야후 종가
+  usfin  나스닥 연간 손익 (천달러)          uspx  스투크·야후 종가
+  fx     야후 원/달러 · 네이버 환율         url   아무 주소의 앞부분 (확인용)
+"""
+import os, re, sys, json, time, urllib.request, urllib.parse, ssl
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36",
+      "Accept": "application/json, text/plain, */*", "Accept-Language": "en-US,en;q=0.9,ko;q=0.8"}
+CTX = ssl.create_default_context()
+
+
+def get(u, h=None, t=20):
+    hh = dict(UA); hh.update(h or {})
+    return urllib.request.urlopen(urllib.request.Request(u, headers=hh), timeout=t, context=CTX).read()
+
+
+def out(kind, code, obj):
+    print("## V %s %s %s" % (kind, code, json.dumps(obj, ensure_ascii=False, separators=(",", ":"))), flush=True)
+
+
+def num(s):
+    s = str(s).replace(",", "").replace("$", "").strip()
+    neg = s.startswith("(") and s.endswith(")")
+    s = s.strip("()")
+    try:
+        v = float(s)
+    except ValueError:
+        return None
+    return -v if neg else v
+
+
+def krfin(code):
+    d = json.loads(get("https://m.stock.naver.com/api/stock/%s/finance/annual" % code))
+    fi = d.get("financeInfo") or {}
+    keys = [(t["key"], t.get("isConsensus")) for t in fi.get("trTitleList", [])]
+    rows = {}
+    for r in fi.get("rowList", []):
+        if r.get("title") in ("매출액", "영업이익", "당기순이익", "지배주주순이익", "영업수익", "순영업수익"):
+            rows[r["title"]] = {k: num((r.get("columns") or {}).get(k, {}).get("value")) for k, _ in keys}
+    out("krfin", code, {"keys": keys, "rows": rows})
+
+
+def ychart(sym):
+    d = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=10d&interval=1d" % urllib.parse.quote(sym)))
+    r = d["chart"]["result"][0]
+    ts = r.get("timestamp") or []
+    cl = r["indicators"]["quote"][0].get("close") or []
+    return [[time.strftime("%Y%m%d", time.gmtime(t + 9 * 3600 if sym.endswith((".KS", ".KQ")) else t - 5 * 3600)), c] for t, c in zip(ts, cl)][-6:]
+
+
+def krpx(code):
+    o = {}
+    try:
+        b = json.loads(get("https://m.stock.naver.com/api/stock/%s/basic" % code))
+        o["naver"] = [b.get("localTradedAt"), b.get("closePrice"), b.get("stockExchangeType", {}).get("code")]
+        try:
+            ig = json.loads(get("https://m.stock.naver.com/api/stock/%s/integration" % code))
+            for t in ig.get("totalInfos", []):
+                if t.get("code") in ("marketValue", "lastClosePrice"): o[t["code"]] = t.get("value")
+        except Exception as e:
+            o["integration_err"] = str(e)[:40]
+    except Exception as e:
+        o["naver_err"] = str(e)[:50]
+    for suf in (".KS", ".KQ"):
+        try:
+            o["yahoo"] = ychart(code + suf); o["ysuf"] = suf; break
+        except Exception as e:
+            o["yahoo_err"] = str(e)[:40]
+    out("krpx", code, o)
+
+
+def usfin(t):
+    d = json.loads(get("https://api.nasdaq.com/api/company/%s/financials?frequency=1" % t,
+                       {"Origin": "https://www.nasdaq.com", "Referer": "https://www.nasdaq.com/"}))
+    inc = ((d.get("data") or {}).get("incomeStatementTable") or {})
+    hdr = inc.get("headers") or {}
+    rows = {}
+    for r in inc.get("rows") or []:
+        if r.get("value1") in ("Total Revenue", "Operating Income", "Net Income", "Net Income Applicable to Common Shareholders"):
+            rows[r["value1"]] = [num(r.get("value%d" % i)) for i in range(2, 6)]
+    out("usfin", t, {"hdr": [hdr.get("value%d" % i) for i in range(2, 6)], "rows": rows})
+
+
+def uspx(t):
+    o = {}
+    try:
+        csv = get("https://stooq.com/q/d/l/?s=%s.us&i=d" % t.lower().replace(".", "-")).decode()
+        o["stooq"] = [l.split(",")[0] + ":" + l.split(",")[4] for l in csv.strip().splitlines()[-4:]]
+    except Exception as e:
+        o["stooq_err"] = str(e)[:40]
+    try:
+        o["yahoo"] = ychart(t.replace(".", "-"))
+    except Exception as e:
+        o["yahoo_err"] = str(e)[:40]
+    out("uspx", t, o)
+
+
+def fx(_):
+    o = {}
+    try: o["yahoo"] = ychart("KRW=X")
+    except Exception as e: o["yahoo_err"] = str(e)[:40]
+    try:
+        o["frankfurter"] = json.loads(get("https://api.frankfurter.app/latest?from=USD&to=KRW"))
+    except Exception as e: o["ff_err"] = str(e)[:40]
+    out("fx", "usdkrw", o)
+
+
+def url(u):
+    try:
+        b = get(u).decode("utf-8", "ignore")
+        out("url", u[:80], {"len": len(b), "head": re.sub(r"\s+", " ", b)[:3000]})
+    except Exception as e:
+        out("url", u[:80], {"err": str(e)[:80]})
+
+
+F = {"krfin": krfin, "krpx": krpx, "usfin": usfin, "uspx": uspx, "fx": fx, "url": url}
+for line in open(os.path.join(ROOT, "tools", "verify_codes.txt"), encoding="utf-8"):
+    p = line.strip().split("|", 1)
+    if len(p) < 2 or p[0] not in F: continue
+    try:
+        F[p[0]](p[1])
+    except Exception as e:
+        print("## E %s %s %s" % (p[0], p[1][:60], str(e)[:80]), flush=True)
+    time.sleep(0.35)
