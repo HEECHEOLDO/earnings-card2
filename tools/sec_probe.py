@@ -32,14 +32,15 @@ def annual(cik, tag):
 def one(t):
     try:
         d = json.load(open(os.path.join(ROOT, "data", "us", t + ".json"), encoding="utf-8"))
-        cik = (d.get("cik") or [None])[0]
+        cik = d.get("cik")
+        cik = cik[0] if isinstance(cik, list) else cik
     except Exception:  # noqa: BLE001
         cik = None
     if not cik:
         print("## E sec %s cik 없음" % t, flush=True); return
     o = {}
     for tag in TAGS:
-        o[tag[:24]] = annual(cik, tag)
+        o[tag[:24] + tag[-12:]] = annual(cik, tag)
         time.sleep(0.25)
     print("## V sec %s %s" % (t, json.dumps(o, separators=(",", ":"))), flush=True)
 
