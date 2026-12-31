@@ -27,6 +27,26 @@ def main():
     jobs = [x.split(":") for x in os.environ.get("CODES", "").split() if ":" in x]
     if not KEY or not jobs:
         print("## E 키나 CODES 없음"); return
+    for j in [j for j in jobs if j[0] == "doc"]:
+        try:
+            zb = zipfile.ZipFile(io.BytesIO(call("document.xml", {"rcept_no": j[1]}, raw=True)))
+        except Exception as e:  # noqa: BLE001
+            print("## E doc %s %s" % (j[1], scrub(e)[:80])); continue
+        for name in zb.namelist():
+            raw = zb.read(name)
+            for enc in ("utf-8", "euc-kr"):
+                try:
+                    txt = raw.decode(enc); break
+                except UnicodeDecodeError:
+                    txt = raw.decode("utf-8", "ignore")
+            txt = re.sub(r"<[^>]+>", " ", txt)
+            txt = re.sub(r"\s+", " ", txt)
+            hits = [m.start() for m in re.finditer(r"수익\(매출액\)|매출액|영업이익\(손실\)", txt)][:8]
+            for h in hits:
+                print("## D %s %s ...%s..." % (j[1], name[-24:], txt[max(0, h - 60):h + 160]))
+    jobs = [j for j in jobs if j[0] != "doc"]
+    if not jobs:
+        return
     blob = call("corpCode.xml", {}, raw=True)
     z = zipfile.ZipFile(io.BytesIO(blob))
     root = ET.fromstring(z.read(z.namelist()[0]))
