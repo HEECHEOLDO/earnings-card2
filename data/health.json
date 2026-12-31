@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 06:51",
+ "checked": "2027-01-01 08:39",
  "status": "warn",
  "sources": [
   {
@@ -16,8 +16,8 @@
    "key": "us",
    "name": "해외 실적",
    "page": "us.html",
-   "last": "2026-12-31",
-   "days": 1,
+   "last": "2027-01-01",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": "1,507종목"
@@ -116,8 +116,8 @@
    "key": "guru",
    "name": "포트폴리오 (13F)",
    "page": "guru.html",
-   "last": "2026-12-31",
-   "days": 1,
+   "last": "2027-01-01",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": ""
