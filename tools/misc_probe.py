@@ -1,26 +1,44 @@
-"""시험 (출력만): 남은 비상장사 로고 — 한국어·영어 위키백과 대표 그림(로고)"""
-import os, json, time, base64, urllib.parse, urllib.request
+"""시험 (출력만): 남은 비상장사 로고 — www 붙인 홈페이지 + 영어 위키 대표 그림"""
+import re, os, json, base64, urllib.parse, urllib.request, ssl
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36", "Accept-Language": "ko-KR,ko;q=0.9"}
 WUA = {"User-Agent": "earnings-card2-logo-probe/1.0 (github.com/HEECHEOLDO/earnings-card2)"}
-def get(u, t=20): return urllib.request.urlopen(urllib.request.Request(u, headers=WUA), timeout=t).read()
-def img(tag, u):
+CTX = ssl.create_default_context(); CTX.check_hostname = False; CTX.verify_mode = ssl.CERT_NONE
+def get(u, h=UA, t=15): return urllib.request.urlopen(urllib.request.Request(u, headers=h), timeout=t, context=CTX).read()
+def img(tag, u, h=UA):
     try:
-        b = get(u)
-        if 150 < len(b) < 400000: print("## IMG %s %s 0 %s" % (tag, u.rsplit("/", 1)[-1][:40], base64.b64encode(b).decode()), flush=True)
+        b = get(u, h)
+        if 150 < len(b) < 300000: print("## IMG %s %s 0 %s" % (tag, u.rsplit("/", 1)[-1][:40].replace(" ", "_"), base64.b64encode(b).decode()), flush=True)
     except Exception as e: print("## IMGERR", tag, u[:90], str(e)[:50], flush=True)
+EN = {"01277380": "Cuckoo_Electronics", "01436257": "Phoenix_Pyeongchang", "01218800": "Parata_Air", "01431429": "Wemakeprice", "00988531": "Jellyfish_Entertainment", "01479827": "Yuehua_Entertainment", "01604812": "Galaxy_Corporation", "00108269": "Kellogg's", "01212161": "De'Longhi", "00125512": "E-Land"}
 for line in open(os.path.join(ROOT, "tools", "misc_probe_codes.txt"), encoding="utf-8"):
     if not line.strip(): continue
-    code, ko, en = (line.rstrip("\n").split("|") + ["", ""])[:3]
-    for lang, t in (("ko", ko), ("en", en)):
-        if not t: continue
+    code, doms, _ = line.rstrip("\n").split("|")
+    if code in EN:
         try:
-            q = "https://%s.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages|images&piprop=original&imlimit=40&titles=%s" % (lang, urllib.parse.quote(t))
-            p = list(json.loads(get(q))["query"]["pages"].values())[0]
-            im = [x["title"] for x in p.get("images", []) if any(k in x["title"].lower() for k in ("logo", "로고", " ci", "심볼", "symbol", "wordmark"))]
-            orig = (p.get("original") or {}).get("source")
-            print("## WP", code, lang, t, p.get("title"), "missing" in p, orig, im[:4], flush=True)
-            if orig: img("%s_%sp" % (code, lang), orig)
-            for k, f in enumerate(im[:2]):
-                img("%s_%s%d" % (code, lang, k), "https://%s.wikipedia.org/wiki/Special:FilePath/%s?width=500" % (lang, urllib.parse.quote(f.split(":", 1)[1])))
-        except Exception as e: print("## ERR", code, lang, t, str(e)[:60], flush=True)
-        time.sleep(1)
+            p = list(json.loads(get("https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages&piprop=original&titles=" + urllib.parse.quote(EN[code]), WUA))["query"]["pages"].values())[0]
+            o = (p.get("original") or {}).get("source"); print("## WP", code, EN[code], o, flush=True)
+            if o: img(code + "_wp", o, WUA)
+        except Exception as e: print("## WPERR", code, str(e)[:50], flush=True)
+    for d in [x for x in doms.split(",") if x]:
+        h = None
+        for sch in ("https://", "http://"):
+            u = sch + d + ("" if "/" in d else "/")
+            try:
+                raw = get(u); h = raw.decode("utf-8", "ignore")
+                if "euc-kr" in h[:3000].lower(): h = raw.decode("euc-kr", "ignore")
+                break
+            except Exception as e: err = str(e)[:50]
+        if h is None:
+            print("## ERR", code, d, err, flush=True); continue
+        c = []
+        c += re.findall(r'<img[^>]+(?:class|id|alt)=["\'][^"\']*(?:logo|로고)[^"\']*["\'][^>]*src=["\']([^"\']+)', h, re.I)
+        c += re.findall(r'<img[^>]+src=["\']([^"\']+)["\'][^>]*(?:class|id|alt)=["\'][^"\']*(?:logo|로고)', h, re.I)
+        c += re.findall(r'<img[^>]+src=["\']([^"\']*logo[^"\']*)', h, re.I)
+        c += re.findall(r'["\'(]([^"\'()\s]*logo[^"\'()\s]*\.(?:svg|png|jpg|gif|webp))', h, re.I)
+        c += re.findall(r'<h1[^>]*>\s*(?:<a[^>]*>)?\s*<img[^>]+src=["\']([^"\']+)', h, re.I)
+        c += re.findall(r'<meta[^>]+property=["\']og:image["\'][^>]+content=["\']([^"\']+)', h, re.I)
+        c = [x for x in dict.fromkeys(urllib.parse.urljoin(u, x.strip()) for x in c) if not x.startswith("data:")][:4]
+        print("## PAGE", code, u, len(h), c, flush=True)
+        for k, x in enumerate(c): img("%s_w%d" % (code, k), x)
+        if c: break
