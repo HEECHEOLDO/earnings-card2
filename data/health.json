@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 01:30",
+ "checked": "2027-01-01 04:51",
  "status": "warn",
  "sources": [
   {
@@ -26,8 +26,8 @@
    "key": "unlisted",
    "name": "비상장 실적 (정기보고서)",
    "page": "unlisted.html",
-   "last": "2026-12-31",
-   "days": 1,
+   "last": "2027-01-01",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": "45곳"
@@ -36,8 +36,8 @@
    "key": "audit",
    "name": "비상장 실적 (감사보고서)",
    "page": "unlisted.html",
-   "last": "2026-12-31",
-   "days": 1,
+   "last": "2027-01-01",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": "530곳 / 목록 536곳"
