@@ -134,6 +134,17 @@ def usfin2(t):
     out("usfin2", t, {"hdr": hdr[:7], "rows": want, "unit": unit.group(0) if unit else None})
 
 
+def usfin3(t):
+    ty = "annualTotalRevenue,annualOperatingIncome,annualNetIncome,annualNetIncomeCommonStockholders"
+    d = json.loads(get("https://query2.finance.yahoo.com/ws/fundamentals-timeseries/v1/finance/timeseries/%s?type=%s&period1=1609459200&period2=1798761600"
+                       % (urllib.parse.quote(t.replace(".", "-")), ty), {}, 15))
+    o = {}
+    for r in (d.get("timeseries") or {}).get("result") or []:
+        k = (r.get("meta") or {}).get("type", [None])[0]
+        o[k] = [[x.get("asOfDate"), (x.get("reportedValue") or {}).get("raw")] for x in (r.get(k) or []) if x]
+    out("usfin3", t, o)
+
+
 def img(u):
     import base64
     tag, url_ = u.split("|", 1) if "|" in u else (u.rsplit("/", 1)[-1], u)
@@ -149,7 +160,7 @@ def url(u):
         out("url", u[:80], {"err": str(e)[:80]})
 
 
-F = {"usfin2": usfin2, "img": img, "krfin": krfin, "krpx": krpx, "usfin": usfin, "uspx": uspx, "fx": fx, "url": url}
+F = {"usfin3": usfin3, "usfin2": usfin2, "img": img, "krfin": krfin, "krpx": krpx, "usfin": usfin, "uspx": uspx, "fx": fx, "url": url}
 from concurrent.futures import ThreadPoolExecutor
 
 
