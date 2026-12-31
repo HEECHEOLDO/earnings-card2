@@ -165,29 +165,25 @@ def krx_caps(day):
 
 
 def regular_caps(caps):
-    """받은 날부터 거꾸로 거래소 값이 있는 마지막 거래일을 찾아 시가총액을 정규장 기준으로. 반환: 기준일 또는 None.
-    거래소 값이 네이버와 30% 넘게 다르면(병합·분할 당일 주식 수가 서로 다를 때) 네이버 값을 둔다."""
-    day = datetime.strptime(last_close(), "%Y-%m-%d").date()
-    for _ in range(6):
-        if day.weekday() < 5:
-            try:
-                k = krx_caps(day.isoformat())
-            except Exception as e:                # noqa: BLE001
-                log("  거래소 시가총액 못 받음 (%s) — 네이버 값 그대로" % type(e).__name__)
-                return None
-            if len(k) > 2000:
-                same = {code: float(round(k[code])) for code, v in caps.items()
-                        if k.get(code) and abs(k[code] / v["c"] - 1) <= .3}
-                if len(same) <= len(caps) * .8:     # 날짜가 어긋난 응답 — 섞지 않는다
-                    log("  거래소 시가총액이 %d/%d종목만 맞음 (%s) — 네이버 값 그대로" % (len(same), len(caps), day.isoformat()))
-                    return None
-                for code, cap in same.items():
-                    caps[code]["c"] = cap
-                log("  거래소 정규장 종가 기준으로 바꿈: %d/%d종목 (%s)" % (len(same), len(caps), day.isoformat()))
-                return day.isoformat()
-        day -= timedelta(days=1)
-    log("  거래소 시가총액이 비어 있음 — 네이버 값 그대로")
-    return None
+    """받은 날(장 마감 뒤) 거래소 값으로 시가총액을 정규장 기준으로 바꾼다. 반환: 기준일 또는 None.
+    휴장일·아직 안 나온 날은 거래소가 값 대신 '-' 를 준다 — 그 전 거래일로 거슬러 가지 않는다
+    (16시 20분 수집 때 그날 값이 아직이면 하루 전 값이 섞인다). 그때는 네이버 값 그대로.
+    거래소 값이 네이버와 30% 넘게 다른 종목(병합·분할 당일 주식 수가 서로 다를 때)은 네이버 값을 둔다."""
+    day = last_close()
+    try:
+        k = krx_caps(day)
+    except Exception as e:                    # noqa: BLE001
+        log("  거래소 시가총액 못 받음 (%s) — 네이버 값 그대로" % type(e).__name__)
+        return None
+    both = [code for code in caps if code in k]
+    same = {code: float(round(k[code])) for code in both if abs(k[code] / caps[code]["c"] - 1) <= .3}
+    if len(k) <= 2000 or len(same) < len(both) * .95:
+        log("  거래소 시가총액 %d종목 · 네이버와 겹침 %d · 맞음 %d (%s) — 네이버 값 그대로" % (len(k), len(both), len(same), day))
+        return None
+    for code, cap in same.items():
+        caps[code]["c"] = cap
+    log("  거래소 정규장 종가 기준으로 바꿈: %d종목 (%s · 네이버 %d종목 중 ETF·우선주 등은 그대로)" % (len(same), day, len(caps)))
+    return day
 
 
 def all_caps():
@@ -617,7 +613,7 @@ def main():
     # 올해 수익률은 returns.json(새벽 3시 수집)에서 가져오는데, 이 수집(자정 무렵)보다 늦게 돌아
     # 하루 묵은 값이 된다 — 11월 5일 급락 때 삼성전자가 +68% 인데 +84.7% 로 나왔다.
     # 수익률 기준일이 전날 시총 파일의 기준일과 같으면, 시총 변화(≈주가 변화)로 하루를 이어 붙인다.
-    asof_new = regular_day or last_close()   # 휴장일(12월 31일 등)에 받으면 그 전 거래일
+    asof_new = last_close()
     old_asof = old.get("asof")
     old_c = {c: v.get("c") for c, v in (old.get("stocks") or {}).items()}
     chained = 0

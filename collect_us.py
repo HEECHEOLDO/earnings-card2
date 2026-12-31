@@ -1454,6 +1454,15 @@ def collect_one(ticker, info):
     if not annual and not quarterly:
         return None, "쓸 수 있는 데이터 없음"
     for fy, fix in (REVIEWED.get(ticker) or {}).items():
+        if fy == "quarterly":
+            # 분기 숫자 중 뜻이 다른 태그로 채워진 항목을 비운다 (소테라 헬스: 분기 영업이익 자리가 전부 세전이익)
+            for k in ("rev", "op", "ni"):
+                if fix.get(k) == "blank":
+                    n = sum(1 for x in quarterly if x.get(k) is not None)
+                    for x in quarterly:
+                        x[k] = None
+                    log("  [고침] 분기 %s %d개 비움 (config/reviewed_us.json)" % (k, n))
+            continue
         for x in annual:
             if str(x["p"]) == fy:
                 for k in ("rev", "op", "ni"):
