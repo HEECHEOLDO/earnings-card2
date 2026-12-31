@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 00:15",
+ "checked": "2027-01-01 01:30",
  "status": "warn",
  "sources": [
   {
@@ -76,8 +76,8 @@
    "key": "mcap",
    "name": "시가총액",
    "page": "mcap.html",
-   "last": "2026-12-31",
-   "days": 1,
+   "last": "2027-01-01",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": "코스피 60 · 코스닥 60종목"
