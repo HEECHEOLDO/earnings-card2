@@ -391,13 +391,28 @@ def pick_account(rows, kind, cumulative, prior=False):
         nm = (r.get("account_nm") or "")
         return kind == "rev" and any(w in nm for w in ("이익", "손익", "비용"))
 
+    def operating_total(v):
+        # 지주회사(SK스퀘어·LX홀딩스, 2026-12 전체 검증): 매출 줄은 영업수익의 한 부분이고 지분법이익을 더한
+        # '영업수익' 합계 줄이 따로 있다. 영업이익이 그 매출 줄보다 크면 합계를 매출로 쓴다 (네이버 증권과 같은 기준).
+        if kind != "rev" or v is None:
+            return v
+        tot = next((value_of(r) for r in pool if r.get("sj_div") in ("IS", "CIS")
+                    and (r.get("account_nm") or "").strip().replace(" ", "") in ("영업수익", "영업수익합계")), None)
+        if tot is None or tot <= v * 1.01:
+            return v
+        op = pick_account(rows, "op", cumulative, prior)
+        if op is not None and op > v * 1.01:
+            dbg("rev <- 영업수익 합계 (영업이익이 매출 줄보다 큼)")
+            return tot
+        return v
+
     for aid in cand["ids"]:
         for r in pool:
             if (r.get("account_id") or "").strip() == aid and not bad_name(r):
                 v = value_of(r)
                 if v is not None:
                     dbg("%s <- account_id %s" % (kind, aid))
-                    return v
+                    return operating_total(v)
 
     for nm in cand["names"]:
         for r in pool:
@@ -405,7 +420,7 @@ def pick_account(rows, kind, cumulative, prior=False):
                 v = value_of(r)
                 if v is not None:
                     dbg("%s <- account_nm %s" % (kind, nm))
-                    return v
+                    return operating_total(v)
     if kind == "rev":                       # 매출 줄 이름이 표준과 달라 못 찾으면 매출총이익 + 매출원가 (LG·효성 2026-11: 매출 줄이 '-표준계정코드 미사용-')
         gp = cg = None
         for r in pool:

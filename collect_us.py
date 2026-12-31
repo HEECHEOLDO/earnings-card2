@@ -126,6 +126,12 @@ FALLBACK = {
 
 INSTANT = {"assets", "liab", "equity"}     # 시점 데이터 (기간이 아님)
 
+try:                                        # 두 출처로 확인해 고친 값 (부호가 뒤집혀 들어온 해 등)
+    REVIEWED = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config", "reviewed_us.json"),
+                                                 encoding="utf-8")).items() if not k.startswith("_")}
+except (OSError, ValueError):
+    REVIEWED = {}
+
 DEBUG = False
 _calls = 0
 
@@ -1447,6 +1453,13 @@ def collect_one(ticker, info):
 
     if not annual and not quarterly:
         return None, "쓸 수 있는 데이터 없음"
+    for fy, fix in (REVIEWED.get(ticker) or {}).items():
+        for x in annual:
+            if str(x["p"]) == fy:
+                for k in ("rev", "op", "ni"):
+                    if k in fix and x.get(k) != fix[k]:
+                        log("  [고침] FY%s %s %s → %s (config/reviewed_us.json)" % (fy, k, x.get(k), fix[k]))
+                        x[k] = fix[k]
     blank_bad_revenue(annual + quarterly)
 
     return {
