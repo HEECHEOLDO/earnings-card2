@@ -11,9 +11,21 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 CTX = ssl.create_default_context()
 
 
-def get(u, h=None, t=20):
+FAIL = {}
+
+
+def get(u, h=None, t=8):
+    host = urllib.parse.urlparse(u).netloc
+    if FAIL.get(host, 0) >= 4:                       # 연달아 막힌 곳은 건너뛴다
+        raise RuntimeError("skip " + host)
     hh = dict(UA); hh.update(h or {})
-    return urllib.request.urlopen(urllib.request.Request(u, headers=hh), timeout=t, context=CTX).read()
+    try:
+        b = urllib.request.urlopen(urllib.request.Request(u, headers=hh), timeout=t, context=CTX).read()
+        FAIL[host] = 0
+        return b
+    except Exception:
+        FAIL[host] = FAIL.get(host, 0) + 1
+        raise
 
 
 def out(kind, code, obj):
@@ -107,6 +119,28 @@ def fx(_):
     out("fx", "usdkrw", o)
 
 
+def usfin2(t):
+    h = get("https://stockanalysis.com/stocks/%s/financials/" % t.lower().replace(".", "-"), {"Accept": "text/html"}, 15).decode("utf-8", "ignore")
+    def cells(row):
+        return [re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row, re.S)]
+    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", h, re.S)
+    hdr = next((cells(r) for r in rows if "Fiscal Year" in r or "FY 20" in r), [])
+    want = {}
+    for r in rows:
+        c = cells(r)
+        if c and c[0] in ("Revenue", "Operating Income", "Net Income"):
+            want.setdefault(c[0], c[1:7])
+    unit = re.search(r"(In Millions|In Thousands|In Billions)[^<]{0,40}", h)
+    out("usfin2", t, {"hdr": hdr[:7], "rows": want, "unit": unit.group(0) if unit else None})
+
+
+def img(u):
+    import base64
+    tag, url_ = u.split("|", 1) if "|" in u else (u.rsplit("/", 1)[-1], u)
+    b = get(url_)
+    print("## IMG %s %s 0 %s" % (tag, url_.rsplit("/", 1)[-1][:30], base64.b64encode(b).decode()), flush=True)
+
+
 def url(u):
     try:
         b = get(u).decode("utf-8", "ignore")
@@ -115,12 +149,18 @@ def url(u):
         out("url", u[:80], {"err": str(e)[:80]})
 
 
-F = {"krfin": krfin, "krpx": krpx, "usfin": usfin, "uspx": uspx, "fx": fx, "url": url}
-for line in open(os.path.join(ROOT, "tools", "verify_codes.txt"), encoding="utf-8"):
-    p = line.strip().split("|", 1)
-    if len(p) < 2 or p[0] not in F: continue
+F = {"usfin2": usfin2, "img": img, "krfin": krfin, "krpx": krpx, "usfin": usfin, "uspx": uspx, "fx": fx, "url": url}
+from concurrent.futures import ThreadPoolExecutor
+
+
+def one(p):
     try:
         F[p[0]](p[1])
     except Exception as e:
         print("## E %s %s %s" % (p[0], p[1][:60], str(e)[:80]), flush=True)
-    time.sleep(0.35)
+
+
+jobs = [l.strip().split("|", 1) for l in open(os.path.join(ROOT, "tools", "verify_codes.txt"), encoding="utf-8")]
+jobs = [p for p in jobs if len(p) == 2 and p[0] in F]
+with ThreadPoolExecutor(6) as ex:
+    list(ex.map(one, jobs))
