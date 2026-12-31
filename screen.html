@@ -754,6 +754,11 @@
         list.sort(function (x, y) { return mult(y) - mult(x); });
       }
     }
+    var sequence = c.motion && lay !== 'grid' && lay !== 'bars';
+    if (sequence) {
+      c.save(); c.beginPath();
+      c.rect(0, top - 25, CW, (bot - top + 55) * c.motion.ease(c.motion.p)); c.clip();
+    }
     if (lay === 'bars') drawBars(c, list, k, top, bot);
     else if (lay === 'streak') drawStreak(c, list, k, top, bot);
     else if (lay === 'years') drawYears(c, list, k, top, bot);
@@ -763,6 +768,7 @@
     else if (lay === 'growbars') drawGrowthBars(c, list, k, top, bot);
     else if (lay === 'hero' && n >= 3) drawHero(c, list, k, top, bot);
     else drawGrid(c, list, k, top, bot);
+    if (sequence) c.restore();
     footer(c, ry, fb, FOOT);
   }
 
@@ -826,8 +832,15 @@
       var cy = rowHead(c, f, r, i, top), v = val(r, k), nu = numUnit(v, k);
       var by = cy + f.rh * 0.20, len = mx > 0 ? Math.max(bh, (Math.max(v || 0, 0) / mx) * f.trackW) : bh;
       pill(c, f.nameX, by - bh / 2, f.trackW, bh, '#EFEDE7');               // 바탕 트랙
+      if (c.motion) {
+        var progress = c.motion.step(i, list.length, .48);
+        if (!progress) return;
+        len *= progress;
+        c.save(); c.globalAlpha = progress;
+      }
       pill(c, f.nameX, by - bh / 2, len, bh, i === 0 ? T.upKR : T.barSoft);
       valAt(c, CX + CWID, cy + f.vf * 0.34, nu[0], f.vf, valColor(v, k), nu[1], true);
+      if (c.motion) c.restore();
     });
   }
 
@@ -1131,11 +1144,13 @@
       var inRow = Math.min(cols, n - rw * cols);
       var mx = CX + cw * col + (cols - inRow) * cw / 2 + cw / 2, y0 = top + ch * rw + off;
       var nm = shorten(val(r, 'name')), v = val(r, k), nu = numUnit(v, k);
+      if (c.motion) { c.save(); c.globalAlpha = c.motion.step(i, n, .29); }
       logo(c, val(r, 'code'), nm, mx, y0 + rad2, rad2);
       var nfi = fit(c, nm, 800, nf2, 24, cw - pad * 2, '-0.01em');
       c.textAlign = 'center'; c.fillStyle = T.ink; c.font = CF(800, nfi); LS(c, '-0.01em');
       c.fillText(nm, mx, y0 + rad2 * 2 + g1 + nf2 * 0.84); LS(c, '0px');
       valText(c, mx, y0 + rad2 * 2 + g1 + nf2 + g2 + vf2 * 0.84, nu[0], vf2, valColor(v, k), nu[1]);
+      if (c.motion) c.restore();
     });
   }
 
@@ -1157,6 +1172,13 @@
     .map(function (f) { return '<option value="' + f.k + '">' + f.n + '</option>'; }).join('');
   ['c-n', 'c-order', 'c-metric', 'c-logo', 'c-layout'].forEach(function (id) { $(id).addEventListener('change', drawCard); });
   ['c-title', 'c-hook', 'c-sub'].forEach(function (id) { $(id).addEventListener('input', drawCard); });
+  window.cardMotionSource = function () {
+    if (!DATA || !fontsReady || !pickRows().length) return null;
+    return { name: $('c-title').value || '스크리닝', animate: true, draw: function (g) {
+      var keep = ctx; ctx = g;
+      try { drawCard(); } finally { ctx = keep; }
+    } };
+  };
   $('c-dl').addEventListener('click', function () {
     // 다른 카드와 같이 3배로 다시 그려 저장 (Blob — 사파리·파이어폭스에서도 큰 그림이 받아지게)
     var SCALE = 3, big = document.createElement('canvas'), keep = ctx;
@@ -1279,7 +1301,9 @@
 })();
 </script>
 <script src="./health.js?v=1221r" defer></script>
-<script src="./card-ratio.js?v=1223preview"></script>
+<script src="./card-ratio.js?v=1231motion"></script>
+<script defer src="./card-video.js?v=1231motion"></script>
+<script defer src="./card-motion.js?v=1231motion" data-tab="screen"></script>
 <script src="./assets/scripts/site-search.js?v=1230a" defer></script>
 </body>
 </html>

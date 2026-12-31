@@ -526,7 +526,7 @@
     // 버블 영역
     var top = y + 50, footY = CH - S.bottom - 4, bottom = footY - 27 * 0.85 - 18 - 40;
     var AW = W, AH = bottom - top;
-    if (!rows.length) return foot(footY);
+    if (!rows.length || ctx.motionBlank) return foot(footY);
     var gap = 0.035;
     var rs = rows.map(function (r) { return Math.sqrt(r.v); });
     // 칸을 가장 크게 채우는 배치를 고른다 — 쌓는 비율을 몇 가지로 바꿔 보고,
@@ -549,6 +549,7 @@
 
     rows.forEach(function (r, i) {
       var cx = ox + P[i].x * k, cy = oy + P[i].y * k, R = rs[i] * k;
+      if (ctx.motionBubble) ctx.motionBubble(cx, cy, R);
       var im = logoAt(r.code, r.name), has = ready(im);
       var ring = !ringOn || r.chg == null || isNaN(r.chg) ? T.flat : r.chg > 0 ? T.up : r.chg < 0 ? T.down : T.flat;
       ctx.save();
@@ -711,6 +712,18 @@
     var r = document.documentElement;
     r.setAttribute('data-mode', r.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'); draw();   // 카드도 어두운/밝은 바탕으로 다시
   });
+  window.cardMotionSource = function () {
+    if (!parse().length) return null;
+    return { name: document.getElementById('title').value || '시가총액',
+      backdrop: function (g) {
+        g.motionBlank = true;
+        try { this.draw(g); return true; } finally { delete g.motionBlank; }
+      },
+      draw: function (g) {
+        var keep = ctx; ctx = g;
+        try { draw(); } finally { ctx = keep; }
+      } };
+  };
   document.getElementById('dl').addEventListener('click', function () {
     // 다른 카드와 같이 3배(3240×4050)로 다시 그려 파일로 저장한다.
     // data: 주소로 넘기면 사파리·파이어폭스에서 큰 그림이 안 받아져 Blob 으로 넘긴다.
@@ -1107,7 +1120,9 @@
   <div style="color:#fff;font-weight:700">영상 만드는 중 <span id="mv-prog">0%</span> — 끝나면 저절로 저장돼요</div>
 </div>
 <script src="./health.js?v=1221r" defer></script>
-<script src="./card-ratio.js?v=1223preview"></script>
+<script src="./card-ratio.js?v=1231motion"></script>
+<script defer src="./card-video.js?v=1231motion"></script>
+<script defer src="./card-motion.js?v=1231motion" data-tab="mcap"></script>
 <script src="./assets/scripts/site-search.js?v=1230a" defer></script>
 </body>
 </html>

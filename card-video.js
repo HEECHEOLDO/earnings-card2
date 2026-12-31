@@ -62,35 +62,51 @@
   }
   function makePainter(key, o, v, sc) { return o.wipe ? wipePainter(key, o, v, sc) : painter(key, function (c, t) { o.draw(c, t, v); }, sc); }
 
+  // 이미 배포하는 로컬 라이브러리 사용. 실패 시 다음 시도에서 다시 로드한다.
+  var loadingMuxer;
+  function muxerLib() {
+    if (window.Mp4Muxer) return Promise.resolve(window.Mp4Muxer);
+    if (!loadingMuxer) loadingMuxer = new Promise(function (resolve, reject) {
+      var script = document.createElement('script');
+      script.src = './lib/mp4-muxer.js';
+      script.onload = function () { if (window.Mp4Muxer) resolve(window.Mp4Muxer); else script.onerror(); };
+      script.onerror = function () { loadingMuxer = null; reject(new Error('MP4 모듈을 불러오지 못했어요')); };
+      document.head.appendChild(script);
+    });
+    return loadingMuxer;
+  }
   function encodeWebCodecs(P, total, onProgress) {
-    return import('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/build/mp4-muxer.mjs').then(function (M) {
+    var fps = P.fps || VFPS;
+    return muxerLib().then(function (M) {
       var codecs = ['avc1.640033', 'avc1.64002A', 'avc1.4D4028', 'avc1.42E028', 'avc1.42E01E'], cfg = null;
       function tryCodec(k) {
         if (k >= codecs.length) throw new Error('H.264 인코더 미지원');
-        var c = { codec: codecs[k], width: P.w, height: P.h, bitrate: VBITRATE, framerate: VFPS };
+        var c = { codec: codecs[k], width: P.w, height: P.h, bitrate: VBITRATE, framerate: fps };
         return VideoEncoder.isConfigSupported(c).then(function (sup) { if (sup && sup.supported) { cfg = c; return; } return tryCodec(k + 1); });
       }
       return tryCodec(0).then(function () {
-        var muxer = new M.Muxer({ target: new M.ArrayBufferTarget(), video: { codec: 'avc', width: P.w, height: P.h }, fastStart: 'in-memory' });
+        var muxer = new M.Muxer({ target: new M.ArrayBufferTarget(), video: { codec: 'avc', width: P.w, height: P.h, frameRate: fps }, fastStart: 'in-memory' });
         var failed = null;
         var enc = new VideoEncoder({ output: function (ch, meta) { muxer.addVideoChunk(ch, meta); }, error: function (e) { failed = e; } });
-        enc.configure(cfg);
-        var n = Math.ceil(total * VFPS), i = 0;
+        try { enc.configure(cfg); } catch (e) { enc.close(); throw e; }
+        var n = Math.ceil(total * fps), i = 0;
         function step() {
           return new Promise(function (res, rej) {
             if (failed) return rej(failed);
+            if (P.cancelled && P.cancelled()) return rej(new DOMException('취소', 'AbortError'));
             if (enc.encodeQueueSize > 4) return setTimeout(function () { res(step()); }, 10);   // 인코더가 밀리면 잠깐
             if (i >= n) return res();
-            P.paint(Math.min(i / VFPS, total));
-            var f = new VideoFrame(P.canvas, { timestamp: Math.round(i * 1e6 / VFPS) });
-            enc.encode(f, { keyFrame: i % (VFPS * 2) === 0 }); f.close(); i++;
+            P.paint(Math.min(i / fps, total));
+            var f = new VideoFrame(P.canvas, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
+            try { enc.encode(f, { keyFrame: i % (fps * 2) === 0 }); } finally { f.close(); }
+            i++;
             if (i % 3 === 0) onProgress(i / n);
             setTimeout(function () { res(step()); }, 0);                                     // 화면이 멈춘 것처럼 보이지 않게
           });
         }
         return step().then(function () { return enc.flush(); }).then(function () {
-          enc.close(); muxer.finalize(); return { blob: new Blob([muxer.target.buffer], { type: 'video/mp4' }), mp4: true };
-        });
+          muxer.finalize(); return { blob: new Blob([muxer.target.buffer], { type: 'video/mp4' }), mp4: true };
+        }).finally(function () { if (enc.state !== "closed") enc.close(); });
       });
     });
   }
@@ -290,5 +306,5 @@
   function prog(t, at, dur) { return Math.max(0, Math.min(1, (t - at) / dur)); }
   function easeOut(p) { return 1 - Math.pow(1 - p, 3); }
   function backOut(p) { var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); }   // 살짝 튀어나왔다 자리 잡기
-  window.CardVideo = { gif: encodeGif, GIF_SCALE: GIF_SCALE, mount: mount, painter: painter, size: size, prog: prog, easeOut: easeOut, backOut: backOut, FPS: VFPS, SCALE: VSCALE };
+  window.CardVideo = { mp4: encodeWebCodecs, muxerLib: muxerLib, gif: encodeGif, GIF_SCALE: GIF_SCALE, mount: mount, painter: painter, size: size, prog: prog, easeOut: easeOut, backOut: backOut, FPS: VFPS, SCALE: VSCALE };
 })();

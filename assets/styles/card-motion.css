@@ -1,0 +1,37 @@
+#motion-open, #motion-player button, #motion-player select {
+  appearance: auto; min-height: 44px; min-width: 0; margin: 0; padding: 6px 9px; border-radius: 10px;
+  border: 1px solid #394a5f; background: #101823; color: #f5f8ff; font: 650 16px/1.3 system-ui,sans-serif;
+  letter-spacing: -.04em; cursor: pointer; box-sizing: border-box;
+}
+#motion-open { width:100%; display:block; margin:12px auto; color:#99c6ff; background:#162537; }
+#motion-open:disabled, #motion-player :disabled { opacity:.45; cursor:default; }
+#motion-player {
+  color-scheme: dark; background:#141d28; color:#f5f8ff; padding:14px; margin:auto; box-sizing:border-box;
+  width:min(480px,96vw); border:none; border-radius:18px; max-height:94vh; max-height:94dvh; overflow:auto;
+  font: 500 15px/1.4 system-ui,sans-serif; overscroll-behavior:contain;
+}
+#motion-player:not([open]), #motion-player [hidden] { display:none; }
+#motion-player::backdrop { background:rgba(4,8,16,.82); }
+#motion-player .mv-head, #motion-player .mv-controls, #motion-player .mv-options {
+  display:flex; align-items:center; gap:7px; margin:8px 0 0;
+}
+#motion-player .mv-head { margin:0 0 8px; }
+#motion-player .mv-head strong { margin-right:auto; font-size:17px; }
+#motion-player canvas {
+  cursor:pointer; display:block; margin:auto; width:100%; max-width:100%; border-radius:6px; height:auto; object-fit:contain;
+  max-height:max(135px,calc(94vh - 294px)); max-height:max(135px,calc(94dvh - 294px));
+}
+#motion-player input[type=range] { flex:1; min-width:0; height:44px; padding:0; margin:0; accent-color:#75afff; }
+#motion-player [data-play], #motion-player [data-save] { background:#75afff; color:#081e34; border:0; }
+#motion-player [data-play] { min-width:65px; border-radius:24px; }
+#motion-player select, #motion-player [data-save], #motion-player [data-end] { flex:1; width:0; }
+#motion-player [data-effect] { flex:1.3; }
+#motion-player output { color:#c4d4e8; min-width:77px; font-size:13px; font-variant-numeric:tabular-nums; }
+#motion-player .mv-msg { color:#c4d4e8; margin-top:8px; font-size:14px; }
+#motion-player a { display:inline-block; color:#99c6ff; padding:10px 0; }
+@media(max-width:380px) {
+  #motion-player { padding:10px; }
+  #motion-player select, #motion-player button { padding:5px 3px; }
+  #motion-player .mv-options { flex-wrap:wrap; }
+  #motion-player [data-effect] { flex:1 1 100%; }
+}

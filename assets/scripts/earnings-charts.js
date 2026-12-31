@@ -115,6 +115,11 @@ window.createEarningsCharts = function (TOKENS, fmtAmount, options) {
         if (h < 1) h = 1;
         ctx.fillStyle = colors[b.color];
         if (!unlisted) ctx.globalAlpha = r.partial ? 0.55 : 1;                      // 올해 누적(아직 1년이 안 찬 막대)은 옅게
+        if (ctx.motion) {
+          h *= ctx.motion.step(i, rows.length, .43);
+          if (!h) { ctx.globalAlpha = 1; return; }
+          top = v >= 0 ? zero - h : zero;
+        }
         roundRect(ctx, gx + bw * j, top, bw - (nBars === 1 ? 0 : 4), h, 4);
         ctx.fill();
         if (!unlisted) ctx.globalAlpha = 1;
@@ -246,6 +251,7 @@ window.createEarningsCharts = function (TOKENS, fmtAmount, options) {
 
     if (showLine) {
       ctx.save();
+      if (ctx.motion) ctx.motion.trace(ctx, plotL, plotR - plotL, .25, .7);
       ctx.strokeStyle = colors.line; ctx.lineWidth = 5;
       ctx.lineJoin = 'round'; ctx.lineCap = 'round';
       // 값이 없는 칸(올해 누적 막대의 배당 등)은 선을 거기서 멈춘다
@@ -269,12 +275,17 @@ window.createEarningsCharts = function (TOKENS, fmtAmount, options) {
       ctx.restore();
     }
 
+    if (showLine && ctx.motion) ctx.restore();
     if (labelOps.length) {
       ctx.save();
       ctx.font = font(700, T.type.tick);
       ctx.textAlign = 'left';
       labelOps.forEach(function (op) {
         var b = op[1];
+        if (ctx.motion) {
+          var column = Math.max(0, Math.min(rows.length - 1, Math.floor((b[0] + b[2] / 2 - plotL) / slot)));
+          ctx.globalAlpha = ctx.motion.ease((ctx.motion.step(column, rows.length, .43) - .75) * 4);
+        }
         if (op[3]) {
           ctx.fillStyle = T.paper;
           roundRect(ctx, b[0] - 5, b[1] - 1, b[2] + 10, b[3] + 2, 6);
@@ -356,6 +367,7 @@ window.createEarningsCharts = function (TOKENS, fmtAmount, options) {
     // 진한 선(영업이익)이 맨 위에 오게: 중간 톤 → 금색 → 진한 색 순서로 긋는다
     var rank = { mid: 0, bar1: 0, ni: 1, line: 1, bar2: 2 };
     var order = ser.slice().sort(function (a, b) { return (rank[a.color] || 0) - (rank[b.color] || 0); });
+    if (ctx.motion) ctx.motion.trace(ctx, plotL, plotR - plotL);
     order.forEach(function (s) {
       var col = colors[s.color];
       ctx.save();
@@ -385,11 +397,14 @@ window.createEarningsCharts = function (TOKENS, fmtAmount, options) {
       ctx.restore();
     });
 
+    if (ctx.motion) ctx.restore();
+
     // 값 라벨
     ctx.font = font(800, fs);
     ctx.textAlign = 'left';
     // 끝값: 점 오른쪽, 세로로 겹치면 아래로 밀어 낸다
     (function () {
+      if (ctx.motion && ctx.motion.p < .89) return;
       var x = xA(n - 1) + 18;
       var its = ser.filter(function (s) { return has(lastR, s.key); })
                    .map(function (s) { return { s: s, v: lastR[s.key], c: yA(lastR[s.key]) + lh / 2 }; })
@@ -537,6 +552,7 @@ window.createEarningsCharts = function (TOKENS, fmtAmount, options) {
         if (!b) return;                                   // 자기 선 쪽에 자리가 없으면 적지 않는다 (엉뚱한 선에 붙지 않게)
         placed.push(b);
         colPlaced.push([it.v, b[1] + b[3] / 2]);
+        if (ctx.motion && ctx.motion.p < (i + .55) / n * .94) return;
         if (halo) {
           ctx.fillStyle = T.paper;
           roundRect(ctx, b[0] - 5, b[1] - 1, b[2] + 10, b[3] + 2, 6);

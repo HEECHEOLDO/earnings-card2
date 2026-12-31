@@ -299,13 +299,18 @@
       if (sc === 0) break;
     }
     place(best);
+    var sweep = X.motion ? X.motion.ease(X.motion.p / .78) : 1;
     segs.forEach(function (x) {
       if (!(x.da > 0)) return;
-      X.beginPath(); X.arc(cx, cy, ro, x.a0, x.a0 + x.da); X.arc(cx, cy, ri, x.a0 + x.da, x.a0, true); X.closePath();
+      var end = Math.min(x.a0 + x.da, best + 2 * Math.PI * sweep);
+      if (sweep < 1 && end <= x.a0) return;
+      if (sweep === 1) end = x.a0 + x.da;
+      X.beginPath(); X.arc(cx, cy, ro, x.a0, end); X.arc(cx, cy, ri, end, x.a0, true); X.closePath();
       X.fillStyle = x.c; X.fill();
       X.strokeStyle = T.paper; X.lineWidth = 4; X.stroke();          // 조각 사이 얇은 틈
     });
 
+    if (X.motion) X.globalAlpha = X.motion.ease((X.motion.p - .68) / .28);
     if (WR) return wideList(X, h, segs, cx, cy, sg, color, WR);
     // 조각 안에 들어가면 안에 (이름 위 · 지분 아래), 아니면 바깥에 꺾은 선으로
     var outs = [];
@@ -499,6 +504,11 @@
     $('c-title').addEventListener('input', function () { state.title = this.value; render(); });
     $('c-color').addEventListener('input', function () { state.color = this.value; state.colorUser = true; render(); });
     $('c-auto').addEventListener('click', function () { state.colorUser = false; state.color = logoColor(state.logo) || '#2B59C3'; $('c-color').value = state.color; render(); });
+    window.cardMotionSource = function () {
+      if (!state.data) return null;
+      var data = state.data, opt = { name: state.name || state.item.name, title: state.title, color: state.color, logo: state.logo };
+      return { name: opt.name + '_주주구성', animate: true, draw: function (g) { draw(g, data, opt); } };
+    };
     $('c-dl').addEventListener('click', function () {
       if (!state.data) return;
       var big = document.createElement('canvas'); big.width = CW * 3; big.height = CH * 3;

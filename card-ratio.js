@@ -391,6 +391,16 @@
     } };
   }
   var choose = function (k) { if (R[k]) cur = k; };
-  window.CardRatio = { overlap: overlapOf, get: function () { return cur; }, set: function (k) { if (R[k]) cur = k; }, choose: function (k, q) { choose(k, q); }, sizes: R, frame: frame };
+  // 내려받기/화면 캔버스를 건드리지 않고 같은 좌표계로 1배 영상 표면을 만든다.
+  function prepareMotion(ctx) {
+    ctx.canvas.width = 1080; ctx.canvas.height = 1350;
+    if (cur !== '45') setup(ctx, 1);
+    return function () {
+      var c = M.get(ctx);
+      if (c) c.boxes.length = 0;
+      FTDONE.delete(ctx.canvas);
+    };
+  }
+  window.CardRatio = { prepareMotion: prepareMotion, overlap: overlapOf, get: function () { return cur; }, set: function (k) { if (R[k]) cur = k; }, choose: function (k, q) { choose(k, q); }, sizes: R, frame: frame };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 })();

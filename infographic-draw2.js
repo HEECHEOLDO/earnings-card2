@@ -54,10 +54,16 @@
         X.fillText(r.n, NX, cy - 11); var nfS = X.font; X.fillStyle = T.soft; X.font = font(600, 20); X.fillText(fit(X, r.sub, x0 - NX - 12), NX, cy + 17); X.font = nfS;
       } else X.fillText(r.n, NX, cy + 1);
       var w = r.v >= 0 ? span * r.v / mx : nspan * (-r.v) / (mxn || mx), bh = huge ? Math.min(56, rowH * 0.45) : Math.min(36, rowH * 0.56);
+      if (X.motion) {
+        var progress = X.motion.step(i, n, .54);
+        if (progress <= 0) return;
+        w *= progress;
+      }
       if (o.thick) bh = 8 + (Math.min(60, rowH * 0.8) - 8) * Math.sqrt(r.w / o.thick);   // 막대 두께 = 무게(직원 수 등)
       X.fillStyle = r.c || (r.v >= 0 ? T.up : T.down);
       if (r.v >= 0) rr(X, zero, cy - bh / 2, Math.max(w, 3), bh, 6); else rr(X, zero - w, cy - bh / 2, Math.max(w, 3), bh, 6);
       X.fill();
+      if (X.motion && progress < .98) return;
       if (r.cut && r.v >= 0) {                                              // 잘린 막대 — 끝에 물결 틈을 내 '실제는 더 길다'를 보여 준다
         var bx = zero + w - 30; X.strokeStyle = '#fff'; X.lineWidth = 4; [0, 11].forEach(function (d) { X.beginPath(); X.moveTo(bx + d + 5, cy - bh / 2 - 3); X.lineTo(bx + d - 5, cy + bh / 2 + 3); X.stroke(); });
       }
@@ -293,17 +299,20 @@
     var cntW = X.measureText('00곳').width + 14, bw = R - x0 - cntW, mx = o.mx || Math.max.apply(null, rows.map(function (q) { return q.v; }));
     rows.forEach(function (q, i) {
       var cy = top + i * rowH + rowH / 2, need = q.items.length * (2 * r + 4) + 8, w = Math.max(bw * q.v / mx, need);
-      X.save(); X.globalAlpha = 0.32; X.fillStyle = o.c || '#2E9E6B'; rr(X, x0, cy - bh / 2, w, bh, bh / 2); X.fill(); X.restore();
+      var progress = X.motion ? X.motion.step(i, n, .64) : 1;
+      X.save(); X.globalAlpha = 0.32; X.fillStyle = o.c || '#2E9E6B'; rr(X, x0, cy - bh / 2, w * progress, bh, bh / 2); X.fill(); X.restore();
       var nmF = font(800, Math.min(24, Math.round(rowH * 0.4))); X.font = nmF;     // 회사가 적어 자리가 남으면 로고 옆에 이름도
       var pad = o.dividend ? 15 : 24;
       var wid = function (key) { return q.items.reduce(function (t, it) { return t + 2 * r + 4 + pad + X.measureText(it[key] || it.n || '').width; }, 8); };
       var key = wid('full') <= w - 6 ? 'full' : 'n', named = wid(key) <= w - 6, x = x0 + 4;   // 긴 이름이 들어가면 긴 이름, 아니면 짧은 이름, 그래도 안 되면 로고만
+      if (X.motion) { X.save(); X.globalAlpha = X.motion.ease((progress - .68) / .32); }
       q.items.forEach(function (it) { var cx = x + r;
         if (it.logo) logoAt(X, it.logo, cx, cy, r); else { X.fillStyle = T.gray; X.beginPath(); X.arc(cx, cy, r, 0, 7); X.fill(); }
         x += 2 * r + 4;
         if (named) { X.textAlign = 'left'; X.textBaseline = 'middle'; X.fillStyle = T.ink; X.font = nmF; X.fillText(it[key] || it.n || '', x + 4, cy + 1); x += X.measureText(it[key] || it.n || '').width + pad; } });
+      if (X.motion) X.restore();
       X.textBaseline = 'middle'; X.textAlign = 'right'; X.fillStyle = T.ink; X.font = font(900, Math.min(30, Math.round(rowH * 0.5))); X.fillText(q.lab, x0 - 14, cy + 1);
-      if (q.items.length > 1) { X.textAlign = 'left'; X.fillStyle = o.c || '#2E9E6B'; X.font = cntF; X.fillText(q.items.length + '곳', x0 + w + 10, cy + 1); }   // 한 곳뿐이면 숫자 없이
+      if (progress > .97 && q.items.length > 1) { X.textAlign = 'left'; X.fillStyle = o.c || '#2E9E6B'; X.font = cntF; X.fillText(q.items.length + '곳', x0 + w + 10, cy + 1); }   // 한 곳뿐이면 숫자 없이
     });
     X.textBaseline = 'alphabetic'; foot(X, o.src);
   }

@@ -1221,7 +1221,7 @@
   }
 
   function encodeWithWebCodecs(tl, onProgress) {
-    return import('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.1/build/mp4-muxer.mjs')
+    return window.CardVideo.muxerLib()
       .then(function (M) {
         var vs = videoSize();
         var off = document.createElement('canvas');
@@ -1243,7 +1243,7 @@
 
           var muxer = new M.Muxer({
             target: new M.ArrayBufferTarget(),
-            video: { codec: 'avc', width: vs.w, height: vs.h },
+            video: { codec: 'avc', width: vs.w, height: vs.h, frameRate: VFPS },
             fastStart: 'in-memory'
           });
           var failed = null;
@@ -1264,7 +1264,7 @@
               if (i >= total) return resolve();
               var t = i / VFPS;
               drawVideoFrame(octx, animAt(Math.min(t, tl.total)), vs.tall);
-              var frame = new VideoFrame(off, { timestamp: Math.round(i * 1e6 / VFPS) });
+              var frame = new VideoFrame(off, { timestamp: Math.round(i * 1e6 / VFPS), duration: Math.round(1e6 / VFPS) });
               enc.encode(frame, { keyFrame: i % (VFPS * 2) === 0 });
               frame.close();
               i++;
@@ -1898,6 +1898,16 @@
     r.setAttribute('data-mode', r.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'); refresh();   // 카드도 어두운/밝은 바탕으로 다시
   });
 
+  window.cardMotionSource = function () {
+    if (!state.rows.length) return null;
+    return { name: (state.name || '연간수익률'), animate: true, draw: function (g) {
+      var guide = state.guide;
+      state.guide = false;
+      try {
+        drawCard(g, g.motion ? { circles: state.rows.map(function (_, i) { return g.motion.step(i, state.rows.length); }) } : null);
+      } finally { state.guide = guide; }
+    } };
+  };
   document.getElementById('btn-png').addEventListener('click', function () {
     if (!state.rows.length) { alert('연도와 수익률을 먼저 입력해주세요.'); return; }
     var SCALE = 3;
@@ -1954,8 +1964,9 @@
 </script>
 <script src="./health.js?v=1221r" defer></script>
 <script>window.CARD_RATIO_BIGTITLE = false; window.CARD_RATIO_TB = 230;</script>
-<script src="./card-ratio.js?v=1223preview"></script>
-<script src="./card-video.js?v=1130a"></script>
+<script src="./card-ratio.js?v=1231motion"></script>
+<script defer src="./card-motion.js?v=1231motion" data-tab="returns"></script>
+<script src="./card-video.js?v=1231motion"></script>
 <script src="./assets/scripts/site-search.js?v=1230a" defer></script>
 </body>
 </html>

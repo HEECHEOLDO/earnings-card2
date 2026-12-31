@@ -1078,6 +1078,7 @@
       var chord = 2 * rm * Math.sin(Math.min(sweep, Math.PI) / 2) - TOKENS.card.donut.sepWidth;
       var d = Math.min(ring * L.ringFrac, chord * L.chordFrac);
       if (d < L.minSize) return;
+      if (ctx.motion) ctx.globalAlpha = sliceAlpha(ctx, r);
       var x = cx + Math.cos(mid) * rm, y = cy + Math.sin(mid) * rm;
       if (!im) { drawInitial(ctx, r.name, x, y, d, 'rgba(255,255,255,0.92)', '#3A3E46'); return; }
       ctx.save();
@@ -1109,6 +1110,11 @@
     var hMax = base - top - labTop;
     rows.forEach(function (r, i) {
       var x = x0 + i * (bw + gap), h = Math.max(6, hMax * r.pct / mx), y = base - h;
+      if (ctx.motion) {
+        var amount = ctx.motion.step(i, rows.length, .49);
+        if (amount < .01) return;
+        ctx.save(); ctx.globalAlpha = amount; h *= amount; y = base - h;
+      }
       var col = state.colors[state.rows.indexOf(r)] || T.ink;
       fillSlice(ctx, col, r.etc);
       ctx.beginPath(); var rr = Math.min(12, bw / 4);
@@ -1145,6 +1151,7 @@
         var p2 = Math.min(fitText(ctx, a1, 800, 22, 13, nmW), fitText(ctx, a2, 800, 22, 13, nmW)); ctx.font = font(800, p2);
         ctx.fillText(a1, cxm, base + 30); ctx.fillText(a2, cxm, base + 30 + p2 + 4);
       } else ctx.fillText(r.name, cxm, base + 36);
+      if (ctx.motion) ctx.restore();
     });
     ctx.strokeStyle = T.rule; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x0, base + 0.5); ctx.lineTo(x0 + W, base + 0.5); ctx.stroke();
     ctx.textAlign = 'left';
@@ -1163,6 +1170,7 @@
     var NW = 0, PW = 0;                           // 이름 칸·비중 칸 폭 (막대 자리 계산용)
     rows.forEach(function (r) { ctx.font = font(800, nf); NW = Math.max(NW, 40 + (r.etc ? 0 : lr * 2 + 16) + ctx.measureText(r.name).width); ctx.font = font(900, pf); PW = Math.max(PW, ctx.measureText(r.pct.toFixed(1) + '%').width); });
     rows.forEach(function (r, i) {
+      if (ctx.motion) ctx.globalAlpha = sliceAlpha(ctx, r);
       var cy = y0 + rh * i + rh / 2, x = x0;
       ctx.beginPath(); ctx.arc(x + 12, cy, 12, 0, 7); fillSlice(ctx, colors[i], r.etc); ctx.fill(); x += 40;
       var im = !r.etc && logoImg(r.logo);
@@ -1183,24 +1191,46 @@
       }
       ctx.textBaseline = 'alphabetic';
       if (i < n - 1) { ctx.beginPath(); ctx.strokeStyle = TOKENS.card.rule; ctx.lineWidth = 1; ctx.moveTo(x0, y0 + rh * (i + 1)); ctx.lineTo(x1, y0 + rh * (i + 1)); ctx.stroke(); }
+      if (ctx.motion) ctx.globalAlpha = 1;
     });
   }
 
+  // 도넛의 각도와 로고·이름표가 동일한 진행 시점을 사용한다.
+  function sliceAlpha(ctx, r) {
+    if (!ctx.motion) return 1;
+    var m = ctx.motion;
+    if (ctx.motionTop) {
+      var rank = ctx.motionTop.indexOf(r);
+      return rank < 0 ? .32 + .68 * m.ease((m.p - .77) / .2) : .38 + .62 * m.ease((m.p - .09 - .22 * rank) / .12);
+    }
+    var at = 0;
+    for (var i = 0; i < state.rows.length && state.rows[i] !== r; i++) at += state.rows[i].pct;
+    return m.ease((m.revealed - at - r.pct * .52) / Math.max(1, Math.min(r.pct * .48, 7)));
+  }
   function drawDonut(ctx, cx, cy, R, rows, colors, bounds) {
     var T = TOKENS.card, D = T.donut;
     var r0 = R * D.holeRatio;
     var ang = -Math.PI/2;
+
+    var m = ctx.motion;
+    var t = m ? Math.min(1, m.p / .92) : 1;
+    if (m) m.revealed = ctx.motionTop ? 100 : 100 * (.63 * t + .37 * m.ease(t));
+    var stop = m ? Math.PI * (m.revealed / 50 - .5) : Infinity;
 
     // 조각을 빈틈 없이 채운다.
     // 예전처럼 각도를 비워두면 뒤에 깐 사진이 그 틈으로 비친다.
     rows.forEach(function (r, i) {
       var sweep = r.pct/100 * Math.PI*2;
       ctx.beginPath();
-      ctx.arc(cx, cy, R, ang, ang + sweep, false);
-      ctx.arc(cx, cy, r0, ang + sweep, ang, true);
+      if (ang >= stop) { ang += sweep; return; }
+      var tip = Math.min(ang + sweep, stop);
+      ctx.arc(cx, cy, R, ang, tip, false);
+      ctx.arc(cx, cy, r0, tip, ang, true);
       ctx.closePath();
       fillSlice(ctx, colors[i], r.etc);
+      if (m && ctx.motionTop) ctx.globalAlpha = sliceAlpha(ctx, r);
       ctx.fill();
+      if (m) ctx.globalAlpha = 1;
       ang += sweep;
     });
 
@@ -1213,6 +1243,7 @@
       ang = -Math.PI/2;
       rows.forEach(function (r) {
         ctx.beginPath();
+        if (ang >= stop) return;
         ctx.moveTo(cx + Math.cos(ang) * r0, cy + Math.sin(ang) * r0);
         ctx.lineTo(cx + Math.cos(ang) * R, cy + Math.sin(ang) * R);
         ctx.stroke();
@@ -1221,7 +1252,20 @@
       ctx.restore();
     }
 
+    if (ctx.motionTop) {
+      var p = m ? m.p : 1, n = Math.min(3, 1 + Math.max(0, Math.floor((p - .09) / .22)));
+      var sum = ctx.motionTop.slice(0, n).reduce(function (a, row) { return a + row.pct; }, 0);
+      ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      if (m) ctx.globalAlpha = m.ease((p - .09 - (n - 1) * .22) / .085) * (n < 3 ? 1 - m.ease((p - .25 - (n - 1) * .22) / .06) : 1);
+      ctx.fillStyle = T.inkSoft; ctx.font = font(700, Math.min(38, r0 * .21));
+      ctx.fillText(n === 1 ? '1위' : '상위 ' + n + '종목', cx, cy - r0 * .24, r0 * 1.52);
+      ctx.fillStyle = T.ink; ctx.font = font(900, Math.min(78, r0 * .41));
+      ctx.fillText(sum.toFixed(1) + '%', cx, cy + r0 * .17, r0 * 1.6);
+      ctx.restore();
+    }
+
     if (state.logos) drawSliceLogos(ctx, cx, cy, R, r0, rows);
+    if (m) ctx.globalAlpha = 1;
     if (bounds.noLabels) return;            // 넓은 비율: 이름·비중은 오른쪽 목록으로 (drawWideList)
 
     /* ---- 라벨 배치 ----
@@ -1482,6 +1526,7 @@
     placed.forEach(function (it) {
       var b = it.box;
       if (!b) return;
+      if (m) ctx.globalAlpha = sliceAlpha(ctx, it.r);
       ctx.textAlign = b.anchor;
       ctx.font = font(800, b.size);
       ctx.fillStyle = T.ink;
@@ -1490,6 +1535,7 @@
       ctx.fillStyle = T.inkSoft;
       ctx.fillText(it.r.pct.toFixed(1) + '%', b.x, b.y + D.lineGap/2 + b.ps*0.74);
     });
+    if (m) ctx.globalAlpha = 1;
     ctx.textAlign = 'left';
     return r0;
   }
@@ -2326,6 +2372,22 @@
     r.setAttribute('data-mode', r.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'); refresh();   // 카드도 어두운/밝은 바탕으로 다시
   });
 
+  window.cardMotionSource = function () {
+    if (!state.rows.length) return null;
+    var top = state.rows.filter(function (r) { return !r.etc && r.pct > 0; })
+      .sort(function (a, b) { return b.pct - a.pct; }).slice(0, 3);
+    var effects = [];
+    if (top.length === 3 && !overlays.length && state.chart !== 'bar') {
+      effects = [['sweep', '도넛'], ['leaders', '상위 3']];
+    }
+    return { name: state.name || '포트폴리오', animate: true, effects: effects, draw: function (g) {
+      var guide = state.guide;
+      g.motionTop = this.effect === 'leaders' ? top : null;
+      state.guide = false;
+      try { drawCard(g); } finally { state.guide = guide; g.motionTop = null; }
+    } };
+  };
+
   document.getElementById('btn-png').addEventListener('click', function () {
     if (!state.rows.length) { alert('보유 내역을 먼저 입력해주세요.'); return; }
     var SCALE = 3;
@@ -2355,7 +2417,9 @@
 </script>
 <script src="./health.js?v=1221r" defer></script>
 <script>window.CARD_RATIO_CAP = 1; window.CARD_RATIO_FLEX = 1;   // 1:1 은 원을 펼치지 않고, 7:5·16:9 는 도넛 왼쪽 + 목록 오른쪽 (drawWideList)</script>
-<script src="./card-ratio.js?v=1223preview"></script>
+<script src="./card-ratio.js?v=1231motion"></script>
+<script defer src="./card-video.js?v=1231motion"></script>
+<script defer src="./card-motion.js?v=1231motion" data-tab="guru"></script>
 <script src="./assets/scripts/site-search.js?v=1230a" defer></script>
 </body>
 </html>

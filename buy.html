@@ -348,7 +348,7 @@
   </div>
 </div>
 <script src="./us_ko.js?v=1220d"></script>
-<script src="./card-video.js?v=1130a"></script>
+<script src="./card-video.js?v=1231motion"></script>
 <script>
 /* ======================================================================
    그때 샀다면 — data/anchor.json 하나로 돌아간다.
@@ -1288,6 +1288,13 @@ document.getElementById('btn-mode').addEventListener('click', function(){
   var r = document.documentElement;
   r.setAttribute('data-mode', r.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'); draw();   // 카드도 어두운/밝은 바탕으로 다시
 });
+window.cardMotionSource = function () {
+  if (state.picked.length < 2) return null;
+  var rows = rowsNow();
+  return { name: '그때샀다면_' + state.span + '년', animate: true, draw: function (g) {
+    drawCard(g, g.motion ? { head: 1, foot: 1, items: rows.map(function (_, i) { return g.motion.step(i, rows.length); }) } : null);
+  } };
+};
 document.getElementById('btn-png').addEventListener('click', function(){
   if (state.picked.length < 2) { alert('종목을 2개 이상 골라주세요.'); return; }
   var S = 3, off = document.createElement('canvas');
@@ -1374,7 +1381,8 @@ Promise.all([
 });
 </script>
 <script src="./health.js?v=1221r" defer></script>
-<script src="./card-ratio.js?v=1223preview"></script>
+<script src="./card-ratio.js?v=1231motion"></script>
+<script defer src="./card-motion.js?v=1231motion" data-tab="buy"></script>
 <script src="./assets/scripts/site-search.js?v=1230a" defer></script>
 </body>
 </html>

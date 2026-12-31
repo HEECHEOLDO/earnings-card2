@@ -2531,7 +2531,14 @@
     // 사진 얹기 — 국내·해외 실적 탭과 같은 기능 (뒤로 보낸 사진은 배경 바로 위, 앞 사진은 그림 위)
     var OV = window.CardOverlay ? window.CardOverlay.attach({ canvas: cv, width: 1080, height: 1350, mount: document.querySelector('.cardctl'), redraw: function () { draw(); } }) : null;
     if (OV && !window.__vc.__ovHooked) { var g0 = window.__vc.grainOnly; window.__vc.grainOnly = function (G) { g0(G); OV.paintBack(G); }; window.__vc.__ovHooked = true; }
-    function draw() { if (!last) return; X.setTransform(1, 0, 0, 1, 0, 0); window.__vc[last.fn](X, last.o); if (OV) { OV.paintFront(X); OV.paintSelection(X); } }
+    function draw() {
+      if (!last) return;
+      X.setTransform(1, 0, 0, 1, 0, 0);
+      // 글꼴·로고가 늦게 들어와 다시 그릴 때 이전 프레임을 먼저 비운다.
+      X.clearRect(0, 0, cv.width, cv.height);
+      window.__vc[last.fn](X, last.o);
+      if (OV) { OV.paintFront(X); OV.paintSelection(X); }
+    }
     var sel = {};
     function optsOf(c) { return typeof c.opts === 'function' ? c.opts() : c.opts; }
     function drawOpts(c) {
@@ -2710,6 +2717,26 @@
       if (window.CardRatio && window.CardRatio.overlap(mm[1])) { window.CARD_RATIO_NOBOOST = 1; try { mm[0].width = 1; mm = mk(); } finally { window.CARD_RATIO_NOBOOST = 0; } }   // 넓은 비율에서 키운 글자가 겹치면 키우지 않고 다시 그린다
       return mm[0];
     }
+    // 본문만 가리고 원래 배경·제목·기준일과 사용자가 얹은 사진은 그대로 둔다.
+    function drawDiagram(g, card, blank) {
+      var T0 = window.__vcTitle, F0 = window.__vcFoot, clipped = 0, hasTitle = false;
+      if (blank) {                      // 제목·바닥 글만: 제목을 그린 뒤부터 바닥 글 전까지 아무것도 안 보이게
+        window.__vcTitle = function (X) { var r = T0.apply(this, arguments); if (X === g && !clipped) { hasTitle = true; X.save(); X.beginPath(); X.rect(0, 0, 0, 0); X.clip(); clipped = 1; } return r; };
+        window.__vcFoot = function (X) { if (X === g && clipped) { X.restore(); clipped = 0; } return F0.apply(this, arguments); };
+      }
+      try { window.__vc[card.fn](g, card.o); } finally { window.__vcTitle = T0; window.__vcFoot = F0; if (clipped) g.restore(); }
+      if (OV) OV.paintFront(g);
+      return hasTitle;
+    }
+    window.cardMotionSource = function () {
+      if (!last) return null;
+      var card = last;
+      var nativeMotion = /^(yrbars|bars|calendar|finance)$/.test(card.fn);
+      return { name: card.name, kind: card.fn, capture: renderCard, animate: nativeMotion,
+        backdrop: function (g) { return drawDiagram(g, card, true); },
+        draw: function (g) { drawDiagram(g, card, false); },
+        top: card.o.dividend ? 244 : /^(study|finance)$/.test(card.fn) ? 314 : 285 };
+    };
     $('c-dl').renderPreview = renderCard;
     $('c-dl').addEventListener('click', function (event) {
       if (!last) return;
@@ -2739,13 +2766,7 @@
         draw: function (g, t, v, mode) {
           window.CARD_RATIO_TB = last.o.dividend ? 244 : /^(study|finance)$/.test(last.fn) ? 314 : 285;
           window.CARD_RATIO_CAP = /^(radial|waffle|compare|voronoi|finance)$/.test(last.fn) ? 1 : 0; window.CARD_RATIO_FLEX = false;
-          var T0 = window.__vcTitle, F0 = window.__vcFoot, clipped = 0;
-          if (mode === 'blank') {                      // 제목·바닥 글만: 제목을 그린 뒤부터 바닥 글 전까지 아무것도 안 보이게
-            window.__vcTitle = function (X) { var r = T0.apply(this, arguments); if (X === g && !clipped) { X.save(); X.beginPath(); X.rect(0, 0, 0, 0); X.clip(); clipped = 1; } return r; };
-            window.__vcFoot = function (X) { if (X === g && clipped) { X.restore(); clipped = 0; } return F0.apply(this, arguments); };
-          }
-          try { window.__vc[last.fn](g, last.o); } finally { window.__vcTitle = T0; window.__vcFoot = F0; if (clipped) g.restore(); }
-          if (OV) OV.paintFront(g);
+          drawDiagram(g, last, mode === 'blank');
         },
         name: function () { return '돈굴돈굴_' + (last ? last.name : '돈의흐름'); }
       });

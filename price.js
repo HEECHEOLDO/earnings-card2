@@ -549,10 +549,12 @@
       var DF = fit(26, 600, 15, dtx), VF = fit(44, 900, 17, vtx);   // 막대가 많으면 날짜·숫자 글자를 모두 같은 크기로 줄인다
       eps.forEach(function (e, i) {
         var cx = x0 + cw * (i + 0.5), len = Math.max(Math.abs(e.v) * sc, 4), dB = e.d;
+        var progress = X.motion ? X.motion.step(eps.length - i - 1, eps.length, .38) : 1;
         var hy = mode === 'dd' ? 380 : zeroY + 50;                     // 그날 날짜
         var df = DF, dt = dtx(e); X.font = font(600, df);
         X.fillStyle = SUB;
         X.fillText(dB.y + '년', cx, hy); X.fillText(dt, cx, hy + Math.round(df * 1.38));
+        if (X.motion) { if (progress <= 0) return; len = Math.max(2.1, len * progress); }
         var bw = Math.min(110, cw * 0.62), sg = mode === 'dd' ? 1 : -1, y1 = zeroY + sg * 2, tip = zeroY + sg * len;   // 막대: 기준선에서 끝으로, 끝만 둥글게
         var rr = Math.min(12, len / 2), xl = cx - bw / 2, xr = cx + bw / 2;
         var gr = X.createLinearGradient(0, y1, 0, tip); gr.addColorStop(0, col + 'B3'); gr.addColorStop(1, col);
@@ -560,6 +562,7 @@
         X.moveTo(xl, y1); X.lineTo(xr, y1); X.lineTo(xr, tip - sg * rr);
         X.quadraticCurveTo(xr, tip, xr - rr, tip); X.lineTo(xl + rr, tip); X.quadraticCurveTo(xl, tip, xl, tip - sg * rr);
         X.closePath(); X.fill();
+        if (progress < .94) return;
         var vt = vtx(e), vf = VF; X.font = font(900, vf);
         X.fillStyle = col; X.fillText(vt, cx, mode === 'dd' ? tip + Math.round(vf * 0.6 + 24) : tip - 18);
       });
@@ -621,9 +624,10 @@
       X.textAlign = 'left'; X.fillStyle = T.ink; X.font = font(800, 50);
       X.fillText(row.name, L, y);
       X.textAlign = 'right'; X.fillStyle = change.color; X.font = font(900, 62);
-      X.fillText(change.label, R, y);
+      var progress = X.motion ? X.motion.step(i, rows.length, .66) : 1;
+      if (progress > .9) X.fillText(change.label, R, y);
       bar(L, y + 26, R - L, T.rule);
-      bar(Math.min(zero, zero + v * unit), y + 26, Math.abs(v * unit), change.color);
+      bar(Math.min(zero, zero + v * unit * progress), y + 26, Math.abs(v * unit) * progress, change.color);
       // 상승과 하락이 섞인 기간에도 지수별 막대의 시작점을 같은 위치에 맞춘다.
       if (lo < 0 && hi > 0) {
         X.fillStyle = T.inkSoft; X.fillRect(zero - 1.5, y + 19, 3, 40);
@@ -671,7 +675,7 @@
     rows.forEach(function (r, i) {
       var x = L + (i + .5) * slot;
       label(r.name, x, 395, 32, 800, r.color, 'center', slot - 9);
-      label(indexChange(r.end.v).label, x, 450, 44, 900, T.ink, 'center', slot - 10);
+      if (!X.motion || X.motion.p > .89) label(indexChange(r.end.v).label, x, 450, 44, 900, T.ink, 'center', slot - 10);
     });
 
     // 모든 지수에 같은 날짜축과 0% 기준선을 쓴다. 눈금의 실제 폭만큼 왼쪽을 비운다.
@@ -701,6 +705,7 @@
       label(m.text, left - 16, y + 9, 26, 700, T.inkSoft, 'right');
     });
     X.setLineDash([]); X.lineCap = 'round'; X.lineJoin = 'round';
+    if (X.motion) X.motion.trace(X, left - 10, right - left + 20);
     rows.slice().sort(function (a,b) { return a.end.v - b.end.v; }).forEach(function (r) {
       X.beginPath();
       r.pts.forEach(function (q,i) { if (i) X.lineTo(px(q.t),py(q.v)); else X.moveTo(px(q.t),py(q.v)); });
@@ -710,6 +715,7 @@
       X.beginPath(); X.arc(px(r.end.t), py(r.end.v), 7, 0, 2 * Math.PI);
       X.fillStyle = r.color; X.fill(); X.lineWidth = 2; X.strokeStyle = T.paper; X.stroke();
     });
+    if (X.motion) X.restore();
     label(dlab(start.p), left, bot + 39, 25, 650, T.inkSoft, 'left');
     label(dlab(end.p), right, bot + 39, 25, 650, T.inkSoft, 'right');
   }
@@ -788,10 +794,12 @@
     // 선: 많이 오른 종목을 맨 위에
     var order = ents.map(function (e, i) { return i; }).sort(function (a, b) { return S[a][S[a].length - 1].v - S[b][S[b].length - 1].v; });
     var lw = Math.max.apply(null, S.map(function (r) { return r.length; })) > 300 ? 4 : 5;
+    if (X.motion) X.motion.trace(X, L, pr - L + 10);
     order.forEach(function (i) {
       var r = S[i]; X.strokeStyle = forDark(ents[i].color); X.lineWidth = lw; X.lineJoin = 'round'; X.lineCap = 'round';
       X.beginPath(); r.forEach(function (q, j) { if (j) X.lineTo(xA(q.t), yA(q.v)); else X.moveTo(xA(q.t), yA(q.v)); }); X.stroke();
     });
+    if (X.motion) X.restore();
     // '시작 = 0%' — 0% 선 아래 왼쪽, 선이 지나가지 않을 때만
     X.font = font(800, 22); var zt = '시작 = 0%', zw = X.measureText(zt).width, zx = pl + 10, zy = yA(0) + 32;
     var hit = function (bx, by, bw, bh) { return S.some(function (r) { return r.some(function (q) { var x = xA(q.t), y = yA(q.v); return x > bx - 6 && x < bx + bw + 6 && y > by - 6 && y < by + bh + 6; }); }); };
@@ -806,6 +814,7 @@
     var over = ends[ends.length - 1].y - (bot + 10); if (over > 0) ends.forEach(function (e) { e.y -= over; });
     for (k = ends.length - 2; k >= 0; k--) if (ends[k + 1].y - ends[k].y < GAP) ends[k].y = ends[k + 1].y - GAP;
     var lx = pr + 16;
+    if (X.motion && X.motion.p < .92) ends = [];
     ends.forEach(function (e) {
       var en = ents[e.i], c = forDark(en.color);
       if (Math.abs(e.y - e.y0) > 6) { X.strokeStyle = c; X.lineWidth = 2; X.beginPath(); X.moveTo(e.x, e.y0); X.lineTo(lx - 4, e.y); X.stroke(); }
@@ -1152,6 +1161,25 @@
   if ($('c-n')) $('c-n').addEventListener('change', function () { state.nEp = +this.value; render(); });
   $('c-color').addEventListener('input', function () { state.color = this.value; state.colorUser = true; render(); });
   $('c-auto').addEventListener('click', function () { state.colorUser = false; state.color = (state.item && state.item.ix && !state.item.coin ? null : logoColor(state.logo)) || '#2B59C3'; $('c-color').value = state.color; render(); });
+  window.cardMotionSource = function () {
+    var cmp = state.cmp.length > 0, es = cmp ? cmpEnts().filter(function (e) { return e.s; }) : null;
+    var s = selectedSeries();
+    if (cmp ? es.length < 2 : !s) return null;
+    if (cmp) cmpColors(es);
+    var opt = cmp ? cmpOpt(es) : {
+      kr: state.item.coin ? 'coin' : state.item.ix ? 'ix' : state.item.kr, view: state.view, span: state.span,
+      data: state.data, n: state.nEp, color: state.color, name: state.name || state.item.name,
+      title: state.title, logo: state.logo, ytd: state.span === 'ytd'
+    };
+    return { name: (cmp ? es.map(function (e) { return e.it.name; }).join('_') : opt.name) + '_' + state.span,
+      animate: true, draw: function (g, p) {
+        if (cmp) drawCmp(g, es, opt);
+        else if (opt.view !== 'line') drawEp(g, s, opt);
+        else draw(g, s, Object.assign({}, opt, { prog: Math.min(1, p / .88), endA: CardVideo.easeOut(CardVideo.prog(p, .88, .12)) }));
+      }
+    };
+  };
+
   $('c-dl').addEventListener('click', function () {
     var cmpOn = state.cmp.length > 0, es = cmpOn ? cmpEnts().filter(function (e) { return e.s; }) : null;
     var s = selectedSeries(); if (cmpOn ? es.length < 2 : !s) return;

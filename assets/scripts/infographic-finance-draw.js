@@ -42,13 +42,25 @@
       x.translate(x.__cardR - 440 * size, 665);
       x.scale(size, size);
       x.translate(-540, -725);
-      window.CardTheme.raw(paint)();
+      motionPaint();
       x.restore();
     } else {
       window.__vcTitle(x, h1, logo);
       if (x.__cardAR === 1) dateLine(880, 1130, 27);
       else window.__vcFoot(x, src);
-      window.CardTheme.raw(paint)();
+      motionPaint();
+    }
+
+    function motionPaint() {
+      if (!x.motion || id === 1) return window.CardTheme.raw(paint)();
+      // 가로 카드도 제목·기준일은 그대로 두고 실제 도표 좌표에서만 펼친다.
+      const horizontal = series || story || keys.length < 2;
+      const t = x.motion.ease(x.motion.p);
+      x.save();
+      x.beginPath();
+      x.rect(0, 0, horizontal ? 1080 * t : 1080, horizontal ? 1350 : 1350 * t);
+      x.clip();
+      try { window.CardTheme.raw(paint)(); } finally { x.restore(); }
     }
 
     function dateLine(width, y, px) {
@@ -272,11 +284,14 @@
         // 제품 사진 대결
         case 1: {
           ['KO', 'MCD'].forEach((k, i) => {
+            if (x.motion) { x.save(); x.globalAlpha = x.motion.step(i, 2, .63); }
             let a = 316 + 448 * i;
             let scale = i === 1 ? 0.85 : 1;
             pic(i ? 'bigmac' : 'bottle', a - 212 * scale, 543.5 - 212.5 * scale, 424 * scale, 425 * scale);
             tag(k, a, 818, 39);
+            if (x.motion) x.globalAlpha = x.motion.ease((x.globalAlpha - .54) / .46);
             mid(f(m(k, 2), 2) + '달러', a, 943, 77, colors[k], 900, 411);
+            if (x.motion) x.restore();
           });
           line(540, 400, 540, 978, L);
 

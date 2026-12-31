@@ -283,7 +283,7 @@
 <script src="./us_ko.js?v=1220d"></script>
 <script src="./assets/scripts/earnings-overlay.js?v=1"></script>
 <script src="./assets/scripts/earnings-series.js?v=4"></script>
-<script src="./assets/scripts/earnings-charts.js?v=3"></script>
+<script src="./assets/scripts/earnings-charts.js?v=1231motion"></script>
 <script src="./earnings-common.js?v=1228ready"></script>
 <script>
 (function () {
@@ -1863,6 +1863,13 @@
     refresh();
   });
 
+  window.cardMotionSource = function () {
+    if (!state.company || !state.rows.length) return null;
+    var snap = Object.assign({}, state, { guide: false });
+    return { name: snap.company.name + '_' + snap.period, animate: true,
+      draw: function (g) { drawCard(g, snap); } };
+  };
+
   document.getElementById('btn-png').addEventListener('click', function () {
     if (!state.company || !state.rows.length) return;
     var SCALE = 3;
@@ -1921,7 +1928,9 @@
 </script>
 <script src="./allsearch.js?v=1230a"></script>
 <script src="./health.js?v=1221r" defer></script>
-<script src="./card-ratio.js?v=1223preview"></script>
+<script src="./card-ratio.js?v=1231motion"></script>
+<script defer src="./card-video.js?v=1231motion"></script>
+<script defer src="./card-motion.js?v=1231motion" data-tab="us"></script>
 <script src="./assets/scripts/site-search.js?v=1230a" defer></script>
 </body>
 </html>

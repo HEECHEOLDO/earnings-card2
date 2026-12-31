@@ -973,6 +973,7 @@
     ready.forEach(function (r) { var nu = numOf(r.f, m); vw = Math.max(vw, vp(c, nu[0], vf, nu[1]).w); });
     var trackW = COLW - vw - 28 - nameOff, bh = Math.min(rh * 0.20, 26), nf = Math.min(NC > 1 ? 40 : 36, rh * 0.30);
     rows.forEach(function (r, i) {
+      if (c.motion) { c.save(); c.globalAlpha = c.motion.step(i, rows.length, .4); }
       var col = Math.floor(i / PER), k = i % PER, X0 = CX + col * (COLW + GAP), XR = X0 + COLW, nameX = X0 + nameOff;
       var cy = top + rh * k + rh / 2;
       logo(c, r.it, X0 + lr * WK, cy, lr);
@@ -998,6 +999,7 @@
       } else if (r.f && r.f.missing) {
         c.font = F(700, 22); c.fillStyle = T.inkSoft; c.fillText('자료 없음', nameX, cy + rh * 0.22);
       }
+      if (c.motion) c.restore();
       if (k < PER - 1 && i < n - 1) { var yy = Math.round(top + rh * (k + 1)) + 0.5; c.strokeStyle = T.rule; c.lineWidth = 1; c.beginPath(); c.moveTo(X0, yy); c.lineTo(XR, yy); c.stroke(); }
     });
   }
@@ -1148,7 +1150,9 @@
       [[A.v[yy], CA, cx - bw - gap / 2], [Z.v[yy], CZ, cx + gap / 2]].forEach(function (b) {
         var v = b[0]; if (v == null) return;
         var h = Math.abs(v) / ((vmax - vmin) || 1) * H, y0 = v >= 0 ? zeroY - h : zeroY;
-        c.fillStyle = b[1]; c.fillRect(b[2], y0, bw, Math.max(h, 2));
+        var progress = c.motion ? c.motion.step(i, years.length, .43) : 1;
+        c.fillStyle = b[1]; c.fillRect(b[2], v >= 0 ? zeroY - h * progress : y0, bw, Math.max(h, 2) * progress);
+        if (progress < .99) return;
         if (dense && i !== 0 && i !== years.length - 1) return;
         var lab = fmt(v), lf = LF;
         c.font = F(800, lf); var w = c.measureText(lab).width;
@@ -1241,14 +1245,17 @@
       c.textAlign = 'center'; c.fillStyle = T.inkSoft; c.font = F(700, lf); c.fillText(d[1], mid, y0 + rh * 0.24 + lf * 0.4);
       var na = k === 'margin' ? pct(a) : k === 'growth' ? pct(a, true) : won(a);
       var nz = k === 'margin' ? pct(z) : k === 'growth' ? pct(z, true) : won(z);
+      if (c.motion) { c.save(); c.globalAlpha = c.motion.step(i, n, .45); }
       valAt(c, CX, cyy + vf * 0.30, na[0], vf, aw ? T.up : T.inkSoft, na[1], 'left');
       valAt(c, CX + CWID, cyy + vf * 0.30, nz[0], vf, !aw ? T.up : T.inkSoft, nz[1], 'right');
       // 가운데에서 양쪽으로
       var by = y0 + rh * 0.80, la = Math.max(4, Math.abs(a) / mx * half), lz = Math.max(4, Math.abs(z) / mx * half);
       pill(c, mid - half, by - bh / 2, half * 2, bh, T.track);
+      if (c.motion) { la *= c.globalAlpha; lz *= c.globalAlpha; }
       pill(c, mid - la, by - bh / 2, la, bh, aw ? T.up : T.lose);
       pill(c, mid, by - bh / 2, lz, bh, !aw ? T.up : T.lose);
       c.textAlign = 'left';
+      if (c.motion) c.restore();
       if (i < n - 1) rule(c, y0 + rh);
     });
     if (share != null) {                       // 지사 vs 본사 — 한국 매출이 본사 전체의 몇 %
@@ -1533,6 +1540,13 @@
   ['c-metric', 'c-sort', 'c-basis', 'c-pview', 'c-tmetric', 'c-tunit', 'c-tfrom', 'c-tto'].forEach(function (id) { $(id).addEventListener('change', draw); });
   $('c-chip').addEventListener('input', draw);
   $('c-title').addEventListener('input', function () { titleEdited = true; draw(); });
+  window.cardMotionSource = function () {
+    if (!CUR || !fontsReady || $('c-dl').disabled) return null;
+    var name = $('c-title').value || '비교';
+    if (annualModel) return { name: name, kind: 'trend', capture: function () { return renderAnnual(1); } };
+    var paint = MODE === 'group' ? drawGroup : $('c-pview').value === 'trend' ? drawTrend : drawPair;
+    return { name: name, animate: true, draw: function (g) { paint(g, CUR); } };
+  };
   $('c-dl').addEventListener('click', function () {
     var SCALE = 3, big, keep = ctx;
     if (annualModel) big = renderAnnual(SCALE);
@@ -1570,7 +1584,9 @@
 })();
 </script>
 <script src="./health.js?v=1221r" defer></script>
-<script src="./card-ratio.js?v=1223preview"></script>
+<script src="./card-ratio.js?v=1231motion"></script>
+<script defer src="./card-video.js?v=1231motion"></script>
+<script defer src="./card-motion.js?v=1231motion" data-tab="vs"></script>
 <script src="./assets/scripts/site-search.js?v=1230a" defer></script>
 </body>
 </html>

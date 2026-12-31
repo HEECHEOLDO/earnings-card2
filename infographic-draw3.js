@@ -108,6 +108,7 @@
     var vals = o.days.map(function (d) { return d[1]; }), best = Math.max.apply(null, vals), worst = Math.min.apply(null, vals), marks = [], heads = [];
     var NCm = R > R0 + 300 ? 6 : 4, months = Object.keys(by).sort().slice(-12), cw = (R - L - (NCm - 1) * 24) / NCm, cell = Math.min(Math.floor((cw - 6) / 7), Math.floor(((BOT - 90 - TOP) / (12 / NCm) - 64) / 6)), top = TOP, mh = cell * 6 + 50;   // 넓은 비율: 6×2
     months.forEach(function (m, i) {
+      if (X.motion) { X.save(); X.globalAlpha = X.motion.step(i, months.length, .19); }
       var gx = L + (i % NCm) * (cw + 24), gy = top + Math.floor(i / NCm) * (mh + 14), y = +m.slice(0, 4), mo = +m.slice(4) - 1;
       var first = new Date(y, mo, 1).getDay(), sum = by[m].reduce(function (t, d) { return t * (1 + d[1] / 100); }, 1) - 1;
       X.fillStyle = T.ink; X.font = font(800, 22); X.textAlign = 'left'; X.fillText((mo + 1) + '월', gx, gy + 22); heads.push([gx, gy + 4, gx + X.measureText((mo + 1) + '월').width, gy + 28]);
@@ -119,7 +120,9 @@
         X.fillStyle = v == null ? 'rgba(16,18,22,0.05)' : heat(v, 3); rr(X, cx + 1.5, cy + 1.5, cell - 3, cell - 3, 4); X.fill();
         if (v != null && (v === best || v === worst)) marks.push([cx, cy, v]);
       }
+      if (X.motion) X.restore();
     });
+    if (X.motion && X.motion.p < .92) marks.length = 0;
     var used = heads.slice();
     marks.forEach(function (m) { X.strokeStyle = T.ink; X.lineWidth = 3; rr(X, m[0], m[1], cell, cell, 5); X.stroke(); });
     marks.forEach(function (m) {       // 1년 중 가장 크게 오른 날·내린 날 — 월 제목·서로 겹치지 않는 자리
