@@ -27,6 +27,7 @@ import re
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -138,6 +139,55 @@ def caps_mobile(key):
         page += 1
         time.sleep(0.15)
     return out
+
+
+def krx_caps(day):
+    """KRX 정보데이터시스템 전 종목 시세(MDCSTAT01501) — 정규장 종가 × 상장주식수 시가총액(억원).
+    네이버 시가총액은 넥스트레이드 애프터마켓까지 섞인 가격이라 작은 종목은 몇 %씩 다르다
+    (2026-12-30 전 종목 대조: 2,667곳 중 144곳이 2% 넘게 — 한창제지 296억 vs 거래소 274억). 실패하면 {}"""
+    body = urllib.parse.urlencode({"bld": "dbms/MDC/STAT/standard/MDCSTAT01501", "locale": "ko_KR", "mktId": "ALL",
+                                   "trdDd": day.replace("-", ""), "share": "1", "money": "1",
+                                   "csvxls_isNo": "false"}).encode()
+    req = urllib.request.Request(
+        "https://data.krx.co.kr/comm/bldAttendant/getJsonData.cmd", data=body,
+        headers={"User-Agent": UA, "X-Requested-With": "XMLHttpRequest",
+                 "Referer": "https://data.krx.co.kr/contents/MDC/MDI/mdiLoader/index.cmd?menuId=MDC0201020101",
+                 "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8"})
+    CALLS[0] += 1
+    with urllib.request.urlopen(req, timeout=30) as r:
+        rows = json.loads(r.read().decode("utf-8")).get("OutBlock_1") or []
+    out = {}
+    for row in rows:
+        cap, close = num(row.get("MKTCAP")), num(row.get("TDD_CLSPRC"))
+        if row.get("ISU_SRT_CD") and cap and close:
+            out[row["ISU_SRT_CD"]] = cap / 1e8
+    return out
+
+
+def regular_caps(caps):
+    """받은 날부터 거꾸로 거래소 값이 있는 마지막 거래일을 찾아 시가총액을 정규장 기준으로. 반환: 기준일 또는 None.
+    거래소 값이 네이버와 30% 넘게 다르면(병합·분할 당일 주식 수가 서로 다를 때) 네이버 값을 둔다."""
+    day = datetime.strptime(last_close(), "%Y-%m-%d").date()
+    for _ in range(6):
+        if day.weekday() < 5:
+            try:
+                k = krx_caps(day.isoformat())
+            except Exception as e:                # noqa: BLE001
+                log("  거래소 시가총액 못 받음 (%s) — 네이버 값 그대로" % type(e).__name__)
+                return None
+            if len(k) > 2000:
+                same = {code: float(round(k[code])) for code, v in caps.items()
+                        if k.get(code) and abs(k[code] / v["c"] - 1) <= .3}
+                if len(same) <= len(caps) * .8:     # 날짜가 어긋난 응답 — 섞지 않는다
+                    log("  거래소 시가총액이 %d/%d종목만 맞음 (%s) — 네이버 값 그대로" % (len(same), len(caps), day.isoformat()))
+                    return None
+                for code, cap in same.items():
+                    caps[code]["c"] = cap
+                log("  거래소 정규장 종가 기준으로 바꿈: %d/%d종목 (%s)" % (len(same), len(caps), day.isoformat()))
+                return day.isoformat()
+        day -= timedelta(days=1)
+    log("  거래소 시가총액이 비어 있음 — 네이버 값 그대로")
+    return None
 
 
 def all_caps():
@@ -553,6 +603,7 @@ def main():
     except Exception as e:                    # noqa: BLE001
         log("!! 시가총액을 받지 못했습니다 (%s). 파일을 바꾸지 않습니다." % e)
         sys.exit(1)
+    regular_day = regular_caps(caps)
     bad = re.compile(r"(우|우B|\d우[BC]?|스팩\d*호?)$|^(KODEX|TIGER|ACE|SOL|RISE|HANARO|PLUS|KIWOOM|KBSTAR|ARIRANG)")
     # 국내 실적 목록(data/index.json)만 쓰면 은행·보험·증권처럼 DART 재무 API 에 숫자가 없어
     # 실적 수집에 실패한 회사(data/_failed.json)까지 빠진다 — KB금융·신한지주 등. 그래서 둘 다 넣는다.
@@ -566,7 +617,7 @@ def main():
     # 올해 수익률은 returns.json(새벽 3시 수집)에서 가져오는데, 이 수집(자정 무렵)보다 늦게 돌아
     # 하루 묵은 값이 된다 — 11월 5일 급락 때 삼성전자가 +68% 인데 +84.7% 로 나왔다.
     # 수익률 기준일이 전날 시총 파일의 기준일과 같으면, 시총 변화(≈주가 변화)로 하루를 이어 붙인다.
-    asof_new = last_close()
+    asof_new = regular_day or last_close()   # 휴장일(12월 31일 등)에 받으면 그 전 거래일
     old_asof = old.get("asof")
     old_c = {c: v.get("c") for c, v in (old.get("stocks") or {}).items()}
     chained = 0
@@ -583,8 +634,8 @@ def main():
         caps[c]["y"] = round(float(yv), 1) if yv is not None else None
     log("  올해 수익률: %d종목은 전날 시총 대비로 %s 까지 이어 붙임" % (chained, asof_new))
 
-    out = {"updated": datetime.now(KST).strftime("%Y-%m-%d"), "asof": last_close(),
-           "unit": "억원", "source": "네이버 금융"}
+    out = {"updated": datetime.now(KST).strftime("%Y-%m-%d"), "asof": asof_new,
+           "unit": "억원", "source": "한국거래소 정규장 종가 · 네이버 금융" if regular_day else "네이버 금융"}
     for key, _ in MARKETS:
         top = sorted((c for c in keep if caps[c]["m"] == key), key=lambda c: -caps[c]["c"])[:TOP_MARKET]
         out[key] = [{"code": c, "name": caps[c]["n"], "cap": caps[c]["c"], "ytd": caps[c].get("y")} for c in top]
