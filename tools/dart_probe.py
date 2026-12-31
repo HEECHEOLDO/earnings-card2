@@ -19,7 +19,7 @@ def scrub(s):
 def call(name, params, raw=False):
     q = dict(params); q["crtfc_key"] = KEY
     u = BASE + name + "?" + urllib.parse.urlencode(q)
-    b = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=60, context=CTX).read()
+    b = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=180, context=CTX).read()
     return b if raw else json.loads(b.decode("utf-8"))
 
 
