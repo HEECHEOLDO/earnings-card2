@@ -1128,6 +1128,63 @@ def clean_quarters(q):
     return n
 
 
+def _reviewed_kr():
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config", "reviewed_kr.json"), encoding="utf-8") as f:
+            return {k: v for k, v in json.load(f).items() if not k.startswith("_")}
+    except (OSError, ValueError):
+        return {}
+
+
+def apply_reviewed(code, data):
+    """config/reviewed_kr.json — DART 재무 원자료(XBRL)가 공시 원문과 다른 해를 원문 숫자로 (억원).
+    그 해 4분기도 '연간 - 3분기 누적' 으로 다시 맞춘다. 반환: 고친 항목 수"""
+    n = 0
+    for fy, fix in (_reviewed_kr().get(code) or {}).items():
+        for a in data.get("annual") or []:
+            if str(a.get("p")) != fy:
+                continue
+            for k in ("rev", "op", "ni"):
+                if k in fix and a.get(k) != fix[k]:
+                    log("  [고침] %s년 %s %s → %s (config/reviewed_kr.json)" % (fy, k, a.get(k), fix[k]))
+                    a[k] = fix[k]
+                    n += 1
+            q3 = next((q for q in data.get("quarterly") or [] if q.get("y") == a["p"] and q.get("q") == 3), None)
+            q4 = next((q for q in data.get("quarterly") or [] if q.get("y") == a["p"] and q.get("q") == 4), None)
+            ytd = (q3 or {}).get("ytd") or {}
+            for k in ("rev", "op", "ni"):
+                if q4 is not None and k in fix and fix[k] is not None and ytd.get(k) is not None:
+                    q4[k] = round(fix[k] - ytd[k], 1)
+    return n
+
+
+def blank_copied_annual(data):
+    """사업보고서 재무 원자료(XBRL)에 3분기 누적 숫자를 그대로 적어 낸 해 — 연간 매출·영업이익(과 그 해 4분기)을 비운다.
+    연간 매출·영업이익이 둘 다 3분기 보고서의 누적 열과 같다(4분기가 딱 0). 실제로 석 달 매출·영업이익이 0일 수는 없다.
+    (포메탈 2025: 원자료 연간 매출 51,114,697,557원·영업이익 1,939,868,287원이 3분기 누적과 원 단위까지 같고,
+    공시 원문은 매출 66,034,521,379원·영업이익 2,364,951,170원 — 2026-12 전 종목 대조. 원문으로 확인한 값은
+    config/reviewed_kr.json 에 넣으면 비우지 않고 그 값을 쓴다)
+    반환: 비운 해 수"""
+    if (data.get("fy_end") or 12) != 12:
+        return 0
+    annual = {a.get("p"): a for a in data.get("annual") or []}
+    n = 0
+    for q in data.get("quarterly") or []:
+        if q.get("q") != 3 or not q.get("ytd"):
+            continue
+        a, ytd = annual.get(q.get("y")), q["ytd"]
+        if not a or (a.get("rev") or 0) < 30 or a.get("rev") != ytd.get("rev") or a.get("op") != ytd.get("op"):
+            continue
+        q4 = next((x for x in data["quarterly"] if x.get("y") == q["y"] and x.get("q") == 4), None)
+        log("  [연간 비움] %s년 매출·영업이익 — 사업보고서 원자료가 3분기 누적과 같음" % q["y"])
+        for k in ("rev", "op"):
+            a[k] = None
+            if q4 is not None:
+                q4[k] = None
+        n += 1
+    return n
+
+
 def save_company(code, data):
     """
     값이 그대로면 파일을 건드리지 않는다.
@@ -1137,6 +1194,8 @@ def save_company(code, data):
     path = os.path.join(OUT_DIR, code + ".json")
     if data.get("quarterly"):
         clean_quarters(data["quarterly"])
+        apply_reviewed(code, data)
+        blank_copied_annual(data)
     from data_checks import financial_issue
     old = {}
     if os.path.exists(path):
