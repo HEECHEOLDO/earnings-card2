@@ -213,7 +213,19 @@ def url(u):
         out("url", u[:80], {"err": str(e)[:80]})
 
 
-F = {"krxcap": krxcap, "krfin2": krfin2, "uspx2": uspx2, "krxall": krxall, "usfin3": usfin3, "usfin2": usfin2, "img": img, "krfin": krfin, "krpx": krpx, "usfin": usfin, "uspx": uspx, "fx": fx, "url": url}
+def usret(t):
+    """야후 월봉(분할 보정, 배당 미포함 종가) 12년 + 12월 마지막 날들 일봉."""
+    sym = urllib.parse.quote(t.replace(".", "-"))
+    d = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%s?range=12y&interval=1mo" % sym, None, 15))
+    r = d["chart"]["result"][0]
+    m = [[time.strftime("%Y%m", time.gmtime(x - 5 * 3600 + 86400 * 3)), c] for x, c in zip(r.get("timestamp") or [], r["indicators"]["quote"][0].get("close") or [])]
+    d2 = json.loads(get("https://query1.finance.yahoo.com/v8/finance/chart/%s?period1=1766880000&period2=1767225600&interval=1d" % sym, None, 15))
+    r2 = d2["chart"]["result"][0]
+    e = [[time.strftime("%Y%m%d", time.gmtime(x - 5 * 3600)), c] for x, c in zip(r2.get("timestamp") or [], r2["indicators"]["quote"][0].get("close") or [])]
+    out("usret", t, {"m": m, "e25": e, "cur": r.get("meta", {}).get("currency")})
+
+
+F = {"usret": usret, "krxcap": krxcap, "krfin2": krfin2, "uspx2": uspx2, "krxall": krxall, "usfin3": usfin3, "usfin2": usfin2, "img": img, "krfin": krfin, "krpx": krpx, "usfin": usfin, "uspx": uspx, "fx": fx, "url": url}
 from concurrent.futures import ThreadPoolExecutor
 
 
