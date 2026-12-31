@@ -46,3 +46,8 @@ for line in open(os.path.join(ROOT, "tools", "misc_probe_codes.txt"), encoding="
     elif p[0] == "wiki": wiki(p[1], p[2], p[3])
     elif p[0] == "page": page(p[1], p[2])
     elif p[0] == "img": img(p[1], p[2])
+    elif p[0] == "naver":
+        for ext in ("svg", "png"): img("%s_n%s" % (p[1], ext), "https://ssl.pstatic.net/imgstock/fn/real/logo/stock/Stock%s.%s" % (p[2], ext))
+    elif p[0] == "us":
+        img(p[1] + "_cmc", "https://companiesmarketcap.com/img/company-logos/256/%s.png" % p[2])
+        img(p[1] + "_fmp", "https://financialmodelingprep.com/image-stock/%s.png" % p[2])
