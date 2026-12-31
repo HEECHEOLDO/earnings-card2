@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31 10:45",
+ "checked": "2026-12-31 12:00",
  "status": "warn",
  "sources": [
   {
@@ -57,8 +57,8 @@
    "key": "holders",
    "name": "주주 현황",
    "page": "holders.html",
-   "last": "2026-12-30",
-   "days": 1,
+   "last": "2026-12-31",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": ""
