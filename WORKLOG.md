@@ -62,6 +62,18 @@
 
 ## 기록
 
+### 2026-12-31 · Claude · 전체 로고 전수 검증 (국내·미국·투자 종목·VC·기타)
+
+- 사용자 요청: "다 검증해 모든 기업들 다". 대상 logo/ 전체 — kr 2,888 · us 5,167 · unlisted 중 투자 종목(99…) 660 · VC 412 · app/global/coin/fund/idx/seg 139.
+- 방법: ① 이름을 붙인 대조표(100개씩)로 전부 눈으로 봄 ② 서로 다른 회사인데 그림이 똑같은 것 찾기(48px 해시) ③ 국내 2,748곳을 네이버 증권 현재 로고와 그림 차이로 비교(probe 가지 tools/misc_probe2.py, 266곳 차이 → 15점 이상 91곳을 브라우저로 다시 그려 대조) ④ 미국 5,167개 OCR 글자와 회사 이름 대조(224곳 중 진짜 다른 이름 19곳) ⑤ 운용사별 펀드 로고 묶음 비교 ⑥ 의심 건은 공식 홈페이지 아이콘·companiesmarketcap·FMP 로고와 대조.
+- 바꾼 것 (3ee42876ff, da4d7853bc): 국내 39곳 → 네이버 증권 현재 로고(이름·CI 바뀐 곳: 아이티센엔텍·엑시온그룹(ISE)·트리니티항공(티웨이)·파라택시스코리아(브릿지바이오)·아이티센 계열·스피어(라이프시맨틱스)·디와이에이·아리바이오홀딩스(소룩스)·시선AI(큐브록스)·로젠(코웰)·고려아연·KZ정밀·엔키AX(탑코)·현대차증권(현대차 로고였음) 등). 미국: CCEP·KOF(코카콜라 본사 로고) → 각 회사, ASST(asset entities) → Strive, PDI(Allianz) → PIMCO, NCV·NCZ·ACV(Allianz·ACV옥션) → Virtus, MFM·MGF·MIN·MMT(MFS) → 애버딘, HQH(Tekla) → 애버딘, PMM·PIM·PPT·PMO(Putnam) → 프랭클린, NAN → 누빈, CATX·IMNN·QTTB·RNTX·TLPH·SBC·PN 옛 이름 → 현재 로고.
+- 지운 것: 미국 10곳(GOLD 배릭·STRZ 라이온스게이트·LAR 리튬아메리카스·CNVS 시네다임·ONCO 블루워터·GDEV 넥스터스·ELVR 사요나·TGB 타세코·PRFX 페인리폼·GSUN 확인 불가) · 투자 종목 8곳(넥써쓰=원스토어 그림, tpr=메르코수르 재판소, 글자 없는 색 도형 6) · 알토스 Achilles Systems(OnlinePajak 로고, a4e517f36f). 카드에서는 이름 첫 글자 원.
+- 다시 받기 막기: find_private_logos NO_AUTO · make_us_logos WRONG · collect_vc ALTOS_BAD_LOGO (.py라 돌던 수집이 멈추지 않게 수집이 모두 끝난 뒤 따로 올림).
+- 그대로 둔 것: 네이버 증권도 같은 옛 로고인 곳(스모트로닉=우수AMS·GC메디아이=유비케어·디티에스=다산), 계열 공용 CI(대원강업·대원산업, 한창·한창제지, 삼영전자·삼영에스앤씨, 현대건설·현대힘스), 흐리지만 회사는 맞는 투자 종목 24곳. 임자 없는 logo/unlisted 14개(색인·private_logos 어디에도 없음)는 화면에 안 나옴.
+- 검증: validate_data 문제 0 · check_project 통과 · site_check guru·mcap·rank 문제 0.
+- 시험 방법: 시험 스크립트는 probe-logos 가지에만 (main 에 .py를 올리면 돌던 수집이 게시를 멈춤).
+- 복구: `git revert a4e517f36f da4d7853bc 3ee42876ff`.
+
 ### 2026-12-31 · Claude · 비상장 로고 537개 전수 검증
 
 - 사용자 요청: "로고 들어간 거 다 맞는지 싹다 검증해라" (data/unlisted/index.json 575곳 중 로고 있는 537곳).
