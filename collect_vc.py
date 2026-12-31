@@ -135,6 +135,7 @@ def altos():
     return out
 
 
+ALTOS_BAD_LOGO = {"Achilles Systems"}   # 자료 파일에서 다른 회사(OnlinePajak) 로고가 붙어 나온다 (2026-12-31 전수 검증) — 이름만
 ALTOS_CMS = ["https://framerusercontent.com/cms/44nd3g4MxkTPNSUGrFuU/KRJMYCKYxi0haGeENcjB/owvGahTaa-chunk-default-0.framercms"]   # 찾지 못하면 쓰는 주소 (2026-12 확인)
 
 
@@ -273,6 +274,8 @@ def main():
                 c["src"] = got.get(c["en"])
         for i, c in enumerate(a):
             u = c.pop("src", None)
+            if c["en"] in ALTOS_BAD_LOGO:
+                u = None
             path = "logo/vc/altos/%03d.png" % i
             if u and save_logo(get(u, binary=True) or b"", path):
                 c["logo"] = path[5:-4]

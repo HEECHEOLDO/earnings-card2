@@ -103,7 +103,8 @@ def fetch(code):
 
 
 WRONG = {"PRMB",   # Primo Brands 에 Primoris 로고가 잡혔다 (2026-12)
-         "AIG", "LU", "TWX", "EMC", "SUNW", "WCOM"}   # 티커를 다른 회사가 물려받아 엉뚱한 로고(AMIH·루팍스·선웍스 등)가 잡힌다 — AIG·SUNW 는 위키데이터 공식 로고를 따로 넣음 (2026-12)
+         "AIG", "LU", "TWX", "EMC", "SUNW", "WCOM"}
+WRONG |= {"GOLD", "LAR", "STRZ", "GSUN", "PRFX", "CNVS", "TGB", "ONCO", "GDEV", "ELVR"}   # 2026-12-31 전수 검증: 티커·회사가 바뀌었는데 원본이 옛 로고(배릭·라이온스게이트·리튬아메리카스·시네다임 등)를 준다   # 티커를 다른 회사가 물려받아 엉뚱한 로고(AMIH·루팍스·선웍스 등)가 잡힌다 — AIG·SUNW 는 위키데이터 공식 로고를 따로 넣음 (2026-12)
 
 
 def blank_png(png):
