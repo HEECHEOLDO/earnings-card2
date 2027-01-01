@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 15:34",
+ "checked": "2027-01-01 21:44",
  "status": "warn",
  "sources": [
   {
@@ -2209,8 +2209,8 @@
    "reference": "2026-12-31",
    "counts": {
     "aligned": 710,
-    "chart_only": 964,
-    "chart_only_review": 29,
+    "chart_only": 970,
+    "chart_only_review": 23,
     "closed": 1,
     "returns_only": 2
    },
@@ -2320,39 +2320,9 @@
      "2026-12-09",
      null
     ],
-    "SMFG": [
-     "chart_only_review",
-     "2026-12-09",
-     null
-    ],
-    "SNY": [
-     "chart_only_review",
-     "2026-12-09",
-     null
-    ],
     "SPCX": [
      "chart_only_review",
      "2026-12-21",
-     null
-    ],
-    "TD": [
-     "chart_only_review",
-     "2026-12-29",
-     null
-    ],
-    "TTE": [
-     "chart_only_review",
-     "2026-12-29",
-     null
-    ],
-    "UBS": [
-     "chart_only_review",
-     "2026-12-29",
-     null
-    ],
-    "UWMC": [
-     "chart_only_review",
-     "2026-12-30",
      null
     ],
     "VRNS": [
