@@ -10,6 +10,7 @@
 두 출처가 어긋나는 해가 있으면 그 해부터 앞은 버린다 (연간 수익률이 이어지지 않으므로).
 올해는 가장 최근 거래일까지 (두 출처의 최근 종가가 같을 때만).
 지수는 배당을 넣지 않은 가격 지수다. 코드·이름은 collect_chart_idx.py · price.js 의 지수와 맞춘다.
+(코스피 200 은 야후 월봉이, 러셀 2000 은 네이버 해외지수가 없어 두 출처 대조가 안 돼 뺐다 — 2027-01)
 """
 import json
 import os
@@ -29,13 +30,11 @@ TOL = 0.0005                      # 두 출처 차이 허용 (0.05%)
 INDEX = [
     ("KOSPI",    "코스피",          "🇰🇷", "KR", "한국 대표 지수",          "KR", "^KS11",     ("kr", "KOSPI")),
     ("KOSDAQ",   "코스닥",          "🇰🇷", "KR", "한국 중소형·기술주 지수",  "KR", "^KQ11",     ("kr", "KOSDAQ")),
-    ("KOSPI200", "코스피 200",      "🇰🇷", "KR", "코스피 대형주 200",       "KR", "^KS200",    ("kr", "KPI200")),
     ("SPX",      "S&P 500",        "🇺🇸", "US", "미국 대형주 500",         "US", "^GSPC",     ("world", ".INX")),
     ("IXIC",     "나스닥 종합",      "🇺🇸", "US", "미국 나스닥 상장 전체",     "US", "^IXIC",     ("world", ".IXIC")),
     ("NDX",      "나스닥 100",      "🇺🇸", "US", "나스닥 대형주 100",       "US", "^NDX",      ("world", ".NDX")),
     ("DJI",      "다우존스",         "🇺🇸", "US", "미국 우량주 30",          "US", "^DJI",      ("world", ".DJI")),
     ("SOX",      "필라델피아 반도체",  "🇺🇸", "US", "미국 반도체 30",          "US", "^SOX",      ("world", ".SOX")),
-    ("RUT",      "러셀 2000",       "🇺🇸", "US", "미국 소형주 2000",        "US", "^RUT",      ("world", ".RUT")),
     ("N225",     "닛케이 225",      "🇯🇵", "JP", "일본 대표 지수",          "US", "^N225",     ("world", ".N225")),
     ("HSI",      "항셍",            "🇭🇰", "HK", "홍콩 대표 지수",          "US", "^HSI",      ("world", ".HSI")),
     ("SSEC",     "상하이 종합",      "🇨🇳", "CN", "중국 상하이 상장 전체",     "US", "000001.SS", ("world", ".SSEC")),
@@ -188,7 +187,7 @@ def main():
         else:
             log("  건너뜀 (출처를 못 받음)")
     if True:
-        print(json.dumps(items, ensure_ascii=False)[:6000])
+        print("## JSON " + json.dumps(items, ensure_ascii=False, separators=(",", ":")))
         return
     old = {}
     if os.path.exists(OUT):
