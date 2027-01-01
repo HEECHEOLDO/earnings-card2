@@ -9,6 +9,7 @@ subprocess.run("git fetch -q --depth 1 origin main && git worktree add -q --deta
 os.chdir("/tmp/main")
 sys.path.insert(0, "/tmp/main")
 import collect  # noqa: E402
+collect.API_KEY = collect.get_key()
 
 codes = [c.strip() for c in (os.environ.get("CODES") or "900070,950190").split(",") if c.strip()]
 try:
