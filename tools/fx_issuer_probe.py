@@ -11,7 +11,16 @@ sys.path.insert(0, "/tmp/main")
 import collect  # noqa: E402
 
 codes = [c.strip() for c in (os.environ.get("CODES") or "900070,950190").split(",") if c.strip()]
-corp = collect.load_corp_map()
+try:
+    corp = collect.load_corp_map()
+except Exception as e:  # noqa: BLE001
+    blob = collect.api_get("corpCode.xml", {}, raw=True) or b""
+    text = blob[:400].decode("utf-8", "replace")
+    import re
+    print("corpCode 실패:", e, "| 상태", re.findall(r"<status>(.*?)</status>|\"status\"\s*:\s*\"(\d+)\"", text)[:2],
+          "| 메시지", re.findall(r"<message>(.*?)</message>|\"message\"\s*:\s*\"([^\"]*)\"", text)[:2],
+          "| 길이", len(blob), "| 앞부분 HTML" if "<html" in text.lower() else "")
+    sys.exit(0)
 DELISTED = ["900040", "900050", "900080", "900090", "900130", "900180", "900280", "950010"]
 for c in DELISTED:
     info = corp.get(c)
