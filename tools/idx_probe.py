@@ -224,7 +224,8 @@ def build(row, today, this_year):
     asof = str(last_day) if last_day else None
     return {"name": name, "market": market, "kind": "index", "flag": flag, "cc": cc, "desc": desc,
             "years": years, "asof": "%s-%s-%s" % (asof[:4], asof[4:6], asof[6:]) if asof else "",
-            "ends": {str(y): round(ends[y], 2) for y in ys}, "sources": used}
+            "ends": {str(y): round(ends[y], 2) for y in ys}, "sources": used,
+            "checks": {str(y): who.get(y, []) for y in ys}}            # 해마다 같은 값을 준 출처 (첫 번째 값을 씀)
 
 
 def main():
