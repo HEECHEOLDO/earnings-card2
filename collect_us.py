@@ -102,6 +102,18 @@ TAGS = {
                "WeightedAverageNumberOfDilutedSharesOutstandingBasicAndDiluted"],
 }
 
+PRETAX_TAGS = ("IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
+               "IncomeLossFromContinuingOperationsBeforeIncomeTaxesMinorityInterestAndIncomeLossFromEquityMethodInvestments",
+               PRETAX_SUM)
+
+
+def op_kind():
+    """영업이익 자리에 맨 먼저 쓴 태그가 세전이익이면 "pretax" — 카드 이름표를 '세전이익'으로 (us.html OP()).
+    손익계산서에 영업이익 줄이 없는 회사(은행·보험·제약·정유 등). 2027-01 SEC 대조: 1,507곳 중 254곳."""
+    first = (_used_tag.get("op") or "").split("(")[0]
+    return "pretax" if first in PRETAX_TAGS else None
+
+
 # 뜻이 달라서 합치면 안 되는 대체 태그. 위쪽이 아예 없을 때만 쓴다.
 FALLBACK = {
     "op": ["IncomeLossFromContinuingOperationsBeforeIncomeTaxesExtraordinaryItemsNoncontrollingInterest",
@@ -1485,6 +1497,9 @@ def collect_one(ticker, info):
         **({"interim": interim} if interim else {}),
         **({"calendar_change": change[0]} if change else {}),
         "fye": fem,                       # 결산월 (12가 아니면 카드에 'N월 결산' 표시)
+        # 검토해 영업이익을 고친 회사(config/reviewed_us.json 에 op)는 이름표를 바꾸지 않는다 (소테라 헬스)
+        **({"op_kind": op_kind()} if op_kind() and not any(
+            isinstance(f, dict) and "op" in f for f in (REVIEWED.get(ticker) or {}).values()) else {}),
         "updated": datetime.now(timezone(timedelta(hours=9))).strftime("%Y-%m-%d"),
         "annual": annual,
         "quarterly": quarterly,

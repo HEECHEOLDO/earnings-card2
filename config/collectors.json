@@ -80,7 +80,8 @@
     "data/chart/idx/RUT.json",
     "data/chart/idx/N225.json",
     "data/chart/idx/HSI.json",
-    "data/chart/idx/SSEC.json"
+    "data/chart/idx/SSEC.json",
+    "data/returns_idx.json"
   ],
   "collect_kr5": [
     "data/[0-9]?????.json",

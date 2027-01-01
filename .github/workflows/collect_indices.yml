@@ -23,9 +23,11 @@ jobs:
           python-version: '3.11'
       - name: 주요 시장 지수
         run: python3 collect_chart_idx.py
+      - name: 시장 지수 연간 수익률 (연간 수익률 탭)
+        run: python3 collect_index_returns.py
       - name: 지수만 게시
         run: |
-          git add -- data/chart/idx
+          git add -- data/chart/idx data/returns_idx.json
           if git diff --staged --quiet; then echo "변경 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
