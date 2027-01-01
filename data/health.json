@@ -1,17 +1,7 @@
 {
- "checked": "2027-01-02 03:36",
+ "checked": "2027-01-02 07:29",
  "status": "warn",
  "sources": [
-  {
-   "key": "wd_collect_coins.yml",
-   "name": "자동 수집 collect_coins.yml",
-   "page": "",
-   "last": "2027-01-02",
-   "days": null,
-   "status": "ok",
-   "msg": "이후 실행 성공 · 자료 기준일은 별도 확인",
-   "note": ""
-  },
   {
    "key": "kr",
    "name": "국내 실적",
