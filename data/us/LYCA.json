@@ -1,0 +1,33 @@
+{
+ "name": "LYCA",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "LYCIA THERAPEUTICS, INC.",
+ "code": "LYCA",
+ "cik": [
+  "0001806540"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 12,
+ "updated": "2027-01-02",
+ "annual": [],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 2.5,
+   "op": -6.3,
+   "ni": -5.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 0.0,
+   "op": -13.5,
+   "ni": -12.2
+  }
+ ]
+}

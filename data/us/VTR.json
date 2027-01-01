@@ -10,8 +10,7 @@
  "unit": "백만달러",
  "fiscal": true,
  "fye": 12,
- "op_kind": "pretax",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "annual": [
   {
    "p": 2016,
@@ -215,5 +214,6 @@
    "op": 52.6,
    "ni": 67.3
   }
- ]
+ ],
+ "op_kind": "pretax"
 }
