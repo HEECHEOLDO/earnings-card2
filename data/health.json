@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-01 10:28",
+ "checked": "2027-01-01 12:18",
  "status": "warn",
  "sources": [
   {
@@ -138,8 +138,8 @@
    "page": "price.html",
    "last": "2026-12-31",
    "days": 1,
-   "status": "warn",
-   "msg": "미국 일봉이 수익률보다 늦음 29곳 (ABCB, ADC, AGNC, AHR)",
+   "status": "ok",
+   "msg": "정상",
    "note": ""
   },
   {
@@ -2189,78 +2189,22 @@
   "US": {
    "reference": "2026-12-31",
    "counts": {
-    "aligned": 681,
-    "chart_behind": 29,
-    "chart_only": 918,
-    "chart_only_review": 75,
+    "aligned": 710,
+    "chart_only": 964,
+    "chart_only_review": 29,
     "closed": 1,
     "returns_only": 2
    },
    "exceptions": {
-    "ABCB": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "ADC": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
     "ADEA": [
      "chart_only_review",
      "2026-12-29",
-     null
-    ],
-    "ADT": [
-     "chart_only_review",
-     "2026-12-30",
      null
     ],
     "AES": [
      "closed",
      "2026-12-01",
      "2026-12-01"
-    ],
-    "AGNC": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "AHR": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "APLE": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "ARE": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "AUR": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "AXS": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "BANF": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "BBAI": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
     ],
     "BBVA": [
      "chart_only_review",
@@ -2272,25 +2216,10 @@
      "2026-12-23",
      null
     ],
-    "BF-B": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "BHE": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
     "BHP": [
      "chart_only_review",
      "2026-12-09",
      null
-    ],
-    "BIDU": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
     ],
     "BLSH": [
      "chart_only_review",
@@ -2302,16 +2231,6 @@
      "2026-12-09",
      null
     ],
-    "BMY": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "BNL": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
     "BTI": [
      "chart_only_review",
      "2026-12-09",
@@ -2322,112 +2241,12 @@
      "2026-12-09",
      null
     ],
-    "BXP": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
     "CCZ": [
      "chart_only_review",
      "2026-12-04",
      null
     ],
-    "COLD": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "COST": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "CSTM": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "CTRE": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "DE": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "DOX": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "DRH": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "EGP": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
     "ENB": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "EPR": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "EPRT": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "ESAB": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "FBNC": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "FCPT": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "FITB": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "FR": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "FRME": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "FULT": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "GNTX": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "GVA": [
      "chart_only_review",
      "2026-12-30",
      null
@@ -2437,55 +2256,15 @@
      "2026-12-30",
      null
     ],
-    "HST": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
     "IBN": [
      "chart_only_review",
      "2026-12-30",
      null
     ],
-    "ITW": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "JEPI": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "JEPQ": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "LECO": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "LII": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
     "LILAK": [
      "chart_only_review",
      "2026-12-30",
      null
-    ],
-    "LINE": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "MDLZ": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
     ],
     "MFG": [
      "chart_only_review",
@@ -2497,112 +2276,12 @@
      "2026-12-17",
      null
     ],
-    "MPWR": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
     "MUFG": [
      "chart_only_review",
      "2026-12-30",
      null
     ],
-    "NEOG": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "NFG": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "NG": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "NHI": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "NLY": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "NUE": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "O": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "OPEN": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
-    "OTF": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "PB": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "PCOR": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "PEGA": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "PK": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
     "PPTA": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "PTC": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "RHP": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "RIOT": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "RITM": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "RRX": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "RXRX": [
      "chart_only_review",
      "2026-12-30",
      null
@@ -2617,24 +2296,9 @@
      "2026-12-10",
      null
     ],
-    "SHO": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
     "SKHY": [
      "chart_only_review",
      "2026-12-09",
-     null
-    ],
-    "SLG": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "SMA": [
-     "chart_only_review",
-     "2026-12-30",
      null
     ],
     "SMFG": [
@@ -2652,34 +2316,9 @@
      "2026-12-21",
      null
     ],
-    "STLD": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "STWD": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "SYK": [
-     "chart_behind",
-     "2026-12-30",
-     "2026-12-31"
-    ],
     "TD": [
      "chart_only_review",
      "2026-12-29",
-     null
-    ],
-    "TGLS": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "TLRY": [
-     "chart_only_review",
-     "2026-12-30",
      null
     ],
     "TTE": [
@@ -2697,24 +2336,9 @@
      "2026-12-30",
      null
     ],
-    "VLTO": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
     "VRNS": [
      "chart_only_review",
      "2026-12-24",
-     null
-    ],
-    "VTR": [
-     "chart_only_review",
-     "2026-12-30",
-     null
-    ],
-    "WTW": [
-     "chart_only_review",
-     "2026-12-30",
      null
     ],
     "XHR": [
