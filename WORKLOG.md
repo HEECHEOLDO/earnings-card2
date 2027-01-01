@@ -2,6 +2,12 @@
 
 먼저 [공통 작업 규칙](AGENTS.md)을 읽고 최근 기록과 관련 작업의 남은 일을 확인한다. 새 항목은 아래 기록 맨 위에 추가한다. 병합 전 작업은 열린 PR과 해당 브랜치에서 확인한다.
 
+### 2027-01-01 · Codex · 분석 원본 이전과 배포 확인
+
+- [공동 원본 73d45563](https://github.com/HEECHEOLDO/earnings-card2/tree/73d45563a4ce11ba8b55c9bfe7589aededacb5e6/analysis)과 main의 안내 c160e684를 일반 푸시했다. [Pages 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/53142932100) 성공 후 공개 안내와 카드 첫 화면이 동일하다. GitHub Raw로 분석 안내, 규칙, 일지, 앱과 지수 코드를 대조했다. 별도 브랜치이므로 분석 PR 대상은 analysis-live다.
+- [상세 검증](analysis/WORKLOG.md). GitHub analysis와 로컬 Sites 배포 후보 ca48132의 source 트리가 같다. 빌드와 묶음 대조 통과. 원본과 기존 v23, 배포 후보의 인증정보 패턴 검사에서 탐지 0건이다. 과거 기록과 키 효력은 확인 대상에서 제외했다.
+- **분석 앱 게시 보류.** Sites 원격에 필요한 단기 인증정보를 외부 실행 터미널로 전달하는 과정이 자동 승인 검토에서 차단됐다. 인증 없는 기본 Git으로는 접근할 수 없었다. 승인된 배포 경로가 확보되면 최신 양쪽 커밋을 재대조하고 기존 주소에 반영한다. 22시 11분 한국시간에 운영 v23(22aa331)의 화면 파일 18개 일치, 기업 5,128곳의 공개 색인에 op_kind 없음, 시장 지수 파일 404 확인. 새 기능은 아직 운영본에 없다. 운영 버전을 바꾸지 않아 Sites 복구는 불필요하다. GitHub 원복이 필요하면 분석 원본 커밋만 후속 변경 확인 후 일반 revert한다.
+
 ### 2027-01-01 · Codex · 공개 분석 앱 공동 작업 경로 분리
 
 - Sites 전용이던 기업 분석 원본을 GitHub에서도 함께 관리하도록 [작업 경로](analysis/START_HERE.md)를 추가한다. 새 저장소를 만들 권한이 없어 이 저장소의 analysis-live 브랜치에서 analysis/를 관리한다. main에 Python 파일을 추가하면 실행 중인 현금흐름·기준점 수집의 게시 검사가 중단될 수 있어 main에는 안내만 둔다.
