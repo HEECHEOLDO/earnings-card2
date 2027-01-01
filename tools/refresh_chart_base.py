@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from publish_data import git, diff, decode, verify, verify_prices, RETURNS, MONTHLY, PAIR
+from publish_data import code_conflicts, git, diff, decode, verify, verify_prices, RETURNS, MONTHLY, PAIR
 
 
 def check_additions(monthly, previous):
@@ -29,6 +29,24 @@ def check_additions(monthly, previous):
     print('신규 월봉과 기존 차트 대조 통과', len(added))
 
 
+def chart_conflicts(upstream):
+    """게시와 같은 파이썬 의존성 규칙을 쓰되 일봉의 입력과 알 수 없는 경로는 보호한다."""
+    blocked = code_conflicts('collect_chart_us', upstream)
+    for path in upstream:
+        if path.endswith('.py'):
+            continue  # 위에서 확인
+        if path.startswith('data/') and path.endswith('.json'):
+            if path.startswith('data/chart/') or path in ('data/us/index.json', 'data/mcap_us.json'):
+                blocked.add(path)
+        elif not (path in ('WORKLOG.md', 'AGENTS.md', 'CLAUDE.md', 'config/tabs.json')
+                  or (path.startswith('docs/') and path.endswith('.md'))
+                  or (path.startswith('logo/') and path.endswith('.png'))
+                  or (path.startswith('assets/styles/') and path.endswith('.css'))
+                  or ('/' not in path and path.endswith('.html'))):
+            blocked.add(path)
+    return blocked
+
+
 def refresh():
     git('fetch', '--no-tags', 'origin', 'main')
     tip = git('rev-parse', 'FETCH_HEAD')
@@ -39,10 +57,9 @@ def refresh():
     if git('status', '--porcelain', '--', *sorted(PAIR)):
         raise ValueError('동기화 전 수익률·월봉에 로컬 변경이 있음')
     # 코드, 종목 목록, 차트가 함께 바뀌면 이전 기준으로 모은 일봉을 섞지 않는다.
-    if any(not (p.startswith('data/') and p.endswith('.json'))
-           or p.startswith('data/chart/') or p in ('data/us/index.json', 'data/mcap_us.json')
-           for p in upstream):
-        raise ValueError('동기화 중 코드 또는 일봉 관련 파일이 동시 변경됨')
+    conflicts = chart_conflicts(upstream)
+    if conflicts:
+        raise ValueError('동기화 중 코드 또는 일봉 관련 파일이 동시 변경됨 ' + str(sorted(conflicts)[:5]))
     if any(not git('ls-tree', tip, '--', p).startswith('100644 blob ') for p in PAIR):
         raise ValueError('수익률·월봉 원본 누락 또는 파일 모드 변경')
     returns, monthly = (decode(git('show', tip + ':' + p, raw=True)) for p in (RETURNS, MONTHLY))

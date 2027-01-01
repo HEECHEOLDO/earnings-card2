@@ -1665,6 +1665,20 @@ def load_tickers(args):
     return [(t, None) for t in DEFAULT_TICKERS]
 
 
+def same_op_history(old, new):
+    """회사·결산 기준과 기간별 이익이 그대로일 때만 기존 표시 근거를 재사용한다."""
+    if not old.get("cik") or any(old.get(k) != new.get(k) for k in
+            ("code", "cik", "currency", "unit", "fiscal", "fye", "calendar_change")):
+        return False
+
+    def history(doc, field):
+        return [(r.get("p"), r.get("y"), r.get("q"), r.get("period_start"),
+                 r.get("period_end"), r.get("transition"), r.get("op")) for r in (doc.get(field) or [])]
+
+    return all(history(old, field) == history(new, field)
+               for field in ("annual", "quarterly", "interim"))
+
+
 def save_company(path, ticker, data):
     """게시 전 검사와 같은 기준으로 누락된 회사만 보류한다. 기존 파일은 유지한다."""
     from data_checks import financial_issue
@@ -1679,6 +1693,9 @@ def save_company(path, ticker, data):
     if issue:
         log("::warning::%s 실적 보류 — %s" % (ticker, issue))
         return issue
+    # 표시 정보가 빠진 같은 실적을 다시 받아도 세전이익이 영업이익으로 되돌아가지 않게 한다.
+    if previous.get("op_kind") == "pretax" and "op_kind" not in data and same_op_history(previous, data):
+        data = dict(data, op_kind="pretax")
     encoded = json.dumps(data, ensure_ascii=False, indent=1, allow_nan=False)
     with open(path, "w", encoding="utf-8") as stream:
         stream.write(encoded)

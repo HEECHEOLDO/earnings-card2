@@ -221,18 +221,46 @@ def check_flow_overlap(base, mine, tip, own, upstream):
 # 테스트에서 각 작업의 실행 파일과 전이 의존성이 아래 모듈을 참조하지 않는지 확인한다.
 AUDIT_FX = frozenset({'collect_audit.py', 'collect_fx_kr.py',
                       'tools/test_audit_recovery.py', 'tools/test_fx_kr.py'})
+# 점검 전용 두 파일은 어떤 수집 작업도 실행하지 않는다. 접두사/확장자 일괄 예외 금지.
+CHECKS_ONLY = frozenset({'tools/misc_probe.py', 'tools/check_parallel.py'})
+TABS = frozenset({'add_tab.py', 'tools/test_tabs.py'})
+MARKET = frozenset({'market_refresh.py', 'tools/test_market_refresh.py'})
 INDEPENDENT = {
     'collect_cash': AUDIT_FX,
-    'collect_chart_us': AUDIT_FX,
-    'collect': frozenset({'add_tab.py', 'flow_audit.py',
-                          'tools/test_flow_audit_columns.py', 'tools/test_tabs.py'}),
+    'collect_chart_us': AUDIT_FX | TABS,
+    'collect_krcorp': TABS,
+    'collect_divstreak': MARKET,
+    'collect_us_mcap': MARKET,
+    'collect_holders': MARKET | {'find_unlisted_logos.py'},
+    'collect': TABS | MARKET | {
+        'flow_audit.py', 'tools/test_flow_audit_columns.py', 'collect_audit.py',
+        'tools/test_education_queue.py', 'collect_vc.py', 'find_private_logos.py',
+        'find_unlisted_logos.py', 'make_us_logos.py'},
+}
+
+# 계산 코드를 바꾸지 않고 정정표만 먼저 게시하는 경우도 이전 기준의 결과를 막는다.
+KR_CLOSE = frozenset({'verified_actions.json', 'config/reviewed_kr_closes.json'})
+INPUTS = {
+    'collect': {'config/reviewed_kr.json'},
+    'collect_kr5': {'config/reviewed_kr.json'},
+    'collect_us': {'config/reviewed_us.json'},
+    'collect_us_ifrs': {'config/reviewed_us.json'},
+    'collect_unlisted': {'config/education.json'},
+    'collect_flow': {'config/education.json'},
+    'collect_anchor_kr': KR_CLOSE,
+    'krx_fix': KR_CLOSE,
+    'collect_anchor_us': {'verified_actions.json'},
+    'collect_prices': {'verified_actions.json'},
 }
 
 
 def code_conflicts(job, upstream):
-    changed = {p for p in upstream if p.endswith('.py') or
-               p in ('config/collectors.json', f'.github/workflows/{job}.yml')}
-    return changed.difference(INDEPENDENT.get(job, ()))
+    protected = {'config/collectors.json', f'.github/workflows/{job}.yml',
+                 f'.github/workflows/{job}.yaml', *INPUTS.get(job, ())}
+    changed = {p for p in upstream if p.endswith('.py') or p in protected}
+    if job not in POLICY:
+        return changed
+    return changed.difference(CHECKS_ONLY, INDEPENDENT.get(job, ()))
 
 
 def same_flow_listing(base, mine, path):
