@@ -20,6 +20,27 @@ import sync_nc
 
 
 class Replay(unittest.TestCase):
+    def test_same_report_keeps_pretax_label(self):
+        source = Path(__file__).resolve().parents[1] / 'data/us/JPM.json'
+        old = dict(json.loads(source.read_text(encoding='utf-8')), op_kind='pretax')
+        incoming = {k: v for k, v in old.items() if k != 'op_kind'}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder, 'JPM.json')
+            path.write_text(json.dumps(old))
+            self.assertFalse(us.save_company(path, 'JPM', incoming))
+            self.assertEqual(json.loads(path.read_text()), old)
+            self.assertNotIn('op_kind', incoming)
+            explicit = dict(incoming, op_kind=None)
+            self.assertFalse(us.save_company(path, 'JPM', explicit))
+            self.assertEqual(json.loads(path.read_text()), explicit)
+        for key in ('cik', 'code', 'unit', 'currency', 'fye'):
+            self.assertFalse(us.same_op_history(old, dict(incoming, **{key: None})))
+        for key in ('annual', 'quarterly'):
+            rows = old[key]
+            self.assertFalse(us.same_op_history(old, dict(incoming, **{key: rows[:-1]})))
+            self.assertFalse(us.same_op_history(old, dict(incoming, **{
+                key: [dict(r, op=None) for r in rows]})))
+
     def test_sec_missing_period_holds_one_file(self):
         # INFQ 2024년의 10-K와 합병 후 10-Q 비교 기간이 다른 경우
         with tempfile.TemporaryDirectory() as folder:

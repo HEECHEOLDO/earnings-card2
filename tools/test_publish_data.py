@@ -1,6 +1,8 @@
 """실제 Git 원격 역할은 임시 폴더가 맡는다. 네트워크나 운영 저장소를 사용하지 않는다."""
 from pathlib import Path
+import ast
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -10,6 +12,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import publish_data as pub
+from refresh_chart_base import chart_conflicts
 from validate_data import decode, verify
 
 
@@ -207,7 +210,8 @@ class Concurrent(unittest.TestCase):
         git(self.job, 'pull', '--ff-only', 'origin', 'main')
         (self.job/chart).write_text(json.dumps({'d':[[20261201,100],[20261203,110]]}))
         before = git(self.job, 'rev-parse', 'HEAD')
-        advance(pair(105))
+        advance({**pair(105), 'WORKLOG.md': '다른 작업', 'returns.html': '탭 변경',
+                 'tools/misc_probe.py': '# 점검', 'add_tab.py': '# 탭'})
         (self.job/r).write_text('local')
         refresh(False)
         self.assertEqual((self.job/r).read_text(), 'local')
@@ -216,6 +220,7 @@ class Concurrent(unittest.TestCase):
         refresh()
         self.assertEqual(git(self.job, 'rev-parse', 'HEAD'), git(self.remote, 'rev-parse', 'main'))
         self.assertEqual(json.loads((self.job/r).read_text()), pair(105)[r])
+        self.assertEqual((self.job/'returns.html').read_text(), '탭 변경')
         refresh()
         # 불완전한 한쪽 갱신, 대상 종목 변경, 같은 일봉 편집과 코드 갱신을 따라가지 않는다.
         before = git(self.job, 'rev-parse', 'HEAD')
@@ -308,49 +313,171 @@ class Concurrent(unittest.TestCase):
         self.assertIn('동시 변경으로 게시 보류', result.stderr)
 
     def test_independent_paths(self):
-        self.check_independent(set(self.parallel_update()), ('collect_cash', 'collect_chart_us'),
-                               ('collect_cash.py', 'collect_chart_us.py', 'sync_nc.py',
-                                'tools/refresh_chart_base.py'))
-        self.check_independent(set(self.dart_parallel_update()), ('collect',),
-                               ('collect.py', 'build_extra.py'))
+        # 12/31 실패 시점에 동시에 바뀐 경로. 예외가 다른 수집기까지 번지면 안 된다.
+        probe = {'tools/misc_probe.py'}
+        market = {'market_refresh.py', 'tools/test_market_refresh.py'}
+        tabs = {'add_tab.py', 'tools/test_tabs.py'}
+        logos = {'find_unlisted_logos.py'}
+        expected = {
+            'collect': set(self.dart_parallel_update()) | market | logos | {
+                'collect_audit.py', 'collect_vc.py', 'find_private_logos.py',
+                'make_us_logos.py', 'tools/test_education_queue.py'},
+            'collect_krcorp': tabs,
+            'collect_chart_us': tabs | set(self.parallel_update()),
+            'collect_cash': set(self.parallel_update()),
+            'collect_us_mcap': market, 'collect_divstreak': market,
+            'collect_holders': market | logos,
+        }
+        common = probe | {'tools/check_parallel.py'}
+        all_paths = common.union(*expected.values())
+        for job in pub.POLICY:
+            safe = expected.get(job, set()) | common
+            protected = {'unknown.py', 'tools/test_unknown.py', 'tools/publish_data.py',
+                         'source_capture.py', 'data_checks.py', 'tools/validate_data.py',
+                         'config/collectors.json', f'.github/workflows/{job}.yml'}
+            self.assertEqual(pub.code_conflicts(job, all_paths | protected),
+                             (all_paths - safe) | protected, job)
+        self.assertEqual(pub.code_conflicts('unknown', probe), probe)
+        self.assertTrue(pub.code_conflicts('collect_chart_us', market))
+        self.assertTrue(pub.code_conflicts('collect_flow', {'collect_audit.py'}))
 
-    def check_independent(self, paths, jobs, scripts):
-        for job in jobs:
-            self.assertFalse(pub.code_conflicts(job, paths))
-            for p in ['unknown.py', 'tools/test_unknown.py', 'tools/publish_data.py', 'data_checks.py',
-                      'source_capture.py', 'tools/validate_data.py', 'config/collectors.json',
-                      f'.github/workflows/{job}.yml', *scripts]:
-                self.assertEqual(pub.code_conflicts(job, paths | {p}), {p})
-        for job in set(pub.POLICY) - set(jobs):
-            self.assertEqual(pub.code_conflicts(job, paths), paths)
-
-        # 실행 진입점에서 정적 import를 따라가며 독립 경로가 의존성으로 추가되는 것을 잡는다.
-        import ast
+    def test_workflow_dependencies(self):
+        # 종속성이 추가되면 검사에서 예외 경로를 먼저 제거하도록 요구한다.
         root = HERE.parent
-        seen = set()
-        todo = [root / script for script in (*scripts, 'tools/publish_data.py')]
-        while todo:
-            path = todo.pop()
-            if path in seen:
-                continue
-            seen.add(path)
-            self.assertNotIn(path.relative_to(root).as_posix(), paths)
-            for node in ast.walk(ast.parse(path.read_bytes())):
+        cache = {}
+
+        def dependencies(path, job):
+            # 미국 시총은 일봉 CLI를 실행하지 않고 시세 함수만 가져온다.
+            quote_only = job == 'collect_us_mcap' and path == 'collect_chart_us.py'
+            key = path, quote_only
+            if key in cache:
+                return cache[key]
+            tree = ast.parse((root / path).read_bytes())
+            if quote_only:
+                source = (root / 'collect_us_mcap.py').read_text(encoding='utf-8')
+                self.assertEqual([line.strip() for line in source.splitlines() if 'collect_chart_us' in line],
+                                 ['from collect_chart_us import cnbc_quotes'])
+                guard = ast.parse("if __name__ == '__main__': main()").body[0]
+                self.assertEqual(ast.dump(tree.body[-1]), ast.dump(guard))
+                tree.body.pop()
+                self.assertFalse(any(isinstance(n, ast.Name) and n.id == 'main' for n in ast.walk(tree)))
+                tree.body = [n for n in tree.body if not (isinstance(n, ast.FunctionDef) and n.name == 'main')]
+            names = set()
+            for node in ast.walk(tree):
                 if isinstance(node, ast.Import):
-                    names = [part.name for part in node.names]
-                elif isinstance(node, ast.ImportFrom) and node.module:
-                    names = [node.module]
-                else:
-                    continue
-                for name in names:
-                    for folder in (root, HERE):
-                        source = folder / (name.replace('.', '/') + '.py')
-                        if source.is_file():
-                            todo.append(source)
-        for job in jobs:
+                    names.update(part.name for part in node.names)
+                elif isinstance(node, ast.ImportFrom):
+                    names.add(node.module or '')
+                    names.update((node.module + '.' if node.module else '') + part.name
+                                 for part in node.names)
+                elif (path != 'tools/publish_data.py' and isinstance(node, ast.Constant)
+                      and isinstance(node.value, str)
+                      and re.fullmatch(r'(?:tools/)?[a-zA-Z0-9_]+[.]py', node.value)):
+                    names.add(node.value[:-3])
+            candidates = {folder + name.replace('.', '/') + '.py'
+                          for name in names for folder in ('', 'tools/')}
+            cache[key] = {p for p in candidates if (root / p).is_file()}
+            return cache[key]
+
+        self.assertTrue(pub.INPUTS.keys() <= pub.POLICY.keys())
+        self.assertTrue(pub.INDEPENDENT.keys() <= pub.POLICY.keys())
+        for job in pub.POLICY:
             workflow = (root / '.github/workflows' / (job + '.yml')).read_text(encoding='utf-8')
-            for script in paths:
-                self.assertNotIn(script, workflow)
+            allowed = pub.CHECKS_ONLY.union(pub.INDEPENDENT.get(job, ()))
+            todo = set(re.findall(r'\b(?:tools/)?[a-zA-Z0-9_]+[.]py\b', workflow))
+            self.assertIn('tools/publish_data.py', todo)
+            if job == 'collect_us_mcap':
+                self.assertNotIn('collect_chart_us.py', todo)
+            seen = set()
+            while todo:
+                path = todo.pop()
+                if path in seen or not (root / path).is_file():
+                    continue
+                seen.add(path)
+                self.assertNotIn(path, allowed, job)
+                deps = dependencies(path, job)
+                if path == 'tools/publish_data.py' and job != 'snapshot':
+                    # build()/report()는 snapshot 전용 분기에서만 호출한다.
+                    deps = deps - {'tools/sync_snapshot.py'}
+                todo.update(deps - seen)
+
+    def test_parallel_probe_and_corrections(self):
+        path = 'data/_checked.json'
+        remote = {'market_refresh.py': '# 종가', 'tools/misc_probe.py': '# 점검',
+                  'collect_audit.py': '# 비상장', 'tools/test_education_queue.py': '# 교육사'}
+        self.run_job({path: {'005930':'2026-12-27'}}, remote, job='collect')
+        for name, value in remote.items():
+            self.assertEqual(git(self.remote, 'show', 'main:' + name), value)
+        self.assertEqual(json.loads(git(self.remote, 'show', 'main:' + path)), {'005930':'2026-12-27'})
+
+    def test_reviewed_inputs(self):
+        for job, inputs in pub.INPUTS.items():
+            self.assertEqual(pub.code_conflicts(job, inputs | pub.CHECKS_ONLY), inputs)
+        path = 'config/reviewed_kr.json'
+        result = self.run_job({'data/_checked.json': {}}, {path: {}, 'tools/misc_probe.py':'# 점검'},
+                              job='collect', ok=False)
+        self.assertIn(path, result.stderr)
+        self.assertNotIn('misc_probe', result.stderr)
+
+    def test_chart_inputs(self):
+        ui = {'WORKLOG.md', 'logo/us/A.png', 'config/tabs.json', 'price.html',
+              'assets/styles/navigation.css', 'tools/test_tabs.py', 'add_tab.py', 'data/returns.json'}
+        self.assertFalse(chart_conflicts(ui))
+        for name in ['sync_nc.py', 'data/us/index.json', 'data/mcap_us.json', 'data/chart/us_list.json',
+                     'market_refresh.py', 'collect_chart_us.py', 'tools/refresh_chart_base.py',
+                     'tools/unknown.py', 'data/chart/us/A.json', 'config/new.json', 'other.sh',
+                     '.github/workflows/collect_chart_us.yml']:
+            self.assertEqual(chart_conflicts(ui | {name}), {name})
+
+    def preflight(self, expected):
+        original = git(self.job, 'status', '--short')
+        commit_id = git(self.job, 'rev-parse', 'HEAD')
+        result = subprocess.run([sys.executable, '-I', str(HERE/'check_parallel.py')],
+                                cwd=self.job, capture_output=True, text=True, timeout=20)
+        self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
+        self.assertEqual(git(self.job, 'status', '--short'), original)
+        self.assertEqual(git(self.job, 'rev-parse', 'HEAD'), commit_id)
+        return result.stdout
+
+    def test_parallel_developers(self):
+        self.preflight(0)
+        commit(self.job, {'ui.html':'local'})
+        commit(self.writer, {'new.md':'remote'})
+        git(self.writer, 'push', 'origin', 'main')
+        self.preflight(1)
+        (self.job / CASH).write_text('not staged')
+        (self.job / 'extra.html').write_text('new file')
+        (self.job / 'view.js').write_text('staged')
+        git(self.job, 'add', '--', 'view.js')
+        commit(self.writer, {'ui.html':'other', CASH:MINE, 'extra.html':'other', 'view.js':'other'})
+        git(self.writer, 'push', 'origin', 'main')
+        output = self.preflight(2)
+        for path in ['ui.html', CASH, 'extra.html', 'view.js']:
+            self.assertIn(path, output)
+        self.assertEqual(git(self.remote, 'show', 'main:ui.html'), 'other')
+        self.assertEqual((self.job / 'ui.html').read_text(), 'local')
+
+    def test_directory_conflict(self):
+        commit(self.job, {'folder/name':'local'})
+        commit(self.writer, {'folder':'remote'})
+        git(self.writer, 'push', 'origin', 'main')
+        self.assertIn('folder', self.preflight(2))
+
+    def test_push_race(self):
+        # 첫 fetch가 끝난 뒤 다른 작업자가 먼저 게시. 후보를 최신 main에서 다시 검증한다.
+        commit(self.job, {CASH: MINE})
+        commit(self.writer, {'index.html': '다른 작업'})
+        hook = self.job / '.git/hooks/pre-push'
+        hook.write_text('#!/bin/sh\n'
+                        'unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_PREFIX\n'
+                        'git -C ../writer push origin main\n')
+        hook.chmod(0o700)
+        run = subprocess.run([sys.executable, '-I', str(HERE/'publish_data.py'), 'collect_cash'],
+                             cwd=self.job, capture_output=True, text=True, timeout=40)
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(git(self.remote, 'show', 'main:index.html'), '다른 작업')
+        self.assertEqual(json.loads(git(self.remote, 'show', 'main:' + CASH)), MINE)
+        self.assertEqual(git(self.remote, 'rev-parse', 'main^'), git(self.writer, 'rev-parse', 'HEAD'))
 
     def test_normal(self):
         self.run_job({CASH: MINE})
