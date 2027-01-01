@@ -34,8 +34,8 @@
    "unit": "달러",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261231,
-   "n": 917
+   "last": 20270101,
+   "n": 523
   },
   "brent": {
    "ok": true,
@@ -61,8 +61,8 @@
    "unit": "달러",
    "freq": "D",
    "src": "CNBC",
-   "last": 20261230,
-   "n": 1146
+   "last": 20261231,
+   "n": 1147
   },
   "eth": {
    "ok": true,
@@ -98,7 +98,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261231,
-   "n": 922
+   "n": 923
   },
   "us2y": {
    "ok": true,
@@ -107,7 +107,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261231,
-   "n": 924
+   "n": 923
   },
   "kr10y": {
    "ok": true,
@@ -130,7 +130,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261231,
-   "n": 949
+   "n": 947
   },
   "usdkrw": {
    "ok": true,
@@ -139,7 +139,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261231,
-   "n": 980
+   "n": 981
   },
   "jpykrw": {
    "ok": true,
@@ -148,7 +148,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261231,
-   "n": 987
+   "n": 988
   },
   "eurkrw": {
    "ok": true,
@@ -157,7 +157,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261231,
-   "n": 970
+   "n": 1018
   },
   "cnykrw": {
    "ok": true,
@@ -166,7 +166,7 @@
    "freq": "D",
    "src": "CNBC",
    "last": 20261231,
-   "n": 976
+   "n": 973
   },
   "us_rate": {
    "ok": true,
