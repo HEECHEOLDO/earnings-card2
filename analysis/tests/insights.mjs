@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {industry,peerStats,bridge,horizon,reference} from '../web/insights.js';
-import {prepare, valid} from '../web/model.js';
+import {industry,peerStats,bridge,bridgeAmount,horizon,reference} from '../web/insights.js';
+import {prepare, valid, unit, digits, money} from '../web/model.js';
 import {groupSeries} from '../web/finance.js';
 import {series,extend} from '../web/history.js';
 import {createHash} from 'node:crypto';
@@ -14,7 +14,7 @@ for(const [id,t,rev,op,ni,basis] of db('rank/'+index.rank)) {
   if(!ranks.has(t))ranks.set(t,[]);
   ranks.get(t).push({id,rev,op,ni,basis});
 }
-const checked={bridges:0,full:0,companies:0,matchedKR:0,peerKR:0,peerUL:0,early:0,years:0,sales20:0,cap20:0,cap30:0};
+const checked={bridges:0,bridgeAmounts:0,full:0,companies:0,matchedKR:0,peerKR:0,peerUL:0,early:0,years:0,sales20:0,cap20:0,cap30:0};
 const get=c=>({...c,...db('co/'+c.k)});
 for(const o of cs){
   const c=get(o);
@@ -46,6 +46,13 @@ for(const o of cs){
     shown++;
     const bars=x.bars;
     assert.equal(bars.at(-1)[2],row.ni);
+    const spots=bars.flatMap(b=>b.slice(1,3)), [u,f]=unit(c,spots,'rev');
+    for(const [,a,b] of bars){
+      const v=+(b-a).toFixed(7), shown=bridgeAmount(c,v,spots);
+      if(v && !digits(v/f,1).includes('<'))assert.ok(shown.endsWith(u), c.id+' '+row.t+' '+shown+' '+u);
+      else assert.equal(shown,money(c,v,'rev'));
+      checked.bridgeAmounts++;
+    }
     assert.ok(Math.abs(bars.filter(b=>['change','cost','base'].includes(b[3])).reduce((v,b)=>v+b[2]-b[1],0)-row.ni)<=.310001);
     if(x.exact){
       checked.full++;
@@ -83,6 +90,13 @@ for(const o of cs){
     }
   }
 }
+// 같은 도표에서 조 원과 억 원을 섞지 않는다 (삼성전자 2025년 영업외·세금 등 순증감 16,057.5억 원 → 1.6조 원)
+assert.equal(bridgeAmount({market:'KR'},16057.5,[0,3336000,436000,452000]),'1.6조 원');
+assert.equal(bridgeAmount({market:'KR'},-2900000,[0,3336000,436000,452000]),'-290조 원');
+assert.equal(bridgeAmount({market:'KR'},30,[0,3336000,436000,452000]),'30억 원');
+assert.equal(bridgeAmount({market:'KR'},0,[0,3336000]),'0억 원');
+assert.equal(bridgeAmount({market:'US'},57.4,[0,182450,72600]),'0.6억 달러');
+assert.equal(bridgeAmount({market:'KR'},620.4,[0,5120,620]),'620.4억 원');
 console.log(checked);
 const five=['005930','000660','005380','035420','000270'].map(code=>get(byId['KR-'+code]));
 for(const mode of ['a','q'])for(const n of [2,3,4,5])for(const k of ['rev','op','ni','margin']){
