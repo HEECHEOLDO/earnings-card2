@@ -289,6 +289,7 @@
                 <option value="all" selected>전체</option>
                 <option value="kr">국내</option>
                 <option value="us">해외</option>
+                <option value="idx">지수</option>
               </select>
             </div>
             <div class="search-wrap">
@@ -1693,7 +1694,7 @@
   }
   // 조회 시장을 바꾸면 색 기준도 같이 바뀐다 (따로 고를 수도 있다)
   document.getElementById('f-market').addEventListener('change', function () {
-    if (this.value !== 'all') setColorMarket(this.value);
+    if (this.value === 'kr' || this.value === 'us') setColorMarket(this.value);
   });
   document.getElementById('chk-guide').addEventListener('change', function () {
     state.guide = this.checked; drawPreview();
@@ -1703,7 +1704,7 @@
      종목 목록 · 수익률 — 미리 수집해둔 data/returns.json 하나로 해결
      ============================================================ */
   var RET = { items: {}, updated: '', source: '' };
-  var UNIVERSE = { us: [], kr: [], all: [] };
+  var UNIVERSE = { us: [], kr: [], all: [], idx: [] };
 
   function loadReturns() {
     // 시장 지수(코스피·S&P 500 등)는 따로 모은 파일 — 못 읽어도 종목은 그대로 쓴다
@@ -1722,7 +1723,7 @@
           var it = x.items[code];
           var u = { code: code, name: it.name || code, desc: it.desc || '', flag: it.flag || '', idx: true,
                     mk: it.market === 'KR' ? 'kr' : 'us' };
-          UNIVERSE[u.mk].push(u); UNIVERSE.all.push(u);
+          UNIVERSE[u.mk].push(u); UNIVERSE.all.push(u); UNIVERSE.idx.push(u);   // 시장 '지수' 에서는 지수만
           nIdx++;
         });
         Object.keys(j.items || {}).forEach(function (code) {
@@ -1825,7 +1826,8 @@
           html += '<div class="sg-head" id="sgh-' + jump.length + '">' + ini + '</div>';
         }
       }
-      var right = (document.getElementById('f-market').value === 'all' ? (it.mk === 'kr' ? '국내 · ' : '해외 · ') : '') + (it.code === it.name ? (it.desc || '') : it.code);
+      var mkv = document.getElementById('f-market').value;
+      var right = (mkv === 'all' || mkv === 'idx' ? (it.mk === 'kr' ? '국내 · ' : '해외 · ') : '') + (it.code === it.name ? (it.desc || '') : it.code);
       html += '<div class="sg-item" data-i="' + i + '">' +
               '<span>' + (it.flag ? it.flag + ' ' : '') + it.name +
               (it.desc && it.code !== it.name ? ' <span class="sg-code">' + it.desc + '</span>' : '') +
@@ -1852,7 +1854,8 @@
       it.code === it.name ? it.code : it.name + ' (' + it.code + ')';
     document.getElementById('f-code').value = it.code;
     document.getElementById('f-name').value = it.title || it.name;
-    if (document.getElementById('f-market').value === 'all' && it.mk) setColorMarket(it.mk);   // 전체에서 고르면 그 종목 시장의 색 기준으로
+    var mkSel = document.getElementById('f-market').value;
+    if ((mkSel === 'all' || mkSel === 'idx') && it.mk) setColorMarket(it.mk);   // 전체에서 고르면 그 종목 시장의 색 기준으로
     hideSuggest();
     refresh();
   }

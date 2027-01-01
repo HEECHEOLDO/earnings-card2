@@ -581,18 +581,18 @@
     if (period === 'quarterly') {
       return {
         bars: [{ key: 'bar1', label: '매출', color: 'bar1' },
-               { key: 'bar2', label: '영업이익', color: 'bar2' }],
-        line: { key: 'line', label: '영업이익률', fmt: pct, chipFmt: pct },
+               { key: 'bar2', label: OP('영업이익'), color: 'bar2' }],
+        line: { key: 'line', label: OP('영업이익률'), fmt: pct, chipFmt: pct },
         barUnit: 'auto', unitNote: null,
         altChip: function (last) {
           // 선을 꺼도 영업이익률 값은 그대로 보여준다 (색만 막대색으로)
-          return { l: '영업이익률', v: pct(last.line), c: 'bar2' };
+          return { l: OP('영업이익률'), v: pct(last.line), c: 'bar2' };
         },
         chips: function (last, unit) {
           return [
             { l: '매출', v: fmtChip(last.bar1, unit), c: 'ink' },
-            { l: '영업이익', v: fmtChip(last.bar2, unit), c: 'bar2' },
-            { l: '영업이익률', v: pct(last.line), c: 'line' }
+            { l: OP('영업이익'), v: fmtChip(last.bar2, unit), c: 'bar2' },
+            { l: OP('영업이익률'), v: pct(last.line), c: 'line' }
           ];
         },
         basisFmt: function (last) { return "'" + last.label.slice(2) + ' 기준'; }
@@ -605,13 +605,13 @@
     var bars = noOp
       ? [{ key: 'bar1', label: '매출', color: 'bar1' }]
       : [{ key: 'bar1', label: '매출', color: 'bar1' },
-         { key: 'bar2', label: '영업이익', color: 'bar2' }];
+         { key: 'bar2', label: OP('영업이익'), color: 'bar2' }];
     if (!paysDividend) {
       return {
         bars: bars,
         line: noOp
           ? { key: 'netMargin', label: '순이익률', fmt: pct, chipFmt: pct }
-          : { key: 'margin', label: '영업이익률', fmt: pct, chipFmt: pct },
+          : { key: 'margin', label: OP('영업이익률'), fmt: pct, chipFmt: pct },
         barUnit: 'auto', unitNote: null,
         altChip: function (last, unit) {
           return { l: '순이익', v: fmtChip(last.ni, unit), c: 'ink' };
@@ -623,8 +623,8 @@
             { l: '순이익률', v: pct(last.netMargin), c: 'line' }
           ] : [
             { l: '매출', v: fmtChip(last.bar1, unit), c: 'ink' },
-            { l: '영업이익', v: fmtChip(last.bar2, unit), c: 'bar2' },
-            { l: '영업이익률', v: pct(last.margin), c: 'line' }
+            { l: OP('영업이익'), v: fmtChip(last.bar2, unit), c: 'bar2' },
+            { l: OP('영업이익률'), v: pct(last.margin), c: 'line' }
           ];
         },
         basisFmt: yearBasis
@@ -638,13 +638,13 @@
       altChip: function (last) {
         return noOp
           ? { l: '순이익률', v: pct(last.netMargin), c: 'bar2' }
-          : { l: '영업이익률', v: pct(last.margin), c: 'bar2' };
+          : { l: OP('영업이익률'), v: pct(last.margin), c: 'bar2' };
       },
       chips: function (last, unit) {
         return [
           { l: '매출', v: fmtChip(last.bar1, unit), c: 'ink' },
           noOp ? { l: '순이익', v: fmtChip(last.ni, unit), c: 'bar2' }
-               : { l: '영업이익', v: fmtChip(last.bar2, unit), c: 'bar2' },
+               : { l: OP('영업이익'), v: fmtChip(last.bar2, unit), c: 'bar2' },
           { l: '주당배당금', v: usd(last.dps), c: 'line' }
         ];
       },
@@ -675,7 +675,7 @@
     out.lineMode = true;
     out.unitNote = null;
     if (noRev) {
-      out.bars = [{ key: 'bar1', label: '영업이익', color: 'mid' }, { key: 'bar2', label: '순이익', color: 'bar2' }];
+      out.bars = [{ key: 'bar1', label: OP('영업이익'), color: 'mid' }, { key: 'bar2', label: '순이익', color: 'bar2' }];
       out.chips = function (l, unit, rs) {
         return spec.chips(l, unit, rs).map(function (c, i) { return i === 0 ? { l: c.l, v: c.v, c: 'mid' } : c; });
       };
@@ -687,12 +687,12 @@
       return out;
     }
     out.bars = [{ key: 'bar1', label: '매출', color: 'mid' },
-                { key: 'bar2', label: '영업이익', color: 'bar2' },
+                { key: 'bar2', label: OP('영업이익'), color: 'bar2' },
                 { key: 'ni', label: '순이익', color: 'ni' }];
     out.chips = function (l, unit) {
       return [
         { l: '매출', v: fmtChip(l.bar1, unit), c: 'mid' },
-        { l: '영업이익', v: fmtChip(l.bar2, unit), c: 'bar2' },
+        { l: OP('영업이익'), v: fmtChip(l.bar2, unit), c: 'bar2' },
         { l: '순이익', v: fmtChip(l.ni, unit), c: 'ni' }
       ];
     };
@@ -716,7 +716,7 @@
     spec.chips = function (l, unit, rs) {
       return chips0(l, unit, rs).map(function (c) {
         return c.l === '주당배당금'
-          ? (noOp ? { l: '순이익률', v: pct(l.netMargin), c: 'ink' } : { l: '영업이익률', v: pct(l.margin), c: 'ink' })
+          ? (noOp ? { l: '순이익률', v: pct(l.netMargin), c: 'ink' } : { l: OP('영업이익률'), v: pct(l.margin), c: 'ink' })
           : c;
       });
     };
@@ -768,6 +768,11 @@
     if (v === null || v === undefined || isNaN(v)) return '-';
     return '$' + Number(v).toLocaleString('en-US',
       { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  // 손익계산서에 영업이익 줄이 없는 회사(은행·보험·제약·정유 등 — SEC 공시 대조 2027-01)는 수집이 세전이익을 그 자리에
+  // 넣는다(op_kind: "pretax"). 숫자는 그대로 두고 이름표만 사실대로 '세전이익'.
+  function OP(s) {
+    return state.company && state.company.op_kind === 'pretax' ? String(s).replace(/영업이익/g, '세전이익') : s;
   }
   function fmtChip(v, unit) {
     if (v === null || v === undefined || isNaN(v)) return '-';
@@ -1203,7 +1208,7 @@
       for (var i = a.length - 1; i >= 0; i--) { if (a[i].dps > 0) st++; else break; }
       items = [
         ['매출 CAGR', Earnings.pct(rc)],
-        ['평균 영업이익률', Earnings.pct(margin)],
+        [OP('평균 영업이익률'), Earnings.pct(margin)],
         ['평균 배당성향', pctOrDash(payout)],
         ['연속 배당', st + '년']
       ];
@@ -1212,9 +1217,9 @@
       if (company.calendar_change && lq && lq.y <= Number(company.calendar_change.slice(0, 4)) + 1 &&
           (lq.transition || lq.y > Number(company.calendar_change.slice(0, 4)))) yoy = null;
       items = [
-        ['최근 분기 영업이익률', Earnings.pct(Earnings.margin(lq))],
+        [OP('최근 분기 영업이익률'), Earnings.pct(Earnings.margin(lq))],
         ['매출 YoY', Earnings.growth(lq && lq.rev, yoy && yoy.rev)],
-        ['영업이익 YoY', Earnings.growth(lq && lq.op, yoy && yoy.op)],
+        [OP('영업이익 YoY'), Earnings.growth(lq && lq.op, yoy && yoy.op)],
         [Math.min(q.length, 10) + '분기 평균 이익률', Earnings.pct(Earnings.mean(q.slice(-10), Earnings.margin))]
       ];
     }
@@ -1311,7 +1316,7 @@
           '<td>' + fmtAmount(r.ni, niUnit) + '</td>'].join('');
       });
     } else if (period === 'annual') {
-      head = ['회계연도', '매출(' + unit + ')', '영업이익(' + unit + ')', '영업이익률', 'DPS($)', '배당성향'];
+      head = ['회계연도', '매출(' + unit + ')', OP('영업이익(') + unit + ')', OP('영업이익률'), 'DPS($)', '배당성향'];
       body = rows.map(function (r) {
         return ['<td>' + r.label + '</td>',
           '<td>' + fmtAmount(r.bar1, unit) + '</td>',
@@ -1321,7 +1326,7 @@
           '<td>' + payoutText(r) + '</td>'].join('');
       });
     } else {
-      head = ['분기', '매출(' + unit + ')', '영업이익(' + unit + ')', '순이익(' + unit + ')', '영업이익률'];
+      head = ['분기', '매출(' + unit + ')', OP('영업이익(') + unit + ')', '순이익(' + unit + ')', OP('영업이익률')];
       body = rows.map(function (r) {
         return ['<td>' + r.label + '</td>',
           '<td>' + fmtAmount(r.bar1, unit) + '</td>',
@@ -1494,7 +1499,7 @@
     document.getElementById('chart2-title').textContent = L.chart2;
     document.getElementById('chart2-note').textContent =
       state.period === 'annual' ? '주당배당금 · 배당성향'
-      : state.period === 'dividend' ? '배당성향' : '영업이익률';
+      : state.period === 'dividend' ? '배당성향' : OP('영업이익률');
 
     syncLineToggle();
     syncTitleHints();
@@ -1903,10 +1908,10 @@
       head = ['회계연도', 'DPS($)', '배당성향(%)', '순이익'];
       line = function (r) { return [r.label, r.dps, r.payout, r.ni].join(','); };
     } else if (state.period === 'annual') {
-      head = ['회계연도', '매출', '영업이익', '순이익', 'DPS($)', '배당성향(%)'];
+      head = ['회계연도', '매출', OP('영업이익'), '순이익', 'DPS($)', '배당성향(%)'];
       line = function (r) { return [r.label, r.bar1, state.company.noOp ? null : r.bar2, r.ni, r.dps, r.payout].join(','); };
     } else {
-      head = ['분기', '매출', '영업이익', '순이익', '영업이익률(%)'];
+      head = ['분기', '매출', OP('영업이익'), '순이익', OP('영업이익률(%)')];
       line = function (r) { return [r.label, r.bar1, state.company.noOpQ ? null : r.bar2, r.ni, r.line == null ? '' : r.line.toFixed(1)].join(','); };
     }
     var lines = [head.join(',')];

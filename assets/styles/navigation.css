@@ -45,3 +45,12 @@ body:has(#dg-finder[open]){overflow:hidden}
   background:url("../dongul.png") center/136% auto no-repeat;
   filter:drop-shadow(0 1px 1px #33471670);
 }
+
+/* 폰: 다크·라이트 모드 버튼은 어느 탭에서나 제목(돈굴돈굴) 줄 오른쪽 끝, 자료 상태 표시는 그 아래 줄 (2027-01) */
+@media (max-width:560px) {
+  .topbar { display:grid !important; grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:12px; row-gap:10px; }
+  .topbar > .brand { grid-column:1; grid-row:1; width:auto !important; min-width:0; }
+  .topbar > .topbar-right { display:contents !important; }
+  .topbar #btn-mode { grid-column:2; grid-row:1; justify-self:end; }
+  .topbar #src-pill { grid-column:1 / -1; grid-row:2; justify-self:start; max-width:100%; }
+}
