@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const path = require('path');
 (async () => {
-  const b = await chromium.launch({ executablePath: '/usr/bin/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.BROWSER || (require('fs').existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined) });
   const base = process.env.BASE_URL || 'http://127.0.0.1:4317/';
   try {
     for (const width of [390, 320, 768, 1440]) {

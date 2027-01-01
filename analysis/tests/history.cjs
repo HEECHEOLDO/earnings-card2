@@ -4,7 +4,7 @@ const path = require('node:path'),
   fs = require('node:fs');
 const base = process.env.BASE_URL || 'http://127.0.0.1:4317/';
 (async () => {
-  const b = await chromium.launch({ executablePath: '/usr/bin/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.BROWSER || (require('fs').existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined) });
   try {
     for (const w of [390, 320, 768, 1440]) {
       const p = await b.newPage({

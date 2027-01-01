@@ -1,4 +1,4 @@
-import { value, money, digits, valid } from './model.js';
+import { value, money, digits, valid, unit } from './model.js';
 import { esc, pt } from './charts.js';
 import { comparisonURL } from './finance.js';
 
@@ -86,6 +86,11 @@ export function bridge(c,r,mode) {
   bars.push(['영업이익',0,r.op,'result'],['영업외·세금 등 순증감',r.op,r.ni,'change'],['순이익',0,r.ni,'net']);
   return {bars,ref:exact?f.src:r.receipt,exact};
 }
+// 한 도표의 금액은 같은 단위로 적는다. 그 단위로 0.1 미만이 되는 작은 값만 자기 단위를 쓴다.
+export function bridgeAmount(c,v,positions) {
+  const [u,f]=unit(c,positions,'rev'), s=digits(v/f,1);
+  return !v || s.includes('<') ? money(c,v,'rev') : s+u;
+}
 export function bridgePanel(c,r,mode) {
   const flow=bridge(c,r,mode);
   if(!flow)return '';
@@ -98,7 +103,7 @@ export function bridgePanel(c,r,mode) {
       const delta=type==='change'||type==='cost';
       const v=+(b-a).toFixed(7);
       return '<div class="walk '+(delta?(v<0?'minus':'plus'):type)+'"><span>'+name+'</span><b>'+
-        (v>0&&delta?'+':'')+esc(money(c,v,'rev'))+'</b><div class="walkTrack"><i style="left:'+x(Math.min(a,b))+
+        (v>0&&delta?'+':'')+esc(bridgeAmount(c,v,positions))+'</b><div class="walkTrack"><i style="left:'+x(Math.min(a,b))+
         '%;width:'+Math.abs(x(b)-x(a))+'%"></i></div></div>';
     }).join('')+'</div><details><summary>계산 기준</summary><p>'+
     (c.op_kind === 'pretax' ? '세전 단계 증감은 세전이익과 매출의 차이입니다.' : flow.exact?'매출원가와 판매관리비는 매출·영업이익이 일치하는 손익 공시에서 가져왔습니다. 반올림 차이가 있을 수 있습니다.':'영업 단계 증감은 영업이익에서 매출을 뺀 차액입니다.')+

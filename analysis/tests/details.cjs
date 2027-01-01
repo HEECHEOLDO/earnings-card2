@@ -2,7 +2,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const { items } = require('../web/db/index.json');
 (async () => {
-  const b = await chromium.launch({ executablePath: '/usr/bin/chromium' });
+  const b = await chromium.launch({ executablePath: process.env.BROWSER || (require('fs').existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined) });
   try {
     for (const width of [390, 320, 768, 1440]) {
       const p = await b.newPage({ viewport: { width, height: 900 }, isMobile: width < 700, locale: 'ko-KR' });
