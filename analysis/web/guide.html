@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>돈굴돈굴 · 재무 차트 읽는 법</title>
+    <link rel="icon" href="./dongul.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      .guide {
+        width: min(100%, 720px);
+        margin: 0 auto;
+        padding: 24px 18px 64px;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+        line-height: 1.65;
+      }
+      .guide .home {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        color: var(--ink);
+        font-size: 20px;
+      }
+      .guide h1 {
+        font-size: clamp(25px, 5vw, 35px);
+        display: block;
+        margin: 32px 0 0;
+        line-height: 1.3;
+      }
+      .guide h2 {
+        font-size: 21px;
+        margin: 26px 0 6px;
+      }
+      .guide p {
+        color: var(--sub);
+        margin: 8px 0 10px;
+      }
+      .guide .sample {
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--panel);
+        margin: 14px 0;
+      }
+      .guide .sample h2 {
+        font-size: 19px;
+        margin: 0;
+      }
+      .guide a {
+        color: var(--mint);
+        display: inline-block;
+        font-weight: 650;
+        padding: 10px 10px 10px 0;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      .guide a:focus-visible {
+        outline: 2px solid var(--mint);
+      }
+      .guide .home {
+        text-decoration: none;
+      }
+      .guide small {
+        font-size: 14px;
+        color: var(--mint);
+      }
+      .guide strong {
+        font-weight: 700;
+        color: var(--ink);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="guide">
+      <a href="./" class="home brand"
+        ><span class="brandmark"><img src="./dongul.png" alt="" /></span>돈굴돈굴</a
+      >
+      <h1>재무 차트 읽는 법</h1>
+      <p>
+        기업을 고르고, 궁금한 질문에 맞춰 차트를 열어 보세요. 차트 아래 <strong>수치와 기준</strong>을 펼치면
+        기간별 숫자를 표로 볼 수 있어요.
+      </p>
+      <section class="sample">
+        <small>01　기업 규모</small>
+        <h2>삼성전자 시가총액은 어떻게 변했을까?</h2>
+        <p>
+          장기 추이에서 연간과 분기를 바꿔 보세요. 선을 누르거나 양옆 화살표로 한 기간씩 이동할 수 있어요.
+        </p>
+        <a href="./#company/KR-005930?view=history&amp;measure=cap&amp;hf=q&amp;hl=1"
+          >삼성전자 시가총액 보기 →</a
+        >
+      </section>
+      <section class="sample">
+        <small>02　사업 구성</small>
+        <h2>아이폰 매출은 어느 분기에 많을까?</h2>
+        <p>
+          같은 분기끼리 비교하면 계절에 따른 차이를 구분하기 쉬워요. 애플은 9월 결산이라 회계 분기가 달력과
+          달라요.
+        </p>
+        <a href="./#company/US-AAPL?view=history&amp;measure=product_AAPL-IPHONE&amp;hf=q"
+          >아이폰 매출 보기 →</a
+        >
+      </section>
+      <section class="sample">
+        <small>03　현금흐름</small>
+        <h2>영업으로 들어온 돈은 얼마나 될까?</h2>
+        <p>
+          영업활동 현금흐름은 영업으로 들어오고 나간 현금의 차이예요. 매출 대금을 나중에 받거나 재고가 늘면
+          이익과 달라질 수 있어요.
+        </p>
+        <a href="./#company/KR-329180?view=history&amp;measure=cfo&amp;hf=q"
+          >HD현대중공업의 현금흐름 보기 →</a
+        >
+      </section>
+      <section class="sample">
+        <small>04　기업 비교</small>
+        <h2>매출 순위와 성장률 순위는 같을까?</h2>
+        <p>
+          실적 랭킹에서 매출액을 고르고 높은 순과 증가율 순을 번갈아 보세요. 별표를 누른 뒤
+          <strong>관심만</strong>을 켜면 관심 기업의 전체 순위를 볼 수 있어요.
+        </p>
+        <p>
+          실적 랭킹이나 관심 기업에서 <strong>기업 비교하기</strong>를 누르고 기업을 두 곳에서 다섯 곳까지 고르세요.
+          랭킹에서 선택한 기간과 지표로 비교가 시작됩니다. 차트 위의 다른 지표를 누르면 추이도 바뀝니다.
+          차트의 원하는 지점을 누르거나 비교표에서 기간을 선택하세요. 공시 번호가 확인된 기업은 공시 링크로 근거를 확인할 수 있어요.
+          원화와 달러를 쓰는 기업은 영업이익률처럼 단위가 같은 지표로 비교하세요.
+        </p>
+        <a href="./#rank?freq=q">분기 실적 랭킹 보기 →</a>
+      </section>
+      <h2>종합에서 실적을 읽는 법</h2>
+      <p>핵심 실적에서 기준 시점을 고르면 네 수치를 같은 기간으로 맞춥니다. 작은 선은 해당 시점까지 최근 10개 이내의 기록입니다. 각 수치를 누르면 해당 그래프를 확대하고 선택한 시점의 값을 표시합니다.</p>
+      <p>분기는 전년의 같은 분기와 비교합니다. 최근 네 분기의 합계는 연속된 개별 분기 자료가 있을 때만 계산합니다. 기업 비교로 이동하면 연간은 연간으로, 분기와 최근 네 분기 합계는 개별 분기로 열립니다. 나머지 재무 차트는 각 차트에 적힌 기간을 따릅니다.</p>
+      <h2>실적 랭킹에서 조건을 조합하는 법</h2>
+      <p>미국 기업 중 영업이익 대신 세전이익을 제공하는 기업은 세전이익률을 표시합니다.
+        영업이익과 세전이익은 서로 비교하지 않습니다. 영업이익 기준 순위와 필터에서도 구분합니다.
+        공시에서 확인할 수 없는 값은 빈칸이나 대시로 표시합니다.</p>
+      <p>시장 지수 연간 수익률은 해마다 직전 연말 대비 가격의 변화입니다. 배당은 제외하며,
+        해당 연도의 두 종가를 확인한 지수만 표시합니다.</p>
+      <p>선택한 조건을 모두 충족하는 기업만 보이며 원래 순위를 유지합니다. 매출 증가는 전년 같은 기간보다 매출이 큰 경우입니다. 영업 흑자 전환은 같은 기간의 영업적자가 올해 흑자로 바뀐 경우입니다. 영업이익률은 영업이익을 매출로 나눈 값으로 비교합니다.</p>
+      <p>영업 흑자와 순이익 흑자는 해당 기간의 이익이 각각 0보다 큰 경우입니다. 비교에 필요한 자료가 없거나 연결·별도 기준 변경이 확인되면 전년 비교 조건에서 제외합니다.</p>
+      <h2>내가 자주 보는 지표 정리하기</h2>
+      <p>종합에서 차트 아래 <strong>상단 고정</strong>을 누르면 내 차트에 모입니다. 앞으로·뒤로 버튼으로 순서를 바꾸세요. 순서는 현재 브라우저에 저장되며 기업을 바꿔도 해당 차트가 있을 때 적용됩니다. 공유 링크에는 포함되지 않습니다.</p>
+      <h2>같은 업종과 비교하기</h2>
+      <p>국내는 DART 기업개황의 업종코드, 비상장은 돈굴돈굴의 동일한 분류로 나눕니다. 결산월이 12월인 같은 시장 기업 중 영업이익률이 확인되는 다른 기업이 같은 기간에 3곳 이상일 때만 평균을 표시합니다. 회계 기준이 미확인인 기업은 미확인끼리만 묶습니다. 자료가 있는 표본의 산술평균이며 업종 전수 통계와 다를 수 있습니다.</p>
+      <h2>수치의 근거와 장기 변화</h2>
+      <p>수치와 기준을 펼치면 접수번호가 연결된 기간의 공시를 열 수 있습니다. 계산값과 누적 차이에는 여러 보고서가 쓰일 수 있습니다. 과거 비교열과 정정공시가 포함될 수 있어 당시에 알려진 값과 다릅니다.</p>
+      <p>장기 추이의 연평균 성장률은 (마지막 값 ÷ 시작 값)의 1/연수 거듭제곱에서 1을 빼고 백분율로 표시합니다. 양 끝값이 양수이고 중간 자료가 이어지며 기록된 기준이 같은 구간만 계산합니다. 분기는 같은 분기끼리 비교합니다. 시가총액은 주식 수 변화도 포함합니다.</p>
+      <h2>숫자가 다르게 보일 때</h2>
+      <p>
+        <strong>표시 단위</strong>　국내와 비상장은 원화, 미국은 달러 기준입니다. 축의 단위를 먼저 확인하세요.
+        금액이 작으면 표시 단위에서 반올림될 수 있습니다.
+      </p>
+      <p>
+        <strong>결산 기준</strong>　연간은 기업의 회계연도, 분기는 해당 회계연도의 한 분기입니다. 자산과
+        부채는 기말 잔액입니다. 누적 현금흐름은 같은 회계연도와 재무제표 기준을 대조해 앞 분기까지의 누적액을
+        뺍니다. 여기서 잉여현금흐름은 영업현금흐름에서 유형자산 취득액을 뺀 값입니다.
+      </p>
+      <p>
+        <strong>순위 범위</strong>　12월 결산 기업 중 해당 기간과 지표를 확인한 곳을 집계합니다. 전년 동기
+        값이 0 이하인 금액의 증가율은 생략합니다. 이익률의 변화는 두 비율의 차이인 %p로 표시합니다. 전년과 연결·별도 기준이 달라지면 증가율 대신 ‘기준 변경’을 표시합니다. 과거에는 확보한 기업 수가 적어 시장 전체 순위와 다를 수 있습니다.
+      </p>
+      <p>
+        <strong>과거 자료</strong>　시가총액은 국내 시장별 상위 순위 자료에서 기업명과 코드가 일치한 분기 말
+        값입니다. 순위 밖의 기록은 빠질 수 있습니다. 기업마다 확보된 기간과 공시 항목이 다릅니다. 정정된
+        공시가 과거 수치에 반영될 수 있습니다.
+      </p>
+      <p>
+        <strong>빈 구간</strong>　확인되지 않은 수치는 —로 표시하거나 차트에서 생략합니다. 자료가 없는 구간은
+        선이 끊겨요. 갱신이 지연되면 마지막으로 확인된 자료를 보여줍니다.
+      </p>
+      <h2>공시 원문 확인</h2>
+      <p>
+        기업 화면의 정보 버튼에서 자료 갱신일과 공시 링크를 확인하세요. 기업명과 결산 기간, 연결·별도 기준을
+        함께 확인하면 좋습니다.
+      </p>
+      <a href="https://dart.fss.or.kr/" rel="noopener">금융감독원 DART ↗</a>
+      <a href="https://www.sec.gov/edgar/search/" rel="noopener">미국 SEC EDGAR ↗</a>
+      <p><a class="home" href="./">← 기업 분석으로 돌아가기</a></p>
+    </main>
+  </body>
+</html>

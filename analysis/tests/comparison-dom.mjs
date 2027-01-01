@@ -1,0 +1,209 @@
+// Run with jsdom 26 available to Node (test-only). Reads built JSON. No browser or external calls.
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const { JSDOM } = createRequire(import.meta.url)('jsdom');
+const dom = new JSDOM(fs.readFileSync('web/index.html', 'utf8'), {
+  url: 'https://finance.test/#rank?freq=q&year=2026Q2&keys=op',
+});
+const w = dom.window;
+for (const key of ['window', 'document', 'history', 'location', 'sessionStorage', 'localStorage'])
+  globalThis[key] = w[key];
+w.scrollTo = () => {};
+w.HTMLElement.prototype.scrollIntoView = () => {};
+w.HTMLDialogElement.prototype.showModal = function () {
+  this.open = true;
+};
+w.HTMLDialogElement.prototype.close = function () {
+  if (this.open) {
+    this.open = false;
+    this.dispatchEvent(new w.Event('close'));
+  }
+};
+globalThis.CSS = { escape: (s) => s };
+globalThis.ResizeObserver = class {
+  constructor(cb) {
+    this.cb = cb;
+  }
+  observe(node) {
+    if (node.classList.contains('plot') || node.classList.contains('dual')) {
+      Object.defineProperty(node, 'clientWidth', {
+        value: Number(process.env.PLOT_WIDTH) || 246,
+        configurable: true,
+      });
+      Object.defineProperty(node, 'clientHeight', { value: 220, configurable: true });
+      this.cb([{ target: node }]);
+    }
+  }
+  disconnect() {}
+};
+const errors = [];
+w.addEventListener('error', (e) => errors.push(e.message));
+globalThis.fetch = async (url) => {
+  if (url === './account') return Response.json({ signed: false });
+  const name = String(url).split('?')[0];
+  if (name.startsWith('./db/') && !name.includes('..')) return new Response(fs.readFileSync('web/' + name));
+  if (name.startsWith('https://raw.githubusercontent.com/HEECHEOLDO/earnings-card2/')) {
+    const path = name.split('/').slice(6).join('/');
+    if (!path.startsWith('data/') || path.includes('..')) throw Error('path');
+    return new Response(fs.readFileSync((process.argv[2] || '../dg-analysis-31') + '/' + path));
+  }
+  throw Error('unexpected request');
+};
+const $ = (s) => document.querySelector(s);
+const action = (k) => {
+  const button = $('[data-do="' + k + '"]');
+  assert.ok(button, 'missing ' + k);
+  button.click();
+};
+const set = (s, v, e = 'change') => {
+  const node = $(s);
+  assert.ok(node, s);
+  node.value = v;
+  assert.equal(node.value, v);
+  node.dispatchEvent(new w.Event(e, { bubbles: true }));
+};
+const pause = () => new Promise((r) => setTimeout(r, 25));
+const until = async (condition) => {
+  for (let i = 0; i < 80; i++) {
+    await pause();
+    if (condition()) return;
+  }
+  throw Error('navigation failed ' + location.hash + ' ' + $('main').textContent.slice(0, 100));
+};
+const go = async (hash) => {
+  location.hash = hash;
+  await pause();
+  await until(() => !$('main[aria-busy]'));
+};
+localStorage.setItem('dongul.stars', JSON.stringify(['KR-005930', 'KR-000660', 'US-AAPL']));
+await import('../web/app.js');
+assert.ok($('.rankVal'));
+action('picking');
+const lookup = (q) => set('#rankFind', q, 'input');
+lookup('삼전');
+action('pick:KR-005930');
+assert.equal($('.pickChip').textContent.includes('삼성전자'), true);
+assert.ok($('[data-do=openPair]').disabled);
+lookup('하닉');
+action('pick:KR-000660');
+assert.equal($('[data-do=openPair]').disabled, false);
+assert.equal(document.querySelectorAll('.pickChip').length, 2);
+action('openPair');
+await until(() => $('.factsCompare'));
+assert.match(location.hash, /through=2026Q2/);
+assert.equal($('[data-sel=field]').value, 'op');
+assert.equal($('.details tbody th').textContent, '26년 2분기');
+assert.equal(document.querySelectorAll('.factsCompare button').length, 4);
+assert.ok($('.trend svg'));
+const inspect = '[data-sel=inspect]';
+assert.equal($(inspect).value, '2026Q2');
+for (const key of ['ArrowLeft', 'Enter'])
+  $('.plot').dispatchEvent(new w.KeyboardEvent('keydown', { key, bubbles: true }));
+assert.equal($(inspect).value, '2026Q1');
+assert.match(location.hash, /inspect=2026Q1/);
+assert.equal($('.currentPoint').dataset.compPeriod, '2026Q1');
+set(inspect, '2025Q4');
+assert.equal($('.currentPoint').dataset.compPeriod, '2025Q4');
+$('.plot').dispatchEvent(
+  new w.MouseEvent('click', { clientX: Number(process.env.PLOT_WIDTH) || 246, detail: 1, bubbles: true }),
+);
+assert.equal($(inspect).value, '2026Q2');
+set(inspect, '2026Q1');
+action('fact:margin');
+assert.equal($('[data-sel=field]').value, 'margin');
+action('graph:line');
+set('[data-sel=range]', '4');
+action('swap:1');
+await pause();
+set('#query', '현대차', 'input');
+action('choose:KR-005380:1');
+await until(() => $('.pair:nth-child(2) strong')?.textContent.includes('현대자동차'));
+assert.equal($('[data-sel=field]').value, 'margin');
+assert.equal($('[data-sel=range]').value, '4');
+assert.equal($('.details tbody th').textContent, '26년 2분기');
+assert.equal(document.querySelectorAll('.plot polyline').length, 2);
+$('#search').focus();
+action('share');
+const link = $('.copylink').value;
+assert.match(link, /through=2026Q2/);
+assert.match(link, /inspect=2026Q1/);
+assert.match(link, /keys=margin/);
+action('close');
+assert.equal(document.activeElement, $('#search'));
+action('clearCutoff');
+assert.equal($('.details tbody th').textContent, '26년 3분기');
+action('freq:a');
+assert.ok($('.factsCompare'));
+await go('saved');
+action('picking');
+action('pick:KR-005930');
+action('pick:US-AAPL');
+action('openPair');
+await until(() => $('.pair'));
+assert.ok($('.notice'));
+assert.ok(!$('.plot'));
+action('metric:margin');
+assert.ok($('.plot svg'));
+await go('rank?freq=q&year=2026Q2&keys=op');
+action('picking');
+action('pick:KR-005930');
+action('pick:KR-000660');
+action('openPair');
+await until(() => $('.pair'));
+w.history.back();
+await until(() => $('#rankFind'));
+assert.equal($('[data-sel=year]').value, '2026Q2');
+assert.equal($('[data-sel=field]').value, 'op');
+await go('rank?year=2023&keys=rev');
+lookup('058820');
+assert.match($('.rankVal strong').textContent, /939.1/);
+assert.equal($('.rankVal small').textContent, '기준 변경');
+action('sort:yoy');
+assert.equal($('.rankVal'), null);
+assert.match($('#rankRows').textContent, /기준 변경/);
+action('sort:high');
+lookup('005930');
+set('[data-sel=year]', '2018');
+assert.equal($('[data-sel=year]').value, '2018');
+assert.match($('.rankVal small').textContent, /%/);
+action('market:UL');
+await until(() => $('.filters [data-do="market:UL"]')?.getAttribute('aria-pressed') === 'true');
+assert.equal($('[data-sel=year]').value, '2018');
+action('market:KR');
+await until(() => $('.filters [data-do="market:KR"]')?.getAttribute('aria-pressed') === 'true');
+assert.ok($('.rankVal'));
+$('#search').click();
+set('#query', '고려은단 비타민C', 'input');
+assert.ok($('[data-do="choose:UL-00102973:"]'));
+action('choose:UL-00102973:');
+await until(() => $('.identity'));
+assert.match($('h1').textContent, /고려은단/);
+await go('compare/UL-00102973/UL-01917211?freq=a&keys=rev&inspect=2025');
+await until(() => $('.filing'));
+assert.equal(document.querySelectorAll('.filing').length, 2);
+assert.equal($('.filing').href, 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260410003424');
+set(inspect, '2024');
+assert.equal(document.querySelectorAll('.filing').length, 1);
+assert.equal($('.filing').href, 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20250411002542');
+await go('company/US-JPM?view=income');
+await until(()=>$('.identity'));
+assert.match($('main').textContent,/세전이익/);
+assert.doesNotMatch($('main').textContent,/영업이익률/);
+await go('company/US-SHC?view=income&freq=a');
+await until(()=>$('.identity'));
+assert.match($('main').textContent,/영업이익/);
+assert.doesNotMatch($('main').textContent,/세전이익/);
+await go('compare/US-JPM/US-AAPL?keys=op');
+await until(()=>$('main').textContent.includes('기준이 달라'));
+assert.equal($('[data-sel=field] option[value="op"]'),null);
+await go('rank?market=US&keys=op');
+await until(()=>$('#marketBook'));
+$('#marketBook').open=true;
+await until(()=>$('#marketBook select'));
+assert.ok($('#marketBook li') && $('#marketBook').textContent.includes('코스피'));
+set('#marketBook select','2025');
+assert.ok($('#marketBook li'));
+assert.deepEqual(errors, []);
+console.log('DOM 통과 · 검색, 선택, 분기와 지표 유지, 교체, 공유, 혼합통화, 뒤로 가기, 관심 기업, 신규 기업');
+dom.window.close();

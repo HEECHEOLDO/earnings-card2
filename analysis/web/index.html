@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>돈굴돈굴 · 기업 분석</title>
+    <meta name="theme-color" content="#0c1016" />
+    <link rel="icon" href="./dongul.png" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap head">
+        <a class="brand" href="#company/KR-005930"><span class="brandmark"><img src="./dongul.png" alt="" /></span>돈굴돈굴</a>
+        <nav aria-label="주요 메뉴"></nav>
+        <button id="search" aria-label="기업 검색"></button>
+        <button class="icon" id="theme" aria-label="화면 테마 변경"></button>
+      </div>
+    </header>
+    <main class="wrap" tabindex="-1"><div class="blank">기업 목록을 불러오고 있어요.</div></main>
+    <dialog id="modal" aria-labelledby="title"></dialog>
+    <dialog id="chartView" aria-labelledby="chartTitle"></dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

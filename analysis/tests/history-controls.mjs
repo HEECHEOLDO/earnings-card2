@@ -1,0 +1,59 @@
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import assert from 'node:assert/strict';
+import { timeline, series } from '../web/history.js';
+import { yearChange, paint } from '../web/board.js';
+import { prepare, previous, find } from '../web/model.js';
+const { JSDOM } = createRequire(import.meta.url)('jsdom');
+const read = (f) => JSON.parse(fs.readFileSync('web/db/' + f + '.json'));
+const index = read('index').items;
+const company = (id) => {
+  const c = index.find((it) => it.id === id);
+  return prepare({ ...c, ...read('co/' + c.k) });
+};
+const sam = company('KR-005930');
+const helpers = { segment: (_, o) => o.map((i) => i[1]).join('|'), sel: () => '' };
+const test = (c, histFreq, measure, histYears='0') =>
+  timeline(c, { histFreq, measure, histYears }, helpers);
+for (const [mode, count] of [['a',31],['q',126]]) {
+  const [html, [plot]] = test(sam,mode,'cap');
+  assert.match(html,/20년\|30년\|전체/);
+  assert.match(html,/histPick:rev/);
+  assert.equal(plot.data.length,count);
+  for (const years of [3,5,10,20,30])
+    assert.equal(test(sam,mode,'cap',String(years))[1][0].data.length,years*(mode==='q'?4:1));
+  const { window } = new JSDOM(html);
+  const q = (s) => window.document.querySelector(s);
+  const box = q('.dual');
+  Object.defineProperty(box,'clientWidth',{ value:302 });
+  paint(box,sam,plot);
+  const slider = q('.histScrub input');
+  assert.equal(slider.value,String(count-1));
+  assert.equal(box.dataset.stamp,plot.data.at(-1).t);
+  assert.ok(q('.histChange').textContent.includes('대비'));
+  slider.value = 0;
+  slider.dispatchEvent(new window.Event('input'));
+  assert.equal(box.dataset.stamp,plot.data[0].t);
+  assert.ok(q('.histChange').textContent.includes('없음'));
+  q('.timeStep button:last-child').click();
+  assert.equal(slider.value,'1');
+  box.dispatchEvent(new window.KeyboardEvent('keydown',{key:'End'}));
+  assert.equal(slider.value,String(count-1));
+  window.close();
+}
+const edu = company('UL-00875875');
+const catalog = index.map((c) => prepare({ ...c }));
+for (const q of ['에듀윌','인강','학원','교육기업'])
+  assert.equal(find(catalog,q).filter((c)=>c.id===edu.id).length,1);
+const [markup,[plot]] = test(edu,'a','rev');
+assert.match(markup,/2016–2025/);
+assert.doesNotMatch(markup,/histScrub|20년\|30년/);
+const r = plot.data.at(-1), old = previous(plot.data,r), item=plot.items[0];
+assert.equal(yearChange(plot.data,r,item).diff,100*(r.rev-old.rev)/old.rev);
+assert.equal(yearChange(plot.data.filter((v)=>v!==old),r,item),null);
+assert.equal(yearChange([{...old,basis:'CFS'}],r,item),null);
+assert.equal(yearChange([{...old,rev:0}],r,item),null);
+assert.equal(yearChange([{...old,rev:-old.rev}],r,item),null);
+const data=series(edu,'a').data;
+assert.equal(yearChange(data,data.at(-1),{key:'margin',kind:'%'}).unit,'%p');
+console.log('시점 조작·기간 및 전년 비교 검사 통과');
