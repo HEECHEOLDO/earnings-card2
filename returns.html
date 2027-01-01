@@ -699,17 +699,27 @@
     }
     return (im && im.complete && im.naturalWidth) ? im : null;
   }
+  function logoAspect(im) { return im && im.naturalHeight ? im.naturalWidth / im.naturalHeight : 1; }
   function drawTitleLogo(ctx, im, x, cy, d) {
     ctx.save();
     ctx.letterSpacing = '0px';
+    var r = logoAspect(im);
+    if (r > 1.1) {                           // 지수의 국기 — 글자 높이에 맞춰 가로로 길게, 테두리 없이
+      var h = d * FLAG_H;
+      ctx.drawImage(im, x, cy - h / 2, h * r, h);
+      ctx.restore();
+      return;
+    }
     ctx.drawImage(im, x, cy - d / 2, d, d);
     ctx.beginPath(); ctx.arc(x + d / 2, cy, d / 2, 0, 7);
     ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(0,0,0,0.08)'; ctx.stroke();
     ctx.restore();
   }
+  var FLAG_H = 0.9;                          // 국기 높이 (원형 로고 지름 대비)
+  function logoWidth(im, d) { var r = logoAspect(im); return r > 1.1 ? d * FLAG_H * r : d; }
 
   // 국내는 logo/kr/{코드}, 해외는 logo/us/{기호}. 해외 ETF 는 자기 로고가 없으면
-  // 운용사 로고 (그때 샀다면과 같은 표). 지수(KOSPI·NASDAQ100 등)는 로고 없음.
+  // 운용사 로고 (그때 샀다면과 같은 표). 시장 지수(data/returns_idx.json)는 나라 국기 (logo/flag/{나라}.png).
   var ISSUER = {};
   (function () {
     var g = {
@@ -737,6 +747,7 @@
   function logoListFor(state) {
     var code = state.code, it = code && RET.items && RET.items[code];
     if (!it) return null;
+    if (it.kind === 'index') return it.cc ? ['./logo/flag/' + it.cc + '.png'] : null;
     if (it.market === 'KR' && krLogoCodes && !krLogoCodes.has(code)) return null;
     if (it.market === 'KR') return /^\d[0-9A-Z]{5}$/.test(code) ? ['./logo/kr/' + code + '.png'] : null;
     var out = ['./logo/us/' + code + '.png'];
@@ -767,12 +778,13 @@
     var ns = fitFont(ctx, state.name || ' ', 900, T.type.nameMax, T.type.nameMin, CWID);
     var lgIm = state.showLogo ? titleLogo(logoListFor(state), drawPreview) : null;
     var lgD = 0, lgGap = 0;
+    var lgW = 0;
     if (lgIm) {
       ns = fitFont(ctx, state.name || ' ', 900, T.type.nameMax, T.type.nameMin,
-                   CWID - ns * (LOGO_K.d + LOGO_K.gap));
-      lgD = ns * LOGO_K.d; lgGap = ns * LOGO_K.gap;
+                   CWID - ns * (logoWidth(lgIm, LOGO_K.d) + LOGO_K.gap));
+      lgD = ns * LOGO_K.d; lgGap = ns * LOGO_K.gap; lgW = logoWidth(lgIm, lgD);
     }
-    var NX = CX + lgD + lgGap;               // 회사명이 시작하는 자리
+    var NX = CX + lgW + lgGap;               // 회사명이 시작하는 자리
     if (canTrack) ctx.letterSpacing = '0px';
     var ss = state.sub ? fitFont(ctx, state.sub, 900, T.type.subMax, T.type.subMin, CWID) : 0;
 
@@ -1096,7 +1108,7 @@
     var extended = it.market === 'US' && it.nc && it.ncb && it.ncb < it.asof &&
       lines[lines.length-1].slice(0,4) >= it.ncb.slice(0,4);
     if (extended) AUTO.US = it.ncb.slice(2).replace(/-/g,'.') + '까지 배당 반영';
-    if (isAuto) src.value = AUTO[it.market] || '';
+    if (isAuto) src.value = it.kind === 'index' ? AUTO.KR : (AUTO[it.market] || '');
     refresh();
 
     var msg = state.rows.length + '개 연도를 불러왔습니다.';
@@ -1694,20 +1706,36 @@
   var UNIVERSE = { us: [], kr: [], all: [] };
 
   function loadReturns() {
+    // 시장 지수(코스피·S&P 500 등)는 따로 모은 파일 — 못 읽어도 종목은 그대로 쓴다
+    var idx = fetch('./data/returns_idx.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     return fetch('./data/returns.json', { cache: 'no-cache' })
       .then(function (r) { if (!r.ok) throw new Error('no file'); return r.json(); })
-      .then(function (j) {
+      .then(function (j) { return idx.then(function (x) { return [j, x]; }); })
+      .then(function (both) {
+        var j = both[0], x = both[1];
         RET = j;
+        var nIdx = 0;
+        Object.keys((x && x.items) || {}).forEach(function (code) {
+          if (j.items[code]) return;                              // 종목 코드와 겹치면 종목 우선
+          j.items[code] = x.items[code];
+          var it = x.items[code];
+          var u = { code: code, name: it.name || code, desc: it.desc || '', flag: it.flag || '', idx: true,
+                    mk: it.market === 'KR' ? 'kr' : 'us' };
+          UNIVERSE[u.mk].push(u); UNIVERSE.all.push(u);
+          nIdx++;
+        });
         Object.keys(j.items || {}).forEach(function (code) {
           var it = j.items[code];
+          if (it.kind === 'index') return;
           var ko = it.market !== 'KR' && window.US_KO && window.US_KO[code];   // 해외는 한글 이름으로도 찾는다 (테슬라 → TSLA)
           var u = { code: code, name: ko || it.name || code, desc: ko ? (it.desc || '') : (it.desc || ''), mk: it.market === 'KR' ? 'kr' : 'us' };
           UNIVERSE[u.mk].push(u); UNIVERSE.all.push(u);         // 전체: 국내·해외를 한꺼번에 찾는다
         });
-        var n = Object.keys(j.items || {}).length;
+        var n = Object.keys(j.items || {}).length - nIdx;
         document.getElementById('src-note').textContent =
           '국내 배당 제외 · 해외 조정종가 이후 배당 제외 · ' +
-          n.toLocaleString('ko-KR') + '종목 · ' + (j.updated || '');
+          n.toLocaleString('ko-KR') + '종목' + (nIdx ? ' · 시장 지수 ' + nIdx + '개' : '') + ' · ' + (j.updated || '');
       })
       .catch(function () {
         document.getElementById('src-note').textContent =
@@ -1775,6 +1803,10 @@
     var found = searchUniverse(q);
     var showAll = !String(q || '').trim();
     sugItems = showAll ? sortUniverse(found) : found;
+    if (showAll) {                              // 전체 보기에서는 시장 지수를 맨 위에 (목록에 넣은 순서대로)
+      var idxs = found.filter(function (x) { return x.idx; });
+      sugItems = idxs.concat(sugItems.filter(function (x) { return !x.idx; }));
+    }
     sugIdx = -1;
 
     if (!sugItems.length) {
@@ -1786,7 +1818,7 @@
     var html = '', jump = [], lastInit = null;
     sugItems.forEach(function (it, i) {
       if (showAll) {
-        var ini = initialOf(it.name);
+        var ini = it.idx ? '지수' : initialOf(it.name);
         if (ini !== lastInit) {
           lastInit = ini;
           jump.push(ini);
@@ -1795,7 +1827,7 @@
       }
       var right = (document.getElementById('f-market').value === 'all' ? (it.mk === 'kr' ? '국내 · ' : '해외 · ') : '') + (it.code === it.name ? (it.desc || '') : it.code);
       html += '<div class="sg-item" data-i="' + i + '">' +
-              '<span>' + it.name +
+              '<span>' + (it.flag ? it.flag + ' ' : '') + it.name +
               (it.desc && it.code !== it.name ? ' <span class="sg-code">' + it.desc + '</span>' : '') +
               '</span><span class="sg-code">' + right + '</span></div>';
     });
