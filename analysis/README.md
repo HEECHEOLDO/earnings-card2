@@ -93,7 +93,10 @@ python3 -m http.server --bind 127.0.0.1 --directory web 4317
 mkdir -p reports
 node tests/flows.cjs
 node tests/screens.cjs
+node tests/layout.cjs ..
 ```
+
+`tests/layout.cjs`는 실제 Chromium으로 주요 15개 화면을 320·390·768·1440px로 그려 가로 넘침, 글자 겹침, 화면 밖 글자, 빈 화면, 스크립트 오류를 찾는다. `SHOT=폴더`를 주면 화면을 저장한다. 브라우저 시험은 `BROWSER`로 실행 파일을 지정할 수 있고, 없으면 `/usr/bin/chromium`, 그것도 없으면 Playwright 기본 브라우저를 쓴다.
 
 서버의 루트에서 시작하거나 아래 주소로 바로 이동한다.
 

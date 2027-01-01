@@ -2,6 +2,15 @@
 
 먼저 [공통 작업 규칙](AGENTS.md)을 읽고 최근 기록과 관련 작업의 남은 일을 확인한다. 새 항목은 아래 기록 맨 위에 추가한다. 병합 전 작업은 열린 PR과 해당 브랜치에서 확인한다.
 
+### 2027-01-02 00시 20분 KST · Claude · 기업 분석 인수 점검 · 순이익까지 도표 단위 통일 · 실제 브라우저 검사
+
+- main(bd857fac)과 analysis-live(cdcc8609, Codex v25) 확인 후 별도 브랜치 claude/analysis-units에서 작업했다. 최신 main 자료로 빌드하면 v24·v25 기록과 같은 값이 나온다(5,128개사, 원천 대조 365,706건, 보류 4,749필드, 지수 182건).
+- **실제 브라우저 검사**: 운영과 같은 Worker 묶음(hosting/prepare.sh)을 로컬에 띄우고 Chromium으로 브라우저 시험 7종(board·details·explore·finance·flows·history·screens) 통과. 새 `tests/layout.cjs`로 15개 화면 × 320·390·768·1440px 60개 조합에서 가로 넘침·글자 겹침·화면 밖 글자·빈 화면·스크립트 오류 0. 시험 6종은 `BROWSER`를 따르고 `/usr/bin/chromium`이 없으면 Playwright 기본 브라우저를 쓴다. 실제 휴대폰·태블릿 기기는 여전히 미확인.
+- **고친 것**: 매출에서 순이익까지 도표가 막대마다 단위를 따로 골라 삼성전자 2025년처럼 조 원 사이에 '+16,057.5억 원'이 섞였다. 한 도표 안은 같은 단위(→ '+1.6조 원')로 적고, 그 단위로 0.1 미만이 되는 작은 값만 자기 단위를 쓴다. 전 기업 막대 400,215개의 단위 일치를 tests/insights.mjs에 추가.
+- **검사**: 로컬에서 source·profit·model·board·indicators·history·insights·overview-values·history-axis·touch-targets·worker·security 통과. jsdom·fonttools가 필요한 검사는 시험 작업(Actions, probe-logos)에서 README 전체 절차로 실행해 32종 통과(overview·comparison-dom 5폭·research-dom·chart-view·축 7,228/51,822 조건 겹침 0·pack 5,126 복원 포함). reviewed-sync.mjs는 이전 공개본 기준 재현용이라 제외.
+- **발견(미수정, main 수집 작업)**: 해외 상장사 일부 과거 실적이 원화로 환산되지 않고 억 원으로 저장돼 있다. 글로벌에스엠(900070) 2018~2023년 매출 6.0~6.7(위안화 억 단위로 추정, 스톡애널리시스 2023년 1,109.8억 원)과 고스트스튜디오(950190) 2020~2021년 7.4·6.4(홍콩달러 억 단위로 추정, 아시아경제 2020년 1,129억 원). 그 결과 2024년 국내 매출 증가율 순위 1위가 글로벌에스엠 +20,433%로 나온다. collect.py의 to_krw는 USD만 환산하고 foreign_earnings.py ISSUERS에는 두 회사가 없다. 상장폐지된 중국계 8곳(900040·900050·900080·900090·900130·900180·900280·950010)도 값 크기가 같은 양상이라 원문 대조가 필요하다.
+- main 선행으로 동시 작업 검사가 1·2를 내서 origin/main을 분석 브랜치에 병합했다(analysis/ 변경 없음, 이 일지는 양쪽 항목 보존). 카드 사이트·수집기·생성 자료·키 변경 없음. Sites 배포는 하지 않았다(권한 없음). 복구는 해당 커밋 일반 revert.
+
 ### 2027-01-01 · Claude · 지수 수익률 파일을 분석 사이트 검산과 맞춤
 
 - 분석 사이트(analysis-live analysis/web/market.js `indexYears`)는 data/returns_idx.json 의 해마다 `checks` 근거 2곳 이상과, 적힌 연말 종가로 다시 계산한 수익률이 0.005%p 안인지를 검사하고 하나라도 어긋나면 지수 표 전체를 쓰지 않는다.
