@@ -2,6 +2,12 @@
 
 먼저 [공통 작업 규칙](AGENTS.md)을 읽고 최근 기록과 관련 작업의 남은 일을 확인한다. 새 항목은 아래 기록 맨 위에 추가한다. 병합 전 작업은 열린 PR과 해당 브랜치에서 확인한다.
 
+### 2027-01-01 22시 18분 KST · Codex · 기업 분석 v24 운영 배포 완료
+
+- 앞선 게시 보류를 해소했다. 승인받은 임시 인증 절차로 기존 Sites 전용 원격의 이전 커밋 9b52a98과 작업 폴더를 대조하고 일반 푸시했다. [분석 앱](https://dongul-finance.sparsehinny32.chatgpt.site/)은 공개 주소와 접근 설정을 유지했다. GitHub 원본 [73d45563](https://github.com/HEECHEOLDO/earnings-card2/tree/73d45563a4ce11ba8b55c9bfe7589aededacb5e6/analysis)과 Sites ca481326의 소스 트리 및 검증한 Worker 일치. 배포 상태 succeeded.
+- 비로그인 공개 조회를 두 번 진행했다. 앱과 내장 자료 27개가 검증본과 동일했다. 색인 5,128개사 중 세전이익 254개사 명단 일치. JPM·LLY·BRK-B·XOM·AAPL·SHC·포메탈의 상세 자료 일치. SHC 2025년 및 분기 10개 결측 유지, 포메탈 2025년 매출 660.3억 원, 시장 지수 10개 연간 수익률 182건 확인. 두 번째 조회에서 저장소 대조 기준 21시 44분 KST, 대기 0, 보류 0이었다. 개별 공시의 기준일은 다를 수 있다.
+- Sites 중계 제한으로 실제 브라우저·휴대폰의 최종 레이아웃 검증은 미실행했다. 모의 검사 범위는 [앱 일지](analysis/WORKLOG.md)에 기록했다. 배포 절차에 원천 자료·키·카드 사이트 변경은 없다. 장애 시 Sites v23(22aa331)을 재배포하고 분석 전용 브랜치에서 관련 변경만 검토해 일반 revert한다.
+
 ### 2027-01-01 · Codex · 분석 원본 이전과 배포 확인
 
 - [공동 원본 73d45563](https://github.com/HEECHEOLDO/earnings-card2/tree/73d45563a4ce11ba8b55c9bfe7589aededacb5e6/analysis)과 main의 안내 c160e684를 일반 푸시했다. [Pages 실행](https://github.com/HEECHEOLDO/earnings-card2/actions/runs/53142932100) 성공 후 공개 안내와 카드 첫 화면이 동일하다. GitHub Raw로 분석 안내, 규칙, 일지, 앱과 지수 코드를 대조했다. 별도 브랜치이므로 분석 PR 대상은 analysis-live다.
