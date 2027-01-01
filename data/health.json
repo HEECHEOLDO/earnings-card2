@@ -1,7 +1,17 @@
 {
- "checked": "2027-01-01 21:44",
- "status": "warn",
+ "checked": "2027-01-01 22:37",
+ "status": "bad",
  "sources": [
+  {
+   "key": "wd_collect_coins.yml",
+   "name": "자동 수집 collect_coins.yml",
+   "page": "",
+   "last": "2027-01-01",
+   "days": null,
+   "status": "bad",
+   "msg": "다시 돌려도 안 됨 — 예약 실행 빠짐 (01-01 09:17 UTC 예정)",
+   "note": ""
+  },
   {
    "key": "kr",
    "name": "국내 실적",

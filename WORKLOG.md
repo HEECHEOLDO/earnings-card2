@@ -2,6 +2,13 @@
 
 먼저 [공통 작업 규칙](AGENTS.md)을 읽고 최근 기록과 관련 작업의 남은 일을 확인한다. 새 항목은 아래 기록 맨 위에 추가한다. 병합 전 작업은 열린 PR과 해당 브랜치에서 확인한다.
 
+### 2027-01-01 · Claude · 지수 수익률 파일을 분석 사이트 검산과 맞춤
+
+- 분석 사이트(analysis-live analysis/web/market.js `indexYears`)는 data/returns_idx.json 의 해마다 `checks` 근거 2곳 이상과, 적힌 연말 종가로 다시 계산한 수익률이 0.005%p 안인지를 검사하고 하나라도 어긋나면 지수 표 전체를 쓰지 않는다.
+- collect_index_returns.py: 수익률을 저장하는 종가(소수 2자리)로 계산해 파일만으로 늘 검산되게 했다. 이번에 받은 기간이 크게 짧을 때 옛 해 수익률만 섞던 것 → 있던 항목을 통째로 둔다(섞으면 종가·근거 없는 해가 생겨 분석 사이트가 지수 표 전체를 버린다).
+- 지금 파일(182건)과 시험 가지 실행 결과(353건) 모두 이 검산 통과를 따로 확인했다. tools/test_index_returns.py 에 검산 시험 추가(6개 통과), check_project 통과.
+- 복구: 이 커밋 git revert.
+
 ### 2027-01-01 22시 32분 KST · Codex · 기업 분석 v25 랭킹 주소와 지수 선택 복원
 
 - [분석 원본 212937c7](https://github.com/HEECHEOLDO/earnings-card2/commit/212937c714dcfa9ef78c109d50500b94d06ac478)과 Sites 6d123091의 소스 트리·검증 빌드 일치. [2025년 지수 연도 링크](https://dongul-finance.sparsehinny32.chatgpt.site/#rank?indexYear=2025)와 결산 기간을 따로 복원한다. [앱 일지](analysis/WORKLOG.md)에 같은 조건의 전후 검사 및 모의 검증 범위 기록.

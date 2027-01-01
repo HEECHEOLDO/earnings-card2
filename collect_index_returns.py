@@ -214,6 +214,7 @@ def build(row, today, this_year):
         ends[this_year] = cur_main
         who[this_year] = ["최근 종가 2곳"]
     ys = sorted(y for y in ends if y >= FIRST)
+    ends = {y: round(ends[y], 2) for y in ys}      # 저장하는 종가(소수 2자리)로 계산해 파일만으로 다시 검산되게 (분석 사이트 market.js 0.005%p)
     years = {}
     for a, b in zip(ys, ys[1:]):
         if b == a + 1:
@@ -254,11 +255,11 @@ def main():
     for k, v in old.items():
         if k not in items:                           # 이번에 못 받은 지수는 있던 값 그대로
             items[k] = v
-        elif len(v.get("years") or {}) > len(items[k]["years"]) + 2:
-            # 한 출처가 잠깐 막혀 기간이 크게 줄었으면 옛 해는 있던 값으로 (최근 해는 새 값)
-            merged = dict(v["years"]); merged.update(items[k]["years"])
-            items[k]["years"] = dict(sorted(merged.items()))
-            log("  %s: 이번에 받은 기간이 짧아 옛 해는 있던 값 유지" % k)
+        elif len(v.get("years") or {}) > len(items[k]["years"]) + 2 and v.get("checks"):
+            # 한 출처가 잠깐 막혀 기간이 크게 줄었으면 이번 값을 쓰지 않고 있던 항목을 통째로 둔다
+            # (해마다 종가·근거가 함께 있어야 분석 사이트가 검산한다 — 섞으면 근거 없는 해가 생긴다)
+            items[k] = v
+            log("  %s: 이번에 받은 기간이 짧아 있던 값 그대로" % k)
     if not items:
         log("받은 지수 없음 — 파일을 두지 않는다")
         return

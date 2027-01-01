@@ -47,6 +47,17 @@ class Build(unittest.TestCase):
         self.assertEqual(it["kind"], "index")
         self.assertEqual(it["checks"]["2023"], ["야후", "CNBC"])
 
+    def test_returns_recompute_from_saved_ends(self):
+        # 파일에 적힌 종가(소수 2자리)만으로 수익률을 다시 계산해도 0.005%p 안 (분석 사이트 검산)
+        C.yahoo_months = lambda s: ({202312: 4746.754, 202412: 5881.634, 202512: 6845.496}, 20251231)
+        C.naver_world_months = lambda c, t: {202312: 4746.75, 202412: 5881.63, 202512: 6845.50}
+        C.cnbc_year_ends = lambda s: {}
+        row = ("X", "시험", "🇺🇸", "US", "설명", "US", "^X", ("world", ".X"), ".X", None)
+        it = C.build(row, "20260105", 2026)
+        for y, v in it["years"].items():
+            e, b = it["ends"][y], it["ends"][str(int(y) - 1)]
+            self.assertLessEqual(abs((e / b - 1) * 100 - v), 0.005)
+
 
 if __name__ == "__main__":
     unittest.main()
