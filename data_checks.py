@@ -77,6 +77,19 @@ def annual_issues(d):
     return issues
 
 
+def unconverted(prev, cur):
+    """예전 행이 외화 원금액을 그대로 억 원으로 적은 것인지 확인한다.
+    새 행에 공시 통화와 적용 환율이 있고, 예전 행 매출·영업이익·순이익이 그 환율로 나눈 값과
+    소수 첫째 자리 반올림 안에서 모두 같을 때만 참이다."""
+    fx = cur.get("fx")
+    if prev.get("ccy") or not cur.get("ccy") or not positive(fx):
+        return False
+    pairs = [(prev.get(k), cur.get(k)) for k in ("rev", "op", "ni")]
+    if any(a is None or b is None for a, b in pairs) or not positive(pairs[0][0]):
+        return False
+    return all(abs(b / fx - a) <= 0.05 + abs(a) * 0.005 for a, b in pairs)
+
+
 def financial_issue(new, old):
     if old.get("report_currency") and old["report_currency"] != new.get("report_currency"):
         return "공시 통화 변경"
@@ -139,7 +152,7 @@ def financial_issue(new, old):
                               for k in ("rev", "op", "ni")):
                 return "기존 실적 누락 " + str(period)
             x, y = prev.get("rev"), cur.get("rev")
-            if positive(x) and positive(y) and max(x, y) >= 100 * min(x, y):
+            if positive(x) and positive(y) and max(x, y) >= 100 * min(x, y) and not unconverted(prev, cur):
                 return "동일 기간 단위 확인 " + str(period)
     # 과거 비교값이 없는 새 연도도, 유독 큰 단일 연도를 임의로 나누지 않고 검토한다.
     rows = new.get("annual") or []
