@@ -38,6 +38,30 @@ def daily():
         return reference_rates(res.read())
 
 
+@lru_cache(maxsize=1)
+def _ecb_zip():
+    with urllib.request.urlopen(ECB, timeout=30) as res:
+        return res.read()
+
+
+def cross_rates(blob, currency):
+    """ECB 기준환율에서 KRW/통화 교차값을 날짜별로 만든다. 한쪽이라도 빈 날은 뺀다."""
+    with zipfile.ZipFile(io.BytesIO(blob)) as archive:
+        with archive.open("eurofxref-hist.csv") as src:
+            rows = csv.DictReader(io.TextIOWrapper(src, encoding="utf-8-sig"))
+            if currency not in (rows.fieldnames or []) or currency in ("EUR", "KRW"):
+                raise ValueError("지원하지 않는 공시 통화")
+            return {date.fromisoformat(r["Date"]): {currency: float(r[currency]), "KRW": float(r["KRW"])}
+                    for r in rows if all(r.get(k) not in (None, "", "N/A") for k in (currency, "KRW"))}
+
+
+@lru_cache(maxsize=None)
+def yearly_average(currency, year):
+    """그해 1~12월 ECB 기준환율 교차값(원/통화) 평균. 공백이 6일을 넘으면 쓰지 않는다."""
+    table = cross_rates(_ecb_zip(), currency)
+    return rates(table, currency, date(year, 1, 1), date(year, 12, 31))[0]
+
+
 def bounds(year, month, months):
     y, m = divmod(year * 12 + month - months, 12)
     return date(y, m + 1, 1), date(year, month, calendar.monthrange(year, month)[1])

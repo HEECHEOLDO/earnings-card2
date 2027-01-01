@@ -294,12 +294,17 @@ def fetch_fs(corp_code, year, reprt_code, native=None):
             raise ValueError("공시 원통화 불일치")
         _fs_cache[key] = rows
         return rows
-    if currencies - {"", "KRW", "USD"}:
+    foreign = currencies - {"", "KRW"}
+    if len(foreign) > 1:
         raise ValueError("지원하지 않는 공시 통화")
-    if "USD" in currencies:
-        to_krw(rows, year)
+    if foreign:
+        # 달러는 기존대로 원/달러 연평균, 그 밖의 통화(위안·홍콩달러 등)는 ECB 기준환율 교차값 연평균.
+        ccy = foreign.pop()
+        to_krw(rows, year, ccy)
         rows[0]["converted"] = True
-        log("  [통화] 달러로 공시 — 그해 평균 환율로 원화로 바꿨습니다 (%s)" % year)
+        if ccy != "USD":
+            rows[0]["ccy"] = ccy
+        log("  [통화] %s 공시 — 그해 평균 환율로 원화로 바꿨습니다 (%s)" % ("달러" if ccy == "USD" else ccy, year))
     _fs_cache[key] = rows
     return rows
 
@@ -327,11 +332,16 @@ def fx_avg(year):
     return rate
 
 
-def to_krw(rows, year):
-    """혼합 통화 공시에서 USD 행만 환산한다. 환산 실패 시 원본을 그대로 둔다."""
+def fx_rate(currency, year):
+    """원/통화 연평균. 달러는 저장소 환율 파일, 그 밖의 통화는 ECB 기준환율."""
+    return fx_avg(year) if currency == "USD" else foreign_fx.yearly_average(currency, year)
+
+
+def to_krw(rows, year, currency="USD"):
+    """혼합 통화 공시에서 그 통화 행만 환산한다. 환산 실패 시 원본을 그대로 둔다."""
     changes = []
     for r in rows:
-        if (r.get("currency") or "").strip().upper() != "USD":
+        if (r.get("currency") or "").strip().upper() != currency:
             continue
         fields = {"currency": "KRW"}
         for k, v in r.items():
@@ -341,7 +351,7 @@ def to_krw(rows, year):
             if n is None:
                 continue
             y = year - (2 if k.startswith("bfefrmtrm") else 1 if k.startswith("frmtrm") else 0)
-            fields[k] = str(n * fx_avg(y))
+            fields[k] = str(n * fx_rate(currency, y))
         changes.append((r, fields))
     for row, fields in changes:
         row.update(fields)
@@ -669,6 +679,13 @@ def adjust_for_splits(rows, code=None):
     return found
 
 
+def native_fx(fs, year):
+    """달러 외 외화 공시를 환산한 행에 공시 통화와 적용 환율을 남긴다 (검산·갱신 보류 해제 근거)."""
+    if not fs or not fs[0].get("ccy"):
+        return {}
+    return {"ccy": fs[0]["ccy"], "fx": round(fx_rate(fs[0]["ccy"], year), 4)}
+
+
 def collect_annual(corp_code, latest_year):
     """올해 사업보고서는 아직 없을 수 있으므로 한 해 더 넓게 훑고 뒤에서 자른다."""
     rows = []
@@ -702,6 +719,7 @@ def collect_annual(corp_code, latest_year):
             "fs": fs[0].get("fs_div"), "p": y, "rev": eok(rev), "op": eok(op), "ni": eok(ni),
             "assets": eok(assets), "liab": eok(liab), "equity": eok(equity),
             "dps": div["dps"], "payout": div["payout"], "yield": div["yield"],
+            **native_fx(fs, y),
         })
         log("  %d년  매출 %s억  영업이익 %s억  DPS %s" %
             (y, f"{eok(rev):,.0f}" if rev is not None else "-", f"{eok(op):,.0f}",
@@ -852,6 +870,7 @@ def collect_quarterly(corp_code, latest_year, years=None):
             fs = statements.get((y, ("Q1", "HALF", "Q3", "YEAR")[q - 1]))
             if fs and fs[0].get("fs_div") in ("CFS", "OFS"):
                 row["fs"] = fs[0]["fs_div"]
+            row.update(native_fx(fs, y))
             if fe == 12 and q in (2, 3) and rev is not None and fs and not fs[0].get("converted"):
                 total = reported_ytd(fs)
                 if total and total["rev"] >= row["rev"]:
