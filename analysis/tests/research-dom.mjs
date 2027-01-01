@@ -131,6 +131,27 @@ input('[data-sel="range"]','3','change');
 await until(()=>!$('.basisNotice') && $('.selectionMean'));
 assert.equal(document.querySelectorAll('.pair').length,5);
 assert.equal(document.querySelectorAll('.trend .plot polyline').length,5);
+// The first visit has no explicit measure. Switching styles and sharing
+// must preserve the selected fiscal period, including its growth panel.
+await go('company/KR-950190?view=history');
+await until(()=>$('.timeStep button:first-child'));
+const focusYear = () => $('.timeline .dual').dataset.stamp;
+$('.timeStep button:first-child').click();
+const selectedYear = focusYear();
+const selectedRates = $('.horizons').textContent;
+action('histGraph:line');
+assert.equal(focusYear(), selectedYear);
+assert.equal($('.horizons').textContent, selectedRates);
+action('share');
+const savedPeriod = new URL($('.copylink').value).hash;
+assert.ok(savedPeriod.includes('period=' + selectedYear));
+action('close');
+await go('company/KR-950190?view=history&period=2022');
+assert.equal(focusYear(), '2022');
+assert.ok(!$('.rates').textContent.includes('%'));
+await go(savedPeriod.slice(1));
+assert.equal(focusYear(), selectedYear);
+assert.equal($('.horizons').textContent, selectedRates);
 await go('company/KR-005930?view=history&measure=cap');
 assert.match($('.horizons').textContent,/30년/);
 await go('company/US-AAPL?view=history&measure=rev');

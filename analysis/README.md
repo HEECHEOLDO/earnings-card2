@@ -32,6 +32,7 @@ python3 -I hosting/industries.py ..
 python3 -I tests/source.py ..
 node tests/profit.mjs ..
 node tests/unit-review.mjs
+node tests/growth-periods.mjs
 node tests/market-links.mjs
 for t in model board indicators history insights overview overview-values history-controls comparison-dom research-dom chart-view dialog-focus loading-state read-retry sync-label touch-targets; do
   node "tests/$t.mjs" .. ..
@@ -168,6 +169,8 @@ node tests/finance.cjs
 - 추가 검사는 `node tests/board.mjs ..`, `node tests/board.cjs ..`, `node tests/details.cjs`로 실행한다. 첫 검사는 2026년 12월 기준 표본을 포함한다. 브라우저 검사의 기본 주소는 http://127.0.0.1:4317/ 이다.
 
 ## 장기 추이와 실적 랭킹
+
+장기 추이의 연평균 성장률은 첫 번째 차트에서 선택한 결산 시점을 기준으로 계산한다. 예를 들어 2023년을 선택하면 이후 연도는 계산에 사용하지 않는다. 표시 범위에서 같은 결산 기준의 연간 자료 또는 같은 분기까지의 연속된 분기 자료를 사용한다. 시작값과 끝값이 모두 양수이고 중간 구간에 결측이나 기준 변경이 없을 때만 `((끝값 / 시작값) ** (1 / 연수) - 1) × 100`으로 계산한다. ‘—’는 해당 기간을 비교할 수 없다는 뜻이다. 지표에 따라 성장률이 없는 경우가 있다. 막대·선 전환과 공유 링크는 선택 시점을 유지한다.
 
 기업 URL의 view=history는 measure에 지표 키, hf에 a 또는 q, hy에 3·5·10 또는 전체인 0, hl에 선이면 1, period에 연도 또는 2026Q2 형식의 기간을 받는다. 순위는 #rank?freq=q&year=2026Q3 형식이다. 검색어는 다른 사람에게 공유하는 링크에 포함하지 않는다. 사용자가 보는 화면에서 guide.html을 열면 차트 예시와 기준을 읽을 수 있다.
 

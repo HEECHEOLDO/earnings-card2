@@ -1,4 +1,4 @@
-import { bridgePanel, filing } from './insights.js';
+import { bridgePanel, filing, updateHorizon } from './insights.js';
 import { highlights } from './overview.js';
 import { colors, esc, dot, pt } from './charts.js';
 import { label as fieldLabel, value, valid, digits, previous, unit, consecutive, scale, money } from './model.js';
@@ -487,6 +487,7 @@ export function paint(box, c, b, inspect) {
       slider.setAttribute('aria-valuetext', label(data[i]));
     }
     if (comparison) {
+      if (!inspect && b.compareRows) updateHorizon(box, b, i);
       const item = b.items[0], diff = yearChange(b.compareRows, data[i], item);
       const against = data[i].t.includes('Q') ? '전년 동기' : '전년';
       comparison.textContent = diff

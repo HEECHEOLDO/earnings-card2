@@ -31,16 +31,55 @@ for (const [mode, count] of [['a',31],['q',126]]) {
   assert.equal(slider.value,String(count-1));
   assert.equal(box.dataset.stamp,plot.data.at(-1).t);
   assert.ok(q('.histChange').textContent.includes('대비'));
+  const rateTitle = () => q('.horizons small').textContent;
+  const endTitle = rateTitle();
+  const endRates = q('.rates').textContent;
   slider.value = 0;
   slider.dispatchEvent(new window.Event('input'));
   assert.equal(box.dataset.stamp,plot.data[0].t);
   assert.ok(q('.histChange').textContent.includes('없음'));
+  assert.notEqual(rateTitle(), endTitle);
+  assert.doesNotMatch(q('.rates').textContent, /%/);
+  assert.equal(q('.horizons').dataset.stamp, plot.data[0].t);
   q('.timeStep button:last-child').click();
+  assert.equal(q('.horizons').dataset.stamp, plot.data[1].t);
+  if (mode==='q') assert.doesNotMatch(q('.rates').textContent, /%/);
   assert.equal(slider.value,'1');
   box.dispatchEvent(new window.KeyboardEvent('keydown',{key:'End'}));
   assert.equal(slider.value,String(count-1));
+  assert.equal(rateTitle(),endTitle);
+  assert.equal(q('.rates').textContent,endRates);
   window.close();
 }
+// A ranking link selects a past reporting date, including before the first
+// resize callback. Growth may not use newer observations from that chart.
+const ghost = company('KR-950190');
+ghost.a = ghost.a.filter(r => r.t >= '2022');
+const [historyHtml, [historyPlot]] = timeline(ghost, {
+  histFreq:'a', measure:'rev', histYears:'0', histAt:'2022',
+}, helpers);
+const dom = new JSDOM(historyHtml);
+const panel = dom.window.document.querySelector('.horizons');
+const chart = dom.window.document.querySelector('.timeline .dual');
+const rates = () => [...panel.querySelectorAll('.rates b')].map(b => b.textContent);
+assert.equal(panel.querySelector('small').textContent, '2022년 기준');
+assert.ok(rates().every(rate => rate === '—'));
+Object.defineProperty(chart, 'clientWidth', {value: Number(process.env.PLOT_WIDTH) || 320});
+paint(chart, ghost, historyPlot);
+const next = dom.window.document.querySelector('.timeStep button:last-child');
+next.click();
+assert.equal(chart.dataset.stamp, '2023');
+assert.equal(panel.querySelector('small').textContent, '2023년 기준');
+assert.equal(rates()[0], '+1.1%');
+assert.equal(rates()[1], '—');
+paint(chart, ghost, historyPlot);
+assert.equal(rates()[0], '+1.1%');
+next.click();
+assert.equal(rates()[0], '-13.6%');
+next.click();
+assert.equal(panel.querySelector('small').textContent, '2025년 기준');
+assert.deepEqual(rates().slice(0,2), ['+31.2%', '+4.6%']);
+dom.window.close();
 const edu = company('UL-00875875');
 const catalog = index.map((c) => prepare({ ...c }));
 for (const q of ['에듀윌','인강','학원','교육기업'])

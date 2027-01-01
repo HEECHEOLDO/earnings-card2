@@ -435,12 +435,12 @@ export function timeline(c, s, { segment, sel }) {
     ) +
     '</div>';
   const unique = plots.filter((p, i) => !i || p.items.length !== 1 || p.items[0].key !== selected);
-  if (s.histAt && unique[0]?.items[0].key === s.measure) {
+  if (s.histAt && unique[0] && (!s.measure || unique[0].items[0].key === s.measure)) {
     if (unique[0].data.some((d) => d.t === s.histAt)) unique[0].initial = s.histAt;
     else html += '<p class="notice">지정한 시점의 값이 이 범위에 없어 마지막으로 확인된 값을 표시합니다.</p>';
   }
   return [
-    html + horizonPanel(unique[0]?.data || [],selected,mode,names[selected]) +
+    html + horizonPanel(unique[0]?.data || [], selected, mode, names[selected], unique[0]?.initial) +
       '<div class="boardGrid timeline" data-freq="' +
       mode +
       '">' +

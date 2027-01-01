@@ -112,11 +112,12 @@ export function bridgePanel(c,r,mode) {
 }
 
 // Match fiscal years (or the same quarter), not adjacent entries separated by a gap.
+const horizons = [1,3,5,10,15,20,30];
 export function horizon(records,key,mode) {
   const last=records.at(-1);
   if(!last)return [];
   const year=+last.t.slice(0,4);
-  return [1,3,5,10,15,20,30].flatMap(n=>{
+  return horizons.flatMap(n=>{
     const t=String(year-n)+last.t.slice(4);
     const past=records.find(r=>r.t===t);
     if(!past || ![past[key],last[key]].every(valid) || last.partial || past.partial ||
@@ -129,12 +130,38 @@ export function horizon(records,key,mode) {
     return valid(pct)?[{n,pct,t}]:[];
   });
 }
-export function horizonPanel(records,key,mode,label) {
-  if(!['rev','op','ni','cap','assets','equity','cfo','fcf','dps_adj'].includes(key))return '';
-  const values=horizon(records,key,mode);
-  if(!values.length)return '';
-  return '<section class="horizons"><div><b>'+esc(label)+' 연평균 성장률</b><small>'+pt(records.at(-1).t)+
-    (mode==='q'?' · 같은 분기 기준':' 기준')+'</small></div><div class="rates">'+values.map(({n,pct,t})=>
-    '<div title="'+pt(t)+'부터"><span>'+n+'년</span><b class="'+(pct>0?'up':pct<0?'down':'')+'">'+
-    (pct>0?'+':'')+digits(pct)+'%</b></div>').join('')+'</div></section>';
+// Keep the same columns when scrubbing, so the plot stays under the pointer.
+// Only the prefix through the selected filing may contribute to a return.
+function growthAt(records, key, mode, i) {
+  const stamp = records[i].t;
+  const periods = horizons.filter(n => n * (mode === 'q' ? 4 : 1) < records.length);
+  const values = horizon(records.slice(0, i + 1), key, mode);
+  const caption = pt(stamp) + (mode === 'q' ? ' · 같은 분기 기준' : ' 기준');
+  const rates = periods.map(n => {
+    const record = values.find(v => v.n === n);
+    if (!record) return '<div title="비교 가능한 자료가 없습니다"><span>' + n +
+      '년</span><b aria-label="비교 불가">—</b></div>';
+    const { pct, t } = record;
+    return '<div title="' + pt(t) + '부터"><span>' + n + '년</span><b class="' +
+      (pct > 0 ? 'up' : pct < 0 ? 'down' : '') + '">' +
+      (pct > 0 ? '+' : '') + digits(pct) + '%</b></div>';
+  }).join('');
+  return {stamp, caption, rates};
+}
+export function horizonPanel(records, key, mode, label, initial) {
+  if (!records.length || !['rev','op','ni','cap','assets','equity','cfo','fcf','dps_adj'].includes(key)) return '';
+  const selected = initial ? records.findIndex(r => r.t === initial) : -1;
+  const {stamp, caption, rates} = growthAt(records, key, mode, selected < 0 ? records.length - 1 : selected);
+  if (!rates) return '';
+  return '<section class="horizons" data-stamp="' + esc(stamp) + '"><div><b>' + esc(label) +
+    ' 연평균 성장률</b><small>' + esc(caption) + '</small></div><div class="rates">' + rates + '</div></section>';
+}
+export function updateHorizon(box, plot, i) {
+  const timeline = box.closest('.timeline');
+  const panel = timeline?.previousElementSibling;
+  if (!panel?.classList.contains('horizons') || panel.dataset.stamp === plot.data[i].t) return;
+  const {stamp, caption, rates} = growthAt(plot.data, plot.items[0].key, timeline.dataset.freq, i);
+  panel.dataset.stamp = stamp;
+  panel.querySelector('small').textContent = caption;
+  panel.querySelector('.rates').innerHTML = rates;
 }

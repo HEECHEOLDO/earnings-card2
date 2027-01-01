@@ -345,6 +345,9 @@ function company(c) {
         : state.view === 'explore'
           ? explore(c, state, { sel, chartBox, graphButtons })
           : details(c, state, sel, segment, chartBox, graphButtons, button('sources', '기준과 출처', 'btn'));
+  // Remember the default series before sync() checks whether its cursor belongs
+  // to the selected measure. Explicit links can still await older filings.
+  if (state.view === 'history' && !state.measure && config[0]) state.measure = config[0].items[0].key;
   const compare = document.querySelector('nav a[href^="#compare/"]');
   if (compare) compare.href = compareLink(c);
   const tabs = segment(
