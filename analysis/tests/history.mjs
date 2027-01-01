@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { webcrypto } from 'node:crypto';
 import { discrete, series, timeline, extend } from '../web/history.js';
-import { prepare, valid } from '../web/model.js';
+import { prepare, valid, annualUnitPending } from '../web/model.js';
 import { createHash } from 'node:crypto';
 if (!globalThis.crypto) globalThis.crypto = webcrypto;
 const read = (f) => JSON.parse(fs.readFileSync(f));
@@ -16,6 +16,14 @@ for (const it of index.items) {
   if (['KR-005930', 'US-AAPL', 'KR-329180'].includes(c.id)) companies[c.id] = c;
   for (const mode of ['a', 'q']) {
     const { data, names } = series(c, mode);
+    for (const period of c[mode]) {
+      if (period.partial) continue;
+      const held = (c.id === 'KR-900070' && /^20(1[6-9]|2[0-3])$/.test(period.t)) ||
+        (c.id === 'KR-950190' && /^202[01]$/.test(period.t));
+      assert.equal(annualUnitPending(c.id, period.t), held, c.id + period.t);
+      assert.equal(data.some(r => r.t === period.t), !held, c.id + period.t);
+      add(held ? 'unitReview' : mode + 'Kept');
+    }
     let prev = '';
     for (const r of data) {
       assert.ok(r.t > prev && (mode === 'q' ? /^\d{4}Q[1-4]$/ : /^\d{4}$/).test(r.t), c.id + r.t);

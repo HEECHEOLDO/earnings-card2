@@ -13,6 +13,21 @@ export const fields = {
   growth: '변화율',
   dps_adj: '주당배당금',
 };
+// Only the annual windows awaiting a source-unit review. Never infer a
+// currency from an issuer prefix, a jump in revenue or a guessed FX rate.
+// Remove a window after checking the filing and the corrected source rows.
+const unitReviews = new Map([
+  ['KR-900070', ['2016', '2023']],
+  ['KR-950190', ['2020', '2021']],
+]);
+export function annualUnitPending(id, t) {
+  const span = unitReviews.get(id);
+  return !!span && /^\d{4}$/.test(t) && t >= span[0] && t <= span[1];
+}
+export function unitReviewNote(id) {
+  const span = unitReviews.get(id);
+  return span ? span.join('~') + '년 연간 실적은 금액 단위를 확인 중이라 제외했어요.' : '';
+}
 // op keeps the original amount. Its meaning is fixed per issuer in both the index and report.
 export const pretax = c => c?.op_kind === 'pretax';
 export function label(c, key) {

@@ -252,6 +252,38 @@ assert.equal($('#marketBook ol').textContent,prices2025);
 await go('rank?indexYear=2025Q2&year=2024');
 assert.ok(!$('#marketBook').open);
 assert.equal(indexYear(),null);
+// Before review these two unverified baselines created +20,433.3% and +15,242.2%.
+for (const [code, start, end, amount] of [
+  ['900070', '2016', '2023', '1,232억 원'],
+  ['950190', '2020', '2021', '981.9억 원'],
+]) {
+  const first = String(Number(end) + 1);
+  await go('rank?market=KR&year=' + first + '&keys=rev');
+  lookup(code);
+  assert.equal($('.rankVal strong').textContent, amount);
+  assert.equal($('.rankVal small').textContent, '전년 단위 확인 중');
+  action('sort:yoy');
+  assert.equal($('.rankVal'), null);
+  assert.ok($('#rankRows .reviewNotice').textContent.includes(start + '~' + end));
+  action('sort:high');
+  set('[data-sel=year]', end);
+  assert.equal($('.rankVal'), null);
+  assert.ok($('#rankRows .reviewNotice'));
+  set('[data-sel=year]', String(Number(first) + 1));
+  assert.match($('.rankVal small').textContent, /%$/);
+  assert.equal($('#rankRows .reviewNotice'), null);
+  await go('company/KR-' + code + '?view=income&freq=a');
+  assert.ok($('.reviewNotice').textContent.includes(start + '~' + end));
+  assert.ok($('.details').textContent.includes(first + '년'));
+  assert.ok(!$('.details').textContent.includes(end + '년'));
+  await go('compare/KR-' + code + '/KR-005930?freq=a&keys=rev');
+  assert.ok($('main').textContent.includes(start + '~' + end));
+  assert.ok($('main table').textContent.includes(amount));
+  assert.ok(!$('main table').textContent.includes(end + '년'));
+  await go('compare/KR-' + code + '/KR-005930?freq=q&keys=rev');
+  assert.ok($('main table'));
+  assert.ok(!$('main').textContent.includes(start + '~' + end));
+}
 assert.deepEqual(errors, []);
 console.log('DOM 통과 · 검색, 선택, 분기와 지표 유지, 교체, 공유, 혼합통화, 뒤로 가기, 관심 기업, 신규 기업');
 dom.window.close();

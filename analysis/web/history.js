@@ -1,7 +1,7 @@
 import { horizonPanel, issuer } from './insights.js';
 import { fileIndex } from './dataset.js';
 import { bar, line, chartCard, enrich } from './board.js';
-import { label, pretax, valid, consecutive, unit } from './model.js';
+import { label, pretax, valid, consecutive, unit, annualUnitPending } from './model.js';
 import { esc, pt } from './charts.js';
 import { groups } from './explore.js';
 import { read } from './official.js';
@@ -276,6 +276,8 @@ export function series(c, mode) {
       map.set(r.t, { ...r });
     else map.set(r.t, merged);
   }
+  // An older archive must not silently reintroduce a held annual comparison.
+  if (mode === 'a') for (const t of map.keys()) if (annualUnitPending(c.id, t)) map.delete(t);
   const all = [...map.values()].sort((a, b) => a.t.localeCompare(b.t));
   for (const r of enrich(all)) {
     if (valid(r.om)) r.margin = r.om;

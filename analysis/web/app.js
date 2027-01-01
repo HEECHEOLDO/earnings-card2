@@ -21,7 +21,7 @@ import {
   money,
   change,
   basisChanged,
-  rankGrowth,
+  rankGrowth, annualUnitPending, unitReviewNote,
 } from './model.js';
 import { colors, esc, dot, spark, pt, donut, plot } from './charts.js';
 const $ = (s) => document.querySelector(s),
@@ -138,7 +138,8 @@ async function load(c) {
     const d = await read('co/' + c.k);
     if (!Array.isArray(d.a) || !Array.isArray(d.q)) throw Error();
     if (pretax(c) !== pretax(d)) throw Error('기업과 보고서의 이익 기준이 다릅니다.');
-    cache.set(c.id, { ...c, ...d });
+    const a = d.a.filter(r => !annualUnitPending(c.id, r.t));
+    cache.set(c.id, { ...c, ...d, a });
   }
   return cache.get(c.id);
 }
@@ -362,6 +363,7 @@ function company(c) {
   main.innerHTML = `<div class="titlebar"><div class="identity">${logo(c, 59)}<div><h1>${esc(c.n)}${ib('lookup', 'ChevronDown', '다른 기업 선택')}</h1><div class="caption">${caption(c)}${c.basis ? ' · ' + esc(c.basis.split(' · ')[0]) : ''}</div></div></div>
  <div class="actions">${star(c, true)}${button('vs', icon('ArrowLeftRight') + (state.view === 'board' && state.board === 'rolling' ? '분기 비교' : '기업 비교'), 'btn primary')}${ib('share', 'Share2', '공유하기')}</div></div>
  <div class="row tabs">${tabs}${button('glossary', icon('Info', 16) + '지표 설명', 'textbtn')}</div>
+ ${unitReviewNote(c.id) ? '<p class="notice reviewNotice">' + esc(unitReviewNote(c.id)) + '</p>' : ''}
  ${c.native ? '<p class="notice">' + esc(c.native) + ' 공시를 원화로 환산한 자료입니다.</p>' : ''}
  ${
    income
@@ -635,6 +637,10 @@ function pair(a, b) {
         : ''
     }${button('glossary', icon('Info', 16) + '지표 설명', 'textbtn')}</div>`;
   const warnings = [];
+  if (!quarterly) for (const c of companies) {
+    const note = unitReviewNote(c.id);
+    if (note) warnings.push(esc(c.n + ' · ' + note));
+  }
   if (state.unavailableFreq)
     warnings.push(state.unavailableFreq === 'q'
       ? '한 기업에 분기 자료가 없어 공통 연간 실적을 표시합니다.'
@@ -767,12 +773,14 @@ function item(c, body = '', action = '', suffix = '') {
 }
 // Keep the selected market in memory. Each search reads just two periods.
 const rankMarkets = new Map();
+let reviewCompanies = [];
 async function loadRanking(market) {
   if (rankMarkets.has(market)) return;
   const data = await read('rank/' + index.rank, market);
   const years = new Map();
   for (const [id, t, rev, op, ni, basis] of data) {
     if (byId[id]?.market !== market || byId[id].fy !== 12) continue;
+    if (annualUnitPending(id, t)) continue;
     if (!years.has(t)) years.set(t, []);
     // Pretax figures remain available on the company page but never enter operating screens.
     years.get(t).push({ id, rev, op: pretax(byId[id]) ? null : op, ni, basis });
@@ -892,12 +900,14 @@ function rankRows() {
     .map((r, i) => ({ ...r, rank: i + 1 }))
     .filter((r) => r.match && (!state.onlyStars || fav.has(r.c.id)) && (!ids || ids.has(r.c.id)));
   const isGrowth = state.sort === 'yoy';
+  const excluded = state.search ? find(reviewCompanies.filter(c => c.market === state.market &&
+    (annualUnitPending(c.id, t) || (isGrowth && annualUnitPending(c.id, prior)))), state.search) : [];
   const scaleMax = Math.max(0, ...sorted.map((r) => Math.abs(isGrowth ? r.yoy : r.x))) || 1;
   const body = filtered
     .slice(0, state.limit)
     .map(({ c, x, yoy, rank, changed }) => {
       const bar = isGrowth ? yoy : x;
-      const trend = changed
+      const trend = annualUnitPending(c.id, prior) ? '전년 단위 확인 중' : changed
         ? '기준 변경'
         : !valid(yoy)
           ? '—'
@@ -912,6 +922,7 @@ function rankRows() {
     .join('');
   $('#rankRows').innerHTML =
     `<div class="row statsHead"><span aria-live="polite">${filtered.length === sorted.length ? num(sorted.length) + '곳 기준' : num(sorted.length) + '곳 중 ' + num(filtered.length) + '곳'}</span><span>${fields[key]} · ${state.freq === 'a' ? '전년' : '전년 동기'}</span></div>
+  ${excluded.map(c => '<p class="notice reviewNotice">' + esc(c.n + ' · ' + unitReviewNote(c.id)) + '</p>').join('')}
   ${body || '<div class="blank">조건에 맞는 기업이 없습니다.' + (isGrowth ? ' 기준 변경 또는 전년 자료 부족 시 증가율 순위에서 빠집니다.' : '') + '<br>' + button('clearRank', '검색과 필터 초기화', 'btn') + '</div>'}
   ${state.limit < filtered.length ? button('more', '더 보기', 'btn moreBtn') : ''}
   <p class="notice">${state.market === 'US' ? '세전이익 공시 기업은 영업이익·영업이익률 순위에서 제외합니다. ' : ''}12월 결산, 매출이 양수인 기업 중 확인된 자료만 집계합니다. 과거에는 일부 기업만 포함됩니다. 막대는 ${isGrowth ? (isMargin ? '이익률 변동 폭' : '증가율의 절댓값') : '표시 금액 또는 비율의 절댓값'}을 비교합니다. 연결·별도 기준이 바뀐 경우 증가율에서 제외합니다. 기준 미확인 자료가 포함될 수 있습니다.</p>`;
@@ -1144,7 +1155,13 @@ async function navigate() {
     .join('');
   try {
     loading();
-    const [first, other, ...loaded] = await Promise.all([load(target), page === 'compare' ? load(versus) : null, ...s.more.map(id => load(byId[id]))]);
+    // Directories use the index, never the default company's report.
+    const needsReport = page === 'company' || page === 'compare';
+    const [first, other, ...loaded] = await Promise.all([
+      needsReport ? load(target) : null,
+      page === 'compare' ? load(versus) : null,
+      ...s.more.map(id => load(byId[id])),
+    ]);
     if (page === 'rank') await loadRanking(s.market);
     if (ticket !== request) return;
     state = s;
@@ -1152,7 +1169,7 @@ async function navigate() {
     second = other;
     others = loaded;
     const requestedFreq = s.freq;
-    if (page !== 'rank' && !active[s.freq].length) s.freq = active.a.length ? 'a' : 'q';
+    if (needsReport && !active[s.freq].length) s.freq = active.a.length ? 'a' : 'q';
     if (page === 'compare') {
       const all = [active,other,...others];
       if (!all.every(c=>c[s.freq].length) && all.every(c=>c.a.length)) s.freq = 'a';
@@ -1164,7 +1181,7 @@ async function navigate() {
       if (!(s.freq === 'q' ? [4, 8, 12] : [3, 5, 10]).includes(s.range)) s.range = 0;
     } else if (
       !(s.freq === 'q' ? [4, 8, 12] : [3, 5, 7, 10]).includes(s.range) ||
-      s.range >= active[s.freq].length
+      !needsReport || s.range >= active[s.freq].length
     )
       s.range = 0;
     if (page === 'company') {
@@ -1694,6 +1711,7 @@ let index;
 try {
   index = await read('index');
   rows = index.items.map(prepare);
+  reviewCompanies = rows.filter(c => unitReviewNote(c.id));
   byId = Object.assign(Object.create(null), Object.fromEntries(rows.map((c) => [c.id, c])));
   try {
     if (sessionStorage.getItem('returnSaved')) {

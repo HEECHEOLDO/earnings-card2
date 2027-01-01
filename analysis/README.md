@@ -31,6 +31,8 @@ python3 -I hosting/early.py ..
 python3 -I hosting/industries.py ..
 python3 -I tests/source.py ..
 node tests/profit.mjs ..
+node tests/unit-review.mjs
+node tests/market-links.mjs
 for t in model board indicators history insights overview overview-values history-controls comparison-dom research-dom chart-view dialog-focus loading-state read-retry sync-label touch-targets; do
   node "tests/$t.mjs" .. ..
 done
@@ -49,6 +51,8 @@ python3 -I tools/validate_data.py
 node tools/check_earnings.js
 python3 -I tools/check_parallel.py
 ```
+
+`tests/unit-review.mjs`는 랭킹의 종목·시점과 기업별 원천 실적을 대조한다. 연속 두 결산의 양수 매출과 자산이 같은 방향으로 모두 50배 이상 변한 경우 단위 검토 후보로 기록한다. 이는 점검용 기준이며 합병 등 정상 사유가 있을 수 있다. inspect가 비어 있지 않으면 원문과 단위부터 확인한다. 후보를 자동으로 숨기거나 환산하지 않는다.
 
 수정한 파일만 지정해 커밋한다. `check_parallel.py`에서 main 선행을 알리면 차이를 검토하고 리베이스 직전 다시 실행한다. 경합이 있으면 양쪽 변경을 보존하고 해결한다. 새 기준에서 관련 시험을 다시 한다. 리베이스 전에는 루트 검사와 `sh analysis/check_release.sh` 양쪽의 출력을 확인한다. 공유 브랜치의 이력을 고쳐 쓰지 않는다. main이 앞섰다면 차이를 확인한 뒤 별도 작업 폴더에서 `git merge --no-edit origin/main`으로 원천 갱신을 통합한다. analysis-live가 앞섰다면 해당 변경도 먼저 통합한다. 충돌 해결 뒤 관련 검사를 다시 실행한다. 최종 푸시 직전에는 `sh analysis/check_release.sh && git push origin HEAD:analysis-live`를 승인된 변경에만 쓴다. 이 명령은 분석 원격의 조상 관계와 미커밋 변경을 확인한 뒤 마지막으로 루트 check_parallel을 실행한다. PR은 작업 브랜치를 일반 푸시하고 대상을 analysis-live로 지정한다. main에 분석 코드를 역병합하지 않는다.
 
@@ -73,6 +77,7 @@ python3 -I tools/check_parallel.py
 | 보완·교정 | `config/education.json` 또는 `analysis/config/education.json`, `config/reviewed_orders.json`, `config/reviewed_us.json`, 검사용 `config/reviewed_kr.json` |
 
 - 첫 화면은 빌드 시 로컬 체크아웃에서 선별한 스냅샷과 Sites 저장소의 검증된 갱신본을 같은 출처의 `/db/`로 받는다. Worker의 증분 갱신과 브라우저의 장기 이력·공식 종가·지수 보강은 `https://raw.githubusercontent.com/HEECHEOLDO/earnings-card2/`에서 공개 메타데이터와 지정된 리비전·지문을 확인한다. 카드용 GitHub Pages나 금융 API 키는 필요 없다. 한 번의 증분 처리에서 파일 8개와 기업 처리 예산 10개를 넘기지 않는다. 갱신이 보류되면 기존 스냅샷을 유지한다.
+- 국내 실적 중 공시 통화와 원화 환산 여부가 미확인인 글로벌에스엠(900070) 2016~2023년과 고스트스튜디오(950190) 2020~2021년의 연간 자료는 화면에서 보류한다. 원본과 /db/ 응답은 유지한다. 단위 검토는 `web/model.js`의 unitReviews에 기업·연도별로 명시한다. 과거 공시 단위와 원화 환산 근거, 정정된 원천 및 랭킹의 일치를 확인한 뒤 해당 기간을 해제하고 history·comparison-dom 검사를 갱신한다. 순위나 증감률의 크기로 통화 또는 금액을 추정하지 않는다.
 - 미국 실적의 `annual[].op`, `quarterly[].op`는 백만 달러 단위다. 회사 최상위 `op_kind`가 `pretax`이면 세전이익과 세전이익률로 표시한다. 명시된 과거 SEC 영업이익은 별도 계열이다. 다른 기준끼리 이익·이익률을 비교하지 않는다. 표시 기준이 바뀌는 증분 갱신은 검토와 새 빌드가 필요하다. SHC의 2025년 및 분기 op 결측은 막대와 이익률을 비운다. 포메탈은 생성된 실적을 정정표와 대조하며 화면에서 수치를 강제로 덮지 않는다.
 - `/#rank`의 시장 지수 연간 수익률은 연말 종가 기준으로 배당을 제외한다. 출처 목록과 연도별 종가 계산을 검증하며 새 자료를 확인할 수 없으면 배포 시점과 함께 내장본을 표시한다. 이 검사는 각 연도의 원문 시세를 독립 재수집하는 검증과 구별한다.
 
