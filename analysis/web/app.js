@@ -780,7 +780,22 @@ async function loadRanking(market) {
   if (!years.size) throw Error('기업별 실적 자료 없음');
   rankMarkets.set(market, years);
 }
+// Keep the reporting period separate from the annual index comparison.
+// Replace the current entry so changing a selector never fills the Back stack.
+function rankPeriods() {
+  const [path, opts] = location.hash.split('?');
+  if (path !== '#rank' || state.page !== 'rank') return;
+  const q = new URLSearchParams(opts);
+  if (q.has('freq')) q.set('freq', state.freq);
+  if (q.has('year')) q.set('year', state.year);
+  if (state.indexYear) q.set('indexYear', state.indexYear);
+  else q.delete('indexYear');
+  const next = q.size ? path + '?' + q : path;
+  if (next !== location.hash) history.replaceState(history.state, '', next);
+}
 function ranking() {
+  const previous = $('#marketBook');
+  const ticket = request;
   const periods = rankMarkets.get(state.market);
   const quarters = [...periods.keys()].some((t) => t.includes('Q'));
   if (!quarters) state.freq = 'a';
@@ -824,7 +839,19 @@ function ranking() {
      <button class="btn" data-do="favorites" aria-pressed="${state.onlyStars}">${icon('Star', 15)}관심만</button></div>
     ${screenControls(state.tests, state.freq)}
     <div id="rankPicker"></div><div id="rankRows"></div></section>`;
-  mountMarket($('#marketBook'));
+  rankPeriods();
+  const box = $('#marketBook');
+  if (previous?.dataset.ticket === String(ticket)) {
+    // Reuse the chart, including an in-flight request, when only filters change.
+    box.replaceWith(previous);
+  } else {
+    box.dataset.ticket = String(ticket);
+    mountMarket(box, state.indexYear, year => {
+      if (ticket !== request || !box.isConnected) return;
+      state.indexYear = year;
+      rankPeriods();
+    });
+  }
   rankRows();
 }
 function rankRows() {
@@ -1012,6 +1039,7 @@ function sync() {
     if (s.tests.length) q.set('tests', s.tests.join(','));
     if (s.onlyStars) q.set('favorites', '1');
     q.set('year', s.year);
+    if (s.indexYear) q.set('indexYear', s.indexYear);
   }
   const route =
     s.page === 'company' ? url(active.id) : s.page === 'compare' ? [url(active.id, second.id), ...s.more].join('/') : '#' + s.page;
@@ -1101,6 +1129,7 @@ async function navigate() {
     range: Number(params.get('range') ?? 0),
     market: Object.hasOwn(kinds, params.get('market')) ? params.get('market') : 'KR',
     year: params.get('year') || String(new Date().getFullYear() - 1),
+    indexYear: page === 'rank' && /^(19|20)\d{2}$/.test(params.get('indexYear')) ? params.get('indexYear') : '',
     sort: ['low', 'yoy'].includes(params.get('sort')) ? params.get('sort') : 'high',
     search: page === 'rank' ? history.state?.filter || '' : '',
     onlyStars: params.get('favorites') === '1',
@@ -1642,6 +1671,7 @@ document.addEventListener('click', async (e) => {
         keys: state.keys[0],
         sort: state.sort,
       });
+      if (state.indexYear) q.set('indexYear', state.indexYear);
       if (state.onlyStars) q.set('favorites', '1');
       if (state.tests.length) q.set('tests', state.tests.join(','));
       jump('#rank?' + q);

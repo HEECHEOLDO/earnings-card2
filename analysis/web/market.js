@@ -55,12 +55,22 @@ export function marketRows(book, year) {
   }).join('');
 }
 
-export function mountMarket(box) {
+export function mountMarket(box, selected = '', onYear = () => {}) {
   if (!box) return;
   box.ontoggle = async () => {
-    if (!box.open || box.dataset.loading) return;
-    box.dataset.loading = '1';
+    if (!box.isConnected) return;
+    if (!box.open) {
+      onYear('');
+      return;
+    }
     const body = box.querySelector('div');
+    const existing = body.querySelector('select');
+    if (existing) {
+      onYear(existing.value || selected);
+      return;
+    }
+    if (box.dataset.loading) return;
+    box.dataset.loading = '1';
     body.textContent = '지수 수익률 확인 중…';
     try {
       let book, cached = false;
@@ -73,16 +83,24 @@ export function mountMarket(box) {
       }
       const years = indexYears(book);
       if (!box.isConnected) return;
+      const missing = selected && !years.includes(selected);
       body.innerHTML = '<label>비교 연도 <select aria-label="지수 수익률 연도">'+
+        (missing ? '<option disabled value="">'+esc(selected)+'년 자료 없음</option>' : '')+
         years.map(y=>'<option value="'+y+'">'+y+'년'+(y===book.updated.slice(0,4)?' 연초 이후':'')+'</option>').join('')+'</select></label>'+
         '<ol aria-live="polite"></ol><p class="notice">전년 말 대비 종가 · 배당 제외 · 자료가 있는 지수만 표시 · '+
         (cached ? '배포 당시 자료 ' : '자료 갱신 ')+esc(book.updated)+'</p>';
       const picker = body.querySelector('select');
-      picker.onchange = () => { body.querySelector('ol').innerHTML = marketRows(book, picker.value); };
+      picker.value = missing ? '' : selected || years[0];
+      picker.onchange = () => {
+        if (!box.isConnected) return;
+        body.querySelector('ol').innerHTML = picker.value ? marketRows(book, picker.value) : '';
+        if (box.open) onYear(picker.value || selected);
+      };
       picker.onchange();
     } catch {
       delete box.dataset.loading;
       body.textContent = '자료를 확인하지 못했습니다. 닫았다가 다시 열어 주세요.';
     }
   };
+  if (selected) box.open = true;
 }
