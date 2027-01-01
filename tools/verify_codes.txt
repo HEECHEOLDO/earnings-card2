@@ -1,10 +1,6 @@
-url|https://stooq.com/q/d/l/?s=^spx&i=m
-url|https://stooq.com/q/d/l/?s=^hsi&i=m
-url|https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM
-url|https://fred.stlouisfed.org/graph/fredgraph.csv?id=NIKKEI225
-url|https://api.stock.naver.com/index/.INX/price?page=1&pageSize=5
-url|https://api.stock.naver.com/chart/foreign/index/.INX?periodType=month&range=10y
-url|https://api.stock.naver.com/chart/foreign/index/.INX/month?startDateTime=201501010000&endDateTime=202612310000
-url|https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=30y&interval=1mo
-url|https://query1.finance.yahoo.com/v8/finance/chart/000001.SS?range=30y&interval=1mo
-url|https://api.finance.naver.com/siseJson.naver?symbol=KOSPI&requestType=1&startTime=19950101&endTime=19950110&timeframe=day
+url|https://query1.finance.yahoo.com/v8/finance/chart/%5EKS200?range=40y&interval=1mo
+url|https://query1.finance.yahoo.com/v8/finance/chart/%5ERUT?range=40y&interval=1mo
+url|https://api.stock.naver.com/chart/foreign/index/.RUT/month?startDateTime=202001010000&endDateTime=202612312359
+url|https://api.stock.naver.com/index/.RUT/basic
+url|https://api.stock.naver.com/chart/foreign/index/.INX/month?startDateTime=199501010000&endDateTime=201012312359
+url|https://api.stock.naver.com/chart/foreign/index/.INX/month?startDateTime=199501010000&endDateTime=202612312359
