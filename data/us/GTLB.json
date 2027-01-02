@@ -1,0 +1,181 @@
+{
+ "name": "GTLB",
+ "split_adjusted": true,
+ "restated_from": null,
+ "legal_name": "GITLAB INC.",
+ "code": "GTLB",
+ "cik": [
+  "0001653482"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 1,
+ "updated": "2027-01-02",
+ "annual": [
+  {
+   "p": 2020,
+   "rev": 81.2,
+   "op": -128.4,
+   "ni": -130.7,
+   "assets": null,
+   "liab": null,
+   "equity": -134.7,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 152.2,
+   "op": -213.9,
+   "ni": -192.2,
+   "assets": 362.6,
+   "liab": 168.9,
+   "equity": -231.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 252.7,
+   "op": -129.0,
+   "ni": -155.1,
+   "assets": 1091.4,
+   "liab": 292.2,
+   "equity": 790.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 424.3,
+   "op": -211.4,
+   "ni": -173.4,
+   "assets": 1169.2,
+   "liab": 344.5,
+   "equity": 814.5,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 579.9,
+   "op": -187.4,
+   "ni": -425.7,
+   "assets": 1321.4,
+   "liab": 715.0,
+   "equity": 606.4,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 759.2,
+   "op": -142.7,
+   "ni": -6.3,
+   "assets": 1399.3,
+   "liab": 578.0,
+   "equity": 821.3,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 955.2,
+   "op": -70.5,
+   "ni": -56.0,
+   "assets": 1722.7,
+   "liab": 686.5,
+   "equity": 1036.2,
+   "dps": null,
+   "payout": null,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 182.6,
+   "op": -41.0,
+   "ni": 12.9
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 196.0,
+   "op": -28.7,
+   "ni": 29.1
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 211.4,
+   "op": -19.3,
+   "ni": 6.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 214.5,
+   "op": -34.6,
+   "ni": -35.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 236.0,
+   "op": -18.4,
+   "ni": -9.2
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 244.4,
+   "op": -12.4,
+   "ni": -8.3
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 260.4,
+   "op": -5.2,
+   "ni": -2.6
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 264.2,
+   "op": -15.7,
+   "ni": -5.0
+  },
+  {
+   "y": 2027,
+   "q": 2,
+   "rev": 286.3,
+   "op": -56.9,
+   "ni": -36.8
+  },
+  {
+   "y": 2027,
+   "q": 3,
+   "rev": 293.6,
+   "op": -41.1,
+   "ni": -19.5
+  }
+ ]
+}

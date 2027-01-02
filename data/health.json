@@ -1,23 +1,13 @@
 {
- "checked": "2027-01-01 22:37",
- "status": "bad",
+ "checked": "2027-01-02 14:52",
+ "status": "warn",
  "sources": [
-  {
-   "key": "wd_collect_coins.yml",
-   "name": "자동 수집 collect_coins.yml",
-   "page": "",
-   "last": "2027-01-01",
-   "days": null,
-   "status": "bad",
-   "msg": "다시 돌려도 안 됨 — 예약 실행 빠짐 (01-01 09:17 UTC 예정)",
-   "note": ""
-  },
   {
    "key": "kr",
    "name": "국내 실적",
    "page": "index.html",
    "last": "2027-01-01",
-   "days": 0,
+   "days": 1,
    "status": "warn",
    "msg": "음수 배당금·배당수익률 보류 1개 (153360) · 새 공시 2건 반영 안 됨",
    "note": "3,046곳 · 공시 매출 대조 70개 · 분기 합과 연간 기준 차이 확인"
@@ -26,17 +16,17 @@
    "key": "us",
    "name": "해외 실적",
    "page": "us.html",
-   "last": "2027-01-01",
+   "last": "2027-01-02",
    "days": 0,
    "status": "ok",
    "msg": "정상",
-   "note": "1,507종목"
+   "note": "1,510종목"
   },
   {
    "key": "unlisted",
    "name": "비상장 실적 (정기보고서)",
    "page": "unlisted.html",
-   "last": "2027-01-01",
+   "last": "2027-01-02",
    "days": 0,
    "status": "ok",
    "msg": "정상",
@@ -46,7 +36,7 @@
    "key": "audit",
    "name": "비상장 실적 (감사보고서)",
    "page": "unlisted.html",
-   "last": "2027-01-01",
+   "last": "2027-01-02",
    "days": 0,
    "status": "ok",
    "msg": "정상",
@@ -56,7 +46,7 @@
    "key": "holders",
    "name": "주주 현황",
    "page": "holders.html",
-   "last": "2027-01-01",
+   "last": "2027-01-02",
    "days": 0,
    "status": "ok",
    "msg": "정상",
@@ -66,17 +56,17 @@
    "key": "returns",
    "name": "연간 수익률",
    "page": "returns.html",
-   "last": "2027-01-01",
+   "last": "2027-01-02",
    "days": 0,
    "status": "warn",
    "msg": "차트와 방향 반대 또는 10%p 초과 차이 검토 1개 (263860) · 국내 수익률이 일봉보다 늦음 1곳 (0164H0)",
-   "note": "국내 3,089 · 해외 713종목"
+   "note": "국내 3,089 · 해외 714종목"
   },
   {
    "key": "buy_us",
    "name": "그때 샀다면 (해외 주가)",
    "page": "buy.html",
-   "last": "2027-01-01",
+   "last": "2027-01-02",
    "days": 0,
    "status": "ok",
    "msg": "정상",
@@ -86,7 +76,7 @@
    "key": "mcap",
    "name": "시가총액",
    "page": "mcap.html",
-   "last": "2027-01-01",
+   "last": "2027-01-02",
    "days": 0,
    "status": "ok",
    "msg": "정상",
@@ -96,7 +86,7 @@
    "key": "mcap_us",
    "name": "미국 시가총액",
    "page": "mcap.html",
-   "last": "2027-01-01",
+   "last": "2027-01-02",
    "days": 0,
    "status": "ok",
    "msg": "정상",
@@ -107,7 +97,7 @@
    "name": "시총 순위",
    "page": "rank.html",
    "last": "2026-12-29",
-   "days": 3,
+   "days": 4,
    "status": "ok",
    "msg": "정상",
    "note": "국내 공공데이터 기준 · 화면은 더 최신인 시총 자료 사용 가능"
@@ -116,7 +106,7 @@
    "key": "fx",
    "name": "환율",
    "page": "buy.html",
-   "last": "2027-01-01",
+   "last": "2027-01-02",
    "days": 0,
    "status": "ok",
    "msg": "정상",
@@ -126,7 +116,7 @@
    "key": "guru",
    "name": "포트폴리오 (13F)",
    "page": "guru.html",
-   "last": "2027-01-01",
+   "last": "2027-01-02",
    "days": 0,
    "status": "ok",
    "msg": "정상",
@@ -137,7 +127,7 @@
    "name": "국내 주가 (주가 탭)",
    "page": "price.html",
    "last": "2026-12-30",
-   "days": 2,
+   "days": 3,
    "status": "warn",
    "msg": "국내 일봉이 수익률보다 늦음 3곳 (002410, 210120, 448900) · 국내 거래 여부 확인 필요 1곳 (080420)",
    "note": "상장폐지 공시 확인 8개 · 과거 시세 보존"
@@ -147,7 +137,7 @@
    "name": "미국 주가 (주가 탭)",
    "page": "price.html",
    "last": "2026-12-31",
-   "days": 1,
+   "days": 2,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -157,7 +147,7 @@
    "name": "미국 지수",
    "page": "price.html",
    "last": "2026-12-31",
-   "days": 1,
+   "days": 2,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -174,7 +164,7 @@
   }
  ],
  "filings": {
-  "filings": 69,
+  "filings": 65,
   "partial": false,
   "late": [],
   "missing": [
@@ -184,7 +174,7 @@
     "code": "017250",
     "report": "사업보고서 (2026.09)",
     "filed": "2026-12-16",
-    "days": 16,
+    "days": 17,
     "last": "2026-12-17"
    },
    {
@@ -193,13 +183,13 @@
     "code": "003610",
     "report": "사업보고서 (2026.09)",
     "filed": "2026-12-22",
-    "days": 10,
+    "days": 11,
     "last": "2026-12-23"
    }
   ],
   "calls": 1
  },
- "filings_checked": "2027-01-01 15:34",
+ "filings_checked": "2027-01-02 14:52",
  "market_dates": {
   "KR": {
    "reference": "2026-12-30",
@@ -2218,8 +2208,8 @@
   "US": {
    "reference": "2026-12-31",
    "counts": {
-    "aligned": 710,
-    "chart_only": 970,
+    "aligned": 711,
+    "chart_only": 969,
     "chart_only_review": 23,
     "closed": 1,
     "returns_only": 2

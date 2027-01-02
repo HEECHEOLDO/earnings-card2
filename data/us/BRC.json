@@ -1,0 +1,220 @@
+{
+ "name": "BRC",
+ "split_adjusted": false,
+ "restated_from": null,
+ "legal_name": "BRADY CORP",
+ "code": "BRC",
+ "cik": [
+  "0000746598"
+ ],
+ "market": "미국",
+ "currency": "USD",
+ "unit": "백만달러",
+ "fiscal": true,
+ "fye": 7,
+ "updated": "2027-01-02",
+ "annual": [
+  {
+   "p": 2017,
+   "rev": 1113.3,
+   "op": 131.0,
+   "ni": 95.6,
+   "assets": 1050.2,
+   "liab": 350.1,
+   "equity": 700.1,
+   "dps": null,
+   "payout": 43.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2018,
+   "rev": 1173.9,
+   "op": 152.7,
+   "ni": 91.1,
+   "assets": 1056.9,
+   "liab": 304.8,
+   "equity": 700.1,
+   "dps": null,
+   "payout": 47.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2019,
+   "rev": 1160.6,
+   "op": 162.4,
+   "ni": 131.3,
+   "assets": 1157.3,
+   "liab": 306.5,
+   "equity": 700.1,
+   "dps": null,
+   "payout": 34.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2020,
+   "rev": 1081.3,
+   "op": 138.0,
+   "ni": 112.4,
+   "assets": 1142.5,
+   "liab": 279.4,
+   "equity": 752.1,
+   "dps": null,
+   "payout": 40.7,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2021,
+   "rev": 1144.7,
+   "op": 167.1,
+   "ni": 129.7,
+   "assets": 1377.8,
+   "liab": 414.7,
+   "equity": 963.0,
+   "dps": null,
+   "payout": 35.3,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2022,
+   "rev": 1302.1,
+   "op": 193.0,
+   "ni": 150.0,
+   "assets": 1367.3,
+   "liab": 456.0,
+   "equity": 911.3,
+   "dps": null,
+   "payout": 30.6,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2023,
+   "rev": 1331.9,
+   "op": 225.2,
+   "ni": 174.9,
+   "assets": 1389.3,
+   "liab": 398.3,
+   "equity": 990.9,
+   "dps": null,
+   "payout": 26.0,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2024,
+   "rev": 1341.4,
+   "op": 243.4,
+   "ni": 197.2,
+   "assets": 1515.6,
+   "liab": 448.9,
+   "equity": 1066.7,
+   "dps": null,
+   "payout": 22.8,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2025,
+   "rev": 1513.6,
+   "op": 236.6,
+   "ni": 189.3,
+   "assets": 1734.3,
+   "liab": 542.0,
+   "equity": 1192.2,
+   "dps": null,
+   "payout": 24.1,
+   "yield": null,
+   "dps_adj": null
+  },
+  {
+   "p": 2026,
+   "rev": 1661.6,
+   "op": 263.5,
+   "ni": 205.4,
+   "assets": 1851.9,
+   "liab": 494.4,
+   "equity": 1357.6,
+   "dps": null,
+   "payout": 22.5,
+   "yield": null,
+   "dps_adj": null
+  }
+ ],
+ "quarterly": [
+  {
+   "y": 2024,
+   "q": 4,
+   "rev": 343.4,
+   "op": 66.2,
+   "ni": 55.5
+  },
+  {
+   "y": 2025,
+   "q": 1,
+   "rev": 377.1,
+   "op": 58.9,
+   "ni": 46.8
+  },
+  {
+   "y": 2025,
+   "q": 2,
+   "rev": 356.7,
+   "op": 51.2,
+   "ni": 40.3
+  },
+  {
+   "y": 2025,
+   "q": 3,
+   "rev": 382.6,
+   "op": 67.2,
+   "ni": 52.3
+  },
+  {
+   "y": 2025,
+   "q": 4,
+   "rev": 397.3,
+   "op": 59.3,
+   "ni": 49.9
+  },
+  {
+   "y": 2026,
+   "q": 1,
+   "rev": 405.3,
+   "op": 68.0,
+   "ni": 53.9
+  },
+  {
+   "y": 2026,
+   "q": 2,
+   "rev": 384.1,
+   "op": 62.2,
+   "ni": 48.1
+  },
+  {
+   "y": 2026,
+   "q": 3,
+   "rev": 435.2,
+   "op": 73.2,
+   "ni": 57.8
+  },
+  {
+   "y": 2026,
+   "q": 4,
+   "rev": 436.9,
+   "op": 60.1,
+   "ni": 45.6
+  },
+  {
+   "y": 2027,
+   "q": 1,
+   "rev": 726.4,
+   "op": 56.1,
+   "ni": 59.0
+  }
+ ]
+}
