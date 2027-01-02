@@ -26,6 +26,31 @@ class KoreanSession(unittest.TestCase):
                            ('2026-12-20T16:00', '2026-12-18')]:
             self.assertEqual(closed_day(datetime.fromisoformat(stamp)).isoformat(), day)
 
+    def test_new_year_anchor(self):
+        # 2027-01-01 실행은 기준일이 신정(휴장)이라 n년 전 1월에는 그 날짜 이전 거래일이 없다.
+        # 2027-01-01 07:29 수집에서 3,089종목 모두 '기준점 없음'이 됐다 — 직전 달 마지막 거래일을 써야 한다.
+        from datetime import timedelta
+        rows, day = [], date(2005, 1, 3)
+        while day <= date(2026, 12, 30):
+            if day.weekday() < 5 and (day.month, day.day) not in ((1, 1), (12, 31)):
+                rows.append((day.strftime('%Y%m%d'), 1000 + day.year))
+            day += timedelta(days=1)
+
+        def fake(code, start, end, frame):
+            return [r for r in rows if start <= r[0] <= end] or None, None
+
+        with patch.object(anchor, 'naver_rows', fake), patch.object(anchor, 'actions', lambda: {}):
+            got, bad, why = anchor.kr_one('005930', date(2027, 1, 1), {})
+        self.assertIsNone(why)
+        self.assertEqual(bad, [])
+        self.assertEqual(got['now'], {'d': '2026-12-30', 'v': 3026})
+        self.assertEqual(got['1'], {'d': '2025-12-30', 'v': 3025})
+        self.assertEqual(got['20'], {'d': '2006-12-29', 'v': 3006})
+        with patch.object(anchor, 'naver_rows', fake), patch.object(anchor, 'actions', lambda: {}):
+            mid, _, _ = anchor.kr_one('005930', date(2026, 12, 30), {})
+        self.assertEqual({k: v for k, v in mid.items() if k != 'now'},
+                         {k: v for k, v in got.items() if k != 'now'})
+
     def test_both_collectors_filter_input(self):
         # 427f5c0f의 삼성전자 일봉. 24일 행은 당일 장 마감 전 게시됐다.
         daily = [['날짜'], ['20261222', 0, 0, 0, 178900],
