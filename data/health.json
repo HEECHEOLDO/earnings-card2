@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02 07:29",
+ "checked": "2027-01-02 09:28",
  "status": "warn",
  "sources": [
   {
@@ -16,11 +16,11 @@
    "key": "us",
    "name": "해외 실적",
    "page": "us.html",
-   "last": "2027-01-01",
-   "days": 1,
+   "last": "2027-01-02",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
-   "note": "1,507종목"
+   "note": "1,510종목"
   },
   {
    "key": "unlisted",
@@ -46,8 +46,8 @@
    "key": "holders",
    "name": "주주 현황",
    "page": "holders.html",
-   "last": "2027-01-01",
-   "days": 1,
+   "last": "2027-01-02",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -56,8 +56,8 @@
    "key": "returns",
    "name": "연간 수익률",
    "page": "returns.html",
-   "last": "2027-01-01",
-   "days": 1,
+   "last": "2027-01-02",
+   "days": 0,
    "status": "warn",
    "msg": "차트와 방향 반대 또는 10%p 초과 차이 검토 1개 (263860) · 국내 수익률이 일봉보다 늦음 1곳 (0164H0)",
    "note": "국내 3,089 · 해외 713종목"
@@ -66,8 +66,8 @@
    "key": "buy_us",
    "name": "그때 샀다면 (해외 주가)",
    "page": "buy.html",
-   "last": "2027-01-01",
-   "days": 1,
+   "last": "2027-01-02",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -86,8 +86,8 @@
    "key": "mcap_us",
    "name": "미국 시가총액",
    "page": "mcap.html",
-   "last": "2027-01-01",
-   "days": 1,
+   "last": "2027-01-02",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -106,8 +106,8 @@
    "key": "fx",
    "name": "환율",
    "page": "buy.html",
-   "last": "2027-01-01",
-   "days": 1,
+   "last": "2027-01-02",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": ""
@@ -116,8 +116,8 @@
    "key": "guru",
    "name": "포트폴리오 (13F)",
    "page": "guru.html",
-   "last": "2027-01-01",
-   "days": 1,
+   "last": "2027-01-02",
+   "days": 0,
    "status": "ok",
    "msg": "정상",
    "note": ""
