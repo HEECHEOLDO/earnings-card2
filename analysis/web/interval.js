@@ -9,7 +9,10 @@ export function intervalDelta(rows, kind, independent = false) {
   if (rows.some((r,i) => i && (r.t <= rows[i-1].t || r.t.length !== first.t.length)))
     return { reason: '기간 확인 필요' };
   const bases = new Set(rows.map(r => r.basis || ''));
-  if (!independent && bases.size > 1) return { reason: '회계 기준 차이' };
+  if (!independent && bases.size > 1) {
+    const incomplete = bases.size === 2 && bases.has('');
+    return { reason: incomplete ? '기준 일부 미확인' : '회계 기준 차이' };
+  }
   const delta = last.amount - first.amount;
   if (!valid(delta)) return { reason: '수치 확인 필요' };
   const rate = kind !== '%' && first.amount > 0 ? delta / first.amount * 100 : null;

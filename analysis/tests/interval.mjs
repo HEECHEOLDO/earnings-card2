@@ -6,7 +6,7 @@ import { valid, consecutive, value, prepare } from '../web/model.js';
 import { intervalBand } from '../web/charts.js';
 
 const db = key => JSON.parse(fs.readFileSync('web/db/'+key+'.json'));
-const counts = { companies:0, total:0, blocked:0, zero:0, negative:0, pct:0, rates:0, gaps:0, zeroEnd:0 };
+const counts = { companies:0, total:0, blocked:0, missingBasis:0, zero:0, negative:0, pct:0, rates:0, gaps:0, zeroEnd:0 };
 const close = (v,w) => assert.ok(valid(v) && Math.abs(v-w) < 1e-8 * Math.max(1, Math.abs(w)));
 for (const c of db('index').items) {
   const company = prepare({...c,...db('co/'+c.k)});
@@ -26,6 +26,9 @@ for (const c of db('index').items) {
         counts.total++;
         if (rows.some(r => (r.basis || '') !== (a.basis || ''))) {
           counts.blocked++;
+          const known = new Set(rows.map(r=>r.basis).filter(Boolean));
+          if (known.size === 1) counts.missingBasis++;
+          assert.equal(out.reason, known.size === 1 ? '기준 일부 미확인' : '회계 기준 차이');
           assert.equal(out.delta,undefined);
           assert.equal(out.rate,undefined);
           continue;
@@ -54,3 +57,44 @@ assert.equal(bounds(['2022','2023'],'2022_2023#'),null);
 assert.equal(intervalBand(null,i=>i,0,10),'');
 assert.equal(intervalBand([2,1],i=>i,0,10),'');
 console.log(JSON.stringify(counts));
+
+// An older comparative in a later filing must not overwrite a different original receipt.
+const {series,timeline} = await import('../web/history.js');
+const early = db('early');
+const archive = { otherReceipt:0, matchedFields:0, extendedSales:0, unclear:0, comparable:0 };
+for (const c of db('index').items) {
+  if (!early[c.id]) continue;
+  const firm = prepare({...c,...db('co/'+c.k),early:early[c.id]});
+  const history = series(firm,'a').data;
+  const records = new Map(history.map(r=>[r.t,r]));
+  for (const row of early[c.id][1]) {
+    const rec = records.get(row.t.slice(0,4));
+    assert.ok(rec && rec.t<firm.a[0].t);
+    if (row.ref !== rec.ref) {
+      const original = series({...firm,early:undefined},'a').data.find(r=>r.t===rec.t);
+      assert.equal(original?.ref,rec.ref);
+      for (const key of Object.keys(row.values)) assert.equal(rec[key],original[key]);
+      archive.otherReceipt++;
+      continue;
+    }
+    for (const [k,v] of Object.entries(row.values)) {
+      const tag = k==='op' && c.op_kind==='pretax' ? 'filedOperating' : k;
+      close(rec[tag],v/(firm.market==='US'?1e6:1e8));
+      archive.matchedFields++;
+    }
+  }
+  const [,plots] = timeline(firm,{histFreq:'a',histYears:'0',measure:'rev'},{sel:()=>'',segment:()=>''});
+  const plot = plots[0];
+  if (plot?.items[0].key!=='rev' || plot.data[0].t>=firm.a[0].t || plot.data.length<2) continue;
+  archive.extendedSales++;
+  const out = intervalDelta(plot.data.map(r=>({...r,amount:r.rev})),'money');
+  const known = new Set(plot.data.map(r=>r.basis||''));
+  if (known.size>1) {
+    assert.ok(out.reason && out.delta===undefined && out.rate===undefined);
+    archive.unclear++;
+  } else {
+    close(out.delta,plot.data.at(-1).rev - plot.data[0].rev);
+    archive.comparable++;
+  }
+}
+console.log(JSON.stringify(archive));
