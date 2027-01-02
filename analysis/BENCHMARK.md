@@ -69,3 +69,10 @@ FnGuide의 [기업 페이지](https://comp.fnguide.com/SVO2/ASP/SVD_Main.asp?pGB
 | [TradingView 비교 가이드](https://www.tradingview.com/support/solutions/43000543053-compare-see-how-symbols-perform-side-by-side/) | 종목 추가와 동일 기준 비율 비교 | 검색 결과에서 최대 5곳을 고른다. 원화·달러 기업을 함께 고르면 첫 기간 대비 매출 변화율로 연다. 주가 수익률이나 환산 금액을 뜻하지 않는다. |
 
 검색 결과에 기업명만 보면 검색 이유를 알기 어려운 경우가 있었다. 예를 들어 ‘공인중개사’는 에듀윌의 관련어다. 일치한 메타데이터만 기업명 아래에 추가했다. 기업명과 코드의 직접 일치가 우선이다. 공개 HTML에 접근할 수 없었던 MarketWatch 스크리너는 이번 비교 근거에서 제외했다.
+
+## 2027년 1월 2일 · 원하는 두 시점의 변화 읽기
+
+- [TradingView의 비교 도움말](https://www.tradingview.com/support/solutions/43000543053-compare-see-how-symbols-perform-side-by-side/)에서 첫 표시점이 바뀔 때 비율의 기준도 달라지는 동작을 확인했다. 돈굴돈굴에서는 차트 전체의 첫 기간, 사용자가 조회 중인 한 시점, 따로 고정한 두 시점을 구별한다. 두 시점의 증감은 표시용으로 환산한 차트 좌표를 거치지 않고 각 회사의 실적 원값으로 계산한다.
+- [세인트루이스 연은 FRED의 GDP 화면](https://fred.stlouisfed.org/series/GDP)은 단위와 주기, 다른 변환 방식 및 고정한 시간 범위를 구별한다. 장기 추이에서는 연간과 분기를 구분하고 실제 저장된 두 금액을 함께 표시한다. 이익률처럼 두 값이 이미 백분율이면 차이는 %p로 읽는다.
+- 기존 [버틀러와 Npay 증권 조사](#2027년-1월-2일--기업-검색에서-비교까지)에서 확인한 기업 탐색 흐름과 이어지도록 비교 목록과 검색 방법은 그대로 뒀다.
+- 이번 조사에서 Stock Analysis와 Highcharts 범위 선택 안내, OECD 자료 페이지는 접근이 거절돼 근거에서 제외했다. 공개 도움말과 공개 페이지 문구만 확인했다.

@@ -1,6 +1,6 @@
 import { bridgePanel, filing, updateHorizon } from './insights.js';
 import { highlights } from './overview.js';
-import { colors, esc, dot, pt } from './charts.js';
+import { colors, esc, dot, pt, intervalBand, trackPointer } from './charts.js';
 import { label as fieldLabel, value, valid, digits, previous, unit, consecutive, scale, money } from './model.js';
 const ratio = (n, d, m = 100) => (valid(n) && valid(d) && d > 0 ? (n / d) * m : null);
 const compact = (d) =>
@@ -352,6 +352,7 @@ export function paint(box, c, b, inspect) {
   const y = (v, a) => start + ((bottom - start) * (a.ticks[0] - v / a.f)) / (a.ticks[0] - a.ticks.at(-1));
   let out =
     '<svg font-size="' + font + '" viewBox="0 0 ' + width + ' ' + h + '" width="' + width + '" height="' + h + '" aria-hidden="true">';
+  out += intervalBand(b.interval,pos,top,bottom);
   sides.forEach((a, i) => {
     const anchor = i ? 'start' : 'end',
       x = i ? right + 5 : left - 5;
@@ -473,7 +474,9 @@ export function paint(box, c, b, inspect) {
     top +
     '" y2="' +
     bottom +
-    '" stroke="var(--sub)" stroke-dasharray="2 3" opacity=".55"/></svg>';
+    '" stroke="var(--sub)" stroke-dasharray="2 3" opacity=".55"/>' +
+    (b.compareRows ? '<circle class="cursorPoint" fill="' + b.items[0].color +
+      '" r="5" stroke="var(--panel)" stroke-width="2" pointer-events="none"/>' : '') + '</svg>';
   const controls = box.parentNode.querySelector('.timeStep');
   const slider = box.parentNode.querySelector('.histScrub input');
   const comparison = box.parentNode.querySelector('.histChange');
@@ -503,6 +506,11 @@ export function paint(box, c, b, inspect) {
     const r = data[i],
       cursor = box.querySelector('.cursor');
     for (const p of ['x1', 'x2']) cursor.setAttribute(p, pos(i));
+    if (b.compareRows) {
+      const item = b.items[0], marker = box.querySelector('.cursorPoint');
+      marker.setAttribute('cx',pos(i));
+      marker.setAttribute('cy',y(r[item.key], axes[item.kind]));
+    }
     const values = b.items.map((s) =>
       '<span>' + dot(s.color) + esc(s.name) + ' <b>' + fmt(r, s, axes) + '</b></span>').join('');
     if (inspect) inspect(i, label(r), values, pos(i));
@@ -522,10 +530,10 @@ export function paint(box, c, b, inspect) {
   }
   const prior = data.findIndex((d) => d.t === (box.dataset.stamp || b.initial));
   show(prior < 0 ? N - 1 : prior);
-  box.onpointermove = box.onpointerdown = (e) =>
+  trackPointer(box, (e) =>
     show(
       Math.max(0, Math.min(N - 1, Math.floor((e.clientX - box.getBoundingClientRect().left - left) / step))),
-    );
+    ));
   box.onkeydown = (e) => {
     if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) {
       e.preventDefault();

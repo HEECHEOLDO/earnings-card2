@@ -4,7 +4,8 @@ import { peerPanel, industry, issuer, reference, filing } from './insights.js';
 import { timeline, extend } from './history.js';
 import { criteria, matchesCriteria, screenControls, filterCharts, indexCharts } from './overview.js';
 import { enableZoom } from './zoom.js';
-import { dashboard, observeBoard, marketChart } from './board.js';
+import { mountInterval } from './interval.js';
+import { dashboard, observeBoard, paint, marketChart } from './board.js';
 import { explore, filterTiles } from './explore.js';
 import { definitions, details, groupSeries, compareFields, groupFigures, periodValues, comparisonURL } from './finance.js';
 import {
@@ -385,6 +386,14 @@ function company(c) {
  <div class="foot"><span>돈굴돈굴 · ${c.market === 'US' ? 'SEC' : 'DART'} 실적 자료 · ${esc(c.updated)} 갱신</span>${button('sources', '기준과 출처 ' + icon('ExternalLink', 14))}</div>`;
   if (state.view === 'board' || state.view === 'history') {
     observer = observeBoard(c, config);
+    if (state.view === 'history' && config[0]?.compareRows) {
+      const first = config[0], item = first.items[0];
+      const box = $('.timeline .dual');
+      const records = first.data.map(r => ({t:r.t, amount:r[item.key], basis:r.basis, partial:r.partial}));
+      const group = {c, name:c.n, color:item.color, records, independent:item.key==='cap'};
+      if (box && first.data.length > 1) mountInterval(box.parentNode.querySelector('.timeStep'), first,
+        [group], records.map(r=>r.t), item.kind, item.name, state.span, rememberSpan, () => paint(box,c,first));
+    }
     if (state.view === 'history' && (!c.checked || Date.now() - c.checked > 600000) && !c.checking) {
       c.checking = true;
       if(!c.early) savedHistory(c);
@@ -767,6 +776,15 @@ function pair(a, b) {
         sync();
       },
     });
+    const groups = companies.map((c,i) => {
+      const data = new Map(c[state.freq].filter(r=>!r.partial).map(r=>[r.t,r]));
+      const records = times.map(t => ({t, amount:value(data.get(t), k), basis:data.get(t)?.basis}));
+      return {c, name:c.n, color:lines[i].color, records};
+    });
+    const plotBox = $('.plot'), current = graph;
+    mountInterval($('#periodSummary'), current, groups, times,
+      ['margin','debtRatio'].includes(k) ? '%' : 'money', label(a,k), state.span, rememberSpan,
+      () => plot(plotBox,current));
     $('.plot').setAttribute(
       'aria-label',
       '기업 비교 그래프. 좌우 방향키로 이동하고 Enter를 누르면 아래 비교표의 기간이 바뀝니다.',
@@ -1054,6 +1072,10 @@ function draw() {
   if (state.page === 'company' || state.page === 'compare')
     enableZoom(main, active, observer, graph, state.page === 'compare' ? second : null);
 }
+function rememberSpan(token) {
+  state.span = token;
+  sync();
+}
 function sync() {
   const s = state;
   const q = new URLSearchParams({
@@ -1083,6 +1105,7 @@ function sync() {
     q.set('hl', s.histLine ? '1' : '0');
     q.set('measure', s.measure);
   }
+  if (s.span && (s.page === 'compare' || (s.page === 'company' && s.view === 'history'))) q.set('span',s.span);
   if (s.page === 'compare' && s.inspect) q.set('inspect', s.inspect);
   if (s.page === 'compare' && s.through) q.set('through', s.through);
   if (s.page === 'rank') {
@@ -1159,6 +1182,7 @@ async function navigate() {
       (params.get('freq') === 'q' ? /^\d{4}Q[1-4]$/ : /^\d{4}$/).test(params.get('through') || '')
         ? params.get('through')
         : '',
+    span: /^\d{4}(?:Q[1-4])?_\d{4}(?:Q[1-4])?$/.test(params.get('span') || '') ? params.get('span') : '',
     histAt: /^\d{4}(Q[1-4])?$/.test(params.get('period')) ? params.get('period') : '',
     histFreq: params.get('hf') === 'q' ? 'q' : 'a',
     histYears: ['3', '5', '10', '20', '30'].includes(params.get('hy')) ? params.get('hy') : '0',
@@ -1537,6 +1561,7 @@ document.addEventListener('change', (e) => {
     $('[data-sel="boardAt"]')?.focus({ preventScroll: true });
     return;
   }
+  if (['measure','range','field'].includes(k)) state.span = '';
   if (k === 'measure') state.histAt = '';
   if (k === 'year') state.picks = [];
   if (k === 'field') {
@@ -1604,10 +1629,12 @@ document.addEventListener('click', async (e) => {
       $('.plot')?.scrollIntoView({block:'center'});
       return;
     case 'clearCutoff':
+      state.span = '';
       state.inspect = '';
       state.through = '';
       break;
     case 'fact':
+      state.span = '';
       state.keys = [v];
       state.growth = false;
       update();
@@ -1692,14 +1719,17 @@ document.addEventListener('click', async (e) => {
       $('#metricPanel')?.scrollIntoView({ block: 'start' });
       return;
     case 'histPick':
+      state.span = '';
       state.histAt = '';
       state.measure = v;
       break;
     case 'histFreq':
+      state.span = '';
       state.histAt = '';
       state.histFreq = v;
       break;
     case 'histYears':
+      state.span = '';
       state[k] = v;
       break;
     case 'histGraph':
@@ -1740,6 +1770,7 @@ document.addEventListener('click', async (e) => {
       state.freq = v === 'a' ? 'a' : 'q';
       break;
     case 'view':
+      state.span = '';
       if (state.view === 'board' && v === 'income') {
         state.freq = state.board === 'a' ? 'a' : 'q';
         if (!active[state.freq].length) state.freq = active.a.length ? 'a' : 'q';
@@ -1754,6 +1785,7 @@ document.addEventListener('click', async (e) => {
       state[k] = v === 'on';
       break;
     case 'freq':
+      state.span = '';
       state.unavailableFreq = '';
       state.inspect = '';
       state.picks = [];
@@ -1764,6 +1796,7 @@ document.addEventListener('click', async (e) => {
       state.range = 0;
       break;
     case 'metric':
+      state.span = '';
       state.growth = false;
       state.keys =
         state.page === 'company' && state.keys.length === 1 && state.keys[0] === v

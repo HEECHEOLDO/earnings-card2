@@ -29,7 +29,7 @@ def build(repo,out,project):
     for sub in ['.openai','dist/.openai']:(out/sub/'hosting.json').write_text(dumps(manifest)+'\n')
     ui={}
     types={'js':'application/javascript','css':'text/css','svg':'image/svg+xml','txt':'text/plain','html':'text/html'}
-    for name in ('market.js','insights.js','layout.js','app.js','overview.js','zoom.js','finance.js','charts.js','model.js','export.js','style.css','explore.js','board.js','official.js','dataset.js','history.js','Pretendard-LICENSE.txt','icons.svg','lucide-LICENSE.txt','guide.html','index.html'):
+    for name in ('interval.js','market.js','insights.js','layout.js','app.js','overview.js','zoom.js','finance.js','charts.js','model.js','export.js','style.css','explore.js','board.js','official.js','dataset.js','history.js','Pretendard-LICENSE.txt','icons.svg','lucide-LICENSE.txt','guide.html','index.html'):
         ui['/'+name]=[(web/name).read_text(),types[name.split('.')[-1]]]
     ui['/']=ui['/index.html']
     ui['/db/industry.json']=[dumps(industries(Path(sys.argv[4]) if len(sys.argv)>4 else repo)),'application/json']
