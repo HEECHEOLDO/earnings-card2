@@ -333,7 +333,8 @@ def kr_one(code, base, months):
     out, bad = {}, []
     # 빠른 길 (2026-11): 기간마다 한 번씩(7회) + 오늘 종가(1회) 부르던 것을, 20년 치 일별을 한 번에 받아 잘라 쓴다.
     # 하루 4시간 넘게 걸려 5시간 제한에 자주 걸렸다(취소). 응답이 잘렸다고 보이면 예전처럼 기간마다 따로 부른다.
-    s_all, _ = month_span(years_back(base, max(SPANS)))
+    # 가장 긴 기간의 직전 달부터 받는다 — 기준일이 달 첫 거래일보다 앞이면(신정 등) 직전 달 종가를 쓰기 때문.
+    s_all, _ = month_span(years_back(base, max(SPANS)).replace(day=1) - timedelta(days=1))
     allrows, _ = naver_rows(code, s_all, base.strftime("%Y%m%d"), "day")
     _last_rows[0] = None
     # 월말과 분할 검산은 원본끼리 수행한다. 카드용 기준점만 차트와 같은 단위로.
@@ -358,6 +359,11 @@ def kr_one(code, base, months):
         if not rows:
             continue                          # 상장 전이면 그 기간은 그냥 비운다
         hit = on_or_before(rows, tgt.strftime("%Y%m%d"))
+        if not hit:
+            # 기준일이 달 첫 거래일보다 앞이면(1월 1일 신정 등) 그 달에는 이전 거래일이 없다 — 직전 달 마지막 거래일.
+            prev = tgt.replace(day=1) - timedelta(days=1)
+            before, _ = window(*month_span(prev), prev.strftime("%Y%m"))
+            hit = on_or_before(before or [], tgt.strftime("%Y%m%d"))
         if not hit:
             continue
 
