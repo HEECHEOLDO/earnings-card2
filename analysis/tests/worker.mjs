@@ -32,6 +32,22 @@ const req = (file, options = {}, env = {}) =>
   worker.fetch(new Request(url + file, options), env, { waitUntil() {} });
 const index = await (await req('/db/index.json')).json();
 assert.ok(index.hosted);
+assert.match(index.version, /^[a-f0-9]{40}$/);
+const stateKey = 'facts/v8/base/' + index.version + '/state';
+// A catalog cached by a prior deployment may contain keys absent in this bundle.
+{
+  const saved = new Storage();
+  const previous = { ...index, version:'f'.repeat(40), items:index.items.slice(1) };
+  const stale = JSON.stringify({index: previous, retry: Date.now() + 600000});
+  await saved.put('facts/v8/state', stale);
+  await saved.put('facts/v8/base/' + previous.version + '/state', stale);
+  await saved.put(stateKey.replace(/state$/, 'lease'), JSON.stringify({until: Date.now()+600000}));
+  const response = await (await req('/db/index.json', {}, {BUCKET:saved})).json();
+  assert.deepEqual(response,index);
+  assert.deepEqual((await (await saved.get('facts/v8/state')).json()).index,previous);
+  assert.equal(await saved.get(stateKey), undefined);
+  console.log('직전 배포 색인 분리 및 복구용 상태 보존 통과');
+}
 for(const kind of ['industry','early']) {
   const reply=await req('/db/'+kind+'.json');
   assert.equal(reply.status,200);
@@ -50,7 +66,7 @@ for(const kind of ['industry','early']) {
   old.items.reverse();
   old.items[0].k = '0'.repeat(24);
   const state = { index: old, retry: Date.now() + 600000 };
-  await saved.put('facts/v8/state', JSON.stringify(state));
+  await saved.put(stateKey, JSON.stringify(state));
   const response = await (await req('/db/index.json', {}, { BUCKET: saved })).json();
   const expected = new Map(index.items.map((r) => [r.id, r.keywords]));
   assert.equal(response.items.filter((r) => r.keywords).length, education.length);
@@ -59,7 +75,7 @@ for(const kind of ['industry','early']) {
     delete r.keywords;
   }
   assert.deepEqual(response, old);
-  assert.deepEqual((await (await saved.get('facts/v8/state')).json()).index, old);
+  assert.deepEqual((await (await saved.get(stateKey)).json()).index, old);
   console.log('저장된 색인에 검색어 보완, 기존 파일 키·정렬·저장 상태 보존 통과');
 }
 const getCompany = (id) => index.items.find((x) => x.id === id);
@@ -164,12 +180,12 @@ for (const drift of ['missing', 'same-size']) {
     }),
     drift === 'missing' ? /files/ : /index version/,
   );
-  assert.equal(await isolated.get('facts/v8/state'), undefined);
+  assert.equal(await isolated.get(stateKey), undefined);
 }
 console.log('색인 개수 누락 및 건수가 같은 다른 버전 차단 통과');
 const previous = { ...hash, [key]: '' };
 await refresh(bucket, index, previous, mock);
-const state = await (await bucket.get('facts/v8/state')).json();
+const state = await (await bucket.get(stateKey)).json();
 assert.equal(state.index.sync.remaining, 0);
 assert.equal(state.hashes[key], hash[key]);
 const k = state.index.items.find((i) => i.id === sam.id).k;
@@ -177,7 +193,7 @@ const live = await (await req('/db/co/' + k + '.json', {}, { BUCKET: bucket })).
 assert.deepEqual(live, payload);
 const bad = new Storage();
 await refresh(bad, index, previous, async (rev, p) => (p === key ? { ...orig, annual: [] } : local(p)));
-const blocked = (await (await bad.get('facts/v8/state')).json()).index;
+const blocked = (await (await bad.get(stateKey)).json()).index;
 assert.equal(blocked.sync.held, 1);
 assert.equal(blocked.items.find((i) => i.id === sam.id).k, sam.k);
 // Replay real new companies without network requests. No synthetic finance facts.
@@ -196,12 +212,12 @@ const watch = async (rev, p, digest) => {
   return mock(rev, p, digest);
 };
 await refresh(extra, smaller, hash, watch);
-const readState = async (store) => (await store.get('facts/v8/state')).json();
+const readState = async (store) => (await store.get(stateKey)).json();
 const run1 = await readState(extra);
 assert.equal(run1.index.sync.remaining, 2);
 assert.equal(run1.index.items.length, index.items.length - 2);
 assert.equal(directoryReads, 1);
-await extra.put('facts/v8/state', JSON.stringify({ ...run1, retry: 0 }));
+await extra.put(stateKey, JSON.stringify({ ...run1, retry: 0 }));
 await refresh(extra, smaller, hash, watch);
 const run2 = await readState(extra);
 assert.equal(run2.index.sync.remaining, 0);
@@ -242,7 +258,7 @@ if (process.argv[4]) {
     const st = await readState(storage);
     assert.equal(st.index.sync.held, 0);
     assert.equal(st.index.sync.remaining, Math.max(0, newOnly.length - (n + 1) * 8));
-    await storage.put('facts/v8/state', JSON.stringify({ ...st, retry: 0 }));
+    await storage.put(stateKey, JSON.stringify({ ...st, retry: 0 }));
   }
   const final = (await readState(storage)).index;
   assert.equal(final.items.length, index.items.length);

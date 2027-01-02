@@ -183,6 +183,9 @@ export function funding(raw, year, suffix) {
 }
 // Start from the new, checked catalog. Keep the old generation intact for rollback.
 const snapshot = 'facts/v8/';
+// Reports and ranks are content-addressed. The sync cursor and lock depend on
+// the embedded dataset, whose company keys can change at every full rebuild.
+const syncRoot = index => snapshot + 'base/' + index.version + '/';
 async function unlistedDirectory(manifest, read) {
   const path = 'data/unlisted/index.json';
   const entry = manifest.datasets.find((d) => d.path === path);
@@ -255,13 +258,14 @@ const write = async (bucket, group, obj) => {
 };
 // Consume only changed files in bounded batches. A failed batch never replaces the visible index.
 export async function refresh(bucket, index, base, read = raw) {
-  const s = await bucket.get(snapshot + 'state');
+  const root = syncRoot(index);
+  const s = await bucket.get(root + 'state');
   const old = s ? await s.json() : { hashes: base, at: '', retry: 0 };
   if (old.retry > Date.now()) return;
   if (old.index) index = old.index;
-  const lease = await bucket.get(snapshot + 'lease');
+  const lease = await bucket.get(root + 'lease');
   if (lease && (await lease.json()).until > Date.now()) return;
-  const lock = await bucket.put(snapshot + 'lease', JSON.stringify({ until: Date.now() + 120000 }), {
+  const lock = await bucket.put(root + 'lease', JSON.stringify({ until: Date.now() + 120000 }), {
     onlyIf: lease ? { etagMatches: lease.etag } : { etagDoesNotMatch: '*' },
   });
   if (!lock) return;
@@ -411,13 +415,13 @@ export async function refresh(bucket, index, base, read = raw) {
     at,
     retry: Date.now() + (remaining > held ? 60000 : 3600000),
   });
-  const result = await bucket.put(snapshot + 'state', value, {
+  const result = await bucket.put(root + 'state', value, {
     onlyIf: s ? { etagMatches: s.etag } : { etagDoesNotMatch: '*' },
   });
   // After a successful save, the persisted retry timestamp protects the next batch.
   // Release only our own lease, without clearing a newer concurrent worker's lock.
   if (result)
-    await bucket.put(snapshot + 'lease', JSON.stringify({ until: 0 }), {
+    await bucket.put(root + 'lease', JSON.stringify({ until: 0 }), {
       onlyIf: { etagMatches: lock.etag },
     });
   return result;
@@ -481,7 +485,7 @@ export default {
         const base = await unpack('index');
         let current;
         try {
-          current = b && (await get(b, snapshot + 'state'));
+          current = b && (await get(b, syncRoot(base) + 'state'));
         } catch {}
         const index = current?.index || base;
         if (b && (!current || current.retry <= Date.now()))

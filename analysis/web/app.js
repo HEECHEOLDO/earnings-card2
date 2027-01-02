@@ -6,7 +6,7 @@ import { criteria, matchesCriteria, screenControls, filterCharts, indexCharts } 
 import { enableZoom } from './zoom.js';
 import { dashboard, observeBoard, marketChart } from './board.js';
 import { explore, filterTiles } from './explore.js';
-import { definitions, details, groupSeries, compareFields, groupFigures, comparisonURL } from './finance.js';
+import { definitions, details, groupSeries, compareFields, groupFigures, periodValues, comparisonURL } from './finance.js';
 import {
   fields, label, pretax, compatibleKey, comparableProfit,
   metrics,
@@ -561,6 +561,37 @@ function comparisonBasis(companies, freq, times) {
   if (unknown.length) notes.push((unknown.length === times.length ? '표시한 모든 기간' : periods(unknown)) + '에 연결·별도 기준이 확인되지 않은 기업이 있습니다.');
   return notes.length ? '<p class="notice basisNotice">' + icon('Info', 16) + esc(notes.join(' ')) + '</p>' : '';
 }
+function periodPanel(companies, freq, key, series, stamp) {
+  const {times, indexed, lines} = series;
+  const index = times.indexOf(stamp);
+  const detail = indexed ? label(companies[0], key) : freq === 'q' ? '전년 동기 대비' : '전년 대비';
+  const metric = indexed ? '첫 기간 대비' : label(companies[0], key);
+  const items = periodValues(companies, freq, key, series, stamp).map((item, i) => {
+    const {amount, detail, tone, zero, offset} = item;
+    return `<div class="periodLine" style="--tint:${lines[i].color}">
+      <span class="periodName">${dot(lines[i].color)}<span>${esc(companies[i].n)}</span></span>
+      <span class="periodTrack" aria-hidden="true" style="--zero:${zero}%">
+        <i class="periodBar" style="left:${Math.max(0, zero+Math.min(offset,0))}%;width:${Math.abs(offset)}%"></i>
+      </span>
+      <b class="periodValue">${esc(amount)}</b><span class="delta ${tone}">${esc(detail)}</span>
+    </div>`;
+  }).join('');
+  return `<div class="periodReadout" data-at="${stamp}" role="group" aria-label="선택한 기간의 기업별 수치">
+    <div class="periodNav">
+      <button type="button" data-do="periodStep:-1" aria-label="이전 공통 기간" ${index===0?'disabled':''}>${icon('ChevronLeft')}</button>
+      <strong aria-live="polite" aria-atomic="true">${pt(stamp)}</strong>
+      <button type="button" data-do="periodStep:1" aria-label="다음 공통 기간" ${index===times.length-1?'disabled':''}>${icon('ChevronRight')}</button>
+    </div>
+    <div class="periodCaptions"><span>기업</span><span>${metric}</span><span>${detail}</span></div>
+    ${items}</div>`;
+}
+
+function selectPeriod(t) {
+  if (state.page !== 'compare' || !graph?.onSelect || !graph.times.includes(t)) return;
+  graph.onSelect(t);
+  plot($('.plot'), graph);
+}
+
 function pair(a, b) {
   const h = lead(
     '기업 비교',
@@ -581,7 +612,7 @@ function pair(a, b) {
   const k = state.keys[0],
     sameCurrency = companies.every(c => (a.market === 'US') === (c.market === 'US'));
   const quarterly = state.freq === 'q';
-  const { allowed, indexed, times, lines, gap, missingEnd } = groupSeries(
+  const series = groupSeries(
     companies,
     k,
     state.freq,
@@ -589,6 +620,7 @@ function pair(a, b) {
     state.growth,
     state.through,
   );
+  const { allowed, indexed, times, lines, gap, missingEnd } = series;
   if (!allowed) state.growth = false;
   const summary = times.at(-1);
   if (state.inspect && !times.includes(state.inspect)) state.inspect = '';
@@ -683,7 +715,7 @@ function pair(a, b) {
            lines.flatMap((s) => s.vals),
            kind,
          )[0]
-       }</small></div>${chartBox()}`
+       }</small></div>${chartBox()}<div id="periodSummary">${periodPanel(companies, state.freq, k, series, focus)}</div>`
      : '<div class="blank">' +
        (!unitOK && quick.includes('margin')
          ? button('metric:margin', label(a,'margin') + ' 보기', 'btn')
@@ -703,8 +735,8 @@ function pair(a, b) {
        t +
        '"' +
        (t === focus ? ' class="currentPoint"' : '') +
-       '><th>' +
-       pt(t) +
+       '><th scope="row">' +
+       (visible ? `<button type="button" data-do="period:${t}" aria-label="${pt(t)} 차트에서 보기" aria-pressed="${t===focus}">${pt(t)}</button>` : pt(t)) +
        '</th>' +
        companies.map((c, i) => '<td>' + money(c, lines[i].vals.at(-j - 1), kind) + '</td>').join('') +
        '</tr>',
@@ -723,9 +755,15 @@ function pair(a, b) {
         if (state.page !== 'compare' || !times.includes(t)) return;
         state.inspect = t;
         graph.selected = t;
+        const scroll = $('.factViewport')?.scrollLeft || 0;
+        $('#periodSummary').innerHTML = periodPanel(companies, state.freq, k, series, t);
         $('#compareFacts').innerHTML = snapshotRows(companies, t, k, times);
-        for (const tr of document.querySelectorAll('[data-comp-period]'))
-          tr.classList.toggle('currentPoint', tr.dataset.compPeriod === t);
+        if (scroll && $('.factViewport')) $('.factViewport').scrollLeft = scroll;
+        for (const tr of document.querySelectorAll('[data-comp-period]')) {
+          const current = tr.dataset.compPeriod === t;
+          tr.classList.toggle('currentPoint', current);
+          tr.querySelector('button')?.setAttribute('aria-pressed', String(current));
+        }
         sync();
       },
     });
@@ -1415,8 +1453,7 @@ document.addEventListener('change', (e) => {
   }
   if (k === 'inspect' && state.page === 'compare') {
     if (graph?.onSelect && graph.times.includes(v)) {
-      graph.onSelect(v);
-      plot($('.plot'), graph);
+      selectPeriod(v);
     } else {
       state.inspect = v;
       update();
@@ -1483,6 +1520,19 @@ document.addEventListener('click', async (e) => {
       jump(comparisonURL(one,two, { ...(ranked ? { ...state, through:state.year } : {}), more }));
       return;
     }
+    case 'periodStep': {
+      if (!graph?.onSelect) return;
+      const i = graph.times.indexOf(graph.selected);
+      selectPeriod(graph.times[i + Number(v)]);
+      const btn = $('[data-do="periodStep:' + v + '"]');
+      (btn?.disabled ? $('.periodNav button:not(:disabled)') : btn)?.focus({preventScroll:true});
+      return;
+    }
+    case 'period':
+      selectPeriod(v);
+      $('.plot')?.focus({preventScroll:true});
+      $('.plot')?.scrollIntoView({block:'center'});
+      return;
     case 'clearCutoff':
       state.inspect = '';
       state.through = '';

@@ -43,3 +43,17 @@
 | [Simply Wall St](https://simplywall.st/stocks/us/tech/nasdaq-aapl/apple) · [Fiscal.ai](https://fiscal.ai/products/terminal/) | 요약과 갱신 시점, 원문 추적 소개 | 확인 가능한 값과 증감으로 요약하고 기준·출처를 바로 보이게 했다. 모든 셀의 원문 위치까지 추적되지는 않는다. |
 
 FnGuide의 [기업 페이지](https://comp.fnguide.com/SVO2/ASP/SVD_Main.asp?pGB=1&gicode=A005930)는 이번 환경에서 503이었고 증권플러스는 소개 메타데이터만 확인돼 비교 근거에서 제외했다. 서비스 간 동일한 조건의 사용자 수행 시간·오류율과 실제 아이폰·태블릿 조작 검증이 남아 있다.
+
+## 2027년 1월 2일 · 한 시점에서 다섯 기업 읽기
+
+돈굴돈굴 v27에서 다섯 기업을 선택하면 공시 비교표의 최소 폭은 766px였다. 차트 위 설명을 닫은 뒤에도 휴대폰 한 화면 폭에서 다섯 기업의 선택 지표를 비교하는 것을 목표로 했다.
+
+| 공개 페이지에서 확인한 것 | 돈굴돈굴에서 적용한 부분 |
+|---|---|
+| [버틀러](https://www.butler.works/ko/home)의 기업·지수 검색과 최근 본 종목, 관심기업 진입 | 기존 검색 단축키와 선택한 기업 순서를 유지했다. 기간을 바꿔도 기업을 다시 고를 필요가 없다. |
+| [TradingView 비교 도움말](https://www.tradingview.com/support/solutions/43000543053-compare-see-how-symbols-perform-side-by-side/)의 기업별 색상과 첫 시점 대비 공통 백분율 축 | 차트와 같은 색과 단위를 사용했다. 기간을 넘겨도 가로 막대의 영점과 배율을 고정했다. 첫 기간 대비에서는 원래 금액도 남겼다. |
+| [Screener의 동종 기업 표](https://www.screener.in/company/TCS/consolidated/)의 분기 순이익·매출과 전년 동기 증감 열 | 기업마다 수치와 전년 동기 변화를 나란히 뒀다. 적자에서 흑자로 전환한 경우 의미를 글로 표시한다. |
+| [Macrotrends의 연도별 매출](https://www.macrotrends.net/stocks/charts/AAPL/apple/revenue)의 금액과 전년 변화 | 같은 분기끼리 비교하고 누락된 분기를 인접 분기로 대체하지 않는다. |
+| [Simply Wall St](https://simplywall.st/stocks/us/tech/nasdaq-aapl/apple)의 경쟁사와 과거 실적 비교 진입점 | 비교표의 각 기간에서 해당 차트로 바로 돌아간다. 자동으로 경쟁사를 바꾸거나 투자 점수를 매기지 않는다. |
+
+공개 HTML과 공식 도움말에서 확인한 범위다. 로그인 뒤 기능과 실제 방문·저장·공유 비율은 확인하지 않았다. 외부 사이트의 수치는 사용하지 않았다. FnGuide, Stock Analysis, Koyfin은 원문 접근 실패로 이번 판단에서 제외했다.

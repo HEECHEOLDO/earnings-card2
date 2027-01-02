@@ -1,4 +1,4 @@
-import { compatibleKey, fields, valid, money, unit, value, consecutive } from './model.js';
+import { compatibleKey, fields, valid, money, unit, value, consecutive, previous, change, digits } from './model.js';
 import { colors, esc, pt, dot } from './charts.js';
 
 export const glossary = {
@@ -59,6 +59,43 @@ export function groupSeries(companies, k, freq, range, growth, through = '') {
     gap: times.some((t, i) => i > 0 && !consecutive(times[i - 1], t)),
   };
 }
+// Use the actual earlier filing even when it sits outside the visible chart.
+// Compare the same quarter of the previous year, never an adjacent observation.
+export function periodChange(rows, record, key) {
+  const prior = record && previous(rows, record);
+  if (!prior || record.partial || prior.partial || record.basis !== prior.basis)
+    return ['—', ''];
+  const now = value(record, key), then = value(prior, key);
+  if (!valid(now) || !valid(then)) return ['—', ''];
+  if (key === 'debtRatio') {
+    const d = now - then;
+    return [(d > 0 ? '+' : d < 0 ? '−' : '') + digits(Math.abs(d)) + '%p', d > 0 ? 'up' : d < 0 ? 'down' : ''];
+  }
+  // Loss/turnaround language applies only to profit measures.
+  if (!['op','ni','margin'].includes(key) && (now < 0 || then < 0)) return ['—', ''];
+  return change(rows, record, key);
+}
+
+// A common signed scale stays fixed while stepping between visible periods.
+export function periodValues(companies, freq, key, { times, lines, indexed }, stamp) {
+  const i = times.indexOf(stamp);
+  if (i < 0 || lines.length !== companies.length) return [];
+  const values = lines.flatMap(l => l.vals).filter(valid);
+  const min = Math.min(0, ...values), max = Math.max(0, ...values);
+  const span = max - min || 1;
+  const [u, f] = unit(companies[0], values, indexed ? 'growth' : key);
+  return companies.map((c, j) => {
+    const row = c[freq].find(r => r.t === stamp && !r.partial);
+    const v = lines[j].vals[i];
+    const [detail, tone] = indexed ? [money(c, value(row, key)), ''] : periodChange(c[freq], row, key);
+    const offset = valid(v) ? 100 * v / span : 0;
+    return {
+      amount: valid(v) ? (indexed && v > 0 ? '+' : '') + digits(v / f, 2) + u : '—',
+      detail, tone, zero: -100 * min / span, offset,
+    };
+  });
+}
+
 export function details(c, state, sel, segment, chartBox, graphButtons, help) {
   const cf = state.view === 'cash';
   const rows = cf ? c.cf : sheet(c);

@@ -33,6 +33,7 @@ python3 -I tests/source.py ..
 node tests/profit.mjs ..
 node tests/unit-review.mjs
 node tests/growth-periods.mjs
+node tests/period-values.mjs
 node tests/market-links.mjs
 for t in model board indicators history insights overview overview-values history-controls comparison-dom research-dom chart-view dialog-focus loading-state read-retry sync-label touch-targets; do
   node "tests/$t.mjs" .. ..
@@ -199,3 +200,11 @@ node tests/finance.cjs
 - 동일 화면에서 정렬·필터·결산 기간을 바꿀 때 기존 지수 표를 유지한다. 지수 영역을 접으면 주소에서 `indexYear`를 지운다. 기업 검색어는 새로 만드는 링크에 담지 않는다.
 - 자료가 없는 지수 연도는 해당 연도 자료가 없다고 표시한다. 해당 시장에 선택한 기업 실적 기간이 없으면 기존 동작에 따라 가능한 최신 기간을 표시하고 주소도 맞춘다.
 - 테스트는 조립된 데이터와 jsdom 26이 있는 환경에서 `node tests/comparison-dom.mjs ..`와 `node tests/market-links.mjs`로 실행한다. 후자는 네트워크 요청을 모의해 응답 지연, 닫기, 이동, 오프라인 배포본, 장애 후 재시도와 연도별 정렬을 검증한다.
+
+
+### 비교에서 같은 기간을 읽는 법
+
+- 차트를 누르거나 차트 밑 화살표로 앞뒤 공통 기간을 선택한다. 표의 기간을 누르면 같은 시점의 차트로 돌아간다. 주소의 `inspect`와 비교표, 차트 눈금, 가로 막대가 함께 바뀐다. 선택한 기업 순서와 색을 유지한다.
+- 가로 막대는 차트에 보이는 전체 기간의 값으로 축을 고정한다. 음수는 영점 왼쪽, 양수는 오른쪽에 표시한다. 금액 단위는 같은 차트에서 통일한다. 첫 기간 대비 모드의 보조 열은 해당 시점의 원래 금액이다.
+- 연간은 직전 연도, 분기는 전년 같은 분기와 비교한다. 이익률과 부채비율의 차이는 %p다. 기준 금액이 0일 때는 증감률을 계산하지 않는다. 누락, 불완전 기간, 확인된 회계 기준의 차이가 있으면 —로 표시한다. 양쪽 자료에 연결·별도 정보가 없으면 기존 차트의 기준 미확인 안내를 함께 확인한다.
+- 전체 빌드 때 색인과 원본의 SHA-256이 다르면 작업을 중단하고 동기화가 완료된 동일 커밋을 기준으로 다시 만든다. 동기화 상태와 잠금은 내장 색인의 `version`별로 나눈다. 관심 기업과 내용 주소로 읽는 개별 보고서, 랭킹 경로는 유지한다. 예전 버전으로 복구할 때도 해당 배포의 상태를 그대로 사용한다.
