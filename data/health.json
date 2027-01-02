@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02 09:36",
+ "checked": "2027-01-02 14:52",
  "status": "warn",
  "sources": [
   {
@@ -164,7 +164,7 @@
   }
  ],
  "filings": {
-  "filings": 69,
+  "filings": 65,
   "partial": false,
   "late": [],
   "missing": [
@@ -174,7 +174,7 @@
     "code": "017250",
     "report": "사업보고서 (2026.09)",
     "filed": "2026-12-16",
-    "days": 16,
+    "days": 17,
     "last": "2026-12-17"
    },
    {
@@ -183,13 +183,13 @@
     "code": "003610",
     "report": "사업보고서 (2026.09)",
     "filed": "2026-12-22",
-    "days": 10,
+    "days": 11,
     "last": "2026-12-23"
    }
   ],
   "calls": 1
  },
- "filings_checked": "2027-01-01 15:34",
+ "filings_checked": "2027-01-02 14:52",
  "market_dates": {
   "KR": {
    "reference": "2026-12-30",
