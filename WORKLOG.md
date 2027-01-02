@@ -2,6 +2,14 @@
 
 먼저 [공통 작업 규칙](AGENTS.md)을 읽고 최근 기록과 관련 작업의 남은 일을 확인한다. 새 항목은 아래 기록 맨 위에 추가한다. 병합 전 작업은 열린 PR과 해당 브랜치에서 확인한다.
 
+### 2027-01-02 18시 51분 KST · Codex · 분석 사이트 v30 구간 비교와 장기 재무 자료 배포 확인
+
+- [두 시점 비교와 스크롤 수정](https://github.com/HEECHEOLDO/earnings-card2/commit/11274ef360890cdadb2c13c8e7206e1b6369a911) 이후 main의 병행 수집분 c59c7b06을 통합해 재빌드했다. [최종 분석 원본](https://github.com/HEECHEOLDO/earnings-card2/commit/6771ac1a8dcb20aed63aed9ef0fb2839e3a43a4d)과 Sites d2aba1b07f910663b4df133c0df041733c94f095의 배포 대상 대조 후 기존 공개 주소와 권한을 유지했다. 카드 사이트·수집기·원천 자료 변경과 추가 금융 API 요청 없음.
+- 공개 Chrome에서 [애플 장기 매출](https://dongul-finance.sparsehinny32.chatgpt.site/#company/US-AAPL?view=history&measure=rev&hf=a&hy=0&span=2009_2026)은 보조 자료 도착 후 2009~2026년 18개 연도와 구간을 복원했다. 시작 연도를 2021년으로 바꾸면 +30.9%였다. [삼성전자와 SK하이닉스](https://dongul-finance.sparsehinny32.chatgpt.site/#compare/KR-005930/KR-000660?freq=a&keys=rev&range=5&span=2023_2025)는 2023~2025년 매출 +28.8%와 +196.5%, 종료 연도 변경 후 2023~2024년 +16.2%와 +102%였다. 새로고침 후에도 구간과 결과가 유지됐다. 표시 기간의 연결·별도 기준 미확인 안내도 확인했다.
+- 게시 직후와 동기화 후 공개 파일 28개, 색인 5,131곳, 세전이익 구분 270곳, 기업 상세 57곳, 지수 10개 353건, 보조 과거 공시 858곳 4,156건, 순위 73,320행 확인. 18시 22분 KST 기준 동기화 대기·보류 각 0건. Pages의 index, 900070, 950190, returns_idx JSON이 main과 일치했다.
+- [검증 범위와 계산 기준](analysis/WORKLOG.md)과 [참고 자료](analysis/BENCHMARK.md). 앱 검사 37개 및 최종 빌드 관련 검사 20개 통과. 두 묶음은 일부 중복이다. JSON 20,644개, 저장값 365,855개, 구간 376,620개 대조. 매출 과거 자료를 확장한 598곳 중 기준이 일부 미확인인 537곳은 전체 구간 증감을 보류했다. 기존 단위 검토 2개사 10개 기간과 에치에프알 2016년 접수번호가 다른 값은 반영하지 않았다.
+- 관리형 미리보기 중계 시간 초과. 320·390·560·768·1,440px는 모의 차트 및 글꼴 폭 검사다. 실기기, 별도 .cjs, 이전 공개판용 reviewed-sync, 외부 공시 원문 전수 대조는 미실행. 복구 시 Sites v29 aac1858587bdd75daae1c90d8076d15cd790c451을 다시 게시하고 6771ac1a, 11274ef3 순으로 일반 revert한다. 수집·병합 이력은 보존하고 색인과 구간 비교를 다시 점검한다.
+
 ### 2027-01-02 17시 43분 KST · Codex · 기업 분석 v29 검색과 비교 배포 확인
 
 - [분석 원본 08a97881](https://github.com/HEECHEOLDO/earnings-card2/commit/08a9788159256aa564e42da5f73179723bb23157)과 Sites aac1858587bdd75daae1c90d8076d15cd790c451 원본 트리 일치. main 3c2deb23 및 analysis-live와 경합 없음. 기존 주소와 공개 범위 유지. 카드 사이트·수집기·원천 자료는 변경하지 않았다.
