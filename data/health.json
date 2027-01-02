@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02 09:28",
+ "checked": "2027-01-02 09:36",
  "status": "warn",
  "sources": [
   {
@@ -60,7 +60,7 @@
    "days": 0,
    "status": "warn",
    "msg": "차트와 방향 반대 또는 10%p 초과 차이 검토 1개 (263860) · 국내 수익률이 일봉보다 늦음 1곳 (0164H0)",
-   "note": "국내 3,089 · 해외 713종목"
+   "note": "국내 3,089 · 해외 714종목"
   },
   {
    "key": "buy_us",
@@ -2208,8 +2208,8 @@
   "US": {
    "reference": "2026-12-31",
    "counts": {
-    "aligned": 710,
-    "chart_only": 970,
+    "aligned": 711,
+    "chart_only": 969,
     "chart_only_review": 23,
     "closed": 1,
     "returns_only": 2
