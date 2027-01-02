@@ -12,7 +12,7 @@ import {
   metrics,
   valid,
   consecutive,
-  find,
+  find, clean,
   prepare,
   num,
   unit,
@@ -792,7 +792,7 @@ function pickBar() {
 function compareModeButton() {
   return button('picking', state.picking ? '선택 취소' : icon('Scale', 17) + '기업 비교하기', 'btn pickToggle');
 }
-function item(c, body = '', action = '', suffix = '') {
+function item(c, body = '', action = '', suffix = '', hint = '') {
   const dest =
     state.page === 'rank'
       ? url(c.id) +
@@ -810,7 +810,7 @@ function item(c, body = '', action = '', suffix = '') {
   if (pick) action = 'pick:' + c.id;
   const attrs = action ? 'data-do="' + action + '"' : 'href="' + esc(dest) + '"',
     tag = action ? 'button' : 'a';
-  return `<div class="listing">${body}<${tag} ${attrs} class="choice" ${pick ? 'aria-pressed="' + checked + '"' : ''}>${logo(c)}<span><b>${esc(c.n)}</b><small>${caption(c)}</small></span>${suffix}</${tag}>${pick ? '<span class="pickCheck" aria-hidden="true">' + (checked ? '✓' : '') + '</span>' : star(c)}</div>`;
+  return `<div class="listing">${body}<${tag} ${attrs} class="choice" ${pick ? 'aria-pressed="' + checked + '"' : ''}>${logo(c)}<span><b>${esc(c.n)}</b><small>${caption(c)}</small>${hint}</span>${suffix}</${tag}>${pick ? '<span class="pickCheck" aria-hidden="true">' + (checked ? '✓' : '') + '</span>' : star(c)}</div>`;
 }
 // Keep the selected market in memory. Each search reads just two periods.
 const rankMarkets = new Map();
@@ -1256,19 +1256,52 @@ function dialog(title, body) {
   modal.innerHTML = `<div class="row"><h2 id="title">${title}</h2>${ib('close', 'X', '닫기')}</div>${body}`;
   if (!modal.open) modal.showModal();
 }
+// Only surface the matching segment from stored company metadata.
+function matchHint(c, query) {
+  const q = clean(query);
+  if (!q || c.key.includes(q) || c.ticker.includes(q) ||
+      (c.market === 'UL' && clean(c.l).includes(q))) return '';
+  for (const [type, names] of [['브랜드', c.b], ['관련어', c.keywords], ['업종', c.sector], ['법인명', c.l]]) {
+    if (!names) continue;
+    const term = names.split(type === '관련어' ? /[,·\s]+/ : /[,·]+/).find(s=>clean(s).includes(q));
+    if (term) return '<small class="matchHint">' + type + ' · ' + esc(term.trim()) + '</small>';
+  }
+  return '';
+}
+
 function lookup(side = '') {
   if (!state) return;
   dialog(
     side === 'add' ? '비교 기업 추가' : side !== '' ? '비교 기업 변경' : '기업 검색',
-    `<div class="searchbox">${icon('Search', 20)}<input autocomplete="off" type="search" id="query" aria-label="검색어 입력" placeholder="기업명, 종목코드, 브랜드, 업종"></div>
- ${segment('scope', [['', '전체'], ...Object.entries(kinds)], '')}<div class="hits"></div>`,
+    `<div class="searchbox">${icon('Search', 20)}<input autocomplete="off" type="search" id="query" aria-label="검색어 입력" placeholder="기업명, 초성, 종목코드, 브랜드"></div>
+ ${segment('scope', [['', '전체'], ...Object.entries(kinds)], '')}<div id="lookupTray"></div><div class="hits"></div>`,
   );
   const excluded = side === '' ? [] : [active,second,...others].filter((c,i)=>String(i)!==side).map(c=>c.id);
   const input = $('#query'),
     hits = $('.hits');
   let scope = '',
     limit = 24,
-    idx = -1;
+    idx = -1,
+    picking = false;
+  const chosen = new Set();
+  if (side === '') {
+    $('#title').insertAdjacentHTML('afterend', '<button type="button" class="lookupMode" aria-pressed="false" data-do="lookupCompare">' +
+      icon('Scale', 16) + '<span>여러 기업 비교</span></button>');
+  }
+  function selection() {
+    const tray = $('#lookupTray');
+    if (!picking) {
+      tray.replaceChildren();
+      return;
+    }
+    const names = [...chosen].map(id => button('lookupPick:' + id, esc(byId[id].n) + ' ×',
+      'pickChip', byId[id].n + ' 선택 해제')).join('');
+    tray.innerHTML = `<div class="pickTray lookupTray"><div class="pickChips" aria-live="polite">${names}
+      ${chosen.size < 2 ? '<small>' + (chosen.size ? '한 곳 더 선택' : '2~5곳 선택') + '</small>' : ''}</div>
+      <button class="btn primary" data-do="lookupGo" ${chosen.size < 2 ? 'disabled' : ''}>${chosen.size ? chosen.size + '곳 ' : ''}비교하기</button></div>`;
+    const chips = tray.querySelector('.pickChips');
+    chips.scrollTop = chips.scrollHeight;
+  }
   function run(reset = true) {
     if (reset) limit = 24;
     const q = input.value.trim(),
@@ -1291,12 +1324,20 @@ function lookup(side = '') {
       `<div class="row"><small aria-live="polite">${q ? num(result.length) + '개 검색 결과' : interest.length ? '관심 기업 · 최근 본 기업' : recent.length ? '최근 본 기업 · 추천 기업' : '추천 기업'}</small>${!q && recent.length ? button('clear', '기록 지우기', 'textbtn') : ''}</div>` +
       (result
         .slice(0, limit)
-        .map((c) => item(c, '', 'choose:' + c.id + ':' + side))
+        .map(c => item(c, '', picking ? 'lookupPick:' + c.id : 'choose:' + c.id + ':' + side, '', matchHint(c, q)))
         .join('') ||
         (elsewhere ? '<div class="blank">' + kinds[scope] + '에서 일치하는 기업이 없어요.' +
           button('allResults', '전체에서 ' + num(elsewhere) + '곳 보기', 'btn') + '</div>' :
           '<div class="blank">일치하는 기업이 없어요.<br>다른 이름이나 종목코드로 찾아보세요.</div>')) +
       (result.length > limit ? button('extend', '더 보기', 'btn moreBtn') : '');
+    if (picking) {
+      for (const el of hits.querySelectorAll('.choice')) {
+        const selected = chosen.has(el.dataset.do.split(':')[1]);
+        el.setAttribute('aria-pressed', String(selected));
+        el.disabled = chosen.size >= 5 && !selected;
+        el.insertAdjacentHTML('beforeend', '<span class="lookupTick" aria-hidden="true">' + (selected ? '✓' : '+') + '</span>');
+      }
+    }
     hits.scrollTop = reset ? 0 : top;
     idx = -1;
   }
@@ -1308,6 +1349,35 @@ function lookup(side = '') {
     const b = e.target.closest('[data-do]');
     if (!b) return;
     const [k, v] = b.dataset.do.split(':');
+    if (k === 'lookupCompare') {
+      picking = !picking;
+      chosen.clear();
+      b.setAttribute('aria-pressed', String(picking));
+      b.querySelector('span').textContent = picking ? '선택 취소' : '여러 기업 비교';
+      selection();
+      run();
+      input.focus();
+      return;
+    }
+    if (k === 'lookupPick' && picking && byId[v]) {
+      if (chosen.has(v)) chosen.delete(v);
+      else if (chosen.size < 5) {
+        chosen.add(v);
+        input.value = '';
+      }
+      selection();
+      run();
+      if (chosen.size === 5) $('[data-do="lookupGo"]').focus({preventScroll:true});
+      else input.focus();
+      return;
+    }
+    if (k === 'lookupGo' && picking && chosen.size >= 2 && chosen.size <= 5) {
+      const [a,b,...more] = chosen;
+      const mixed = new Set([...chosen].map(id=>byId[id].market === 'US')).size > 1;
+      // Cross-currency amounts need separate units. Start with a relative scale.
+      jump(comparisonURL(a,b,{ more, keys:['rev'], growth:mixed, range:5 }));
+      return;
+    }
     if (k === 'allResults') {
       modal.querySelector('[data-do="scope:"]').click();
       input.focus();
@@ -1331,7 +1401,7 @@ function lookup(side = '') {
   input.oninput = () => run();
   input.onkeydown = (e) => {
     if (e.isComposing || e.keyCode === 229) return;
-    const opts = hits.querySelectorAll('.choice');
+    const opts = hits.querySelectorAll('.choice:not(:disabled)');
     if (e.key === 'Enter') {
       e.preventDefault();
       opts[Math.max(0, idx)]?.click();

@@ -2636,7 +2636,7 @@ select {
 .listing:has(.pickCheck) {
   position: relative;
 }
-.choice[aria-pressed]::after {
+.listing:has(.pickCheck) > .choice[aria-pressed]::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -3359,4 +3359,34 @@ button.headline:focus-visible { outline-offset: -3px; }
   .periodCaptions span:nth-child(2), .periodValue { text-align:left; }
   .periodName { grid-column:1 / -1; margin-bottom:3px; color:var(--sub); }
   .periodTrack { grid-row:3; }
+}
+
+/* The comparison tray belongs to this search only, independent of the ranking and saved lists. */
+#modal:has(#query) > .row { flex-wrap:wrap; gap:6px; }
+.lookupMode {
+  min-height:44px; padding:0 10px; margin-left:auto; gap:6px; font-size:14px;
+  color:var(--mint); background:var(--well); border:1px solid var(--line); border-radius:12px;
+}
+.lookupMode[aria-pressed=true] { color:var(--sub); background:var(--over); }
+#lookupTray .lookupTray { position:static; margin:12px 0 0; padding:8px; gap:8px; }
+.lookupTray .pickChips { max-height:100px; overflow-y:auto; overscroll-behavior:contain; gap:4px; }
+.lookupTray .pickChip { min-height:44px; padding:5px 9px; font-size:14px; }
+.lookupTray .btn { padding-inline:10px; font-size:14px; }
+#modal:has(.lookupTray) .hits { max-height: min(40dvh,350px); }
+.hits .choice > span { min-width:0; overflow-wrap:anywhere; }
+.hits .choice .matchHint { color:var(--mint); font-size:13px; word-break:keep-all; }
+.hits .choice[aria-pressed=true] { background:var(--over); }
+.hits .choice:disabled { opacity:.55; cursor:default; }
+.lookupTick {
+  margin-left:auto; flex:none; font-size:20px; color:var(--sub);
+  border-radius:50%; width:26px; height:26px; display:grid; place-items:center; background:var(--well);
+}
+[aria-pressed=true] .lookupTick { color:var(--base); background:var(--mint); font-size:16px; }
+@media (max-width:480px) {
+  #modal:has(#query) { margin:2dvh auto auto; padding:12px; max-height:94dvh; }
+  #modal:has(#query) #title { font-size:18px; }
+  #modal .searchbox { margin:10px 0; }
+  #modal .hits .listing { gap:5px; }
+  #modal .hits .choice { gap:7px; padding:6px 2px; }
+  .lookupMode { padding:0 7px; gap:4px; font-size:13px; }
 }

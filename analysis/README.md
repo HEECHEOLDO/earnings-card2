@@ -2,6 +2,12 @@
 
 돈굴돈굴의 저장 자료를 이용하는 독립 웹앱이다. 첫 화면에서 기업을 검색하고 연간·분기 실적을 선택한 뒤 개별 지표나 두 기업을 비교한다. 기업 조회는 계정이나 금융 API 키를 요구하지 않는다. 개인 기기 간 관심 목록 전송에만 선택적 ChatGPT 인증을 이용한다.
 
+## 검색과 비교
+
+- 상단의 기업 검색을 누르거나 `/`, `Ctrl+K`, `⌘K`로 연다. `삼성ㅈㅈ`, `삼전 5930`, `삼성전자(005930)`, `KRX:005930`, `A005930`, `005930.KS`를 지원한다. 한글 이름 전체를 영문 두벌식으로 잘못 입력한 경우도 찾는다. 브랜드, 업종, 관련어 중 일치한 항목이 있으면 검색 결과에서 확인할 수 있다.
+- 기업 고유 코드는 `KR-005930`, `US-AAPL`, `UL-01917211`처럼 입력한다. `.KS`와 `.KQ`는 색인의 코스피·코스닥 구분과 대조한다. `NASDAQ:`과 `NYSE:`는 미국 종목으로 범위를 좁히며 개별 거래소 상장 여부를 판별하지 않는다.
+- ‘여러 기업 비교’를 누르고 2~5곳을 검색해 선택한다. 선택한 이름을 누르면 목록에서 빠진다. 시장 필터를 바꿔도 선택을 유지하며 검색창을 닫으면 선택을 비운다. 관심 기업은 별도로 유지한다. 같은 통화는 매출액, 다른 통화는 첫 기간 대비 매출 변화율로 시작한다. 비교 화면의 주소를 복사해 공유할 수 있다.
+
 ## 공동 개발과 권한
 
 - [공동 원본](https://github.com/HEECHEOLDO/earnings-card2/tree/analysis-live/analysis)은 `HEECHEOLDO/earnings-card2`의 앱 전용 브랜치 `analysis-live` 아래 `analysis/`다. 기존 Sites 버전 23까지의 원본은 Sites Git의 `source/`에 있었다. [공개 앱](https://dongul-finance.sparsehinny32.chatgpt.site/)의 주소와 공개 범위를 유지한다.
@@ -34,6 +40,7 @@ node tests/profit.mjs ..
 node tests/unit-review.mjs
 node tests/growth-periods.mjs
 node tests/period-values.mjs
+node tests/company-search.mjs
 node tests/market-links.mjs
 for t in model board indicators history insights overview overview-values history-controls comparison-dom research-dom chart-view dialog-focus loading-state read-retry sync-label touch-targets; do
   node "tests/$t.mjs" .. ..

@@ -47,6 +47,7 @@ export function consecutive(a, b) {
 }
 export const clean = (x) =>
   String(x ?? '')
+    .replace(/[Ａ-Ｚａ-ｚ０-９]/g, s => s.normalize('NFKC'))
     .toLowerCase()
     .normalize('NFC')
     .replace(/[^a-z0-9가-힣ㄱ-ㅎ]/g, '');
@@ -67,11 +68,20 @@ const initials = (s) =>
     /[가-힣]/g,
     (x) => 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'[Math.floor((x.charCodeAt(0) - 44032) / 588)],
   );
+// Two-set keyboard fallback only for complete Korean names accidentally typed in English.
+const keyboardName = key => key.replace(/[가-힣]/g, chr => {
+  const code = chr.charCodeAt(0) - 44032;
+  return 'rRseEfaqQtTdwWczxvg'[Math.floor(code / 588)] +
+    ['k','o','i','O','j','p','u','P','h','hk','ho','hl','y','n','nj','np','nl','b','m','ml','l'][Math.floor(code / 28) % 21] +
+    ['','r','R','rt','s','sw','sg','e','f','fr','fa','fq','ft','fx','fv','fg','a','q','qt','t','T','d','w','c','z','x','v','g'][code % 28];
+}).toLowerCase();
 export function prepare(c) {
   c.code = c.id.slice(3);
   c.market = c.id.slice(0, 2);
   c.key = clean(c.n);
   c.ticker = clean(c.code);
+  c.nameInitials = initials(c.key);
+  c.typed = /[가-힣]/.test(c.key) ? keyboardName(c.key) : '';
   const segments = [c.n, c.code, c.l, c.b, c.sector, c.keywords].filter(Boolean).map(clean);
   c.text = segments.join(' ');
   c.initials = initials(c.text);
@@ -102,28 +112,65 @@ const alias = new Map(
     엘지전자: '066570',
   }),
 );
+// A qualified ticker is never broadened to a similarly named brand in another market.
+function tickerSearch(rows, text) {
+  const symbol = text.trim().toUpperCase();
+  const qualified = /^(KRX|KR|UL|US|NASDAQ|NYSE)\s*:\s*([A-Z0-9.\-]+)$/.exec(symbol)
+    || /^(KR|UL|US)-([A-Z0-9.\-]+)$/.exec(symbol);
+  if (qualified) {
+    const [, prefix, code] = qualified;
+    const market = { KRX:'KR', NASDAQ:'US', NYSE:'US' }[prefix] || prefix;
+    const ticker = clean(code);
+    return rows.filter(c => c.market === market && c.ticker === ticker);
+  }
+  const korea = /^(?:A([0-9][A-Z0-9]{5})|([0-9][A-Z0-9]{5})\.(KS|KQ))$/.exec(symbol);
+  if (korea) {
+    const market = { KS:'코스피', KQ:'코스닥' }[korea[3]];
+    return rows.filter(c => c.market==='KR' && c.code===(korea[1] || korea[2]) && (!market || c.m===market));
+  }
+  return null;
+}
+const nickInitials = new Map([...alias].filter(([a])=>a.length>=3 && /[가-힣]/.test(a))
+  .map(([a,q])=>[initials(a),q]));
 export function find(rows, text) {
-  const raw = clean(text);
-  if (!raw) return String(text || '').trim() ? [] : rows;
+  const input = String(text ?? '').trim();
+  const tickers = tickerSearch(rows,input);
+  if (tickers) return tickers;
+  const raw = clean(input);
+  if (!raw) return input ? [] : rows;
   const q = alias.get(raw) || phonetic(raw);
   const shortcut = /^\d{3,5}$/.test(raw) ? raw.padStart(6, '0') : '';
-  const terms = String(text).trim().split(/\s+/).map(clean).filter(Boolean);
-  const initialsOnly = /^[ㄱ-ㅎa-z0-9]*[ㄱ-ㅎ][ㄱ-ㅎa-z0-9]*$/.test(raw);
-  const score = (c) => {
-    if (c.ticker === raw || c.key === raw) return 0;
-    if (c.ticker === q || c.key === q || (shortcut && c.market === 'KR' && c.code === shortcut)) return 1;
-    if (c.key.startsWith(raw) || c.key.startsWith(q)) return 2;
-    if (c.text.includes(raw) || c.text.includes(q) || c.pronounced.includes(q)) return 3;
-    if (terms.length > 1 && terms.every((t) => c.text.includes(t) || c.pronounced.includes(phonetic(t))))
-      return 4;
-    if (raw.length > 1 && initialsOnly && c.initials.includes(raw)) return 5;
-    return 6;
+  const terms = input.split(/[\s()（）\[\]]+/).map(clean).filter(Boolean);
+  const tokens = terms.length>1 ? terms.map(t=>[t,alias.get(t)||phonetic(t)]) : [];
+  const consonants = raw.length>1 && /[ㄱ-ㅎ]/.test(raw);
+  const nick = consonants && nickInitials.get(raw);
+  const mixed = consonants && /[가-힣]/.test(raw);
+  const keyboard = /^[a-z]{4,}$/.test(raw);
+  const score = c => {
+    if (c.ticker===raw || c.key===raw) return 0;
+    if (c.ticker===q || c.key===q || (shortcut && c.market==='KR' && c.code===shortcut)) return 1;
+    if (consonants) {
+      if (c.nameInitials===raw || c.ticker===nick || c.key===nick) return 2;
+      if (mixed && c.key.length>=raw.length) {
+        let i=0;
+        while (i<raw.length && (c.key[i]===raw[i] || c.nameInitials[i]===raw[i])) i++;
+        if (i===raw.length) return c.key.length===i ? 2 : 3;
+      }
+      if (c.nameInitials.startsWith(raw)) return 3;
+    }
+    if (c.key.startsWith(raw) || c.key.startsWith(q)) return 3;
+    if (c.text.includes(raw) || c.text.includes(q) || c.pronounced.includes(q)) return 4;
+    if (tokens.length && tokens.every(([t,n]) => c.text.includes(t) || c.pronounced.includes(n))) return 5;
+    if (consonants && c.initials.includes(raw)) return 6;
+    if (keyboard && c.typed===raw) return 7;
+    return -1;
   };
-  return rows
-    .map((c) => [score(c), c])
-    .filter(([s]) => s < 6)
-    .sort((a, b) => a[0] - b[0])
-    .map((x) => x[1]);
+  const buckets = Array.from({length:8},()=>[]);
+  for (const c of rows) {
+    const rank = score(c);
+    if (rank>=0) buckets[rank].push(c);
+  }
+  return buckets.flat();
 }
 export function value(r, k) {
   if (!r) return null;

@@ -57,3 +57,15 @@ FnGuide의 [기업 페이지](https://comp.fnguide.com/SVO2/ASP/SVD_Main.asp?pGB
 | [Simply Wall St](https://simplywall.st/stocks/us/tech/nasdaq-aapl/apple)의 경쟁사와 과거 실적 비교 진입점 | 비교표의 각 기간에서 해당 차트로 바로 돌아간다. 자동으로 경쟁사를 바꾸거나 투자 점수를 매기지 않는다. |
 
 공개 HTML과 공식 도움말에서 확인한 범위다. 로그인 뒤 기능과 실제 방문·저장·공유 비율은 확인하지 않았다. 외부 사이트의 수치는 사용하지 않았다. FnGuide, Stock Analysis, Koyfin은 원문 접근 실패로 이번 판단에서 제외했다.
+
+## 2027년 1월 2일 · 기업 검색에서 비교까지
+
+공개 화면의 문구와 사용 설명서를 확인했다. 다른 서비스의 사용량이나 내부 검색 알고리즘을 측정한 것은 아니다.
+
+| 참조한 공개 자료 | 확인한 요소 | 돈굴돈굴에 적용한 내용 |
+|---|---|---|
+| [버틀러](https://www.butler.works/ko/home) · [Npay 증권](https://stock.naver.com/domestic/stock/005930/price) | 검색 단축키, 최근 종목과 관심 기업에서 다시 찾는 흐름 | 기존 단축키와 관심 기업을 유지하고 검색창 안에서 바로 여러 기업을 선택한다. |
+| [KIND 상장법인 목록](https://kind.krx.co.kr/corpgeneral/corpList.do?method=loadInitPage) · [SEC EDGAR](https://www.sec.gov/edgar/search/) | 시장과 회사명 구분, 회사명·티커·식별자 검색 | 시장이 명시된 코드는 해당 시장에서만 찾는다. 이름과 종목코드를 붙여 넣을 수 있다. CIK 검색은 지원하지 않는다. |
+| [TradingView 비교 가이드](https://www.tradingview.com/support/solutions/43000543053-compare-see-how-symbols-perform-side-by-side/) | 종목 추가와 동일 기준 비율 비교 | 검색 결과에서 최대 5곳을 고른다. 원화·달러 기업을 함께 고르면 첫 기간 대비 매출 변화율로 연다. 주가 수익률이나 환산 금액을 뜻하지 않는다. |
+
+검색 결과에 기업명만 보면 검색 이유를 알기 어려운 경우가 있었다. 예를 들어 ‘공인중개사’는 에듀윌의 관련어다. 일치한 메타데이터만 기업명 아래에 추가했다. 기업명과 코드의 직접 일치가 우선이다. 공개 HTML에 접근할 수 없었던 MarketWatch 스크리너는 이번 비교 근거에서 제외했다.
