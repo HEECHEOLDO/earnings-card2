@@ -2,6 +2,14 @@
 
 먼저 [공통 작업 규칙](AGENTS.md)을 읽고 최근 기록과 관련 작업의 남은 일을 확인한다. 새 항목은 아래 기록 맨 위에 추가한다. 병합 전 작업은 열린 PR과 해당 브랜치에서 확인한다.
 
+### 2027-01-02 17시 43분 KST · Codex · 기업 분석 v29 검색과 비교 배포 확인
+
+- [분석 원본 08a97881](https://github.com/HEECHEOLDO/earnings-card2/commit/08a9788159256aa564e42da5f73179723bb23157)과 Sites aac1858587bdd75daae1c90d8076d15cd790c451 원본 트리 일치. main 3c2deb23 및 analysis-live와 경합 없음. 기존 주소와 공개 범위 유지. 카드 사이트·수집기·원천 자료는 변경하지 않았다.
+- [공개 화면 조사](analysis/BENCHMARK.md)와 [개발 검증](analysis/WORKLOG.md) 기록. 검색창에서 2~5곳을 선택한다. 모든 시장의 고유 코드 5,131개가 각각 일치했다. 앱 검사 36개와 최종 CSS 변경 후 관련 검사 12개 통과.
+- 공개 Chromium에서 공인중개사 → 에듀윌 관련어, 삼성ㅈㅈ → 삼성전자, KRX:000660 → SK하이닉스를 확인했다. [원화 두 기업](https://dongul-finance.sparsehinny32.chatgpt.site/#compare/KR-005930/KR-000660?freq=a&keys=rev&range=5)은 매출액 5년, [삼성전자와 애플](https://dongul-finance.sparsehinny32.chatgpt.site/#compare/KR-005930/US-AAPL?freq=a&keys=rev&growth=1&range=5)은 2021년 대비 매출 변화율과 결산월 차이·환율 미반영 안내를 확인했다.
+- 게시 직후 및 동기화 후 공개 파일 27개, 세전이익 분류 270곳, 상세 14곳, 지수 10개 353건, 순위 73,320행 일치. 비교 기준 1월 2일 14시 52분 KST, 동기화 대기·보류 각 0건. Pages의 index, 900070, 950190, returns_idx JSON 4개가 main과 일치했다.
+- 관리형 미리보기 중계 시간 초과. 320·390·560·768·1,440px는 모의 차트와 글꼴 폭 검사다. 실기기, .cjs, 이전판 전용 reviewed-sync, 외부 공시 원문 전수 확인은 미실행. 기존 2개사 10개 기간 단위 검토 보류 유지. 복구 시 Sites v28 73cf2e07 재게시 후 08a97881만 일반 revert하고 색인과 비교 결과를 재검증한다.
+
 ### 2027-01-02 16시 44분 KST · Codex · 분석 사이트 v28 기업 비교와 배포 후 색인 검증
 
 - [분석 원본 e80ffe9a](https://github.com/HEECHEOLDO/earnings-card2/commit/e80ffe9a38c40f39ca49776bc8ec70d117050e85)과 Sites 73cf2e076fdcf30f4a5c96f2c5477b42ea15d333의 원본 트리가 일치했다. [공개 기업 비교](https://dongul-finance.sparsehinny32.chatgpt.site/#compare/KR-005930/KR-000660/KR-005380/KR-035420/KR-035720?freq=q&keys=rev&range=8&inspect=2026Q2)에 v28 배포 성공. 카드 main, 디자인, 금융 수집기 변경 없음. 이전 자료와 중복되는 API 호출을 추가하지 않았다.
